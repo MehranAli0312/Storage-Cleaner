@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">AllDocCompose</string>
+    <string name="continueTv">Continue</string>
+    <string name="item_home">Home</string>
+    <string name="item_recent">Recent</string>
+    <string name="item_bookmark">Bookmark</string>
+</resources>
