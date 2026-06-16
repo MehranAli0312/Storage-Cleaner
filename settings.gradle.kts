@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AllDocCompose"
+rootProject.name = "ComposeSample"
 include(":app")
 include(":common")

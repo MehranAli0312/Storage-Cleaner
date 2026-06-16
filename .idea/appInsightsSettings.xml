@@ -22,10 +22,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="PLACEHOLDER" />
-                  <option name="mobileSdkAppId" value="" />
-                  <option name="projectId" value="" />
-                  <option name="projectNumber" value="" />
+                  <option name="appId" value="com.example.alldoccompose" />
+                  <option name="mobileSdkAppId" value="1:998461014811:android:4e8aa290de074d6a8c49be" />
+                  <option name="projectId" value="triart---ai-art-generator" />
+                  <option name="projectNumber" value="998461014811" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
