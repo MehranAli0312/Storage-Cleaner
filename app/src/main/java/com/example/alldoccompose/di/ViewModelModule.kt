@@ -1,5 +1,6 @@
 package com.example.alldoccompose.di
 
+import com.example.alldoccompose.ui.vm.AppsViewModel
 import com.example.alldoccompose.ui.vm.BatteryVM
 import com.example.alldoccompose.ui.vm.LanguageViewModel
 import com.example.alldoccompose.ui.vm.SplashViewModel
@@ -13,4 +14,5 @@ val viewModelModule = module {
 
     viewModel { BatteryVM(getBatteryInfoUseCase = get()) }
     viewModel { MediaFilesVM(getMediaFilesUseCase = get()) }
+    viewModel { AppsViewModel(getAppsUseCase = get()) }
 }
