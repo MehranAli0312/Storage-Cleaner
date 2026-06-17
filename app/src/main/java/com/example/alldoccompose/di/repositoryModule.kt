@@ -1,10 +1,12 @@
 package com.example.alldoccompose.di
 
 import com.example.alldoccompose.data.local.AppDataStore
+import com.example.alldoccompose.data.repoImpl.AppsRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.BatteryRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LanguageRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.SplashStatusRepoImpl
 import com.example.alldoccompose.data.repoImpl.VideoMediaRepositoryImpl
+import com.example.alldoccompose.domain.repo.AppsRepository
 import com.example.alldoccompose.domain.repo.BatteryRepository
 import com.example.alldoccompose.domain.repo.LanguageRepository
 import com.example.alldoccompose.domain.repo.SplashStatusRepository
@@ -40,6 +42,12 @@ val repositoryModule = module {
     single<VideoMediaRepository> {
         VideoMediaRepositoryImpl(
             context = androidContext()
+        )
+    }
+
+    single<AppsRepository> {
+        AppsRepositoryImpl(
+            appsDataSource = get()
         )
     }
 }

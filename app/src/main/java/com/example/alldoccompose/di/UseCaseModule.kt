@@ -2,6 +2,7 @@ package com.example.alldoccompose.di
 
 import com.example.alldoccompose.domain.repo.LanguageRepository
 import com.example.alldoccompose.domain.repo.SplashStatusRepository
+import com.example.alldoccompose.domain.usecase.GetAppsUseCase
 import com.example.alldoccompose.domain.usecase.GetBatteryInfoUseCase
 import com.example.alldoccompose.domain.usecase.GetVideoMediaUseCase
 import com.example.alldoccompose.domain.usecase.LanguageUseCase
@@ -30,6 +31,12 @@ val useCaseModule = module {
     factory {
         GetVideoMediaUseCase(
             get()
+        )
+    }
+
+    factory {
+        GetAppsUseCase(
+            repository = get()
         )
     }
 }
