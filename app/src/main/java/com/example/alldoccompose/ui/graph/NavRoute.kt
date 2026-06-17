@@ -3,7 +3,7 @@ package com.example.alldoccompose.ui.graph
 private object Routes {
 
     const val SPLASH_SCREEN = "SPLASH_SCREEN"
-    const val ON_BOARD_SCREEN = "ON_BOARD_SCREEN"
+    const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val DASH_BOARD_SCREEN = "DASH_BOARD_SCREEN"
     const val EXIT_SCREEN = "EXIT_SCREEN"
 
@@ -25,7 +25,7 @@ private object Routes {
 
 sealed class NavRoute(val route: String) {
     data object SplashScreenRoute : NavRoute(Routes.SPLASH_SCREEN)
-    data object OnBoardingScreenRoute : NavRoute(Routes.ON_BOARD_SCREEN)
+    data object BatteryInfoScreen : NavRoute(Routes.BATTERY_INFO_SCREEN)
     data object DashboardScreenRoute : NavRoute(Routes.DASH_BOARD_SCREEN)
     data object ExitScreenRoute : NavRoute(Routes.EXIT_SCREEN)
 

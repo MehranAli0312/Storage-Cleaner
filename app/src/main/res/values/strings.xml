@@ -4,4 +4,5 @@
     <string name="item_home">Home</string>
     <string name="item_recent">Recent</string>
     <string name="item_bookmark">Bookmark</string>
+    <string name="item_battery">Battery</string>
 </resources>

@@ -8,6 +8,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
+import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.BookmarkScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.RecentScreen
@@ -29,6 +30,7 @@ fun DashboardNavGraph(
 
         addSaveScreen(navController, this)
         addExitScreen(navController, this)
+        addBatteryInfoScreen(navController, this)
 
     }
 }
@@ -82,6 +84,15 @@ private fun addExitScreen(
         route = NavRoute.ExitScreenRoute.route
     ) {
 //        ExitScreen(navController)
+    }
+}
+private fun addBatteryInfoScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.BatteryInfoScreen.route
+    ) {
+        BatteryInfoScreen(navController)
     }
 }
 
