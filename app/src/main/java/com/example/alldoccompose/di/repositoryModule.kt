@@ -3,12 +3,12 @@ package com.example.alldoccompose.di
 import com.example.alldoccompose.data.local.AppDataStore
 import com.example.alldoccompose.data.repoImpl.BatteryRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LanguageRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.MediaFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.SplashStatusRepoImpl
-import com.example.alldoccompose.data.repoImpl.VideoMediaRepositoryImpl
 import com.example.alldoccompose.domain.repo.BatteryRepository
 import com.example.alldoccompose.domain.repo.LanguageRepository
+import com.example.alldoccompose.domain.repo.MediaFilesRepository
 import com.example.alldoccompose.domain.repo.SplashStatusRepository
-import com.example.alldoccompose.domain.repo.VideoMediaRepository
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
@@ -37,9 +37,11 @@ val repositoryModule = module {
         )
     }
 
-    single<VideoMediaRepository> {
-        VideoMediaRepositoryImpl(
-            context = androidContext()
+    single<MediaFilesRepository> {
+        MediaFilesRepositoryImpl(
+            context = androidContext(),
+            imageDataSource = get(),
+            videoDataSource = get()
         )
     }
 }

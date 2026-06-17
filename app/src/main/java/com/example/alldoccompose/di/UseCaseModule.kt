@@ -3,7 +3,7 @@ package com.example.alldoccompose.di
 import com.example.alldoccompose.domain.repo.LanguageRepository
 import com.example.alldoccompose.domain.repo.SplashStatusRepository
 import com.example.alldoccompose.domain.usecase.GetBatteryInfoUseCase
-import com.example.alldoccompose.domain.usecase.GetVideoMediaUseCase
+import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.LanguageUseCase
 import com.example.alldoccompose.domain.usecase.SplashStatusUseCase
 import org.koin.dsl.module
@@ -28,7 +28,7 @@ val useCaseModule = module {
     }
 
     factory {
-        GetVideoMediaUseCase(
+        GetMediaFilesUseCase(
             get()
         )
     }

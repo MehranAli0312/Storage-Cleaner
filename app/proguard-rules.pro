@@ -19,3 +19,8 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+-keep class com.example.alldoccompose.domain.models.MediaFilesEntity
+
+-keep class com.example.alldoccompose.util.states.MediaLoadingState { *; }
+-keep class com.example.alldoccompose.util.states.MediaLoadingState* { *; }

@@ -6,10 +6,11 @@ import kotlinx.parcelize.Parcelize
 
 @Keep
 @Parcelize
-data class VideoEntity(
+data class MediaFilesEntity(
     val path: String,
     val name: String,
     val readableSize: String,
     val readableDate: String,
     val sizeInBytes: Long,
+    val dateModified: Long,
 ) : Parcelable
