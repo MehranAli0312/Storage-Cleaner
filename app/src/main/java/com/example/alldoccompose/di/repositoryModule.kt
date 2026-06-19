@@ -1,56 +1,40 @@
 package com.example.alldoccompose.di
 
-import com.example.alldoccompose.data.local.AppDataStore
+import com.example.alldoccompose.data.repoImpl.ApkDataScannerRepoImpl
 import com.example.alldoccompose.data.repoImpl.AppsRepositoryImpl
-import com.example.alldoccompose.data.repoImpl.BatteryRepositoryImpl
-import com.example.alldoccompose.data.repoImpl.LanguageRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.BatteryRepoImpl
+import com.example.alldoccompose.data.repoImpl.LanguageRepoImpl
 import com.example.alldoccompose.data.repoImpl.MediaFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.InternalAppDataScannerRepoImpl
+import com.example.alldoccompose.data.repoImpl.ResidualScannerRepoImpl
 import com.example.alldoccompose.data.repoImpl.SplashStatusRepoImpl
+import com.example.alldoccompose.domain.repo.ApkDataScannerRepository
 import com.example.alldoccompose.domain.repo.AppsRepository
 import com.example.alldoccompose.domain.repo.BatteryRepository
 import com.example.alldoccompose.domain.repo.LanguageRepository
 import com.example.alldoccompose.domain.repo.MediaFilesRepository
+import com.example.alldoccompose.domain.repo.InternalAppDataScannerRepository
+import com.example.alldoccompose.domain.repo.ResidualScannerRepository
 import com.example.alldoccompose.domain.repo.SplashStatusRepository
-import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
 
-private fun provideGetOnBoardRepository(
-    appDataStore: AppDataStore
-): SplashStatusRepository {
-    return SplashStatusRepoImpl(appDataStore)
-}
-
-private fun provideLanguageRepository(
-    appDataStore: AppDataStore
-): LanguageRepository {
-    return LanguageRepositoryImpl(appDataStore)
-}
-
-
 val repositoryModule = module {
-    single { provideGetOnBoardRepository(get()) }
-    single { provideLanguageRepository(get()) }
 
-    single<BatteryRepository> {
-        BatteryRepositoryImpl(
-            context = androidContext(),
-            receiverManager = get()
-        )
-    }
+    single<SplashStatusRepository> { SplashStatusRepoImpl(get()) }
 
-    single<MediaFilesRepository> {
-        MediaFilesRepositoryImpl(
-            context = androidContext(),
-            imageDataSource = get(),
-            videoDataSource = get()
-        )
-    }
+    single<LanguageRepository> { LanguageRepoImpl(get()) }
 
-    single<AppsRepository> {
-        AppsRepositoryImpl(
-            appsDataSource = get()
-        )
-    }
+    single<BatteryRepository> { BatteryRepoImpl(get(), get()) }
+
+    single<ResidualScannerRepository> { ResidualScannerRepoImpl(get()) }
+
+    single<InternalAppDataScannerRepository> { InternalAppDataScannerRepoImpl(get()) }
+
+    single<ApkDataScannerRepository> { ApkDataScannerRepoImpl(get()) }
+
+    single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get()) }
+
+    single<AppsRepository> { AppsRepositoryImpl(get()) }
 }
 

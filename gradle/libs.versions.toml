@@ -25,7 +25,7 @@ shimmer = "1.4.0"
 sspAndroid = "1.1.1"
 toastic = "1.0.1"
 permission = "0.37.3"
-firebase = "34.14.1"
+firebase = "34.15.0"
 crashlytic = "3.0.7"
 easyAppUpdate = "beta-1.0"
 

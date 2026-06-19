@@ -1,42 +1,26 @@
 package com.example.alldoccompose.di
 
-import com.example.alldoccompose.domain.repo.LanguageRepository
-import com.example.alldoccompose.domain.repo.SplashStatusRepository
+import com.example.alldoccompose.domain.usecase.ApkDataScannerUseCase
 import com.example.alldoccompose.domain.usecase.GetAppsUseCase
 import com.example.alldoccompose.domain.usecase.GetBatteryInfoUseCase
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.LanguageUseCase
+import com.example.alldoccompose.domain.usecase.InternalAppDataScannerUseCase
+import com.example.alldoccompose.domain.usecase.ResidualScannerUseCase
 import com.example.alldoccompose.domain.usecase.SplashStatusUseCase
 import org.koin.dsl.module
 
 
-private fun provideGetOnBoardUseCase(splashStatusRepository: SplashStatusRepository): SplashStatusUseCase {
-    return SplashStatusUseCase(splashStatusRepository)
-}
-
-private fun provideLanguageUseCase(languageRepository: LanguageRepository): LanguageUseCase {
-    return LanguageUseCase(languageRepository)
-}
-
 val useCaseModule = module {
-    factory { provideGetOnBoardUseCase(get()) }
-    factory { provideLanguageUseCase(get()) }
+    factory { SplashStatusUseCase(get()) }
+    factory { LanguageUseCase(get()) }
 
-    factory {
-        GetBatteryInfoUseCase(
-            get()
-        )
-    }
+    factory { GetBatteryInfoUseCase(get()) }
 
-    factory {
-        GetMediaFilesUseCase(
-            get()
-        )
-    }
+    factory { ResidualScannerUseCase(get()) }
+    factory { InternalAppDataScannerUseCase(get()) }
+    factory { ApkDataScannerUseCase(get()) }
+    factory { GetMediaFilesUseCase(get()) }
 
-    factory {
-        GetAppsUseCase(
-            repository = get()
-        )
-    }
+    factory { GetAppsUseCase(repository = get()) }
 }

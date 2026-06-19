@@ -7,7 +7,7 @@ import com.example.alldoccompose.domain.repo.BatteryRepository
 import com.example.alldoccompose.ui.screens.states.BatteryUiState
 import kotlinx.coroutines.flow.Flow
 
-class BatteryRepositoryImpl(
+class BatteryRepoImpl(
     private val context: Context,
     private val receiverManager: BatteryReceiverManager
 ) : BatteryRepository {

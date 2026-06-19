@@ -2,5 +2,6 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.parcelize) apply false
-
+    alias(libs.plugins.gms.services) apply false
+    alias(libs.plugins.crashlytic) apply false
 }

@@ -4,7 +4,7 @@ import com.example.alldoccompose.data.local.AppDataStore
 import com.example.alldoccompose.domain.repo.LanguageRepository
 import kotlinx.coroutines.flow.Flow
 
-class LanguageRepositoryImpl(
+class LanguageRepoImpl(
     private val dataStore: AppDataStore
 ) : LanguageRepository {
 

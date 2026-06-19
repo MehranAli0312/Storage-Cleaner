@@ -8,7 +8,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 
-class AppsDataSource(
+class PhoneAppsScanner(
     private val context: Context
 ) {
 

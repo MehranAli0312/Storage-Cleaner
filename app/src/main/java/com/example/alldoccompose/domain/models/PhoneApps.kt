@@ -3,8 +3,10 @@ package com.example.alldoccompose.domain.models
 import android.graphics.drawable.Drawable
 
 data class PhoneApps(
-    val appName: String,
-    val packageName: String,
-    val icon: Drawable,
-    val sizeKb: Int
+    val appName: String = "",
+    val path: String = "",
+    val packageName: String = "",
+    val icon: Drawable? = null,
+    val sizeKb: Int = 0,
+    val installed: Boolean = true
 )

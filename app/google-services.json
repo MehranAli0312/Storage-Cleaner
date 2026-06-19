@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "998461014811",
-    "project_id": "triart---ai-art-generator",
-    "storage_bucket": "triart---ai-art-generator.appspot.com"
+    "project_number": "486795295771",
+    "project_id": "clpnew-5a7ed",
+    "storage_bucket": "clpnew-5a7ed.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:998461014811:android:4e8aa290de074d6a8c49be",
+        "mobilesdk_app_id": "1:486795295771:android:4bc9757de58d789416ccbe",
         "android_client_info": {
           "package_name": "com.example.alldoccompose"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAU_rTAmSn0C_oAXJaAMVl7GxOgOVdW6jM"
+          "current_key": "AIzaSyAsYtVG_1_lzVppenYBL_7OYXX2aV5u38w"
         }
       ],
       "services": {
