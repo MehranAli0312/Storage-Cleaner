@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -27,9 +27,9 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.currentBackStackEntryAsState
+import com.example.alldoccompose.ui.animation.AppAnimation
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.theme.AppMainColor
-import com.example.alldoccompose.util.AppConstant
 
 @Composable
 fun BottomNavigationBar(
@@ -41,9 +41,10 @@ fun BottomNavigationBar(
     AnimatedVisibility(
         visible = true, enter = slideInVertically(
             initialOffsetY = { it },
-            animationSpec = tween(AppConstant.TRANSITION_ANIMATION_DURATION)
+            animationSpec = tween(AppAnimation.TRANSITION_ANIMATION_DURATION)
         ), exit = slideOutVertically(
-            targetOffsetY = { it }, animationSpec = tween(AppConstant.TRANSITION_ANIMATION_DURATION)
+            targetOffsetY = { it },
+            animationSpec = tween(AppAnimation.TRANSITION_ANIMATION_DURATION)
         ), content = {
 
             NavigationBar(
@@ -74,7 +75,7 @@ fun BottomNavigationBar(
                             }) {
 
                         Icon(
-                            modifier = Modifier.size(30.dp),
+                            modifier = Modifier.wrapContentSize(),
                             painter = if (selected) painterResource(item.iconFilled) else painterResource(
                                 item.icon
                             ),
@@ -82,9 +83,9 @@ fun BottomNavigationBar(
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
-                            text = stringResource(id = item.title),
+                            text  = stringResource(id = item.title),
                             style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = if (selected) FontWeight.W900 else FontWeight.W600,
+                                fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
                                 color = if (selected) AppMainColor else MaterialTheme.colorScheme.onSurface
                             ),
                         )

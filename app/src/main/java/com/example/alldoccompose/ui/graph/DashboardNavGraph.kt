@@ -9,9 +9,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
 import com.example.alldoccompose.ui.screens.BatteryInfoScreen
-import com.example.alldoccompose.ui.screens.BookmarkScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
-import com.example.alldoccompose.ui.screens.RecentScreen
+import com.example.alldoccompose.ui.screens.JunkScreen
+import com.example.alldoccompose.ui.screens.SettingScreen
+import com.example.alldoccompose.ui.screens.ToolsScreen
 
 @Composable
 fun DashboardNavGraph(
@@ -24,8 +25,8 @@ fun DashboardNavGraph(
         startDestination = NavRoute.HomeScreenRoute.route
     ) {
         addHomeScreen(navController, this)
-        addRecentScreen(navController, this)
-        addBookmarkScreen(navController, this)
+        addToolsScreen(navController, this)
+        addSettingScreen(navController, this)
 
 
         addSaveScreen(navController, this)
@@ -43,21 +44,21 @@ private fun addHomeScreen(
     }
 }
 
-private fun addRecentScreen(
+private fun addToolsScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
-    navGraphBuilder.addScreenWithTransitions(route = NavRoute.RecentScreenRoute.route) {
-        RecentScreen(navController = navController)
+    navGraphBuilder.addScreenWithTransitions(route = NavRoute.ToolsScreenRoute.route) {
+        ToolsScreen(navController = navController)
     }
 }
 
-private fun addBookmarkScreen(
+private fun addSettingScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.BookmarkScreenRoute.route
+        route = NavRoute.SettingScreenRoute.route
     ) {
-        BookmarkScreen(navController)
+        SettingScreen(navController)
     }
 }
 
@@ -86,6 +87,7 @@ private fun addExitScreen(
 //        ExitScreen(navController)
     }
 }
+
 private fun addBatteryInfoScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -95,11 +97,20 @@ private fun addBatteryInfoScreen(
         BatteryInfoScreen(navController)
     }
 }
+private fun addJunkScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.BatteryInfoScreen.route
+    ) {
+        JunkScreen(navController)
+    }
+}
 
 
 val bottomBarRoutes =
     setOf(
         NavRoute.HomeScreenRoute.route,
-        NavRoute.RecentScreenRoute.route,
-        NavRoute.BookmarkScreenRoute.route
+        NavRoute.ToolsScreenRoute.route,
+        NavRoute.SettingScreenRoute.route
     )

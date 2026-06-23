@@ -5,6 +5,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 
 private val DarkColorPalette = darkColorScheme(
     primary = AppMainColor,
@@ -50,8 +51,12 @@ fun MyAppTheme(
         Typography
     }
 
-    MaterialTheme(
-        colorScheme = colorScheme, typography = typography, shapes = shapes, content = content
-    )
+    val extendedColors = if (darkTheme) DarkExtendedColors else LightExtendedColors
+
+    CompositionLocalProvider(LocalExtendedColors provides extendedColors) {
+        MaterialTheme(
+            colorScheme = colorScheme, typography = typography, shapes = shapes, content = content
+        )
+    }
 }
 

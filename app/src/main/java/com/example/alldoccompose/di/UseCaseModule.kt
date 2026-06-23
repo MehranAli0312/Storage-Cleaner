@@ -8,12 +8,14 @@ import com.example.alldoccompose.domain.usecase.LanguageUseCase
 import com.example.alldoccompose.domain.usecase.InternalAppDataScannerUseCase
 import com.example.alldoccompose.domain.usecase.ResidualScannerUseCase
 import com.example.alldoccompose.domain.usecase.SplashStatusUseCase
+import com.example.alldoccompose.domain.usecase.ThemeUseCase
 import org.koin.dsl.module
 
 
 val useCaseModule = module {
     factory { SplashStatusUseCase(get()) }
     factory { LanguageUseCase(get()) }
+    factory { ThemeUseCase(get()) }
 
     factory { GetBatteryInfoUseCase(get()) }
 

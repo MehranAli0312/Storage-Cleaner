@@ -77,6 +77,7 @@ dependencies {
 
     //   #shimmer
     implementation(libs.shimmer.compose)
+    implementation(libs.androidx.lottie)
 
     //  # Firebase
     implementation(platform(libs.firebase.bom))

@@ -2,7 +2,19 @@
     <string name="app_name">Phone Cleaner</string>
     <string name="continueTv">Continue</string>
     <string name="item_home">Home</string>
-    <string name="item_recent">Recent</string>
-    <string name="item_bookmark">Bookmark</string>
+    <string name="item_tool">Tools</string>
+    <string name="item_settings">Settings</string>
     <string name="item_battery">Battery</string>
+    <string name="light_theme">Light</string>
+    <string name="dark_theme">Dark</string>
+    <string name="splash_description">App Cleaner frees up space by removing junk files and app leftovers.</string>
+    <string name="splash_logo_content_description">App Cleaner logo</string>
+    <string name="ai_cleaner">Ai Cleaner</string>
+    <string name="wa_cleaner">WA Cleaner</string>
+    <string name="file_cleaner">File Cleaner</string>
+    <string name="app_cleaner">App Cleaner</string>
+    <string name="storage_of_percentage">60% of storage</string>
+    <string name="smart_cleaning">Smart Cleaning</string>
+    <string name="junk_files">Junk Files</string>
+    <string name="junk_size">4.69 GB</string>
 </resources>

@@ -32,8 +32,7 @@ sealed class NavRoute(val route: String) {
     data object SettingScreenRoute : NavRoute(Routes.SETTING_SCREEN)
 
     data object HomeScreenRoute : NavRoute(Routes.HOME_SCREEN)
-    data object RecentScreenRoute : NavRoute(Routes.RECENT_SCREEN)
-    data object BookmarkScreenRoute : NavRoute(Routes.BOOKMARK_SCREEN )
+    data object ToolsScreenRoute : NavRoute(Routes.RECENT_SCREEN)
 
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
     data object UpgradeScreenRoute : NavRoute(Routes.UPGRADE_SCREEN)

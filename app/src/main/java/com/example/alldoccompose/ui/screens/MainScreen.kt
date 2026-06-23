@@ -8,19 +8,30 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.rememberNavController
+import com.example.alldoccompose.ui.common.DarkStatusBarContent
 import com.example.alldoccompose.ui.common.LightStatusBarContent
 import com.example.alldoccompose.ui.graph.AppNavGraph
 import com.example.alldoccompose.ui.theme.MyAppTheme
 import com.example.alldoccompose.ui.vm.LanguageViewModel
+import com.example.alldoccompose.ui.vm.ThemeViewModel
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 @Composable
 fun MainScreen(
-    languageChangeViewModel: LanguageViewModel = koinViewModel()
+    languageChangeViewModel: LanguageViewModel = koinInject(),
+    themeViewModel: ThemeViewModel = koinInject()
 ) {
-    LightStatusBarContent()
+    themeViewModel.loadTheme()
+    val isDarkTheme = themeViewModel.isDarkTheme
 
-    MyAppTheme(darkTheme = true) {
+    if (isDarkTheme) {
+        LightStatusBarContent()
+    } else {
+        DarkStatusBarContent()
+    }
+
+    MyAppTheme(darkTheme = isDarkTheme) {
 
         val context = LocalContext.current
 

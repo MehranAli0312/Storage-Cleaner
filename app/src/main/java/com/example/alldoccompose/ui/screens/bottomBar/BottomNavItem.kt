@@ -12,22 +12,22 @@ sealed class BottomNavItem(
 ) {
     data object HomeItem : BottomNavItem(
         title = R.string.item_home,
-        icon = R.drawable.ic_files_inactive,
-        iconFilled = R.drawable.ic_files_active,
+        icon = R.drawable.bottom_home,
+        iconFilled = R.drawable.bottom_home,
         route = NavRoute.HomeScreenRoute.route
     )
 
     data object RecentItem : BottomNavItem(
-        title = R.string.item_recent,
-        icon = R.drawable.ic_recent_inactive,
-        iconFilled = R.drawable.ic_recent_active,
-        route = NavRoute.RecentScreenRoute.route
+        title = R.string.item_tool,
+        icon = R.drawable.bottom_tool,
+        iconFilled = R.drawable.bottom_tool,
+        route = NavRoute.ToolsScreenRoute.route
     )
 
     data object BookmarkItem : BottomNavItem(
-        title = R.string.item_bookmark,
-        icon = R.drawable.ic_bookmark_inactive,
-        iconFilled = R.drawable.ic_bookmark_active,
-        route = NavRoute.BookmarkScreenRoute.route
+        title = R.string.item_settings,
+        icon = R.drawable.bottom_setting,
+        iconFilled = R.drawable.bottom_setting,
+        route = NavRoute.SettingScreenRoute.route
     )
 }

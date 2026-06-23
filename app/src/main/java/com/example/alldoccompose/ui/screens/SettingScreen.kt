@@ -22,11 +22,11 @@ import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.theme.AppSecondaryColor
 
 @Composable
-fun RecentScreen(navController: NavHostController) {
+fun SettingScreen(navController: NavHostController) {
 
     Column(modifier = Modifier.fillMaxSize()) {
 
-        AppBar(text = stringResource(R.string.item_recent), navItem = {
+        AppBar(text = stringResource(R.string.item_settings), navItem = {
             Box(
                 modifier = Modifier
                     .background(

@@ -8,12 +8,14 @@ import com.example.alldoccompose.ui.vm.MediaFilesVM
 import com.example.alldoccompose.ui.vm.InternalAppDataScannerVM
 import com.example.alldoccompose.ui.vm.ResidualScannerVM
 import com.example.alldoccompose.ui.vm.SplashViewModel
+import com.example.alldoccompose.ui.vm.ThemeViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val viewModelModule = module {
     viewModel { SplashViewModel(get()) }
     single { LanguageViewModel(get()) }
+    single { ThemeViewModel(get()) }
 
     viewModel { BatteryVM(getBatteryInfoUseCase = get()) }
     viewModel { MediaFilesVM(getMediaFilesUseCase = get()) }

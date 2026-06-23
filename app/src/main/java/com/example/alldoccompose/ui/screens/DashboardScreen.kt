@@ -43,7 +43,7 @@ fun DashboardScreen(navParentController: NavHostController) {
     BackHandler {
         when (currentRoute) {
             // If the current route is either RecentItem or BookmarkItem, navigate to HomeItem
-            NavRoute.RecentScreenRoute.route, NavRoute.BookmarkScreenRoute.route -> {
+            NavRoute.ToolsScreenRoute.route, NavRoute.SettingScreenRoute.route -> {
                 bottomNavController.navigate(NavRoute.HomeScreenRoute.route) {
                     popUpTo(bottomNavController.graph.id) {
                         inclusive = true
@@ -72,7 +72,7 @@ fun DashboardScreen(navParentController: NavHostController) {
         if (shouldShowBottomBar) {
             BottomAppBar(
                 modifier = Modifier
-                    .fillMaxWidth(), containerColor = MaterialTheme.colorScheme.onSecondary
+                    .fillMaxWidth(), containerColor = MaterialTheme.colorScheme.background
             ) {
                 BottomNavigationBar(bottomNavController)
             }

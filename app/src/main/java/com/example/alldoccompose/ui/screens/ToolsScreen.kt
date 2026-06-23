@@ -22,11 +22,11 @@ import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.theme.AppSecondaryColor
 
 @Composable
-fun BookmarkScreen(navController: NavHostController) {
+fun ToolsScreen(navController: NavHostController) {
 
     Column(modifier = Modifier.fillMaxSize()) {
 
-        AppBar(text = stringResource(R.string.item_bookmark), navItem = {
+        AppBar(text = stringResource(R.string.item_tool), navItem = {
             Box(
                 modifier = Modifier
                     .background(
