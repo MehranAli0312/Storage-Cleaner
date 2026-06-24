@@ -16,5 +16,6 @@
     <string name="storage_of_percentage">60% of storage</string>
     <string name="smart_cleaning">Smart Cleaning</string>
     <string name="junk_files">Junk Files</string>
-    <string name="junk_size">4.69 GB</string>
+    <string name="junk_size">4.69</string>
+    <string name="cleaner">Cleaner</string>
 </resources>

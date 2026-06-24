@@ -28,10 +28,11 @@ fun DashboardNavGraph(
         addToolsScreen(navController, this)
         addSettingScreen(navController, this)
 
+        addBatteryInfoScreen(navController, this)
+        addJunkScreen(navController, this)
 
         addSaveScreen(navController, this)
         addExitScreen(navController, this)
-        addBatteryInfoScreen(navController, this)
 
     }
 }
@@ -92,16 +93,17 @@ private fun addBatteryInfoScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.BatteryInfoScreen.route
+        route = NavRoute.BatteryInfoScreenRoute.route
     ) {
         BatteryInfoScreen(navController)
     }
 }
+
 private fun addJunkScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.BatteryInfoScreen.route
+        route = NavRoute.JunkScreenRoute.route
     ) {
         JunkScreen(navController)
     }
