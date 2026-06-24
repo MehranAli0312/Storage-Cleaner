@@ -10,7 +10,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.alldoccompose.domain.models.MediaFilesEntity
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
-import com.example.alldoccompose.util.MediaType
 import com.example.alldoccompose.util.refreshMediaStore
 import com.example.alldoccompose.util.states.MediaLoadingState
 import kotlinx.coroutines.Dispatchers
@@ -68,7 +67,7 @@ class MediaFilesVM(
                 allVideosCache.map { it.path }.toMutableSet()
             }
 
-            getMediaFilesUseCase(MediaType.VIDEO)
+            getMediaFilesUseCase.getVideos()
                 .onStart {
                     if (allVideosCache.isNotEmpty()) {
                         _videosState.value = MediaLoadingState.Success(allVideosCache.toList())
@@ -131,7 +130,7 @@ class MediaFilesVM(
                 allImagesCache.map { it.path }.toMutableSet()
             }
 
-            getMediaFilesUseCase(MediaType.IMAGE)
+            getMediaFilesUseCase.getImages()
                 .onStart {
                     if (allImagesCache.isNotEmpty()) {
                         _imagesState.value = MediaLoadingState.Success(allImagesCache.toList())

@@ -21,6 +21,12 @@
 #-renamesourcefileattribute SourceFile
 
 -keep class com.example.alldoccompose.domain.models.MediaFilesEntity
+-keep class com.example.alldoccompose.domain.models.PhoneApps
+-keep class com.example.alldoccompose.domain.models.ResidualFile
+-keep class com.example.alldoccompose.domain.models.WhatsAppMediaEntity
+-keep class com.example.alldoccompose.domain.models.WhatsAppMediaFolder
 
 -keep class com.example.alldoccompose.util.states.MediaLoadingState { *; }
 -keep class com.example.alldoccompose.util.states.MediaLoadingState* { *; }
+-keep class com.example.alldoccompose.util.states.WhatsAppMediaLoadingState { *; }
+-keep class com.example.alldoccompose.util.states.WhatsAppMediaLoadingState* { *; }
