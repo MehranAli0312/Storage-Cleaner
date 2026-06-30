@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.valentinilk.shimmer.LocalShimmerTheme
@@ -26,7 +27,11 @@ import com.valentinilk.shimmer.shimmer
 
 
 @Composable
-fun AnimatedButton(onClick: () -> Unit = {}, contentBlock: (@Composable () -> Unit)) {
+fun AnimatedButton(
+    cornerRadius: Dp = 12.dp,
+    onClick: () -> Unit = {},
+    contentBlock: (@Composable () -> Unit)
+) {
     val creditCardTheme = defaultShimmerTheme.copy(
         animationSpec = infiniteRepeatable(
             animation = tween(
@@ -58,7 +63,7 @@ fun AnimatedButton(onClick: () -> Unit = {}, contentBlock: (@Composable () -> Un
                 .bounceClick(onClick = onClick),
             elevation = CardDefaults.cardElevation(5.dp),
             colors = CardDefaults.cardColors(AppMainColor),
-            shape = RoundedCornerShape(90.dp),
+            shape = RoundedCornerShape(cornerRadius),
         ) {
             Row(
                 Modifier

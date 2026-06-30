@@ -35,6 +35,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.animation.AppAnimation
@@ -120,11 +121,11 @@ fun HomeScreen(navController: NavHostController) {
                     iconRes = R.drawable.ic_rocket,
                     iconContentDescription = stringResource(R.string.smart_cleaning),
                     onClick = {
-                        navController.navigate(NavRoute.BatteryInfoScreenRoute.route)
+                        navController.navigate(NavRoute.JunkScreenRoute.route)
                     },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
-                        .offset(x = slideOffset, y = SmartCleaningButtonHalfHeight + 5.dp)
+                        .offset(x = slideOffset, y = SmartCleaningButtonHalfHeight)
                         .graphicsLayer { alpha = buttonAlpha }
                         .wrapContentWidth()
                         .shadow(
@@ -162,7 +163,7 @@ private fun JunkStorageIndicator(
 
         LottieView(
             animationRes = R.raw.rocket_loop,
-            modifier = Modifier.size(250.dp)
+            modifier = Modifier.size(200.dp)
         )
 
         Column(
@@ -177,21 +178,19 @@ private fun JunkStorageIndicator(
                     text = junkSize,
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.surface,
                     ),
                 )
                 Text(
                     text = "GB",
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        color = MaterialTheme.colorScheme.surface,
-                    ),
+                    style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.align(Alignment.Bottom)
                 )
             }
             Text(
-                text = stringResource(R.string.junk_files),
+                text = stringResource(R.string.junkFiles),
                 style = MaterialTheme.typography.labelMedium.copy(
                     color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 10.sp
                 ),
             )
         }

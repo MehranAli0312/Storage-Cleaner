@@ -15,7 +15,15 @@
     <string name="app_cleaner">App Cleaner</string>
     <string name="storage_of_percentage">60% of storage</string>
     <string name="smart_cleaning">Smart Cleaning</string>
-    <string name="junk_files">Junk Files</string>
+    <string name="junk_files">Junk files</string>
+    <string name="junk_files_size">0 B</string>
+    <string name="junkFiles">Junk Files</string>
     <string name="junk_size">4.69</string>
     <string name="cleaner">Cleaner</string>
+    <string name="no_personal_data">No personal data is deleted in this process</string>
+    <string name="temporary_files">Temporary files</string>
+    <string name="cache_files">Cache files</string>
+    <string name="apk_cache_files">APK Cache files</string>
+    <string name="residuals_files">Residuals files</string>
+    <string name="clean_button">Clean %1$s</string>
 </resources>
