@@ -1,44 +1,55 @@
 package com.example.alldoccompose.di
 
-import com.example.alldoccompose.data.repoImpl.ApkDataScannerRepoImpl
+import com.example.alldoccompose.data.repoImpl.AppInternalStorageRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.AppsRepositoryImpl
-import com.example.alldoccompose.data.repoImpl.BatteryRepoImpl
-import com.example.alldoccompose.data.repoImpl.LanguageRepoImpl
+import com.example.alldoccompose.data.repoImpl.BatteryRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.CacheFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.CleanJunkFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.JunkResidualFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.LanguageRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.MediaFilesRepositoryImpl
-import com.example.alldoccompose.data.repoImpl.InternalAppDataScannerRepoImpl
-import com.example.alldoccompose.data.repoImpl.ResidualScannerRepoImpl
-import com.example.alldoccompose.data.repoImpl.SplashStatusRepoImpl
-import com.example.alldoccompose.data.repoImpl.ThemeRepoImpl
-import com.example.alldoccompose.domain.repo.ApkDataScannerRepository
+import com.example.alldoccompose.data.repoImpl.SplashStatusRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.StorageApkFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.TempFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.ThemeRepositoryImpl
+import com.example.alldoccompose.domain.repo.CacheFilesRepository
+import com.example.alldoccompose.domain.repo.CleanJunkFilesRepository
+import com.example.alldoccompose.domain.repo.AppInternalStorageRepository
 import com.example.alldoccompose.domain.repo.AppsRepository
 import com.example.alldoccompose.domain.repo.BatteryRepository
+import com.example.alldoccompose.domain.repo.JunkResidualFilesRepository
 import com.example.alldoccompose.domain.repo.LanguageRepository
 import com.example.alldoccompose.domain.repo.MediaFilesRepository
-import com.example.alldoccompose.domain.repo.InternalAppDataScannerRepository
-import com.example.alldoccompose.domain.repo.ResidualScannerRepository
 import com.example.alldoccompose.domain.repo.SplashStatusRepository
+import com.example.alldoccompose.domain.repo.StorageApkFilesRepository
+import com.example.alldoccompose.domain.repo.TempFilesRepository
 import com.example.alldoccompose.domain.repo.ThemeRepository
 import org.koin.dsl.module
 
 
 val repositoryModule = module {
 
-    single<SplashStatusRepository> { SplashStatusRepoImpl(get()) }
+    single<SplashStatusRepository> { SplashStatusRepositoryImpl(get()) }
 
-    single<LanguageRepository> { LanguageRepoImpl(get()) }
+    single<LanguageRepository> { LanguageRepositoryImpl(get()) }
 
-    single<ThemeRepository> { ThemeRepoImpl(get()) }
+    single<ThemeRepository> { ThemeRepositoryImpl(get()) }
 
-    single<BatteryRepository> { BatteryRepoImpl(get(), get()) }
+    single<BatteryRepository> { BatteryRepositoryImpl(get(), get()) }
 
-    single<ResidualScannerRepository> { ResidualScannerRepoImpl(get()) }
+    single<JunkResidualFilesRepository> { JunkResidualFilesRepositoryImpl(get()) }
 
-    single<InternalAppDataScannerRepository> { InternalAppDataScannerRepoImpl(get()) }
+    single<TempFilesRepository> { TempFilesRepositoryImpl(get()) }
 
-    single<ApkDataScannerRepository> { ApkDataScannerRepoImpl(get()) }
+    single<CacheFilesRepository> { CacheFilesRepositoryImpl(get()) }
+
+    single<CleanJunkFilesRepository> { CleanJunkFilesRepositoryImpl(get()) }
+
+    single<AppInternalStorageRepository> { AppInternalStorageRepositoryImpl(get()) }
+
+    single<StorageApkFilesRepository> { StorageApkFilesRepositoryImpl(get()) }
 
     single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get()) }
 
     single<AppsRepository> { AppsRepositoryImpl(get()) }
 }
-

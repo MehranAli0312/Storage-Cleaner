@@ -18,6 +18,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.ui.theme.AppMainColor
@@ -29,6 +30,7 @@ import com.valentinilk.shimmer.shimmer
 @Composable
 fun AnimatedButton(
     cornerRadius: Dp = 12.dp,
+    enabled: Boolean = true,
     onClick: () -> Unit = {},
     contentBlock: (@Composable () -> Unit)
 ) {
@@ -60,7 +62,14 @@ fun AnimatedButton(
                 .fillMaxWidth()
                 .height(80.dp)
                 .padding(15.dp)
-                .bounceClick(onClick = onClick),
+                .alpha(if (enabled) 1f else 0.5f)
+                .then(
+                    if (enabled) {
+                        Modifier.bounceClick(onClick = onClick)
+                    } else {
+                        Modifier
+                    },
+                ),
             elevation = CardDefaults.cardElevation(5.dp),
             colors = CardDefaults.cardColors(AppMainColor),
             shape = RoundedCornerShape(cornerRadius),

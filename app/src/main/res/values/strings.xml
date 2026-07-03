@@ -26,4 +26,8 @@
     <string name="apk_cache_files">APK Cache files</string>
     <string name="residuals_files">Residuals files</string>
     <string name="clean_button">Clean %1$s</string>
+    <string name="never_used">Never Used</string>
+    <string name="installed_apk">Installed</string>
+    <string name="apk_file_status">%1$s (%2$s)</string>
+    <string name="cleaning_in_progress">Cleaning…</string>
 </resources>

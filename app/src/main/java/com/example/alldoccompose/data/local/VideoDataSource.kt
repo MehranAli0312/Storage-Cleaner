@@ -5,7 +5,7 @@ import android.database.Cursor
 import android.os.Build
 import android.provider.MediaStore
 import androidx.core.database.getStringOrNull
-import com.example.alldoccompose.domain.models.MediaFilesEntity
+import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.util.toReadableDate
 import com.example.alldoccompose.util.toReadableSize
 import com.example.common.showLog
@@ -65,7 +65,7 @@ class VideoDataSource {
         return null
     }
 
-    fun getAllVideos(contentResolver: ContentResolver): Flow<MediaFilesEntity> = flow {
+    fun getAllVideos(contentResolver: ContentResolver): Flow<MediaFile> = flow {
         val cursor = performQueryWithFallbacks(contentResolver)
 
         cursor?.use { cur ->
@@ -85,7 +85,7 @@ class VideoDataSource {
                     val size = cur.getLong(sizeColumn)
                     val dateModified = cur.getLong(dateColumn)
 
-                    val entity = MediaFilesEntity(
+                    val entity = MediaFile(
                         path,
                         name,
                         size.toReadableSize(),

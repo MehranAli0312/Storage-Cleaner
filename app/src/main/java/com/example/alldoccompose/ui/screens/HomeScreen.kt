@@ -121,7 +121,7 @@ fun HomeScreen(navController: NavHostController) {
                     iconRes = R.drawable.ic_rocket,
                     iconContentDescription = stringResource(R.string.smart_cleaning),
                     onClick = {
-                        navController.navigate(NavRoute.JunkScreenRoute.route)
+                        navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
                     },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
@@ -173,7 +173,7 @@ private fun JunkStorageIndicator(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Row() {
+            Row {
                 Text(
                     text = junkSize,
                     style = MaterialTheme.typography.titleLarge.copy(

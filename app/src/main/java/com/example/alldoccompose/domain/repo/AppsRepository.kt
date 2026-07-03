@@ -1,10 +1,10 @@
 package com.example.alldoccompose.domain.repo
 
-import com.example.alldoccompose.domain.models.PhoneApps
+import com.example.alldoccompose.domain.models.AppInfo
 
 interface AppsRepository {
 
-    suspend fun getPhoneSystemApps(): List<PhoneApps>
+    suspend fun getUserInstalledApps(): List<AppInfo>
 
-    suspend fun getInstalledApps(): List<PhoneApps>
+    suspend fun getSystemApps(): List<AppInfo>
 }
