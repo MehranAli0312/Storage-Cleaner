@@ -10,9 +10,10 @@ import androidx.navigation.compose.NavHost
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
 import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
-import com.example.alldoccompose.ui.screens.JunkScreen
+import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
 import com.example.alldoccompose.ui.screens.ToolsScreen
+import com.example.alldoccompose.ui.screens.WACleanerScreen
 
 @Composable
 fun DashboardNavGraph(
@@ -27,10 +28,13 @@ fun DashboardNavGraph(
         addHomeScreen(navController, this)
         addToolsScreen(navController, this)
         addSettingScreen(navController, this)
-
+        addExitScreen(navController, this)
 
         addSaveScreen(navController, this)
-        addExitScreen(navController, this)
+
+        addJunkCleanerScreen(navController, this)
+        addWACleanerScreen(navController, this)
+
         addBatteryInfoScreen(navController, this)
 
     }
@@ -92,18 +96,29 @@ private fun addBatteryInfoScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.BatteryInfoScreen.route
+        route = NavRoute.BatteryInfoScreenRoute.route
     ) {
         BatteryInfoScreen(navController)
     }
 }
-private fun addJunkScreen(
+
+private fun addJunkCleanerScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.BatteryInfoScreen.route
+        route = NavRoute.JunkCleanerScreenRoute.route
     ) {
-        JunkScreen(navController)
+        JunkCleanerScreen(navController)
+    }
+}
+
+private fun addWACleanerScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.WACleanerScreenRoute.route
+    ) {
+        WACleanerScreen(navController)
     }
 }
 

@@ -16,11 +16,11 @@ class AppsViewModel(
     private val _uiState = MutableStateFlow(AppsUiState())
     val uiState = _uiState.asStateFlow()
 
-    fun getPhoneSystemApps() {
+    fun loadUserInstalledApps() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
 
-            val apps = getAppsUseCase.getPhoneSystemApps()
+            val apps = getAppsUseCase.getUserInstalledApps()
 
             _uiState.update {
                 it.copy(
@@ -31,11 +31,11 @@ class AppsViewModel(
         }
     }
 
-    fun getInstalledApps() {
+    fun loadSystemApps() {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true) }
 
-            val apps = getAppsUseCase.getInstalledApps()
+            val apps = getAppsUseCase.getSystemApps()
 
             _uiState.update {
                 it.copy(

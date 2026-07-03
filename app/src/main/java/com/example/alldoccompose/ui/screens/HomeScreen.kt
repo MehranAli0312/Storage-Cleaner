@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
@@ -34,6 +35,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.animation.AppAnimation
@@ -93,8 +95,7 @@ fun HomeScreen(navController: NavHostController) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(
-                                top = 15.dp,
-                                bottom = SmartCleaningButtonHalfHeight + 15.dp,
+                                bottom = SmartCleaningButtonHalfHeight + 5.dp,
                             ),
                     )
                 }
@@ -120,7 +121,7 @@ fun HomeScreen(navController: NavHostController) {
                     iconRes = R.drawable.ic_rocket,
                     iconContentDescription = stringResource(R.string.smart_cleaning),
                     onClick = {
-                        navController.navigate(NavRoute.BatteryInfoScreen.route)
+                        navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
                     },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
@@ -162,27 +163,34 @@ private fun JunkStorageIndicator(
 
         LottieView(
             animationRes = R.raw.rocket_loop,
-            modifier = Modifier.size(150.dp)
+            modifier = Modifier.size(200.dp)
         )
 
         Column(
             modifier = Modifier
-                .size(112.dp)
+                .size(80.dp)
                 .background(MaterialTheme.colorScheme.background, CircleShape),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
+            Row {
+                Text(
+                    text = junkSize,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.SemiBold,
+                    ),
+                )
+                Text(
+                    text = "GB",
+                    style = MaterialTheme.typography.labelMedium,
+                    modifier = Modifier.align(Alignment.Bottom)
+                )
+            }
             Text(
-                text = junkSize,
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.surface,
-                ),
-            )
-            Text(
-                text = stringResource(R.string.junk_files),
+                text = stringResource(R.string.junkFiles),
                 style = MaterialTheme.typography.labelMedium.copy(
                     color = MaterialTheme.colorScheme.onSurface,
+                    fontSize = 10.sp
                 ),
             )
         }

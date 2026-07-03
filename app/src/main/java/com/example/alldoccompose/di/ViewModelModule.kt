@@ -1,13 +1,14 @@
 package com.example.alldoccompose.di
 
-import com.example.alldoccompose.ui.vm.ApkDataScannerVM
+import com.example.alldoccompose.ui.vm.AppInternalStorageViewModel
 import com.example.alldoccompose.ui.vm.AppsViewModel
-import com.example.alldoccompose.ui.vm.BatteryVM
-import com.example.alldoccompose.ui.vm.InternalAppDataScannerVM
+import com.example.alldoccompose.ui.vm.BatteryViewModel
+import com.example.alldoccompose.ui.vm.JunkResidualFilesViewModel
 import com.example.alldoccompose.ui.vm.LanguageViewModel
-import com.example.alldoccompose.ui.vm.MediaFilesVM
-import com.example.alldoccompose.ui.vm.ResidualScannerVM
+import com.example.alldoccompose.ui.vm.MediaFilesViewModel
 import com.example.alldoccompose.ui.vm.SplashViewModel
+import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
+import com.example.alldoccompose.ui.vm.StorageApkFilesViewModel
 import com.example.alldoccompose.ui.vm.ThemeViewModel
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
 import org.koin.core.module.dsl.viewModel
@@ -21,9 +22,21 @@ val viewModelModule = module {
     viewModel { BatteryVM(getBatteryInfoUseCase = get()) }
     viewModel { MediaFilesVM(getMediaFilesUseCase = get()) }
     viewModel { WhatsAppMediaVM(whatsAppMediaUseCase = get()) }
+    viewModel { BatteryViewModel(getBatteryInfoUseCase = get()) }
+    viewModel { MediaFilesViewModel(getMediaFilesUseCase = get()) }
     viewModel { AppsViewModel(getAppsUseCase = get()) }
-    viewModel { ResidualScannerVM(get()) }
-    viewModel { InternalAppDataScannerVM(get()) }
-    viewModel { ApkDataScannerVM(get()) }
+    viewModel { JunkResidualFilesViewModel(get()) }
+    viewModel { AppInternalStorageViewModel(get()) }
+    viewModel { StorageApkFilesViewModel(get()) }
+    viewModel {
+        JunkCleanerViewModel(
+            storageApkFilesUseCase = get(),
+            junkResidualFilesUseCase = get(),
+            appInternalStorageUseCase = get(),
+            tempFilesUseCase = get(),
+            cacheFilesUseCase = get(),
+            cleanSelectedJunkUseCase = get(),
+        )
+    }
 
 }

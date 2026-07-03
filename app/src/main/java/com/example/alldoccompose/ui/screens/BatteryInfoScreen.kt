@@ -25,11 +25,11 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.theme.AppSecondaryColor
-import com.example.alldoccompose.ui.vm.BatteryVM
+import com.example.alldoccompose.ui.vm.BatteryViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun BatteryInfoScreen(navController: NavHostController, viewModel: BatteryVM = koinViewModel()) {
+fun BatteryInfoScreen(navController: NavHostController, viewModel: BatteryViewModel = koinViewModel()) {
     Column(modifier = Modifier.fillMaxSize()) {
 
 

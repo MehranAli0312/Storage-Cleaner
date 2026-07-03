@@ -1,13 +1,16 @@
 package com.example.alldoccompose.di
 
-import com.example.alldoccompose.domain.usecase.ApkDataScannerUseCase
+import com.example.alldoccompose.domain.usecase.AppInternalStorageUseCase
 import com.example.alldoccompose.domain.usecase.GetAppsUseCase
 import com.example.alldoccompose.domain.usecase.GetBatteryInfoUseCase
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
-import com.example.alldoccompose.domain.usecase.InternalAppDataScannerUseCase
+import com.example.alldoccompose.domain.usecase.CacheFilesUseCase
+import com.example.alldoccompose.domain.usecase.CleanSelectedJunkUseCase
+import com.example.alldoccompose.domain.usecase.JunkResidualFilesUseCase
 import com.example.alldoccompose.domain.usecase.LanguageUseCase
-import com.example.alldoccompose.domain.usecase.ResidualScannerUseCase
 import com.example.alldoccompose.domain.usecase.SplashStatusUseCase
+import com.example.alldoccompose.domain.usecase.StorageApkFilesUseCase
+import com.example.alldoccompose.domain.usecase.TempFilesUseCase
 import com.example.alldoccompose.domain.usecase.ThemeUseCase
 import com.example.alldoccompose.domain.usecase.WhatsAppMediaUseCase
 import org.koin.dsl.module
@@ -20,9 +23,12 @@ val useCaseModule = module {
 
     factory { GetBatteryInfoUseCase(get()) }
 
-    factory { ResidualScannerUseCase(get()) }
-    factory { InternalAppDataScannerUseCase(get()) }
-    factory { ApkDataScannerUseCase(get()) }
+    factory { JunkResidualFilesUseCase(get()) }
+    factory { TempFilesUseCase(get()) }
+    factory { CacheFilesUseCase(get()) }
+    factory { CleanSelectedJunkUseCase(get()) }
+    factory { AppInternalStorageUseCase(get()) }
+    factory { StorageApkFilesUseCase(get()) }
     factory { GetMediaFilesUseCase(get()) }
     factory { WhatsAppMediaUseCase(get()) }
 

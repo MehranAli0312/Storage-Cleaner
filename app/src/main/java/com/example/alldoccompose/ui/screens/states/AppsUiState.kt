@@ -1,9 +1,9 @@
 package com.example.alldoccompose.ui.screens.states
 
-import com.example.alldoccompose.domain.models.PhoneApps
+import com.example.alldoccompose.domain.models.AppInfo
 
 data class AppsUiState(
-    val installedApps: List<PhoneApps> = emptyList(),
-    val systemApps: List<PhoneApps> = emptyList(),
+    val installedApps: List<AppInfo> = emptyList(),
+    val systemApps: List<AppInfo> = emptyList(),
     val isLoading: Boolean = false
 )

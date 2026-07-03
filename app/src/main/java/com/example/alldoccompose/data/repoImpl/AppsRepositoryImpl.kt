@@ -1,18 +1,18 @@
 package com.example.alldoccompose.data.repoImpl
 
-import com.example.alldoccompose.data.local.PhoneAppsScanner
-import com.example.alldoccompose.domain.models.PhoneApps
+import com.example.alldoccompose.data.local.InstalledAppsScanner
+import com.example.alldoccompose.domain.models.AppInfo
 import com.example.alldoccompose.domain.repo.AppsRepository
 
 class AppsRepositoryImpl(
-    private val phoneAppsScanner: PhoneAppsScanner
+    private val installedAppsScanner: InstalledAppsScanner
 ) : AppsRepository {
 
-    override suspend fun getPhoneSystemApps(): List<PhoneApps> {
-        return phoneAppsScanner.getPhoneSystemApps()
+    override suspend fun getUserInstalledApps(): List<AppInfo> {
+        return installedAppsScanner.getUserInstalledApps()
     }
 
-    override suspend fun getInstalledApps(): List<PhoneApps> {
-        return phoneAppsScanner.getInstalledApps()
+    override suspend fun getSystemApps(): List<AppInfo> {
+        return installedAppsScanner.getSystemApps()
     }
 }

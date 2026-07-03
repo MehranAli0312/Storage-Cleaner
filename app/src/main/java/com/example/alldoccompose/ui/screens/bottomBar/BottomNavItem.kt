@@ -13,21 +13,21 @@ sealed class BottomNavItem(
     data object HomeItem : BottomNavItem(
         title = R.string.item_home,
         icon = R.drawable.bottom_home,
-        iconFilled = R.drawable.bottom_home,
+        iconFilled = R.drawable.bottom_home_filled,
         route = NavRoute.HomeScreenRoute.route
     )
 
     data object RecentItem : BottomNavItem(
         title = R.string.item_tool,
         icon = R.drawable.bottom_tool,
-        iconFilled = R.drawable.bottom_tool,
+        iconFilled = R.drawable.bottom_tool_fill,
         route = NavRoute.ToolsScreenRoute.route
     )
 
     data object BookmarkItem : BottomNavItem(
         title = R.string.item_settings,
         icon = R.drawable.bottom_setting,
-        iconFilled = R.drawable.bottom_setting,
+        iconFilled = R.drawable.bottom_setting_fill,
         route = NavRoute.SettingScreenRoute.route
     )
 }

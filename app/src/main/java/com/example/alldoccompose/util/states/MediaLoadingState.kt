@@ -1,7 +1,7 @@
 package com.example.alldoccompose.util.states
 
 import androidx.annotation.Keep
-import com.example.alldoccompose.domain.models.MediaFilesEntity
+import com.example.alldoccompose.domain.models.MediaFile
 
 sealed class MediaLoadingState {
 
@@ -12,11 +12,11 @@ sealed class MediaLoadingState {
     data object Loading : MediaLoadingState()
 
     @Keep
-    data class Success(val mediaFiles: List<MediaFilesEntity>) : MediaLoadingState()
+    data class Success(val mediaFiles: List<MediaFile>) : MediaLoadingState()
 
     @Keep
     data class Complete(
-        val mediaFiles: List<MediaFilesEntity>,
+        val mediaFiles: List<MediaFile>,
         val isEmpty: Boolean = mediaFiles.isEmpty()
     ) : MediaLoadingState()
 

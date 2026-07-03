@@ -1,0 +1,23 @@
+package com.example.alldoccompose.ui.common.junk
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
+import com.example.alldoccompose.util.formatStorageSize
+
+@Composable
+fun JunkSizeText(
+    sizeBytes: Long,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = sizeBytes.formatStorageSize(),
+        style = MaterialTheme.typography.labelMedium.copy(
+            color = MaterialTheme.colorScheme.onSurface,
+            fontSize = 14.sp,
+        ),
+        modifier = modifier,
+    )
+}
