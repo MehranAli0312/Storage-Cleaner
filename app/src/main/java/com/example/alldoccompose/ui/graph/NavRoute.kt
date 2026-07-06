@@ -14,6 +14,7 @@ private object Routes {
     const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
     const val WA_CLEANER_SCREEN = "WA_CLEANER_SCREEN"
+    const val WA_SEE_ALL_SCREEN = "WA_SEE_ALL_SCREEN/{mediaType}"
     const val AI_CLEANER_SCREEN = "AI_CLEANER_SCREEN"
     const val FILE_CLEANER_SCREEN = "FILE_CLEANER_SCREEN"
     const val APP_CLEANER_SCREEN = "APP_CLEANER_SCREEN"
@@ -35,6 +36,9 @@ sealed class NavRoute(val route: String) {
     data object BatteryInfoScreenRoute : NavRoute(Routes.BATTERY_INFO_SCREEN)
     data object JunkCleanerScreenRoute : NavRoute(Routes.JUNK_CLEANER_SCREEN)
     data object WACleanerScreenRoute : NavRoute(Routes.WA_CLEANER_SCREEN)
+    data object WASeeAllScreenRoute : NavRoute(Routes.WA_SEE_ALL_SCREEN) {
+        fun createRoute(mediaType: String) = "WA_SEE_ALL_SCREEN/$mediaType"
+    }
     data object AiCleanerScreenRoute : NavRoute(Routes.AI_CLEANER_SCREEN)
     data object FileCleanerScreenRoute : NavRoute(Routes.FILE_CLEANER_SCREEN)
     data object AppCleanerScreenRoute : NavRoute(Routes.APP_CLEANER_SCREEN)

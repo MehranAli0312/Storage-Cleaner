@@ -21,7 +21,7 @@ val featureCardList = listOf(
     FeatureCardModel(
         icon = R.drawable.wa_cleaner_feature,
         title = R.string.wa_cleaner,
-        route = NavRoute.JunkCleanerScreenRoute.route
+        route = NavRoute.WACleanerScreenRoute.route
     ),
     FeatureCardModel(icon = R.drawable.file_cleaner_feature, title = R.string.file_cleaner),
     FeatureCardModel(icon = R.drawable.app_cleaner_feature, title = R.string.app_cleaner),

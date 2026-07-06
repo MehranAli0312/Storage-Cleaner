@@ -30,4 +30,27 @@
     <string name="installed_apk">Installed</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="cleaning_in_progress">Cleaning…</string>
+    <string name="audio">Audios</string>
+    <string name="video">Videos</string>
+
+    <!-- WA Cleaner -->
+    <string name="back">Back</string>
+    <string name="images">Images</string>
+    <string name="files">Files</string>
+    <string name="wa_memory_used">WhatsApp Memory Used</string>
+    <string name="remaining_memory">Remaining Memory</string>
+    <string name="of_storage">of %1$s</string>
+    <string name="size_label">Size %1$s</string>
+    <string name="scanning">Scanning…</string>
+    <string name="see_all">See All</string>
+    <string name="no_wa_media_found">No %1$s found in WhatsApp</string>
+    <string name="less_than_one_percent">&lt; 1%</string>
+    <string name="percent_label">%1$d%%</string>
+    <string name="received">Received</string>
+    <string name="sent">Sent</string>
+    <string name="select_all">Select All</string>
+    <string name="n_selected">%1$d Selected</string>
+    <string name="delete_button">Delete (%1$s)</string>
+    <string name="clear_selection">Clear selection</string>
+    <string name="close">Close</string>
 </resources>

@@ -6,7 +6,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
+import androidx.navigation.navArgument
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
 import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
@@ -14,6 +16,8 @@ import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
 import com.example.alldoccompose.ui.screens.ToolsScreen
 import com.example.alldoccompose.ui.screens.WACleanerScreen
+import com.example.alldoccompose.ui.screens.WASeeAllScreen
+import com.example.alldoccompose.util.WhatsAppMediaType
 
 @Composable
 fun DashboardNavGraph(
@@ -34,6 +38,7 @@ fun DashboardNavGraph(
 
         addJunkCleanerScreen(navController, this)
         addWACleanerScreen(navController, this)
+        addWASeeAllScreen(navController, this)
 
         addBatteryInfoScreen(navController, this)
 
@@ -119,6 +124,19 @@ private fun addWACleanerScreen(
         route = NavRoute.WACleanerScreenRoute.route
     ) {
         WACleanerScreen(navController)
+    }
+}
+
+private fun addWASeeAllScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.WASeeAllScreenRoute.route,
+        arguments = listOf(navArgument("mediaType") { type = NavType.StringType }),
+    ) { backStackEntry ->
+        val mediaType = backStackEntry.arguments?.getString("mediaType")
+            ?: WhatsAppMediaType.IMAGE.name
+        WASeeAllScreen(navController = navController, mediaTypeArg = mediaType)
     }
 }
 

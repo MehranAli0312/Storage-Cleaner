@@ -106,17 +106,21 @@ fun isEligibleWhatsAppFile(
     return matchesWhatsAppMediaType(file, mediaType)
 }
 
+val ALLOWED_DOCUMENT_EXTENSIONS = setOf(
+    "pdf",
+    "doc", "docx",
+    "xls", "xlsx",
+    "ppt", "pptx",
+    "txt",
+)
+
 fun matchesWhatsAppMediaType(file: File, mediaType: WhatsAppMediaType): Boolean {
     val mime = resolveMimeType(file)
     return when (mediaType) {
         WhatsAppMediaType.IMAGE -> mime?.startsWith("image/") == true
         WhatsAppMediaType.AUDIO -> mime?.startsWith("audio/") == true
         WhatsAppMediaType.VIDEO -> mime?.startsWith("video/") == true
-        WhatsAppMediaType.DOCUMENT -> mime == null || (
-            !mime.startsWith("image/") &&
-                !mime.startsWith("audio/") &&
-                !mime.startsWith("video/")
-            )
+        WhatsAppMediaType.DOCUMENT -> file.extension.lowercase() in ALLOWED_DOCUMENT_EXTENSIONS
     }
 }
 

@@ -79,6 +79,10 @@ dependencies {
     implementation(libs.shimmer.compose)
     implementation(libs.androidx.lottie)
 
+    // # Coil image loading
+    implementation(libs.coil.compose)
+    implementation(libs.coil.video)
+
     //  # Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.crashlytics)

@@ -89,6 +89,7 @@ okhttp-interceptor = { group = "com.squareup.okhttp3", name = "logging-intercept
 
 # Coil Load Image
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+coil-video = { group = "io.coil-kt", name = "coil-video", version.ref = "coil" }
 
 # Shimmer
 shimmer-compose = { group = "com.valentinilk.shimmer", name = "compose-shimmer", version.ref = "shimmer" }

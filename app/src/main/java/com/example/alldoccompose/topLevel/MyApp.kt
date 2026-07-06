@@ -1,6 +1,9 @@
 package com.example.alldoccompose.topLevel
 
 import android.app.Application
+import coil.Coil
+import coil.ImageLoader
+import coil.decode.VideoFrameDecoder
 import com.example.alldoccompose.di.localModule
 import com.example.alldoccompose.di.remoteModule
 import com.example.alldoccompose.di.repositoryModule
@@ -27,9 +30,18 @@ class MyApp : Application() {
 
         try {
 
+            // Register VideoFrameDecoder so Coil can extract thumbnails from video URIs
+            Coil.setImageLoader(
+                ImageLoader.Builder(this)
+                    .components {
+                        add(VideoFrameDecoder.Factory())
+                    }
+                    .crossfade(true)
+                    .build()
+            )
+
             // Initialize Koin for dependency injection
             startKoin {
-                // Specify the modules to be used by Koin
                 androidContext(this@MyApp)
                 modules(localModule, remoteModule, repositoryModule, useCaseModule, viewModelModule)
             }
