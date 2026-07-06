@@ -19,8 +19,6 @@ val viewModelModule = module {
     single { LanguageViewModel(get()) }
     single { ThemeViewModel(get()) }
 
-    viewModel { BatteryVM(getBatteryInfoUseCase = get()) }
-    viewModel { MediaFilesVM(getMediaFilesUseCase = get()) }
     viewModel { WhatsAppMediaVM(whatsAppMediaUseCase = get()) }
     viewModel { BatteryViewModel(getBatteryInfoUseCase = get()) }
     viewModel { MediaFilesViewModel(getMediaFilesUseCase = get()) }
