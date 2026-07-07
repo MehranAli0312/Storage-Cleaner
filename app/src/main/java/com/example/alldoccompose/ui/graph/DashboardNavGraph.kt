@@ -10,7 +10,12 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
+import com.example.alldoccompose.ui.screens.AiApkSeeAllScreen
+import com.example.alldoccompose.ui.screens.AiCleanerScreen
+import com.example.alldoccompose.ui.screens.AiLargeFilesSeeAllScreen
+import com.example.alldoccompose.ui.screens.AiMediaSeeAllScreen
 import com.example.alldoccompose.ui.screens.BatteryInfoScreen
+import com.example.alldoccompose.ui.screens.FileCleanerScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
@@ -43,6 +48,13 @@ fun DashboardNavGraph(
         addWASeeAllScreen(navController, this)
         addWAAudioSeeAllScreen(navController, this)
         addWADocSeeAllScreen(navController, this)
+
+        addAiCleanerScreen(navController, this)
+        addAiMediaSeeAllScreen(navController, this)
+        addAiApkSeeAllScreen(navController, this)
+        addAiLargeFilesSeeAllScreen(navController, this)
+
+        addFileCleanerScreen(navController, this)
 
         addBatteryInfoScreen(navController, this)
 
@@ -164,6 +176,58 @@ private fun addWADocSeeAllScreen(
     }
 }
 
+private fun addAiCleanerScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AiCleanerScreenRoute.route
+    ) {
+        AiCleanerScreen(navController = navController)
+    }
+}
+
+private fun addAiMediaSeeAllScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AiMediaSeeAllScreenRoute.route,
+        arguments = listOf(navArgument("mediaType") { type = NavType.StringType }),
+    ) { backStackEntry ->
+        val mediaType = backStackEntry.arguments?.getString("mediaType") ?: "IMAGE"
+        AiMediaSeeAllScreen(navController = navController, mediaTypeArg = mediaType)
+    }
+}
+
+private fun addAiApkSeeAllScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AiApkSeeAllScreenRoute.route,
+    ) {
+        AiApkSeeAllScreen(navController = navController)
+    }
+}
+
+private fun addAiLargeFilesSeeAllScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AiLargeFilesSeeAllScreenRoute.route,
+    ) {
+        AiLargeFilesSeeAllScreen(navController = navController)
+    }
+}
+
+
+private fun addFileCleanerScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.FileCleanerScreenRoute.route,
+    ) {
+        FileCleanerScreen(navController = navController)
+    }
+}
 
 val bottomBarRoutes =
     setOf(

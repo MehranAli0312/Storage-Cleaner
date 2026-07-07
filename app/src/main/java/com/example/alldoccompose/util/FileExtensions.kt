@@ -169,3 +169,80 @@ private fun sniffMimeType(file: File): String? {
         null
     }
 }
+
+enum class DocumentType {
+    PDF, WORD, EXCEL, POWERPOINT, TEXT, HTML
+}
+
+fun getDocumentExtensions() = listOf(
+    ".pdf",
+    ".doc",
+    ".docx",
+    ".xls",
+    ".xlsx",
+    ".ppt",
+    ".pptx",
+    ".txt",
+    ".xml",
+    ".html",
+    ".htm",
+    ".xhtml"
+)
+
+fun resolveDocumentType(fileName: String, mimeType: String?): DocumentType? {
+    mimeType?.mimeTypeToDocumentType()?.let { return it }
+    return fileName.extensionToDocumentType()
+}
+
+fun String.mimeTypeToDocumentType(): DocumentType? = when {
+    contains("pdf") -> DocumentType.PDF
+    contains("msword") || contains("wordprocessingml") -> DocumentType.WORD
+    contains("ms-excel") || contains("spreadsheetml") -> DocumentType.EXCEL
+    contains("ms-powerpoint") || contains("presentationml") -> DocumentType.POWERPOINT
+    contains("text/plain") || contains("text/xml") || contains("application/xml") -> DocumentType.TEXT
+    contains("html") || contains("xhtml") /*|| contains("multipart/x-mixed-replace")*/ -> DocumentType.HTML
+    else -> null
+}
+fun String.extensionToDocumentType(): DocumentType? {
+    val ext = substringAfterLast('.', "").lowercase()
+    if (ext.isEmpty()) return null
+    return when (ext) {
+        "pdf" -> DocumentType.PDF
+        "doc", "docx" -> DocumentType.WORD
+        "xls", "xlsx" -> DocumentType.EXCEL
+        "ppt", "pptx" -> DocumentType.POWERPOINT
+        "txt", "xml" -> DocumentType.TEXT
+        "html", "htm", "xhtml" -> DocumentType.HTML
+        else -> null
+    }
+}
+
+fun getDocumentMimeTypes() = arrayOf(
+    // PDF
+    "application/pdf",
+
+    // Word
+    "application/msword",
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+
+    // Excel
+    "application/vnd.ms-excel",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+
+    // PowerPoint
+    "application/vnd.ms-powerpoint",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+
+    // Text & XML
+    "text/plain",
+    "text/xml",
+    "application/xml",
+
+    // HTML
+    "text/html",
+    "application/xhtml+xml",
+    "application/html",
+//    "multipart/x-mixed-replace"
+)
+
+

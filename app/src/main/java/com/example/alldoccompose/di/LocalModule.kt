@@ -1,5 +1,6 @@
 package com.example.alldoccompose.di
 
+import com.example.alldoccompose.data.local.AllDocumentsSource
 import com.example.alldoccompose.data.local.AppInternalStorageScanner
 import com.example.alldoccompose.data.local.AppDataStore
 import com.example.alldoccompose.data.local.CacheFilesScanner
@@ -7,6 +8,7 @@ import com.example.alldoccompose.data.local.CleanJunkFilesDeleter
 import com.example.alldoccompose.data.local.ImageDataSource
 import com.example.alldoccompose.data.local.InstalledAppsScanner
 import com.example.alldoccompose.data.local.JunkResidualFilesScanner
+import com.example.alldoccompose.data.local.LargeFilesDataSource
 import com.example.alldoccompose.data.local.StorageApkFilesScanner
 import com.example.alldoccompose.data.local.TempFilesScanner
 import com.example.alldoccompose.data.local.VideoDataSource
@@ -19,6 +21,7 @@ import org.koin.dsl.module
 
 val localModule = module {
     single { androidContext().contentResolver }
+    single { AllDocumentsSource() }
 
     single { AppDataStore(get()) }
 
@@ -32,9 +35,7 @@ val localModule = module {
     single { InstalledAppsScanner(get()) }
     single { ImageDataSource() }
     single { VideoDataSource() }
-
-    single { ImageDataSource() }
-    single { VideoDataSource() }
+    single { LargeFilesDataSource() }
 
     single<WhatsAppMediaDataSource> { WhatsAppMediaDataSourceImpl(get()) }
 

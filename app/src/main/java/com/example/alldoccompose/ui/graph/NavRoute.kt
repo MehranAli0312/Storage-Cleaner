@@ -18,6 +18,9 @@ private object Routes {
     const val WA_AUDIO_SEE_ALL_SCREEN = "WA_AUDIO_SEE_ALL_SCREEN"
     const val WA_DOC_SEE_ALL_SCREEN = "WA_DOC_SEE_ALL_SCREEN"
     const val AI_CLEANER_SCREEN = "AI_CLEANER_SCREEN"
+    const val AI_MEDIA_SEE_ALL_SCREEN = "AI_MEDIA_SEE_ALL_SCREEN/{mediaType}"
+    const val AI_APK_SEE_ALL_SCREEN = "AI_APK_SEE_ALL_SCREEN"
+    const val AI_LARGE_FILES_SEE_ALL_SCREEN = "AI_LARGE_FILES_SEE_ALL_SCREEN"
     const val FILE_CLEANER_SCREEN = "FILE_CLEANER_SCREEN"
     const val APP_CLEANER_SCREEN = "APP_CLEANER_SCREEN"
 
@@ -44,6 +47,11 @@ sealed class NavRoute(val route: String) {
     data object WAAudioSeeAllScreenRoute : NavRoute(Routes.WA_AUDIO_SEE_ALL_SCREEN)
     data object WADocSeeAllScreenRoute : NavRoute(Routes.WA_DOC_SEE_ALL_SCREEN)
     data object AiCleanerScreenRoute : NavRoute(Routes.AI_CLEANER_SCREEN)
+    data object AiMediaSeeAllScreenRoute : NavRoute(Routes.AI_MEDIA_SEE_ALL_SCREEN) {
+        fun createRoute(mediaType: String) = "AI_MEDIA_SEE_ALL_SCREEN/$mediaType"
+    }
+    data object AiApkSeeAllScreenRoute : NavRoute(Routes.AI_APK_SEE_ALL_SCREEN)
+    data object AiLargeFilesSeeAllScreenRoute : NavRoute(Routes.AI_LARGE_FILES_SEE_ALL_SCREEN)
     data object FileCleanerScreenRoute : NavRoute(Routes.FILE_CLEANER_SCREEN)
     data object AppCleanerScreenRoute : NavRoute(Routes.APP_CLEANER_SCREEN)
 

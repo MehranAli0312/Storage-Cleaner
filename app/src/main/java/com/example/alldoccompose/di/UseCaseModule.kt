@@ -1,5 +1,6 @@
 package com.example.alldoccompose.di
 
+import com.example.alldoccompose.domain.usecase.AllDocumentsUseCase
 import com.example.alldoccompose.domain.usecase.AppInternalStorageUseCase
 import com.example.alldoccompose.domain.usecase.GetAppsUseCase
 import com.example.alldoccompose.domain.usecase.GetBatteryInfoUseCase
@@ -7,6 +8,7 @@ import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.CacheFilesUseCase
 import com.example.alldoccompose.domain.usecase.CleanSelectedJunkUseCase
 import com.example.alldoccompose.domain.usecase.JunkResidualFilesUseCase
+import com.example.alldoccompose.domain.usecase.LargeFilesUseCase
 import com.example.alldoccompose.domain.usecase.LanguageUseCase
 import com.example.alldoccompose.domain.usecase.SplashStatusUseCase
 import com.example.alldoccompose.domain.usecase.StorageApkFilesUseCase
@@ -17,6 +19,7 @@ import org.koin.dsl.module
 
 
 val useCaseModule = module {
+    factory { AllDocumentsUseCase(get()) }
     factory { SplashStatusUseCase(get()) }
     factory { LanguageUseCase(get()) }
     factory { ThemeUseCase(get()) }
@@ -30,6 +33,7 @@ val useCaseModule = module {
     factory { AppInternalStorageUseCase(get()) }
     factory { StorageApkFilesUseCase(get()) }
     factory { GetMediaFilesUseCase(get()) }
+    factory { LargeFilesUseCase(get()) }
     factory { WhatsAppMediaUseCase(get()) }
 
     factory { GetAppsUseCase(repository = get()) }

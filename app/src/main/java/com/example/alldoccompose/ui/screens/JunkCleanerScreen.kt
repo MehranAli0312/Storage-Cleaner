@@ -68,11 +68,11 @@ fun JunkCleanerScreen(
                 Icon(
                     painter = painterResource(id = R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = Color.White,
                     modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },
-            menuItems = { },
+            menuItems = {},
         )
 
         Column(

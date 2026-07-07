@@ -1,17 +1,20 @@
 package com.example.alldoccompose.di
 
+import com.example.alldoccompose.data.repoImpl.AllDocumentRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.AppInternalStorageRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.AppsRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.BatteryRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.CacheFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.CleanJunkFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkResidualFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.LargeFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LanguageRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.MediaFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.SplashStatusRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.StorageApkFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.TempFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.ThemeRepositoryImpl
+import com.example.alldoccompose.domain.repo.AllDocumentRepository
 import com.example.alldoccompose.domain.repo.CacheFilesRepository
 import com.example.alldoccompose.domain.repo.CleanJunkFilesRepository
 import com.example.alldoccompose.domain.repo.AppInternalStorageRepository
@@ -19,6 +22,7 @@ import com.example.alldoccompose.domain.repo.AppsRepository
 import com.example.alldoccompose.data.repoImpl.WhatsAppMediaRepositoryImpl
 import com.example.alldoccompose.domain.repo.BatteryRepository
 import com.example.alldoccompose.domain.repo.JunkResidualFilesRepository
+import com.example.alldoccompose.domain.repo.LargeFilesRepository
 import com.example.alldoccompose.domain.repo.LanguageRepository
 import com.example.alldoccompose.domain.repo.MediaFilesRepository
 import com.example.alldoccompose.domain.repo.SplashStatusRepository
@@ -30,6 +34,8 @@ import org.koin.dsl.module
 
 
 val repositoryModule = module {
+
+    single<AllDocumentRepository> { AllDocumentRepositoryImpl(get()) }
 
     single<SplashStatusRepository> { SplashStatusRepositoryImpl(get()) }
 
@@ -56,5 +62,7 @@ val repositoryModule = module {
     single<AppsRepository> { AppsRepositoryImpl(get()) }
 
     single<WhatsAppMediaRepository> { WhatsAppMediaRepositoryImpl(get()) }
+
+    single<LargeFilesRepository> { LargeFilesRepositoryImpl(get(), get()) }
 }
 

@@ -16,14 +16,18 @@ val featureCardList = listOf(
     FeatureCardModel(
         icon = R.drawable.ai_cleaner_feature,
         title = R.string.ai_cleaner,
-        route = NavRoute.JunkCleanerScreenRoute.route
+        route = NavRoute.AiCleanerScreenRoute.route
     ),
     FeatureCardModel(
         icon = R.drawable.wa_cleaner_feature,
         title = R.string.wa_cleaner,
         route = NavRoute.WACleanerScreenRoute.route
     ),
-    FeatureCardModel(icon = R.drawable.file_cleaner_feature, title = R.string.file_cleaner),
+    FeatureCardModel(
+        icon = R.drawable.file_cleaner_feature,
+        title = R.string.file_cleaner,
+        route = NavRoute.FileCleanerScreenRoute.route
+    ),
     FeatureCardModel(icon = R.drawable.app_cleaner_feature, title = R.string.app_cleaner),
 )
 

@@ -1,5 +1,7 @@
 package com.example.alldoccompose.di
 
+import com.example.alldoccompose.ui.vm.AllDocumentViewModel
+import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.ui.vm.AppInternalStorageViewModel
 import com.example.alldoccompose.ui.vm.AppsViewModel
 import com.example.alldoccompose.ui.vm.BatteryViewModel
@@ -15,6 +17,7 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val viewModelModule = module {
+    viewModel { AllDocumentViewModel(getAllDocumentsUseCase = get()) }
     viewModel { SplashViewModel(get()) }
     single { LanguageViewModel(get()) }
     single { ThemeViewModel(get()) }
@@ -26,6 +29,13 @@ val viewModelModule = module {
     viewModel { JunkResidualFilesViewModel(get()) }
     viewModel { AppInternalStorageViewModel(get()) }
     viewModel { StorageApkFilesViewModel(get()) }
+    viewModel {
+        AiCleanerViewModel(
+            getMediaFilesUseCase = get(),
+            storageApkFilesUseCase = get(),
+            largeFilesUseCase = get(),
+        )
+    }
     viewModel {
         JunkCleanerViewModel(
             storageApkFilesUseCase = get(),
