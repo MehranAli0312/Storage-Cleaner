@@ -41,7 +41,7 @@ fun AppBar(
         navigationIcon = {
             if (navItem != null) {
                 Row {
-                    Spacer(modifier = Modifier.width(12.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
                     navItem()
                 }
             }

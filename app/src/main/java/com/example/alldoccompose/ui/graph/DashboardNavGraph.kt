@@ -15,7 +15,9 @@ import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
 import com.example.alldoccompose.ui.screens.ToolsScreen
+import com.example.alldoccompose.ui.screens.WAAudioSeeAllScreen
 import com.example.alldoccompose.ui.screens.WACleanerScreen
+import com.example.alldoccompose.ui.screens.WADocSeeAllScreen
 import com.example.alldoccompose.ui.screens.WASeeAllScreen
 import com.example.alldoccompose.util.WhatsAppMediaType
 
@@ -39,6 +41,8 @@ fun DashboardNavGraph(
         addJunkCleanerScreen(navController, this)
         addWACleanerScreen(navController, this)
         addWASeeAllScreen(navController, this)
+        addWAAudioSeeAllScreen(navController, this)
+        addWADocSeeAllScreen(navController, this)
 
         addBatteryInfoScreen(navController, this)
 
@@ -137,6 +141,26 @@ private fun addWASeeAllScreen(
         val mediaType = backStackEntry.arguments?.getString("mediaType")
             ?: WhatsAppMediaType.IMAGE.name
         WASeeAllScreen(navController = navController, mediaTypeArg = mediaType)
+    }
+}
+
+private fun addWAAudioSeeAllScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.WAAudioSeeAllScreenRoute.route,
+    ) {
+        WAAudioSeeAllScreen(navController = navController)
+    }
+}
+
+private fun addWADocSeeAllScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.WADocSeeAllScreenRoute.route,
+    ) {
+        WADocSeeAllScreen(navController = navController)
     }
 }
 

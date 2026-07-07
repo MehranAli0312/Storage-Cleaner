@@ -1,6 +1,5 @@
 package com.example.alldoccompose.ui.screens
 
-import android.net.Uri
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -12,11 +11,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -43,6 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -50,6 +48,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
@@ -167,8 +166,14 @@ fun WASeeAllScreen(
                     Text(
                         text = stringResource(R.string.select_all),
                         style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(end = 5.dp),
                     )
                     Checkbox(
+                        checkmarkStroke = Stroke(5f),
+                        outlineStroke = Stroke(5f),
+                        modifier = Modifier
+                            .size(20.dp)
+                            .padding(start = 5.dp),
                         checked = allSelected,
                         onCheckedChange = {
                             if (allSelected) selectedPaths.removeAll(currentItems.map { it.path }
@@ -188,7 +193,7 @@ fun WASeeAllScreen(
         SecondaryTabRow(
             selectedTabIndex = selectedTab,
             containerColor = MaterialTheme.colorScheme.background,
-            contentColor = MaterialTheme.colorScheme.primary,
+            divider = {},
             indicator = {
                 TabRowDefaults.SecondaryIndicator(
                     modifier = Modifier.tabIndicatorOffset(selectedTab, matchContentSize = true),
@@ -198,9 +203,11 @@ fun WASeeAllScreen(
             Tab(
                 selected = selectedTab == 0,
                 onClick = { selectedTab = 0; selectedPaths.clear() },
+                selectedContentColor = MaterialTheme.colorScheme.primary,
+                unselectedContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
                 text = {
                     Text(
-                        text = "  ${stringResource(R.string.received)}  ",
+                        text = stringResource(R.string.received),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontWeight = if (selectedTab == 0) FontWeight.SemiBold else FontWeight.Normal,
                         ),
@@ -210,6 +217,8 @@ fun WASeeAllScreen(
             Tab(
                 selected = selectedTab == 1,
                 onClick = { selectedTab = 1; selectedPaths.clear() },
+                selectedContentColor = MaterialTheme.colorScheme.primary,
+                unselectedContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
                 text = {
                     Text(
                         text = stringResource(R.string.sent),
@@ -272,9 +281,9 @@ private fun MediaGrid(
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(16.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp),
     ) {
         items(items = items, key = { it.path }) { entity ->
             MediaGridItem(
@@ -319,7 +328,7 @@ private fun MediaGridItem(
 
                 WhatsAppMediaType.VIDEO -> {
                     val videoModel = entity.thumbnailPath
-                        ?.let { if (it.startsWith("content://")) Uri.parse(it) else File(it) }
+                        ?.let { if (it.startsWith("content://")) it.toUri() else File(it) }
                         ?: File(entity.path)
 
                     AsyncImage(
@@ -359,6 +368,8 @@ private fun MediaGridItem(
                 checked = isSelected,
                 onCheckedChange = { onToggle() },
                 modifier = Modifier.size(20.dp),
+                checkmarkStroke = Stroke(5f),
+                outlineStroke = Stroke(5f),
                 colors = CheckboxDefaults.colors(
                     checkmarkColor = Color.White,
                     checkedColor = MaterialTheme.colorScheme.primary,

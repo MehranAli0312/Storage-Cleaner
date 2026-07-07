@@ -1,6 +1,5 @@
 package com.example.alldoccompose.ui.screens
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,6 +39,7 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.LottieView
+import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.common.junk.CleanableListItem
 import com.example.alldoccompose.ui.common.junk.JunkCategoryHeaderRow
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
@@ -64,9 +65,11 @@ fun JunkCleanerScreen(
             mContainerColor = MaterialTheme.colorScheme.primary,
             mTitleColor = Color.White,
             navItem = {
-                Image(
+                Icon(
                     painter = painterResource(id = R.drawable.ic_back),
-                    contentDescription = "",
+                    contentDescription = stringResource(R.string.back),
+                    tint = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },
             menuItems = { },
@@ -100,7 +103,7 @@ fun JunkCleanerScreen(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
-                            .padding(horizontal = 14.dp)
+                            .padding(horizontal = 10.dp)
                             .padding(top = 14.dp),
                     ) {
                         item(key = "info_banner") {
@@ -240,11 +243,9 @@ private fun JunkStorageIndicator(
 @Composable
 fun AddSpacer() {
     Spacer(Modifier.height(10.dp))
-    Spacer(
-        Modifier
-            .height(0.5.dp)
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.secondary),
+    HorizontalDivider(
+        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+        thickness = 0.5.dp,
     )
     Spacer(Modifier.height(10.dp))
 }

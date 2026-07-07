@@ -130,7 +130,7 @@ fun WACleanerScreen(
             StorageIndicatorCard(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = 10.dp)
                     .padding(top = 8.dp, bottom = 12.dp),
                 waPercent = waPercent,
                 waUsedBytes = totalWaSizeBytes,
@@ -175,7 +175,9 @@ fun WACleanerScreen(
                             title = stringResource(R.string.audio),
                             items = audioItems,
                             isLoading = audiosState.isLoading(),
-                            onSeeAll = {},
+                            onSeeAll = {
+                                navController.navigate(NavRoute.WAAudioSeeAllScreenRoute.route)
+                            },
                         )
                     }
                     item { MediaSectionDivider() }
@@ -184,7 +186,9 @@ fun WACleanerScreen(
                             title = stringResource(R.string.files),
                             items = documentItems,
                             isLoading = documentsState.isLoading(),
-                            onSeeAll = {},
+                            onSeeAll = {
+                                navController.navigate(NavRoute.WADocSeeAllScreenRoute.route)
+                            },
                         )
                     }
             }
@@ -313,7 +317,7 @@ private fun MediaSection(
 ) {
     val totalSize = remember(items) { items.sumOf { it.sizeInBytes }.formatStorageSize() }
 
-    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) {
+    Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
