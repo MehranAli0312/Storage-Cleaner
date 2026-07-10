@@ -52,7 +52,7 @@ class AllDocumentsSource {
             mimeSelection
         }
 
-        val sortOrder = "${MediaStore.Files.FileColumns.DATE_MODIFIED} DESC"
+        val sortOrder = "${MediaStore.Files.FileColumns.SIZE} DESC"
         val processedPaths = mutableSetOf<String>()
         var foundAny = false
 
@@ -63,7 +63,7 @@ class AllDocumentsSource {
             documentMimeTypes,
             sortOrder
         )?.use { cursor ->
-            foundAny = this.emitDocumentsFromCursor(cursor, processedPaths) || foundAny
+            foundAny = this.emitDocumentsFromCursor(cursor, processedPaths) || false
         }
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {

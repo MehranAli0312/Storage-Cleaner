@@ -57,6 +57,46 @@
     <string name="select_all">Select All</string>
     <string name="n_selected">%1$d Selected</string>
     <string name="delete_button">Delete (%1$s)</string>
+    <string name="uninstall_button">Uninstall</string>
     <string name="clear_selection">Clear selection</string>
     <string name="close">Close</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_remove_ads">Remove ADS</string>
+    <string name="settings_remove_ads_desc">Enjoy seamless experience</string>
+    <string name="settings_general">General</string>
+    <string name="settings_add_widgets">Add Widgets</string>
+    <string name="settings_add_widgets_desc">Make your experience better with widget.</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_value">English</string>
+    <string name="settings_more">More</string>
+    <string name="settings_app_version">App Version</string>
+    <string name="settings_app_version_value">2.3.5</string>
+    <string name="settings_rate_us">Rate Us</string>
+    <string name="settings_rate_us_desc">Your feedback and rating matters</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_privacy_policy_desc">Read the terms and conditions of app</string>
+    <string name="settings_share_app">Share App</string>
+    <string name="settings_share_app_desc">Share App with your friends</string>
+    <string name="settings_exit">Exit</string>
+    <string name="settings_exit_desc">Tap to exit</string>
+
+    <!-- Remove Duplicate Screen -->
+    <string name="dup_photos">Duplicate Photos</string>
+    <string name="dup_photos_desc">Clean duplicate photos from your device</string>
+    <string name="dup_videos">Duplicate Videos</string>
+    <string name="dup_videos_desc">Clean duplicate videos from your device</string>
+    <string name="dup_audios">Duplicate Audios</string>
+    <string name="dup_audios_desc">Clean duplicate audios from your device</string>
+    <string name="dup_files">Duplicate Files</string>
+    <string name="dup_files_desc">Clean duplicate files from your device</string>
+
+    <!-- Tools Screen -->
+    <string name="tool_remove_duplicate">Remove Duplicate</string>
+    <string name="tool_battery_manager">Battery Manager</string>
+    <string name="tool_internet_speed">Internet Speed Test</string>
+    <string name="tool_photo_compressor">Photo Compressor</string>
+    <string name="tool_duplicate_contact">Duplicate Contact</string>
+    <string name="tool_calendar_cleaner">Calendar Cleaner</string>
+    
 </resources>

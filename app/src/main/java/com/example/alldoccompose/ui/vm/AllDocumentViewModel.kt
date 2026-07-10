@@ -10,6 +10,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.alldoccompose.domain.models.AllDocumentEntity
 import com.example.alldoccompose.domain.usecase.AllDocumentsUseCase
+import com.example.alldoccompose.util.DeleteResult
+import com.example.alldoccompose.util.FileDeleter
 import com.example.alldoccompose.util.refreshMediaStore
 import com.example.alldoccompose.util.states.AllDocumentsExtractionState
 import kotlinx.coroutines.Dispatchers
@@ -66,6 +68,32 @@ class AllDocumentViewModel(
                 getAllDocuments(myContext)
                 callback.invoke()
             }
+        }
+    }
+
+    /**
+     * Deletes the given file paths (single item or bulk list) from document storage.
+     * Removes successfully deleted entries from the in-memory cache and re-emits the updated state.
+     * [onResult] is called on the main thread after deletion completes.
+     */
+    fun deleteFiles(
+        paths: List<String>,
+        onResult: (DeleteResult) -> Unit = {},
+    ) {
+        viewModelScope.launch {
+            val result = FileDeleter.deleteFiles(paths)
+            val deletedSet = result.deletedPaths.toHashSet()
+
+            if (deletedSet.isNotEmpty()) {
+                allDocumentsCache.removeAll { it.path in deletedSet }
+                val snapshot = allDocumentsCache.toList()
+                _documentsState.value = AllDocumentsExtractionState.Complete(
+                    documents = snapshot,
+                    isEmpty = snapshot.isEmpty(),
+                )
+            }
+
+            onResult(result)
         }
     }
 

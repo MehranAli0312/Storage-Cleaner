@@ -14,6 +14,8 @@ import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.LargeFilesUseCase
 import com.example.alldoccompose.domain.usecase.StorageApkFilesUseCase
+import com.example.alldoccompose.util.DeleteResult
+import com.example.alldoccompose.util.FileDeleter
 import com.example.alldoccompose.util.states.LargeFilesLoadingState
 import com.example.alldoccompose.util.states.MediaLoadingState
 import kotlinx.coroutines.Dispatchers
@@ -161,6 +163,34 @@ class AiCleanerViewModel(
                         }
                     }
                 }
+        }
+    }
+
+    /**
+     * Deletes the given file paths (single item or bulk list).
+     * Removes successfully deleted entries from all in-memory caches and re-emits updated states.
+     * [onResult] is called on the main thread after deletion completes.
+     */
+    fun deleteFiles(
+        paths: List<String>,
+        onResult: (DeleteResult) -> Unit = {},
+    ) {
+        viewModelScope.launch {
+            val result = FileDeleter.deleteFiles(paths)
+            val deletedSet = result.deletedPaths.toHashSet()
+
+            allImagesCache.removeAll { it.path in deletedSet }
+            allVideosCache.removeAll { it.path in deletedSet }
+            allLargeFilesCache.removeAll { it.path in deletedSet }
+            _apkFiles.value = _apkFiles.value.filter { it.path !in deletedSet }
+
+            if (deletedSet.isNotEmpty()) {
+                _imagesState.value = MediaLoadingState.Complete(allImagesCache.toList())
+                _videosState.value = MediaLoadingState.Complete(allVideosCache.toList())
+                _largeFilesState.value = LargeFilesLoadingState.Complete(allLargeFilesCache.toList())
+            }
+
+            onResult(result)
         }
     }
 

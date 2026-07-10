@@ -23,6 +23,7 @@ private object Routes {
     const val AI_LARGE_FILES_SEE_ALL_SCREEN = "AI_LARGE_FILES_SEE_ALL_SCREEN"
     const val FILE_CLEANER_SCREEN = "FILE_CLEANER_SCREEN"
     const val APP_CLEANER_SCREEN = "APP_CLEANER_SCREEN"
+    const val REMOVE_DUPLICATE_SCREEN = "REMOVE_DUPLICATE_SCREEN"
 
 }
 
@@ -54,5 +55,6 @@ sealed class NavRoute(val route: String) {
     data object AiLargeFilesSeeAllScreenRoute : NavRoute(Routes.AI_LARGE_FILES_SEE_ALL_SCREEN)
     data object FileCleanerScreenRoute : NavRoute(Routes.FILE_CLEANER_SCREEN)
     data object AppCleanerScreenRoute : NavRoute(Routes.APP_CLEANER_SCREEN)
+    data object RemoveDuplicateScreenRoute : NavRoute(Routes.REMOVE_DUPLICATE_SCREEN)
 
 }

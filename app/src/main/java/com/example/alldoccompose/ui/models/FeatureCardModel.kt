@@ -28,6 +28,10 @@ val featureCardList = listOf(
         title = R.string.file_cleaner,
         route = NavRoute.FileCleanerScreenRoute.route
     ),
-    FeatureCardModel(icon = R.drawable.app_cleaner_feature, title = R.string.app_cleaner),
+    FeatureCardModel(
+        icon = R.drawable.app_cleaner_feature,
+        title = R.string.app_cleaner,
+        route = NavRoute.AppCleanerScreenRoute.route
+    ),
 )
 

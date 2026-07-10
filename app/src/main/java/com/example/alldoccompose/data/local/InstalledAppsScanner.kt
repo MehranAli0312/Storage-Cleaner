@@ -56,6 +56,7 @@ class InstalledAppsScanner(
             appName = appInfo
                 .loadLabel(context.packageManager)
                 .toString(),
+            path = appInfo.sourceDir,
             packageName = packageInfo.packageName,
             icon = appInfo.loadIcon(context.packageManager),
             sizeKb = (file.length() / 1024).toInt()

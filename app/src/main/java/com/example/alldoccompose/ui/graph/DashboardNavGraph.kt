@@ -14,7 +14,9 @@ import com.example.alldoccompose.ui.screens.AiApkSeeAllScreen
 import com.example.alldoccompose.ui.screens.AiCleanerScreen
 import com.example.alldoccompose.ui.screens.AiLargeFilesSeeAllScreen
 import com.example.alldoccompose.ui.screens.AiMediaSeeAllScreen
+import com.example.alldoccompose.ui.screens.AppCleanerScreen
 import com.example.alldoccompose.ui.screens.BatteryInfoScreen
+import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
@@ -25,6 +27,12 @@ import com.example.alldoccompose.ui.screens.WACleanerScreen
 import com.example.alldoccompose.ui.screens.WADocSeeAllScreen
 import com.example.alldoccompose.ui.screens.WASeeAllScreen
 import com.example.alldoccompose.util.WhatsAppMediaType
+
+val bottomTabIndexMap = mapOf(
+    NavRoute.HomeScreenRoute.route to 0,
+    NavRoute.ToolsScreenRoute.route to 1,
+    NavRoute.SettingScreenRoute.route to 2
+)
 
 @Composable
 fun DashboardNavGraph(
@@ -53,10 +61,13 @@ fun DashboardNavGraph(
         addAiMediaSeeAllScreen(navController, this)
         addAiApkSeeAllScreen(navController, this)
         addAiLargeFilesSeeAllScreen(navController, this)
+        addAppCleanerScreen(navController, this)
 
         addFileCleanerScreen(navController, this)
 
         addBatteryInfoScreen(navController, this)
+
+        addRemoveDuplicateScreen(navController, this)
 
     }
 }
@@ -64,7 +75,10 @@ fun DashboardNavGraph(
 private fun addHomeScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
-    navGraphBuilder.addScreenWithTransitions(route = NavRoute.HomeScreenRoute.route) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.HomeScreenRoute.route,
+        tabIndexMap = bottomTabIndexMap
+    ) {
         HomeScreen(navController = navController)
     }
 }
@@ -72,7 +86,10 @@ private fun addHomeScreen(
 private fun addToolsScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
-    navGraphBuilder.addScreenWithTransitions(route = NavRoute.ToolsScreenRoute.route) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ToolsScreenRoute.route,
+        tabIndexMap = bottomTabIndexMap
+    ) {
         ToolsScreen(navController = navController)
     }
 }
@@ -81,7 +98,8 @@ private fun addSettingScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.SettingScreenRoute.route
+        route = NavRoute.SettingScreenRoute.route,
+        tabIndexMap = bottomTabIndexMap
     ) {
         SettingScreen(navController)
     }
@@ -226,6 +244,26 @@ private fun addFileCleanerScreen(
         route = NavRoute.FileCleanerScreenRoute.route,
     ) {
         FileCleanerScreen(navController = navController)
+    }
+}
+
+private fun addAppCleanerScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AppCleanerScreenRoute.route
+    ) {
+        AppCleanerScreen(navController = navController)
+    }
+}
+
+private fun addRemoveDuplicateScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.RemoveDuplicateScreenRoute.route
+    ) {
+        RemoveDuplicateScreen(navController = navController)
     }
 }
 

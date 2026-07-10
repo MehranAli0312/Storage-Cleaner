@@ -219,7 +219,11 @@ fun WAAudioSeeAllScreen(
         ) {
             AnimatedButton(
                 cornerRadius = 12.dp,
-                onClick = { /* TODO: delete selected audio files */ },
+                onClick = {
+                    vm.deleteFiles(selectedPaths.toList()) {
+                        selectedPaths.clear()
+                    }
+                },
             ) {
                 Text(
                     text = stringResource(

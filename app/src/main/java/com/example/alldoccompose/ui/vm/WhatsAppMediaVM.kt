@@ -10,6 +10,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.alldoccompose.domain.models.WhatsAppMediaEntity
 import com.example.alldoccompose.domain.usecase.WhatsAppMediaUseCase
+import com.example.alldoccompose.util.DeleteResult
+import com.example.alldoccompose.util.FileDeleter
 import com.example.alldoccompose.util.states.WhatsAppMediaLoadingState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -381,6 +383,51 @@ class WhatsAppMediaVM(
                         }
                     }
                 }
+        }
+    }
+
+    /**
+     * Deletes the given file paths (single item or bulk list) from WhatsApp media storage.
+     * Removes successfully deleted entries from all in-memory caches and re-emits updated states.
+     * [onResult] is called on the main thread after deletion completes.
+     */
+    fun deleteFiles(
+        paths: List<String>,
+        onResult: (DeleteResult) -> Unit = {},
+    ) {
+        viewModelScope.launch {
+            val result = FileDeleter.deleteFiles(paths)
+            val deletedSet = result.deletedPaths.toHashSet()
+
+            receivedImagesCache.removeAll { it.path in deletedSet }
+            sentImagesCache.removeAll { it.path in deletedSet }
+            receivedVideosCache.removeAll { it.path in deletedSet }
+            sentVideosCache.removeAll { it.path in deletedSet }
+            receivedAudiosCache.removeAll { it.path in deletedSet }
+            sentAudiosCache.removeAll { it.path in deletedSet }
+            receivedDocumentsCache.removeAll { it.path in deletedSet }
+            sentDocumentsCache.removeAll { it.path in deletedSet }
+
+            if (deletedSet.isNotEmpty()) {
+                _imagesState.value = WhatsAppMediaLoadingState.Complete(
+                    received = receivedImagesCache.toList(),
+                    sent = sentImagesCache.toList(),
+                )
+                _videosState.value = WhatsAppMediaLoadingState.Complete(
+                    received = receivedVideosCache.toList(),
+                    sent = sentVideosCache.toList(),
+                )
+                _audiosState.value = WhatsAppMediaLoadingState.Complete(
+                    received = receivedAudiosCache.toList(),
+                    sent = sentAudiosCache.toList(),
+                )
+                _documentsState.value = WhatsAppMediaLoadingState.Complete(
+                    received = receivedDocumentsCache.toList(),
+                    sent = sentDocumentsCache.toList(),
+                )
+            }
+
+            onResult(result)
         }
     }
 

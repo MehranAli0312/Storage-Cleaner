@@ -79,7 +79,6 @@ fun HomeScreen(navController: NavHostController) {
                 .weight(1f)
                 .background(AppTheme.extendedColors.grayBackground),
         ) {
-            // Card + button in one Box: button sits on card bottom edge (half inside, half outside).
             Box(
                 modifier = Modifier.fillMaxWidth(),
             ) {

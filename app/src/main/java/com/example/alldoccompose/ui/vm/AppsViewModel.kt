@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.alldoccompose.domain.usecase.GetAppsUseCase
 import com.example.alldoccompose.ui.screens.states.AppsUiState
+import com.example.common.showLog
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -21,25 +22,10 @@ class AppsViewModel(
             _uiState.update { it.copy(isLoading = true) }
 
             val apps = getAppsUseCase.getUserInstalledApps()
-
+            showLog("loadUserInstalledApps: ${apps.size}")
             _uiState.update {
                 it.copy(
                     installedApps = apps,
-                    isLoading = false
-                )
-            }
-        }
-    }
-
-    fun loadSystemApps() {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true) }
-
-            val apps = getAppsUseCase.getSystemApps()
-
-            _uiState.update {
-                it.copy(
-                    systemApps = apps,
                     isLoading = false
                 )
             }

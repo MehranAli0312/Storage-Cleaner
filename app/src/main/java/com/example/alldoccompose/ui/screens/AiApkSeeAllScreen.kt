@@ -168,7 +168,11 @@ fun AiApkSeeAllScreen(
         ) {
             AnimatedButton(
                 cornerRadius = 12.dp,
-                onClick = { },
+                onClick = {
+                    vm.deleteFiles(selectedPaths.toList()) {
+                        selectedPaths.clear()
+                    }
+                },
             ) {
                 Text(
                     text = stringResource(

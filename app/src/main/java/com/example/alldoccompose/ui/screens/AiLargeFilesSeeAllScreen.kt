@@ -173,7 +173,11 @@ fun AiLargeFilesSeeAllScreen(
         ) {
             AnimatedButton(
                 cornerRadius = 12.dp,
-                onClick = { /* TODO: delete selected large files */ },
+                onClick = {
+                    vm.deleteFiles(selectedPaths.toList()) {
+                        selectedPaths.clear()
+                    }
+                },
             ) {
                 Text(
                     text = stringResource(R.string.delete_button, totalSelectedBytes.formatStorageSize()),
