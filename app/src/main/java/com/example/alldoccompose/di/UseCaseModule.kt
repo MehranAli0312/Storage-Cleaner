@@ -4,6 +4,7 @@ import com.example.alldoccompose.domain.usecase.AllDocumentsUseCase
 import com.example.alldoccompose.domain.usecase.AppInternalStorageUseCase
 import com.example.alldoccompose.domain.usecase.GetAppsUseCase
 import com.example.alldoccompose.domain.usecase.GetBatteryInfoUseCase
+import com.example.alldoccompose.domain.usecase.OptimizeBatteryStepsUseCase
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.CacheFilesUseCase
 import com.example.alldoccompose.domain.usecase.CleanSelectedJunkUseCase
@@ -25,6 +26,7 @@ val useCaseModule = module {
     factory { ThemeUseCase(get()) }
 
     factory { GetBatteryInfoUseCase(get()) }
+    factory { OptimizeBatteryStepsUseCase(get()) }
 
     factory { JunkResidualFilesUseCase(get()) }
     factory { TempFilesUseCase(get()) }

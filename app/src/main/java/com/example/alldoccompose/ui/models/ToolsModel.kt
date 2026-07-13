@@ -3,6 +3,7 @@ package com.example.alldoccompose.ui.models
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.example.alldoccompose.R
+import com.example.alldoccompose.domain.models.BatteryOptimizeStep
 import com.example.alldoccompose.ui.graph.NavRoute
 
 data class ToolItem(
@@ -63,29 +64,10 @@ val duplicateItems = listOf(
     ),
 )
 
-val batteryManagerItems = listOf(
+val batteryManagerItems = BatteryOptimizeStep.ordered.map { step ->
     DuplicateItem(
-        icon = R.drawable.ic_screen_time_out,
-        title = R.string.screen_time_out,
-        subtitle = R.string.screen_time_out_desc,
-        route = NavRoute.DuplicatePhotoScreenRoute.route,
-    ),
-    DuplicateItem(
-        icon = R.drawable.ic_sound,
-        title = R.string.sound,
-        subtitle = R.string.sound_desc,
-        route = NavRoute.DuplicateVideoScreenRoute.route,
-    ),
-    DuplicateItem(
-        icon = R.drawable.ic_brightness,
-        title = R.string.brightness,
-        subtitle = R.string.brightness_desc,
-        route = NavRoute.DuplicateAudioScreenRoute.route,
-    ),
-    DuplicateItem(
-        icon = R.drawable.ic_vibration,
-        title = R.string.vibration,
-        subtitle = R.string.vibration_desc,
-        route = NavRoute.DuplicateFileScreenRoute.route,
-    ),
-)
+        icon = step.iconRes,
+        title = step.titleRes,
+        subtitle = step.subtitleRes,
+    )
+}
