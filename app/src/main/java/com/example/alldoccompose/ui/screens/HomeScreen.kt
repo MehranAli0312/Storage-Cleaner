@@ -36,6 +36,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.animation.AppAnimation
@@ -48,11 +49,20 @@ import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.models.featureCardList
 import com.example.alldoccompose.ui.theme.AppSecondaryColor
 import com.example.alldoccompose.ui.theme.AppTheme
+import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
+import com.example.alldoccompose.util.toStorageSizeDisplay
+import org.koin.androidx.compose.koinViewModel
 
 private val SmartCleaningButtonHalfHeight = 24.dp
 
 @Composable
-fun HomeScreen(navController: NavHostController) {
+fun HomeScreen(
+    navController: NavHostController,
+    viewModel: JunkCleanerViewModel = koinViewModel()
+) {
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val isJunkAvailable = uiState.totalSelectedSizeBytes > 0
+
     Column(modifier = Modifier.fillMaxSize()) {
         AppBar(
             text = stringResource(R.string.app_name),
@@ -90,12 +100,14 @@ fun HomeScreen(navController: NavHostController) {
                     ),
                     elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
                 ) {
-                    JunkStorageIndicator(
+                    JunkStorageIndicatorHome(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(
                                 bottom = SmartCleaningButtonHalfHeight + 5.dp,
                             ),
+                        totalSizeBytes = uiState.totalSelectedSizeBytes,
+                        isScanning = uiState.isScanning
                     )
                 }
 
@@ -119,6 +131,7 @@ fun HomeScreen(navController: NavHostController) {
                     text = stringResource(R.string.smart_cleaning),
                     iconRes = R.drawable.ic_rocket,
                     iconContentDescription = stringResource(R.string.smart_cleaning),
+                    enabled = isJunkAvailable,
                     onClick = {
                         navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
                     },
@@ -151,10 +164,12 @@ fun HomeScreen(navController: NavHostController) {
 }
 
 @Composable
-private fun JunkStorageIndicator(
+private fun JunkStorageIndicatorHome(
     modifier: Modifier = Modifier,
-    junkSize: String = stringResource(R.string.junk_size),
+    isScanning: Boolean = false,
+    totalSizeBytes: Long = 0L,
 ) {
+    val storageDisplay = totalSizeBytes.toStorageSizeDisplay()
     Box(
         modifier = modifier,
         contentAlignment = Alignment.Center,
@@ -174,13 +189,13 @@ private fun JunkStorageIndicator(
         ) {
             Row {
                 Text(
-                    text = junkSize,
+                    text = storageDisplay.value,
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.SemiBold,
                     ),
                 )
                 Text(
-                    text = "GB",
+                    text = storageDisplay.unit,
                     style = MaterialTheme.typography.labelMedium,
                     modifier = Modifier.align(Alignment.Bottom)
                 )
