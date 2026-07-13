@@ -1,127 +1,190 @@
 package com.example.alldoccompose.ui.screens
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.theme.AppSecondaryColor
+import com.example.alldoccompose.ui.screens.states.BatteryUiState
 import com.example.alldoccompose.ui.vm.BatteryViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun BatteryInfoScreen(navController: NavHostController, viewModel: BatteryViewModel = koinViewModel()) {
-    Column(modifier = Modifier.fillMaxSize()) {
+fun BatteryInfoScreen(
+    navController: NavHostController,
+    viewModel: BatteryViewModel = koinViewModel(),
+) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
-
-        val state by viewModel
-            .uiState
-            .collectAsStateWithLifecycle()
-
-
-        AppBar(text = stringResource(R.string.item_battery), navItem = {
-            Box(
-                modifier = Modifier
-                    .background(
-                        AppSecondaryColor, shape = CircleShape
-                    )
-                    .padding(5.dp)
-                    .bounceClick {
-                        navController.popBackStack()
-                    }) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .navigationBarsPadding(),
+    ) {
+        AppBar(
+            text = stringResource(R.string.tool_battery_manager),
+            mContainerColor = Color.Transparent,
+            navItem = {
                 Icon(
-                    painter = painterResource(id = R.drawable.ic_home_setting),
-                    contentDescription = "",
-                    tint = MaterialTheme.colorScheme.surface
+                    painter = painterResource(R.drawable.ic_back),
+                    contentDescription = stringResource(R.string.back),
+                    tint = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
-            }
-        }, menuItems = {})
-
+            },
+            menuItems = null,
+        )
 
         Column(
-            Modifier
+            modifier = Modifier
                 .weight(1f)
+                .fillMaxWidth()
                 .verticalScroll(rememberScrollState())
+                .padding(horizontal = 10.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            Spacer(Modifier.height(24.dp))
+
+
+
+            Spacer(Modifier.height(36.dp))
 
             Text(
-                text =
-                    "Battery: ${state.level}%"
+                text = stringResource(R.string.battery_information),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 12.dp),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = FontWeight.Medium,
+                    fontSize = 15.sp,
+                ),
             )
 
-            Spacer(
-                modifier =
-                    Modifier.height(8.dp)
-            )
+            BatteryInfoGrid(state = state)
 
-            Text(
-                text =
-                    "Health: ${state.health}"
-            )
-
-            Spacer(
-                modifier =
-                    Modifier.height(8.dp)
-            )
-
-            Text(
-                text =
-                    "Power Status: ${state.powerStatus}"
-            )
-
-            Spacer(
-                modifier =
-                    Modifier.height(8.dp)
-            )
-
-            Text(
-                text =
-                    "Temperature: ${state.temperature} °C"
-            )
-
-            Spacer(
-                modifier =
-                    Modifier.height(8.dp)
-            )
-
-            Text(
-                text =
-                    "Voltage: ${state.voltage}"
-            )
-
-            Spacer(
-                modifier =
-                    Modifier.height(8.dp)
-            )
-
-            Text(
-                text =
-                    "Capacity: ${state.capacity} mAh"
-            )
-
-
+            Spacer(Modifier.height(24.dp))
         }
-
-
     }
+}
 
+@Composable
+private fun BatteryInfoGrid(state: BatteryUiState) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            BatteryInfoCard(
+                modifier = Modifier.weight(1f),
+                iconRes = R.drawable.ic_battery_health,
+                value = state.health.ifBlank { "—" },
+                labelRes = R.string.battery_health,
+            )
+            BatteryInfoCard(
+                modifier = Modifier.weight(1f),
+                iconRes = R.drawable.ic_battery_temp,
+                value = state.temperatureLabel,
+                labelRes = R.string.battery_temperature,
+            )
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            BatteryInfoCard(
+                modifier = Modifier.weight(1f),
+                iconRes = R.drawable.ic_battery_voltage,
+                value = state.voltageLabel,
+                labelRes = R.string.battery_voltage,
+            )
+            BatteryInfoCard(
+                modifier = Modifier.weight(1f),
+                iconRes = R.drawable.ic_battery_capacity,
+                value = state.capacityLabel,
+                labelRes = R.string.battery_capacity,
+            )
+        }
+    }
+}
+
+@Composable
+private fun BatteryInfoCard(
+    modifier: Modifier = Modifier,
+    @DrawableRes iconRes: Int,
+    value: String,
+    @StringRes labelRes: Int,
+) {
+    Card(
+        modifier = modifier.height(140.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.White),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 12.dp, vertical = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Image(
+                painter = painterResource(iconRes),
+                contentDescription = null
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleMedium.copy(
+                    fontWeight = FontWeight.Normal,
+                ),
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+            )
+
+            Spacer(Modifier.height(6.dp))
+
+            Text(
+                text = stringResource(labelRes),
+                style = MaterialTheme.typography.labelSmall,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
 }

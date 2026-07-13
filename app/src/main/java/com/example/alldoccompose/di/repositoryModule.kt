@@ -57,7 +57,7 @@ val repositoryModule = module {
 
     single<StorageApkFilesRepository> { StorageApkFilesRepositoryImpl(get()) }
 
-    single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get()) }
+    single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get(), get()) }
 
     single<AppsRepository> { AppsRepositoryImpl(get()) }
 

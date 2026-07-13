@@ -132,16 +132,6 @@ class AllDocumentsSource {
         return foundAny
     }
 
-    private fun extensionToDocumentType(extension: String): DocumentType =
-        when (extension.lowercase()) {
-            "pdf" -> DocumentType.PDF
-            "doc", "docx" -> DocumentType.WORD
-            "xls", "xlsx" -> DocumentType.EXCEL
-            "ppt", "pptx" -> DocumentType.POWERPOINT
-            "html", "htm" -> DocumentType.HTML
-            else -> DocumentType.TEXT
-        }
-
     private fun buildExtensionSelection(): String {
         return getDocumentExtensions().joinToString(" OR ") { ext ->
             "(${MediaStore.Files.FileColumns.DISPLAY_NAME} LIKE '%$ext' OR " +

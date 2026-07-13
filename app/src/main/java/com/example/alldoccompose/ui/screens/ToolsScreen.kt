@@ -89,12 +89,11 @@ private fun ToolCell(
             .bounceClick(onClick = onClick)
             .padding(vertical = 20.dp, horizontal = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
         Image(
             painter = painterResource(tool.icon),
-            contentDescription = null,
-            modifier = Modifier.size(64.dp),
+            contentDescription = null
         )
         Text(
             text = stringResource(tool.label),

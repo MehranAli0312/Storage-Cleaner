@@ -122,7 +122,8 @@ fun AiLargeFilesSeeAllScreen(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.clickable {
-                        if (allSelected) selectedPaths.removeAll(allItems.map { it.path }.toHashSet())
+                        if (allSelected) selectedPaths.removeAll(allItems.map { it.path }
+                            .toHashSet())
                         else selectedPaths.addAll(allItems.map { it.path })
                     },
                 ) {
@@ -134,7 +135,8 @@ fun AiLargeFilesSeeAllScreen(
                     Checkbox(
                         checked = allSelected,
                         onCheckedChange = {
-                            if (allSelected) selectedPaths.removeAll(allItems.map { it.path }.toHashSet())
+                            if (allSelected) selectedPaths.removeAll(allItems.map { it.path }
+                                .toHashSet())
                             else selectedPaths.addAll(allItems.map { it.path })
                         },
                         checkmarkStroke = Stroke(5f),
@@ -180,7 +182,10 @@ fun AiLargeFilesSeeAllScreen(
                 },
             ) {
                 Text(
-                    text = stringResource(R.string.delete_button, totalSelectedBytes.formatStorageSize()),
+                    text = stringResource(
+                        R.string.delete_button,
+                        totalSelectedBytes.formatStorageSize()
+                    ),
                     style = MaterialTheme.typography.titleMedium.copy(
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold,
@@ -275,8 +280,7 @@ private fun LargeFilesListItem(
                         painter = painterResource(
                             largeFileIconRes(file.extension, file.mimeType)
                         ),
-                        contentDescription = file.extension,
-                        modifier = Modifier.size(36.dp),
+                        contentDescription = file.extension
                     )
                 }
             }

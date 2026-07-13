@@ -237,8 +237,7 @@ private fun FileCleanerListItem(
         ) {
             Image(
                 painter = painterResource(documentTypeIconRes(doc.documentType, doc.fileExtension)),
-                contentDescription = doc.fileExtension,
-                modifier = Modifier.size(36.dp),
+                contentDescription = doc.fileExtension
             )
         }
 

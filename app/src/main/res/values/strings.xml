@@ -57,6 +57,7 @@
     <string name="select_all">Select All</string>
     <string name="n_selected">%1$d Selected</string>
     <string name="delete_button">Delete (%1$s)</string>
+    <string name="remove_button">Remove (%1$s)</string>
     <string name="uninstall_button">Uninstall</string>
     <string name="clear_selection">Clear selection</string>
     <string name="close">Close</string>
@@ -90,6 +91,17 @@
     <string name="dup_audios_desc">Clean duplicate audios from your device</string>
     <string name="dup_files">Duplicate Files</string>
     <string name="dup_files_desc">Clean duplicate files from your device</string>
+    <string name="keep_best_shots">Keep Best Shots</string>
+    <string name="n_images_group">%1$d Images (%2$s)</string>
+    <string name="n_videos_group">%1$d %2$s (%3$s)</string>
+    <string name="n_audios_group">%1$d %2$s (%3$s)</string>
+    <string name="n_files_group">%1$d %2$s (%3$s)</string>
+    <string name="no_duplicate_photos">No duplicate photos found</string>
+    <string name="no_duplicate_videos">No duplicate videos found</string>
+    <string name="no_duplicate_audios">No duplicate audios found</string>
+    <string name="no_duplicate_files">No duplicate files found</string>
+    <string name="storage_permission_required">Storage permission is required to scan photos</string>
+    <string name="retry">Retry</string>
 
     <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Remove Duplicate</string>
@@ -98,5 +110,21 @@
     <string name="tool_photo_compressor">Photo Compressor</string>
     <string name="tool_duplicate_contact">Duplicate Contact</string>
     <string name="tool_calendar_cleaner">Calendar Cleaner</string>
-    
+    <string name="screen_time_out">Screen Time Out</string>
+    <string name="screen_time_out_desc">Screen automatically sleeps after 15 seconds</string>
+    <string name="sound">Sound</string>
+    <string name="sound_desc">Turn down sound to extend battery</string>
+    <string name="brightness">Brightness</string>
+    <string name="brightness_desc">Auto Adjust screen brightness</string>
+    <string name="vibration">Vibration</string>
+    <string name="vibration_desc">Switch off vibration to extend battery life</string>
+
+    <!-- Battery Info Screen -->
+    <string name="battery_successful">Successful</string>
+    <string name="battery_information">Battery Information</string>
+    <string name="battery_health">Battery Health</string>
+    <string name="battery_temperature">Temperature</string>
+    <string name="battery_voltage">Voltage</string>
+    <string name="battery_capacity">Capacity</string>
+
 </resources>

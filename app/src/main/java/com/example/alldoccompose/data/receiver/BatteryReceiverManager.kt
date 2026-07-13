@@ -71,12 +71,7 @@ class BatteryReceiverManager(
                             health = health,
                             powerStatus = powerStatus,
                             temperature = temperature,
-                            voltage =
-                                if (voltage > 1000) {
-                                    "${voltage / 1000.0} V"
-                                } else {
-                                    "$voltage mV"
-                                }
+                            voltageMv = voltage,
                         )
                     )
                 }

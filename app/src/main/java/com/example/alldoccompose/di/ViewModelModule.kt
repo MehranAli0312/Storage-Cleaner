@@ -5,6 +5,10 @@ import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.ui.vm.AppInternalStorageViewModel
 import com.example.alldoccompose.ui.vm.AppsViewModel
 import com.example.alldoccompose.ui.vm.BatteryViewModel
+import com.example.alldoccompose.ui.vm.DuplicateAudioViewModel
+import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
+import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
+import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
 import com.example.alldoccompose.ui.vm.JunkResidualFilesViewModel
 import com.example.alldoccompose.ui.vm.LanguageViewModel
 import com.example.alldoccompose.ui.vm.MediaFilesViewModel
@@ -25,6 +29,10 @@ val viewModelModule = module {
     viewModel { WhatsAppMediaVM(whatsAppMediaUseCase = get()) }
     viewModel { BatteryViewModel(getBatteryInfoUseCase = get()) }
     viewModel { MediaFilesViewModel(getMediaFilesUseCase = get()) }
+    viewModel { DuplicatePhotoViewModel(getMediaFilesUseCase = get()) }
+    viewModel { DuplicateVideoViewModel(getMediaFilesUseCase = get()) }
+    viewModel { DuplicateAudioViewModel(getMediaFilesUseCase = get()) }
+    viewModel { DuplicateFileViewModel(getAllDocumentsUseCase = get()) }
     viewModel { AppsViewModel(getAppsUseCase = get()) }
     viewModel { JunkResidualFilesViewModel(get()) }
     viewModel { AppInternalStorageViewModel(get()) }

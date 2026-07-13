@@ -2,6 +2,7 @@ package com.example.alldoccompose.di
 
 import com.example.alldoccompose.data.local.AllDocumentsSource
 import com.example.alldoccompose.data.local.AppInternalStorageScanner
+import com.example.alldoccompose.data.local.AudioDataSource
 import com.example.alldoccompose.data.local.AppDataStore
 import com.example.alldoccompose.data.local.CacheFilesScanner
 import com.example.alldoccompose.data.local.CleanJunkFilesDeleter
@@ -35,6 +36,7 @@ val localModule = module {
     single { InstalledAppsScanner(get()) }
     single { ImageDataSource() }
     single { VideoDataSource() }
+    single { AudioDataSource() }
     single { LargeFilesDataSource() }
 
     single<WhatsAppMediaDataSource> { WhatsAppMediaDataSourceImpl(get()) }

@@ -247,8 +247,7 @@ private fun DocListItem(
         ) {
             Image(
                 painter = painterResource(iconRes),
-                contentDescription = ext,
-                modifier = Modifier.size(36.dp),
+                contentDescription = ext
             )
         }
 

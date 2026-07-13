@@ -441,8 +441,7 @@ private fun MediaThumbnail(entity: WhatsAppMediaEntity) {
             ) {
                 Image(
                     painter = painterResource(iconRes),
-                    contentDescription = entity.name,
-                    modifier = Modifier.size(40.dp)
+                    contentDescription = entity.name
                 )
             }
         }

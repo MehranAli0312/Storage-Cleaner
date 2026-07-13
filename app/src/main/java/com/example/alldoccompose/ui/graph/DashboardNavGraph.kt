@@ -16,6 +16,11 @@ import com.example.alldoccompose.ui.screens.AiLargeFilesSeeAllScreen
 import com.example.alldoccompose.ui.screens.AiMediaSeeAllScreen
 import com.example.alldoccompose.ui.screens.AppCleanerScreen
 import com.example.alldoccompose.ui.screens.BatteryInfoScreen
+import com.example.alldoccompose.ui.screens.BatteryManagerScreen
+import com.example.alldoccompose.ui.screens.duplicate.DuplicateAudioScreen
+import com.example.alldoccompose.ui.screens.duplicate.DuplicateFileScreen
+import com.example.alldoccompose.ui.screens.duplicate.DuplicatePhotoScreen
+import com.example.alldoccompose.ui.screens.duplicate.DuplicateVideoScreen
 import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
@@ -68,6 +73,12 @@ fun DashboardNavGraph(
         addBatteryInfoScreen(navController, this)
 
         addRemoveDuplicateScreen(navController, this)
+        addDuplicatePhotoScreen(navController, this)
+        addDuplicateVideoScreen(navController, this)
+        addDuplicateAudioScreen(navController, this)
+        addDuplicateFileScreen(navController, this)
+
+        addBatteryManagerScreen(navController, this)
 
     }
 }
@@ -264,6 +275,56 @@ private fun addRemoveDuplicateScreen(
         route = NavRoute.RemoveDuplicateScreenRoute.route
     ) {
         RemoveDuplicateScreen(navController = navController)
+    }
+}
+
+private fun addDuplicatePhotoScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.DuplicatePhotoScreenRoute.route
+    ) {
+        DuplicatePhotoScreen(navController = navController)
+    }
+}
+
+private fun addDuplicateVideoScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.DuplicateVideoScreenRoute.route
+    ) {
+        DuplicateVideoScreen(navController = navController)
+    }
+}
+
+private fun addDuplicateAudioScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.DuplicateAudioScreenRoute.route
+    ) {
+        DuplicateAudioScreen(navController = navController)
+    }
+}
+
+private fun addDuplicateFileScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.DuplicateFileScreenRoute.route
+    ) {
+        DuplicateFileScreen(navController = navController)
+    }
+}
+
+private fun addBatteryManagerScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.BatteryManagerScreenRoute.route
+    ) {
+        BatteryManagerScreen(navController = navController)
     }
 }
 

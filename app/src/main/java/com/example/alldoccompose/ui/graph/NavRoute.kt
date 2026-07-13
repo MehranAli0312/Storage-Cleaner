@@ -24,7 +24,11 @@ private object Routes {
     const val FILE_CLEANER_SCREEN = "FILE_CLEANER_SCREEN"
     const val APP_CLEANER_SCREEN = "APP_CLEANER_SCREEN"
     const val REMOVE_DUPLICATE_SCREEN = "REMOVE_DUPLICATE_SCREEN"
-
+    const val DUPLICATE_PHOTO_SCREEN = "DUPLICATE_PHOTO_SCREEN"
+    const val DUPLICATE_VIDEO_SCREEN = "DUPLICATE_VIDEO_SCREEN"
+    const val DUPLICATE_AUDIO_SCREEN = "DUPLICATE_AUDIO_SCREEN"
+    const val DUPLICATE_FILE_SCREEN = "DUPLICATE_FILE_SCREEN"
+    const val BATTERY_MANAGER_SCREEN = "BATTERY_MANAGER_SCREEN"
 }
 
 sealed class NavRoute(val route: String) {
@@ -45,16 +49,25 @@ sealed class NavRoute(val route: String) {
     data object WASeeAllScreenRoute : NavRoute(Routes.WA_SEE_ALL_SCREEN) {
         fun createRoute(mediaType: String) = "WA_SEE_ALL_SCREEN/$mediaType"
     }
+
     data object WAAudioSeeAllScreenRoute : NavRoute(Routes.WA_AUDIO_SEE_ALL_SCREEN)
     data object WADocSeeAllScreenRoute : NavRoute(Routes.WA_DOC_SEE_ALL_SCREEN)
     data object AiCleanerScreenRoute : NavRoute(Routes.AI_CLEANER_SCREEN)
     data object AiMediaSeeAllScreenRoute : NavRoute(Routes.AI_MEDIA_SEE_ALL_SCREEN) {
         fun createRoute(mediaType: String) = "AI_MEDIA_SEE_ALL_SCREEN/$mediaType"
     }
+
     data object AiApkSeeAllScreenRoute : NavRoute(Routes.AI_APK_SEE_ALL_SCREEN)
     data object AiLargeFilesSeeAllScreenRoute : NavRoute(Routes.AI_LARGE_FILES_SEE_ALL_SCREEN)
     data object FileCleanerScreenRoute : NavRoute(Routes.FILE_CLEANER_SCREEN)
     data object AppCleanerScreenRoute : NavRoute(Routes.APP_CLEANER_SCREEN)
     data object RemoveDuplicateScreenRoute : NavRoute(Routes.REMOVE_DUPLICATE_SCREEN)
+    data object DuplicatePhotoScreenRoute : NavRoute(Routes.DUPLICATE_PHOTO_SCREEN)
+    data object DuplicateVideoScreenRoute : NavRoute(Routes.DUPLICATE_VIDEO_SCREEN)
+    data object DuplicateAudioScreenRoute : NavRoute(Routes.DUPLICATE_AUDIO_SCREEN)
+    data object DuplicateFileScreenRoute : NavRoute(Routes.DUPLICATE_FILE_SCREEN)
+
+    data object BatteryManagerScreenRoute : NavRoute(Routes.BATTERY_MANAGER_SCREEN  )
+
 
 }

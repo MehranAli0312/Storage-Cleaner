@@ -287,8 +287,7 @@ private fun AudioListItem(
         ) {
             Image(
                 painter = painterResource(R.drawable.audio_place),
-                contentDescription = null,
-                modifier = Modifier.size(32.dp),
+                contentDescription = null
             )
         }
 

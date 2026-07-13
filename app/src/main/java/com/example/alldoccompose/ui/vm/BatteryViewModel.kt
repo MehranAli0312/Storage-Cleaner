@@ -11,45 +11,29 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.update
 
 class BatteryViewModel(
-    private val getBatteryInfoUseCase: GetBatteryInfoUseCase
+    private val getBatteryInfoUseCase: GetBatteryInfoUseCase,
 ) : ViewModel() {
-    private val _uiState =
-        MutableStateFlow(
-            BatteryUiState()
-        )
 
-    val uiState =
-        _uiState.asStateFlow()
+    private val _uiState = MutableStateFlow(BatteryUiState())
+    val uiState = _uiState.asStateFlow()
 
     init {
-        observeBattery()
         loadBatteryCapacity()
+        observeBattery()
     }
 
     private fun observeBattery() {
-
         getBatteryInfoUseCase()
             .onEach { battery ->
-                _uiState.update {
-                    battery.copy(
-                        capacity =
-                            _uiState.value.capacity
-                    )
+                _uiState.update { current ->
+                    battery.copy(capacity = current.capacity)
                 }
             }
             .launchIn(viewModelScope)
     }
 
     private fun loadBatteryCapacity() {
-
-        val capacity =
-            getBatteryInfoUseCase
-                .getBatteryCapacity()
-
-        _uiState.update {
-            it.copy(
-                capacity = capacity
-            )
-        }
+        val capacity = getBatteryInfoUseCase.getBatteryCapacity()
+        _uiState.update { it.copy(capacity = capacity) }
     }
 }

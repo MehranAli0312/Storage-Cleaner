@@ -506,7 +506,6 @@ private fun AiLargeFileThumbnail(file: LargeFileEntity) {
                 Image(
                     painter = painterResource(largeFileIconRes(file.extension, file.mimeType)),
                     contentDescription = file.name,
-                    modifier = Modifier.size(40.dp),
                 )
             }
         }

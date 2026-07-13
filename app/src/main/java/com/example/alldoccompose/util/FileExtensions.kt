@@ -10,6 +10,7 @@ import com.example.common.showLog
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -33,6 +34,29 @@ fun Long.toReadableSize(): String {
         this / 1024.0.pow(digitGroups.toDouble()),
         units[digitGroups]
     )
+}
+
+/**
+ * Full-content MD5 hash of the file, used to confirm two same-size files are truly identical.
+ * Returns null if the file can't be read.
+ */
+fun File.contentHash(bufferSize: Int = 8 * 1024): String? {
+    if (!isFile || !exists()) return null
+    return try {
+        val digest = MessageDigest.getInstance("MD5")
+        inputStream().use { input ->
+            val buffer = ByteArray(bufferSize)
+            var read = input.read(buffer)
+            while (read != -1) {
+                digest.update(buffer, 0, read)
+                read = input.read(buffer)
+            }
+        }
+        digest.digest().joinToString("") { "%02x".format(it) }
+    } catch (e: Exception) {
+        showLog("contentHash: failed for $path -> ${e.message}")
+        null
+    }
 }
 
 suspend fun refreshMediaStore(context: Context, file: String, callback: () -> Unit) =
