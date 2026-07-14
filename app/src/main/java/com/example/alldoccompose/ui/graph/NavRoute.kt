@@ -6,10 +6,11 @@ private object Routes {
     const val DASH_BOARD_SCREEN = "DASH_BOARD_SCREEN"
     const val EXIT_SCREEN = "EXIT_SCREEN"
     const val LANGUAGE_SCREEN = "LANGUAGE_SCREEN"
+    const val ADD_WIDGETS_SCREEN = "ADD_WIDGETS_SCREEN"
     const val SETTING_SCREEN = "SETTING_SCREEN"
     const val HOME_SCREEN = "HOME_SCREEN"
     const val TOOL_SCREEN = "RECENT_SCREEN"
-    const val UPGRADE_SCREEN = "UPGRADE_SCREEN"
+    const val PRO_SCREEN = "UPGRADE_SCREEN"
 
     const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
@@ -40,7 +41,8 @@ sealed class NavRoute(val route: String) {
     data object ToolsScreenRoute : NavRoute(Routes.TOOL_SCREEN)
 
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
-    data object UpgradeScreenRoute : NavRoute(Routes.UPGRADE_SCREEN)
+    data object AddWidgetsScreenRoute : NavRoute(Routes.ADD_WIDGETS_SCREEN)
+    data object ProScreenRoute : NavRoute(Routes.PRO_SCREEN)
 
 
     data object BatteryInfoScreenRoute : NavRoute(Routes.BATTERY_INFO_SCREEN)

@@ -3,7 +3,6 @@ package com.example.alldoccompose.ui.screens
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -31,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -47,7 +45,6 @@ import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.common.card.FeatureCardGrid
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.models.featureCardList
-import com.example.alldoccompose.ui.theme.AppSecondaryColor
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
 import com.example.alldoccompose.util.toStorageSizeDisplay
@@ -68,19 +65,14 @@ fun HomeScreen(
             text = stringResource(R.string.app_name),
             navItem = { },
             menuItems = {
-                Box(
+                LottieView(
+                    animationRes = R.raw.pro_anim,
                     modifier = Modifier
-                        .background(AppSecondaryColor, shape = CircleShape)
-                        .padding(5.dp)
+                        .size(52.dp)
                         .bounceClick {
-                            navController.navigate(NavRoute.UpgradeScreenRoute.route)
+                            navController.navigate(NavRoute.ProScreenRoute.route)
                         },
-                ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_pro),
-                        contentDescription = "",
-                    )
-                }
+                )
             },
         )
 
@@ -182,16 +174,17 @@ private fun JunkStorageIndicatorHome(
 
         Column(
             modifier = Modifier
-                .size(80.dp)
+                .size(90.dp)
                 .background(MaterialTheme.colorScheme.background, CircleShape),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Row {
+            Row(modifier = Modifier.padding(horizontal = 3.dp)) {
                 Text(
                     text = storageDisplay.value,
                     style = MaterialTheme.typography.titleLarge.copy(
                         fontWeight = FontWeight.SemiBold,
+                        fontSize = 18.sp
                     ),
                 )
                 Text(

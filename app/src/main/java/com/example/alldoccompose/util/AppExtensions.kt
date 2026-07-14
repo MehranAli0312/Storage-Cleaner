@@ -1,0 +1,30 @@
+package com.example.alldoccompose.util
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import com.example.alldoccompose.R
+import com.example.common.showToast
+
+fun Context.getAppLink() = "https://play.google.com/store/apps/details?id=${this.packageName}"
+fun Context.shareApp() = "${resources.getString(R.string.app_name)}: ${getAppLink()}"
+
+
+const val MORE_APP = "https://play.google.com/store/apps/dev?id=7387806782128840492"
+const val PRIVACY_POLICY = "https://appserstechapps.blogspot.com/p/privacy-policy-1.html"
+
+fun Context.contact() {
+    try {
+        val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
+            data = Uri.parse("mailto:") // Only email apps should handle this
+            putExtra(
+                Intent.EXTRA_EMAIL, arrayOf("toshantechac@gmail.com")
+            )
+            putExtra(Intent.EXTRA_SUBJECT, resources.getString(R.string.app_name))
+        }
+        startActivity(emailIntent)
+    } catch (e: ActivityNotFoundException) {
+        showToast("Not Found")
+    }
+}

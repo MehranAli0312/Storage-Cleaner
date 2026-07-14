@@ -1,5 +1,7 @@
 package com.example.alldoccompose.ui.screens
 
+import android.annotation.SuppressLint
+import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -22,29 +24,92 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
+import com.example.alldoccompose.BuildConfig
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.common.getActivity
 import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.screens.bottomSheet.ExitPopUp
+import com.example.alldoccompose.ui.screens.dialog.RateUsDialog
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.theme.AppTheme
+import com.example.alldoccompose.util.PRIVACY_POLICY
+import com.example.alldoccompose.util.contact
+import com.example.alldoccompose.util.getAppLink
+import com.example.alldoccompose.util.shareApp
+import com.example.common.showToast
 
+@SuppressLint("LocalContextResourcesRead")
 @Composable
 fun SettingScreen(navController: NavHostController) {
 
     val splashColors = AppTheme.extendedColors
+    val context = LocalContext.current
+
+    val activity = getActivity()
+    val uriHandler = LocalUriHandler.current
+
+    val sendIntent: Intent = Intent().apply {
+        action = Intent.ACTION_SEND
+        putExtra(
+            Intent.EXTRA_TEXT, context.shareApp().trimIndent()
+        )
+        type = "text/plain"
+    }
+
+    val shareIntent = Intent.createChooser(sendIntent, stringResource(R.string.app_name))
+
+    val showExitDialog = rememberSaveable {
+        mutableStateOf(false)
+    }
+
+    ExitPopUp(showExitDialog) {
+        showExitDialog.value = false
+        activity?.finishAffinity()
+    }
+
+    val rateUsDialog = rememberSaveable {
+        mutableStateOf(false)
+    }
+    var rating by remember { mutableFloatStateOf(0f) } //default rating will be 1
+
+    RateUsDialog(maxStars = 5, rating = rating, rateUsDialog, onRatingChanged = {
+        rating = it
+    }, onRatingCallback = {
+        if (rating >= 4f) {
+            val appLink = context.getAppLink()
+            if (appLink.isNotEmpty()) {
+                rateUsDialog.value = false
+                uriHandler.openUri(appLink)
+            }
+        } else if (rating > 0f) {
+            rateUsDialog.value = false
+            context.contact()
+        } else {
+            context.showToast(context.resources.getString(R.string.please_rate))
+        }
+    })
 
     Column(
         modifier = Modifier
@@ -52,8 +117,7 @@ fun SettingScreen(navController: NavHostController) {
             .background(
                 brush = Brush.verticalGradient(
                     colors = listOf(
-                        splashColors.splashGradientTop,
-                        splashColors.splashGradientBottom
+                        splashColors.splashGradientTop, splashColors.splashGradientBottom
                     )
                 )
             )
@@ -69,7 +133,7 @@ fun SettingScreen(navController: NavHostController) {
                     modifier = Modifier
                         .size(52.dp)
                         .bounceClick {
-                            navController.navigate(NavRoute.UpgradeScreenRoute.route)
+                            navController.navigate(NavRoute.ProScreenRoute.route)
                         },
                 )
             },
@@ -83,7 +147,7 @@ fun SettingScreen(navController: NavHostController) {
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
             RemoveAdsBanner(
-                onClick = { navController.navigate(NavRoute.UpgradeScreenRoute.route) },
+                onClick = { navController.navigate(NavRoute.ProScreenRoute.route) },
             )
 
             Spacer(Modifier.height(18.dp))
@@ -98,7 +162,9 @@ fun SettingScreen(navController: NavHostController) {
                     title = stringResource(R.string.settings_add_widgets),
                     subtitle = stringResource(R.string.settings_add_widgets_desc),
                     showChevron = true,
-                    onClick = {},
+                    onClick = {
+                        navController.navigate(NavRoute.AddWidgetsScreenRoute.route)
+                    },
                 )
                 SettingDivider()
                 SettingItem(
@@ -106,7 +172,9 @@ fun SettingScreen(navController: NavHostController) {
                     title = stringResource(R.string.settings_language),
                     subtitle = stringResource(R.string.settings_language_value),
                     showChevron = true,
-                    onClick = {},
+                    onClick = {
+                        navController.navigate(NavRoute.LanguageScreenRoute.route)
+                    },
                 )
             }
 
@@ -120,7 +188,7 @@ fun SettingScreen(navController: NavHostController) {
                 SettingItem(
                     iconRes = R.drawable.app_version,
                     title = stringResource(R.string.settings_app_version),
-                    subtitle = stringResource(R.string.settings_app_version_value),
+                    subtitle = BuildConfig.VERSION_NAME,
                     showChevron = false,
                     onClick = {},
                 )
@@ -130,7 +198,9 @@ fun SettingScreen(navController: NavHostController) {
                     title = stringResource(R.string.settings_rate_us),
                     subtitle = stringResource(R.string.settings_rate_us_desc),
                     showChevron = true,
-                    onClick = {},
+                    onClick = {
+                        rateUsDialog.value = true
+                    },
                 )
                 SettingDivider()
                 SettingItem(
@@ -138,7 +208,11 @@ fun SettingScreen(navController: NavHostController) {
                     title = stringResource(R.string.settings_privacy_policy),
                     subtitle = stringResource(R.string.settings_privacy_policy_desc),
                     showChevron = true,
-                    onClick = {},
+                    onClick = {
+                        if (PRIVACY_POLICY.isNotEmpty()) {
+                            uriHandler.openUri(PRIVACY_POLICY)
+                        }
+                    },
                 )
                 SettingDivider()
                 SettingItem(
@@ -146,7 +220,12 @@ fun SettingScreen(navController: NavHostController) {
                     title = stringResource(R.string.settings_share_app),
                     subtitle = stringResource(R.string.settings_share_app_desc),
                     showChevron = true,
-                    onClick = {},
+                    onClick = {
+                        val shareApp = context.shareApp()
+                        if (shareApp.isNotEmpty()) {
+                            context.startActivity(shareIntent)
+                        }
+                    },
                 )
                 SettingDivider()
                 SettingItem(
@@ -154,7 +233,9 @@ fun SettingScreen(navController: NavHostController) {
                     title = stringResource(R.string.settings_exit),
                     subtitle = stringResource(R.string.settings_exit_desc),
                     showChevron = true,
-                    onClick = {},
+                    onClick = {
+                        showExitDialog.value = true
+                    },
                 )
             }
 
@@ -175,10 +256,8 @@ private fun RemoveAdsBanner(onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
 
-        Image(
-            painter = painterResource(R.drawable.ic_add_widget),
-            contentDescription = null,
-            modifier = Modifier.wrapContentSize(),
+        LottieView(
+            animationRes = R.raw.diamond, modifier = Modifier.size(60.dp )
         )
 
         Spacer(Modifier.width(12.dp))

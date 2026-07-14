@@ -33,6 +33,7 @@
         <activity
             android:name=".ui.activity.MainActivity"
             android:exported="true"
+            android:launchMode="singleTop"
             android:theme="@style/Theme.AllDocCompose">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -40,6 +41,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Step 3: Widget receiver register karna zaroori hai -->
+        <receiver
+            android:name=".widget.PhoneCleanerWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_phone_cleaner">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/phone_cleaner_widget_info" />
+        </receiver>
     </application>
 
 </manifest>

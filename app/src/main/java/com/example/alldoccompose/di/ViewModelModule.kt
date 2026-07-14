@@ -51,12 +51,7 @@ val viewModelModule = module {
     }
     viewModel {
         JunkCleanerViewModel(
-            storageApkFilesUseCase = get(),
-            junkResidualFilesUseCase = get(),
-            appInternalStorageUseCase = get(),
-            tempFilesUseCase = get(),
-            cacheFilesUseCase = get(),
-            cleanSelectedJunkUseCase = get(),
+            junkCleanerRepository = get(),
         )
     }
 

@@ -68,6 +68,18 @@
     <string name="settings_general">General</string>
     <string name="settings_add_widgets">Add Widgets</string>
     <string name="settings_add_widgets_desc">Make your experience better with widget.</string>
+    <string name="widget_phone_cleaner">Phone Cleaner</string>
+    <string name="widget_phone_cleaner_desc">Powerful widget to quickly free up space</string>
+    <string name="widget_clean_size">Clean %1$s</string>
+    <string name="widget_remove_duplicate">Remove Duplicate</string>
+    <string name="widget_remove_duplicate_desc">Find Duplicate files and free extra space</string>
+    <string name="widget_remove_size">Remove %1$s</string>
+    <string name="widget_media_compressor">Media Compressor</string>
+    <string name="widget_media_compressor_desc">Use this widget to save your space</string>
+    <string name="widget_save_size">Save %1$s</string>
+    <string name="widget_add_to_widgets">Add to Widgets</string>
+    <string name="widget_pin_not_supported">Long press home screen, choose Widgets, then add Phone Cleaner manually.</string>
+    <string name="widget_already_added">Widget already added. Existing widget updated.</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_value">English</string>
     <string name="settings_more">More</string>
@@ -127,5 +139,12 @@
     <string name="battery_voltage">Voltage</string>
     <string name="battery_capacity">Capacity</string>
     <string name="battery_step_number">%1$d.</string>
+    <string name="exitApp">Exit App</string>
+    <string name="exitAppDescription">Do you really want to quit the app</string>
+    <string name="no">No</string>
+    <string name="yes">Yes</string>
+    <string name="please_rate">Please Rate</string>
+    <string name="rate_us_description">"If you Enjoy using our app,\nPlease rate us "</string>
+    <string name="done">Done</string>
 
 </resources>

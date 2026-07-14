@@ -33,6 +33,10 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    buildFeatures {
+        buildConfig = true
+        resValues = true
+    }
 }
 
 dependencies {
@@ -78,6 +82,10 @@ dependencies {
     //   #shimmer
     implementation(libs.shimmer.compose)
     implementation(libs.androidx.lottie)
+
+    // # Glance App Widgets
+    implementation(libs.glance.appwidget)
+    implementation(libs.glance.material3)
 
     // # Coil image loading
     implementation(libs.coil.compose)

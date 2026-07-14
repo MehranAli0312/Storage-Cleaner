@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -20,6 +21,8 @@ import com.example.alldoccompose.ui.graph.DashboardNavGraph
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.bottomBarRoutes
 import com.example.alldoccompose.ui.screens.bottomBar.BottomNavigationBar
+import com.example.alldoccompose.ui.screens.bottomSheet.ExitPopUp
+import com.example.alldoccompose.widget.WidgetNavigation
 
 @Composable
 fun DashboardScreen(navParentController: NavHostController) {
@@ -35,10 +38,26 @@ fun DashboardScreen(navParentController: NavHostController) {
         mutableStateOf(false)
     }
 
-//    ExitPopUp(showExitDialog) {
-//        showExitDialog.value = false
-//        activity?.finishAffinity()
-//    }
+    DisposableEffect(bottomNavController) {
+        WidgetNavigation.onNavigateRequest = { route ->
+            bottomNavController.navigate(route) {
+                launchSingleTop = true
+            }
+        }
+        WidgetNavigation.consumePendingDestination()?.let { route ->
+            bottomNavController.navigate(route) {
+                launchSingleTop = true
+            }
+        }
+        onDispose {
+            WidgetNavigation.onNavigateRequest = null
+        }
+    }
+
+    ExitPopUp(showExitDialog) {
+        showExitDialog.value = false
+        activity?.finishAffinity()
+    }
 
     BackHandler {
         when (currentRoute) {
@@ -53,7 +72,7 @@ fun DashboardScreen(navParentController: NavHostController) {
             }
 
             else -> {
-                bottomNavController.navigate(NavRoute.ExitScreenRoute.route)
+                showExitDialog.value = true
             }
         }
     }

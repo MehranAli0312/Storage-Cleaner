@@ -47,7 +47,7 @@ fun ToolsScreen(navController: NavHostController) {
                     modifier = Modifier
                         .size(52.dp)
                         .bounceClick {
-                            navController.navigate(NavRoute.UpgradeScreenRoute.route)
+                            navController.navigate(NavRoute.ProScreenRoute.route)
                         },
                 )
             },

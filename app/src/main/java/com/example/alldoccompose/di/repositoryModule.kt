@@ -6,6 +6,7 @@ import com.example.alldoccompose.data.repoImpl.AppsRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.BatteryRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.CacheFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.CleanJunkFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.JunkCleanerRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkResidualFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LargeFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LanguageRepositoryImpl
@@ -21,6 +22,7 @@ import com.example.alldoccompose.domain.repo.AppInternalStorageRepository
 import com.example.alldoccompose.domain.repo.AppsRepository
 import com.example.alldoccompose.data.repoImpl.WhatsAppMediaRepositoryImpl
 import com.example.alldoccompose.domain.repo.BatteryRepository
+import com.example.alldoccompose.domain.repo.JunkCleanerRepository
 import com.example.alldoccompose.domain.repo.JunkResidualFilesRepository
 import com.example.alldoccompose.domain.repo.LargeFilesRepository
 import com.example.alldoccompose.domain.repo.LanguageRepository
@@ -30,6 +32,7 @@ import com.example.alldoccompose.domain.repo.StorageApkFilesRepository
 import com.example.alldoccompose.domain.repo.TempFilesRepository
 import com.example.alldoccompose.domain.repo.ThemeRepository
 import com.example.alldoccompose.domain.repo.WhatsAppMediaRepository
+import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
 
@@ -46,6 +49,18 @@ val repositoryModule = module {
     single<BatteryRepository> { BatteryRepositoryImpl(get(), get()) }
 
     single<JunkResidualFilesRepository> { JunkResidualFilesRepositoryImpl(get()) }
+
+    single<JunkCleanerRepository> {
+        JunkCleanerRepositoryImpl(
+            storageApkFilesUseCase = get(),
+            junkResidualFilesUseCase = get(),
+            appInternalStorageUseCase = get(),
+            tempFilesUseCase = get(),
+            cacheFilesUseCase = get(),
+            cleanSelectedJunkUseCase = get(),
+            appContext = androidContext(),
+        )
+    }
 
     single<TempFilesRepository> { TempFilesRepositoryImpl(get()) }
 

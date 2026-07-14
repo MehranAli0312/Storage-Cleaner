@@ -35,6 +35,7 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.SplashViewModel
+import com.example.alldoccompose.widget.WidgetNavigation
 import com.example.common.Constants.splashEnd
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
@@ -49,7 +50,8 @@ fun SplashScreen(
     val splashColors = AppTheme.extendedColors
 
     LaunchedEffect(Unit) {
-        delay(2000L)
+        val splashDelay = if (WidgetNavigation.hasPendingDestination()) 0L else 2000L
+        delay(splashDelay)
         goToHome(navParentController)
     }
 

@@ -39,6 +39,7 @@ ads = "25.4.0"
 gms = "4.5.0"
 billing = "9.1.0"
 activityKtx = "1.13.0"
+glance = "1.1.1"
 
 
 [libraries]
@@ -122,6 +123,8 @@ koin-android = { group = "io.insert-koin", name = "koin-android", version.ref = 
 koin-androidx-compose = { group = "io.insert-koin", name = "koin-androidx-compose", version.ref = "koin" }
 koin-android-viewmodel = { group = "io.insert-koin", name = "koin-android", version.ref = "koin" }
 androidx-activity-ktx = { group = "androidx.activity", name = "activity-ktx", version.ref = "activityKtx" }
+glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", version.ref = "glance" }
+glance-material3 = { group = "androidx.glance", name = "glance-material3", version.ref = "glance" }
 
 
 [plugins]

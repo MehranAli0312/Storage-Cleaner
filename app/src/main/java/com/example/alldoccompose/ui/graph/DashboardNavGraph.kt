@@ -10,6 +10,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
+import com.example.alldoccompose.ui.screens.AddWidgetsScreen
 import com.example.alldoccompose.ui.screens.AiApkSeeAllScreen
 import com.example.alldoccompose.ui.screens.AiCleanerScreen
 import com.example.alldoccompose.ui.screens.AiLargeFilesSeeAllScreen
@@ -17,20 +18,22 @@ import com.example.alldoccompose.ui.screens.AiMediaSeeAllScreen
 import com.example.alldoccompose.ui.screens.AppCleanerScreen
 import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.BatteryManagerScreen
-import com.example.alldoccompose.ui.screens.duplicate.DuplicateAudioScreen
-import com.example.alldoccompose.ui.screens.duplicate.DuplicateFileScreen
-import com.example.alldoccompose.ui.screens.duplicate.DuplicatePhotoScreen
-import com.example.alldoccompose.ui.screens.duplicate.DuplicateVideoScreen
-import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
+import com.example.alldoccompose.ui.screens.LocalizeScreen
+import com.example.alldoccompose.ui.screens.ProScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
 import com.example.alldoccompose.ui.screens.ToolsScreen
 import com.example.alldoccompose.ui.screens.WAAudioSeeAllScreen
 import com.example.alldoccompose.ui.screens.WACleanerScreen
 import com.example.alldoccompose.ui.screens.WADocSeeAllScreen
 import com.example.alldoccompose.ui.screens.WASeeAllScreen
+import com.example.alldoccompose.ui.screens.duplicate.DuplicateAudioScreen
+import com.example.alldoccompose.ui.screens.duplicate.DuplicateFileScreen
+import com.example.alldoccompose.ui.screens.duplicate.DuplicatePhotoScreen
+import com.example.alldoccompose.ui.screens.duplicate.DuplicateVideoScreen
+import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
 import com.example.alldoccompose.util.WhatsAppMediaType
 
 val bottomTabIndexMap = mapOf(
@@ -79,6 +82,10 @@ fun DashboardNavGraph(
         addDuplicateFileScreen(navController, this)
 
         addBatteryManagerScreen(navController, this)
+        addLanguageScreen(navController, this)
+        addAddWidgetsScreen(navController, this)
+
+        addProScreen(navController, this)
 
     }
 }
@@ -325,6 +332,36 @@ private fun addBatteryManagerScreen(
         route = NavRoute.BatteryManagerScreenRoute.route
     ) {
         BatteryManagerScreen(navController = navController)
+    }
+}
+
+private fun addLanguageScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.LanguageScreenRoute.route
+    ) {
+        LocalizeScreen(navController = navController)
+    }
+}
+
+private fun addAddWidgetsScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AddWidgetsScreenRoute.route
+    ) {
+        AddWidgetsScreen(navController = navController)
+    }
+}
+
+private fun addProScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ProScreenRoute.route
+    ) {
+        ProScreen(navController = navController)
     }
 }
 
