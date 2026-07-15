@@ -30,7 +30,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateSet
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +55,7 @@ import com.example.alldoccompose.domain.models.LargeFileEntity
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.LargeFilesLoadingState
@@ -88,6 +91,7 @@ fun AiLargeFilesSeeAllScreen(
     val selectedCount = selectedPaths.size
     val totalSelectedBytes = allItems.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
     val allSelected = allItems.isNotEmpty() && allItems.all { it.path in selectedPaths }
+    var showDeleteDialog by remember { mutableStateOf(false) }
 
     val screenTitle = if (selectedCount > 0)
         stringResource(R.string.n_selected, selectedCount)
@@ -175,11 +179,7 @@ fun AiLargeFilesSeeAllScreen(
         ) {
             AnimatedButton(
                 cornerRadius = 12.dp,
-                onClick = {
-                    vm.deleteFiles(selectedPaths.toList()) {
-                        selectedPaths.clear()
-                    }
-                },
+                onClick = { showDeleteDialog = true },
             ) {
                 Text(
                     text = stringResource(
@@ -194,6 +194,17 @@ fun AiLargeFilesSeeAllScreen(
             }
         }
     }
+
+    DeleteConfirmationDialog(
+        visible = showDeleteDialog,
+        onDismiss = { showDeleteDialog = false },
+        onConfirm = {
+            showDeleteDialog = false
+            vm.deleteFiles(selectedPaths.toList()) {
+                selectedPaths.clear()
+            }
+        },
+    )
 }
 
 @Composable

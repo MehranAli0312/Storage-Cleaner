@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
+import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.common.AddSpacer
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
@@ -35,6 +36,7 @@ import com.example.alldoccompose.ui.models.duplicateItems
 
 @Composable
 fun RemoveDuplicateScreen(navController: NavHostController) {
+    val permissionManager = LocalAppPermissionManager.current
 
     Column(modifier = Modifier.fillMaxSize()) {
 
@@ -63,7 +65,9 @@ fun RemoveDuplicateScreen(navController: NavHostController) {
                     item = item,
                     onClick = {
                         if (item.route.isNotEmpty()) {
-                            navController.navigate(item.route)
+                            permissionManager.runWithRoute(item.route) {
+                                navController.navigate(item.route)
+                            }
                         }
                     },
                 )

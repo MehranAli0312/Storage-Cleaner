@@ -96,7 +96,6 @@ fun BatteryInfoScreen(
             // steps of completion for showing in ui here.
             BatteryOptimizeStepsSection(
                 steps = state.visibleOptimizeSteps,
-                isComplete = state.isOptimizationComplete,
             )
 
             Spacer(Modifier.height(36.dp))
@@ -129,48 +128,21 @@ fun BatteryInfoScreen(
 @Composable
 private fun BatteryOptimizeStepsSection(
     steps: List<BatteryOptimizeStepUi>,
-    isComplete: Boolean,
 ) {
     Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        AnimatedVisibility(
-            visible = isComplete,
-            enter = fadeIn() + slideInVertically { -it / 3 },
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Image(
-                    painter = painterResource(R.drawable.ic_battery_success),
-                    contentDescription = null,
-                    modifier = Modifier.size(110.dp),
-                )
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = stringResource(R.string.battery_successful),
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 22.sp,
-                    ),
-                )
-                Spacer(Modifier.height(28.dp))
-            }
-        }
-
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            steps.forEach { stepUi ->
-                AnimatedVisibility(
-                    visible = true,
-                    enter = fadeIn() + slideInVertically { it / 2 },
-                ) {
-                    BatteryOptimizeStepRow(stepUi = stepUi)
-                }
+        steps.forEach { stepUi ->
+            AnimatedVisibility(
+                visible = true,
+                enter = fadeIn() + slideInVertically { it / 2 },
+            ) {
+                BatteryOptimizeStepRow(stepUi = stepUi)
             }
         }
     }
+
 }
 
 @Composable
@@ -183,15 +155,6 @@ private fun BatteryOptimizeStepRow(stepUi: BatteryOptimizeStepUi) {
             .padding(vertical = 6.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = stringResource(R.string.battery_step_number, step.number),
-            style = MaterialTheme.typography.labelMedium.copy(
-                fontWeight = FontWeight.Bold,
-                color = AppMainColor,
-                fontSize = 13.sp,
-            ),
-            modifier = Modifier.width(28.dp),
-        )
 
         Image(
             painter = painterResource(step.iconRes),
@@ -201,22 +164,15 @@ private fun BatteryOptimizeStepRow(stepUi: BatteryOptimizeStepUi) {
 
         Spacer(Modifier.width(12.dp))
 
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(step.titleRes),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp,
-                ),
-            )
-            Text(
-                text = stringResource(step.subtitleRes),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                    fontSize = 12.sp,
-                ),
-            )
-        }
+        Text(
+            modifier = Modifier.weight(1f),
+            text = stringResource(step.titleRes),
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+            ),
+        )
+
 
         when (stepUi.status) {
             BatteryOptimizeStepStatus.RUNNING -> {

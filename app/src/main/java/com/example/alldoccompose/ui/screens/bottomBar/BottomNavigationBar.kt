@@ -33,7 +33,8 @@ import com.example.alldoccompose.ui.theme.AppMainColor
 
 @Composable
 fun BottomNavigationBar(
-    navController: NavController
+    navController: NavController,
+    onBeforeNavigate: (BottomNavItem) -> Boolean = { true },
 ) {
     val items = listOf(
         BottomNavItem.HomeItem, BottomNavItem.RecentItem, BottomNavItem.BookmarkItem
@@ -64,6 +65,7 @@ fun BottomNavigationBar(
                             .weight(1f)
                             .heightIn(56.dp)
                             .bounceClick {
+                                if (!onBeforeNavigate(item)) return@bounceClick
                                 navController.navigate(item.route) {
                                     // Pop up to the start destination of the current navigation graph
                                     popUpTo(navController.graph.id) {

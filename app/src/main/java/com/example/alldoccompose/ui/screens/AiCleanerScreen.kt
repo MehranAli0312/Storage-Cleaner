@@ -506,6 +506,7 @@ private fun AiLargeFileThumbnail(file: LargeFileEntity) {
                 Image(
                     painter = painterResource(largeFileIconRes(file.extension, file.mimeType)),
                     contentDescription = file.name,
+                    modifier = Modifier.size(40.dp)
                 )
             }
         }
@@ -582,7 +583,7 @@ internal fun largeFileIconRes(extension: String, mimeType: String?): Int = when 
     extension in listOf("xls", "xlsx") -> R.drawable.ic_xl
     extension in listOf("ppt", "pptx") -> R.drawable.ic_ppt
     extension == "txt" -> R.drawable.ic_text
-    extension in listOf("zip", "rar", "7z", "gz", "tar", "bz2") -> R.drawable.ic_files
+    extension in listOf("zip", "rar", "7z", "gz", "tar", "bz2") -> R.drawable.ic_text
     extension == "apk" -> R.drawable.ic_apk_cache
     extension in listOf(
         "mp3",
@@ -596,5 +597,5 @@ internal fun largeFileIconRes(extension: String, mimeType: String?): Int = when 
     ) -> R.drawable.audio_place
 
     mimeType?.startsWith("audio/") == true -> R.drawable.audio_place
-    else -> R.drawable.ic_files
+    else -> R.drawable.ic_text
 }

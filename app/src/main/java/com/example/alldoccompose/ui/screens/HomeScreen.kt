@@ -38,6 +38,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.animation.AppAnimation
+import com.example.alldoccompose.permission.AppPermission
+import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.AppButton
 import com.example.alldoccompose.ui.common.LottieView
@@ -59,6 +61,9 @@ fun HomeScreen(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val isJunkAvailable = uiState.totalSelectedSizeBytes > 0
+    val permissionManager = LocalAppPermissionManager.current
+    val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
+    val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
 
     Column(modifier = Modifier.fillMaxSize()) {
         AppBar(
@@ -98,8 +103,7 @@ fun HomeScreen(
                             .padding(
                                 bottom = SmartCleaningButtonHalfHeight + 5.dp,
                             ),
-                        totalSizeBytes = uiState.totalSelectedSizeBytes,
-                        isScanning = uiState.isScanning
+                        totalSizeBytes = uiState.totalSelectedSizeBytes
                     )
                 }
 
@@ -123,9 +127,13 @@ fun HomeScreen(
                     text = stringResource(R.string.smart_cleaning),
                     iconRes = R.drawable.ic_rocket,
                     iconContentDescription = stringResource(R.string.smart_cleaning),
-                    enabled = isJunkAvailable,
+                    enabled = isJunkAvailable || !hasAllFilesAccess,
                     onClick = {
-                        navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
+                        permissionManager.runWithAllFilesAccess {
+                            if (isJunkAvailable) {
+                                navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
+                            }
+                        }
                     },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
@@ -147,7 +155,9 @@ fun HomeScreen(
                     .padding(top = SmartCleaningButtonHalfHeight + 15.dp),
                 onItemClick = { item ->
                     if (item.route.isNotEmpty()) {
-                        navController.navigate(item.route)
+                        permissionManager.runWithRoute(item.route) {
+                            navController.navigate(item.route)
+                        }
                     }
                 },
             )
@@ -158,7 +168,6 @@ fun HomeScreen(
 @Composable
 private fun JunkStorageIndicatorHome(
     modifier: Modifier = Modifier,
-    isScanning: Boolean = false,
     totalSizeBytes: Long = 0L,
 ) {
     val storageDisplay = totalSizeBytes.toStorageSizeDisplay()

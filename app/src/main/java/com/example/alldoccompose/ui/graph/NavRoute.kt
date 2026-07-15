@@ -30,6 +30,8 @@ private object Routes {
     const val DUPLICATE_AUDIO_SCREEN = "DUPLICATE_AUDIO_SCREEN"
     const val DUPLICATE_FILE_SCREEN = "DUPLICATE_FILE_SCREEN"
     const val BATTERY_MANAGER_SCREEN = "BATTERY_MANAGER_SCREEN"
+    const val INTERNET_SPEED_GO_SCREEN = "INTERNET_SPEED_GO_SCREEN"
+    const val INTERNET_SPEED_TEST_SCREEN = "INTERNET_SPEED_TEST_SCREEN"
 }
 
 sealed class NavRoute(val route: String) {
@@ -69,7 +71,8 @@ sealed class NavRoute(val route: String) {
     data object DuplicateAudioScreenRoute : NavRoute(Routes.DUPLICATE_AUDIO_SCREEN)
     data object DuplicateFileScreenRoute : NavRoute(Routes.DUPLICATE_FILE_SCREEN)
 
-    data object BatteryManagerScreenRoute : NavRoute(Routes.BATTERY_MANAGER_SCREEN  )
-
+    data object BatteryManagerScreenRoute : NavRoute(Routes.BATTERY_MANAGER_SCREEN)
+    data object InternetSpeedGoScreenRoute : NavRoute(Routes.INTERNET_SPEED_GO_SCREEN)
+    data object InternetSpeedTestScreenRoute : NavRoute(Routes.INTERNET_SPEED_TEST_SCREEN)
 
 }

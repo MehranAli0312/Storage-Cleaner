@@ -14,9 +14,11 @@ import com.example.alldoccompose.data.local.LargeFilesDataSource
 import com.example.alldoccompose.data.local.StorageApkFilesScanner
 import com.example.alldoccompose.data.local.TempFilesScanner
 import com.example.alldoccompose.data.local.VideoDataSource
+import com.example.alldoccompose.data.local.NetworkConnectivityChecker
 import com.example.alldoccompose.data.local.whatsAppMedia.WhatsAppMediaDataSource
 import com.example.alldoccompose.data.local.whatsAppMedia.WhatsAppMediaDataSourceImpl
 import com.example.alldoccompose.data.receiver.BatteryReceiverManager
+import com.example.alldoccompose.permission.AppPermissionManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
@@ -26,6 +28,7 @@ val localModule = module {
     single { AllDocumentsSource() }
 
     single { AppDataStore(get()) }
+    single { AppPermissionManager(androidContext()) }
 
     single { BatteryReceiverManager(get()) }
     single { BatteryOptimizeHelper(get()) }
@@ -40,6 +43,8 @@ val localModule = module {
     single { VideoDataSource() }
     single { AudioDataSource() }
     single { LargeFilesDataSource() }
+
+    single { NetworkConnectivityChecker(androidContext()) }
 
     single<WhatsAppMediaDataSource> { WhatsAppMediaDataSourceImpl(get()) }
 

@@ -7,6 +7,8 @@ import com.example.alldoccompose.domain.usecase.GetBatteryInfoUseCase
 import com.example.alldoccompose.domain.usecase.OptimizeBatteryStepsUseCase
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.CacheFilesUseCase
+import com.example.alldoccompose.domain.usecase.CheckInternetConnectivityUseCase
+import com.example.alldoccompose.domain.usecase.RunSpeedTestUseCase
 import com.example.alldoccompose.domain.usecase.CleanSelectedJunkUseCase
 import com.example.alldoccompose.domain.usecase.JunkResidualFilesUseCase
 import com.example.alldoccompose.domain.usecase.LargeFilesUseCase
@@ -39,4 +41,7 @@ val useCaseModule = module {
     factory { WhatsAppMediaUseCase(get()) }
 
     factory { GetAppsUseCase(repository = get()) }
+
+    factory { CheckInternetConnectivityUseCase(get()) }
+    factory { RunSpeedTestUseCase(get()) }
 }

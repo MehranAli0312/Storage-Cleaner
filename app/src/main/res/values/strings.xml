@@ -61,6 +61,11 @@
     <string name="uninstall_button">Uninstall</string>
     <string name="clear_selection">Clear selection</string>
     <string name="close">Close</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete_dialog_title">Delete</string>
+    <string name="delete_dialog_message">Are you sure you want to permanently delete these files?</string>
+    <string name="delete_dialog_confirm">Delete</string>
+    <string name="delete_dialog_confirm_countdown">Delete (%1$ds)</string>
 
     <!-- Settings Screen -->
     <string name="settings_remove_ads">Remove ADS</string>
@@ -113,6 +118,10 @@
     <string name="no_duplicate_audios">No duplicate audios found</string>
     <string name="no_duplicate_files">No duplicate files found</string>
     <string name="storage_permission_required">Storage permission is required to scan photos</string>
+    <string name="permission_notice_title">Notice</string>
+    <string name="permission_all_files_message">Permission required to read all files.</string>
+    <string name="permission_modify_settings_message">Permission required to modify system settings.</string>
+    <string name="permission_go">Go</string>
     <string name="retry">Retry</string>
 
     <!-- Tools Screen -->
@@ -146,5 +155,19 @@
     <string name="please_rate">Please Rate</string>
     <string name="rate_us_description">"If you Enjoy using our app,\nPlease rate us "</string>
     <string name="done">Done</string>
+    <string name="you_are_connected_to_the_internet">You are connected to the internet</string>
+
+    <!-- Internet Speed Test -->
+    <string name="no_internet_connection">No internet connection</string>
+    <string name="speed_test_checking_connection">Checking internet connection…</string>
+    <string name="speed_test_preparing">Preparing speed test…</string>
+    <string name="speed_test_connecting">Connecting to server…</string>
+    <string name="speed_test_testing_download">Testing download speed…</string>
+    <string name="speed_test_testing_upload">Testing upload speed…</string>
+    <string name="speed_test_completed">Speed test completed</string>
+    <string name="speed_test_failed">Speed test failed. Please try again.</string>
+    <string name="speed_test_download">Download</string>
+    <string name="speed_test_upload">Upload</string>
+    <string name="speed_test_try_again">Try Again</string>
 
 </resources>

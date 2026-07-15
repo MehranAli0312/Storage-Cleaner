@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
+import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.animation.staggeredEnter
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.LottieView
@@ -35,6 +36,7 @@ import com.example.alldoccompose.ui.models.toolItems
 
 @Composable
 fun ToolsScreen(navController: NavHostController) {
+    val permissionManager = LocalAppPermissionManager.current
 
     Column(modifier = Modifier.fillMaxSize()) {
 
@@ -69,7 +71,9 @@ fun ToolsScreen(navController: NavHostController) {
                         .staggeredEnter(index = index),
                     onClick = {
                         if (item.route.isNotEmpty()) {
-                            navController.navigate(item.route)
+                            permissionManager.runWithRoute(item.route) {
+                                navController.navigate(item.route)
+                            }
                         }
                     },
                 )

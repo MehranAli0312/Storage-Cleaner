@@ -23,7 +23,11 @@ val toolItems = listOf(
         R.string.tool_battery_manager,
         NavRoute.BatteryManagerScreenRoute.route
     ),
-    ToolItem(R.drawable.internet_speed_test_icon, R.string.tool_internet_speed),
+    ToolItem(
+        R.drawable.internet_speed_test_icon,
+        R.string.tool_internet_speed,
+        NavRoute.InternetSpeedGoScreenRoute.route
+    ),
     ToolItem(R.drawable.media_compressor, R.string.tool_photo_compressor),
     ToolItem(R.drawable.duplicate_contact, R.string.tool_duplicate_contact),
     ToolItem(R.drawable.calendar_cleaner, R.string.tool_calendar_cleaner),

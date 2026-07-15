@@ -1,0 +1,33 @@
+package com.example.alldoccompose.permission
+
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.os.Build
+import android.provider.Settings
+
+object AppPermissionLauncher {
+
+    fun createSettingsIntent(context: Context, permission: AppPermission): Intent? {
+        return when (permission) {
+            AppPermission.AllFilesAccess -> createAllFilesAccessIntent(context)
+            AppPermission.ModifySystemSettings -> createModifySettingsIntent(context)
+        }
+    }
+
+    private fun createAllFilesAccessIntent(context: Context): Intent? {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+
+        return Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+            data = Uri.parse("package:${context.packageName}")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    }
+
+    private fun createModifySettingsIntent(context: Context): Intent {
+        return Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS).apply {
+            data = Uri.parse("package:${context.packageName}")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    }
+}

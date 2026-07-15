@@ -5,6 +5,7 @@ import com.example.alldoccompose.domain.models.BatteryOptimizeStep
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
+import kotlin.time.Duration.Companion.milliseconds
 
 class OptimizeBatteryStepsUseCase(
     private val optimizeHelper: BatteryOptimizeHelper,
@@ -24,9 +25,9 @@ class OptimizeBatteryStepsUseCase(
             withContext(Dispatchers.IO) {
                 optimizeHelper.apply(step)
             }
-            delay(STEP_VISIBLE_MS)
+            delay(STEP_VISIBLE_MS.milliseconds)
             onStepCompleted(step)
-            delay(STEP_GAP_MS)
+            delay(STEP_GAP_MS.milliseconds)
         }
         onAllCompleted()
     }

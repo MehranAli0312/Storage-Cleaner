@@ -20,6 +20,8 @@ import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.BatteryManagerScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
+import com.example.alldoccompose.ui.screens.InternetSpeedGoScreen
+import com.example.alldoccompose.ui.screens.InternetSpeedTestScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.LocalizeScreen
 import com.example.alldoccompose.ui.screens.ProScreen
@@ -82,6 +84,8 @@ fun DashboardNavGraph(
         addDuplicateFileScreen(navController, this)
 
         addBatteryManagerScreen(navController, this)
+        addInternetSpeedGoScreen(navController, this)
+        addInternetSpeedTestScreen(navController, this)
         addLanguageScreen(navController, this)
         addAddWidgetsScreen(navController, this)
 
@@ -332,6 +336,26 @@ private fun addBatteryManagerScreen(
         route = NavRoute.BatteryManagerScreenRoute.route
     ) {
         BatteryManagerScreen(navController = navController)
+    }
+}
+
+private fun addInternetSpeedGoScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.InternetSpeedGoScreenRoute.route
+    ) {
+        InternetSpeedGoScreen(navController = navController)
+    }
+}
+
+private fun addInternetSpeedTestScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.InternetSpeedTestScreenRoute.route
+    ) {
+        InternetSpeedTestScreen(navController = navController)
     }
 }
 

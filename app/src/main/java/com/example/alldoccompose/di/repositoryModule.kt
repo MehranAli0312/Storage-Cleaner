@@ -9,6 +9,8 @@ import com.example.alldoccompose.data.repoImpl.CleanJunkFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkCleanerRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkResidualFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LargeFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.InternetSpeedRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.NetworkConnectivityRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LanguageRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.MediaFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.SplashStatusRepositoryImpl
@@ -24,7 +26,9 @@ import com.example.alldoccompose.data.repoImpl.WhatsAppMediaRepositoryImpl
 import com.example.alldoccompose.domain.repo.BatteryRepository
 import com.example.alldoccompose.domain.repo.JunkCleanerRepository
 import com.example.alldoccompose.domain.repo.JunkResidualFilesRepository
+import com.example.alldoccompose.domain.repo.InternetSpeedRepository
 import com.example.alldoccompose.domain.repo.LargeFilesRepository
+import com.example.alldoccompose.domain.repo.NetworkConnectivityRepository
 import com.example.alldoccompose.domain.repo.LanguageRepository
 import com.example.alldoccompose.domain.repo.MediaFilesRepository
 import com.example.alldoccompose.domain.repo.SplashStatusRepository
@@ -79,5 +83,8 @@ val repositoryModule = module {
     single<WhatsAppMediaRepository> { WhatsAppMediaRepositoryImpl(get()) }
 
     single<LargeFilesRepository> { LargeFilesRepositoryImpl(get(), get()) }
+
+    single<NetworkConnectivityRepository> { NetworkConnectivityRepositoryImpl(get()) }
+    single<InternetSpeedRepository> { InternetSpeedRepositoryImpl() }
 }
 

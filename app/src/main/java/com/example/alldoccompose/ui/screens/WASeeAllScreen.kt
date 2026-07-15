@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateSet
@@ -58,6 +59,7 @@ import com.example.alldoccompose.domain.models.WhatsAppMediaEntity
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
 import com.example.alldoccompose.util.WhatsAppMediaType
 import com.example.alldoccompose.util.formatStorageSize
@@ -120,6 +122,7 @@ fun WASeeAllScreen(
         .filter { it.path in selectedPaths }
         .sumOf { it.sizeInBytes }
     val allSelected = currentItems.isNotEmpty() && currentItems.all { it.path in selectedPaths }
+    var showDeleteDialog by remember { mutableStateOf(false) }
 
     val screenTitle = if (selectedCount > 0)
         stringResource(R.string.n_selected, selectedCount)
@@ -253,11 +256,7 @@ fun WASeeAllScreen(
         ) {
             AnimatedButton(
                 cornerRadius = 12.dp,
-                onClick = {
-                    vm.deleteFiles(selectedPaths.toList()) {
-                        selectedPaths.clear()
-                    }
-                },
+                onClick = { showDeleteDialog = true },
             ) {
                 Text(
                     text = stringResource(
@@ -272,6 +271,17 @@ fun WASeeAllScreen(
             }
         }
     }
+
+    DeleteConfirmationDialog(
+        visible = showDeleteDialog,
+        onDismiss = { showDeleteDialog = false },
+        onConfirm = {
+            showDeleteDialog = false
+            vm.deleteFiles(selectedPaths.toList()) {
+                selectedPaths.clear()
+            }
+        },
+    )
 }
 
 @Composable

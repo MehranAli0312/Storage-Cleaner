@@ -37,6 +37,11 @@ android {
         buildConfig = true
         resValues = true
     }
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
 }
 
 dependencies {
@@ -90,6 +95,8 @@ dependencies {
     // # Coil image loading
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
+
+    implementation(libs.okhttp)
 
     //  # Firebase
     implementation(platform(libs.firebase.bom))

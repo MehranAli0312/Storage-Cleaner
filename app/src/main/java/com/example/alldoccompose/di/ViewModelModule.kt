@@ -10,6 +10,8 @@ import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
 import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
 import com.example.alldoccompose.ui.vm.JunkResidualFilesViewModel
+import com.example.alldoccompose.ui.vm.InternetSpeedGoViewModel
+import com.example.alldoccompose.ui.vm.InternetSpeedTestViewModel
 import com.example.alldoccompose.ui.vm.LanguageViewModel
 import com.example.alldoccompose.ui.vm.MediaFilesViewModel
 import com.example.alldoccompose.ui.vm.SplashViewModel
@@ -54,5 +56,8 @@ val viewModelModule = module {
             junkCleanerRepository = get(),
         )
     }
+
+    viewModel { InternetSpeedGoViewModel(get()) }
+    viewModel { InternetSpeedTestViewModel(get(), get()) }
 
 }
