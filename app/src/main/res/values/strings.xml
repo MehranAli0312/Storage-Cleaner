@@ -169,5 +169,6 @@
     <string name="speed_test_download">Download</string>
     <string name="speed_test_upload">Upload</string>
     <string name="speed_test_try_again">Try Again</string>
+    <string name="processing">Processing</string>
 
 </resources>
