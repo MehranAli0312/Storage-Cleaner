@@ -109,7 +109,7 @@ fun PermissionNoticeCard(
             contentAlignment = Alignment.Center,
         ) {
             Text(
-                text = stringResource(com.example.alldoccompose.R.string.permission_go),
+                text = stringResource(com.example.alldoccompose.R.string.go),
                 style = MaterialTheme.typography.labelMedium.copy(
                     color = androidx.compose.ui.graphics.Color.White,
                     fontWeight = FontWeight.SemiBold,

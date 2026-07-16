@@ -5,7 +5,7 @@ import com.example.alldoccompose.R
 
 data class WidgetItem(
     val id: String,
-    @DrawableRes val iconRes: Int,
+    @param:DrawableRes @get:DrawableRes val iconRes: Int,
     val titleRes: Int,
     val descriptionRes: Int,
     val actionRes: Int,

@@ -5,9 +5,9 @@ import androidx.annotation.StringRes
 import com.example.alldoccompose.R
 
 enum class BatteryOptimizeStep(
-    @DrawableRes val iconRes: Int,
-    @StringRes val titleRes: Int,
-    @StringRes val subtitleRes: Int,
+    @param:DrawableRes @get:DrawableRes val iconRes: Int,
+    @param:StringRes @get:StringRes val titleRes: Int,
+    @param:StringRes @get:StringRes val subtitleRes: Int,
 ) {
     SCREEN_TIMEOUT(
         iconRes = R.drawable.ic_screen_time_out,

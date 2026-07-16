@@ -19,6 +19,7 @@ import com.example.alldoccompose.ui.screens.AppCleanerScreen
 import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.BatteryManagerScreen
 import com.example.alldoccompose.ui.screens.CleanerProcessingScreen
+import com.example.alldoccompose.ui.screens.CleanerSuccessScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedGoScreen
@@ -70,6 +71,7 @@ fun DashboardNavGraph(
 
         addAiCleanerScreen(navController, this)
         addCleanerProcessingScreen(navController, this)
+        addCleanerSuccessScreen(navController, this)
         addAiMediaSeeAllScreen(navController, this)
         addAiApkSeeAllScreen(navController, this)
         addAiLargeFilesSeeAllScreen(navController, this)
@@ -235,6 +237,16 @@ private fun addCleanerProcessingScreen(
         route = NavRoute.CleanerProcessingScreenRoute.route
     ) {
         CleanerProcessingScreen(navController = navController)
+    }
+}
+
+private fun addCleanerSuccessScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.CleanerSuccessScreenRoute.route
+    ) {
+        CleanerSuccessScreen(navController = navController)
     }
 }
 

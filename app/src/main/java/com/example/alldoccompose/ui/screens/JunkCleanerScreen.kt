@@ -42,6 +42,7 @@ import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.common.junk.CleanableListItem
 import com.example.alldoccompose.ui.common.junk.JunkCategoryHeaderRow
+import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.toStorageSizeDisplay
@@ -168,16 +169,15 @@ fun JunkCleanerScreen(
                     AnimatedButton(
                         cornerRadius = 12.dp,
                         enabled = isCleanEnabled,
-                        onClick = { viewModel.cleanSelected() },
+                        onClick = {
+                            navController.navigate(NavRoute.CleanerProcessingScreenRoute.route)
+                        },
                     ) {
                         Text(
-                            text = when {
-                                uiState.isCleaning -> stringResource(R.string.cleaning_in_progress)
-                                else -> stringResource(
-                                    R.string.clean_button,
-                                    uiState.totalSelectedSizeBytes.formatStorageSize(),
-                                )
-                            },
+                            text = stringResource(
+                                R.string.clean_button,
+                                uiState.totalSelectedSizeBytes.formatStorageSize(),
+                            ),
                             style = MaterialTheme.typography.titleMedium.copy(
                                 color = Color.White,
                                 fontWeight = FontWeight.SemiBold,

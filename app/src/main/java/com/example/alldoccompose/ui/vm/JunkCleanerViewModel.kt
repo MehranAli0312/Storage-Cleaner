@@ -14,7 +14,7 @@ class JunkCleanerViewModel(
 
     fun scanAll() = junkCleanerRepository.scanAll()
 
-    fun cleanSelected() = junkCleanerRepository.cleanSelected()
+    suspend fun cleanSelected(): Long = junkCleanerRepository.cleanSelected()
 
     fun toggleCategoryExpand(type: JunkCategoryType) =
         junkCleanerRepository.toggleCategoryExpand(type)

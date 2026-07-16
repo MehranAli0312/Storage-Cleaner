@@ -95,30 +95,34 @@ class JunkCleanerRepositoryImpl(
         }
     }
 
-    override fun cleanSelected() {
+    override suspend fun cleanSelected(): Long {
         val selectedPaths = _uiState.value.categories
             .flatMap { category ->
                 category.items.filter { item -> item.id in category.selectedIds }
             }
             .map { it.id }
 
-        if (selectedPaths.isEmpty() || _uiState.value.isCleaning) return
+        if (selectedPaths.isEmpty() || _uiState.value.isCleaning) return 0L
 
-        repositoryScope.launch {
-            _uiState.update { it.copy(isCleaning = true) }
+        _uiState.update { it.copy(isCleaning = true) }
 
-            val result = withContext(Dispatchers.IO) {
-                cleanSelectedJunkUseCase.deleteFiles(selectedPaths)
-            }
-
-            showLog(
-                "JunkCleanerRepository: cleaned deleted=${result.deletedCount} | " +
-                    "failed=${result.failedCount} | freed=${result.freedBytes}",
-            )
-
-            _uiState.update { it.copy(isCleaning = false) }
-            scanAll()
+        val result = withContext(Dispatchers.IO) {
+            cleanSelectedJunkUseCase.deleteFiles(selectedPaths)
         }
+
+        showLog(
+            "JunkCleanerRepository: cleaned deleted=${result.deletedCount} | " +
+                "failed=${result.failedCount} | freed=${result.freedBytes}",
+        )
+
+        _uiState.update {
+            it.copy(
+                isCleaning = false,
+                lastFreedBytes = result.freedBytes,
+            )
+        }
+        scanAll()
+        return result.freedBytes
     }
 
     override fun toggleCategoryExpand(type: JunkCategoryType) {

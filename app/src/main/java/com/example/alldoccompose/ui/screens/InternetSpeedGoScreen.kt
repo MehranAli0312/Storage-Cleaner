@@ -157,7 +157,7 @@ private fun GoAnimation(
             verticalArrangement = Arrangement.Center,
         ) {
             Text(
-                text = stringResource(R.string.permission_go),
+                text = stringResource(R.string.go),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 18.sp,

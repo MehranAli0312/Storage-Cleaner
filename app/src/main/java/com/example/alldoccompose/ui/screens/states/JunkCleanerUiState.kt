@@ -7,6 +7,7 @@ data class JunkCleanerUiState(
     val categories: List<JunkCategory> = JunkCategoryType.displayOrder.map { JunkCategory(type = it) },
     val isScanning: Boolean = false,
     val isCleaning: Boolean = false,
+    val lastFreedBytes: Long = 0L,
 ) {
     val totalSelectedSizeBytes: Long
         get() = categories.sumOf { it.selectedSizeBytes }

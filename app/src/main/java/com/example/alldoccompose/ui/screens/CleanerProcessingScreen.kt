@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -17,23 +18,37 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.LottieView
+import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
+import kotlinx.coroutines.delay
+import org.koin.androidx.compose.koinViewModel
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
-fun CleanerProcessingScreen(navController: NavHostController) {
+fun CleanerProcessingScreen(
+    navController: NavHostController,
+    viewModel: JunkCleanerViewModel = koinViewModel(),
+) {
+    LaunchedEffect(Unit) {
+        viewModel.cleanSelected()
+        delay(2500.milliseconds)
+        navController.navigate(NavRoute.CleanerSuccessScreenRoute.route) {
+            popUpTo(NavRoute.JunkCleanerScreenRoute.route) { inclusive = true }
+        }
+    }
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .navigationBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.Center,
     ) {
-        LottieView(animationRes = R.raw.phone_cleaner, modifier = Modifier.size(200.dp))
-        Spacer(Modifier.height(40.dp))
+        LottieView(animationRes = R.raw.cleaner_processing, modifier = Modifier.size(200.dp))
+        Spacer(modifier = Modifier.height(40.dp))
         Text(
             text = stringResource(R.string.processing),
-            style = MaterialTheme.typography.titleMedium
+            style = MaterialTheme.typography.titleMedium,
         )
     }
-
 }

@@ -205,27 +205,10 @@ private fun WidgetCard(
 
 @Composable
 private fun WidgetIcon(item: WidgetItem) {
-    if (item.iconBackgroundColor != null) {
-        Box(
-            modifier = Modifier
-                .size(48.dp)
-                .clip(CircleShape)
-                .background(Color(item.iconBackgroundColor)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(item.iconRes),
-                contentDescription = null,
-                modifier = Modifier.size(24.dp),
-            )
-        }
-    } else {
-        Image(
-            painter = painterResource(item.iconRes),
-            contentDescription = null,
-            modifier = Modifier.size(48.dp),
-        )
-    }
+    Image(
+        painter = painterResource(item.iconRes),
+        contentDescription = null
+    )
 }
 
 @Composable

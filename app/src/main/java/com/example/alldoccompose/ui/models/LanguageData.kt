@@ -1,12 +1,13 @@
 package com.example.alldoccompose.ui.models
 
 import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import com.example.alldoccompose.R
 
 data class Language(
     val code: String,
     val name: String,
-    @DrawableRes val flag: Int,
+    @param:DrawableRes @get:DrawableRes val flag: Int,
     val selection: Boolean = false
 )
 

@@ -5,8 +5,8 @@ import androidx.annotation.StringRes
 import com.example.alldoccompose.R
 
 enum class JunkCategoryType(
-    @param:StringRes val titleRes: Int,
-    @param:DrawableRes val iconRes: Int,
+    @param:StringRes @get:StringRes val titleRes: Int,
+    @param:DrawableRes @get:DrawableRes val iconRes: Int,
     val isExpandable: Boolean = false,
 ) {
     JUNK(R.string.junk_files, R.drawable.ic_delete),
