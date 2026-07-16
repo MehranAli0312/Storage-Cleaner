@@ -1,8 +1,6 @@
 package com.example.alldoccompose.ui.theme
 
 import androidx.compose.material3.Typography
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -136,54 +134,3 @@ val TypographyDark = Typography(
     )
 
 )
-
-
-val twentyTitleSpanStyle: SpanStyle
-    @Composable
-    get() {
-        return SpanStyle(
-            fontFamily = appFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 20.sp,
-            letterSpacing = 1.5.sp
-        )
-    }
-
-val largeTitleSpanStyle: SpanStyle
-    @Composable
-    get() {
-        return SpanStyle(
-            fontFamily = appFontFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = 16.sp
-        )
-    }
-val mediumTitleSpanStyle: SpanStyle
-    @Composable
-    get() {
-        return SpanStyle(
-            fontFamily = appFontFamily,
-            fontWeight = FontWeight.Medium,
-            fontSize = 14.sp
-        )
-    }
-
-val smallTitleSpanStyle: SpanStyle
-    @Composable
-    get() {
-        return SpanStyle(
-            fontFamily = appFontFamily,
-            fontWeight = FontWeight.Normal,
-            fontSize = 12.sp
-        )
-    }
-
-val labelSmallTitle: TextStyle
-    @Composable
-    get() {
-        return TextStyle(
-            fontFamily = appFontFamily,
-            fontWeight = FontWeight.Thin,
-            fontSize = 11.sp
-        )
-    }

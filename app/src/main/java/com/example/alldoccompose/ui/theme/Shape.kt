@@ -13,11 +13,6 @@ val shapes = Shapes(
     extraLarge = RoundedCornerShape(32.dp)
 )
 
-val topLeftRound: RoundedCornerShape
-    @Composable
-    get() {
-        return RoundedCornerShape(25.dp, 8.dp, 25.dp, 8.dp)
-    }
 val topRound: RoundedCornerShape
     @Composable
     get() {

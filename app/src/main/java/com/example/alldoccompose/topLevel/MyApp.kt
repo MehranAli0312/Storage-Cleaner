@@ -5,7 +5,6 @@ import coil.Coil
 import coil.ImageLoader
 import coil.decode.VideoFrameDecoder
 import com.example.alldoccompose.di.localModule
-import com.example.alldoccompose.di.remoteModule
 import com.example.alldoccompose.di.repositoryModule
 import com.example.alldoccompose.di.useCaseModule
 import com.example.alldoccompose.di.viewModelModule
@@ -43,7 +42,7 @@ class MyApp : Application() {
             // Initialize Koin for dependency injection
             startKoin {
                 androidContext(this@MyApp)
-                modules(localModule, remoteModule, repositoryModule, useCaseModule, viewModelModule)
+                modules(localModule, repositoryModule, useCaseModule, viewModelModule)
             }
 
             firebaseAnalytics = Firebase.analytics

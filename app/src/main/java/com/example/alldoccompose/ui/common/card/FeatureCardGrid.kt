@@ -9,7 +9,6 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.alldoccompose.ui.animation.staggeredEnter
 import com.example.alldoccompose.ui.models.FeatureCardModel
 
 @Composable
@@ -30,8 +29,7 @@ fun FeatureCardGrid(
             FeatureCard(
                 item = item,
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .staggeredEnter(index = index),
+                    .fillMaxWidth(),
                 onClick = { onItemClick(item) },
             )
         }

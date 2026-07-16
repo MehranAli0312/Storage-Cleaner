@@ -4,13 +4,12 @@ private object Routes {
 
     const val SPLASH_SCREEN = "SPLASH_SCREEN"
     const val DASH_BOARD_SCREEN = "DASH_BOARD_SCREEN"
-    const val EXIT_SCREEN = "EXIT_SCREEN"
     const val LANGUAGE_SCREEN = "LANGUAGE_SCREEN"
-    const val ADD_WIDGETS_SCREEN = "ADD_WIDGETS_SCREEN"
     const val SETTING_SCREEN = "SETTING_SCREEN"
     const val HOME_SCREEN = "HOME_SCREEN"
-    const val TOOL_SCREEN = "RECENT_SCREEN"
     const val PRO_SCREEN = "UPGRADE_SCREEN"
+    const val PHOTO_COMPRESS_SCREEN = "PHOTO_COMPRESS_SCREEN"
+    const val PHOTO_COMPRESS_PREVIEW_SCREEN = "PHOTO_COMPRESS_PREVIEW_SCREEN"
 
     const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
@@ -39,14 +38,14 @@ private object Routes {
 sealed class NavRoute(val route: String) {
     data object SplashScreenRoute : NavRoute(Routes.SPLASH_SCREEN)
     data object DashboardScreenRoute : NavRoute(Routes.DASH_BOARD_SCREEN)
-    data object ExitScreenRoute : NavRoute(Routes.EXIT_SCREEN)
     data object SettingScreenRoute : NavRoute(Routes.SETTING_SCREEN)
     data object HomeScreenRoute : NavRoute(Routes.HOME_SCREEN)
-    data object ToolsScreenRoute : NavRoute(Routes.TOOL_SCREEN)
 
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
-    data object AddWidgetsScreenRoute : NavRoute(Routes.ADD_WIDGETS_SCREEN)
     data object ProScreenRoute : NavRoute(Routes.PRO_SCREEN)
+
+    data object PhotoCompressScreenRoute : NavRoute(Routes.PHOTO_COMPRESS_SCREEN)
+    data object PhotoCompressPreviewScreenRoute : NavRoute(Routes.PHOTO_COMPRESS_PREVIEW_SCREEN)
 
 
     data object BatteryInfoScreenRoute : NavRoute(Routes.BATTERY_INFO_SCREEN)

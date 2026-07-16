@@ -1,16 +1,13 @@
 package com.example.alldoccompose.ui.graph
 
-import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
-import com.example.alldoccompose.ui.screens.AddWidgetsScreen
 import com.example.alldoccompose.ui.screens.AiApkSeeAllScreen
 import com.example.alldoccompose.ui.screens.AiCleanerScreen
 import com.example.alldoccompose.ui.screens.AiLargeFilesSeeAllScreen
@@ -26,9 +23,10 @@ import com.example.alldoccompose.ui.screens.InternetSpeedGoScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedTestScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.LocalizeScreen
+import com.example.alldoccompose.ui.screens.PhotoCompressPreviewScreen
+import com.example.alldoccompose.ui.screens.PhotoCompressScreen
 import com.example.alldoccompose.ui.screens.ProScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
-import com.example.alldoccompose.ui.screens.ToolsScreen
 import com.example.alldoccompose.ui.screens.WAAudioSeeAllScreen
 import com.example.alldoccompose.ui.screens.WACleanerScreen
 import com.example.alldoccompose.ui.screens.WADocSeeAllScreen
@@ -40,16 +38,9 @@ import com.example.alldoccompose.ui.screens.duplicate.DuplicateVideoScreen
 import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
 import com.example.alldoccompose.util.WhatsAppMediaType
 
-val bottomTabIndexMap = mapOf(
-    NavRoute.HomeScreenRoute.route to 0,
-    NavRoute.ToolsScreenRoute.route to 1,
-    NavRoute.SettingScreenRoute.route to 2
-)
-
 @Composable
 fun DashboardNavGraph(
     navController: NavHostController,
-    context: Context = LocalContext.current
 ) {
     NavHost(
         modifier = Modifier,
@@ -57,11 +48,7 @@ fun DashboardNavGraph(
         startDestination = NavRoute.HomeScreenRoute.route
     ) {
         addHomeScreen(navController, this)
-        addToolsScreen(navController, this)
         addSettingScreen(navController, this)
-        addExitScreen(navController, this)
-
-        addSaveScreen(navController, this)
 
         addJunkCleanerScreen(navController, this)
         addWACleanerScreen(navController, this)
@@ -91,9 +78,11 @@ fun DashboardNavGraph(
         addInternetSpeedGoScreen(navController, this)
         addInternetSpeedTestScreen(navController, this)
         addLanguageScreen(navController, this)
-        addAddWidgetsScreen(navController, this)
 
         addProScreen(navController, this)
+
+        addPhotoCompressScreenRoute(navController, this)
+        addPhotoCompressPreviewScreenRoute(navController, this)
 
     }
 }
@@ -103,20 +92,8 @@ private fun addHomeScreen(
 ) {
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.HomeScreenRoute.route,
-        tabIndexMap = bottomTabIndexMap
     ) {
         HomeScreen(navController = navController)
-    }
-}
-
-private fun addToolsScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ToolsScreenRoute.route,
-        tabIndexMap = bottomTabIndexMap
-    ) {
-        ToolsScreen(navController = navController)
     }
 }
 
@@ -125,37 +102,11 @@ private fun addSettingScreen(
 ) {
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.SettingScreenRoute.route,
-        tabIndexMap = bottomTabIndexMap
     ) {
         SettingScreen(navController)
     }
 }
 
-
-private fun addSaveScreen(
-    navController: NavHostController,
-    navGraphBuilder: NavGraphBuilder
-) {
-//    navGraphBuilder.addScreenWithTransitions(
-//        route = NavRoute.SaveScreen.route.plus("/{$imageUriKey}"),
-//        arguments = listOf(navArgument(imageUriKey) {
-//            type = NavType.StringType
-//        })
-//    ) {
-//        val selectedImageUri = it.arguments?.getString(imageUriKey)
-//        SaveNShareScreen(navController, selectedImageUri)
-//    }
-}
-
-private fun addExitScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ExitScreenRoute.route
-    ) {
-//        ExitScreen(navController)
-    }
-}
 
 private fun addBatteryInfoScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
@@ -393,16 +344,6 @@ private fun addLanguageScreen(
     }
 }
 
-private fun addAddWidgetsScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.AddWidgetsScreenRoute.route
-    ) {
-        AddWidgetsScreen(navController = navController)
-    }
-}
-
 private fun addProScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -413,9 +354,22 @@ private fun addProScreen(
     }
 }
 
-val bottomBarRoutes =
-    setOf(
-        NavRoute.HomeScreenRoute.route,
-        NavRoute.ToolsScreenRoute.route,
-        NavRoute.SettingScreenRoute.route
-    )
+private fun addPhotoCompressScreenRoute(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.PhotoCompressScreenRoute.route
+    ) {
+        PhotoCompressScreen(navController = navController)
+    }
+}
+
+private fun addPhotoCompressPreviewScreenRoute(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.PhotoCompressPreviewScreenRoute.route
+    ) {
+        PhotoCompressPreviewScreen(navController = navController)
+    }
+}

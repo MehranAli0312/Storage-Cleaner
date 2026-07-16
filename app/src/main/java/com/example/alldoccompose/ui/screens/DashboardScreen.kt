@@ -8,9 +8,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -34,8 +31,6 @@ import com.example.alldoccompose.permission.PermissionNoticeCard
 import com.example.alldoccompose.ui.common.getActivity
 import com.example.alldoccompose.ui.graph.DashboardNavGraph
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.bottomBarRoutes
-import com.example.alldoccompose.ui.screens.bottomBar.BottomNavigationBar
 import com.example.alldoccompose.ui.screens.bottomSheet.ExitPopUp
 import com.example.alldoccompose.widget.WidgetNavigation
 import org.koin.compose.koinInject
@@ -47,8 +42,8 @@ fun DashboardScreen(
 ) {
     val context = LocalContext.current
     val activity = getActivity()
-    val bottomNavController = rememberNavController()
-    val currentBackStackEntry by bottomNavController.currentBackStackEntryAsState()
+    val navController = rememberNavController()
+    val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry?.destination?.route
     val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
 
@@ -79,17 +74,17 @@ fun DashboardScreen(
         }
     }
 
-    DisposableEffect(bottomNavController, permissionManager) {
+    DisposableEffect(navController, permissionManager) {
         WidgetNavigation.onNavigateRequest = { route ->
             permissionManager.runWithRoute(route) {
-                bottomNavController.navigate(route) {
+                navController.navigate(route) {
                     launchSingleTop = true
                 }
             }
         }
         WidgetNavigation.consumePendingDestination()?.let { route ->
             permissionManager.runWithRoute(route) {
-                bottomNavController.navigate(route) {
+                navController.navigate(route) {
                     launchSingleTop = true
                 }
             }
@@ -100,7 +95,7 @@ fun DashboardScreen(
     }
 
     LaunchedEffect(currentRoute) {
-        if (currentRoute in bottomBarRoutes) {
+        if (currentRoute == NavRoute.HomeScreenRoute.route) {
             permissionManager.syncNoticeForTab()
         }
     }
@@ -112,32 +107,29 @@ fun DashboardScreen(
 
     BackHandler {
         when (currentRoute) {
-            NavRoute.ToolsScreenRoute.route, NavRoute.SettingScreenRoute.route -> {
-                bottomNavController.navigate(NavRoute.HomeScreenRoute.route) {
-                    popUpTo(bottomNavController.graph.id) {
-                        inclusive = true
-                    }
-                    launchSingleTop = true
-                }
+            NavRoute.HomeScreenRoute.route -> {
+                showExitDialog.value = true
             }
 
             else -> {
-                showExitDialog.value = true
+                if (!navController.popBackStack()) {
+                    showExitDialog.value = true
+                }
             }
         }
     }
 
-    val shouldShowBottomBar = currentRoute in bottomBarRoutes
+    val isHome = currentRoute == NavRoute.HomeScreenRoute.route
 
     CompositionLocalProvider(LocalAppPermissionManager provides permissionManager) {
         Column(modifier = Modifier.fillMaxSize()) {
             Box(modifier = Modifier.weight(1f)) {
                 DashboardNavGraph(
-                    navController = bottomNavController,
+                    navController = navController,
                 )
             }
 
-            if (shouldShowBottomBar && permissionUiState.showNotice) {
+            if (isHome && permissionUiState.showNotice) {
                 PermissionNoticeCard(
                     permission = permissionUiState.activePermission,
                     pulseTrigger = permissionUiState.pulseTrigger,
@@ -162,17 +154,6 @@ fun DashboardScreen(
                         }
                     },
                 )
-            }
-
-            if (shouldShowBottomBar) {
-                BottomAppBar(
-                    modifier = Modifier.fillMaxWidth(),
-                    containerColor = MaterialTheme.colorScheme.background,
-                ) {
-                    BottomNavigationBar(
-                        navController = bottomNavController,
-                    )
-                }
             }
         }
     }

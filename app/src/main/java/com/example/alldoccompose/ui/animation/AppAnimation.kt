@@ -7,8 +7,4 @@ object AppAnimation {
 
     const val TRANSITION_ANIMATION_DURATION = 400
     const val TRANSITION_ANIMATION_DURATION_ = 600
-
-    const val HERO_REVEAL_SLIDE_OFFSET_DP = 80
-    const val HERO_INNER_CONTENT_DELAY_MS = 150
-    const val HERO_BUTTON_DELAY_MS = 450
 }

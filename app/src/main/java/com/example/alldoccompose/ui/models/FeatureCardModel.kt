@@ -33,5 +33,25 @@ val featureCardList = listOf(
         title = R.string.app_cleaner,
         route = NavRoute.AppCleanerScreenRoute.route
     ),
+    FeatureCardModel(
+        icon = R.drawable.remove_duplicate,
+        title = R.string.tool_remove_duplicate,
+        route = NavRoute.RemoveDuplicateScreenRoute.route
+    ),
+    FeatureCardModel(
+        icon = R.drawable.battery_manager,
+        title = R.string.tool_battery_manager,
+        route = NavRoute.BatteryManagerScreenRoute.route
+    ),
+    FeatureCardModel(
+        icon = R.drawable.internet_speed_test_icon,
+        title = R.string.tool_internet_speed,
+        route = NavRoute.InternetSpeedGoScreenRoute.route
+    ),
+    FeatureCardModel(
+        icon = R.drawable.media_compressor,
+        title = R.string.tool_photo_compressor,
+        route = NavRoute.PhotoCompressScreenRoute.route
+    ),
 )
 

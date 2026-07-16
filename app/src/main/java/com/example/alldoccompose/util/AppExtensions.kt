@@ -11,7 +11,6 @@ fun Context.getAppLink() = "https://play.google.com/store/apps/details?id=${this
 fun Context.shareApp() = "${resources.getString(R.string.app_name)}: ${getAppLink()}"
 
 
-const val MORE_APP = "https://play.google.com/store/apps/dev?id=7387806782128840492"
 const val PRIVACY_POLICY = "https://appserstechapps.blogspot.com/p/privacy-policy-1.html"
 
 fun Context.contact() {

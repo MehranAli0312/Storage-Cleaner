@@ -6,33 +6,6 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.BatteryOptimizeStep
 import com.example.alldoccompose.ui.graph.NavRoute
 
-data class ToolItem(
-    @param:DrawableRes @get:DrawableRes val icon: Int,
-    @param:StringRes @get:StringRes val label: Int,
-    val route: String = "",
-)
-
-val toolItems = listOf(
-    ToolItem(
-        R.drawable.remove_duplicate,
-        R.string.tool_remove_duplicate,
-        NavRoute.RemoveDuplicateScreenRoute.route
-    ),
-    ToolItem(
-        R.drawable.battery_manager,
-        R.string.tool_battery_manager,
-        NavRoute.BatteryManagerScreenRoute.route
-    ),
-    ToolItem(
-        R.drawable.internet_speed_test_icon,
-        R.string.tool_internet_speed,
-        NavRoute.InternetSpeedGoScreenRoute.route
-    ),
-    ToolItem(R.drawable.media_compressor, R.string.tool_photo_compressor),
-    ToolItem(R.drawable.duplicate_contact, R.string.tool_duplicate_contact),
-    ToolItem(R.drawable.calendar_cleaner, R.string.tool_calendar_cleaner),
-)
-
 
 data class DuplicateItem(
     @param:DrawableRes @get:DrawableRes val icon: Int,

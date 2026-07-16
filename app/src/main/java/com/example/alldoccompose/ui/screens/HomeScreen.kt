@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,6 +19,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,6 +32,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -37,9 +40,9 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
-import com.example.alldoccompose.ui.animation.AppAnimation
 import com.example.alldoccompose.permission.AppPermission
 import com.example.alldoccompose.permission.LocalAppPermissionManager
+import com.example.alldoccompose.ui.animation.AppAnimation
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.AppButton
 import com.example.alldoccompose.ui.common.LottieView
@@ -65,10 +68,23 @@ fun HomeScreen(
     val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
     val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
 
-    Column(modifier = Modifier.fillMaxSize()) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .navigationBarsPadding()
+    ) {
         AppBar(
             text = stringResource(R.string.app_name),
-            navItem = { },
+            navItem = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_menu_drawer),
+                    contentDescription = stringResource(R.string.item_settings),
+                    tint = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.bounceClick {
+                        navController.navigate(NavRoute.SettingScreenRoute.route)
+                    },
+                )
+            },
             menuItems = {
                 LottieView(
                     animationRes = R.raw.pro_anim,
