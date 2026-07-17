@@ -52,7 +52,6 @@ object ImageCompressor {
         }
     }
 
-    /** Saves a compressed image file into public Pictures/CompressedPhotos. */
     fun saveToPictures(context: Context, sourcePath: String, displayName: String): Uri? {
         val source = File(sourcePath)
         if (!source.exists() || source.length() <= 0L) return null

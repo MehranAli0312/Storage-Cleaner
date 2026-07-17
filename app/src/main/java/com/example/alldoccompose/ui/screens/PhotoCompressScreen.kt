@@ -95,7 +95,7 @@ fun PhotoCompressScreen(
             AnimatedButton(
                 cornerRadius = 12.dp,
                 onClick = {
-                    vm.prepareForPreview()
+                    vm.resetCompressState()
                     navController.navigate(NavRoute.PhotoCompressPreviewScreenRoute.route)
                 },
             ) {

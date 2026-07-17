@@ -68,11 +68,10 @@ import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
 import com.example.alldoccompose.ui.theme.AppMainColor
-import com.example.alldoccompose.ui.vm.PhotoCompressEvent
-import com.example.alldoccompose.ui.vm.PhotoCompressResult
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
-import com.example.alldoccompose.ui.vm.PhotoCompressWorkState
 import com.example.alldoccompose.util.formatStorageSize
+import com.example.alldoccompose.util.states.CompressedPhoto
+import com.example.alldoccompose.util.states.PhotoCompressUiState
 import com.example.common.showToast
 import com.smarttoolfactory.beforeafter.BeforeAfterImage
 import kotlinx.coroutines.Dispatchers
@@ -88,13 +87,13 @@ fun PhotoCompressPreviewScreen(
 ) {
     val context = LocalContext.current
     val selectedPhotos by vm.selectedPhotos.collectAsStateWithLifecycle()
-    val workState by vm.workState.collectAsStateWithLifecycle()
+    val uiState by vm.uiState.collectAsStateWithLifecycle()
     val compressionLevel by vm.compressionLevel.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
-    val results = when (val state = workState) {
-        is PhotoCompressWorkState.Success -> state.results
-        is PhotoCompressWorkState.Saving -> state.results
+    val results = when (val state = uiState) {
+        is PhotoCompressUiState.Ready -> state.photos
+        is PhotoCompressUiState.Saving -> state.photos
         else -> emptyList()
     }
     val hasResults = results.isNotEmpty()
@@ -106,17 +105,16 @@ fun PhotoCompressPreviewScreen(
     val totalSizeLabel = totalBytes.formatStorageSize()
     val compressedBytes = results.sumOf { it.compressedSizeBytes }
     val compressedSizeLabel = compressedBytes.formatStorageSize()
-    val savedBytes = (totalBytes - compressedBytes).coerceAtLeast(0L)
-    val savedSizeLabel = savedBytes.formatStorageSize()
-    val isCompressing = workState is PhotoCompressWorkState.Compressing
-    val isSaving = workState is PhotoCompressWorkState.Saving
+    val savedSizeLabel = (totalBytes - compressedBytes).coerceAtLeast(0L).formatStorageSize()
+    val isBusy = uiState is PhotoCompressUiState.Compressing ||
+        uiState is PhotoCompressUiState.Saving
     var compareProgress by remember { mutableFloatStateOf(50f) }
     val previewHeight = (LocalConfiguration.current.screenHeightDp * 0.35f).dp
 
     LaunchedEffect(pagerState.currentPage, pageCount) {
         if (pageCount > 1) {
             thumbnailListState.animateScrollToItem(
-                index = pagerState.currentPage.coerceIn(0, pageCount - 1),
+                pagerState.currentPage.coerceIn(0, pageCount - 1),
             )
         }
     }
@@ -125,20 +123,16 @@ fun PhotoCompressPreviewScreen(
         if (hasResults) compareProgress = 50f
     }
 
-    LaunchedEffect(workState) {
-        if (workState is PhotoCompressWorkState.Saved) {
+    LaunchedEffect(uiState) {
+        if (uiState is PhotoCompressUiState.Saved) {
             navController.navigateToMoreFeatureSuccess()
-            vm.onSavedNavigated()
+            vm.clearSelection()
         }
     }
 
     LaunchedEffect(Unit) {
-        vm.events.collect { event ->
-            when (event) {
-                PhotoCompressEvent.SaveFailed -> {
-                    context.showToast(context.getString(R.string.save_photos_failed))
-                }
-            }
+        vm.errors.collect {
+            context.showToast(context.getString(R.string.save_photos_failed))
         }
     }
 
@@ -161,41 +155,26 @@ fun PhotoCompressPreviewScreen(
             menuItems = { },
         )
 
-        Text(
-            text = rememberHighlightedSummary(
-                text = stringResource(
-                    R.string.photo_compress_selected_summary,
-                    selectedPhotos.size,
-                    totalSizeLabel,
-                ),
-                highlights = listOf(
-                    selectedPhotos.size.toString(),
-                    totalSizeLabel,
-                ),
+        HighlightedSummary(
+            text = stringResource(
+                R.string.photo_compress_selected_summary,
+                selectedPhotos.size,
+                totalSizeLabel,
             ),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface,
-            ),
-            textAlign = TextAlign.Center,
+            highlights = listOf(selectedPhotos.size.toString(), totalSizeLabel),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp, vertical = 12.dp),
         )
 
         if (hasResults) {
-            Text(
-                text = rememberHighlightedSummary(
-                    text = stringResource(
-                        R.string.photo_compress_result_summary,
-                        compressedSizeLabel,
-                        savedSizeLabel,
-                    ),
-                    highlights = listOf(compressedSizeLabel, savedSizeLabel),
+            HighlightedSummary(
+                text = stringResource(
+                    R.string.photo_compress_result_summary,
+                    compressedSizeLabel,
+                    savedSizeLabel,
                 ),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
-                ),
-                textAlign = TextAlign.Center,
+                highlights = listOf(compressedSizeLabel, savedSizeLabel),
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp)
@@ -226,16 +205,16 @@ fun PhotoCompressPreviewScreen(
                         ) { page ->
                             if (hasResults) {
                                 CompressedPage(
-                                    result = results[page],
+                                    photo = results[page],
                                     progress = compareProgress,
                                     onProgressChange = { compareProgress = it },
                                 )
                             } else {
-                                OriginalPage(path = selectedPhotos[page].path)
+                                PreviewImage(path = selectedPhotos[page].path)
                             }
                         }
 
-                        if (isCompressing || isSaving) {
+                        if (isBusy) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxSize()
@@ -258,17 +237,9 @@ fun PhotoCompressPreviewScreen(
                                 .fillMaxWidth()
                                 .padding(horizontal = 20.dp),
                         )
-                        Slider(
+                        CompareSlider(
                             value = compareProgress,
                             onValueChange = { compareProgress = it },
-                            valueRange = 0f..100f,
-                            colors = SliderDefaults.colors(
-                                thumbColor = AppMainColor,
-                                activeTrackColor = AppMainColor,
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 20.dp),
                         )
                     } else {
                         Text(
@@ -293,18 +264,10 @@ fun PhotoCompressPreviewScreen(
                                 .fillMaxWidth()
                                 .padding(horizontal = 20.dp, vertical = 2.dp),
                         )
-                        Slider(
+                        CompareSlider(
                             value = compressionLevel.toFloat(),
                             onValueChange = { vm.setCompressionLevel(it.toInt()) },
-                            valueRange = 0f..100f,
-                            enabled = !isCompressing,
-                            colors = SliderDefaults.colors(
-                                thumbColor = AppMainColor,
-                                activeTrackColor = AppMainColor,
-                            ),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 20.dp),
+                            enabled = !isBusy,
                         )
                     }
 
@@ -317,7 +280,6 @@ fun PhotoCompressPreviewScreen(
                             },
                             modifier = Modifier.padding(top = 4.dp, bottom = 8.dp),
                         )
-
                         PreviewThumbnailStrip(
                             pageCount = pageCount,
                             currentPage = pagerState.currentPage,
@@ -338,46 +300,57 @@ fun PhotoCompressPreviewScreen(
             }
         }
 
-        if (hasResults) {
-            AnimatedButton(
-                cornerRadius = 12.dp,
-                enabled = !isSaving,
-                onClick = { vm.saveCompressed(context) },
-            ) {
-                Text(
-                    text = stringResource(
-                        if (isSaving) R.string.saving else R.string.save,
-                    ),
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                )
-            }
-        } else {
-            AnimatedButton(
-                cornerRadius = 12.dp,
-                enabled = selectedPhotos.isNotEmpty() && !isCompressing,
-                onClick = { vm.compressSelected(context) },
-            ) {
-                Text(
-                    text = stringResource(
+        val isSaving = uiState is PhotoCompressUiState.Saving
+        AnimatedButton(
+            cornerRadius = 12.dp,
+            enabled = if (hasResults) !isSaving else selectedPhotos.isNotEmpty() && !isBusy,
+            onClick = {
+                if (hasResults) vm.saveCompressed(context)
+                else vm.compressSelected(context)
+            },
+        ) {
+            Text(
+                text = when {
+                    isSaving -> stringResource(R.string.saving)
+                    hasResults -> stringResource(R.string.save)
+                    else -> stringResource(
                         R.string.compress_with_size,
                         selectedPhotos.size,
                         totalSizeLabel,
-                    ),
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                )
-            }
+                    )
+                },
+                style = MaterialTheme.typography.titleMedium.copy(
+                    color = Color.White,
+                    fontWeight = FontWeight.SemiBold,
+                ),
+            )
         }
     }
 }
 
 @Composable
-private fun OriginalPage(path: String) {
+private fun CompareSlider(
+    value: Float,
+    onValueChange: (Float) -> Unit,
+    enabled: Boolean = true,
+) {
+    Slider(
+        value = value,
+        onValueChange = onValueChange,
+        valueRange = 0f..100f,
+        enabled = enabled,
+        colors = SliderDefaults.colors(
+            thumbColor = AppMainColor,
+            activeTrackColor = AppMainColor,
+        ),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp),
+    )
+}
+
+@Composable
+private fun PreviewImage(path: String) {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -399,13 +372,13 @@ private fun OriginalPage(path: String) {
 
 @Composable
 private fun CompressedPage(
-    result: PhotoCompressResult,
+    photo: CompressedPhoto,
     progress: Float,
     onProgressChange: (Float) -> Unit,
 ) {
     val matchedBitmaps by rememberMatchedImageBitmaps(
-        beforePath = result.original.path,
-        afterPath = result.compressedPath,
+        beforePath = photo.original.path,
+        afterPath = photo.compressedPath,
     )
 
     BoxWithConstraints(
@@ -416,35 +389,32 @@ private fun CompressedPage(
         contentAlignment = Alignment.Center,
     ) {
         val bitmaps = matchedBitmaps
-        if (bitmaps != null) {
-            val before = bitmaps.first
-            // Match container aspect to the bitmap so FillBounds won't stretch.
-            val imageAspect = before.width.toFloat() / before.height.toFloat().coerceAtLeast(1f)
-            val maxW = maxWidth
-            val maxH = maxHeight
-            val boxAspect = maxW / maxH.coerceAtLeast(1.dp)
-            val (drawWidth, drawHeight) = if (imageAspect >= boxAspect) {
-                maxW to (maxW / imageAspect)
-            } else {
-                (maxH * imageAspect) to maxH
-            }
-
-
-            BeforeAfterImage(
-                modifier = Modifier
-                    .size(drawWidth, drawHeight)
-                    .clip(RoundedCornerShape(10.dp)),
-                beforeImage = before,
-                afterImage = bitmaps.second,
-                enableProgressWithTouch = false,
-                enableZoom = false,
-                progress = progress,
-                onProgressChange = onProgressChange,
-                contentScale = ContentScale.FillBounds,
-            )
-        } else {
+        if (bitmaps == null) {
             CircularProgressIndicator(color = AppMainColor)
+            return@BoxWithConstraints
         }
+
+        val before = bitmaps.first
+        val imageAspect = before.width.toFloat() / before.height.toFloat().coerceAtLeast(1f)
+        val boxAspect = maxWidth / maxHeight.coerceAtLeast(1.dp)
+        val (drawWidth, drawHeight) = if (imageAspect >= boxAspect) {
+            maxWidth to (maxWidth / imageAspect)
+        } else {
+            (maxHeight * imageAspect) to maxHeight
+        }
+
+        BeforeAfterImage(
+            modifier = Modifier
+                .size(drawWidth, drawHeight)
+                .clip(RoundedCornerShape(10.dp)),
+            beforeImage = before,
+            afterImage = bitmaps.second,
+            enableProgressWithTouch = false,
+            enableZoom = false,
+            progress = progress,
+            onProgressChange = onProgressChange,
+            contentScale = ContentScale.FillBounds,
+        )
     }
 }
 
@@ -462,10 +432,7 @@ private fun rememberMatchedImageBitmaps(
     }
 }
 
-/**
- * Decodes before/after into the same pixel size so BeforeAfterImage overlays align,
- * even when the compressed file was downsampled.
- */
+/** Decode before/after at the same pixel size so overlays align. */
 private fun decodeMatchedBitmaps(
     beforePath: String,
     afterPath: String,
@@ -476,7 +443,6 @@ private fun decodeMatchedBitmaps(
         before.recycle()
         return null
     }
-
     val after = if (afterRaw.width == before.width && afterRaw.height == before.height) {
         afterRaw
     } else {
@@ -484,7 +450,6 @@ private fun decodeMatchedBitmaps(
             if (scaled !== afterRaw) afterRaw.recycle()
         }
     }
-
     return before.asImageBitmap() to after.asImageBitmap()
 }
 
@@ -495,9 +460,7 @@ private fun decodeSampledBitmap(path: String, maxSide: Int): Bitmap? {
 
     var sampleSize = 1
     val longest = maxOf(bounds.outWidth, bounds.outHeight)
-    while (longest / sampleSize > maxSide) {
-        sampleSize *= 2
-    }
+    while (longest / sampleSize > maxSide) sampleSize *= 2
 
     return BitmapFactory.decodeFile(
         path,
@@ -514,17 +477,13 @@ private fun PreviewThumbnailStrip(
     onPageClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val indices = List(pageCount) { it }
     LazyRow(
         state = listState,
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        items(
-            items = indices,
-            key = { it },
-        ) { index ->
+        items(items = List(pageCount) { it }, key = { it }) { index ->
             val selected = index == currentPage
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
@@ -549,30 +508,40 @@ private fun PreviewThumbnailStrip(
 }
 
 @Composable
-private fun rememberHighlightedSummary(
+private fun HighlightedSummary(
     text: String,
     highlights: List<String>,
-) = remember(text, highlights) {
-    buildAnnotatedString {
-        append(text)
-        var searchFrom = 0
-        highlights.forEach { highlight ->
-            if (highlight.isEmpty()) return@forEach
-            val start = text.indexOf(highlight, searchFrom)
-            if (start >= 0) {
-                val end = start + highlight.length
-                addStyle(
-                    style = SpanStyle(
-                        color = AppMainColor,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                    start = start,
-                    end = end,
-                )
-                searchFrom = end
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = remember(text, highlights) {
+            buildAnnotatedString {
+                append(text)
+                var searchFrom = 0
+                highlights.forEach { highlight ->
+                    if (highlight.isEmpty()) return@forEach
+                    val start = text.indexOf(highlight, searchFrom)
+                    if (start >= 0) {
+                        val end = start + highlight.length
+                        addStyle(
+                            style = SpanStyle(
+                                color = AppMainColor,
+                                fontWeight = FontWeight.SemiBold,
+                            ),
+                            start = start,
+                            end = end,
+                        )
+                        searchFrom = end
+                    }
+                }
             }
-        }
-    }
+        },
+        style = MaterialTheme.typography.bodyMedium.copy(
+            color = MaterialTheme.colorScheme.onSurface,
+        ),
+        textAlign = TextAlign.Center,
+        modifier = modifier,
+    )
 }
 
 @Composable

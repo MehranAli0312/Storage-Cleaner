@@ -11,7 +11,9 @@ import androidx.lifecycle.viewModelScope
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.util.ImageCompressor
+import com.example.alldoccompose.util.states.CompressedPhoto
 import com.example.alldoccompose.util.states.MediaLoadingState
+import com.example.alldoccompose.util.states.PhotoCompressUiState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -28,25 +30,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-data class PhotoCompressResult(
-    val original: MediaFile,
-    val compressedPath: String,
-    val compressedSizeBytes: Long,
-)
-
-sealed interface PhotoCompressWorkState {
-    data object Idle : PhotoCompressWorkState
-    data object Compressing : PhotoCompressWorkState
-    data class Success(val results: List<PhotoCompressResult>) : PhotoCompressWorkState
-    data class Saving(val results: List<PhotoCompressResult>) : PhotoCompressWorkState
-    data class Saved(val savedCount: Int) : PhotoCompressWorkState
-    data class Error(val message: String) : PhotoCompressWorkState
-}
-
-sealed interface PhotoCompressEvent {
-    data object SaveFailed : PhotoCompressEvent
-}
-
 class PhotoCompressViewModel(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
 ) : ViewModel() {
@@ -56,11 +39,11 @@ class PhotoCompressViewModel(
         const val DEFAULT_COMPRESSION_LEVEL = 30
     }
 
-    private var loadImagesJob: Job? = null
+    private var loadJob: Job? = null
     private var compressJob: Job? = null
     private var saveJob: Job? = null
 
-    private val allImagesCache = mutableListOf<MediaFile>()
+    private val imagesCache = mutableListOf<MediaFile>()
 
     private val _imagesState = MutableStateFlow<MediaLoadingState>(MediaLoadingState.Idle)
     val imagesState: StateFlow<MediaLoadingState> = _imagesState.asStateFlow()
@@ -74,14 +57,14 @@ class PhotoCompressViewModel(
     private val _compressionLevel = MutableStateFlow(DEFAULT_COMPRESSION_LEVEL)
     val compressionLevel: StateFlow<Int> = _compressionLevel.asStateFlow()
 
-    private val _workState = MutableStateFlow<PhotoCompressWorkState>(PhotoCompressWorkState.Idle)
-    val workState: StateFlow<PhotoCompressWorkState> = _workState.asStateFlow()
+    private val _uiState = MutableStateFlow<PhotoCompressUiState>(PhotoCompressUiState.Idle)
+    val uiState: StateFlow<PhotoCompressUiState> = _uiState.asStateFlow()
 
-    private val _events = MutableSharedFlow<PhotoCompressEvent>(extraBufferCapacity = 1)
-    val events: SharedFlow<PhotoCompressEvent> = _events.asSharedFlow()
+    private val _errors = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    val errors: SharedFlow<String> = _errors.asSharedFlow()
 
     fun loadImages(context: Context) {
-        if (!isStoragePermissionGranted(context)) {
+        if (!hasStoragePermission(context)) {
             _imagesState.value = MediaLoadingState.Complete(emptyList(), true)
             return
         }
@@ -89,11 +72,11 @@ class PhotoCompressViewModel(
             _imagesState.value !is MediaLoadingState.Error
         ) return
 
-        loadImagesJob?.cancel()
-        allImagesCache.clear()
-        loadImagesJob = viewModelScope.launch {
+        loadJob?.cancel()
+        imagesCache.clear()
+        loadJob = viewModelScope.launch {
             var lastUpdate = 0L
-            val seenPaths = mutableSetOf<String>()
+            val seen = mutableSetOf<String>()
             getMediaFilesUseCase.getImages()
                 .onStart { _imagesState.value = MediaLoadingState.Loading }
                 .catch { e ->
@@ -101,15 +84,15 @@ class PhotoCompressViewModel(
                 }
                 .onCompletion { cause ->
                     if (cause == null) {
-                        _imagesState.value = MediaLoadingState.Complete(allImagesCache.toList())
+                        _imagesState.value = MediaLoadingState.Complete(imagesCache.toList())
                     }
                 }
                 .collect { file ->
-                    if (seenPaths.add(file.path)) {
-                        allImagesCache.add(file)
+                    if (seen.add(file.path)) {
+                        imagesCache.add(file)
                         val now = System.currentTimeMillis()
                         if (now - lastUpdate > 200) {
-                            _imagesState.value = MediaLoadingState.Success(allImagesCache.toList())
+                            _imagesState.value = MediaLoadingState.Success(imagesCache.toList())
                             lastUpdate = now
                         }
                     }
@@ -117,7 +100,7 @@ class PhotoCompressViewModel(
         }
     }
 
-    /** @return false when selection was rejected because the max limit was reached */
+    /** @return false when max selection limit was reached */
     fun toggleSelection(photo: MediaFile): Boolean {
         var accepted = true
         _selectedPaths.update { current ->
@@ -134,96 +117,85 @@ class PhotoCompressViewModel(
         return accepted
     }
 
-    fun prepareForPreview() {
-        syncSelectedPhotos()
-        _workState.value = PhotoCompressWorkState.Idle
-    }
-
     fun setCompressionLevel(level: Int) {
         _compressionLevel.value = level.coerceIn(0, 100)
+    }
+
+    fun resetCompressState() {
+        syncSelectedPhotos()
+        _uiState.value = PhotoCompressUiState.Idle
     }
 
     fun clearSelection() {
         _selectedPaths.value = emptySet()
         _selectedPhotos.value = emptyList()
         _compressionLevel.value = DEFAULT_COMPRESSION_LEVEL
-        _workState.value = PhotoCompressWorkState.Idle
+        _uiState.value = PhotoCompressUiState.Idle
     }
 
     fun compressSelected(context: Context) {
         val photos = _selectedPhotos.value
-        if (photos.isEmpty() || _workState.value is PhotoCompressWorkState.Compressing) return
+        if (photos.isEmpty() || _uiState.value is PhotoCompressUiState.Compressing) return
 
-        // Higher compression level → lower JPEG quality → smaller file.
         val quality = (100 - _compressionLevel.value).coerceIn(1, 100)
-
         compressJob?.cancel()
         compressJob = viewModelScope.launch {
-            _workState.value = PhotoCompressWorkState.Compressing
+            _uiState.value = PhotoCompressUiState.Compressing
             val results = withContext(Dispatchers.IO) {
                 photos.mapNotNull { original ->
-                    val compressed = ImageCompressor.compressImage(
+                    val file = ImageCompressor.compressImage(
                         context = context,
                         sourcePath = original.path,
                         quality = quality,
                     ) ?: return@mapNotNull null
-                    PhotoCompressResult(
+                    CompressedPhoto(
                         original = original,
-                        compressedPath = compressed.absolutePath,
-                        compressedSizeBytes = compressed.length(),
+                        compressedPath = file.absolutePath,
+                        compressedSizeBytes = file.length(),
                     )
                 }
             }
-            _workState.value = if (results.isEmpty()) {
-                PhotoCompressWorkState.Error("Compression failed")
+            _uiState.value = if (results.isEmpty()) {
+                PhotoCompressUiState.Error("Compression failed")
             } else {
-                PhotoCompressWorkState.Success(results)
+                PhotoCompressUiState.Ready(results)
             }
         }
     }
 
     fun saveCompressed(context: Context) {
-        val results = (_workState.value as? PhotoCompressWorkState.Success)?.results.orEmpty()
-        if (results.isEmpty() || _workState.value is PhotoCompressWorkState.Saving) return
+        val photos = (_uiState.value as? PhotoCompressUiState.Ready)?.photos.orEmpty()
+        if (photos.isEmpty() || _uiState.value is PhotoCompressUiState.Saving) return
 
         saveJob?.cancel()
         saveJob = viewModelScope.launch {
-            _workState.value = PhotoCompressWorkState.Saving(results)
+            _uiState.value = PhotoCompressUiState.Saving(photos)
             val savedCount = withContext(Dispatchers.IO) {
                 var count = 0
-                results.forEachIndexed { index, result ->
-                    val baseName = File(result.original.path).nameWithoutExtension
-                    val displayName =
-                        "compressed_${baseName}_${System.currentTimeMillis()}_$index.jpg"
-                    val uri = ImageCompressor.saveToPictures(
-                        context = context,
-                        sourcePath = result.compressedPath,
-                        displayName = displayName,
-                    )
-                    if (uri != null) count++
+                photos.forEachIndexed { index, photo ->
+                    val baseName = File(photo.original.path).nameWithoutExtension
+                    val name = "compressed_${baseName}_${System.currentTimeMillis()}_$index.jpg"
+                    if (ImageCompressor.saveToPictures(context, photo.compressedPath, name) != null) {
+                        count++
+                    }
                 }
                 count
             }
-            _workState.value = if (savedCount > 0) {
-                PhotoCompressWorkState.Saved(savedCount)
+            if (savedCount > 0) {
+                _uiState.value = PhotoCompressUiState.Saved
             } else {
-                _events.tryEmit(PhotoCompressEvent.SaveFailed)
-                PhotoCompressWorkState.Success(results)
+                _errors.tryEmit("save_failed")
+                _uiState.value = PhotoCompressUiState.Ready(photos)
             }
         }
     }
 
-    fun onSavedNavigated() {
-        clearSelection()
-    }
-
     private fun syncSelectedPhotos() {
-        val paths = _selectedPaths.value
-        val lookup = allImagesCache.associateBy { it.path }
-        _selectedPhotos.value = paths.mapNotNull { lookup[it] }
+        val lookup = imagesCache.associateBy { it.path }
+        _selectedPhotos.value = _selectedPaths.value.mapNotNull { lookup[it] }
     }
 
-    private fun isStoragePermissionGranted(context: Context): Boolean {
+    private fun hasStoragePermission(context: Context): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             Environment.isExternalStorageManager()
         } else {
@@ -231,13 +203,14 @@ class PhotoCompressViewModel(
                 Manifest.permission.READ_EXTERNAL_STORAGE,
                 Manifest.permission.WRITE_EXTERNAL_STORAGE,
             ).all { perm ->
-                ContextCompat.checkSelfPermission(context, perm) == PackageManager.PERMISSION_GRANTED
+                ContextCompat.checkSelfPermission(context, perm) ==
+                    PackageManager.PERMISSION_GRANTED
             }
         }
     }
 
     override fun onCleared() {
-        loadImagesJob?.cancel()
+        loadJob?.cancel()
         compressJob?.cancel()
         saveJob?.cancel()
         super.onCleared()
