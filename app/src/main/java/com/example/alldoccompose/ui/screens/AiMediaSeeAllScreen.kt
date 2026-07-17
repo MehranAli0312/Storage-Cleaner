@@ -41,6 +41,7 @@ import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.MediaGrid
 import com.example.alldoccompose.ui.common.MediaGridShimmer
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.AiCleanerViewModel
@@ -197,7 +198,7 @@ fun AiMediaSeeAllScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess()
+                    navController.navigateToMoreFeatureSuccess(NavRoute.AiCleanerScreenRoute.route)
                 }
             }
         },

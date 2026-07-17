@@ -11,7 +11,7 @@ private object Routes {
     const val PHOTO_COMPRESS_GRAPH = "PHOTO_COMPRESS_GRAPH"
     const val PHOTO_COMPRESS_SCREEN = "PHOTO_COMPRESS_SCREEN"
     const val PHOTO_COMPRESS_PREVIEW_SCREEN = "PHOTO_COMPRESS_PREVIEW_SCREEN"
-    const val MORE_FEATURE_SUCCESS_SCREEN = "MORE_FEATURE_SUCCESS_SCREEN"
+    const val MORE_FEATURE_SUCCESS_SCREEN = "MORE_FEATURE_SUCCESS_SCREEN/{callerRoute}"
 
     const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
@@ -49,7 +49,9 @@ sealed class NavRoute(val route: String) {
     data object PhotoCompressGraphRoute : NavRoute(Routes.PHOTO_COMPRESS_GRAPH)
     data object PhotoCompressScreenRoute : NavRoute(Routes.PHOTO_COMPRESS_SCREEN)
     data object PhotoCompressPreviewScreenRoute : NavRoute(Routes.PHOTO_COMPRESS_PREVIEW_SCREEN)
-    data object MoreFeatureSuccessScreenRoute : NavRoute(Routes.MORE_FEATURE_SUCCESS_SCREEN)
+    data object MoreFeatureSuccessScreenRoute : NavRoute(Routes.MORE_FEATURE_SUCCESS_SCREEN) {
+        fun createRoute(callerRoute: String) = "MORE_FEATURE_SUCCESS_SCREEN/$callerRoute"
+    }
 
 
     data object BatteryInfoScreenRoute : NavRoute(Routes.BATTERY_INFO_SCREEN)

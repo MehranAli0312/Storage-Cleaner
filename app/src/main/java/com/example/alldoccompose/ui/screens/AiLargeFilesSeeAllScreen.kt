@@ -55,6 +55,7 @@ import com.example.alldoccompose.domain.models.LargeFileEntity
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.AiCleanerViewModel
@@ -204,7 +205,7 @@ fun AiLargeFilesSeeAllScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess()
+                    navController.navigateToMoreFeatureSuccess(NavRoute.AiCleanerScreenRoute.route)
                 }
             }
         },

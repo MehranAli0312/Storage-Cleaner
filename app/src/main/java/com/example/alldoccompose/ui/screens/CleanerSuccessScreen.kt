@@ -32,7 +32,7 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.models.cleanerSuccessItems
+import com.example.alldoccompose.ui.models.successItems
 import com.example.alldoccompose.ui.screens.components.CleanerCard
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
@@ -93,7 +93,7 @@ fun CleanerSuccessScreen(
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            items(cleanerSuccessItems) { item ->
+            items(successItems) { item ->
                 CleanerCard(item = item) {
                     navController.navigate(item.route) {
                         popUpTo(NavRoute.CleanerSuccessScreenRoute.route) { inclusive = true }

@@ -56,6 +56,7 @@ import com.example.alldoccompose.domain.models.WhatsAppMediaEntity
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
@@ -247,7 +248,7 @@ fun WAAudioSeeAllScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess()
+                    navController.navigateToMoreFeatureSuccess(NavRoute.WACleanerScreenRoute.route)
                 }
             }
         },

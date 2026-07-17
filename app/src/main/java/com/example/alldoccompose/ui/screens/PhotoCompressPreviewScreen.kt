@@ -66,6 +66,7 @@ import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
@@ -125,7 +126,7 @@ fun PhotoCompressPreviewScreen(
 
     LaunchedEffect(uiState) {
         if (uiState is PhotoCompressUiState.Saved) {
-            navController.navigateToMoreFeatureSuccess()
+            navController.navigateToMoreFeatureSuccess(NavRoute.PhotoCompressScreenRoute.route)
             vm.clearSelection()
         }
     }

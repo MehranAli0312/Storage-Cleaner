@@ -5,7 +5,6 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.graph.NavRoute
 
 data class CleanerSuccessItem(
-    val id: String,
     @param:DrawableRes @get:DrawableRes val iconRes: Int,
     val titleRes: Int,
     val descriptionRes: Int,
@@ -13,9 +12,8 @@ data class CleanerSuccessItem(
     val route: String = "",
 )
 
-val cleanerSuccessItems = listOf(
+val successItems = listOf(
     CleanerSuccessItem(
-        id = "phone_cleaner",
         iconRes = R.drawable.ai_cleaner_feature,
         titleRes = R.string.ai_cleaner,
         descriptionRes = R.string.ai_cleaner_desc,
@@ -24,7 +22,20 @@ val cleanerSuccessItems = listOf(
 
     ),
     CleanerSuccessItem(
-        id = "remove_duplicate",
+        iconRes = R.drawable.wa_cleaner_feature,
+        titleRes = R.string.wa_cleaner,
+        descriptionRes = R.string.wa_cleaner_desc,
+        actionRes = R.string.clean,
+        route = NavRoute.WACleanerScreenRoute.route
+    ),
+    CleanerSuccessItem(
+        iconRes = R.drawable.file_cleaner_feature,
+        titleRes = R.string.file_cleaner,
+        descriptionRes = R.string.file_cleaner_desc,
+        actionRes = R.string.clean,
+        route = NavRoute.FileCleanerScreenRoute.route
+    ),
+    CleanerSuccessItem(
         iconRes = R.drawable.app_cleaner_feature,
         titleRes = R.string.app_cleaner,
         descriptionRes = R.string.app_cleaner_desc,

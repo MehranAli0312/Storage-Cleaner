@@ -170,6 +170,8 @@
     <string name="speed_test_try_again">Try Again</string>
     <string name="processing">Processing</string>
     <string name="ai_cleaner_desc">Scan and clean phone files</string>
+    <string name="wa_cleaner_desc">Clear WhatsApp media and junk files</string>
+    <string name="file_cleaner_desc">Remove large and unnecessary files</string>
     <string name="clean">Clean</string>
     <string name="app_cleaner_desc">Manage and clean unused apps</string>
     <string name="compress">Compress</string>

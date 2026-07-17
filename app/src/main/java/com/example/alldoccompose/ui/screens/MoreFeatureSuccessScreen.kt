@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -27,15 +28,20 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.models.cleanerSuccessItems
+import com.example.alldoccompose.ui.models.successItems
 import com.example.alldoccompose.ui.screens.components.CleanerCard
 import com.example.alldoccompose.ui.theme.AppTheme
 
 @Composable
 fun MoreFeatureSuccessScreen(
     navController: NavHostController,
+    callerRoute: String,
 ) {
     val splashColors = AppTheme.extendedColors
+
+    val filteredSuccessItems = remember(callerRoute) {
+        successItems.filter { it.route != callerRoute }
+    }
 
     Column(
         modifier = Modifier
@@ -82,7 +88,7 @@ fun MoreFeatureSuccessScreen(
             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            items(cleanerSuccessItems) { item ->
+            items(filteredSuccessItems) { item ->
                 CleanerCard(item = item) {
                     navController.navigate(item.route) {
                         popUpTo(NavRoute.MoreFeatureSuccessScreenRoute.route) { inclusive = true }

@@ -395,7 +395,9 @@ private fun addMoreFeatureSuccessScreen(
 ) {
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.MoreFeatureSuccessScreenRoute.route,
-    ) {
-        MoreFeatureSuccessScreen(navController = navController)
+        arguments = listOf(navArgument("callerRoute") { type = NavType.StringType }),
+    ) { backStackEntry ->
+        val callerRoute = backStackEntry.arguments?.getString("callerRoute") ?: ""
+        MoreFeatureSuccessScreen(navController = navController, callerRoute = callerRoute)
     }
 }
