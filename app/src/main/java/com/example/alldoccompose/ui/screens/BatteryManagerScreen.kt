@@ -85,7 +85,13 @@ fun BatteryManagerScreen(navController: NavHostController) {
         ) {
             AnimatedButton(
                 cornerRadius = 12.dp,
-                onClick = { navController.navigate(NavRoute.BatteryInfoScreenRoute.route) },
+                onClick = {
+                    navController.navigate(NavRoute.BatteryInfoScreenRoute.route) {
+                        popUpTo(NavRoute.BatteryManagerScreenRoute.route) {
+                            inclusive = true
+                        }
+                    }
+                },
             ) {
                 Text(
                     text = stringResource(R.string.continueTv),
