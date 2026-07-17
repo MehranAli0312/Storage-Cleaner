@@ -51,7 +51,7 @@ val featureCardList = listOf(
     FeatureCardModel(
         icon = R.drawable.media_compressor,
         title = R.string.tool_photo_compressor,
-        route = NavRoute.PhotoCompressScreenRoute.route
+        route = NavRoute.PhotoCompressGraphRoute.route
     ),
 )
 

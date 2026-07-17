@@ -13,6 +13,7 @@ import com.example.alldoccompose.ui.vm.InternetSpeedTestViewModel
 import com.example.alldoccompose.ui.vm.LanguageViewModel
 import com.example.alldoccompose.ui.vm.SplashViewModel
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
+import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
 import com.example.alldoccompose.ui.vm.ThemeViewModel
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
 import org.koin.core.module.dsl.viewModel
@@ -51,5 +52,6 @@ val viewModelModule = module {
 
     viewModel { InternetSpeedGoViewModel(get()) }
     viewModel { InternetSpeedTestViewModel(get(), get()) }
+    viewModel { PhotoCompressViewModel(getMediaFilesUseCase = get()) }
 
 }

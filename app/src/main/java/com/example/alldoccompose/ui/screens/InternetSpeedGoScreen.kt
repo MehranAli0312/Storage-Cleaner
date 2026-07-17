@@ -1,11 +1,18 @@
 package com.example.alldoccompose.ui.screens
 
 import android.annotation.SuppressLint
+import android.content.Intent
+import android.provider.Settings
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -38,6 +45,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
+import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
@@ -55,6 +63,8 @@ fun InternetSpeedGoScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val isReady = state.isConnected && !state.isCheckingConnection
+    val showConnectButton = !state.isConnected && !state.isCheckingConnection
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
@@ -64,7 +74,11 @@ fun InternetSpeedGoScreen(
                 }
 
                 InternetSpeedUiEvent.NavigateToTest -> {
-                    navController.navigate(NavRoute.InternetSpeedTestScreenRoute.route)
+                    navController.navigate(NavRoute.InternetSpeedTestScreenRoute.route) {
+                        popUpTo(NavRoute.InternetSpeedGoScreenRoute.route) {
+                            inclusive = true
+                        }
+                    }
                 }
             }
         }
@@ -97,7 +111,7 @@ fun InternetSpeedGoScreen(
 
             GoAnimation(
                 modifier = Modifier.fillMaxWidth(),
-                isAnimationEnabled = state.isConnected && !state.isCheckingConnection,
+                isAnimationEnabled = isReady,
                 onGoClick = viewModel::onGoClicked,
             )
 
@@ -115,6 +129,29 @@ fun InternetSpeedGoScreen(
                     .fillMaxWidth()
                     .padding(horizontal = 24.dp, vertical = 12.dp),
             )
+
+            AnimatedVisibility(
+                visible = showConnectButton,
+                enter = fadeIn() + slideInVertically { it / 2 },
+                exit = fadeOut() + slideOutVertically { it / 2 },
+            ) {
+                AnimatedButton(
+                    cornerRadius = 12.dp,
+                    onClick = {
+                        context.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
+                    },
+                ) {
+                    Text(
+                        text = stringResource(R.string.connect_to_internet),
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            color = Color.White,
+                            fontWeight = FontWeight.SemiBold,
+                        ),
+                    )
+                }
+            }
+
+            Spacer(Modifier.weight(1f))
         }
     }
 }
@@ -137,7 +174,13 @@ private fun GoAnimation(
     )
 
     Box(
-        modifier = modifier.bounceClick(onClick = onGoClick),
+        modifier = modifier.then(
+            if (isAnimationEnabled) {
+                Modifier.bounceClick(onClick = onGoClick)
+            } else {
+                Modifier
+            },
+        ),
         contentAlignment = Alignment.Center,
     ) {
         LottieView(
@@ -152,7 +195,13 @@ private fun GoAnimation(
                 .size(90.dp)
                 .alpha(if (isAnimationEnabled) pulseAlpha else 0.5f)
                 .background(MaterialTheme.colorScheme.primary, CircleShape)
-                .bounceClick(onClick = onGoClick),
+                .then(
+                    if (isAnimationEnabled) {
+                        Modifier.bounceClick(onClick = onGoClick)
+                    } else {
+                        Modifier
+                    },
+                ),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {

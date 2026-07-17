@@ -12,8 +12,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.snapshots.SnapshotStateSet
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -32,30 +30,25 @@ import com.example.alldoccompose.ui.common.MediaGrid
 import com.example.alldoccompose.ui.common.MediaGridShimmer
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.vm.AiCleanerViewModel
+import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
 import com.example.alldoccompose.util.states.MediaLoadingState
-import org.koin.androidx.compose.koinViewModel
+import com.example.common.showToast
 
 @Composable
 fun PhotoCompressScreen(
-    navController: NavHostController, vm: AiCleanerViewModel = koinViewModel(),
+    navController: NavHostController,
+    vm: PhotoCompressViewModel,
 ) {
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
-        if (vm.imagesState.value is MediaLoadingState.Idle) vm.loadImages(context)
+        vm.loadImages(context)
     }
 
     val state by vm.imagesState.collectAsStateWithLifecycle()
+    val selectedPaths by vm.selectedPaths.collectAsStateWithLifecycle()
     val allItems = state.mediaItems()
     val isLoading = state is MediaLoadingState.Loading || state is MediaLoadingState.Idle
-    val selectedPaths = remember { SnapshotStateSet<String>() }
-
-    LaunchedEffect(allItems) {
-        val valid = allItems.map { it.path }.toHashSet()
-        selectedPaths.retainAll(valid)
-    }
-
     val selectedCount = selectedPaths.size
 
     Column(
@@ -77,7 +70,6 @@ fun PhotoCompressScreen(
             menuItems = { },
         )
 
-
         when {
             isLoading -> MediaGridShimmer(modifier = Modifier.weight(1f))
             allItems.isEmpty() -> MediaEmptyHint(modifier = Modifier.weight(1f))
@@ -87,8 +79,10 @@ fun PhotoCompressScreen(
                 isVideo = false,
                 selectedPaths = selectedPaths,
                 onToggle = { path ->
-                    if (path in selectedPaths) selectedPaths.remove(path)
-                    else selectedPaths.add(path)
+                    val photo = allItems.firstOrNull { it.path == path }
+                    if (photo != null && !vm.toggleSelection(photo)) {
+                        context.showToast(context.getString(R.string.max_photos_selected))
+                    }
                 },
             )
         }
@@ -101,15 +95,12 @@ fun PhotoCompressScreen(
             AnimatedButton(
                 cornerRadius = 12.dp,
                 onClick = {
-                    val selected = allItems.filter { it.path in selectedPaths }
-                    PhotoCompressSelection.selectedPhotos = selected
+                    vm.prepareForPreview()
                     navController.navigate(NavRoute.PhotoCompressPreviewScreenRoute.route)
                 },
             ) {
                 Text(
-                    text = stringResource(
-                        R.string.compress
-                    ),
+                    text = stringResource(R.string.compress),
                     style = MaterialTheme.typography.titleMedium.copy(
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold,
@@ -117,12 +108,8 @@ fun PhotoCompressScreen(
                 )
             }
         }
-
-
     }
-
 }
-
 
 private fun MediaLoadingState.mediaItems(): List<MediaFile> = when (this) {
     is MediaLoadingState.Success -> mediaFiles

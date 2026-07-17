@@ -24,18 +24,18 @@ class InternetSpeedGoViewModel(
     val events = _events.asSharedFlow()
 
     init {
-        refreshConnectivity()
+        observeConnectivity()
     }
 
-    fun refreshConnectivity() {
+    private fun observeConnectivity() {
         viewModelScope.launch {
-            _uiState.update { it.copy(isCheckingConnection = true) }
-            val connected = checkInternetConnectivityUseCase()
-            _uiState.update {
-                it.copy(
-                    isConnected = connected,
-                    isCheckingConnection = false,
-                )
+            checkInternetConnectivityUseCase.observe().collect { connected ->
+                _uiState.update {
+                    it.copy(
+                        isConnected = connected,
+                        isCheckingConnection = false,
+                    )
+                }
             }
         }
     }

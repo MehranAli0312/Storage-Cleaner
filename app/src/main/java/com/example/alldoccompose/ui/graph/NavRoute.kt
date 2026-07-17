@@ -8,8 +8,10 @@ private object Routes {
     const val SETTING_SCREEN = "SETTING_SCREEN"
     const val HOME_SCREEN = "HOME_SCREEN"
     const val PRO_SCREEN = "UPGRADE_SCREEN"
+    const val PHOTO_COMPRESS_GRAPH = "PHOTO_COMPRESS_GRAPH"
     const val PHOTO_COMPRESS_SCREEN = "PHOTO_COMPRESS_SCREEN"
     const val PHOTO_COMPRESS_PREVIEW_SCREEN = "PHOTO_COMPRESS_PREVIEW_SCREEN"
+    const val MORE_FEATURE_SUCCESS_SCREEN = "MORE_FEATURE_SUCCESS_SCREEN"
 
     const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
@@ -44,8 +46,10 @@ sealed class NavRoute(val route: String) {
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
     data object ProScreenRoute : NavRoute(Routes.PRO_SCREEN)
 
+    data object PhotoCompressGraphRoute : NavRoute(Routes.PHOTO_COMPRESS_GRAPH)
     data object PhotoCompressScreenRoute : NavRoute(Routes.PHOTO_COMPRESS_SCREEN)
     data object PhotoCompressPreviewScreenRoute : NavRoute(Routes.PHOTO_COMPRESS_PREVIEW_SCREEN)
+    data object MoreFeatureSuccessScreenRoute : NavRoute(Routes.MORE_FEATURE_SUCCESS_SCREEN)
 
 
     data object BatteryInfoScreenRoute : NavRoute(Routes.BATTERY_INFO_SCREEN)

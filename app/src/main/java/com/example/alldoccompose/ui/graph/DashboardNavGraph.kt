@@ -1,13 +1,17 @@
 package com.example.alldoccompose.ui.graph
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
+import androidx.navigation.navigation
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
+import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
+import org.koin.androidx.compose.koinViewModel
 import com.example.alldoccompose.ui.screens.AiApkSeeAllScreen
 import com.example.alldoccompose.ui.screens.AiCleanerScreen
 import com.example.alldoccompose.ui.screens.AiLargeFilesSeeAllScreen
@@ -23,6 +27,7 @@ import com.example.alldoccompose.ui.screens.InternetSpeedGoScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedTestScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.LocalizeScreen
+import com.example.alldoccompose.ui.screens.MoreFeatureSuccessScreen
 import com.example.alldoccompose.ui.screens.PhotoCompressPreviewScreen
 import com.example.alldoccompose.ui.screens.PhotoCompressScreen
 import com.example.alldoccompose.ui.screens.ProScreen
@@ -81,8 +86,8 @@ fun DashboardNavGraph(
 
         addProScreen(navController, this)
 
-        addPhotoCompressScreenRoute(navController, this)
-        addPhotoCompressPreviewScreenRoute(navController, this)
+        addPhotoCompressGraph(navController, this)
+        addMoreFeatureSuccessScreen(navController, this)
 
     }
 }
@@ -354,22 +359,43 @@ private fun addProScreen(
     }
 }
 
-private fun addPhotoCompressScreenRoute(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+private fun addPhotoCompressGraph(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
 ) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.PhotoCompressScreenRoute.route
+    navGraphBuilder.navigation(
+        route = NavRoute.PhotoCompressGraphRoute.route,
+        startDestination = NavRoute.PhotoCompressScreenRoute.route,
     ) {
-        PhotoCompressScreen(navController = navController)
+        addScreenWithTransitions(
+            route = NavRoute.PhotoCompressScreenRoute.route,
+        ) { entry ->
+            val parentEntry = remember(entry) {
+                navController.getBackStackEntry(NavRoute.PhotoCompressGraphRoute.route)
+            }
+            val vm: PhotoCompressViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
+            PhotoCompressScreen(navController = navController, vm = vm)
+        }
+
+        addScreenWithTransitions(
+            route = NavRoute.PhotoCompressPreviewScreenRoute.route,
+        ) { entry ->
+            val parentEntry = remember(entry) {
+                navController.getBackStackEntry(NavRoute.PhotoCompressGraphRoute.route)
+            }
+            val vm: PhotoCompressViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
+            PhotoCompressPreviewScreen(navController = navController, vm = vm)
+        }
     }
 }
 
-private fun addPhotoCompressPreviewScreenRoute(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+private fun addMoreFeatureSuccessScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.PhotoCompressPreviewScreenRoute.route
+        route = NavRoute.MoreFeatureSuccessScreenRoute.route,
     ) {
-        PhotoCompressPreviewScreen(navController = navController)
+        MoreFeatureSuccessScreen(navController = navController)
     }
 }

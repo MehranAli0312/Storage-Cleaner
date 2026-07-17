@@ -28,6 +28,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,6 +51,8 @@ import com.example.alldoccompose.domain.models.DuplicateDocumentGroup
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
 import com.example.alldoccompose.util.DocumentType
 import com.example.alldoccompose.util.formatStorageSize
@@ -84,6 +89,7 @@ fun DuplicateFileScreen(
     } else {
         stringResource(R.string.dup_files)
     }
+    var showDeleteDialog by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -143,7 +149,7 @@ fun DuplicateFileScreen(
         ) {
             AnimatedButton(
                 cornerRadius = 12.dp,
-                onClick = { vm.deleteSelected() },
+                onClick = { showDeleteDialog = true },
             ) {
                 Text(
                     text = stringResource(
@@ -158,6 +164,19 @@ fun DuplicateFileScreen(
             }
         }
     }
+
+    DeleteConfirmationDialog(
+        visible = showDeleteDialog,
+        onDismiss = { showDeleteDialog = false },
+        onConfirm = {
+            showDeleteDialog = false
+            vm.deleteSelected { result ->
+                if (result.deletedCount > 0) {
+                    navController.navigateToMoreFeatureSuccess()
+                }
+            }
+        },
+    )
 }
 
 @Composable

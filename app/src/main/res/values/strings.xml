@@ -157,6 +157,7 @@
 
     <!-- Internet Speed Test -->
     <string name="no_internet_connection">No internet connection</string>
+    <string name="connect_to_internet">Connect to Internet</string>
     <string name="speed_test_checking_connection">Checking internet connection…</string>
     <string name="speed_test_preparing">Preparing speed test…</string>
     <string name="speed_test_connecting">Connecting to server…</string>
@@ -173,6 +174,15 @@
     <string name="app_cleaner_desc">Manage and clean unused apps</string>
     <string name="compress">Compress</string>
     <string name="photo_compress_selected_summary">You have selected %1$d photos taking a total of %2$s of storage space on your device</string>
+    <string name="photo_compress_result_summary">After compression, size is %1$s (saved %2$s)</string>
+    <string name="photo_compress_level">Compression: %1$d%%</string>
+    <string name="photo_compress_level_hint">Higher compression means smaller file size</string>
+    <string name="photo_compress_compare">Compare before &amp; after</string>
     <string name="compress_with_size">Compress (%1$d / %2$s)</string>
+    <string name="compress_done">Compressed</string>
+    <string name="save">Save</string>
+    <string name="saving">Saving…</string>
+    <string name="save_photos_failed">Failed to save photos. Please try again.</string>
+    <string name="max_photos_selected">You can select up to 10 photos</string>
 
 </resources>

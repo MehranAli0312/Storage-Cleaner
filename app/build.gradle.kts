@@ -104,4 +104,6 @@ dependencies {
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.config)
 
+
+    implementation(libs.compose.beforeafter)
 }

@@ -52,6 +52,7 @@ import com.example.alldoccompose.domain.models.AllDocumentEntity
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.AllDocumentViewModel
 import com.example.alldoccompose.util.DocumentType
@@ -194,8 +195,11 @@ fun FileCleanerScreen(
         onDismiss = { showDeleteDialog = false },
         onConfirm = {
             showDeleteDialog = false
-            vm.deleteFiles(selectedPaths.toList()) {
+            vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
+                if (result.deletedCount > 0) {
+                    navController.navigateToMoreFeatureSuccess()
+                }
             }
         },
     )
