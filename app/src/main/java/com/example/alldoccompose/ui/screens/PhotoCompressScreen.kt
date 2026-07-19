@@ -1,5 +1,6 @@
 package com.example.alldoccompose.ui.screens
 
+import android.annotation.SuppressLint
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -34,6 +35,7 @@ import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
 import com.example.alldoccompose.util.states.MediaLoadingState
 import com.example.common.showToast
 
+@SuppressLint("LocalContextGetResourceValueCall")
 @Composable
 fun PhotoCompressScreen(
     navController: NavHostController,
@@ -84,6 +86,7 @@ fun PhotoCompressScreen(
                         context.showToast(context.getString(R.string.max_photos_selected))
                     }
                 },
+                onPlay = { }
             )
         }
 

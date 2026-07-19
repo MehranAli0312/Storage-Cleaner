@@ -35,6 +35,7 @@ private object Routes {
     const val BATTERY_MANAGER_SCREEN = "BATTERY_MANAGER_SCREEN"
     const val INTERNET_SPEED_GO_SCREEN = "INTERNET_SPEED_GO_SCREEN"
     const val INTERNET_SPEED_TEST_SCREEN = "INTERNET_SPEED_TEST_SCREEN"
+    const val VIDEO_PLAYER_SCREEN = "VIDEO_PLAYER_SCREEN/{videoPath}"
 }
 
 sealed class NavRoute(val route: String) {
@@ -84,4 +85,8 @@ sealed class NavRoute(val route: String) {
     data object InternetSpeedGoScreenRoute : NavRoute(Routes.INTERNET_SPEED_GO_SCREEN)
     data object InternetSpeedTestScreenRoute : NavRoute(Routes.INTERNET_SPEED_TEST_SCREEN)
 
+    data object VideoPlayerScreenRoute : NavRoute(Routes.VIDEO_PLAYER_SCREEN) {
+        fun createRoute(videoPath: String) =
+            "VIDEO_PLAYER_SCREEN/${java.net.URLEncoder.encode(videoPath, "UTF-8")}"
+    }
 }

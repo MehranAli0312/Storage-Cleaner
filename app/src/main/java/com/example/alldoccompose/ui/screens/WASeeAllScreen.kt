@@ -248,6 +248,9 @@ fun WASeeAllScreen(
                         path
                     )
                 },
+                onPlay = { path ->
+                    navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                }
             )
         }
 
@@ -296,6 +299,7 @@ private fun MediaGrid(
     selectedPaths: SnapshotStateSet<String>,
     mediaType: WhatsAppMediaType,
     onToggle: (String) -> Unit,
+    onPlay: (String) -> Unit,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
@@ -310,6 +314,7 @@ private fun MediaGrid(
                 mediaType = mediaType,
                 isSelected = entity.path in selectedPaths,
                 onToggle = { onToggle(entity.path) },
+                onPlay = { onPlay(entity.path) },
             )
         }
     }
@@ -321,6 +326,7 @@ private fun MediaGridItem(
     mediaType: WhatsAppMediaType,
     isSelected: Boolean,
     onToggle: () -> Unit,
+    onPlay: () -> Unit,
 ) {
     val thumbShape = RoundedCornerShape(8.dp)
 
@@ -362,7 +368,9 @@ private fun MediaGridItem(
                     Image(
                         painter = painterResource(R.drawable.ic_video_play),
                         contentDescription = null,
-                        modifier = Modifier.align(Alignment.Center),
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .bounceClick { onPlay() },
                     )
                 }
 

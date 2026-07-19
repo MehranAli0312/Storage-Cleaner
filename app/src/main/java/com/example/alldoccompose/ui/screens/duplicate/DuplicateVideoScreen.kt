@@ -140,6 +140,9 @@ fun DuplicateVideoScreen(
                         keepBestShots = keepBestShots,
                         onKeepBestShotsChange = vm::setKeepBestShots,
                         onToggle = vm::toggleSelection,
+                        onPlay = { path ->
+                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                        }
                     )
                 }
             }
@@ -190,6 +193,7 @@ private fun DuplicateVideoList(
     keepBestShots: Boolean,
     onKeepBestShotsChange: (Boolean) -> Unit,
     onToggle: (String) -> Unit,
+    onPlay: (String) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -226,6 +230,7 @@ private fun DuplicateVideoList(
                     files = rows[rowIndex],
                     selectedPaths = selectedPaths,
                     onToggle = onToggle,
+                    onPlay = onPlay,
                 )
                 Spacer(Modifier.size(12.dp))
             }
@@ -271,6 +276,7 @@ private fun DuplicateVideoRow(
     files: List<MediaFile>,
     selectedPaths: Set<String>,
     onToggle: (String) -> Unit,
+    onPlay: (String) -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -282,6 +288,7 @@ private fun DuplicateVideoRow(
                 file = file,
                 isSelected = file.path in selectedPaths,
                 onToggle = { onToggle(file.path) },
+                onPlay = { onPlay(file.path) },
             )
         }
         repeat(3 - files.size) {
@@ -296,6 +303,7 @@ private fun DuplicateVideoThumbnail(
     file: MediaFile,
     isSelected: Boolean,
     onToggle: () -> Unit,
+    onPlay: () -> Unit,
 ) {
     Column(modifier = modifier.bounceClick(onClick = onToggle)) {
         Box(
@@ -317,7 +325,9 @@ private fun DuplicateVideoThumbnail(
             Image(
                 painter = painterResource(R.drawable.ic_video_play),
                 contentDescription = null,
-                modifier = Modifier.align(Alignment.Center),
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .bounceClick { onPlay() },
             )
         }
 

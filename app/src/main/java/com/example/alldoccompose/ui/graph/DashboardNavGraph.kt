@@ -41,6 +41,7 @@ import com.example.alldoccompose.ui.screens.duplicate.DuplicateFileScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicatePhotoScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicateVideoScreen
 import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
+import com.example.alldoccompose.ui.screens.video.VideoPlayerScreen
 import com.example.alldoccompose.util.WhatsAppMediaType
 
 @Composable
@@ -88,6 +89,7 @@ fun DashboardNavGraph(
 
         addPhotoCompressGraph(navController, this)
         addMoreFeatureSuccessScreen(navController, this)
+        addVideoPlayerScreen(navController, this)
 
     }
 }
@@ -399,5 +401,21 @@ private fun addMoreFeatureSuccessScreen(
     ) { backStackEntry ->
         val callerRoute = backStackEntry.arguments?.getString("callerRoute") ?: ""
         MoreFeatureSuccessScreen(navController = navController, callerRoute = callerRoute)
+    }
+}
+
+private fun addVideoPlayerScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.VideoPlayerScreenRoute.route,
+        arguments = listOf(navArgument("videoPath") { type = NavType.StringType }),
+    ) { backStackEntry ->
+        val videoPath = backStackEntry.arguments?.getString("videoPath") ?: ""
+        VideoPlayerScreen(
+            videoPath = java.net.URLDecoder.decode(videoPath, "UTF-8"),
+            onBack = { navController.popBackStack() }
+        )
     }
 }

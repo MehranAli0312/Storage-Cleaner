@@ -186,5 +186,6 @@
     <string name="saving">Saving…</string>
     <string name="save_photos_failed">Failed to save photos. Please try again.</string>
     <string name="max_photos_selected">You can select up to 10 photos</string>
+    <string name="video_player">Video Player</string>
 
 </resources>

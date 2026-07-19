@@ -12,6 +12,7 @@ activityCompose = "1.13.0"
 composeBom = "2026.06.00"
 constraintCompose = "1.1.1"
 lottieVersion = "6.7.1"
+media3Version = "1.10.1"
 navVersion = "2.9.8"
 lottie = "6.7.1"
 datastore = "1.2.1"
@@ -128,6 +129,11 @@ glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", versi
 glance-material3 = { group = "androidx.glance", name = "glance-material3", version.ref = "glance" }
 
 compose-beforeafter = { module = "com.github.SmartToolFactory:Compose-BeforeAfter", version.ref = "composeBeforeafter" }
+
+# Media3
+androidx-media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", version.ref = "media3Version" }
+androidx-media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3Version" }
+androidx-media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "media3Version" }
 
 
 [plugins]

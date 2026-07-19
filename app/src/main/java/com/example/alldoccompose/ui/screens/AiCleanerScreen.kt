@@ -171,7 +171,9 @@ fun AiCleanerScreen(
                             )
                         },
                     ) {
-                        AiVideoThumbnailRow(items = videoItems)
+                        AiVideoThumbnailRow(items = videoItems) { path ->
+                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                        }
                     }
                 }
                 item { AiSectionDivider() }
@@ -199,7 +201,9 @@ fun AiCleanerScreen(
                             navController.navigate(NavRoute.AiLargeFilesSeeAllScreenRoute.route)
                         },
                     ) {
-                        AiLargeFileThumbnailRow(items = largeFileItems)
+                        AiLargeFileThumbnailRow(items = largeFileItems) { path ->
+                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                        }
                     }
                 }
             }
@@ -382,7 +386,10 @@ private fun AiImageThumbnailRow(items: List<MediaFile>) {
 }
 
 @Composable
-private fun AiVideoThumbnailRow(items: List<MediaFile>) {
+private fun AiVideoThumbnailRow(
+    items: List<MediaFile>,
+    onPlay: (String) -> Unit
+) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(items = items.take(20), key = { it.path }) { file ->
             Box(
@@ -404,6 +411,7 @@ private fun AiVideoThumbnailRow(items: List<MediaFile>) {
                 Image(
                     painter = painterResource(R.drawable.ic_video_play),
                     contentDescription = null,
+                    modifier = Modifier.bounceClick { onPlay(file.path) }
                 )
             }
         }
@@ -448,16 +456,22 @@ private fun AiApkThumbnailRow(items: List<AppInfo>) {
 }
 
 @Composable
-private fun AiLargeFileThumbnailRow(items: List<LargeFileEntity>) {
+private fun AiLargeFileThumbnailRow(
+    items: List<LargeFileEntity>,
+    onPlay: (String) -> Unit
+) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(items = items.take(20), key = { it.path }) { file ->
-            AiLargeFileThumbnail(file = file)
+            AiLargeFileThumbnail(file = file, onPlay = onPlay)
         }
     }
 }
 
 @Composable
-private fun AiLargeFileThumbnail(file: LargeFileEntity) {
+private fun AiLargeFileThumbnail(
+    file: LargeFileEntity,
+    onPlay: (String) -> Unit
+) {
     val shape = RoundedCornerShape(10.dp)
     val modifier = Modifier
         .size(80.dp)
@@ -494,6 +508,7 @@ private fun AiLargeFileThumbnail(file: LargeFileEntity) {
                 Image(
                     painter = painterResource(R.drawable.ic_video_play),
                     contentDescription = null,
+                    modifier = Modifier.bounceClick { onPlay(file.path) }
                 )
             }
         }

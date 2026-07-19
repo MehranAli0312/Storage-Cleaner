@@ -46,6 +46,7 @@ fun MediaGrid(
     isVideo: Boolean,
     selectedPaths: Set<String>,
     onToggle: (String) -> Unit,
+    onPlay: (String) -> Unit = {},
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
@@ -60,6 +61,7 @@ fun MediaGrid(
                 isVideo = isVideo,
                 isSelected = file.path in selectedPaths,
                 onToggle = { onToggle(file.path) },
+                onPlay = { onPlay(file.path) },
             )
         }
     }
@@ -71,6 +73,7 @@ private fun MediaGridItem(
     isVideo: Boolean,
     isSelected: Boolean,
     onToggle: () -> Unit,
+    onPlay: () -> Unit,
 ) {
     val thumbShape = RoundedCornerShape(8.dp)
     Column(modifier = Modifier.clickable(onClick = onToggle)) {
@@ -94,7 +97,9 @@ private fun MediaGridItem(
                 Image(
                     painter = painterResource(R.drawable.ic_video_play),
                     contentDescription = null,
-                    modifier = Modifier.align(Alignment.Center),
+                    modifier = Modifier
+                        .align(Alignment.Center)
+                        .bounceClick { onPlay() },
                 )
             }
         }

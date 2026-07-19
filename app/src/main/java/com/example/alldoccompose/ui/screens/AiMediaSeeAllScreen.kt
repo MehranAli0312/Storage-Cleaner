@@ -164,6 +164,9 @@ fun AiMediaSeeAllScreen(
                     if (path in selectedPaths) selectedPaths.remove(path)
                     else selectedPaths.add(path)
                 },
+                onPlay = { path ->
+                    navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                }
             )
         }
 

@@ -154,6 +154,9 @@ fun WACleanerScreen(
                                     NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.IMAGE.name)
                                 )
                             },
+                            onPlay = { path ->
+                                navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            }
                         )
                     }
                     item { MediaSectionDivider() }
@@ -167,6 +170,9 @@ fun WACleanerScreen(
                                     NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.VIDEO.name)
                                 )
                             },
+                            onPlay = { path ->
+                                navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            }
                         )
                     }
                     item { MediaSectionDivider() }
@@ -178,6 +184,9 @@ fun WACleanerScreen(
                             onSeeAll = {
                                 navController.navigate(NavRoute.WAAudioSeeAllScreenRoute.route)
                             },
+                            onPlay = { path ->
+                                navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            }
                         )
                     }
                     item { MediaSectionDivider() }
@@ -189,6 +198,9 @@ fun WACleanerScreen(
                             onSeeAll = {
                                 navController.navigate(NavRoute.WADocSeeAllScreenRoute.route)
                             },
+                            onPlay = { path ->
+                                navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            }
                         )
                     }
             }
@@ -314,6 +326,7 @@ private fun MediaSection(
     items: List<WhatsAppMediaEntity>,
     isLoading: Boolean,
     onSeeAll: () -> Unit,
+    onPlay: (String) -> Unit
 ) {
     val totalSize = remember(items) { items.sumOf { it.sizeInBytes }.formatStorageSize() }
 
@@ -354,24 +367,32 @@ private fun MediaSection(
         when {
             isLoading -> ShimmerThumbnailRow()
             items.isEmpty() -> EmptyMediaHint(title)
-            else -> ThumbnailRow(items = items)
+            else -> ThumbnailRow(items = items) { path ->
+                onPlay(path)
+            }
         }
     }
 }
 
 @Composable
-private fun ThumbnailRow(items: List<WhatsAppMediaEntity>) {
+private fun ThumbnailRow(
+    items: List<WhatsAppMediaEntity>,
+    onPlay: (String) -> Unit
+) {
     LazyRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(items = items.take(20), key = { it.path }) { entity ->
-            MediaThumbnail(entity = entity)
+            MediaThumbnail(entity = entity, onPlay = onPlay)
         }
     }
 }
 
 @Composable
-private fun MediaThumbnail(entity: WhatsAppMediaEntity) {
+private fun MediaThumbnail(
+    entity: WhatsAppMediaEntity,
+    onPlay: (String) -> Unit
+) {
     val shape = RoundedCornerShape(10.dp)
     val thumbSize = Modifier
         .size(80.dp)
@@ -417,6 +438,7 @@ private fun MediaThumbnail(entity: WhatsAppMediaEntity) {
                 Image(
                     painterResource(R.drawable.ic_video_play),
                     contentDescription = stringResource(R.string.video),
+                    modifier = Modifier.bounceClick { onPlay(entity.path) }
                 )
             }
         }

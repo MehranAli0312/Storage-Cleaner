@@ -171,6 +171,9 @@ fun AiLargeFilesSeeAllScreen(
                     if (path in selectedPaths) selectedPaths.remove(path)
                     else selectedPaths.add(path)
                 },
+                onPlay = { path ->
+                    navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                }
             )
         }
 
@@ -218,6 +221,7 @@ private fun LargeFilesList(
     items: List<LargeFileEntity>,
     selectedPaths: SnapshotStateSet<String>,
     onToggle: (String) -> Unit,
+    onPlay: (String) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
@@ -228,6 +232,7 @@ private fun LargeFilesList(
                 file = file,
                 isSelected = file.path in selectedPaths,
                 onToggle = { onToggle(file.path) },
+                onPlay = { onPlay(file.path) },
             )
             HorizontalDivider(
                 color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
@@ -242,6 +247,7 @@ private fun LargeFilesListItem(
     file: LargeFileEntity,
     isSelected: Boolean,
     onToggle: () -> Unit,
+    onPlay: () -> Unit,
 ) {
     val isImage = file.mimeType?.startsWith("image/") == true
     val isVideo = file.mimeType?.startsWith("video/") == true
@@ -287,7 +293,9 @@ private fun LargeFilesListItem(
                     Image(
                         painter = painterResource(R.drawable.ic_video_play),
                         contentDescription = null,
-                        modifier = Modifier.size(20.dp),
+                        modifier = Modifier
+                            .size(20.dp)
+                            .bounceClick { onPlay() },
                     )
                 }
 
