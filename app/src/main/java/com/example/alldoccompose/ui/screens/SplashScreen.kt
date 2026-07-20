@@ -1,7 +1,6 @@
 package com.example.alldoccompose.ui.screens
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,6 +36,7 @@ import com.example.alldoccompose.ui.vm.SplashViewModel
 import com.example.alldoccompose.widget.WidgetNavigation
 import com.example.common.Constants.splashEnd
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import org.koin.androidx.compose.koinViewModel
 
 @SuppressLint("UseOfNonLambdaOffsetOverload")
@@ -52,7 +51,18 @@ fun SplashScreen(
     LaunchedEffect(Unit) {
         val splashDelay = if (WidgetNavigation.hasPendingDestination()) 0L else 2000L
         delay(splashDelay)
-        goToHome(navParentController)
+
+        if (WidgetNavigation.hasPendingDestination()) {
+            goToHome(navParentController)
+            return@LaunchedEffect
+        }
+
+        val isFirstSession = viewModel.getSplashStatus().first()
+        if (isFirstSession) {
+            goToLanguage(navParentController)
+        } else {
+            goToHome(navParentController)
+        }
     }
 
     Box(
@@ -107,8 +117,23 @@ fun SplashScreen(
     }
 }
 
+fun goToLanguage(navController: NavHostController) {
+    splashEnd = true
+    navController.navigate(NavRoute.LanguageScreenRoute.route) {
+        popUpTo(NavRoute.SplashScreenRoute.route) { inclusive = true }
+    }
+}
+
 fun goToHome(navController: NavHostController) {
     splashEnd = true
-    navController.popBackStack()
-    navController.navigate(NavRoute.DashboardScreenRoute.route)
+    navController.navigate(NavRoute.DashboardScreenRoute.route) {
+        popUpTo(navController.graph.id) { inclusive = true }
+        launchSingleTop = true
+    }
+}
+
+fun goToOnboard(navController: NavHostController) {
+    navController.navigate(NavRoute.OnboardScreenRoute.route) {
+        popUpTo(NavRoute.LanguageScreenRoute.route) { inclusive = true }
+    }
 }

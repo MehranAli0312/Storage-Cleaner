@@ -347,7 +347,10 @@ private fun addLanguageScreen(
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.LanguageScreenRoute.route
     ) {
-        LocalizeScreen(navController = navController)
+        LocalizeScreen(
+            navController = navController,
+            isFirstSession = false,
+        )
     }
 }
 

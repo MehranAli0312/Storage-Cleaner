@@ -19,8 +19,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -33,7 +37,8 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.CardBlock
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.models.allLanguages
+import com.example.alldoccompose.ui.models.languagesWithSelectedFirst
+import com.example.alldoccompose.ui.models.resolveDefaultLanguageCode
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.vm.LanguageViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -41,46 +46,82 @@ import org.koin.androidx.compose.koinViewModel
 @Composable
 fun LocalizeScreen(
     navController: NavHostController,
+    isFirstSession: Boolean = false,
     languageViewModel: LanguageViewModel = koinViewModel(),
 ) {
 
     val context = LocalContext.current
 
-// Get the current language code
-    val currentLanguageCode = languageViewModel.currentLanguageCode
-    val selectedLanguage = rememberSaveable { mutableStateOf(currentLanguageCode) }
-
-    BackHandler(true) {
-        navController.popBackStack()
+    var selectedLanguage by rememberSaveable {
+        mutableStateOf(
+            if (isFirstSession) {
+                resolveDefaultLanguageCode()
+            } else {
+                languageViewModel.currentLanguageCode
+            }
+        )
     }
 
+    LaunchedEffect(isFirstSession) {
+        if (isFirstSession) {
+            val systemLanguageCode = resolveDefaultLanguageCode()
+            selectedLanguage = systemLanguageCode
+            languageViewModel.changeLanguage(context, systemLanguageCode)
+            languageViewModel.applyLanguage(context, systemLanguageCode)
+        } else if (languageViewModel.currentLanguageCode.isNotBlank()) {
+            selectedLanguage = languageViewModel.currentLanguageCode
+        }
+    }
+
+    val displayedLanguages = remember(selectedLanguage) {
+        languagesWithSelectedFirst(selectedLanguage)
+    }
+
+    BackHandler(enabled = true) {
+        if (!isFirstSession) {
+            navController.popBackStack()
+        }
+    }
 
     Scaffold(topBar = {
-        AppBar(text = "Language", navItem = {
-            Icon(
-                modifier = Modifier.bounceClick {
-                    navController.popBackStack()
-                },
-                painter = painterResource(id = R.drawable.ic_back),
-                contentDescription = "",
-                tint = MaterialTheme.colorScheme.surface
-
-            )
-        }, menuItems = {
-            Box(
-                modifier = Modifier
-                    .background(AppMainColor, RoundedCornerShape(15.dp))
-                    .bounceClick {
-                        languageViewModel.changeLanguage(context, selectedLanguage.value)
-                        navController.popBackStack()
-                    }
-                    .padding(vertical = 5.dp, horizontal = 15.dp)) {
-                Text(
-                    text = stringResource(R.string.done),
-                    style = MaterialTheme.typography.labelLarge.copy(color = Color.White)
-                )
+        AppBar(
+            text = stringResource(R.string.settings_language),
+            navItem = if (isFirstSession) {
+                null
+            } else {
+                {
+                    Icon(
+                        modifier = Modifier.bounceClick {
+                            navController.popBackStack()
+                        },
+                        painter = painterResource(id = R.drawable.ic_back),
+                        contentDescription = "",
+                        tint = MaterialTheme.colorScheme.surface
+                    )
+                }
+            },
+            menuItems = {
+                Box(
+                    modifier = Modifier
+                        .background(AppMainColor, RoundedCornerShape(15.dp))
+                        .bounceClick {
+                            languageViewModel.changeLanguage(context, selectedLanguage)
+                            languageViewModel.applyLanguage(context, selectedLanguage)
+                            if (isFirstSession) {
+                                goToOnboard(navController)
+                            } else {
+                                navController.popBackStack()
+                            }
+                        }
+                        .padding(vertical = 5.dp, horizontal = 15.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.done),
+                        style = MaterialTheme.typography.labelLarge.copy(color = Color.White)
+                    )
+                }
             }
-        })
+        )
     }, content = {
         Column(
             modifier = Modifier
@@ -90,14 +131,17 @@ fun LocalizeScreen(
             LazyColumn(
                 modifier = Modifier.weight(1f)
             ) {
-                items(allLanguages) { language ->
+                items(
+                    items = displayedLanguages,
+                    key = { language -> language.code },
+                ) { language ->
                     CardBlock(
                         modifier = Modifier
                             .fillMaxWidth()
                             .wrapContentSize()
                             .padding(15.dp)
                             .bounceClick {
-                                selectedLanguage.value = language.code
+                                selectedLanguage = language.code
                             }) {
                         Row(
                             Modifier
@@ -113,7 +157,6 @@ fun LocalizeScreen(
                                     .size(40.dp)
                             )
 
-                            // Language Name
                             Text(
                                 text = language.name,
                                 style = MaterialTheme.typography.titleSmall,
@@ -122,12 +165,11 @@ fun LocalizeScreen(
                                     .padding(start = 10.dp)
                             )
 
-                            if (language.code == selectedLanguage.value) {
+                            if (language.code == selectedLanguage) {
                                 Image(
                                     painter = painterResource(R.drawable.ic_selected_language), ""
                                 )
                             }
-
                         }
                     }
                 }

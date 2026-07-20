@@ -5,6 +5,7 @@ private object Routes {
     const val SPLASH_SCREEN = "SPLASH_SCREEN"
     const val DASH_BOARD_SCREEN = "DASH_BOARD_SCREEN"
     const val LANGUAGE_SCREEN = "LANGUAGE_SCREEN"
+    const val ONBOARD_SCREEN = "ONBOARD_SCREEN"
     const val SETTING_SCREEN = "SETTING_SCREEN"
     const val HOME_SCREEN = "HOME_SCREEN"
     const val PRO_SCREEN = "UPGRADE_SCREEN"
@@ -45,6 +46,7 @@ sealed class NavRoute(val route: String) {
     data object HomeScreenRoute : NavRoute(Routes.HOME_SCREEN)
 
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
+    data object OnboardScreenRoute : NavRoute(Routes.ONBOARD_SCREEN)
     data object ProScreenRoute : NavRoute(Routes.PRO_SCREEN)
 
     data object PhotoCompressGraphRoute : NavRoute(Routes.PHOTO_COMPRESS_GRAPH)

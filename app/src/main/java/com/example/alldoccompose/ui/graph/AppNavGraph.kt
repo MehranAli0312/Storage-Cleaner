@@ -9,12 +9,13 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
 import com.example.alldoccompose.ui.screens.DashboardScreen
+import com.example.alldoccompose.ui.screens.LocalizeScreen
+import com.example.alldoccompose.ui.screens.OnboardScreen
 import com.example.alldoccompose.ui.screens.SplashScreen
 
 @Composable
 fun AppNavGraph(
     navParentController: NavHostController,
-//    darkMode: MutableState<Boolean>,
     context: Context = LocalContext.current
 ) {
     NavHost(
@@ -23,6 +24,8 @@ fun AppNavGraph(
         startDestination = NavRoute.SplashScreenRoute.route
     ) {
         addSplashScreen(navParentController, this)
+        addFirstSessionLanguageScreen(navParentController, this)
+        addOnboardScreen(navParentController, this)
         addDashboardScreen(navParentController, this)
     }
 }
@@ -35,6 +38,24 @@ private fun addSplashScreen(
     }
 }
 
+private fun addFirstSessionLanguageScreen(
+    navParentController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(route = NavRoute.LanguageScreenRoute.route) {
+        LocalizeScreen(
+            navController = navParentController,
+            isFirstSession = true,
+        )
+    }
+}
+
+private fun addOnboardScreen(
+    navParentController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(route = NavRoute.OnboardScreenRoute.route) {
+        OnboardScreen(navController = navParentController)
+    }
+}
 
 private fun addDashboardScreen(
     navParentController: NavHostController, navGraphBuilder: NavGraphBuilder
@@ -45,6 +66,3 @@ private fun addDashboardScreen(
         DashboardScreen(navParentController)
     }
 }
-
-
-

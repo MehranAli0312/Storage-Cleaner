@@ -1,8 +1,8 @@
 package com.example.alldoccompose.ui.models
 
 import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import com.example.alldoccompose.R
+import java.util.Locale
 
 data class Language(
     val code: String,
@@ -11,6 +11,7 @@ data class Language(
     val selection: Boolean = false
 )
 
+private const val DEFAULT_LANGUAGE_CODE = "en"
 
 val allLanguages = listOf(
     Language("en", "English", R.drawable.flag_uk),
@@ -27,3 +28,16 @@ val allLanguages = listOf(
     Language("vi", "Vietnamese", R.drawable.flag_vietname),
     Language("tr", "Turkish", R.drawable.flag_turkey),
 )
+
+/** System language if supported, otherwise English. */
+fun resolveDefaultLanguageCode(locale: Locale = Locale.getDefault()): String {
+    val languageCode = locale.language.lowercase(Locale.ROOT)
+    return allLanguages.find { it.code.equals(languageCode, ignoreCase = true) }?.code
+        ?: DEFAULT_LANGUAGE_CODE
+}
+
+fun languagesWithSelectedFirst(selectedCode: String): List<Language> {
+    return allLanguages.sortedBy { language ->
+        if (language.code.equals(selectedCode, ignoreCase = true)) 0 else 1
+    }
+}

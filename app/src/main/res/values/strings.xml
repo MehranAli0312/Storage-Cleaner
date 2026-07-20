@@ -1,6 +1,9 @@
 <resources>
     <string name="app_name">Phone Cleaner</string>
     <string name="continueTv">Continue</string>
+    <string name="skip">Skip</string>
+    <string name="next">Next</string>
+    <string name="get_started">Get Started</string>
     <string name="item_home">Home</string>
     <string name="item_settings">Settings</string>
     <string name="item_battery">Battery</string>

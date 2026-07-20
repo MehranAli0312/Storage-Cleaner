@@ -17,6 +17,8 @@ object Constants {
 
     var notFirstLaunch: Boolean = false
 
+    /** When true, onboard shows a 3rd empty page for native ads (4 dots). Later assigned from remote config. */
+    var SHOW_ONBOARD_AD_PAGE: Boolean = true
 
     var isProVersion = MutableLiveData(false)
     fun isProVersion() = isProVersion.value ?: false
