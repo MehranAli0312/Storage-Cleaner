@@ -28,6 +28,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "PhoneCleanerCMP"
+rootProject.name = "Cleaner-Compose"
 include(":app")
 include(":common")
