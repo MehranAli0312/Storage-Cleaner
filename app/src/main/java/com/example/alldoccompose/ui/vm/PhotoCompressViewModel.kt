@@ -36,7 +36,7 @@ class PhotoCompressViewModel(
 
     companion object {
         const val MAX_SELECTION = 10
-        const val DEFAULT_COMPRESSION_LEVEL = 30
+        const val DEFAULT_COMPRESSION_LEVEL = 50
     }
 
     private var loadJob: Job? = null
