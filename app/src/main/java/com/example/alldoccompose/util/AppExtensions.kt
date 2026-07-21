@@ -4,11 +4,13 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.R
 import com.example.common.showToast
 
 fun Context.getAppLink() = "https://play.google.com/store/apps/details?id=${this.packageName}"
 fun Context.shareApp() = "${resources.getString(R.string.app_name)}: ${getAppLink()}"
+val SmartCleaningButtonHalfHeight = 24.dp
 
 
 const val PRIVACY_POLICY = "https://appserstechapps.blogspot.com/p/privacy-policy-1.html"

@@ -124,7 +124,7 @@ fun LocalizeScreen(
         )
     }, content = {
         Column(
-            modifier = Modifier
+            modifier = Modifier   
                 .fillMaxSize()
                 .padding(it)
         ) {

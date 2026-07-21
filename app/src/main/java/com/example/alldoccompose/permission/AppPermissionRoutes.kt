@@ -19,9 +19,11 @@ object AppPermissionRoutes {
         NavRoute.DuplicateVideoScreenRoute.route,
         NavRoute.DuplicateAudioScreenRoute.route,
         NavRoute.DuplicateFileScreenRoute.route,
-        NavRoute.PhotoCompressGraphRoute.route,
+        NavRoute.CompressGraphRoute.route,
         NavRoute.PhotoCompressScreenRoute.route,
+        NavRoute.VideosCompressScreenRoute.route,
         NavRoute.PhotoCompressPreviewScreenRoute.route,
+        NavRoute.VideoCompressPreviewScreenRoute.route,
     )
 
     private val modifySettingsRoutes = setOf(

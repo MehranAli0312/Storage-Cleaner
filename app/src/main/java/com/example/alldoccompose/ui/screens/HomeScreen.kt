@@ -47,15 +47,13 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.AppButton
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.common.card.FeatureCardGrid
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.models.featureCardList
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
+import com.example.alldoccompose.util.SmartCleaningButtonHalfHeight
 import com.example.alldoccompose.util.toStorageSizeDisplay
 import org.koin.androidx.compose.koinViewModel
 
-private val SmartCleaningButtonHalfHeight = 24.dp
 
 @Composable
 fun HomeScreen(
@@ -163,20 +161,6 @@ fun HomeScreen(
                         ),
                 )
             }
-
-            FeatureCardGrid(
-                items = featureCardList,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(top = SmartCleaningButtonHalfHeight + 15.dp),
-                onItemClick = { item ->
-                    if (item.route.isNotEmpty()) {
-                        permissionManager.runWithRoute(item.route) {
-                            navController.navigate(item.route)
-                        }
-                    }
-                },
-            )
         }
     }
 }

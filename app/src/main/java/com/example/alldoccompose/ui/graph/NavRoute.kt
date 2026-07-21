@@ -8,10 +8,15 @@ private object Routes {
     const val ONBOARD_SCREEN = "ONBOARD_SCREEN"
     const val SETTING_SCREEN = "SETTING_SCREEN"
     const val HOME_SCREEN = "HOME_SCREEN"
+    const val CONTACTS_SCREEN = "CONTACTS_SCREEN"
+    const val TOOLS_SCREEN = "TOOLS_SCREEN"
     const val PRO_SCREEN = "UPGRADE_SCREEN"
-    const val PHOTO_COMPRESS_GRAPH = "PHOTO_COMPRESS_GRAPH"
+    const val COMPRESS_GRAPH = "PHOTO_COMPRESS_GRAPH"
+    const val COMPRESS_DASHBOARD_SCREEN = "COMPRESS_DASHBOARD_SCREEN"
     const val PHOTO_COMPRESS_SCREEN = "PHOTO_COMPRESS_SCREEN"
+    const val VIDEO_COMPRESS_SCREEN = "VIDEO_COMPRESS_SCREEN"
     const val PHOTO_COMPRESS_PREVIEW_SCREEN = "PHOTO_COMPRESS_PREVIEW_SCREEN"
+    const val VIDEO_COMPRESS_PREVIEW_SCREEN = "VIDEO_COMPRESS_PREVIEW_SCREEN"
     const val MORE_FEATURE_SUCCESS_SCREEN = "MORE_FEATURE_SUCCESS_SCREEN/{callerRoute}"
 
     const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
@@ -44,14 +49,19 @@ sealed class NavRoute(val route: String) {
     data object DashboardScreenRoute : NavRoute(Routes.DASH_BOARD_SCREEN)
     data object SettingScreenRoute : NavRoute(Routes.SETTING_SCREEN)
     data object HomeScreenRoute : NavRoute(Routes.HOME_SCREEN)
+    data object ContactsScreenRoute : NavRoute(Routes.CONTACTS_SCREEN)
+    data object ToolsScreenRoute : NavRoute(Routes.TOOLS_SCREEN)
 
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
     data object OnboardScreenRoute : NavRoute(Routes.ONBOARD_SCREEN)
     data object ProScreenRoute : NavRoute(Routes.PRO_SCREEN)
 
-    data object PhotoCompressGraphRoute : NavRoute(Routes.PHOTO_COMPRESS_GRAPH)
+    data object CompressGraphRoute : NavRoute(Routes.COMPRESS_GRAPH)
+    data object CompressDashboardScreenRoute : NavRoute(Routes.COMPRESS_DASHBOARD_SCREEN)
     data object PhotoCompressScreenRoute : NavRoute(Routes.PHOTO_COMPRESS_SCREEN)
+    data object VideosCompressScreenRoute : NavRoute(Routes.VIDEO_COMPRESS_SCREEN)
     data object PhotoCompressPreviewScreenRoute : NavRoute(Routes.PHOTO_COMPRESS_PREVIEW_SCREEN)
+    data object VideoCompressPreviewScreenRoute : NavRoute(Routes.VIDEO_COMPRESS_PREVIEW_SCREEN)
     data object MoreFeatureSuccessScreenRoute : NavRoute(Routes.MORE_FEATURE_SUCCESS_SCREEN) {
         fun createRoute(callerRoute: String) = "MORE_FEATURE_SUCCESS_SCREEN/$callerRoute"
     }

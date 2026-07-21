@@ -100,6 +100,12 @@ class PhotoCompressViewModel(
         }
     }
 
+    fun selectForPreview(photo: MediaFile) {
+        _selectedPaths.value = setOf(photo.path)
+        syncSelectedPhotos()
+        resetCompressState()
+    }
+
     /** @return false when max selection limit was reached */
     fun toggleSelection(photo: MediaFile): Boolean {
         var accepted = true

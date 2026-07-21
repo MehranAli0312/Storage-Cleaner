@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens
+package com.example.alldoccompose.ui.screens.compress
 
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
@@ -108,7 +108,7 @@ fun PhotoCompressPreviewScreen(
     val compressedSizeLabel = compressedBytes.formatStorageSize()
     val savedSizeLabel = (totalBytes - compressedBytes).coerceAtLeast(0L).formatStorageSize()
     val isBusy = uiState is PhotoCompressUiState.Compressing ||
-        uiState is PhotoCompressUiState.Saving
+            uiState is PhotoCompressUiState.Saving
     var compareProgress by remember { mutableFloatStateOf(50f) }
     val previewHeight = (LocalConfiguration.current.screenHeightDp * 0.35f).dp
 
@@ -143,7 +143,7 @@ fun PhotoCompressPreviewScreen(
             .navigationBarsPadding(),
     ) {
         AppBar(
-            text = stringResource(R.string.tool_photo_compressor),
+            text = stringResource(R.string.photo_compressor),
             mContainerColor = Color.Transparent,
             navItem = {
                 Icon(

@@ -42,14 +42,17 @@ import java.io.File
 @Composable
 fun MediaGrid(
     modifier: Modifier = Modifier,
+    cell : Int =3,
     items: List<MediaFile>,
     isVideo: Boolean,
     selectedPaths: Set<String>,
     onToggle: (String) -> Unit,
     onPlay: (String) -> Unit = {},
+    showCheckbox: Boolean = true,
+    onItemClick: ((String) -> Unit)? = null,
 ) {
     LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
+        columns = GridCells.Fixed(cell),
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -60,8 +63,10 @@ fun MediaGrid(
                 file = file,
                 isVideo = isVideo,
                 isSelected = file.path in selectedPaths,
+                showCheckbox = showCheckbox,
                 onToggle = { onToggle(file.path) },
                 onPlay = { onPlay(file.path) },
+                onItemClick = onItemClick?.let { click -> { click(file.path) } },
             )
         }
     }
@@ -72,11 +77,14 @@ private fun MediaGridItem(
     file: MediaFile,
     isVideo: Boolean,
     isSelected: Boolean,
+    showCheckbox: Boolean,
     onToggle: () -> Unit,
     onPlay: () -> Unit,
+    onItemClick: (() -> Unit)?,
 ) {
     val thumbShape = RoundedCornerShape(8.dp)
-    Column(modifier = Modifier.clickable(onClick = onToggle)) {
+    val onThumbnailClick = onItemClick ?: onToggle
+    Column(modifier = Modifier.clickable(onClick = onThumbnailClick)) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -99,7 +107,10 @@ private fun MediaGridItem(
                     contentDescription = null,
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .bounceClick { onPlay() },
+                        .bounceClick {
+                            if (onItemClick != null) onItemClick()
+                            else onPlay()
+                        },
                 )
             }
         }
@@ -115,20 +126,22 @@ private fun MediaGridItem(
                 style = MaterialTheme.typography.labelSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
+                modifier = if (showCheckbox) Modifier.weight(1f) else Modifier.fillMaxWidth(),
             )
-            Checkbox(
-                checked = isSelected,
-                onCheckedChange = { onToggle() },
-                modifier = Modifier.size(20.dp),
-                checkmarkStroke = Stroke(5f),
-                outlineStroke = Stroke(5f),
-                colors = CheckboxDefaults.colors(
-                    checkmarkColor = Color.White,
-                    checkedColor = MaterialTheme.colorScheme.primary,
-                    uncheckedColor = MaterialTheme.colorScheme.outline,
-                ),
-            )
+            if (showCheckbox) {
+                Checkbox(
+                    checked = isSelected,
+                    onCheckedChange = { onToggle() },
+                    modifier = Modifier.size(20.dp),
+                    checkmarkStroke = Stroke(5f),
+                    outlineStroke = Stroke(5f),
+                    colors = CheckboxDefaults.colors(
+                        checkmarkColor = Color.White,
+                        checkedColor = MaterialTheme.colorScheme.primary,
+                        uncheckedColor = MaterialTheme.colorScheme.outline,
+                    ),
+                )
+            }
         }
     }
 }

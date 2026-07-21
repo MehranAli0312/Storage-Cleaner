@@ -47,11 +47,6 @@ val featureCardList = listOf(
         icon = R.drawable.internet_speed_test_icon,
         title = R.string.tool_internet_speed,
         route = NavRoute.InternetSpeedGoScreenRoute.route
-    ),
-    FeatureCardModel(
-        icon = R.drawable.media_compressor,
-        title = R.string.tool_photo_compressor,
-        route = NavRoute.PhotoCompressGraphRoute.route
-    ),
+    )
 )
 
