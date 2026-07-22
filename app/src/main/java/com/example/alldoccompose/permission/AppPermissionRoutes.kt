@@ -24,6 +24,7 @@ object AppPermissionRoutes {
         NavRoute.VideosCompressScreenRoute.route,
         NavRoute.PhotoCompressPreviewScreenRoute.route,
         NavRoute.VideoCompressPreviewScreenRoute.route,
+        NavRoute.VideoCompressSuccessScreenRoute.route,
     )
 
     private val modifySettingsRoutes = setOf(

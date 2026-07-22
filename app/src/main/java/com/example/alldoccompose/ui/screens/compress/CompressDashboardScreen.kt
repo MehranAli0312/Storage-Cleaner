@@ -21,22 +21,24 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.CardBlock
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.common.click
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.compress.components.CompressDashboardContent
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
+import com.example.alldoccompose.ui.vm.VideoCompressViewModel
 
 @Composable
 fun CompressDashboardScreen(
     navController: NavHostController,
-    vm: PhotoCompressViewModel,
+    photoVm: PhotoCompressViewModel,
+    videoVm: VideoCompressViewModel,
 ) {
-
     Column(
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding()
             .navigationBarsPadding()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberScrollState()),
     ) {
         AppBar(
             text = stringResource(R.string.compressor),
@@ -58,27 +60,41 @@ fun CompressDashboardScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentSize()
-                .padding(15.dp)
-                .bounceClick {
+                .padding(horizontal = 10.dp)
+                .click {
                     navController.navigate(NavRoute.VideosCompressScreenRoute.route)
-                }) {
-            CompressDashboardContent(ContentModel(stringResource(R.string.video_compressor))) {
-                navController.navigate(NavRoute.VideosCompressScreenRoute.route)
-            }
+                },
+        ) {
+            CompressDashboardContent(
+                contentModel = ContentModel(
+                    title = stringResource(R.string.video_compressor),
+                    kind = CompressDashboardKind.Videos,
+                ),
+                videoVm = videoVm,
+                onClick = {
+                    navController.navigate(NavRoute.VideosCompressScreenRoute.route)
+                },
+            )
         }
-
         CardBlock(
             modifier = Modifier
                 .fillMaxWidth()
                 .wrapContentSize()
-                .padding(15.dp)
-                .bounceClick {
+                .padding(10.dp)
+                .click {
                     navController.navigate(NavRoute.PhotoCompressScreenRoute.route)
-                }) {
-            CompressDashboardContent(ContentModel(stringResource(R.string.photo_compressor))) {
-                navController.navigate(NavRoute.VideosCompressScreenRoute.route)
-            }
+                },
+        ) {
+            CompressDashboardContent(
+                contentModel = ContentModel(
+                    title = stringResource(R.string.photo_compressor),
+                    kind = CompressDashboardKind.Photos,
+                ),
+                photoVm = photoVm,
+                onClick = {
+                    navController.navigate(NavRoute.PhotoCompressScreenRoute.route)
+                },
+            )
         }
-
     }
 }

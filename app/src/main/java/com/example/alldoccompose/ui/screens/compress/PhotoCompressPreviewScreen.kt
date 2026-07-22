@@ -1,6 +1,5 @@
 package com.example.alldoccompose.ui.screens.compress
 
-import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,38 +7,26 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -52,35 +39,40 @@ import com.example.alldoccompose.ui.common.CustomCompressionSlider
 import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.screens.compress.components.CompressHighlightedSummary
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
+import com.example.alldoccompose.util.compressionSavingsRatio
+import com.example.alldoccompose.util.estimatedAfterCompression
+import com.example.alldoccompose.util.estimatedCompressionSavings
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.PhotoCompressUiState
 import com.example.common.showToast
 import java.io.File
 
-@SuppressLint("ConfigurationScreenWidthHeight")
 @Composable
 fun PhotoCompressPreviewScreen(
     navController: NavHostController,
     vm: PhotoCompressViewModel,
 ) {
     val context = LocalContext.current
-    val selectedPhotos by vm.selectedPhotos.collectAsStateWithLifecycle()
+    val selectedPhoto by vm.selectedPhoto.collectAsStateWithLifecycle()
     val uiState by vm.uiState.collectAsStateWithLifecycle()
     val compressionLevel by vm.compressionLevel.collectAsStateWithLifecycle()
 
-    val totalBytes = selectedPhotos.sumOf { it.sizeInBytes }
-    val totalSizeLabel = totalBytes.formatStorageSize()
+    val photoBytes = selectedPhoto?.sizeInBytes ?: 0L
+    val totalSizeLabel = photoBytes.formatStorageSize()
+    val savingsRatio = compressionLevel.compressionSavingsRatio()
+    val savingsBytes = photoBytes.estimatedCompressionSavings(savingsRatio)
+    val savingsLabel = savingsBytes.formatStorageSize()
+    val compressedLabel = photoBytes.estimatedAfterCompression(savingsRatio).formatStorageSize()
     val isBusy = uiState is PhotoCompressUiState.Compressing ||
             uiState is PhotoCompressUiState.Saving
-    val previewHeight = (LocalConfiguration.current.screenHeightDp * 0.35f).dp
-
     LaunchedEffect(uiState) {
         if (uiState is PhotoCompressUiState.Ready) {
-            navController.navigateToMoreFeatureSuccess(NavRoute.PhotoCompressScreenRoute.route)
-            vm.clearSelection()
+            navController.navigate(NavRoute.PhotoCompressSuccessScreenRoute.route) {
+                popUpTo(NavRoute.PhotoCompressPreviewScreenRoute.route) { inclusive = true }
+            }
         }
     }
 
@@ -109,34 +101,33 @@ fun PhotoCompressPreviewScreen(
             menuItems = { },
         )
 
-        HighlightedSummary(
+        CompressHighlightedSummary(
             text = stringResource(
-                R.string.photo_compress_selected_summary,
-                selectedPhotos.size,
-                totalSizeLabel,
+                R.string.great_save,
+                savingsLabel,
             ),
-            highlights = listOf(selectedPhotos.size.toString(), totalSizeLabel),
+            highlights = listOf(savingsLabel),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp, vertical = 12.dp),
         )
 
         when {
-            selectedPhotos.isEmpty() -> MediaEmptyHint(modifier = Modifier.weight(1f))
+            selectedPhoto == null -> MediaEmptyHint(modifier = Modifier.weight(1f))
             else -> {
+                val photo = selectedPhoto!!
                 Column(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     Box(
                         modifier = Modifier
+                            .weight(1f)
                             .fillMaxWidth()
-                            .height(previewHeight)
                             .padding(horizontal = 10.dp, vertical = 8.dp),
                     ) {
-                        PreviewImage(path = selectedPhotos.first().path)
+                        PreviewImage(path = photo.path)
 
                         if (isBusy) {
                             Box(
@@ -151,28 +142,44 @@ fun PhotoCompressPreviewScreen(
                         }
                     }
 
-                    Text(
-                        text = stringResource(
-                            R.string.photo_compress_level,
-                            compressionLevel,
-                        ),
-                        style = MaterialTheme.typography.titleSmall.copy(
-                            color = AppMainColor,
-                            fontWeight = FontWeight.SemiBold,
-                        ),
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 20.dp),
-                    )
-                    Text(
-                        text = stringResource(R.string.photo_compress_level_hint),
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
-                        ),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 2.dp),
-                    )
+                            .padding(horizontal = 20.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Column(modifier = Modifier.wrapContentSize()) {
+                            Text(
+                                text = stringResource(R.string.original),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                                ),
+                            )
+                            Text(
+                                text = totalSizeLabel,
+                                style = MaterialTheme.typography.titleSmall.copy(
+                                    color = AppMainColor,
+                                    fontWeight = FontWeight.SemiBold,
+                                ),
+                            )
+                        }
+                        Column(modifier = Modifier.wrapContentSize()) {
+                            Text(
+                                text = stringResource(R.string.compressed),
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                                )
+                            )
+                            Text(
+                                text = compressedLabel,
+                                style = MaterialTheme.typography.titleSmall.copy(
+                                    color = AppMainColor,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                            )
+                        }
+                    }
+
                     CustomCompressionSlider(
                         value = compressionLevel,
                         onValueChange = { vm.setCompressionLevel(it) },
@@ -184,16 +191,14 @@ fun PhotoCompressPreviewScreen(
 
         AnimatedButton(
             cornerRadius = 12.dp,
-            enabled = selectedPhotos.isNotEmpty() && !isBusy,
+            enabled = selectedPhoto != null && !isBusy,
             onClick = {
-                vm.compressSelected(context)
+                vm.compressPhoto(context)
             },
         ) {
             Text(
                 text = stringResource(
-                    R.string.compress_with_size,
-                    selectedPhotos.size,
-                    totalSizeLabel,
+                    R.string.start_compress
                 ),
                 style = MaterialTheme.typography.titleMedium.copy(
                     color = Color.White,
@@ -207,58 +212,16 @@ fun PhotoCompressPreviewScreen(
 
 @Composable
 private fun PreviewImage(path: String) {
-    Box(
+    AsyncImage(
+        model = ImageRequest.Builder(LocalContext.current)
+            .data(File(path))
+            .crossfade(true)
+            .build(),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
         modifier = Modifier
             .fillMaxSize()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFFE0E0E0)),
-        contentAlignment = Alignment.Center,
-    ) {
-        AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current)
-                .data(File(path))
-                .crossfade(true)
-                .build(),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            modifier = Modifier.fillMaxSize(),
-        )
-    }
-}
-
-@Composable
-private fun HighlightedSummary(
-    text: String,
-    highlights: List<String>,
-    modifier: Modifier = Modifier,
-) {
-    Text(
-        text = remember(text, highlights) {
-            buildAnnotatedString {
-                append(text)
-                var searchFrom = 0
-                highlights.forEach { highlight ->
-                    if (highlight.isEmpty()) return@forEach
-                    val start = text.indexOf(highlight, searchFrom)
-                    if (start >= 0) {
-                        val end = start + highlight.length
-                        addStyle(
-                            style = SpanStyle(
-                                color = AppMainColor,
-                                fontWeight = FontWeight.SemiBold,
-                            ),
-                            start = start,
-                            end = end,
-                        )
-                        searchFrom = end
-                    }
-                }
-            }
-        },
-        style = MaterialTheme.typography.bodyMedium.copy(
-            color = MaterialTheme.colorScheme.onSurface,
-        ),
-        textAlign = TextAlign.Center,
-        modifier = modifier,
+            .background(Color(0xFFE0E0E0), RoundedCornerShape(12.dp)),
     )
 }

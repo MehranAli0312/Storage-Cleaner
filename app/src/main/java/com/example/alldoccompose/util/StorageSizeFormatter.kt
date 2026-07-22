@@ -1,9 +1,22 @@
 package com.example.alldoccompose.util
 
+import com.example.alldoccompose.domain.models.MediaFile
+
 data class StorageSizeDisplay(
     val value: String,
     val unit: String,
 )
+
+/** Default dashboard / list estimate: compressed size is 15% smaller than original. */
+const val DEFAULT_ESTIMATED_SAVINGS_RATIO = 0.15
+
+fun Long.estimatedAfterCompression(ratio: Double = DEFAULT_ESTIMATED_SAVINGS_RATIO): Long =
+    (this * (1.0 - ratio)).toLong().coerceAtLeast(0L)
+
+fun Long.estimatedCompressionSavings(ratio: Double = DEFAULT_ESTIMATED_SAVINGS_RATIO): Long =
+    (this * ratio).toLong().coerceAtLeast(0L)
+
+fun List<MediaFile>.totalSizeInBytes(): Long = sumOf { it.sizeInBytes }
 
 fun Long.formatStorageSize(): String {
     if (this <= 0L) return "0 B"

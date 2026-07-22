@@ -16,15 +16,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
-import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.MediaEmptyHint
-import com.example.alldoccompose.ui.common.MediaGrid
 import com.example.alldoccompose.ui.common.MediaGridShimmer
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.screens.compress.components.CompressMediaItem
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
 import com.example.alldoccompose.util.states.MediaLoadingState
+import com.example.alldoccompose.util.states.mediaItems
 
 @Composable
 fun PhotoCompressScreen(
@@ -63,27 +63,15 @@ fun PhotoCompressScreen(
         when {
             isLoading -> MediaGridShimmer(modifier = Modifier.weight(1f))
             allItems.isEmpty() -> MediaEmptyHint(modifier = Modifier.weight(1f))
-            else -> MediaGrid(
+            else -> CompressMediaItem(
                 modifier = Modifier.weight(1f),
                 cell = 2,
                 items = allItems,
-                isVideo = false,
-                showCheckbox = false,
-                selectedPaths = emptySet(),
-                onToggle = { },
-                onItemClick = { path ->
-                    allItems.firstOrNull { it.path == path }?.let { photo ->
-                        vm.selectForPreview(photo)
-                        navController.navigate(NavRoute.PhotoCompressPreviewScreenRoute.route)
-                    }
+                onItemClick = { photo ->
+                    vm.selectPhoto(photo)
+                    navController.navigate(NavRoute.PhotoCompressPreviewScreenRoute.route)
                 },
             )
         }
     }
-}
-
-private fun MediaLoadingState.mediaItems(): List<MediaFile> = when (this) {
-    is MediaLoadingState.Success -> mediaFiles
-    is MediaLoadingState.Complete -> mediaFiles
-    else -> emptyList()
 }

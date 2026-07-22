@@ -182,12 +182,13 @@
     <string name="compress">Compress</string>
     <string name="photo_compress_selected_summary">You have selected %1$d photos taking a total of %2$s of storage space on your device</string>
     <string name="photo_compress_result_summary">After compression, size is %1$s (saved %2$s)</string>
-    <string name="photo_compress_level">Compression: %1$d%%</string>
+    <string name="compress_level">%1$s%% compress</string>
     <string name="photo_compress_level_hint">Higher compression means smaller file size</string>
     <string name="photo_compress_compare">Compare before &amp; after</string>
     <string name="compress_with_size">Compress (%1$d / %2$s)</string>
     <string name="compress_done">Compressed</string>
     <string name="save">Save</string>
+    <string name="save_size">Save %1$s</string>
     <string name="saving">Saving…</string>
     <string name="save_photos_failed">Failed to save photos. Please try again.</string>
     <string name="max_photos_selected">You can select up to 10 photos</string>
@@ -196,9 +197,24 @@
     <string name="compressor">Compressor</string>
     <string name="video_compressor">Video Compressor</string>
     <string name="vid">Video Compressor</string>
-    <string name="before">BEFORE</string>
+    <string name="before">Before</string>
     <string name="original">Original</string>
     <string name="pixel_perfect">Pixel Perfect</string>
     <string name="after">After</string>
+    <string name="compressed">Compressed</string>
+    <string name="low">Low</string>
+    <string name="medium">Medium</string>
+    <string name="high">High</string>
+    <string name="start_compress">Start Compress</string>
+    <string name="great_save">Great! You can save %1$s</string>
+    <string name="compression_complete">Compression complete!</string>
+    <string name="save_now">Save %1$s now</string>
+    <string name="compress_success_hint">Keep the new version and delete the original to free up space.</string>
+    <string name="keep_both">Keep both</string>
+    <string name="delete_original_photo">Delete original photo</string>
+    <string name="delete_original_photos">Delete original photos</string>
+    <string name="new_version">New Version</string>
+    <string name="delete_original_video">Delete original video</string>
+    <string name="save_videos_failed">Could not save compressed video</string>
 
 </resources>

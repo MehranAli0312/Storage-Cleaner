@@ -10,28 +10,53 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
+import com.example.alldoccompose.util.VideoCompressor
+import com.example.alldoccompose.util.states.CompressedVideo
 import com.example.alldoccompose.util.states.MediaLoadingState
+import com.example.alldoccompose.util.states.VideoCompressUiState
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
 class VideoCompressViewModel(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
 ) : ViewModel() {
 
+    companion object {
+        const val DEFAULT_COMPRESSION_LEVEL = 50
+    }
+
     private var loadJob: Job? = null
+    private var compressJob: Job? = null
+    private var saveJob: Job? = null
+
     private val videosCache = mutableListOf<MediaFile>()
 
     private val _videosState = MutableStateFlow<MediaLoadingState>(MediaLoadingState.Idle)
     val videosState: StateFlow<MediaLoadingState> = _videosState.asStateFlow()
 
-    private val _previewVideo = MutableStateFlow<MediaFile?>(null)
-    val previewVideo: StateFlow<MediaFile?> = _previewVideo.asStateFlow()
+    private val _selectedVideo = MutableStateFlow<MediaFile?>(null)
+    val selectedVideo: StateFlow<MediaFile?> = _selectedVideo.asStateFlow()
+
+    private val _compressionLevel = MutableStateFlow(DEFAULT_COMPRESSION_LEVEL)
+    val compressionLevel: StateFlow<Int> = _compressionLevel.asStateFlow()
+
+    private val _uiState = MutableStateFlow<VideoCompressUiState>(VideoCompressUiState.Idle)
+    val uiState: StateFlow<VideoCompressUiState> = _uiState.asStateFlow()
+
+    private val _errors = MutableSharedFlow<String>(extraBufferCapacity = 1)
+    val errors: SharedFlow<String> = _errors.asSharedFlow()
 
     fun loadVideos(context: Context) {
         if (!hasStoragePermission(context)) {
@@ -72,13 +97,76 @@ class VideoCompressViewModel(
         }
     }
 
-    fun setPreviewVideo(video: MediaFile) {
-        _previewVideo.value = video
+    fun selectVideo(video: MediaFile) {
+        _selectedVideo.value = video
+        _uiState.value = VideoCompressUiState.Idle
+        _compressionLevel.value = DEFAULT_COMPRESSION_LEVEL
     }
 
-    fun clearPreviewVideo() {
-        _previewVideo.value = null
+    fun setCompressionLevel(level: Int) {
+        _compressionLevel.value = level.coerceIn(0, 100)
     }
+
+    fun clearSelection() {
+        _selectedVideo.value = null
+        _compressionLevel.value = DEFAULT_COMPRESSION_LEVEL
+        _uiState.value = VideoCompressUiState.Idle
+    }
+
+    fun compressVideo(context: Context) {
+        val original = _selectedVideo.value ?: return
+        if (_uiState.value is VideoCompressUiState.Compressing) return
+
+        compressJob?.cancel()
+        compressJob = viewModelScope.launch {
+            _uiState.value = VideoCompressUiState.Compressing
+            val result = withContext(Dispatchers.Main) {
+                VideoCompressor.compressVideo(
+                    context = context,
+                    sourcePath = original.path,
+                    compressionLevel = _compressionLevel.value,
+                )
+            }?.let { file ->
+                CompressedVideo(
+                    original = original,
+                    compressedPath = file.absolutePath,
+                    compressedSizeBytes = file.length(),
+                )
+            }
+            _uiState.value = when (result) {
+                null -> VideoCompressUiState.Error("Compression failed")
+                else -> VideoCompressUiState.Ready(result)
+            }
+        }
+    }
+
+    fun saveCompressed(context: Context, deleteOriginal: Boolean = false) {
+        val video = (_uiState.value as? VideoCompressUiState.Ready)?.video ?: return
+        if (_uiState.value is VideoCompressUiState.Saving) return
+
+        saveJob?.cancel()
+        saveJob = viewModelScope.launch {
+            _uiState.value = VideoCompressUiState.Saving(video)
+            val saved = withContext(Dispatchers.IO) {
+                val baseName = File(video.original.path).nameWithoutExtension
+                val name = "compressed_${baseName}_${System.currentTimeMillis()}.mp4"
+                val savedUri = VideoCompressor.saveToMovies(context, video.compressedPath, name)
+                if (savedUri != null && deleteOriginal) {
+                    runCatching { File(video.original.path).delete() }
+                }
+                savedUri != null
+            }
+            _uiState.value = if (saved) {
+                VideoCompressUiState.Saved
+            } else {
+                _errors.tryEmit("save_failed")
+                VideoCompressUiState.Ready(video)
+            }
+        }
+    }
+
+    fun savedBytes(video: CompressedVideo): Long =
+        (video.original.sizeInBytes - video.compressedSizeBytes).coerceAtLeast(0L)
 
     private fun hasStoragePermission(context: Context): Boolean {
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
@@ -96,6 +184,8 @@ class VideoCompressViewModel(
 
     override fun onCleared() {
         loadJob?.cancel()
+        compressJob?.cancel()
+        saveJob?.cancel()
         super.onCleared()
     }
 }
