@@ -1,0 +1,383 @@
+package com.example.alldoccompose.data.contact.local
+
+import android.content.ContentUris
+import android.content.Context
+import android.net.Uri
+import android.provider.ContactsContract
+import com.example.alldoccompose.domain.contact.model.BackedUpContact
+import com.example.alldoccompose.domain.contact.model.ContactRecord
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
+
+class ContactsLocalDataSource(
+    private val appContext: Context,
+) {
+
+    /**
+     * Emits contacts one-by-one as the cursor reads (UI can render progressively).
+     */
+    fun streamAllContacts(): Flow<ContactRecord> = flow {
+        val maps = coroutineScope {
+            val phones = async { loadPrimaryPhones() }
+            val emails = async { loadPrimaryEmails() }
+            val structured = async { loadContactIdsWithStructuredName() }
+            ContactLookupMaps(
+                phones = phones.await(),
+                emails = emails.await(),
+                structuredNameIds = structured.await(),
+            )
+        }
+        val phoneResolveCache = mutableMapOf<Long, String?>()
+        val resolver = appContext.contentResolver
+        val projection = contactProjection()
+
+        resolver.query(
+            ContactsContract.Contacts.CONTENT_URI,
+            projection,
+            null,
+            null,
+            "${ContactsContract.Contacts.DISPLAY_NAME} COLLATE LOCALIZED ASC",
+        )?.use { cursor ->
+            val idIndex = cursor.getColumnIndexOrThrow(ContactsContract.Contacts._ID)
+            val lookupIndex = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.LOOKUP_KEY)
+            val nameIndex = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.DISPLAY_NAME)
+            val photoIndex = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.PHOTO_URI)
+            val hasPhoneIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.Contacts.HAS_PHONE_NUMBER)
+
+            var emitted = 0
+            while (cursor.moveToNext()) {
+                val id = cursor.getLong(idIndex)
+                emit(
+                    toContactRecord(
+                        id = id,
+                        lookupKey = cursor.getString(lookupIndex).orEmpty(),
+                        name = cursor.getString(nameIndex)?.trim().orEmpty(),
+                        photoUri = cursor.getString(photoIndex),
+                        hasPhoneNumber = cursor.getInt(hasPhoneIndex) == 1,
+                        maps = maps,
+                        phoneResolveCache = phoneResolveCache,
+                    ),
+                )
+                emitted++
+                if (emitted % 12 == 0) {
+                    yield()
+                }
+            }
+        }
+    }.flowOn(Dispatchers.IO)
+
+    suspend fun deleteContacts(contactIds: Set<Long>): Int = withContext(Dispatchers.IO) {
+        if (contactIds.isEmpty()) return@withContext 0
+
+        var deleted = 0
+        val resolver = appContext.contentResolver
+        contactIds.forEach { contactId ->
+            val uri = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId)
+            if (resolver.delete(uri, null, null) > 0) {
+                deleted++
+            }
+        }
+        deleted
+    }
+
+    private data class ContactLookupMaps(
+        val phones: Map<Long, String>,
+        val emails: Map<Long, String>,
+        val structuredNameIds: Set<Long>,
+    )
+
+    private fun contactProjection(): Array<String> = arrayOf(
+        ContactsContract.Contacts._ID,
+        ContactsContract.Contacts.LOOKUP_KEY,
+        ContactsContract.Contacts.DISPLAY_NAME,
+        ContactsContract.Contacts.PHOTO_URI,
+        ContactsContract.Contacts.HAS_PHONE_NUMBER,
+    )
+
+    private fun toContactRecord(
+        id: Long,
+        lookupKey: String,
+        name: String,
+        photoUri: String?,
+        hasPhoneNumber: Boolean,
+        maps: ContactLookupMaps,
+        phoneResolveCache: MutableMap<Long, String?>,
+    ): ContactRecord {
+        return ContactRecord(
+            id = id,
+            lookupKey = lookupKey,
+            displayName = name,
+            primaryPhone = resolvePrimaryPhone(
+                contactId = id,
+                hasPhoneNumber = hasPhoneNumber,
+                bulkPhones = maps.phones,
+                cache = phoneResolveCache,
+            ),
+            primaryEmail = maps.emails[id],
+            photoUri = photoUri,
+            hasStructuredGivenOrFamily = id in maps.structuredNameIds,
+        )
+    }
+
+    private fun resolvePrimaryPhone(
+        contactId: Long,
+        hasPhoneNumber: Boolean,
+        bulkPhones: Map<Long, String>,
+        cache: MutableMap<Long, String?>,
+    ): String? {
+        bulkPhones[contactId]?.takeIf { it.isNotBlank() }?.let { return it }
+        if (!hasPhoneNumber) return null
+        if (contactId in cache) {
+            return cache[contactId]?.takeIf { it.isNotBlank() }
+        }
+        val loaded = loadFirstPhoneForContact(contactId)
+        cache[contactId] = loaded
+        return loaded?.takeIf { it.isNotBlank() }
+    }
+
+    /**
+     * Reads phones attached to one aggregate contact (works when bulk Phone URI misses rows).
+     */
+    private fun loadFirstPhoneForContact(contactId: Long): String? {
+        val contactUri = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId)
+        val dataUri = Uri.withAppendedPath(
+            contactUri,
+            ContactsContract.Contacts.Data.CONTENT_DIRECTORY,
+        )
+        appContext.contentResolver.query(
+            dataUri,
+            arrayOf(ContactsContract.CommonDataKinds.Phone.NUMBER),
+            "${ContactsContract.Data.MIMETYPE} = ?",
+            arrayOf(ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE),
+            "${ContactsContract.CommonDataKinds.Phone.IS_PRIMARY} DESC",
+        )?.use { cursor ->
+            val numberIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER)
+            while (cursor.moveToNext()) {
+                val number = cursor.getString(numberIndex)?.trim().orEmpty()
+                if (number.isNotBlank()) return number
+            }
+        }
+        return null
+    }
+
+    private fun loadPrimaryPhones(): Map<Long, String> {
+        val map = mutableMapOf<Long, String>()
+        mergePhonesFromPhoneContentUri(map)
+        mergePhonesFromDataContentUri(map)
+        return map
+    }
+
+    private fun mergePhonesFromPhoneContentUri(map: MutableMap<Long, String>) {
+        val projection = arrayOf(
+            ContactsContract.CommonDataKinds.Phone.CONTACT_ID,
+            ContactsContract.CommonDataKinds.Phone.NUMBER,
+        )
+        appContext.contentResolver.query(
+            ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+            projection,
+            null,
+            null,
+            null,
+        )?.use { cursor ->
+            val contactIdIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.CONTACT_ID)
+            val numberIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER)
+
+            while (cursor.moveToNext()) {
+                val contactId = cursor.getLong(contactIdIndex)
+                val number = cursor.getString(numberIndex)?.trim().orEmpty()
+                if (number.isBlank()) continue
+                map.putIfAbsent(contactId, number)
+            }
+        }
+    }
+
+    private fun mergePhonesFromDataContentUri(map: MutableMap<Long, String>) {
+        val projection = arrayOf(
+            ContactsContract.Data.CONTACT_ID,
+            ContactsContract.Data.DATA1,
+        )
+        appContext.contentResolver.query(
+            ContactsContract.Data.CONTENT_URI,
+            projection,
+            "${ContactsContract.Data.MIMETYPE} = ?",
+            arrayOf(ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE),
+            null,
+        )?.use { cursor ->
+            val contactIdIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.Data.CONTACT_ID)
+            val dataIndex = cursor.getColumnIndexOrThrow(ContactsContract.Data.DATA1)
+
+            while (cursor.moveToNext()) {
+                val contactId = cursor.getLong(contactIdIndex)
+                val number = cursor.getString(dataIndex)?.trim().orEmpty()
+                if (number.isBlank()) continue
+                map.putIfAbsent(contactId, number)
+            }
+        }
+    }
+
+    private fun loadContactIdsWithStructuredName(): Set<Long> {
+        val ids = mutableSetOf<Long>()
+        val projection = arrayOf(
+            ContactsContract.Data.CONTACT_ID,
+            ContactsContract.CommonDataKinds.StructuredName.GIVEN_NAME,
+            ContactsContract.CommonDataKinds.StructuredName.FAMILY_NAME,
+            ContactsContract.CommonDataKinds.StructuredName.MIDDLE_NAME,
+        )
+        appContext.contentResolver.query(
+            ContactsContract.Data.CONTENT_URI,
+            projection,
+            "${ContactsContract.Data.MIMETYPE} = ?",
+            arrayOf(ContactsContract.CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE),
+            null,
+        )?.use { cursor ->
+            val contactIdIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.Data.CONTACT_ID)
+            val givenIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.StructuredName.GIVEN_NAME)
+            val familyIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.StructuredName.FAMILY_NAME)
+            val middleIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.StructuredName.MIDDLE_NAME)
+
+            while (cursor.moveToNext()) {
+                val given = cursor.getString(givenIndex)?.trim().orEmpty()
+                val family = cursor.getString(familyIndex)?.trim().orEmpty()
+                val middle = cursor.getString(middleIndex)?.trim().orEmpty()
+                if (given.isNotBlank() || family.isNotBlank() || middle.isNotBlank()) {
+                    ids.add(cursor.getLong(contactIdIndex))
+                }
+            }
+        }
+        return ids
+    }
+
+    private fun loadPrimaryEmails(): Map<Long, String> {
+        val map = mutableMapOf<Long, String>()
+        val projection = arrayOf(
+            ContactsContract.CommonDataKinds.Email.CONTACT_ID,
+            ContactsContract.CommonDataKinds.Email.ADDRESS,
+        )
+        appContext.contentResolver.query(
+            ContactsContract.CommonDataKinds.Email.CONTENT_URI,
+            projection,
+            null,
+            null,
+            null,
+        )?.use { cursor ->
+            val contactIdIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Email.CONTACT_ID)
+            val addressIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Email.ADDRESS)
+
+            while (cursor.moveToNext()) {
+                val contactId = cursor.getLong(contactIdIndex)
+                val address = cursor.getString(addressIndex)?.trim().orEmpty()
+                if (address.isBlank()) continue
+                map.putIfAbsent(contactId, address)
+            }
+        }
+        return map
+    }
+
+    suspend fun exportContactsForBackup(): List<BackedUpContact> = withContext(Dispatchers.IO) {
+        val phonesByContactId = loadAllPhonesByContactId()
+        val emailsByContactId = loadAllEmailsByContactId()
+        val results = mutableListOf<BackedUpContact>()
+        val projection = contactProjection()
+
+        appContext.contentResolver.query(
+            ContactsContract.Contacts.CONTENT_URI,
+            projection,
+            null,
+            null,
+            "${ContactsContract.Contacts.DISPLAY_NAME} COLLATE LOCALIZED ASC",
+        )?.use { cursor ->
+            val idIndex = cursor.getColumnIndexOrThrow(ContactsContract.Contacts._ID)
+            val nameIndex = cursor.getColumnIndexOrThrow(ContactsContract.Contacts.DISPLAY_NAME)
+
+            while (cursor.moveToNext()) {
+                val id = cursor.getLong(idIndex)
+                val name = cursor.getString(nameIndex)?.trim().orEmpty()
+                val phones = phonesByContactId[id].orEmpty()
+                val emails = emailsByContactId[id].orEmpty()
+                if (name.isBlank() && phones.isEmpty() && emails.isEmpty()) continue
+
+                results.add(
+                    BackedUpContact(
+                        displayName = name,
+                        phones = phones,
+                        emails = emails,
+                    ),
+                )
+            }
+        }
+        results
+    }
+
+    private fun loadAllPhonesByContactId(): Map<Long, List<String>> {
+        val map = mutableMapOf<Long, LinkedHashSet<String>>()
+        val projection = arrayOf(
+            ContactsContract.CommonDataKinds.Phone.CONTACT_ID,
+            ContactsContract.CommonDataKinds.Phone.NUMBER,
+        )
+        appContext.contentResolver.query(
+            ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+            projection,
+            null,
+            null,
+            null,
+        )?.use { cursor ->
+            val contactIdIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.CONTACT_ID)
+            val numberIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Phone.NUMBER)
+
+            while (cursor.moveToNext()) {
+                val contactId = cursor.getLong(contactIdIndex)
+                val number = cursor.getString(numberIndex)?.trim().orEmpty()
+                if (number.isBlank()) continue
+                map.getOrPut(contactId) { linkedSetOf() }.add(number)
+            }
+        }
+        return map.mapValues { (_, numbers) -> numbers.toList() }
+    }
+
+    private fun loadAllEmailsByContactId(): Map<Long, List<String>> {
+        val map = mutableMapOf<Long, LinkedHashSet<String>>()
+        val projection = arrayOf(
+            ContactsContract.CommonDataKinds.Email.CONTACT_ID,
+            ContactsContract.CommonDataKinds.Email.ADDRESS,
+        )
+        appContext.contentResolver.query(
+            ContactsContract.CommonDataKinds.Email.CONTENT_URI,
+            projection,
+            null,
+            null,
+            null,
+        )?.use { cursor ->
+            val contactIdIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Email.CONTACT_ID)
+            val addressIndex =
+                cursor.getColumnIndexOrThrow(ContactsContract.CommonDataKinds.Email.ADDRESS)
+
+            while (cursor.moveToNext()) {
+                val contactId = cursor.getLong(contactIdIndex)
+                val address = cursor.getString(addressIndex)?.trim().orEmpty()
+                if (address.isBlank()) continue
+                map.getOrPut(contactId) { linkedSetOf() }.add(address)
+            }
+        }
+        return map.mapValues { (_, emails) -> emails.toList() }
+    }
+}

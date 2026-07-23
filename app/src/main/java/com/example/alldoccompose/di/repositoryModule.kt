@@ -1,5 +1,10 @@
 package com.example.alldoccompose.di
 
+import com.example.alldoccompose.data.contact.local.ContactBackupFileStore
+import com.example.alldoccompose.data.contact.local.ContactBackupRestoreDataSource
+import com.example.alldoccompose.data.contact.local.ContactsLocalDataSource
+import com.example.alldoccompose.data.contact.repo.ContactBackupRepositoryImpl
+import com.example.alldoccompose.data.contact.repo.ContactsRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.AllDocumentRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.AppInternalStorageRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.AppsRepositoryImpl
@@ -17,6 +22,8 @@ import com.example.alldoccompose.data.repoImpl.SplashStatusRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.StorageApkFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.TempFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.ThemeRepositoryImpl
+import com.example.alldoccompose.domain.contact.repo.ContactBackupRepository
+import com.example.alldoccompose.domain.contact.repo.ContactsRepository
 import com.example.alldoccompose.domain.repo.AllDocumentRepository
 import com.example.alldoccompose.domain.repo.CacheFilesRepository
 import com.example.alldoccompose.domain.repo.CleanJunkFilesRepository
@@ -86,5 +93,17 @@ val repositoryModule = module {
 
     single<NetworkConnectivityRepository> { NetworkConnectivityRepositoryImpl(get()) }
     single<InternetSpeedRepository> { InternetSpeedRepositoryImpl() }
+
+    single { ContactsLocalDataSource(androidContext()) }
+    single { ContactBackupFileStore(androidContext()) }
+    single { ContactBackupRestoreDataSource(androidContext()) }
+    single<ContactsRepository> { ContactsRepositoryImpl(get()) }
+    single<ContactBackupRepository> {
+        ContactBackupRepositoryImpl(
+            contactsLocalDataSource = get(),
+            backupFileStore = get(),
+            backupRestoreDataSource = get(),
+        )
+    }
 }
 

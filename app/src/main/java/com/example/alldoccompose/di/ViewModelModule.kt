@@ -8,6 +8,16 @@ import com.example.alldoccompose.ui.vm.DuplicateAudioViewModel
 import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
 import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
+import com.example.alldoccompose.ui.vm.contact.ContactBackupDetailViewModel
+import com.example.alldoccompose.ui.vm.contact.ContactBackupsViewModel
+import com.example.alldoccompose.ui.vm.contact.AllContactsViewModel
+import com.example.alldoccompose.ui.vm.contact.ContactsHubViewModel
+import com.example.alldoccompose.ui.vm.contact.DuplicateContactEmailsViewModel
+import com.example.alldoccompose.ui.vm.contact.DuplicateContactNamesViewModel
+import com.example.alldoccompose.ui.vm.contact.DuplicateContactNumbersViewModel
+import com.example.alldoccompose.ui.vm.contact.ContactsWithoutNameViewModel
+import com.example.alldoccompose.ui.vm.contact.IncompleteContactNamesViewModel
+import com.example.alldoccompose.ui.vm.contact.IncompleteContactNumbersViewModel
 import com.example.alldoccompose.ui.vm.InternetSpeedGoViewModel
 import com.example.alldoccompose.ui.vm.InternetSpeedTestViewModel
 import com.example.alldoccompose.ui.vm.LanguageViewModel
@@ -37,6 +47,61 @@ val viewModelModule = module {
     viewModel { DuplicateVideoViewModel(getMediaFilesUseCase = get()) }
     viewModel { DuplicateAudioViewModel(getMediaFilesUseCase = get()) }
     viewModel { DuplicateFileViewModel(getAllDocumentsUseCase = get()) }
+    viewModel { ContactsHubViewModel(getContactHubCountsUseCase = get()) }
+    viewModel {
+        DuplicateContactNamesViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        DuplicateContactNumbersViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        DuplicateContactEmailsViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        IncompleteContactNamesViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        IncompleteContactNumbersViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        ContactsWithoutNameViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        AllContactsViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        ContactBackupsViewModel(
+            listContactBackupsUseCase = get(),
+            createContactBackupUseCase = get(),
+        )
+    }
+    viewModel {
+        ContactBackupDetailViewModel(
+            getContactBackupDetailUseCase = get(),
+            restoreContactBackupUseCase = get(),
+        )
+    }
     viewModel { AppsViewModel(getAppsUseCase = get()) }
     viewModel {
         AiCleanerViewModel(

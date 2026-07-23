@@ -12,6 +12,14 @@ object AppPermissionLauncher {
         return when (permission) {
             AppPermission.AllFilesAccess -> createAllFilesAccessIntent(context)
             AppPermission.ModifySystemSettings -> createModifySettingsIntent(context)
+            AppPermission.ReadContacts -> createAppDetailsSettingsIntent(context)
+        }
+    }
+
+    private fun createAppDetailsSettingsIntent(context: Context): Intent {
+        return Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = Uri.parse("package:${context.packageName}")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
     }
 

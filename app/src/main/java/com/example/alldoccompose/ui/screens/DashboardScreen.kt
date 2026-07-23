@@ -28,8 +28,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.alldoccompose.data.contact.ContactPermissionHelper
 import com.example.alldoccompose.permission.AppPermission
+import com.example.alldoccompose.permission.AppPermissionChecker
 import com.example.alldoccompose.permission.AppPermissionManager
+import com.example.alldoccompose.permission.AppPermissionRoutes
 import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.permission.PermissionNoticeCard
 import com.example.alldoccompose.ui.common.getActivity
@@ -57,14 +60,31 @@ fun DashboardScreen(
         mutableStateOf(false)
     }
 
+    val contactsPermissionAttempted = rememberSaveable {
+        mutableStateOf(false)
+    }
+
     val legacyStorageLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
     ) {
         permissionManager.refresh()
     }
 
+    val contactsPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions(),
+    ) {
+        contactsPermissionAttempted.value = true
+        permissionManager.refresh()
+    }
+
     LaunchedEffect(Unit) {
         permissionManager.refresh()
+    }
+
+    LaunchedEffect(permissionUiState.grantedPermissions[AppPermission.ReadContacts]) {
+        if (permissionUiState.isGranted(AppPermission.ReadContacts)) {
+            contactsPermissionAttempted.value = false
+        }
     }
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -171,6 +191,22 @@ fun DashboardScreen(
                             AppPermission.ModifySystemSettings -> {
                                 permissionManager.openPermissionSettings(context)
                             }
+
+                            AppPermission.ReadContacts -> {
+                                val hostActivity = activity
+                                if (hostActivity != null &&
+                                    AppPermissionChecker.shouldRequestContactsRuntime(
+                                        activity = hostActivity,
+                                        hasAttemptedRequest = contactsPermissionAttempted.value,
+                                    )
+                                ) {
+                                    contactsPermissionLauncher.launch(
+                                        ContactPermissionHelper.readWritePermissions,
+                                    )
+                                } else {
+                                    permissionManager.openPermissionSettings(context)
+                                }
+                            }
                         }
                     },
                 )
@@ -182,6 +218,17 @@ fun DashboardScreen(
                 ) {
                     BottomNavigationBar(
                         navController = navController,
+                        onBeforeNavigate = { item ->
+                            val permission = AppPermissionRoutes.permissionForRoute(item.route)
+                            if (permission == null ||
+                                AppPermissionChecker.isGranted(context, permission)
+                            ) {
+                                true
+                            } else {
+                                permissionManager.requestAttention(permission)
+                                false
+                            }
+                        },
                     )
                 }
             }

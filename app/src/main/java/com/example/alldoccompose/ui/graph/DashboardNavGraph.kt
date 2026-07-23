@@ -7,6 +7,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
+import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
 import com.example.alldoccompose.ui.screens.AiApkSeeAllScreen
 import com.example.alldoccompose.ui.screens.AiCleanerScreen
@@ -17,7 +18,16 @@ import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.BatteryManagerScreen
 import com.example.alldoccompose.ui.screens.CleanerProcessingScreen
 import com.example.alldoccompose.ui.screens.CleanerSuccessScreen
-import com.example.alldoccompose.ui.screens.ContactsScreen
+import com.example.alldoccompose.ui.screens.contacts.backup.ContactBackupDetailScreen
+import com.example.alldoccompose.ui.screens.contacts.backup.ContactBackupsScreen
+import com.example.alldoccompose.ui.screens.contacts.ContactsScreen
+import com.example.alldoccompose.ui.screens.contacts.duplicate.DuplicateContactEmailsScreen
+import com.example.alldoccompose.ui.screens.contacts.duplicate.DuplicateContactNamesScreen
+import com.example.alldoccompose.ui.screens.contacts.duplicate.DuplicateContactNumbersScreen
+import com.example.alldoccompose.ui.screens.contacts.list.AllContactsScreen
+import com.example.alldoccompose.ui.screens.contacts.list.ContactsWithoutNameScreen
+import com.example.alldoccompose.ui.screens.contacts.list.IncompleteContactNamesScreen
+import com.example.alldoccompose.ui.screens.contacts.list.IncompleteContactNumbersScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedGoScreen
@@ -51,6 +61,7 @@ fun DashboardNavGraph(
     ) {
         addHomeScreen(navController, this)
         addContactsScreen(navController, this)
+        addContactDetailScreens(navController, this)
         addToolsScreen(navController, this)
         addSettingScreen(navController, this)
 
@@ -110,6 +121,62 @@ private fun addContactsScreen(
         route = NavRoute.ContactsScreenRoute.route,
     ) {
         ContactsScreen(navController = navController)
+    }
+}
+
+private fun addContactDetailScreens(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactDuplicateNamesScreenRoute.route,
+    ) {
+        DuplicateContactNamesScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactDuplicateNumbersScreenRoute.route,
+    ) {
+        DuplicateContactNumbersScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactDuplicateEmailsScreenRoute.route,
+    ) {
+        DuplicateContactEmailsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactIncompleteNamesScreenRoute.route,
+    ) {
+        IncompleteContactNamesScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactIncompleteNumbersScreenRoute.route,
+    ) {
+        IncompleteContactNumbersScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactWithoutNameScreenRoute.route,
+    ) {
+        ContactsWithoutNameScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactAllContactsScreenRoute.route,
+    ) {
+        AllContactsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactBackupContactsScreenRoute.route,
+    ) {
+        ContactBackupsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactBackupDetailScreenRoute.route,
+        arguments = listOf(navArgument("backupId") { type = NavType.StringType }),
+    ) { backStackEntry ->
+        val backupId = backStackEntry.arguments?.getString("backupId").orEmpty()
+        ContactBackupDetailScreen(
+            navController = navController,
+            backupId = java.net.URLDecoder.decode(backupId, "UTF-8"),
+        )
     }
 }
 

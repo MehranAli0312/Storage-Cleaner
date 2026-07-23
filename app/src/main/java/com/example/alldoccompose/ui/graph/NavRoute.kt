@@ -9,6 +9,15 @@ private object Routes {
     const val SETTING_SCREEN = "SETTING_SCREEN"
     const val HOME_SCREEN = "HOME_SCREEN"
     const val CONTACTS_SCREEN = "CONTACTS_SCREEN"
+    const val CONTACT_DUPLICATE_NAMES_SCREEN = "CONTACT_DUPLICATE_NAMES_SCREEN"
+    const val CONTACT_DUPLICATE_NUMBERS_SCREEN = "CONTACT_DUPLICATE_NUMBERS_SCREEN"
+    const val CONTACT_DUPLICATE_EMAILS_SCREEN = "CONTACT_DUPLICATE_EMAILS_SCREEN"
+    const val CONTACT_INCOMPLETE_NAMES_SCREEN = "CONTACT_INCOMPLETE_NAMES_SCREEN"
+    const val CONTACT_INCOMPLETE_NUMBERS_SCREEN = "CONTACT_INCOMPLETE_NUMBERS_SCREEN"
+    const val CONTACT_WITHOUT_NAME_SCREEN = "CONTACT_WITHOUT_NAME_SCREEN"
+    const val CONTACT_ALL_CONTACTS_SCREEN = "CONTACT_ALL_CONTACTS_SCREEN"
+    const val CONTACT_BACKUP_CONTACTS_SCREEN = "CONTACT_BACKUP_CONTACTS_SCREEN"
+    const val CONTACT_BACKUP_DETAIL_SCREEN = "CONTACT_BACKUP_DETAIL_SCREEN/{backupId}"
     const val TOOLS_SCREEN = "TOOLS_SCREEN"
     const val PRO_SCREEN = "UPGRADE_SCREEN"
     const val COMPRESS_GRAPH = "PHOTO_COMPRESS_GRAPH"
@@ -52,6 +61,18 @@ sealed class NavRoute(val route: String) {
     data object SettingScreenRoute : NavRoute(Routes.SETTING_SCREEN)
     data object HomeScreenRoute : NavRoute(Routes.HOME_SCREEN)
     data object ContactsScreenRoute : NavRoute(Routes.CONTACTS_SCREEN)
+    data object ContactDuplicateNamesScreenRoute : NavRoute(Routes.CONTACT_DUPLICATE_NAMES_SCREEN)
+    data object ContactDuplicateNumbersScreenRoute : NavRoute(Routes.CONTACT_DUPLICATE_NUMBERS_SCREEN)
+    data object ContactDuplicateEmailsScreenRoute : NavRoute(Routes.CONTACT_DUPLICATE_EMAILS_SCREEN)
+    data object ContactIncompleteNamesScreenRoute : NavRoute(Routes.CONTACT_INCOMPLETE_NAMES_SCREEN)
+    data object ContactIncompleteNumbersScreenRoute : NavRoute(Routes.CONTACT_INCOMPLETE_NUMBERS_SCREEN)
+    data object ContactWithoutNameScreenRoute : NavRoute(Routes.CONTACT_WITHOUT_NAME_SCREEN)
+    data object ContactAllContactsScreenRoute : NavRoute(Routes.CONTACT_ALL_CONTACTS_SCREEN)
+    data object ContactBackupContactsScreenRoute : NavRoute(Routes.CONTACT_BACKUP_CONTACTS_SCREEN)
+    data object ContactBackupDetailScreenRoute : NavRoute(Routes.CONTACT_BACKUP_DETAIL_SCREEN) {
+        fun createRoute(backupId: String) =
+            "CONTACT_BACKUP_DETAIL_SCREEN/${java.net.URLEncoder.encode(backupId, "UTF-8")}"
+    }
     data object ToolsScreenRoute : NavRoute(Routes.TOOLS_SCREEN)
 
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)

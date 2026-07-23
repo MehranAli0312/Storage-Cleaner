@@ -1,5 +1,12 @@
 package com.example.alldoccompose.di
 
+import com.example.alldoccompose.domain.contact.usecase.CreateContactBackupUseCase
+import com.example.alldoccompose.domain.contact.usecase.DeleteContactsUseCase
+import com.example.alldoccompose.domain.contact.usecase.GetContactBackupDetailUseCase
+import com.example.alldoccompose.domain.contact.usecase.GetContactFeatureUseCase
+import com.example.alldoccompose.domain.contact.usecase.GetContactHubCountsUseCase
+import com.example.alldoccompose.domain.contact.usecase.ListContactBackupsUseCase
+import com.example.alldoccompose.domain.contact.usecase.RestoreContactBackupUseCase
 import com.example.alldoccompose.domain.usecase.AllDocumentsUseCase
 import com.example.alldoccompose.domain.usecase.AppInternalStorageUseCase
 import com.example.alldoccompose.domain.usecase.GetAppsUseCase
@@ -44,4 +51,12 @@ val useCaseModule = module {
 
     factory { CheckInternetConnectivityUseCase(get()) }
     factory { RunSpeedTestUseCase(get()) }
+
+    factory { GetContactFeatureUseCase(get()) }
+    factory { DeleteContactsUseCase(get()) }
+    factory { GetContactHubCountsUseCase(get(), get()) }
+    factory { ListContactBackupsUseCase(get()) }
+    factory { GetContactBackupDetailUseCase(get()) }
+    factory { CreateContactBackupUseCase(get()) }
+    factory { RestoreContactBackupUseCase(get()) }
 }

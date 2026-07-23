@@ -31,13 +31,30 @@ object AppPermissionRoutes {
         NavRoute.BatteryManagerScreenRoute.route,
     )
 
+    private val contactsRoutes = setOf(
+        NavRoute.ContactsScreenRoute.route,
+        NavRoute.ContactDuplicateNamesScreenRoute.route,
+        NavRoute.ContactDuplicateNumbersScreenRoute.route,
+        NavRoute.ContactDuplicateEmailsScreenRoute.route,
+        NavRoute.ContactIncompleteNamesScreenRoute.route,
+        NavRoute.ContactIncompleteNumbersScreenRoute.route,
+        NavRoute.ContactWithoutNameScreenRoute.route,
+        NavRoute.ContactAllContactsScreenRoute.route,
+        NavRoute.ContactBackupContactsScreenRoute.route,
+        NavRoute.ContactBackupDetailScreenRoute.route,
+    )
+
     fun permissionForRoute(route: String): AppPermission? {
         if (route in modifySettingsRoutes) return AppPermission.ModifySystemSettings
+        if (route in contactsRoutes) return AppPermission.ReadContacts
         if (route in allFilesAccessRoutes) return AppPermission.AllFilesAccess
         if (route.startsWith("WA_SEE_ALL_SCREEN/") ||
             route.startsWith("AI_MEDIA_SEE_ALL_SCREEN/")
         ) {
             return AppPermission.AllFilesAccess
+        }
+        if (route.startsWith("CONTACT_BACKUP_DETAIL_SCREEN/")) {
+            return AppPermission.ReadContacts
         }
         return null
     }

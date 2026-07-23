@@ -1,0 +1,73 @@
+package com.example.alldoccompose.ui.vm.contact
+
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.alldoccompose.domain.contact.model.ContactHubCounts
+import com.example.alldoccompose.domain.contact.usecase.GetContactHubCountsUseCase
+import com.example.alldoccompose.permission.AppPermission
+import com.example.alldoccompose.permission.AppPermissionChecker
+import com.example.alldoccompose.util.states.contact.ContactsHubUiState
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+class ContactsHubViewModel(
+    private val getContactHubCountsUseCase: GetContactHubCountsUseCase,
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow<ContactsHubUiState>(
+        ContactsHubUiState.Content(counts = ContactHubCounts(), isRefreshing = true),
+    )
+    val uiState: StateFlow<ContactsHubUiState> = _uiState.asStateFlow()
+
+    private var loadJob: Job? = null
+    private var hasLoadedOnce = false
+
+    fun loadHub(context: Context, force: Boolean = false) {
+        if (!AppPermissionChecker.isGranted(context, AppPermission.ReadContacts)) {
+            _uiState.value = ContactsHubUiState.PermissionRequired
+            return
+        }
+
+        if (!force && hasLoadedOnce) {
+            return
+        }
+
+        loadJob?.cancel()
+        loadJob = viewModelScope.launch {
+            _uiState.update { state ->
+                when (state) {
+                    is ContactsHubUiState.Content -> state.copy(isRefreshing = true)
+                    else -> ContactsHubUiState.Content(
+                        counts = ContactHubCounts(),
+                        isRefreshing = true,
+                    )
+                }
+            }
+
+            runCatching { getContactHubCountsUseCase() }
+                .onSuccess { counts ->
+                    hasLoadedOnce = true
+                    _uiState.value = ContactsHubUiState.Content(
+                        counts = counts,
+                        isRefreshing = false,
+                    )
+                }
+                .onFailure { error ->
+                    if (error is CancellationException) throw error
+                    _uiState.value = ContactsHubUiState.Error(
+                        error.message ?: "Something went wrong",
+                    )
+                }
+        }
+    }
+
+    fun refresh(context: Context) {
+        loadHub(context, force = true)
+    }
+}
