@@ -16,6 +16,7 @@ import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.CacheFilesUseCase
 import com.example.alldoccompose.domain.usecase.CheckInternetConnectivityUseCase
 import com.example.alldoccompose.domain.usecase.RunSpeedTestUseCase
+import com.example.alldoccompose.domain.usecase.EmptyFoldersUseCase
 import com.example.alldoccompose.domain.usecase.CleanSelectedJunkUseCase
 import com.example.alldoccompose.domain.usecase.JunkResidualFilesUseCase
 import com.example.alldoccompose.domain.usecase.LargeFilesUseCase
@@ -40,6 +41,7 @@ val useCaseModule = module {
     factory { JunkResidualFilesUseCase(get()) }
     factory { TempFilesUseCase(get()) }
     factory { CacheFilesUseCase(get()) }
+    factory { EmptyFoldersUseCase(get()) }
     factory { CleanSelectedJunkUseCase(get()) }
     factory { AppInternalStorageUseCase(get()) }
     factory { StorageApkFilesUseCase(get()) }

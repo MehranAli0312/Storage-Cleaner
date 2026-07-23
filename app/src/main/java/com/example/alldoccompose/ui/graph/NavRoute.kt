@@ -46,6 +46,7 @@ private object Routes {
     const val APP_CLEANER_SCREEN = "APP_CLEANER_SCREEN"
     const val REMOVE_DUPLICATE_SCREEN = "REMOVE_DUPLICATE_SCREEN"
     const val DUPLICATE_PHOTO_SCREEN = "DUPLICATE_PHOTO_SCREEN"
+    const val SIMILAR_PHOTO_SCREEN = "SIMILAR_PHOTO_SCREEN"
     const val DUPLICATE_VIDEO_SCREEN = "DUPLICATE_VIDEO_SCREEN"
     const val DUPLICATE_AUDIO_SCREEN = "DUPLICATE_AUDIO_SCREEN"
     const val DUPLICATE_FILE_SCREEN = "DUPLICATE_FILE_SCREEN"
@@ -114,6 +115,7 @@ sealed class NavRoute(val route: String) {
     data object AppCleanerScreenRoute : NavRoute(Routes.APP_CLEANER_SCREEN)
     data object RemoveDuplicateScreenRoute : NavRoute(Routes.REMOVE_DUPLICATE_SCREEN)
     data object DuplicatePhotoScreenRoute : NavRoute(Routes.DUPLICATE_PHOTO_SCREEN)
+    data object SimilarPhotoScreenRoute : NavRoute(Routes.SIMILAR_PHOTO_SCREEN)
     data object DuplicateVideoScreenRoute : NavRoute(Routes.DUPLICATE_VIDEO_SCREEN)
     data object DuplicateAudioScreenRoute : NavRoute(Routes.DUPLICATE_AUDIO_SCREEN)
     data object DuplicateFileScreenRoute : NavRoute(Routes.DUPLICATE_FILE_SCREEN)

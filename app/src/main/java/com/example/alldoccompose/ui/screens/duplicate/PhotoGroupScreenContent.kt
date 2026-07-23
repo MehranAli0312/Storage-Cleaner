@@ -1,5 +1,6 @@
 package com.example.alldoccompose.ui.screens.duplicate
 
+import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -25,7 +26,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -43,7 +43,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -53,32 +52,25 @@ import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
-import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.DuplicateMediaUiState
-import org.koin.androidx.compose.koinViewModel
 import java.io.File
 
 private val KeepBestCardColor = Color(0xFFEAF3FF)
 
 @Composable
-fun DuplicatePhotoScreen(
+internal fun PhotoGroupScreenContent(
     navController: NavHostController,
-    vm: DuplicatePhotoViewModel = koinViewModel(),
+    uiState: DuplicateMediaUiState,
+    selectedPaths: Set<String>,
+    keepBestShots: Boolean,
+    @StringRes defaultTitleRes: Int,
+    @StringRes emptyMessageRes: Int,
+    onKeepBestShotsChange: (Boolean) -> Unit,
+    onToggle: (String) -> Unit,
+    onDelete: (onDone: () -> Unit) -> Unit,
 ) {
-    val context = LocalContext.current
-
-    LaunchedEffect(Unit) {
-        vm.loadDuplicates(context)
-    }
-
-    val uiState by vm.uiState.collectAsStateWithLifecycle()
-    val selectedPaths by vm.selectedPaths.collectAsStateWithLifecycle()
-    val keepBestShots by vm.keepBestShots.collectAsStateWithLifecycle()
-
     val groups = (uiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
     val allFiles = groups.flatMap { it.files }
     val selectedCount = selectedPaths.size
@@ -89,7 +81,7 @@ fun DuplicatePhotoScreen(
     val title = if (selectedCount > 0) {
         stringResource(R.string.n_selected, selectedCount)
     } else {
-        stringResource(R.string.dup_photos)
+        stringResource(defaultTitleRes)
     }
     var showDeleteDialog by remember { mutableStateOf(false) }
 
@@ -112,6 +104,7 @@ fun DuplicatePhotoScreen(
         )
 
         when (val state = uiState) {
+            is DuplicateMediaUiState.Idle,
             is DuplicateMediaUiState.Loading -> LoadingState(Modifier.weight(1f))
 
             is DuplicateMediaUiState.PermissionRequired -> MessageState(
@@ -128,7 +121,7 @@ fun DuplicatePhotoScreen(
                 if (state.isEmpty) {
                     MessageState(
                         modifier = Modifier.weight(1f),
-                        message = stringResource(R.string.no_duplicate_photos),
+                        message = stringResource(emptyMessageRes),
                     )
                 } else {
                     DuplicateContent(
@@ -136,8 +129,8 @@ fun DuplicatePhotoScreen(
                         groups = state.groups,
                         selectedPaths = selectedPaths,
                         keepBestShots = keepBestShots,
-                        onKeepBestShotsChange = vm::setKeepBestShots,
-                        onToggle = vm::toggleSelection,
+                        onKeepBestShotsChange = onKeepBestShotsChange,
+                        onToggle = onToggle,
                     )
                 }
             }
@@ -171,11 +164,7 @@ fun DuplicatePhotoScreen(
         onDismiss = { showDeleteDialog = false },
         onConfirm = {
             showDeleteDialog = false
-            vm.deleteSelected { result ->
-                if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(NavRoute.RemoveDuplicateScreenRoute.route)
-                }
-            }
+            onDelete { }
         },
     )
 }
@@ -251,7 +240,7 @@ private fun KeepBestShotsCard(
         Text(
             text = stringResource(R.string.keep_best_shots),
             style = MaterialTheme.typography.bodyMedium.copy(
-                fontWeight = FontWeight.Medium
+                fontWeight = FontWeight.Medium,
             ),
             modifier = Modifier.weight(1f),
         )

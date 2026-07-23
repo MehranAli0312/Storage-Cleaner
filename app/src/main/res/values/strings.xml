@@ -28,6 +28,7 @@
     <string name="cache_files">Cache files</string>
     <string name="apk_cache_files">APK Cache files</string>
     <string name="residuals_files">Residuals files</string>
+    <string name="empty_folders">Empty folders</string>
     <string name="clean_button">Clean %1$s</string>
     <string name="never_used">Never Used</string>
     <string name="installed_apk">Installed</string>
@@ -106,6 +107,8 @@
 
     <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Duplicate Photos</string>
+    <string name="similar_photos">Similar Photos</string>
+    <string name="similar_photos_desc">Clean visually similar photos from your device</string>
     <string name="dup_photos_desc">Clean duplicate photos from your device</string>
     <string name="dup_videos">Duplicate Videos</string>
     <string name="dup_videos_desc">Clean duplicate videos from your device</string>
@@ -119,6 +122,7 @@
     <string name="n_audios_group">%1$d %2$s (%3$s)</string>
     <string name="n_files_group">%1$d %2$s (%3$s)</string>
     <string name="no_duplicate_photos">No duplicate photos found</string>
+    <string name="no_similar_photos">No similar photos found</string>
     <string name="no_duplicate_videos">No duplicate videos found</string>
     <string name="no_duplicate_audios">No duplicate audios found</string>
     <string name="no_duplicate_files">No duplicate files found</string>
@@ -256,5 +260,11 @@
     <string name="save_videos_failed">Could not save compressed video</string>
     <string name="scan_for_junk">Scan for junk</string>
     <string name="reclaim">Reclaim %1$s %2$s of storage by deleting junk files</string>
+    <string name="home_junk_card_desc">Safely find app cache, temporary files, old APKs, and other clutter you can remove.</string>
+    <string name="home_junk_card_ready_hint">Junk found — review items and clean to free up space.</string>
+    <string name="home_junk_card_empty">Nothing to clean right now. Run a scan to check for new junk on your phone.</string>
+    <string name="home_junk_scan_now">Scan now</string>
+    <string name="home_junk_scanning_hint">Checking cache, temp files, and leftovers…</string>
+    <string name="home_junk_includes">Scans: cache · temp files · APK leftovers · residuals</string>
 
 </resources>

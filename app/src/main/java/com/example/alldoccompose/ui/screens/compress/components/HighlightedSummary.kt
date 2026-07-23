@@ -12,10 +12,11 @@ import androidx.compose.ui.text.style.TextAlign
 import com.example.alldoccompose.ui.theme.AppMainColor
 
 @Composable
-fun CompressHighlightedSummary(
+fun HighlightedSummary(
     text: String,
     highlights: List<String>,
     modifier: Modifier = Modifier,
+    textAlign: TextAlign = TextAlign.Center,
 ) {
     Text(
         text = remember(text, highlights) {
@@ -43,7 +44,7 @@ fun CompressHighlightedSummary(
         style = MaterialTheme.typography.bodyMedium.copy(
             color = MaterialTheme.colorScheme.onSurface,
         ),
-        textAlign = TextAlign.Center,
+        textAlign = textAlign,
         modifier = modifier,
     )
 }

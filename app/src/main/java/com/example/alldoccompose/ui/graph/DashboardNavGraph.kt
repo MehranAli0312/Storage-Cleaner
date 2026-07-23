@@ -45,6 +45,7 @@ import com.example.alldoccompose.ui.screens.WASeeAllScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicateAudioScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicateFileScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicatePhotoScreen
+import com.example.alldoccompose.ui.screens.duplicate.SimilarPhotoScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicateVideoScreen
 import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
 import com.example.alldoccompose.ui.screens.video.VideoPlayerScreen
@@ -84,6 +85,7 @@ fun DashboardNavGraph(
         addBatteryInfoScreen(navController, this)
 
         addRemoveDuplicateScreen(navController, this)
+        addSimilarPhotoScreen(navController, this)
         addDuplicatePhotoScreen(navController, this)
         addDuplicateVideoScreen(navController, this)
         addDuplicateAudioScreen(navController, this)
@@ -354,6 +356,16 @@ private fun addRemoveDuplicateScreen(
         route = NavRoute.RemoveDuplicateScreenRoute.route
     ) {
         RemoveDuplicateScreen(navController = navController)
+    }
+}
+
+private fun addSimilarPhotoScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.SimilarPhotoScreenRoute.route
+    ) {
+        SimilarPhotoScreen(navController = navController)
     }
 }
 

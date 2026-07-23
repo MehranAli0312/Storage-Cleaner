@@ -9,30 +9,32 @@ import androidx.compose.runtime.CompositionLocalProvider
 
 private val DarkColorPalette = darkColorScheme(
     primary = AppMainColor,
+    onPrimary = White,
     primaryContainer = AppSecondaryColor,
+    onPrimaryContainer = TextColor,
     secondary = StrokeColorDark,
     secondaryContainer = CardBackgroundDark,
     background = BackgroundDark,
     surface = TextColorDark,
     error = Red,
-    onPrimary = CardBorderDark,
     onSecondary = CapabilitiesBackgroundDark,
     onSurface = InactiveInputDark,
-    onBackground = MessageBackgroundDark
+    onBackground = MessageBackgroundDark,
 )
 
 private val LightColorPalette = lightColorScheme(
     primary = AppMainColor,
+    onPrimary = White,
     primaryContainer = AppSecondaryColor,
+    onPrimaryContainer = TextColor,
     secondary = StrokeColor,
     secondaryContainer = CardBackground,
     background = Background,
     surface = TextColor,
     error = Red,
-    onPrimary = CardBorder,
     onSecondary = CapabilitiesBackground,
     onSurface = InactiveInput,
-    onBackground = MessageBackground
+    onBackground = MessageBackground,
 )
 
 @Composable

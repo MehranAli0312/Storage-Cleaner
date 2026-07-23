@@ -3,6 +3,7 @@ package com.example.alldoccompose.domain.usecase
 import com.example.alldoccompose.domain.models.DuplicateGroup
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.domain.repo.MediaFilesRepository
+import com.example.alldoccompose.util.PerceptualImageHash
 import com.example.alldoccompose.util.contentHash
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -38,6 +39,18 @@ class GetMediaFilesUseCase(
     suspend fun getDuplicateImages(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
         val allImages = repository.getImagesFromStorage().toList()
         findDuplicateGroups(allImages)
+    }
+
+    /**
+     * Visually similar images (recompressed, resized, etc.) using pHash + Hamming distance
+     * with LSH band bucketing for speed. Exact duplicates may also appear here.
+     */
+    suspend fun getSimilarImages(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
+        val allImages = repository.getImagesFromStorage().toList()
+        val context = coroutineContext
+        PerceptualImageHash.findSimilarGroups(allImages) {
+            context.ensureActive()
+        }
     }
 
     /**

@@ -36,7 +36,7 @@ import com.example.alldoccompose.ui.common.CustomCompressionSlider
 import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.screens.compress.components.CompressHighlightedSummary
+import com.example.alldoccompose.ui.screens.compress.components.HighlightedSummary
 import com.example.alldoccompose.ui.screens.compress.components.VideoCompressPreviewPlayer
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.vm.VideoCompressViewModel
@@ -99,7 +99,7 @@ fun VideoCompressPreviewScreen(
             menuItems = { },
         )
 
-        CompressHighlightedSummary(
+        HighlightedSummary(
             text = stringResource(R.string.great_save, savingsLabel),
             highlights = listOf(savingsLabel),
             modifier = Modifier

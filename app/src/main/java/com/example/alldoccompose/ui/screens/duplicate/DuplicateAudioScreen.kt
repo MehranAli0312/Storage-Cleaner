@@ -111,6 +111,7 @@ fun DuplicateAudioScreen(
         )
 
         when (val state = uiState) {
+            is DuplicateMediaUiState.Idle,
             is DuplicateMediaUiState.Loading -> LoadingState(Modifier.weight(1f))
 
             is DuplicateMediaUiState.PermissionRequired -> MessageState(

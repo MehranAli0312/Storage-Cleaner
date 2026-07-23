@@ -93,7 +93,7 @@ fun ContactMenuCard(
             }
 
             Icon(
-                painter = painterResource(R.drawable.ic_setting_chevron),
+                painter = painterResource(R.drawable.ic_arrow_forward),
                 contentDescription = null,
                 tint = AppMainColor,
                 modifier = Modifier.size(18.dp),

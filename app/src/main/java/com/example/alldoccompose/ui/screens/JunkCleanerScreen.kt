@@ -54,7 +54,7 @@ fun JunkCleanerScreen(
     viewModel: JunkCleanerViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val isCleanEnabled = uiState.totalSelectedSizeBytes > 0L && !uiState.isActionInProgress
+    val isCleanEnabled = uiState.hasSelectedItems && !uiState.isActionInProgress
 
     Column(
         modifier = Modifier

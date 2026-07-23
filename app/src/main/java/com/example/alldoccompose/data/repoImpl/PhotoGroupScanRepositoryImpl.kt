@@ -1,0 +1,158 @@
+package com.example.alldoccompose.data.repoImpl
+
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import android.os.Environment
+import androidx.core.content.ContextCompat
+import com.example.alldoccompose.domain.models.DuplicateGroup
+import com.example.alldoccompose.domain.models.PhotoGroupScanKind
+import com.example.alldoccompose.domain.repo.PhotoGroupScanRepository
+import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
+import com.example.alldoccompose.util.DeleteResult
+import com.example.alldoccompose.util.FileDeleter
+import com.example.alldoccompose.util.states.DuplicateMediaUiState
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+class PhotoGroupScanRepositoryImpl(
+    private val getMediaFilesUseCase: GetMediaFilesUseCase,
+) : PhotoGroupScanRepository {
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+
+    private class ScanSession {
+        val state = MutableStateFlow<DuplicateMediaUiState>(DuplicateMediaUiState.Idle)
+        val selectedPaths = MutableStateFlow<Set<String>>(emptySet())
+        val keepBestShots = MutableStateFlow(false)
+        var job: Job? = null
+    }
+
+    private val sessions = PhotoGroupScanKind.entries.associateWith { ScanSession() }
+
+    override fun uiState(kind: PhotoGroupScanKind): StateFlow<DuplicateMediaUiState> =
+        sessions.getValue(kind).state.asStateFlow()
+
+    override fun selectedPaths(kind: PhotoGroupScanKind): StateFlow<Set<String>> =
+        sessions.getValue(kind).selectedPaths.asStateFlow()
+
+    override fun keepBestShots(kind: PhotoGroupScanKind): StateFlow<Boolean> =
+        sessions.getValue(kind).keepBestShots.asStateFlow()
+
+    override fun ensureScan(context: Context, kind: PhotoGroupScanKind, force: Boolean) {
+        val session = sessions.getValue(kind)
+
+        if (!isStoragePermissionGranted(context)) {
+            session.state.value = DuplicateMediaUiState.PermissionRequired
+            return
+        }
+
+        if (!force && session.state.value is DuplicateMediaUiState.Content) return
+        if (!force && session.job?.isActive == true) return
+
+        if (force) {
+            session.job?.cancel()
+        }
+
+        session.job = scope.launch {
+            val showLoading = session.state.value !is DuplicateMediaUiState.Content || force
+            if (showLoading) {
+                session.state.value = DuplicateMediaUiState.Loading
+            }
+            if (force) {
+                session.selectedPaths.value = emptySet()
+            }
+
+            runCatching { loadGroups(kind) }
+                .onSuccess { groups ->
+                    session.state.value = DuplicateMediaUiState.Content(groups)
+                    if (session.keepBestShots.value) {
+                        selectDuplicatesKeepingBest(session, groups)
+                    }
+                }
+                .onFailure { error ->
+                    if (error is CancellationException) throw error
+                    session.state.value = DuplicateMediaUiState.Error(
+                        error.message ?: "Something went wrong",
+                    )
+                }
+        }
+    }
+
+    override fun toggleSelection(kind: PhotoGroupScanKind, path: String) {
+        sessions.getValue(kind).selectedPaths.update { current ->
+            if (path in current) current - path else current + path
+        }
+    }
+
+    override fun setKeepBestShots(kind: PhotoGroupScanKind, enabled: Boolean) {
+        val session = sessions.getValue(kind)
+        session.keepBestShots.value = enabled
+        val groups = (session.state.value as? DuplicateMediaUiState.Content)?.groups ?: return
+        if (enabled) {
+            selectDuplicatesKeepingBest(session, groups)
+        } else {
+            session.selectedPaths.value = emptySet()
+        }
+    }
+
+    override fun deleteSelected(kind: PhotoGroupScanKind, onDone: (DeleteResult) -> Unit) {
+        val session = sessions.getValue(kind)
+        val paths = session.selectedPaths.value.toList()
+        if (paths.isEmpty()) return
+
+        scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                FileDeleter.deleteFiles(paths)
+            }
+            val deleted = result.deletedPaths.toHashSet()
+
+            val content = session.state.value as? DuplicateMediaUiState.Content
+            if (content != null && deleted.isNotEmpty()) {
+                val remainingGroups = content.groups
+                    .map { group -> DuplicateGroup(group.files.filterNot { it.path in deleted }) }
+                    .filter { it.count > 1 }
+                session.state.value = DuplicateMediaUiState.Content(remainingGroups)
+            }
+            session.selectedPaths.update { it - deleted }
+            onDone(result)
+        }
+    }
+
+    private suspend fun loadGroups(kind: PhotoGroupScanKind): List<DuplicateGroup> =
+        when (kind) {
+            PhotoGroupScanKind.SIMILAR -> getMediaFilesUseCase.getSimilarImages()
+            PhotoGroupScanKind.DUPLICATE -> getMediaFilesUseCase.getDuplicateImages()
+        }
+
+    private fun selectDuplicatesKeepingBest(session: ScanSession, groups: List<DuplicateGroup>) {
+        session.selectedPaths.value = groups.flatMap { group ->
+            val best = group.files.maxByOrNull { it.sizeInBytes } ?: return@flatMap emptyList()
+            group.files.filter { it.path != best.path }.map { it.path }
+        }.toSet()
+    }
+
+    private fun isStoragePermissionGranted(context: Context): Boolean {
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            Environment.isExternalStorageManager()
+        } else {
+            listOf(
+                Manifest.permission.READ_EXTERNAL_STORAGE,
+                Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            ).all { permission ->
+                ContextCompat.checkSelfPermission(context, permission) ==
+                    PackageManager.PERMISSION_GRANTED
+            }
+        }
+    }
+}

@@ -6,6 +6,7 @@ import com.example.alldoccompose.data.local.AudioDataSource
 import com.example.alldoccompose.data.local.AppDataStore
 import com.example.alldoccompose.data.local.BatteryOptimizeHelper
 import com.example.alldoccompose.data.local.CacheFilesScanner
+import com.example.alldoccompose.data.local.EmptyFoldersScanner
 import com.example.alldoccompose.data.local.CleanJunkFilesDeleter
 import com.example.alldoccompose.data.local.ImageDataSource
 import com.example.alldoccompose.data.local.InstalledAppsScanner
@@ -35,6 +36,7 @@ val localModule = module {
     single { JunkResidualFilesScanner(get()) }
     single { TempFilesScanner(get()) }
     single { CacheFilesScanner(get()) }
+    single { EmptyFoldersScanner(get()) }
     single { CleanJunkFilesDeleter() }
     single { AppInternalStorageScanner(get()) }
     single { StorageApkFilesScanner(get()) }

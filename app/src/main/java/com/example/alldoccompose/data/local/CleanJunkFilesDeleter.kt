@@ -20,7 +20,13 @@ class CleanJunkFilesDeleter {
             }
 
             val sizeBytes = if (file.isFile) file.length() else 0L
-            val deleted = runCatching { file.delete() }.getOrDefault(false)
+            val deleted = runCatching {
+                when {
+                    file.isDirectory -> file.delete()
+                    file.isFile -> file.delete()
+                    else -> false
+                }
+            }.getOrDefault(false)
             if (deleted) {
                 deletedCount++
                 freedBytes += sizeBytes

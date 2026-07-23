@@ -7,6 +7,7 @@ import com.example.alldoccompose.ui.vm.BatteryViewModel
 import com.example.alldoccompose.ui.vm.DuplicateAudioViewModel
 import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
+import com.example.alldoccompose.ui.vm.SimilarPhotoViewModel
 import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
 import com.example.alldoccompose.ui.vm.contact.ContactBackupDetailViewModel
 import com.example.alldoccompose.ui.vm.contact.ContactBackupsViewModel
@@ -43,7 +44,8 @@ val viewModelModule = module {
             optimizeBatteryStepsUseCase = get(),
         )
     }
-    viewModel { DuplicatePhotoViewModel(getMediaFilesUseCase = get()) }
+    viewModel { SimilarPhotoViewModel(photoGroupScanRepository = get()) }
+    viewModel { DuplicatePhotoViewModel(photoGroupScanRepository = get()) }
     viewModel { DuplicateVideoViewModel(getMediaFilesUseCase = get()) }
     viewModel { DuplicateAudioViewModel(getMediaFilesUseCase = get()) }
     viewModel { DuplicateFileViewModel(getAllDocumentsUseCase = get()) }

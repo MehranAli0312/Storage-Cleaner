@@ -9,6 +9,7 @@ import com.example.alldoccompose.domain.repo.JunkCleanerRepository
 import com.example.alldoccompose.domain.usecase.AppInternalStorageUseCase
 import com.example.alldoccompose.domain.usecase.CacheFilesUseCase
 import com.example.alldoccompose.domain.usecase.CleanSelectedJunkUseCase
+import com.example.alldoccompose.domain.usecase.EmptyFoldersUseCase
 import com.example.alldoccompose.domain.usecase.JunkResidualFilesUseCase
 import com.example.alldoccompose.domain.usecase.StorageApkFilesUseCase
 import com.example.alldoccompose.domain.usecase.TempFilesUseCase
@@ -35,6 +36,7 @@ class JunkCleanerRepositoryImpl(
     private val appInternalStorageUseCase: AppInternalStorageUseCase,
     private val tempFilesUseCase: TempFilesUseCase,
     private val cacheFilesUseCase: CacheFilesUseCase,
+    private val emptyFoldersUseCase: EmptyFoldersUseCase,
     private val cleanSelectedJunkUseCase: CleanSelectedJunkUseCase,
     private val appContext: Context,
 ) : JunkCleanerRepository {
@@ -67,6 +69,7 @@ class JunkCleanerRepositoryImpl(
                     val internalFiles = async { appInternalStorageUseCase.scanAppInternalStorage() }
                     val tempFiles = async { tempFilesUseCase.scanTempFiles() }
                     val cacheFiles = async { cacheFilesUseCase.scanCacheFiles() }
+                    val emptyFolders = async { emptyFoldersUseCase.scanEmptyFolders() }
 
                     ScanResult(
                         apkFiles = apkFiles.await().map { it.toCleanableItem() },
@@ -74,6 +77,7 @@ class JunkCleanerRepositoryImpl(
                         internalFiles = internalFiles.await().map { it.toCleanableItem() },
                         tempFiles = tempFiles.await().map { it.toCleanableItem() },
                         cacheFiles = cacheFiles.await().map { it.toCleanableItem() },
+                        emptyFolders = emptyFolders.await().map { it.toCleanableItem() },
                     )
                 }
             }
@@ -88,6 +92,7 @@ class JunkCleanerRepositoryImpl(
                             JunkCategoryType.CACHE -> category.withScannedItems(scanResult.cacheFiles)
                             JunkCategoryType.APK -> category.withScannedItems(scanResult.apkFiles)
                             JunkCategoryType.RESIDUAL -> category.withScannedItems(scanResult.residualFiles)
+                            JunkCategoryType.EMPTY_FOLDERS -> category.withScannedItems(scanResult.emptyFolders)
                         }
                     },
                 )
@@ -177,5 +182,6 @@ class JunkCleanerRepositoryImpl(
         val internalFiles: List<CleanableItem>,
         val tempFiles: List<CleanableItem>,
         val cacheFiles: List<CleanableItem>,
+        val emptyFolders: List<CleanableItem>,
     )
 }

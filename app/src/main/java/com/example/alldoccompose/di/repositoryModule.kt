@@ -11,7 +11,9 @@ import com.example.alldoccompose.data.repoImpl.AppsRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.BatteryRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.CacheFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.CleanJunkFilesRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.EmptyFoldersRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkCleanerRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.PhotoGroupScanRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkResidualFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LargeFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.InternetSpeedRepositoryImpl
@@ -27,11 +29,13 @@ import com.example.alldoccompose.domain.contact.repo.ContactsRepository
 import com.example.alldoccompose.domain.repo.AllDocumentRepository
 import com.example.alldoccompose.domain.repo.CacheFilesRepository
 import com.example.alldoccompose.domain.repo.CleanJunkFilesRepository
+import com.example.alldoccompose.domain.repo.EmptyFoldersRepository
 import com.example.alldoccompose.domain.repo.AppInternalStorageRepository
 import com.example.alldoccompose.domain.repo.AppsRepository
 import com.example.alldoccompose.data.repoImpl.WhatsAppMediaRepositoryImpl
 import com.example.alldoccompose.domain.repo.BatteryRepository
 import com.example.alldoccompose.domain.repo.JunkCleanerRepository
+import com.example.alldoccompose.domain.repo.PhotoGroupScanRepository
 import com.example.alldoccompose.domain.repo.JunkResidualFilesRepository
 import com.example.alldoccompose.domain.repo.InternetSpeedRepository
 import com.example.alldoccompose.domain.repo.LargeFilesRepository
@@ -68,6 +72,7 @@ val repositoryModule = module {
             appInternalStorageUseCase = get(),
             tempFilesUseCase = get(),
             cacheFilesUseCase = get(),
+            emptyFoldersUseCase = get(),
             cleanSelectedJunkUseCase = get(),
             appContext = androidContext(),
         )
@@ -77,6 +82,8 @@ val repositoryModule = module {
 
     single<CacheFilesRepository> { CacheFilesRepositoryImpl(get()) }
 
+    single<EmptyFoldersRepository> { EmptyFoldersRepositoryImpl(get()) }
+
     single<CleanJunkFilesRepository> { CleanJunkFilesRepositoryImpl(get()) }
 
     single<AppInternalStorageRepository> { AppInternalStorageRepositoryImpl(get()) }
@@ -84,6 +91,8 @@ val repositoryModule = module {
     single<StorageApkFilesRepository> { StorageApkFilesRepositoryImpl(get()) }
 
     single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get(), get()) }
+
+    single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get()) }
 
     single<AppsRepository> { AppsRepositoryImpl(get()) }
 

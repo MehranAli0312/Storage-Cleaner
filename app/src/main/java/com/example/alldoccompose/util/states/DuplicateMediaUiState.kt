@@ -6,6 +6,9 @@ import com.example.alldoccompose.domain.models.DuplicateGroup
 sealed interface DuplicateMediaUiState {
 
     @Keep
+    data object Idle : DuplicateMediaUiState
+
+    @Keep
     data object Loading : DuplicateMediaUiState
 
     @Keep

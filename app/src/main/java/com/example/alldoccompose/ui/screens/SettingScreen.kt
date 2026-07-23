@@ -321,7 +321,7 @@ private fun RemoveAdsBanner(onClick: () -> Unit) {
         }
 
         Icon(
-            painter = painterResource(R.drawable.ic_setting_chevron),
+            painter = painterResource(R.drawable.ic_arrow_forward),
             contentDescription = null,
             tint = Color.White,
             modifier = Modifier.size(18.dp),
@@ -403,7 +403,7 @@ private fun SettingItem(
         if (showChevron) {
             Spacer(Modifier.width(8.dp))
             Icon(
-                painter = painterResource(R.drawable.ic_setting_chevron),
+                painter = painterResource(R.drawable.ic_arrow_forward),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
                 modifier = Modifier.wrapContentSize(),

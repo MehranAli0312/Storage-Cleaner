@@ -16,6 +16,7 @@ object AppPermissionRoutes {
         NavRoute.AppCleanerScreenRoute.route,
         NavRoute.RemoveDuplicateScreenRoute.route,
         NavRoute.DuplicatePhotoScreenRoute.route,
+        NavRoute.SimilarPhotoScreenRoute.route,
         NavRoute.DuplicateVideoScreenRoute.route,
         NavRoute.DuplicateAudioScreenRoute.route,
         NavRoute.DuplicateFileScreenRoute.route,

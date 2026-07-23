@@ -114,7 +114,7 @@ private fun DuplicateItemRow(
         }
 
         Icon(
-            painter = painterResource(R.drawable.ic_setting_chevron),
+            painter = painterResource(R.drawable.ic_arrow_forward),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
             modifier = Modifier.size(18.dp),

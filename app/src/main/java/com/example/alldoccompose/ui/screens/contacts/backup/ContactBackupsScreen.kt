@@ -208,7 +208,7 @@ private fun ContactBackupListCard(
             }
             Column(horizontalAlignment = Alignment.End) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_setting_chevron),
+                    painter = painterResource(R.drawable.ic_arrow_forward),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                     modifier = Modifier.size(18.dp),

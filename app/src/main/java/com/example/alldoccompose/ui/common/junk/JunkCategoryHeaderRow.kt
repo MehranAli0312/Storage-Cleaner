@@ -33,6 +33,7 @@ fun JunkCategoryHeaderRow(
     onSelectAllClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val canExpand = category.type.isExpandable && category.items.isNotEmpty()
     val arrowRotation by animateFloatAsState(
         targetValue = if (category.isExpanded) 180f else 0f,
         label = "categoryArrowRotation",
@@ -55,7 +56,7 @@ fun JunkCategoryHeaderRow(
                 .weight(1f)
                 .padding(end = 10.dp)
                 .then(
-                    if (category.type.isExpandable) {
+                    if (canExpand) {
                         Modifier.bounceClick(onClick = onExpandClick)
                     } else {
                         Modifier
@@ -67,7 +68,7 @@ fun JunkCategoryHeaderRow(
                 modifier = Modifier
                     .weight(1f, fill = false)
                     .then(
-                        if (category.type.isExpandable) {
+                        if (canExpand) {
                             Modifier.basicMarquee(
                                 iterations = Int.MAX_VALUE,
                                 initialDelayMillis = 1_500,
@@ -83,7 +84,7 @@ fun JunkCategoryHeaderRow(
                 style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
             )
 
-            if (category.type.isExpandable) {
+            if (canExpand) {
                 Icon(
                     painter = painterResource(R.drawable.ic_arrow_down),
                     contentDescription = stringResource(category.type.titleRes),
