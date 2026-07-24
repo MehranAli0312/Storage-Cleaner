@@ -6,11 +6,14 @@ enum class BatteryOptimizeStepStatus {
     /** Not yet shown in the UI. */
     HIDDEN,
 
-    /** Visible, work in progress — checkbox unchecked. */
+    /** Visible, work in progress. */
     RUNNING,
 
-    /** Visible, done — checkbox checked. */
+    /** Visible, applied successfully. */
     COMPLETED,
+
+    /** Visible, skipped (e.g. missing WRITE_SETTINGS). */
+    SKIPPED,
 }
 
 data class BatteryOptimizeStepUi(

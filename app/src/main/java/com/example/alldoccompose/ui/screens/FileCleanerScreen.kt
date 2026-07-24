@@ -18,8 +18,10 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -51,13 +53,16 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.AllDocumentEntity
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.SortByDropdownRow
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.AllDocumentViewModel
 import com.example.alldoccompose.util.DocumentType
+import com.example.alldoccompose.util.CleanerSortOption
 import com.example.alldoccompose.util.formatStorageSize
+import com.example.alldoccompose.util.sortedByCleanerOption
 import com.example.alldoccompose.util.states.AllDocumentsExtractionState
 import com.valentinilk.shimmer.ShimmerBounds
 import com.valentinilk.shimmer.rememberShimmer
@@ -81,17 +86,30 @@ fun FileCleanerScreen(
 
     val allItems = state.documentItems()
     val isLoading = state is AllDocumentsExtractionState.Loading
+    var sortOption by remember { mutableStateOf(CleanerSortOption.SIZE) }
+    val listState = rememberLazyListState()
+    val sortedItems = remember(allItems, sortOption) {
+        allItems.sortedByCleanerOption(
+            option = sortOption,
+            sizeSelector = { it.sizeInBytes },
+            dateSelector = { it.dateModifiedRaw },
+        )
+    }
+
+    LaunchedEffect(sortOption) {
+        listState.scrollToItem(0)
+    }
 
     val selectedPaths = remember { SnapshotStateSet<String>() }
 
-    LaunchedEffect(allItems) {
-        val validPaths = allItems.map { it.path }.toHashSet()
+    LaunchedEffect(sortedItems) {
+        val validPaths = sortedItems.map { it.path }.toHashSet()
         selectedPaths.retainAll(validPaths)
     }
 
     val selectedCount = selectedPaths.size
-    val totalSelectedBytes = allItems.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
-    val allSelected = allItems.isNotEmpty() && allItems.all { it.path in selectedPaths }
+    val totalSelectedBytes = sortedItems.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
+    val allSelected = sortedItems.isNotEmpty() && sortedItems.all { it.path in selectedPaths }
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     val screenTitle = if (selectedCount > 0)
@@ -127,8 +145,8 @@ fun FileCleanerScreen(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.clickable {
-                        if (allSelected) selectedPaths.removeAll(allItems.map { it.path }.toHashSet())
-                        else selectedPaths.addAll(allItems.map { it.path })
+                        if (allSelected) selectedPaths.removeAll(sortedItems.map { it.path }.toHashSet())
+                        else selectedPaths.addAll(sortedItems.map { it.path })
                     },
                 ) {
                     Text(
@@ -139,8 +157,8 @@ fun FileCleanerScreen(
                     Checkbox(
                         checked = allSelected,
                         onCheckedChange = {
-                            if (allSelected) selectedPaths.removeAll(allItems.map { it.path }.toHashSet())
-                            else selectedPaths.addAll(allItems.map { it.path })
+                            if (allSelected) selectedPaths.removeAll(sortedItems.map { it.path }.toHashSet())
+                            else selectedPaths.addAll(sortedItems.map { it.path })
                         },
                         checkmarkStroke = Stroke(5f),
                         outlineStroke = Stroke(5f),
@@ -159,16 +177,23 @@ fun FileCleanerScreen(
 
         when {
             isLoading -> FileCleanerListShimmer(modifier = Modifier.weight(1f))
-            allItems.isEmpty() -> FileCleanerEmptyHint(modifier = Modifier.weight(1f))
-            else -> FileCleanerList(
-                modifier = Modifier.weight(1f),
-                items = allItems,
-                selectedPaths = selectedPaths,
-                onToggle = { path ->
-                    if (path in selectedPaths) selectedPaths.remove(path)
-                    else selectedPaths.add(path)
-                },
-            )
+            sortedItems.isEmpty() -> FileCleanerEmptyHint(modifier = Modifier.weight(1f))
+            else -> {
+                SortByDropdownRow(
+                    selected = sortOption,
+                    onSelected = { sortOption = it },
+                )
+                FileCleanerList(
+                    modifier = Modifier.weight(1f),
+                    listState = listState,
+                    items = sortedItems,
+                    selectedPaths = selectedPaths,
+                    onToggle = { path ->
+                        if (path in selectedPaths) selectedPaths.remove(path)
+                        else selectedPaths.add(path)
+                    },
+                )
+            }
         }
 
         AnimatedVisibility(
@@ -209,11 +234,13 @@ fun FileCleanerScreen(
 @Composable
 private fun FileCleanerList(
     modifier: Modifier = Modifier,
+    listState: LazyListState,
     items: List<AllDocumentEntity>,
     selectedPaths: SnapshotStateSet<String>,
     onToggle: (String) -> Unit,
 ) {
     LazyColumn(
+        state = listState,
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
     ) {

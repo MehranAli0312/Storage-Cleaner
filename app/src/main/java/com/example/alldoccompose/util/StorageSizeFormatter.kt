@@ -47,3 +47,18 @@ fun Long.toStorageSizeDisplay(): StorageSizeDisplay {
         else -> StorageSizeDisplay("$this", "B")
     }
 }
+
+/** Formats total foreground usage time in milliseconds. */
+fun Long.formatUsageDuration(): String {
+    if (this <= 0L) return "0m"
+
+    val totalMinutes = this / (1000 * 60)
+    val hours = totalMinutes / 60
+    val minutes = totalMinutes % 60
+
+    return when {
+        hours > 0 -> "${hours}h ${minutes}m"
+        minutes > 0 -> "${minutes}m"
+        else -> "<1m"
+    }
+}

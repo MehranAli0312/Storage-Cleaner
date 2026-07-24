@@ -5,19 +5,21 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -67,8 +69,11 @@ internal fun PhotoGroupScreenContent(
     keepBestShots: Boolean,
     @StringRes defaultTitleRes: Int,
     @StringRes emptyMessageRes: Int,
+    showKeepBestShots: Boolean = true,
     onKeepBestShotsChange: (Boolean) -> Unit,
     onToggle: (String) -> Unit,
+    onSelectAll: () -> Unit = {},
+    onClearSelection: () -> Unit = {},
     onDelete: (onDone: () -> Unit) -> Unit,
 ) {
     val groups = (uiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
@@ -77,6 +82,7 @@ internal fun PhotoGroupScreenContent(
     val totalSelectedBytes = allFiles
         .filter { it.path in selectedPaths }
         .sumOf { it.sizeInBytes }
+    val allSelected = allFiles.isNotEmpty() && allFiles.all { it.path in selectedPaths }
 
     val title = if (selectedCount > 0) {
         stringResource(R.string.n_selected, selectedCount)
@@ -100,10 +106,27 @@ internal fun PhotoGroupScreenContent(
                     modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },
-            menuItems = null,
+            menuItems = if (allFiles.isNotEmpty()) {
+                {
+                    Text(
+                        text = stringResource(
+                            if (allSelected) R.string.unselect_all else R.string.select_all,
+                        ),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        modifier = Modifier.clickable {
+                            if (allSelected) onClearSelection() else onSelectAll()
+                        },
+                    )
+                }
+            } else {
+                null
+            },
         )
 
-        when (val state = uiState) {
+        when (uiState) {
             is DuplicateMediaUiState.Idle,
             is DuplicateMediaUiState.Loading -> LoadingState(Modifier.weight(1f))
 
@@ -114,11 +137,11 @@ internal fun PhotoGroupScreenContent(
 
             is DuplicateMediaUiState.Error -> MessageState(
                 modifier = Modifier.weight(1f),
-                message = state.message,
+                message = uiState.message,
             )
 
             is DuplicateMediaUiState.Content -> {
-                if (state.isEmpty) {
+                if (uiState.isEmpty) {
                     MessageState(
                         modifier = Modifier.weight(1f),
                         message = stringResource(emptyMessageRes),
@@ -126,9 +149,10 @@ internal fun PhotoGroupScreenContent(
                 } else {
                     DuplicateContent(
                         modifier = Modifier.weight(1f),
-                        groups = state.groups,
+                        groups = uiState.groups,
                         selectedPaths = selectedPaths,
                         keepBestShots = keepBestShots,
+                        showKeepBestShots = showKeepBestShots,
                         onKeepBestShotsChange = onKeepBestShotsChange,
                         onToggle = onToggle,
                     )
@@ -175,50 +199,35 @@ private fun DuplicateContent(
     groups: List<DuplicateGroup>,
     selectedPaths: Set<String>,
     keepBestShots: Boolean,
+    showKeepBestShots: Boolean,
     onKeepBestShotsChange: (Boolean) -> Unit,
     onToggle: (String) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 12.dp),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        item(key = "keep_best_shots") {
-            KeepBestShotsCard(
-                checked = keepBestShots,
-                onCheckedChange = onKeepBestShotsChange,
-            )
-            Spacer(Modifier.size(16.dp))
+        if (showKeepBestShots) {
+            item(key = "keep_best_shots") {
+                KeepBestShotsCard(
+                    checked = keepBestShots,
+                    onCheckedChange = onKeepBestShotsChange,
+                )
+            }
         }
 
-        groups.forEachIndexed { index, group ->
-            item(key = "header_$index") {
-                Text(
-                    text = stringResource(
-                        R.string.n_images_group,
-                        group.count,
-                        group.totalSizeInBytes.formatStorageSize(),
-                    ),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                    ),
-                    modifier = Modifier.padding(bottom = 10.dp),
-                )
-            }
-
-            val rows = group.files.chunked(3)
-            items(rows.size, key = { "row_${index}_$it" }) { rowIndex ->
-                DuplicateRow(
-                    files = rows[rowIndex],
-                    selectedPaths = selectedPaths,
-                    onToggle = onToggle,
-                )
-                Spacer(Modifier.size(12.dp))
-            }
-
-            item(key = "spacer_$index") {
-                Spacer(Modifier.size(12.dp))
-            }
+        itemsIndexed(
+            items = groups,
+            key = { index, group ->
+                "group_${index}_${group.files.firstOrNull()?.path.orEmpty()}"
+            },
+        ) { _, group ->
+            DuplicateMediaGroupCard(
+                group = group,
+                selectedPaths = selectedPaths,
+                onToggle = onToggle,
+            )
         }
     }
 }
@@ -234,13 +243,14 @@ private fun KeepBestShotsCard(
             .clip(RoundedCornerShape(12.dp))
             .background(KeepBestCardColor)
             .bounceClick { onCheckedChange(!checked) }
-            .padding(horizontal = 16.dp, vertical = 20.dp),
+            .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             text = stringResource(R.string.keep_best_shots),
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
             ),
             modifier = Modifier.weight(1f),
         )
@@ -252,68 +262,100 @@ private fun KeepBestShotsCard(
 }
 
 @Composable
-private fun DuplicateRow(
-    files: List<MediaFile>,
+private fun DuplicateMediaGroupCard(
+    group: DuplicateGroup,
     selectedPaths: Set<String>,
     onToggle: (String) -> Unit,
 ) {
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        files.forEach { file ->
-            DuplicateThumbnail(
-                modifier = Modifier.weight(1f),
+        group.files.forEachIndexed { index, file ->
+            DuplicateMediaListItem(
                 file = file,
                 isSelected = file.path in selectedPaths,
+                isChild = index > 0,
                 onToggle = { onToggle(file.path) },
             )
-        }
-        repeat(3 - files.size) {
-            Spacer(Modifier.weight(1f))
         }
     }
 }
 
 @Composable
-private fun DuplicateThumbnail(
-    modifier: Modifier = Modifier,
+private fun DuplicateMediaListItem(
     file: MediaFile,
     isSelected: Boolean,
+    isChild: Boolean,
     onToggle: () -> Unit,
 ) {
-    Column(modifier = modifier.bounceClick(onClick = onToggle)) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(1f)
-                .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFFE0E0E0)),
-        ) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(File(file.path))
-                    .crossfade(true)
-                    .build(),
-                contentDescription = file.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (isChild) {
+            Icon(
+                painter = painterResource(R.drawable.ic_duplicate_branch),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                modifier = Modifier
+                    .padding(start = 4.dp, end = 6.dp)
+                    .size(18.dp),
             )
         }
 
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 6.dp),
+                .weight(1f)
+                .clip(RoundedCornerShape(14.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .bounceClick(onClick = onToggle)
+                .padding(horizontal = 12.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = file.sizeInBytes.formatStorageSize(),
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(Color(0xFFE0E0E0)),
+            ) {
+                AsyncImage(
+                    model = ImageRequest.Builder(LocalContext.current)
+                        .data(File(file.path))
+                        .crossfade(true)
+                        .build(),
+                    contentDescription = file.name,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = file.name,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.surface,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.size(2.dp))
+                Text(
+                    text = buildMediaMeta(file),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        fontSize = 12.sp,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
             DuplicateCheckbox(
                 checked = isSelected,
                 onCheckedChange = { onToggle() },
@@ -346,7 +388,7 @@ private fun LoadingState(modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.size(12.dp))
+            Spacer(modifier = Modifier.size(12.dp))
             Text(
                 text = stringResource(R.string.scanning),
                 style = MaterialTheme.typography.bodyMedium.copy(
@@ -371,4 +413,9 @@ private fun MessageState(
             ),
         )
     }
+}
+
+private fun buildMediaMeta(file: MediaFile): String {
+    val date = file.readableDate.substringBefore(' ').ifBlank { file.readableDate }
+    return "${file.sizeInBytes.formatStorageSize()} • $date"
 }

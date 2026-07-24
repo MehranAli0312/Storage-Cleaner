@@ -18,6 +18,7 @@ lottie = "6.7.1"
 datastore = "1.2.1"
 koin = "4.2.2"
 coil = "2.7.0"
+playServicesMlkitImageLabeling = "16.0.8"
 retrofit = "3.0.0"
 gson = "2.14.0"
 okhttp = "5.4.0"
@@ -69,6 +70,7 @@ facebook-shimmer = { group = "com.facebook.shimmer", name = "shimmer", version.r
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 lottie = { module = "com.airbnb.android:lottie", version.ref = "lottieVersion" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
+play-services-mlkit-image-labeling = { module = "com.google.android.gms:play-services-mlkit-image-labeling", version.ref = "playServicesMlkitImageLabeling" }
 ssp-android = { module = "com.intuit.ssp:ssp-android", version.ref = "sspAndroid" }
 
 

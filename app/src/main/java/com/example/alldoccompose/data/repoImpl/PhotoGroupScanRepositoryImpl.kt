@@ -95,6 +95,16 @@ class PhotoGroupScanRepositoryImpl(
         }
     }
 
+    override fun selectAll(kind: PhotoGroupScanKind) {
+        val session = sessions.getValue(kind)
+        val groups = (session.state.value as? DuplicateMediaUiState.Content)?.groups ?: return
+        session.selectedPaths.value = groups.flatMap { group -> group.files.map { it.path } }.toSet()
+    }
+
+    override fun clearSelection(kind: PhotoGroupScanKind) {
+        sessions.getValue(kind).selectedPaths.value = emptySet()
+    }
+
     override fun setKeepBestShots(kind: PhotoGroupScanKind, enabled: Boolean) {
         val session = sessions.getValue(kind)
         session.keepBestShots.value = enabled
@@ -119,10 +129,9 @@ class PhotoGroupScanRepositoryImpl(
 
             val content = session.state.value as? DuplicateMediaUiState.Content
             if (content != null && deleted.isNotEmpty()) {
-                val remainingGroups = content.groups
-                    .map { group -> DuplicateGroup(group.files.filterNot { it.path in deleted }) }
-                    .filter { it.count > 1 }
-                session.state.value = DuplicateMediaUiState.Content(remainingGroups)
+                session.state.value = DuplicateMediaUiState.Content(
+                    remainingGroupsAfterDelete(kind, content.groups, deleted),
+                )
             }
             session.selectedPaths.update { it - deleted }
             onDone(result)
@@ -133,7 +142,45 @@ class PhotoGroupScanRepositoryImpl(
         when (kind) {
             PhotoGroupScanKind.SIMILAR -> getMediaFilesUseCase.getSimilarImages()
             PhotoGroupScanKind.DUPLICATE -> getMediaFilesUseCase.getDuplicateImages()
+            PhotoGroupScanKind.DUPLICATE_VIDEO -> getMediaFilesUseCase.getDuplicateVideos()
+            PhotoGroupScanKind.ALL_VIDEOS -> {
+                val videos = getMediaFilesUseCase.getAllVideosSorted()
+                if (videos.isEmpty()) emptyList() else listOf(DuplicateGroup(videos))
+            }
+
+            PhotoGroupScanKind.SCREENSHOT_PHOTOS -> {
+                val photos = getMediaFilesUseCase.getScreenshotPhotos()
+                if (photos.isEmpty()) emptyList() else listOf(DuplicateGroup(photos))
+            }
+
+            PhotoGroupScanKind.TRASH_PHOTOS -> {
+                val photos = getMediaFilesUseCase.getTrashPhotos()
+                if (photos.isEmpty()) emptyList() else listOf(DuplicateGroup(photos))
+            }
         }
+
+    private fun remainingGroupsAfterDelete(
+        kind: PhotoGroupScanKind,
+        groups: List<DuplicateGroup>,
+        deleted: Set<String>,
+    ): List<DuplicateGroup> {
+        return when (kind) {
+            PhotoGroupScanKind.ALL_VIDEOS,
+            PhotoGroupScanKind.SCREENSHOT_PHOTOS,
+            PhotoGroupScanKind.TRASH_PHOTOS,
+            -> {
+                val remaining = groups
+                    .flatMap { it.files }
+                    .filterNot { it.path in deleted }
+                    .sortedByDescending { it.sizeInBytes }
+                if (remaining.isEmpty()) emptyList() else listOf(DuplicateGroup(remaining))
+            }
+
+            else -> groups
+                .map { group -> DuplicateGroup(group.files.filterNot { it.path in deleted }) }
+                .filter { it.count > 1 }
+        }
+    }
 
     private fun selectDuplicatesKeepingBest(session: ScanSession, groups: List<DuplicateGroup>) {
         session.selectedPaths.value = groups.flatMap { group ->

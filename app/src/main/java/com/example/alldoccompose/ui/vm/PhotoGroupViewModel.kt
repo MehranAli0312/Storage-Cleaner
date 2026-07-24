@@ -30,6 +30,14 @@ abstract class PhotoGroupViewModel(
         photoGroupScanRepository.toggleSelection(scanKind, path)
     }
 
+    fun selectAll() {
+        photoGroupScanRepository.selectAll(scanKind)
+    }
+
+    fun clearSelection() {
+        photoGroupScanRepository.clearSelection(scanKind)
+    }
+
     fun setKeepBestShots(enabled: Boolean) {
         photoGroupScanRepository.setKeepBestShots(scanKind, enabled)
     }

@@ -48,8 +48,12 @@ private object Routes {
     const val DUPLICATE_PHOTO_SCREEN = "DUPLICATE_PHOTO_SCREEN"
     const val SIMILAR_PHOTO_SCREEN = "SIMILAR_PHOTO_SCREEN"
     const val DUPLICATE_VIDEO_SCREEN = "DUPLICATE_VIDEO_SCREEN"
+    const val ALL_VIDEOS_SCREEN = "ALL_VIDEOS_SCREEN"
+    const val SCREENSHOT_PHOTOS_SCREEN = "SCREENSHOT_PHOTOS_SCREEN"
+    const val TRASH_PHOTOS_SCREEN = "TRASH_PHOTOS_SCREEN"
     const val DUPLICATE_AUDIO_SCREEN = "DUPLICATE_AUDIO_SCREEN"
     const val DUPLICATE_FILE_SCREEN = "DUPLICATE_FILE_SCREEN"
+    const val IMAGE_CATEGORY_LIST_SCREEN = "IMAGE_CATEGORY_LIST_SCREEN/{categoryId}"
     const val BATTERY_MANAGER_SCREEN = "BATTERY_MANAGER_SCREEN"
     const val INTERNET_SPEED_GO_SCREEN = "INTERNET_SPEED_GO_SCREEN"
     const val INTERNET_SPEED_TEST_SCREEN = "INTERNET_SPEED_TEST_SCREEN"
@@ -117,8 +121,16 @@ sealed class NavRoute(val route: String) {
     data object DuplicatePhotoScreenRoute : NavRoute(Routes.DUPLICATE_PHOTO_SCREEN)
     data object SimilarPhotoScreenRoute : NavRoute(Routes.SIMILAR_PHOTO_SCREEN)
     data object DuplicateVideoScreenRoute : NavRoute(Routes.DUPLICATE_VIDEO_SCREEN)
+    data object AllVideosScreenRoute : NavRoute(Routes.ALL_VIDEOS_SCREEN)
+    data object ScreenshotPhotosScreenRoute : NavRoute(Routes.SCREENSHOT_PHOTOS_SCREEN)
+    data object TrashPhotosScreenRoute : NavRoute(Routes.TRASH_PHOTOS_SCREEN)
     data object DuplicateAudioScreenRoute : NavRoute(Routes.DUPLICATE_AUDIO_SCREEN)
     data object DuplicateFileScreenRoute : NavRoute(Routes.DUPLICATE_FILE_SCREEN)
+
+    data object ImageCategoryListScreenRoute : NavRoute(Routes.IMAGE_CATEGORY_LIST_SCREEN) {
+        fun createRoute(categoryId: String) =
+            "IMAGE_CATEGORY_LIST_SCREEN/${java.net.URLEncoder.encode(categoryId, "UTF-8")}"
+    }
 
     data object BatteryManagerScreenRoute : NavRoute(Routes.BATTERY_MANAGER_SCREEN)
     data object InternetSpeedGoScreenRoute : NavRoute(Routes.INTERNET_SPEED_GO_SCREEN)

@@ -207,6 +207,10 @@ fun DashboardScreen(
                                     permissionManager.openPermissionSettings(context)
                                 }
                             }
+
+                            AppPermission.UsageAccess -> {
+                                permissionManager.openPermissionSettings(context)
+                            }
                         }
                     },
                 )

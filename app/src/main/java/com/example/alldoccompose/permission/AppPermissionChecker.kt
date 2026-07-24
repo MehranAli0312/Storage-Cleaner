@@ -17,6 +17,7 @@ object AppPermissionChecker {
             AppPermission.AllFilesAccess -> isAllFilesAccessGranted(context)
             AppPermission.ModifySystemSettings -> Settings.System.canWrite(context)
             AppPermission.ReadContacts -> isContactsAccessGranted(context)
+            AppPermission.UsageAccess -> UsageAccessHelper.isGranted(context)
         }
     }
 

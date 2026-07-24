@@ -68,6 +68,15 @@ class DuplicateAudioViewModel(
         }
     }
 
+    fun selectAll() {
+        val groups = (_uiState.value as? DuplicateMediaUiState.Content)?.groups ?: return
+        _selectedPaths.value = groups.flatMap { group -> group.files.map { it.path } }.toSet()
+    }
+
+    fun clearSelection() {
+        _selectedPaths.value = emptySet()
+    }
+
     fun setKeepBestShots(enabled: Boolean) {
         _keepBestShots.value = enabled
         val groups = (_uiState.value as? DuplicateMediaUiState.Content)?.groups ?: return

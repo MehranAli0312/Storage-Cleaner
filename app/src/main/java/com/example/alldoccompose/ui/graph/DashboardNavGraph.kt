@@ -7,7 +7,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
-import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
 import com.example.alldoccompose.ui.screens.AiApkSeeAllScreen
 import com.example.alldoccompose.ui.screens.AiCleanerScreen
@@ -29,6 +28,7 @@ import com.example.alldoccompose.ui.screens.contacts.list.ContactsWithoutNameScr
 import com.example.alldoccompose.ui.screens.contacts.list.IncompleteContactNamesScreen
 import com.example.alldoccompose.ui.screens.contacts.list.IncompleteContactNumbersScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
+import com.example.alldoccompose.ui.screens.category.ImageCategoryListScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedGoScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedTestScreen
@@ -37,7 +37,8 @@ import com.example.alldoccompose.ui.screens.LocalizeScreen
 import com.example.alldoccompose.ui.screens.MoreFeatureSuccessScreen
 import com.example.alldoccompose.ui.screens.ProScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
-import com.example.alldoccompose.ui.screens.ToolsScreen
+import com.example.alldoccompose.ui.screens.tools.ToolsScreen
+import com.example.alldoccompose.ui.screens.video.AllVideosScreen
 import com.example.alldoccompose.ui.screens.WAAudioSeeAllScreen
 import com.example.alldoccompose.ui.screens.WACleanerScreen
 import com.example.alldoccompose.ui.screens.WADocSeeAllScreen
@@ -45,7 +46,9 @@ import com.example.alldoccompose.ui.screens.WASeeAllScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicateAudioScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicateFileScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicatePhotoScreen
+import com.example.alldoccompose.ui.screens.duplicate.ScreenshotPhotosScreen
 import com.example.alldoccompose.ui.screens.duplicate.SimilarPhotoScreen
+import com.example.alldoccompose.ui.screens.duplicate.TrashPhotosScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicateVideoScreen
 import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
 import com.example.alldoccompose.ui.screens.video.VideoPlayerScreen
@@ -84,9 +87,13 @@ fun DashboardNavGraph(
 
         addBatteryInfoScreen(navController, this)
 
+        addImageCategoryListScreen(navController, this)
         addRemoveDuplicateScreen(navController, this)
         addSimilarPhotoScreen(navController, this)
         addDuplicatePhotoScreen(navController, this)
+        addScreenshotPhotosScreen(navController, this)
+        addTrashPhotosScreen(navController, this)
+        addAllVideosScreen(navController, this)
         addDuplicateVideoScreen(navController, this)
         addDuplicateAudioScreen(navController, this)
         addDuplicateFileScreen(navController, this)
@@ -349,6 +356,22 @@ private fun addAppCleanerScreen(
     }
 }
 
+private fun addImageCategoryListScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ImageCategoryListScreenRoute.route,
+        arguments = listOf(navArgument("categoryId") { type = NavType.StringType }),
+    ) { backStackEntry ->
+        val categoryId = backStackEntry.arguments?.getString("categoryId").orEmpty()
+        ImageCategoryListScreen(
+            navController = navController,
+            categoryIdArg = categoryId,
+        )
+    }
+}
+
 private fun addRemoveDuplicateScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -376,6 +399,39 @@ private fun addDuplicatePhotoScreen(
         route = NavRoute.DuplicatePhotoScreenRoute.route
     ) {
         DuplicatePhotoScreen(navController = navController)
+    }
+}
+
+private fun addScreenshotPhotosScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ScreenshotPhotosScreenRoute.route,
+    ) {
+        ScreenshotPhotosScreen(navController = navController)
+    }
+}
+
+private fun addTrashPhotosScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.TrashPhotosScreenRoute.route,
+    ) {
+        TrashPhotosScreen(navController = navController)
+    }
+}
+
+private fun addAllVideosScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AllVideosScreenRoute.route,
+    ) {
+        AllVideosScreen(navController = navController)
     }
 }
 

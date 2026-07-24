@@ -4,6 +4,7 @@ import com.example.alldoccompose.domain.models.DuplicateGroup
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.domain.repo.MediaFilesRepository
 import com.example.alldoccompose.util.PerceptualImageHash
+import com.example.alldoccompose.util.SpecialImageFilters.isScreenshot
 import com.example.alldoccompose.util.contentHash
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
@@ -61,6 +62,26 @@ class GetMediaFilesUseCase(
     suspend fun getDuplicateVideos(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
         val allVideos = repository.getVideosFromStorage().toList()
         findDuplicateGroups(allVideos)
+    }
+
+    /** All videos from storage, largest file size first. */
+    suspend fun getAllVideosSorted(): List<MediaFile> = withContext(Dispatchers.IO) {
+        repository.getVideosFromStorage()
+            .toList()
+            .sortedByDescending { it.sizeInBytes }
+    }
+
+    /** Screenshot images detected by folder path and file name heuristics. */
+    suspend fun getScreenshotPhotos(): List<MediaFile> = withContext(Dispatchers.IO) {
+        repository.getImagesFromStorage()
+            .toList()
+            .filter { it.isScreenshot() }
+            .sortedByDescending { it.dateModified }
+    }
+
+    /** Images in recycle bin / trash folders and MediaStore trashed items. */
+    suspend fun getTrashPhotos(): List<MediaFile> = withContext(Dispatchers.IO) {
+        repository.getTrashedImagesFromStorage().toList()
     }
 
     /**

@@ -8,5 +8,9 @@ data class AppInfo(
     val packageName: String = "",
     val icon: Drawable? = null,
     val sizeKb: Int = 0,
-    val installed: Boolean = true
+    val installed: Boolean = true,
+    val lastUsedLabel: String = "",
+    val lastUsedTimeMs: Long = 0L,
+    val readableDate: String = "",
+    val dateModifiedRaw: Long = 0L,
 )

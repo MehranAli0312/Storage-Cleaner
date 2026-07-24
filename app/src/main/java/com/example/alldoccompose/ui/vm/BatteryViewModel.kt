@@ -30,17 +30,78 @@ class BatteryViewModel(
         observeBattery()
     }
 
-    /** Call once when BatteryInfoScreen is shown (Continue from manager). */
+    fun toggleStep(step: BatteryOptimizeStep) {
+        if (_uiState.value.isOptimizationRunning || _uiState.value.isOptimizationComplete) return
+        _uiState.update { state ->
+            val next = state.selectedSteps.toMutableSet()
+            if (step in next) next.remove(step) else next.add(step)
+            state.copy(selectedSteps = next)
+        }
+    }
+
+    fun selectAllSteps() {
+        if (_uiState.value.isOptimizationRunning || _uiState.value.isOptimizationComplete) return
+        _uiState.update { it.copy(selectedSteps = BatteryOptimizeStep.ordered.toSet()) }
+    }
+
+    fun clearStepSelection() {
+        if (_uiState.value.isOptimizationRunning || _uiState.value.isOptimizationComplete) return
+        _uiState.update { it.copy(selectedSteps = emptySet()) }
+    }
+
+    fun prepareForOptimization() {
+        hasStartedOptimization = false
+        _uiState.update { state ->
+            state.copy(
+                isOptimizationRunning = false,
+                isOptimizationComplete = false,
+                optimizeSteps = BatteryOptimizeStep.ordered.map { step ->
+                    BatteryOptimizeStepUi(step = step)
+                },
+            )
+        }
+    }
+
+    /** Call once when BatteryInfoScreen is shown. */
     fun startOptimizationIfNeeded() {
         if (hasStartedOptimization) return
         hasStartedOptimization = true
 
+        val selected = _uiState.value.selectedSteps
+        if (selected.isEmpty()) {
+            _uiState.update { it.copy(isOptimizationComplete = true, isOptimizationRunning = false) }
+            return
+        }
+
         viewModelScope.launch {
+            _uiState.update { state ->
+                state.copy(
+                    isOptimizationRunning = true,
+                    isOptimizationComplete = false,
+                    optimizeSteps = BatteryOptimizeStep.ordered.map { step ->
+                        BatteryOptimizeStepUi(
+                            step = step,
+                            status = if (step in selected) {
+                                BatteryOptimizeStepStatus.HIDDEN
+                            } else {
+                                BatteryOptimizeStepStatus.HIDDEN
+                            },
+                        )
+                    },
+                )
+            }
+
             optimizeBatteryStepsUseCase(
+                steps = selected,
                 onStepStarted = ::markStepRunning,
-                onStepCompleted = ::markStepCompleted,
+                onStepCompleted = ::markStepFinished,
                 onAllCompleted = {
-                    _uiState.update { it.copy(isOptimizationComplete = true) }
+                    _uiState.update {
+                        it.copy(
+                            isOptimizationComplete = true,
+                            isOptimizationRunning = false,
+                        )
+                    }
                 },
             )
         }
@@ -50,8 +111,11 @@ class BatteryViewModel(
         updateStep(step, BatteryOptimizeStepStatus.RUNNING)
     }
 
-    private fun markStepCompleted(step: BatteryOptimizeStep) {
-        updateStep(step, BatteryOptimizeStepStatus.COMPLETED)
+    private fun markStepFinished(step: BatteryOptimizeStep, applied: Boolean) {
+        updateStep(
+            step,
+            if (applied) BatteryOptimizeStepStatus.COMPLETED else BatteryOptimizeStepStatus.SKIPPED,
+        )
     }
 
     private fun updateStep(step: BatteryOptimizeStep, status: BatteryOptimizeStepStatus) {
@@ -71,7 +135,9 @@ class BatteryViewModel(
                 _uiState.update { current ->
                     battery.copy(
                         capacity = current.capacity,
+                        selectedSteps = current.selectedSteps,
                         optimizeSteps = current.optimizeSteps,
+                        isOptimizationRunning = current.isOptimizationRunning,
                         isOptimizationComplete = current.isOptimizationComplete,
                     )
                 }

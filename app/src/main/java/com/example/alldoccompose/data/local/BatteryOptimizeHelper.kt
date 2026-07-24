@@ -6,35 +6,34 @@ import android.provider.Settings
 import com.example.alldoccompose.domain.models.BatteryOptimizeStep
 
 /**
- * Applies each battery-saving action. Settings that need [Settings.ACTION_MANAGE_WRITE_SETTINGS]
- * are attempted best-effort; failures are swallowed so the UI progress can still complete.
+ * Applies each battery-saving action.
+ * Returns true when the step was applied (or partially applied), false when it could not run
+ * (typically missing [Settings.System.canWrite]).
  */
 class BatteryOptimizeHelper(
     private val context: Context,
 ) {
 
-    fun apply(step: BatteryOptimizeStep) {
-        when (step) {
-            BatteryOptimizeStep.SCREEN_TIMEOUT -> applyScreenTimeout()
-            BatteryOptimizeStep.SOUND -> applyLowSound()
-            BatteryOptimizeStep.BRIGHTNESS -> applyAutoBrightness()
-            BatteryOptimizeStep.VIBRATION -> applyDisableVibration()
-        }
+    fun apply(step: BatteryOptimizeStep): Boolean = when (step) {
+        BatteryOptimizeStep.SCREEN_TIMEOUT -> applyScreenTimeout()
+        BatteryOptimizeStep.SOUND -> applyLowSound()
+        BatteryOptimizeStep.BRIGHTNESS -> applyAutoBrightness()
+        BatteryOptimizeStep.VIBRATION -> applyDisableVibration()
     }
 
-    private fun applyScreenTimeout() {
-        runCatching {
-            if (!Settings.System.canWrite(context)) return
+    private fun applyScreenTimeout(): Boolean {
+        if (!Settings.System.canWrite(context)) return false
+        return runCatching {
             Settings.System.putInt(
                 context.contentResolver,
                 Settings.System.SCREEN_OFF_TIMEOUT,
                 SCREEN_TIMEOUT_MS,
             )
-        }
+        }.getOrDefault(false)
     }
 
-    private fun applyLowSound() {
-        runCatching {
+    private fun applyLowSound(): Boolean {
+        return runCatching {
             val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
             listOf(
                 AudioManager.STREAM_MUSIC,
@@ -46,24 +45,24 @@ class BatteryOptimizeHelper(
                 val target = (max * LOW_VOLUME_RATIO).toInt().coerceAtLeast(0)
                 audio.setStreamVolume(stream, target, 0)
             }
-        }
+            true
+        }.getOrDefault(false)
     }
 
-    private fun applyAutoBrightness() {
-        runCatching {
-            if (!Settings.System.canWrite(context)) return
+    private fun applyAutoBrightness(): Boolean {
+        if (!Settings.System.canWrite(context)) return false
+        return runCatching {
             Settings.System.putInt(
                 context.contentResolver,
                 Settings.System.SCREEN_BRIGHTNESS_MODE,
                 Settings.System.SCREEN_BRIGHTNESS_MODE_AUTOMATIC,
             )
-        }
+        }.getOrDefault(false)
     }
 
-    private fun applyDisableVibration() {
-        runCatching {
+    private fun applyDisableVibration(): Boolean {
+        return runCatching {
             val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
-            // Prefer silent over vibrate so haptic/ring vibration stops.
             if (audio.ringerMode != AudioManager.RINGER_MODE_SILENT) {
                 audio.ringerMode = AudioManager.RINGER_MODE_SILENT
             }
@@ -74,7 +73,8 @@ class BatteryOptimizeHelper(
                     0,
                 )
             }
-        }
+            true
+        }.getOrDefault(false)
     }
 
     private companion object {

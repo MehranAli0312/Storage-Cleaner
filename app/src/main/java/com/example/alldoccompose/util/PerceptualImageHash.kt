@@ -7,6 +7,7 @@ import com.example.alldoccompose.domain.models.MediaFile
 import java.io.File
 import kotlin.math.cos
 import kotlin.math.sqrt
+import androidx.core.graphics.scale
 
 object PerceptualImageHash {
 
@@ -124,7 +125,7 @@ object PerceptualImageHash {
     }
 
     private fun computePHash(source: Bitmap): Long {
-        val scaled = Bitmap.createScaledBitmap(source, DCT_SIZE, DCT_SIZE, true)
+        val scaled = source.scale(DCT_SIZE, DCT_SIZE)
         try {
             val gray = DoubleArray(DCT_SIZE * DCT_SIZE)
             val pixels = IntArray(DCT_SIZE * DCT_SIZE)

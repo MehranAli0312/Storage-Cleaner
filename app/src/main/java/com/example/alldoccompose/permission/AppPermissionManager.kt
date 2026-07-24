@@ -44,6 +44,10 @@ class AppPermissionManager(
         runWithPermission(AppPermission.AllFilesAccess, onGranted)
     }
 
+    fun runWithUsageAccess(onGranted: () -> Unit) {
+        runWithPermission(AppPermission.UsageAccess, onGranted)
+    }
+
     fun runWithRoute(route: String, onGranted: () -> Unit) {
         val permission = AppPermissionRoutes.permissionForRoute(route)
         if (permission == null) {

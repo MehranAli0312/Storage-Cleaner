@@ -22,8 +22,10 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -32,6 +34,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,21 +46,31 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.AppInfo
+import com.example.alldoccompose.permission.AppPermission
+import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.AppManagerSortDropdownRow
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.vm.AppsViewModel
+import com.example.alldoccompose.util.AppManagerSortOption
 import com.example.alldoccompose.util.formatStorageSize
+import com.example.alldoccompose.util.sortedByAppManagerOption
 import com.valentinilk.shimmer.ShimmerBounds
 import com.valentinilk.shimmer.rememberShimmer
 import com.valentinilk.shimmer.shimmer
@@ -68,13 +81,62 @@ fun AppCleanerScreen(
     navController: NavHostController,
     vm: AppsViewModel = koinViewModel(),
 ) {
-    LaunchedEffect(Unit) { vm.loadUserInstalledApps() }
+    val context = LocalContext.current
+    val permissionManager = LocalAppPermissionManager.current
+    val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
+    val hasUsageAccess = permissionUiState.isGranted(AppPermission.UsageAccess)
+    val lifecycleOwner = LocalLifecycleOwner.current
+
+    DisposableEffect(lifecycleOwner, permissionManager) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                permissionManager.refresh()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    LaunchedEffect(Unit) {
+        permissionManager.refresh()
+    }
+
+    LaunchedEffect(hasUsageAccess) {
+        if (hasUsageAccess) {
+            vm.loadUserInstalledApps()
+        }
+    }
+
+    LaunchedEffect(Unit) {
+        if (!hasUsageAccess) {
+            permissionManager.requestAttention(AppPermission.UsageAccess)
+        }
+    }
 
     val uiState by vm.uiState.collectAsStateWithLifecycle()
     val apps = uiState.installedApps
     val isLoading = uiState.isLoading
+    var sortOption by remember { mutableStateOf(AppManagerSortOption.SIZE) }
+    val listState = rememberLazyListState()
+    val sortedApps = remember(apps, sortOption) {
+        apps.sortedByAppManagerOption(
+            option = sortOption,
+            sizeSelector = { it.sizeKb.toLong() * 1024L },
+            usageSelector = { it.lastUsedTimeMs },
+        )
+    }
+
+    LaunchedEffect(sortOption) {
+        listState.scrollToItem(0)
+    }
 
     var selectedPath by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(sortedApps) {
+        if (selectedPath != null && sortedApps.none { it.path == selectedPath }) {
+            selectedPath = null
+        }
+    }
 
     val uninstallLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
@@ -102,14 +164,25 @@ fun AppCleanerScreen(
         )
 
         when {
-            isLoading -> ApkListShimmer(modifier = Modifier.weight(1f))
-            apps.isEmpty() -> ApkEmptyHint(modifier = Modifier.weight(1f))
-            else -> ApkList(
+            !hasUsageAccess -> UsageAccessRequiredHint(
                 modifier = Modifier.weight(1f),
-                items = apps,
-                selectedPath = selectedPath,
-                onSelect = { path -> selectedPath = if (selectedPath == path) null else path },
+                onAllowClick = { permissionManager.openPermissionSettings(context) },
             )
+            isLoading -> ApkListShimmer(modifier = Modifier.weight(1f))
+            sortedApps.isEmpty() -> ApkEmptyHint(modifier = Modifier.weight(1f))
+            else -> {
+                AppManagerSortDropdownRow(
+                    selected = sortOption,
+                    onSelected = { sortOption = it },
+                )
+                ApkList(
+                    modifier = Modifier.weight(1f),
+                    listState = listState,
+                    items = sortedApps,
+                    selectedPath = selectedPath,
+                    onSelect = { path -> selectedPath = if (selectedPath == path) null else path },
+                )
+            }
         }
 
         AnimatedVisibility(
@@ -120,7 +193,7 @@ fun AppCleanerScreen(
             AnimatedButton(
                 cornerRadius = 12.dp,
                 onClick = {
-                    val pkg = apps.find { it.path == selectedPath }?.packageName.orEmpty()
+                    val pkg = sortedApps.find { it.path == selectedPath }?.packageName.orEmpty()
                     if (pkg.isNotEmpty()) {
                         uninstallLauncher.launch(
                             Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkg, null))
@@ -143,11 +216,13 @@ fun AppCleanerScreen(
 @Composable
 private fun ApkList(
     modifier: Modifier = Modifier,
+    listState: LazyListState,
     items: List<AppInfo>,
     selectedPath: String?,
     onSelect: (String) -> Unit,
 ) {
     LazyColumn(
+        state = listState,
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
     ) {
@@ -218,11 +293,7 @@ private fun ApkListItem(
             )
             Text(
                 text = buildString {
-                    append(
-                        stringResource(
-                            if (apk.installed) R.string.installed_apk else R.string.apk_cache_files
-                        )
-                    )
+                    append(apk.lastUsedLabel.ifBlank { stringResource(R.string.app_not_in_use) })
                     append("  •  ")
                     append((apk.sizeKb.toLong() * 1024L).formatStorageSize())
                 },
@@ -292,6 +363,42 @@ private fun ApkListShimmer(modifier: Modifier = Modifier) {
                             .background(Color(0xFFDDDDDD)),
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun UsageAccessRequiredHint(
+    modifier: Modifier = Modifier,
+    onAllowClick: () -> Unit,
+) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(24.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(
+                text = stringResource(R.string.usage_access_permission_required),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                    textAlign = TextAlign.Center,
+                ),
+            )
+            Spacer(modifier = Modifier.size(16.dp))
+            AnimatedButton(
+                cornerRadius = 12.dp,
+                onClick = onAllowClick,
+            ) {
+                Text(
+                    text = stringResource(R.string.go),
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold,
+                    ),
+                )
             }
         }
     }

@@ -11,7 +11,9 @@ import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
 import com.example.alldoccompose.ui.vm.PhotoGroupViewModel
+import com.example.alldoccompose.ui.vm.ScreenshotPhotosViewModel
 import com.example.alldoccompose.ui.vm.SimilarPhotoViewModel
+import com.example.alldoccompose.ui.vm.TrashPhotosViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -41,11 +43,40 @@ fun SimilarPhotoScreen(
 }
 
 @Composable
+fun ScreenshotPhotosScreen(
+    navController: NavHostController,
+    vm: ScreenshotPhotosViewModel = koinViewModel(),
+) {
+    PhotoGroupScreen(
+        navController = navController,
+        viewModel = vm,
+        defaultTitleRes = R.string.screenshot_photos,
+        emptyMessageRes = R.string.no_screenshot_photos,
+        showKeepBestShots = false,
+    )
+}
+
+@Composable
+fun TrashPhotosScreen(
+    navController: NavHostController,
+    vm: TrashPhotosViewModel = koinViewModel(),
+) {
+    PhotoGroupScreen(
+        navController = navController,
+        viewModel = vm,
+        defaultTitleRes = R.string.trash_photos,
+        emptyMessageRes = R.string.no_trash_photos,
+        showKeepBestShots = false,
+    )
+}
+
+@Composable
 private fun PhotoGroupScreen(
     navController: NavHostController,
     viewModel: PhotoGroupViewModel,
     defaultTitleRes: Int,
     emptyMessageRes: Int,
+    showKeepBestShots: Boolean = true,
 ) {
     val context = LocalContext.current
 
@@ -64,8 +95,11 @@ private fun PhotoGroupScreen(
         keepBestShots = keepBestShots,
         defaultTitleRes = defaultTitleRes,
         emptyMessageRes = emptyMessageRes,
+        showKeepBestShots = showKeepBestShots,
         onKeepBestShotsChange = viewModel::setKeepBestShots,
         onToggle = viewModel::toggleSelection,
+        onSelectAll = viewModel::selectAll,
+        onClearSelection = viewModel::clearSelection,
         onDelete = { onDone ->
             viewModel.deleteSelected { result ->
                 if (result.deletedCount > 0) {

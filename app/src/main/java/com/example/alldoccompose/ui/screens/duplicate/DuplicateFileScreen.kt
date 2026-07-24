@@ -5,19 +5,21 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CheckboxDefaults
@@ -61,7 +63,6 @@ import com.example.alldoccompose.util.states.DuplicateDocumentUiState
 import org.koin.androidx.compose.koinViewModel
 
 private val KeepBestCardColor = Color(0xFFEAF3FF)
-private val FileTileColor = Color(0xFFEAF3FF)
 
 @Composable
 fun DuplicateFileScreen(
@@ -84,6 +85,7 @@ fun DuplicateFileScreen(
     val totalSelectedBytes = allFiles
         .filter { it.path in selectedPaths }
         .sumOf { it.sizeInBytes }
+    val allSelected = allFiles.isNotEmpty() && allFiles.all { it.path in selectedPaths }
 
     val title = if (selectedCount > 0) {
         stringResource(R.string.n_selected, selectedCount)
@@ -108,7 +110,24 @@ fun DuplicateFileScreen(
                         .bounceClick { navController.popBackStack() },
                 )
             },
-            menuItems = null,
+            menuItems = if (allFiles.isNotEmpty()) {
+                {
+                    Text(
+                        text = stringResource(
+                            if (allSelected) R.string.unselect_all else R.string.select_all,
+                        ),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.Medium,
+                        ),
+                        modifier = Modifier.clickable {
+                            if (allSelected) vm.clearSelection() else vm.selectAll()
+                        },
+                    )
+                }
+            } else {
+                null
+            },
         )
 
         when (val state = uiState) {
@@ -192,45 +211,26 @@ private fun DuplicateFileList(
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item(key = "keep_best_shots") {
             KeepBestShotsCard(
                 checked = keepBestShots,
                 onCheckedChange = onKeepBestShotsChange,
             )
-            Spacer(Modifier.size(16.dp))
         }
 
-        groups.forEachIndexed { index, group ->
-            item(key = "header_$index") {
-                Text(
-                    text = stringResource(
-                        R.string.n_files_group,
-                        group.count,
-                        group.displayName(),
-                        group.totalSizeInBytes.formatStorageSize(),
-                    ),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                    ),
-                    modifier = Modifier.padding(bottom = 10.dp),
-                )
-            }
-
-            val rows = group.files.chunked(3)
-            items(rows.size, key = { "row_${index}_$it" }) { rowIndex ->
-                DuplicateFileRow(
-                    files = rows[rowIndex],
-                    selectedPaths = selectedPaths,
-                    onToggle = onToggle,
-                )
-                Spacer(Modifier.size(12.dp))
-            }
-
-            item(key = "spacer_$index") {
-                Spacer(Modifier.size(12.dp))
-            }
+        itemsIndexed(
+            items = groups,
+            key = { index, group ->
+                "group_${index}_${group.files.firstOrNull()?.path.orEmpty()}"
+            },
+        ) { _, group ->
+            DuplicateFileGroupCard(
+                group = group,
+                selectedPaths = selectedPaths,
+                onToggle = onToggle,
+            )
         }
     }
 }
@@ -265,66 +265,98 @@ private fun KeepBestShotsCard(
 }
 
 @Composable
-private fun DuplicateFileRow(
-    files: List<AllDocumentEntity>,
+private fun DuplicateFileGroupCard(
+    group: DuplicateDocumentGroup,
     selectedPaths: Set<String>,
     onToggle: (String) -> Unit,
 ) {
-    Row(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        files.forEach { file ->
-            DuplicateFileTile(
-                modifier = Modifier.weight(1f),
+        group.files.forEachIndexed { index, file ->
+            DuplicateFileListItem(
                 file = file,
                 isSelected = file.path in selectedPaths,
+                isChild = index > 0,
                 onToggle = { onToggle(file.path) },
             )
-        }
-        repeat(3 - files.size) {
-            Spacer(Modifier.weight(1f))
         }
     }
 }
 
 @Composable
-private fun DuplicateFileTile(
-    modifier: Modifier = Modifier,
+private fun DuplicateFileListItem(
     file: AllDocumentEntity,
     isSelected: Boolean,
+    isChild: Boolean,
     onToggle: () -> Unit,
 ) {
-    Column(modifier = modifier.bounceClick(onClick = onToggle)) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(1f)
-                .clip(RoundedCornerShape(10.dp))
-                .background(FileTileColor),
-            contentAlignment = Alignment.Center,
-        ) {
-            Image(
-                painter = painterResource(
-                    documentTypeIconRes(file.documentType, file.fileExtension),
-                ),
-                contentDescription = file.name
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (isChild) {
+            Icon(
+                painter = painterResource(R.drawable.ic_duplicate_branch),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                modifier = Modifier
+                    .padding(start = 4.dp, end = 6.dp)
+                    .size(18.dp),
             )
         }
 
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 6.dp),
+                .weight(1f)
+                .clip(RoundedCornerShape(14.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .bounceClick(onClick = onToggle)
+                .padding(horizontal = 12.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = file.sizeInBytes.formatStorageSize(),
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(8.dp)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Image(
+                    painter = painterResource(
+                        documentTypeIconRes(file.documentType, file.fileExtension),
+                    ),
+                    contentDescription = file.name,
+                    modifier = Modifier.size(28.dp),
+                )
+            }
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = file.name,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.surface,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+                Spacer(modifier = Modifier.size(2.dp))
+                Text(
+                    text = buildFileMeta(file),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        fontSize = 12.sp,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+
+            Spacer(modifier = Modifier.width(8.dp))
+
             DuplicateFileCheckbox(
                 checked = isSelected,
                 onCheckedChange = { onToggle() },
@@ -357,7 +389,7 @@ private fun LoadingState(modifier: Modifier = Modifier) {
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.size(12.dp))
+            Spacer(modifier = Modifier.size(12.dp))
             Text(
                 text = stringResource(R.string.scanning),
                 style = MaterialTheme.typography.bodyMedium.copy(
@@ -384,6 +416,11 @@ private fun MessageState(
     }
 }
 
+private fun buildFileMeta(file: AllDocumentEntity): String {
+    val date = file.readableDate.substringBefore(' ').ifBlank { file.readableDate }
+    return "${file.sizeInBytes.formatStorageSize()} • $date"
+}
+
 private fun documentTypeIconRes(type: DocumentType, extension: String): Int = when (type) {
     DocumentType.PDF -> R.drawable.ic_pdf
     DocumentType.POWERPOINT -> R.drawable.ic_ppt
@@ -391,9 +428,4 @@ private fun documentTypeIconRes(type: DocumentType, extension: String): Int = wh
     DocumentType.WORD -> R.drawable.ic_doc
     DocumentType.TEXT -> R.drawable.ic_text
     DocumentType.HTML -> R.drawable.ic_files_sample
-}
-
-private fun DuplicateDocumentGroup.displayName(): String {
-    val name = files.firstOrNull()?.name.orEmpty()
-    return name.substringBeforeLast('.', name).ifBlank { name }
 }

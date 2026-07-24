@@ -13,6 +13,22 @@ object AppPermissionLauncher {
             AppPermission.AllFilesAccess -> createAllFilesAccessIntent(context)
             AppPermission.ModifySystemSettings -> createModifySettingsIntent(context)
             AppPermission.ReadContacts -> createAppDetailsSettingsIntent(context)
+            AppPermission.UsageAccess -> createUsageAccessIntent(context)
+        }
+    }
+
+    private fun createUsageAccessIntent(context: Context): Intent {
+        val directIntent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
+            data = Uri.fromParts("package", context.packageName, null)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+
+        if (directIntent.resolveActivity(context.packageManager) != null) {
+            return directIntent
+        }
+
+        return Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
     }
 

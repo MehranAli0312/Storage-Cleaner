@@ -6,8 +6,12 @@ import com.example.alldoccompose.ui.vm.AppsViewModel
 import com.example.alldoccompose.ui.vm.BatteryViewModel
 import com.example.alldoccompose.ui.vm.DuplicateAudioViewModel
 import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
+import com.example.alldoccompose.ui.vm.AllVideosViewModel
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
+import com.example.alldoccompose.ui.vm.ImageCategoryViewModel
+import com.example.alldoccompose.ui.vm.ScreenshotPhotosViewModel
 import com.example.alldoccompose.ui.vm.SimilarPhotoViewModel
+import com.example.alldoccompose.ui.vm.TrashPhotosViewModel
 import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
 import com.example.alldoccompose.ui.vm.contact.ContactBackupDetailViewModel
 import com.example.alldoccompose.ui.vm.contact.ContactBackupsViewModel
@@ -44,9 +48,13 @@ val viewModelModule = module {
             optimizeBatteryStepsUseCase = get(),
         )
     }
+    viewModel { ImageCategoryViewModel(imageCategoryScanRepository = get()) }
     viewModel { SimilarPhotoViewModel(photoGroupScanRepository = get()) }
     viewModel { DuplicatePhotoViewModel(photoGroupScanRepository = get()) }
-    viewModel { DuplicateVideoViewModel(getMediaFilesUseCase = get()) }
+    viewModel { AllVideosViewModel(photoGroupScanRepository = get()) }
+    viewModel { ScreenshotPhotosViewModel(photoGroupScanRepository = get()) }
+    viewModel { TrashPhotosViewModel(photoGroupScanRepository = get()) }
+    viewModel { DuplicateVideoViewModel(photoGroupScanRepository = get()) }
     viewModel { DuplicateAudioViewModel(getMediaFilesUseCase = get()) }
     viewModel { DuplicateFileViewModel(getAllDocumentsUseCase = get()) }
     viewModel { ContactsHubViewModel(getContactHubCountsUseCase = get()) }

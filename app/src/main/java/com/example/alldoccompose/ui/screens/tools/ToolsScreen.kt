@@ -1,0 +1,84 @@
+package com.example.alldoccompose.ui.screens.tools
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import com.example.alldoccompose.R
+import com.example.alldoccompose.permission.LocalAppPermissionManager
+import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.LottieView
+import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.screens.tools.components.ToolMenuCard
+import com.example.alldoccompose.ui.screens.tools.components.ToolSectionHeader
+import com.example.alldoccompose.ui.screens.tools.model.toolMenuSections
+
+@Composable
+fun ToolsScreen(
+    navController: NavHostController,
+) {
+    val permissionManager = LocalAppPermissionManager.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .navigationBarsPadding(),
+    ) {
+        AppBar(
+            text = stringResource(R.string.item_tool),
+            mContainerColor = Color.Transparent,
+            navItem = { },
+            menuItems = {
+                LottieView(
+                    animationRes = R.raw.pro_anim,
+                    modifier = Modifier
+                        .size(52.dp)
+                        .bounceClick {
+                            navController.navigate(NavRoute.ProScreenRoute.route)
+                        },
+                )
+            },
+        )
+
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        ) {
+            toolMenuSections.forEach { section ->
+                item(key = "section_header_${section.titleRes}") {
+                    ToolSectionHeader(
+                        titleRes = section.titleRes,
+                        subtitleRes = section.subtitleRes,
+                    )
+                }
+                items(
+                    items = section.items,
+                    key = { item -> item.route },
+                ) { item ->
+                    ToolMenuCard(
+                        item = item,
+                        onClick = {
+                            if (item.route.isNotEmpty()) {
+                                permissionManager.runWithRoute(item.route) {
+                                    navController.navigate(item.route)
+                                }
+                            }
+                        },
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                }
+            }
+        }
+    }
+}

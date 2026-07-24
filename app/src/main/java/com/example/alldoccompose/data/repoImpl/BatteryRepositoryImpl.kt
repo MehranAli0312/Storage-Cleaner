@@ -58,6 +58,6 @@ class BatteryRepositoryImpl(
         } catch (_: Exception) {
         }
 
-        return 4520
+        return 0
     }
 }

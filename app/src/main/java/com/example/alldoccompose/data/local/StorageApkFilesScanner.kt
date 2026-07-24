@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.pm.PackageInfo
 import android.os.Environment
 import com.example.alldoccompose.domain.models.AppInfo
+import com.example.alldoccompose.util.toReadableDate
 import java.io.File
 
 class StorageApkFilesScanner(
@@ -51,13 +52,19 @@ class StorageApkFilesScanner(
                     val packageInfo = getApkPackageInfo(file)
                     val appInfo = packageInfo?.applicationInfo
 
+                    val dateModifiedRaw = file.lastModified() / 1000L
+
                     result.add(
                         AppInfo(
                             appName = file.name,
                             path = file.absolutePath,
                             sizeKb = (file.length() / 1024).toInt(),
                             installed = isInstalledApk(packageInfo),
-                            icon = appInfo?.loadIcon(context.packageManager)
+                            icon = appInfo?.loadIcon(context.packageManager),
+                            lastUsedLabel = context.getString(com.example.alldoccompose.R.string.app_not_in_use),
+                            lastUsedTimeMs = 0L,
+                            readableDate = dateModifiedRaw.toReadableDate(),
+                            dateModifiedRaw = dateModifiedRaw,
                         )
                     )
                 }

@@ -13,11 +13,13 @@ object AppPermissionRoutes {
         NavRoute.AiApkSeeAllScreenRoute.route,
         NavRoute.AiLargeFilesSeeAllScreenRoute.route,
         NavRoute.FileCleanerScreenRoute.route,
-        NavRoute.AppCleanerScreenRoute.route,
         NavRoute.RemoveDuplicateScreenRoute.route,
         NavRoute.DuplicatePhotoScreenRoute.route,
         NavRoute.SimilarPhotoScreenRoute.route,
         NavRoute.DuplicateVideoScreenRoute.route,
+        NavRoute.AllVideosScreenRoute.route,
+        NavRoute.ScreenshotPhotosScreenRoute.route,
+        NavRoute.TrashPhotosScreenRoute.route,
         NavRoute.DuplicateAudioScreenRoute.route,
         NavRoute.DuplicateFileScreenRoute.route,
         NavRoute.CompressGraphRoute.route,
@@ -26,6 +28,10 @@ object AppPermissionRoutes {
         NavRoute.PhotoCompressPreviewScreenRoute.route,
         NavRoute.VideoCompressPreviewScreenRoute.route,
         NavRoute.VideoCompressSuccessScreenRoute.route,
+    )
+
+    private val usageAccessRoutes = setOf(
+        NavRoute.AppCleanerScreenRoute.route,
     )
 
     private val modifySettingsRoutes = setOf(
@@ -46,12 +52,16 @@ object AppPermissionRoutes {
     )
 
     fun permissionForRoute(route: String): AppPermission? {
+        if (route in usageAccessRoutes) return AppPermission.UsageAccess
         if (route in modifySettingsRoutes) return AppPermission.ModifySystemSettings
         if (route in contactsRoutes) return AppPermission.ReadContacts
         if (route in allFilesAccessRoutes) return AppPermission.AllFilesAccess
         if (route.startsWith("WA_SEE_ALL_SCREEN/") ||
             route.startsWith("AI_MEDIA_SEE_ALL_SCREEN/")
         ) {
+            return AppPermission.AllFilesAccess
+        }
+        if (route.startsWith("IMAGE_CATEGORY_LIST_SCREEN/")) {
             return AppPermission.AllFilesAccess
         }
         if (route.startsWith("CONTACT_BACKUP_DETAIL_SCREEN/")) {

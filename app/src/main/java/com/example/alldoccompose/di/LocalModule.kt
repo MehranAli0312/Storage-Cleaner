@@ -6,6 +6,7 @@ import com.example.alldoccompose.data.local.AudioDataSource
 import com.example.alldoccompose.data.local.AppDataStore
 import com.example.alldoccompose.data.local.BatteryOptimizeHelper
 import com.example.alldoccompose.data.local.CacheFilesScanner
+import com.example.alldoccompose.data.local.MlKitImageLabeler
 import com.example.alldoccompose.data.local.EmptyFoldersScanner
 import com.example.alldoccompose.data.local.CleanJunkFilesDeleter
 import com.example.alldoccompose.data.local.ImageDataSource
@@ -14,6 +15,7 @@ import com.example.alldoccompose.data.local.JunkResidualFilesScanner
 import com.example.alldoccompose.data.local.LargeFilesDataSource
 import com.example.alldoccompose.data.local.StorageApkFilesScanner
 import com.example.alldoccompose.data.local.TempFilesScanner
+import com.example.alldoccompose.data.local.TrashImageScanner
 import com.example.alldoccompose.data.local.VideoDataSource
 import com.example.alldoccompose.data.local.NetworkConnectivityChecker
 import com.example.alldoccompose.data.local.whatsAppMedia.WhatsAppMediaDataSource
@@ -36,12 +38,14 @@ val localModule = module {
     single { JunkResidualFilesScanner(get()) }
     single { TempFilesScanner(get()) }
     single { CacheFilesScanner(get()) }
+    single { MlKitImageLabeler(androidContext()) }
     single { EmptyFoldersScanner(get()) }
     single { CleanJunkFilesDeleter() }
     single { AppInternalStorageScanner(get()) }
     single { StorageApkFilesScanner(get()) }
     single { InstalledAppsScanner(get()) }
     single { ImageDataSource() }
+    single { TrashImageScanner(androidContext()) }
     single { VideoDataSource() }
     single { AudioDataSource() }
     single { LargeFilesDataSource() }
