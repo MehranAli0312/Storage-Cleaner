@@ -3,14 +3,28 @@ package com.example.alldoccompose.util
 import com.example.alldoccompose.domain.models.MediaFile
 import java.io.File
 
-object SpecialImageFilters {
+object SpecialMediaFilters {
 
     private val imageExtensions = setOf(
-        "jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif",
+        "jpg", "jpeg", "png", "webp", "gif", "bmp", "heic", "heif"
     )
 
-    fun isImageFile(file: File): Boolean =
-        file.extension.lowercase() in imageExtensions
+    private val videoExtensions = setOf(
+        "mp4", "mkv", "avi", "mov", "3gp", "webm", "flv", "wmv", "mpeg", "mpg", "m4v"
+    )
+
+    fun isImageFile(file: File): Boolean {
+        return file.extension.lowercase() in imageExtensions
+    }
+
+    fun isVideoFile(file: File): Boolean {
+        return file.extension.lowercase() in videoExtensions
+    }
+
+    fun isMediaFile(file: File): Boolean {
+        val extension = file.extension.lowercase()
+        return extension in imageExtensions || extension in videoExtensions
+    }
 
     fun isScreenshot(path: String, name: String): Boolean {
         val pathLower = path.replace('\\', '/').lowercase()

@@ -15,7 +15,7 @@ import com.example.alldoccompose.data.local.JunkResidualFilesScanner
 import com.example.alldoccompose.data.local.LargeFilesDataSource
 import com.example.alldoccompose.data.local.StorageApkFilesScanner
 import com.example.alldoccompose.data.local.TempFilesScanner
-import com.example.alldoccompose.data.local.TrashImageScanner
+import com.example.alldoccompose.data.local.TrashMediaScanner
 import com.example.alldoccompose.data.local.VideoDataSource
 import com.example.alldoccompose.data.local.NetworkConnectivityChecker
 import com.example.alldoccompose.data.local.whatsAppMedia.WhatsAppMediaDataSource
@@ -45,7 +45,7 @@ val localModule = module {
     single { StorageApkFilesScanner(get()) }
     single { InstalledAppsScanner(get()) }
     single { ImageDataSource() }
-    single { TrashImageScanner(androidContext()) }
+    single { TrashMediaScanner(androidContext()) }
     single { VideoDataSource() }
     single { AudioDataSource() }
     single { LargeFilesDataSource() }

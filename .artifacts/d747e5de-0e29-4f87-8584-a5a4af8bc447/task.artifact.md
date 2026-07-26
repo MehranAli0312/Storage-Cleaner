@@ -1,0 +1,3 @@
+- [x] Update `snapValues` to `10, 50, 80` in `CustomCompressionSlider.kt`
+- [x] Adjust `valueToX` logic to map `80` to the end of the slider
+- [x] Verify the implementation

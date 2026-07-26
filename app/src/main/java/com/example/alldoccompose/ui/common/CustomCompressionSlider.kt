@@ -43,8 +43,6 @@ fun CustomCompressionSlider(
 
     val snapValues = listOf(10, 50, 90)
 
-
-
     Column(
         modifier = modifier.padding(horizontal = 10.dp)
     ) {

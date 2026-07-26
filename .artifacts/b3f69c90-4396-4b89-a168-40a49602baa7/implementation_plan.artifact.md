@@ -1,50 +1,32 @@
-# Implementation Plan - Simple Video Player
+# Implementation Plan - Refactor Photo Compress Preview Screen
 
-Implement a generic video player screen accessible from any video thumbnail in the app.
+Simplify the `PhotoCompressPreviewScreen` by removing the multi-image navigation and the result comparison UI, as the app now only handles one image at a time and results will be shown on a new screen in the future.
+
+## User Review Required
+
+> [!IMPORTANT]
+> The "Before and After" comparison and the result display will be removed. The screen will now only focus on previewing the selected image and choosing the compression level.
 
 ## Proposed Changes
 
-### Build Configuration
+### Photo Compression
 
-#### [MODIFY] [libs.versions.toml](file:///D:/WithSadam/Cleaner-Compose/gradle/libs.versions.toml)
-- Add `media3` version and libraries: `androidx.media3:media3-exoplayer` and `androidx.media3:media3-ui`.
-
-#### [MODIFY] [build.gradle.kts](file:///D:/WithSadam/Cleaner-Compose/app/build.gradle.kts)
-- Add `media3` dependencies.
-
-### Navigation
-
-#### [MODIFY] [NavRoute.kt](file:///D:/WithSadam/Cleaner-Compose/app/src/main/java/com/example/alldoccompose/ui/graph/NavRoute.kt)
-- Add `VIDEO_PLAYER_SCREEN` route with a path argument.
-- Add `VideoPlayerScreenRoute` data object with `createRoute(videoPath: String)`.
-
-#### [MODIFY] [AppNavGraph.kt](file:///D:/WithSadam/Cleaner-Compose/app/src/main/java/com/example/alldoccompose/ui/graph/AppNavGraph.kt)
-- Add the `VideoPlayerScreen` to the navigation graph.
-
-### UI Components
-
-#### [NEW] [VideoPlayerScreen.kt](file:///D:/WithSadam/Cleaner-Compose/app/src/main/java/com/example/alldoccompose/ui/screens/video/VideoPlayerScreen.kt)
-- Implement a simple screen with `ExoPlayer`.
-- Features: Play/Pause button, Top Back button, Full-screen video display.
-
-#### [MODIFY] [MediaGridItem.kt](file:///D:/WithSadam/Cleaner-Compose/app/src/main/java/com/example/alldoccompose/ui/common/MediaGridItem.kt)
-- Update `MediaGridItem` and `MediaGrid` to handle video thumbnail clicks for playing.
-- Add `onPlay: (String) -> Unit` parameter.
-
-#### [MODIFY] [DuplicateVideoScreen.kt](file:///D:/WithSadam/Cleaner-Compose/app/src/main/java/com/example/alldoccompose/ui/screens/duplicate/DuplicateVideoScreen.kt)
-- Update `DuplicateVideoThumbnail` to trigger video playback when the play icon is clicked.
-
-### Other Screens
-- I will check other screens like `AiCleanerScreen.kt`, `WASeeAllScreen.kt`, etc., to ensure they also navigate to the video player.
+#### [MODIFY] [PhotoCompressPreviewScreen.kt](file:///D:/WithSadam/Cleaner-Compose/app/src/main/java/com/example/alldoccompose/ui/screens/compress/PhotoCompressPreviewScreen.kt)
+- Remove `PreviewThumbnailStrip` and `PagerDotIndicator` components.
+- Remove `HorizontalPager` and replace it with a single `PreviewImage`.
+- Remove the `if (hasResults)` blocks for result summary, comparison text, and slider.
+- Remove `CompressedPage` and associated bitmap decoding functions (`rememberMatchedImageBitmaps`, `decodeMatchedBitmaps`).
+- Simplify `AnimatedButton` to only trigger compression.
+- Update `LaunchedEffect(uiState)` to navigate to `MoreFeatureSuccessScreenRoute` when compression is done (`PhotoCompressUiState.Ready`), as a placeholder for the future result screen.
+- Remove unused variables like `results`, `hasResults`, `pageCount`, `pagerState`, and `thumbnailListState`.
 
 ## Verification Plan
 
 ### Automated Tests
-- I will verify the build after adding dependencies.
+- Build the project to ensure no compilation errors after removing components and functions.
 
 ### Manual Verification
-- Deploy the app.
-- Go to "Duplicate Videos" or any screen with video thumbnails.
-- Click a video thumbnail/play icon.
-- Verify the video player opens and plays the video.
-- Test play/pause and back button.
+- Navigate to the Photo Compressor.
+- Select an image.
+- Verify the preview screen shows only the selected image and the compression level slider.
+- Verify the "Compress" button triggers the process and navigates to the success screen once finished.

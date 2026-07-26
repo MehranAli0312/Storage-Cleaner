@@ -4,7 +4,7 @@ import com.example.alldoccompose.domain.models.DuplicateGroup
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.domain.repo.MediaFilesRepository
 import com.example.alldoccompose.util.PerceptualImageHash
-import com.example.alldoccompose.util.SpecialImageFilters.isScreenshot
+import com.example.alldoccompose.util.SpecialMediaFilters.isScreenshot
 import com.example.alldoccompose.util.contentHash
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext

@@ -4,6 +4,11 @@ import android.os.Parcelable
 import androidx.annotation.Keep
 import kotlinx.parcelize.Parcelize
 
+enum class MediaType {
+    IMAGE,
+    VIDEO
+}
+
 @Keep
 @Parcelize
 data class MediaFile(
@@ -13,4 +18,5 @@ data class MediaFile(
     val readableDate: String,
     val sizeInBytes: Long,
     val dateModified: Long,
+    val mediaType: MediaType= MediaType.IMAGE,
 ) : Parcelable

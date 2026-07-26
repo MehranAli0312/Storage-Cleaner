@@ -11,6 +11,8 @@ import com.example.alldoccompose.domain.models.ImageCategory
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.domain.repo.ImageCategoryScanRepository
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
+import com.example.alldoccompose.util.DeleteResult
+import com.example.alldoccompose.util.FileDeleter
 import com.example.alldoccompose.util.states.ImageCategoryUiState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
@@ -39,6 +42,31 @@ class ImageCategoryScanRepositoryImpl(
     override fun getCategory(categoryId: String): ImageCategory? {
         val content = _uiState.value as? ImageCategoryUiState.Content ?: return null
         return content.categories.firstOrNull { it.id == categoryId }
+    }
+
+    override suspend fun deleteFiles(paths: List<String>): DeleteResult {
+        val result = FileDeleter.deleteFiles(paths)
+        val deleted = result.deletedPaths.toHashSet()
+        if (deleted.isNotEmpty()) {
+            _uiState.update { current ->
+                if (current is ImageCategoryUiState.Content) {
+                    val updatedCategories = current.categories.map { category ->
+                        val remainingFiles = category.files.filterNot { it.path in deleted }
+                        category.copy(
+                            files = remainingFiles,
+                            coverPath = remainingFiles.firstOrNull()?.path ?: category.coverPath,
+                        )
+                    }.filter { it.count > 0 }
+
+                    current.copy(
+                        categories = updatedCategories,
+                        scannedCount = updatedCategories.sumOf { it.count },
+                        totalCount = updatedCategories.sumOf { it.count },
+                    )
+                } else current
+            }
+        }
+        return result
     }
 
     override fun ensureScan(context: Context, force: Boolean) {
