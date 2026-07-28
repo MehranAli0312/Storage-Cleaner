@@ -30,7 +30,7 @@ class AppDataStore(private val context: Context) {
     }
 
     fun getDarkMode() = context.applicationContext.dataStore.data.map { preferences ->
-        preferences[AppPreferencesKeys.DARK_MODE] ?: false
+        preferences[AppPreferencesKeys.DARK_MODE] ?: true
     }
 
     suspend fun setDarkMode(isDarkMode: Boolean) {

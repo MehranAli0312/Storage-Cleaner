@@ -37,11 +37,22 @@ import java.io.File
 
 sealed interface HomeFeatureCardState {
     data object Loading : HomeFeatureCardState
-    data object Empty : HomeFeatureCardState
-    data class Ready(
-        val thumbnailPath: String,
-        val sizeLabel: String,
+    data class Empty(
+        val type: HomeFeatureEmptyType = HomeFeatureEmptyType.Photo,
     ) : HomeFeatureCardState
+
+    data class Ready(
+        val sizeLabel: String,
+        val thumbnailPath: String? = null,
+        val iconRes: Int? = null,
+    ) : HomeFeatureCardState
+}
+
+enum class HomeFeatureEmptyType {
+    Photo,
+    Video,
+    Audio,
+    File,
 }
 
 @Composable
@@ -66,8 +77,11 @@ fun HomeFeatures(
     ) {
         when (cardState) {
             HomeFeatureCardState.Loading -> LoadingCardBackground()
-            HomeFeatureCardState.Empty -> EmptyCardBackground()
-            is HomeFeatureCardState.Ready -> ReadyCardBackground(thumbnailPath = cardState.thumbnailPath)
+            is HomeFeatureCardState.Empty -> EmptyCardBackground(type = cardState.type)
+            is HomeFeatureCardState.Ready -> ReadyCardBackground(
+                thumbnailPath = cardState.thumbnailPath,
+                iconRes = cardState.iconRes,
+            )
         }
 
         CardOverlay()
@@ -87,9 +101,9 @@ fun HomeFeatures(
 
             when (cardState) {
                 HomeFeatureCardState.Loading -> Unit
-                HomeFeatureCardState.Empty -> {
+                is HomeFeatureCardState.Empty -> {
                     Text(
-                        text = "0 B",
+                        text = "0 GB",
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Medium,
                             color = Color.White.copy(alpha = 0.85f),
@@ -129,7 +143,7 @@ private fun LoadingCardBackground() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = pulseAlpha)),
+            .background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center,
     ) {
         Image(
@@ -149,32 +163,57 @@ private fun LoadingCardBackground() {
 }
 
 @Composable
-private fun EmptyCardBackground() {
+private fun EmptyCardBackground(type: HomeFeatureEmptyType) {
+    val iconRes = when (type) {
+        HomeFeatureEmptyType.Photo -> R.drawable.home_feature_empty_photos
+        HomeFeatureEmptyType.Video -> R.drawable.home_feature_empty_videos
+        HomeFeatureEmptyType.Audio -> R.drawable.home_feature_empty_videos
+        HomeFeatureEmptyType.File -> R.drawable.home_feature_empty_videos
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.surfaceVariant),
+            .background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            painter = painterResource(R.drawable.home_feature_empty),
+            painter = painterResource(iconRes),
             contentDescription = null,
-            modifier = Modifier.size(56.dp),
+            modifier = Modifier.size(120.dp),
         )
     }
 }
 
 @Composable
-private fun ReadyCardBackground(thumbnailPath: String) {
-    AsyncImage(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(File(thumbnailPath))
-            .crossfade(true)
-            .build(),
-        contentDescription = null,
-        modifier = Modifier.fillMaxSize(),
-        contentScale = ContentScale.Crop,
-    )
+private fun ReadyCardBackground(
+    thumbnailPath: String?,
+    iconRes: Int?,
+) {
+    if (thumbnailPath != null) {
+        AsyncImage(
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(File(thumbnailPath))
+                .crossfade(true)
+                .build(),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop,
+        )
+    } else if (iconRes != null) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.secondaryContainer),
+            contentAlignment = Alignment.Center,
+        ) {
+            Image(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(72.dp).padding(bottom = 20.dp),
+            )
+        }
+    }
 }
 
 @Composable
@@ -182,6 +221,6 @@ private fun CardOverlay() {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.32f)),
+            .background(Color.Black.copy(alpha = 0.2f)),
     )
 }

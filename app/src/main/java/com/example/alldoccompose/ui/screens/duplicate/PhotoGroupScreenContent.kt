@@ -54,6 +54,7 @@ import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.KeepOptionCard
+import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.theme.AppTheme
@@ -108,15 +109,9 @@ internal fun PhotoGroupScreenContent(
             },
             menuItems = if (allFiles.isNotEmpty()) {
                 {
-                    Text(
-                        text = stringResource(
-                            if (allSelected) R.string.unselect_all else R.string.select_all,
-                        ),
-                        style = MaterialTheme.typography.bodySmall.copy(
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                        modifier = Modifier.clickable {
+                    SelectAllAction(
+                        allSelected = allSelected,
+                        onToggle = {
                             if (allSelected) onClearSelection() else onSelectAll()
                         },
                     )

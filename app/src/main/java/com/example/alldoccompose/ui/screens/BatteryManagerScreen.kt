@@ -45,6 +45,7 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.BatteryOptimizeStep
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.components.BatteryStatusHero
@@ -76,20 +77,12 @@ fun BatteryManagerScreen(
                 )
             },
             menuItems = {
-                Text(
-                    text = stringResource(
-                        if (state.selectedSteps.size == BatteryOptimizeStep.ordered.size) {
-                            R.string.unselect_all
-                        } else {
-                            R.string.select_all
-                        },
-                    ),
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    modifier = Modifier.bounceClick {
-                        if (state.selectedSteps.size == BatteryOptimizeStep.ordered.size) {
+                val allStepsSelected =
+                    state.selectedSteps.size == BatteryOptimizeStep.ordered.size
+                SelectAllAction(
+                    allSelected = allStepsSelected,
+                    onToggle = {
+                        if (allStepsSelected) {
                             viewModel.clearStepSelection()
                         } else {
                             viewModel.selectAllSteps()

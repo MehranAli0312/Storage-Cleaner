@@ -24,19 +24,18 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
-import com.example.alldoccompose.domain.models.DuplicateGroup
-import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.permission.AppPermission
 import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.common.AppBar
-import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.screens.components.HomeFeatureCardState
+import com.example.alldoccompose.ui.screens.components.HomeFeatureEmptyType
 import com.example.alldoccompose.ui.screens.components.HomeFeatures
 import com.example.alldoccompose.ui.screens.components.HomeImageCategoriesRow
 import com.example.alldoccompose.ui.screens.components.HomeJunkCard
 import com.example.alldoccompose.ui.screens.components.HomeSection
+import com.example.alldoccompose.ui.screens.components.duplicateGroupCardState
+import com.example.alldoccompose.ui.screens.components.duplicateMediaFilesCardState
 import com.example.alldoccompose.ui.vm.AllVideosViewModel
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
 import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
@@ -45,7 +44,6 @@ import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
 import com.example.alldoccompose.ui.vm.ScreenshotPhotosViewModel
 import com.example.alldoccompose.ui.vm.SimilarPhotoViewModel
 import com.example.alldoccompose.ui.vm.TrashPhotosViewModel
-import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.DuplicateMediaUiState
 import org.koin.androidx.compose.koinViewModel
 
@@ -88,32 +86,44 @@ fun HomeScreen(
     }
 
     val similarGroups = (similarUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val similarCardState = homeFeatureCardState(similarUiState, similarGroups)
+    val similarCardState = duplicateGroupCardState(similarUiState, similarGroups)
 
     val duplicateGroups = (duplicateUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val duplicateCardState = homeFeatureCardState(duplicateUiState, duplicateGroups)
+    val duplicatePhotoCardState = duplicateGroupCardState(
+        uiState = duplicateUiState,
+        groups = duplicateGroups,
+        emptyType = HomeFeatureEmptyType.Photo,
+    )
 
     val screenshotFiles = (screenshotUiState as? DuplicateMediaUiState.Content)
         ?.groups
         ?.flatMap { it.files }
         .orEmpty()
-    val screenshotCardState = homeFeatureMediaCardState(screenshotUiState, screenshotFiles)
+    val screenshotCardState = duplicateMediaFilesCardState(screenshotUiState, screenshotFiles)
 
     val trashFiles = (trashUiState as? DuplicateMediaUiState.Content)
         ?.groups
         ?.flatMap { it.files }
         .orEmpty()
-    val trashCardState = homeFeatureMediaCardState(trashUiState, trashFiles)
+    val trashCardState = duplicateMediaFilesCardState(trashUiState, trashFiles)
 
     val allVideoFiles = (allVideosUiState as? DuplicateMediaUiState.Content)
         ?.groups
         ?.flatMap { it.files }
         .orEmpty()
-    val allVideosCardState = homeFeatureMediaCardState(allVideosUiState, allVideoFiles)
+    val allVideosCardState = duplicateMediaFilesCardState(
+        uiState = allVideosUiState,
+        files = allVideoFiles,
+        emptyType = HomeFeatureEmptyType.Video,
+    )
 
     val duplicateVideoGroups =
         (duplicateVideoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val duplicateVideoCardState = homeFeatureCardState(duplicateVideoUiState, duplicateVideoGroups)
+    val duplicateVideoCardState = duplicateGroupCardState(
+        uiState = duplicateVideoUiState,
+        groups = duplicateVideoGroups,
+        emptyType = HomeFeatureEmptyType.Video,
+    )
 
     Column(
         modifier = Modifier
@@ -184,7 +194,7 @@ fun HomeScreen(
                     HomeFeatures(
                         modifier = Modifier.weight(1f),
                         title = stringResource(R.string.dup_photos),
-                        cardState = duplicateCardState,
+                        cardState = duplicatePhotoCardState,
                         onClick = {
                             permissionManager.runWithAllFilesAccess {
                                 navController.navigate(NavRoute.DuplicatePhotoScreenRoute.route)
@@ -253,55 +263,5 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.size(12.dp))
         }
-    }
-}
-
-private fun homeFeatureCardState(
-    uiState: DuplicateMediaUiState,
-    groups: List<DuplicateGroup>,
-): HomeFeatureCardState {
-    return when (uiState) {
-        is DuplicateMediaUiState.Loading,
-        is DuplicateMediaUiState.Idle,
-        -> HomeFeatureCardState.Loading
-
-        is DuplicateMediaUiState.Content -> {
-            val firstFile = groups.firstOrNull()?.files?.firstOrNull()
-            if (firstFile == null) {
-                HomeFeatureCardState.Empty
-            } else {
-                HomeFeatureCardState.Ready(
-                    thumbnailPath = firstFile.path,
-                    sizeLabel = groups.sumOf { it.totalSizeInBytes }.formatStorageSize(),
-                )
-            }
-        }
-
-        else -> HomeFeatureCardState.Empty
-    }
-}
-
-private fun homeFeatureMediaCardState(
-    uiState: DuplicateMediaUiState,
-    files: List<MediaFile>,
-): HomeFeatureCardState {
-    return when (uiState) {
-        is DuplicateMediaUiState.Loading,
-        is DuplicateMediaUiState.Idle,
-        -> HomeFeatureCardState.Loading
-
-        is DuplicateMediaUiState.Content -> {
-            val firstFile = files.firstOrNull()
-            if (firstFile == null) {
-                HomeFeatureCardState.Empty
-            } else {
-                HomeFeatureCardState.Ready(
-                    thumbnailPath = firstFile.path,
-                    sizeLabel = files.sumOf { it.sizeInBytes }.formatStorageSize(),
-                )
-            }
-        }
-
-        else -> HomeFeatureCardState.Empty
     }
 }

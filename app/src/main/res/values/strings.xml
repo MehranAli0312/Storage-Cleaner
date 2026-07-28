@@ -133,6 +133,8 @@
     <string name="home_section_photos_desc">Duplicates, similar shots &amp; screenshots</string>
     <string name="home_section_videos">Video Manager</string>
     <string name="home_section_videos_desc">Browse clips and remove duplicates</string>
+    <string name="home_section_duplicates">Remove Duplicates</string>
+    <string name="home_section_duplicates_desc">Find duplicate audios and files to free space</string>
     <string name="no_image_categories">No categorized photos found</string>
     <string name="category_photo_count">%1$d photos · %2$s</string>
     <string name="dup_photos_desc">Clean duplicate photos from your device</string>

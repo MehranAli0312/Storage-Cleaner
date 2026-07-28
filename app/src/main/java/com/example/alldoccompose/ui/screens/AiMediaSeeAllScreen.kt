@@ -42,6 +42,7 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.MediaGrid
 import com.example.alldoccompose.ui.common.MediaGridShimmer
+import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
@@ -118,39 +119,21 @@ fun AiMediaSeeAllScreen(
                     )
                 }
             },
-            menuItems = {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.clickable {
-                        if (allSelected) selectedPaths.removeAll(allItems.map { it.path }
-                            .toHashSet())
-                        else selectedPaths.addAll(allItems.map { it.path })
-                    },
-                ) {
-                    Text(
-                        text = stringResource(R.string.select_all),
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(end = 5.dp),
-                    )
-                    Checkbox(
-                        checked = allSelected,
-                        onCheckedChange = {
-                            if (allSelected) selectedPaths.removeAll(allItems.map { it.path }
-                                .toHashSet())
-                            else selectedPaths.addAll(allItems.map { it.path })
+            menuItems = if (allItems.isNotEmpty()) {
+                {
+                    SelectAllAction(
+                        allSelected = allSelected,
+                        onToggle = {
+                            if (allSelected) {
+                                selectedPaths.removeAll(allItems.map { it.path }.toHashSet())
+                            } else {
+                                selectedPaths.addAll(allItems.map { it.path })
+                            }
                         },
-                        checkmarkStroke = Stroke(5f),
-                        outlineStroke = Stroke(5f),
-                        modifier = Modifier
-                            .size(20.dp)
-                            .padding(start = 5.dp),
-                        colors = CheckboxDefaults.colors(
-                            checkmarkColor = Color.White,
-                            checkedColor = MaterialTheme.colorScheme.primary,
-                            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
-                        ),
                     )
                 }
+            } else {
+                null
             },
         )
 

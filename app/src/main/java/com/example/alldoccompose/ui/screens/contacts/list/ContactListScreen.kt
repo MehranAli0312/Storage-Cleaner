@@ -46,6 +46,7 @@ import com.example.alldoccompose.domain.contact.model.ContactRecord
 import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.contacts.components.ContactFeatureMessageState
@@ -113,36 +114,10 @@ fun ContactListScreen(
             },
             menuItems = if (contacts.isNotEmpty()) {
                 {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.clickable {
-                            viewModel.setSelectAll(!allSelected)
-                        },
-                    ) {
-                        Text(
-                            text = stringResource(
-                                if (allSelected) R.string.unselect_all else R.string.select_all,
-                            ),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                color = MaterialTheme.colorScheme.surface,
-                            ),
-                            modifier = Modifier.padding(end = 5.dp),
-                        )
-                        Checkbox(
-                            checked = allSelected,
-                            onCheckedChange = { viewModel.setSelectAll(!allSelected) },
-                            checkmarkStroke = Stroke(5f),
-                            outlineStroke = Stroke(5f),
-                            modifier = Modifier
-                                .size(20.dp)
-                                .padding(start = 5.dp),
-                            colors = CheckboxDefaults.colors(
-                                checkmarkColor = Color.White,
-                                checkedColor = MaterialTheme.colorScheme.primary,
-                                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
-                            ),
-                        )
-                    }
+                    SelectAllAction(
+                        allSelected = allSelected,
+                        onToggle = { viewModel.setSelectAll(!allSelected) },
+                    )
                 }
             } else {
                 null

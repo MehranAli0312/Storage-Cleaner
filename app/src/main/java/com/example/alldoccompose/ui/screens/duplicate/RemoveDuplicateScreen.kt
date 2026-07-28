@@ -1,9 +1,6 @@
 package com.example.alldoccompose.ui.screens.duplicate
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,35 +8,75 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
+import com.example.alldoccompose.permission.AppPermission
 import com.example.alldoccompose.permission.LocalAppPermissionManager
-import com.example.alldoccompose.ui.common.AddSpacer
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.models.DuplicateItem
-import com.example.alldoccompose.ui.models.duplicateItems
-
+import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.screens.components.HomeFeatures
+import com.example.alldoccompose.ui.screens.components.HomeFeatureEmptyType
+import com.example.alldoccompose.ui.screens.components.duplicateDocumentCardState
+import com.example.alldoccompose.ui.screens.components.duplicateGroupCardState
+import com.example.alldoccompose.ui.vm.DuplicateAudioViewModel
+import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
+import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
+import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
+import com.example.alldoccompose.util.states.DuplicateDocumentUiState
+import com.example.alldoccompose.util.states.DuplicateMediaUiState
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun RemoveDuplicateScreen(navController: NavHostController) {
+fun RemoveDuplicateScreen(
+    navController: NavHostController,
+    duplicatePhotoViewModel: DuplicatePhotoViewModel = koinViewModel(),
+    duplicateVideoViewModel: DuplicateVideoViewModel = koinViewModel(),
+    duplicateAudioViewModel: DuplicateAudioViewModel = koinViewModel(),
+    duplicateFileViewModel: DuplicateFileViewModel = koinViewModel(),
+) {
+    val context = LocalContext.current
     val permissionManager = LocalAppPermissionManager.current
+    val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
+    val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
+
+    val duplicatePhotoUiState by duplicatePhotoViewModel.uiState.collectAsStateWithLifecycle()
+    val duplicateVideoUiState by duplicateVideoViewModel.uiState.collectAsStateWithLifecycle()
+    val duplicateAudioUiState by duplicateAudioViewModel.uiState.collectAsStateWithLifecycle()
+    val duplicateFileUiState by duplicateFileViewModel.uiState.collectAsStateWithLifecycle()
+
+    LaunchedEffect(hasAllFilesAccess) {
+        if (hasAllFilesAccess) {
+            duplicatePhotoViewModel.loadGroups(context)
+            duplicateVideoViewModel.loadGroups(context)
+            duplicateAudioViewModel.loadDuplicates(context)
+            duplicateFileViewModel.loadDuplicates(context)
+        }
+    }
+
+    val duplicatePhotoGroups =
+        (duplicatePhotoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
+    val duplicateVideoGroups =
+        (duplicateVideoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
+    val duplicateAudioGroups =
+        (duplicateAudioUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
+    val duplicateFileGroups =
+        (duplicateFileUiState as? DuplicateDocumentUiState.Content)?.groups.orEmpty()
 
     Column(modifier = Modifier.fillMaxSize()) {
-
         AppBar(
             text = stringResource(R.string.tool_remove_duplicate),
             navItem = {
@@ -48,76 +85,86 @@ fun RemoveDuplicateScreen(navController: NavHostController) {
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.surface,
                     modifier = Modifier
-                        .size(32.dp)
                         .bounceClick { navController.popBackStack() },
                 )
             },
             menuItems = null,
         )
 
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
-            items(duplicateItems) { item ->
-                DuplicateItemRow(
-                    item = item,
+
+            Row(modifier = Modifier.fillMaxWidth()) {
+                HomeFeatures(
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.dup_photos),
+                    cardState = duplicateGroupCardState(
+                        uiState = duplicatePhotoUiState,
+                        groups = duplicatePhotoGroups,
+                        emptyType = HomeFeatureEmptyType.Photo,
+                    ),
                     onClick = {
-                        if (item.route.isNotEmpty()) {
-                            permissionManager.runWithRoute(item.route) {
-                                navController.navigate(item.route)
-                            }
+                        permissionManager.runWithAllFilesAccess {
+                            navController.navigate(NavRoute.DuplicatePhotoScreenRoute.route)
                         }
                     },
                 )
-                AddSpacer()
+                Spacer(modifier = Modifier.width(10.dp))
+                HomeFeatures(
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.dup_videos),
+                    cardState = duplicateGroupCardState(
+                        uiState = duplicateVideoUiState,
+                        groups = duplicateVideoGroups,
+                        emptyType = HomeFeatureEmptyType.Video,
+                    ),
+                    onClick = {
+                        permissionManager.runWithAllFilesAccess {
+                            navController.navigate(NavRoute.DuplicateVideoScreenRoute.route)
+                        }
+                    },
+                )
             }
+
+            Spacer(modifier = Modifier.size(10.dp))
+
+            Row(modifier = Modifier.fillMaxWidth()) {
+                HomeFeatures(
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.dup_audios),
+                    cardState = duplicateGroupCardState(
+                        uiState = duplicateAudioUiState,
+                        groups = duplicateAudioGroups,
+                        emptyType = HomeFeatureEmptyType.Audio,
+                        fallbackIconRes = R.drawable.audio_place,
+                    ),
+                    onClick = {
+                        permissionManager.runWithAllFilesAccess {
+                            navController.navigate(NavRoute.DuplicateAudioScreenRoute.route)
+                        }
+                    },
+                )
+                Spacer(modifier = Modifier.width(10.dp))
+                HomeFeatures(
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.dup_files),
+                    cardState = duplicateDocumentCardState(
+                        uiState = duplicateFileUiState,
+                        groups = duplicateFileGroups,
+                        iconRes = R.drawable.ic_files_sample,
+                    ),
+                    onClick = {
+                        permissionManager.runWithAllFilesAccess {
+                            navController.navigate(NavRoute.DuplicateFileScreenRoute.route)
+                        }
+                    },
+                )
+            }
+
         }
-    }
-}
-
-@Composable
-private fun DuplicateItemRow(
-    item: DuplicateItem,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .bounceClick(onClick = onClick)
-            .padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Image(
-            painter = painterResource(item.icon),
-            contentDescription = null
-        )
-
-        Spacer(Modifier.width(16.dp))
-
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(item.title),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 15.sp,
-                ),
-            )
-            Text(
-                text = stringResource(item.subtitle),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
-                    fontSize = 12.sp,
-                ),
-            )
-        }
-
-        Icon(
-            painter = painterResource(R.drawable.ic_arrow_forward),
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
-            modifier = Modifier.size(18.dp),
-        )
     }
 }

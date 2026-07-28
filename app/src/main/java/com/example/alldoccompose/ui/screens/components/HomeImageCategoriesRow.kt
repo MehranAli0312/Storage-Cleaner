@@ -83,9 +83,9 @@ fun HomeImageCategoriesRow(
                         contentAlignment = Alignment.Center,
                     ) {
                         Image(
-                            painter = painterResource(R.drawable.home_feature_empty),
+                            painter = painterResource(R.drawable.home_feature_empty_photos),
                             contentDescription = null,
-                            modifier = Modifier.size(56.dp),
+                            modifier = Modifier.size(96.dp),
                         )
                     }
                 } else {

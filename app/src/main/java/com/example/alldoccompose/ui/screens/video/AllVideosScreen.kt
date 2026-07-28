@@ -52,6 +52,7 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
@@ -85,6 +86,7 @@ fun AllVideosScreen(
     val totalSelectedBytes = videos
         .filter { it.path in selectedPaths }
         .sumOf { it.sizeInBytes }
+    val allSelected = videos.isNotEmpty() && videos.all { it.path in selectedPaths }
 
     val title = if (selectedCount > 0) {
         stringResource(R.string.n_selected, selectedCount)
@@ -108,7 +110,18 @@ fun AllVideosScreen(
                     modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },
-            menuItems = null,
+            menuItems = if (videos.isNotEmpty()) {
+                {
+                    SelectAllAction(
+                        allSelected = allSelected,
+                        onToggle = {
+                            if (allSelected) vm.clearSelection() else vm.selectAll()
+                        },
+                    )
+                }
+            } else {
+                null
+            },
         )
 
         when (val state = uiState) {

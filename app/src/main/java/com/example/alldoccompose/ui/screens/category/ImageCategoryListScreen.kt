@@ -38,6 +38,7 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.MediaGrid
+import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
@@ -98,35 +99,13 @@ fun ImageCategoryListScreen(
             },
             menuItems = if (allFiles.isNotEmpty()) {
                 {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        modifier = Modifier.clickable {
-                            if (allSelected) viewModel.clearSelection() else viewModel.selectAll(categoryId)
+                    SelectAllAction(
+                        allSelected = allSelected,
+                        onToggle = {
+                            if (allSelected) viewModel.clearSelection()
+                            else viewModel.selectAll(categoryId)
                         },
-                    ) {
-                        Text(
-                            text = stringResource(R.string.select_all),
-                            style = MaterialTheme.typography.bodySmall.copy(
-                                fontWeight = FontWeight.Medium,
-                                color = MaterialTheme.colorScheme.primary,
-                            ),
-                            modifier = Modifier.padding(end = 5.dp),
-                        )
-                        Checkbox(
-                            checked = allSelected,
-                            onCheckedChange = {
-                                if (allSelected) viewModel.clearSelection() else viewModel.selectAll(categoryId)
-                            },
-                            checkmarkStroke = Stroke(5f),
-                            outlineStroke = Stroke(5f),
-                            modifier = Modifier.size(20.dp),
-                            colors = CheckboxDefaults.colors(
-                                checkmarkColor = Color.White,
-                                checkedColor = MaterialTheme.colorScheme.primary,
-                                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
-                            ),
-                        )
-                    }
+                    )
                 }
             } else {
                 null

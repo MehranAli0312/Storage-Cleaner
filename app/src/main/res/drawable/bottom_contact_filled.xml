@@ -10,15 +10,15 @@
         android:scaleY="1.24">
         <path
             android:pathData="M15.3,10.2m-2.2,0a2.2,2.2 0,1 1,4.4 0a2.2,2.2 0,1 1,-4.4 0"
-            android:fillColor="#0075FD" />
+            android:fillColor="#059669" />
         <path
             android:pathData="M11.8,18.9C12,16.9 13.6,15.5 15.4,15.5H16.8C18.7,15.5 20.2,16.9 20.4,18.9"
-            android:fillColor="#0075FD" />
+            android:fillColor="#059669" />
         <path
             android:pathData="M9.6,11.1m-2.7,0a2.7,2.7 0,1 1,5.4 0a2.7,2.7 0,1 1,-5.4 0"
-            android:fillColor="#0075FD" />
+            android:fillColor="#059669" />
         <path
             android:pathData="M4.7,19.5C5,16.9 7,15.1 9.4,15.1H11.3C13.8,15.1 15.8,16.9 16,19.5"
-            android:fillColor="#0075FD" />
+            android:fillColor="#059669" />
     </group>
 </vector>

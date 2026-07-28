@@ -9,8 +9,9 @@ val White = Color(0xFFFFFFFF)
  * Brand seed colors — shared across light & dark.
  * Prefer MaterialTheme.colorScheme.primary / primaryContainer in UI.
  */
-val AppMainColor = Color(0xFF0075FD)
-val AppSecondaryColor = Color(0xFFAAD2FF)
+
+val AppMainColor = Color(0xFF059669)
+val AppSecondaryColor = Color(0xFF6EE7B7)
 
 // ── Light ────────────────────────────────────────────────────────────────────
 val Background = Color(0xFFFFFFFF)
@@ -23,9 +24,9 @@ val CardBorder = Color(0xFFEBEBEB)
 val CapabilitiesBackground = Color(0xFFF4F4F4)
 val Red = Color(0xFFFD434C)
 val GrayLightBG = Color(0xFFEDF0F6)
-val SoftAccentLight = Color(0xFFEAF3FF)
-val OnSoftAccentLight = Color(0xFF0D47A1)
-val OnSoftAccentMutedLight = Color(0xFF5A6F8A)
+val SoftAccentLight = Color(0xFFECFDF5)
+val OnSoftAccentLight = Color(0xFF065F46)
+val OnSoftAccentMutedLight = Color(0xFF54756A)
 val MediaPlaceholderLight = Color(0xFFDDDDDD)
 val CheckboxUncheckedLight = Color(0xFF9E9E9E)
 
@@ -39,15 +40,15 @@ val CapabilitiesBackgroundDark = Color(0xFF1F222A)
 val InactiveInputDark = Color(0xFFB0B3B8)
 val MessageBackgroundDark = Color(0xFF2A2E36)
 val GrayDarkBG = Color(0xFF1A1D24)
-/** Soft blue panel — clearly lifted from dark background. */
-val SoftAccentDark = Color(0xFF1E4A80)
-val OnSoftAccentDark = Color(0xFFE8F1FF)
-val OnSoftAccentMutedDark = Color(0xFFAAD2FF)
+/** Soft green panel — clearly lifted from dark background. */
+val SoftAccentDark = Color(0xFF064E3B)
+val OnSoftAccentDark = Color(0xFFD1FAE5)
+val OnSoftAccentMutedDark = Color(0xFF6EE7B7)
 val MediaPlaceholderDark = Color(0xFF3A3F4A)
 val CheckboxUncheckedDark = Color(0xFFD0D4DB)
-/** Dark-mode filled primary container (tinted from brand blue). */
-val PrimaryContainerDark = Color(0xFF003A7A)
-val OnPrimaryContainerDark = Color(0xFFAAD2FF)
+/** Dark-mode filled primary container (tinted from brand green). */
+val PrimaryContainerDark = Color(0xFF064E3B)
+val OnPrimaryContainerDark = Color(0xFF6EE7B7)
 
 // Legacy aliases (splash gradients removed from screens; kept for any residual refs)
 val SplashGradientTop = SoftAccentLight

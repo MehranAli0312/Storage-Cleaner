@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Brand (matches ui.theme.AppMainColor / AppSecondaryColor) -->
-    <color name="app_main">#FF0075FD</color>
-    <color name="app_secondary">#FFAAD2FF</color>
-    <color name="app_main_dark">#FF0056C7</color>
+    <color name="app_main">#FF059669</color>
+    <color name="app_secondary">#FF6EE7B7</color>
+    <color name="app_main_dark">#FF047857</color>
 
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>

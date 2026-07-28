@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 
 class ThemeViewModel(private val themeUseCase: ThemeUseCase) : ViewModel() {
 
-    var isDarkTheme by mutableStateOf(false)
+    var isDarkTheme by mutableStateOf(true)
         private set
 
     private var isLoaded = false
