@@ -35,7 +35,7 @@ fun WidgetCard(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.background,
+                containerColor = MaterialTheme.colorScheme.secondaryContainer,
             ),
             elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
         ) {
@@ -58,6 +58,7 @@ fun WidgetCard(
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
+                                color = MaterialTheme.colorScheme.surface,
                             ),
                         )
                         Spacer(Modifier.height(4.dp))

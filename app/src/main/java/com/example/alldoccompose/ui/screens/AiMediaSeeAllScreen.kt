@@ -1,5 +1,7 @@
 package com.example.alldoccompose.ui.screens
 
+import com.example.alldoccompose.ui.theme.AppTheme
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -42,7 +44,7 @@ import com.example.alldoccompose.ui.common.MediaGrid
 import com.example.alldoccompose.ui.common.MediaGridShimmer
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.util.formatStorageSize
@@ -145,7 +147,7 @@ fun AiMediaSeeAllScreen(
                         colors = CheckboxDefaults.colors(
                             checkmarkColor = Color.White,
                             checkedColor = MaterialTheme.colorScheme.primary,
-                            uncheckedColor = MaterialTheme.colorScheme.outline,
+                            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                         ),
                     )
                 }
@@ -201,7 +203,11 @@ fun AiMediaSeeAllScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(NavRoute.AiCleanerScreenRoute.route)
+                    navController.navigateToDeletionSuccess(
+                    deletedCount = result.deletedCount,
+                    freedBytes = result.freedBytes,
+                    callerRoute = NavRoute.AiCleanerScreenRoute.route,
+                )
                 }
             }
         },

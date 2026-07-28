@@ -11,7 +11,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.alldoccompose"
+        applicationId = "com.example.cleaner"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

@@ -53,13 +53,13 @@ import com.example.alldoccompose.domain.models.DuplicateGroup
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.KeepOptionCard
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.DuplicateMediaUiState
 import java.io.File
-
-private val KeepBestCardColor = Color(0xFFEAF3FF)
 
 @Composable
 internal fun PhotoGroupScreenContent(
@@ -171,7 +171,7 @@ internal fun PhotoGroupScreenContent(
             ) {
                 Text(
                     text = stringResource(
-                        R.string.remove_button,
+                        R.string.delete_button,
                         totalSelectedBytes.formatStorageSize(),
                     ),
                     style = MaterialTheme.typography.titleMedium.copy(
@@ -210,7 +210,8 @@ private fun DuplicateContent(
     ) {
         if (showKeepBestShots) {
             item(key = "keep_best_shots") {
-                KeepBestShotsCard(
+                KeepOptionCard(
+                    title = stringResource(R.string.keep_best_shots),
                     checked = keepBestShots,
                     onCheckedChange = onKeepBestShotsChange,
                 )
@@ -229,35 +230,6 @@ private fun DuplicateContent(
                 onToggle = onToggle,
             )
         }
-    }
-}
-
-@Composable
-private fun KeepBestShotsCard(
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(KeepBestCardColor)
-            .bounceClick { onCheckedChange(!checked) }
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.keep_best_shots),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-            ),
-            modifier = Modifier.weight(1f),
-        )
-        DuplicateCheckbox(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-        )
     }
 }
 
@@ -317,7 +289,7 @@ private fun DuplicateMediaListItem(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFE0E0E0)),
+                    .background(AppTheme.extendedColors.mediaPlaceholder),
             ) {
                 AsyncImage(
                     model = ImageRequest.Builder(LocalContext.current)
@@ -378,7 +350,7 @@ private fun DuplicateCheckbox(
         colors = CheckboxDefaults.colors(
             checkmarkColor = Color.White,
             checkedColor = MaterialTheme.colorScheme.primary,
-            uncheckedColor = MaterialTheme.colorScheme.outline,
+            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
         ),
     )
 }

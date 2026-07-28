@@ -17,8 +17,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -30,15 +28,12 @@ import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.models.successItems
 import com.example.alldoccompose.ui.screens.components.CleanerCard
-import com.example.alldoccompose.ui.theme.AppTheme
 
 @Composable
 fun MoreFeatureSuccessScreen(
     navController: NavHostController,
     callerRoute: String,
 ) {
-    val splashColors = AppTheme.extendedColors
-
     val filteredSuccessItems = remember(callerRoute) {
         successItems.filter { it.route != callerRoute }
     }
@@ -46,25 +41,17 @@ fun MoreFeatureSuccessScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        splashColors.splashGradientTop,
-                        splashColors.splashGradientBottom,
-                    ),
-                ),
-            )
+            .background(MaterialTheme.colorScheme.background)
             .navigationBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         AppBar(
             text = "",
-            mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_back),
+                    painter = painterResource(R.drawable.ic_close),
                     contentDescription = stringResource(R.string.back),
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.bounceClick {
                         navController.popBackStack(
                             route = NavRoute.HomeScreenRoute.route,

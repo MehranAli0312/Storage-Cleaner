@@ -1,5 +1,7 @@
 package com.example.alldoccompose.ui.screens.duplicate
 
+import com.example.alldoccompose.ui.theme.AppTheme
+
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -43,7 +45,7 @@ import com.example.alldoccompose.ui.common.MediaGrid
 import com.example.alldoccompose.ui.common.MediaGridShimmer
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.PhotoGroupViewModel
 import com.example.alldoccompose.util.formatStorageSize
@@ -123,7 +125,7 @@ fun PhotoFlatListScreen(
                             colors = CheckboxDefaults.colors(
                                 checkmarkColor = Color.White,
                                 checkedColor = MaterialTheme.colorScheme.primary,
-                                uncheckedColor = MaterialTheme.colorScheme.outline,
+                                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                             ),
                         )
                     }
@@ -178,7 +180,7 @@ fun PhotoFlatListScreen(
             ) {
                 Text(
                     text = stringResource(
-                        R.string.remove_button,
+                        R.string.delete_button,
                         totalSelectedBytes.formatStorageSize(),
                     ),
                     style = MaterialTheme.typography.titleMedium.copy(
@@ -197,7 +199,11 @@ fun PhotoFlatListScreen(
             showDeleteDialog = false
             viewModel.deleteSelected { result ->
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(NavRoute.RemoveDuplicateScreenRoute.route)
+                    navController.navigateToDeletionSuccess(
+                    deletedCount = result.deletedCount,
+                    freedBytes = result.freedBytes,
+                    callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,
+                )
                 }
             }
         },

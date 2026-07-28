@@ -12,7 +12,10 @@ fun CardBlock(modifier: Modifier, contentBlock: (@Composable () -> Unit)) {
     Card(
         modifier = modifier,
         shape = MaterialTheme.shapes.small,
-        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.onSecondary),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        ),
         elevation = CardDefaults.cardElevation(1.dp)
     ) {
         contentBlock()

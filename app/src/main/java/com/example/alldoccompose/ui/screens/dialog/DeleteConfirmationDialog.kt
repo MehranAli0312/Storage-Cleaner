@@ -23,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -32,7 +31,7 @@ import androidx.compose.ui.window.Dialog
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.theme.AppMainColor
+import com.example.alldoccompose.ui.theme.brandGradientBackground
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -61,7 +60,7 @@ fun DeleteConfirmationDialog(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(horizontal = 24.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -77,7 +76,7 @@ fun DeleteConfirmationDialog(
                 text = stringResource(R.string.delete_dialog_title),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
-                    color = Color.Black,
+                    color = MaterialTheme.colorScheme.surface,
                 ),
                 textAlign = TextAlign.Center,
             )
@@ -87,7 +86,7 @@ fun DeleteConfirmationDialog(
             Text(
                 text = stringResource(R.string.delete_dialog_message),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    color = Color.Black.copy(alpha = 0.75f),
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.75f),
                 ),
                 textAlign = TextAlign.Center,
             )
@@ -104,7 +103,7 @@ fun DeleteConfirmationDialog(
                 Text(
                     text = stringResource(R.string.cancel),
                     style = MaterialTheme.typography.labelLarge.copy(
-                        color = Color.Black.copy(alpha = 0.7f),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.7f),
                         fontWeight = FontWeight.Medium,
                     ),
                     textAlign = TextAlign.Center,
@@ -120,8 +119,14 @@ fun DeleteConfirmationDialog(
                     modifier = Modifier
                         .weight(1f)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(
-                            if (isDeleteEnabled) AppMainColor else AppMainColor.copy(alpha = 0.8f),
+                        .then(
+                            if (isDeleteEnabled) {
+                                Modifier.brandGradientBackground(RoundedCornerShape(10.dp))
+                            } else {
+                                Modifier.background(
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+                                )
+                            },
                         )
                         .alpha(if (isDeleteEnabled) 1f else 0.7f)
                         .then(
@@ -144,7 +149,7 @@ fun DeleteConfirmationDialog(
                             )
                         },
                         style = MaterialTheme.typography.labelLarge.copy(
-                            color = Color.White,
+                            color = MaterialTheme.colorScheme.onPrimary,
                             fontWeight = FontWeight.SemiBold,
                         ),
                     )

@@ -8,7 +8,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
 
-
 val appFontFamily = FontFamily(
     fonts = listOf(
         Font(R.font.poppins, FontWeight.Normal),
@@ -19,118 +18,43 @@ val appFontFamily = FontFamily(
     )
 )
 
-val Typography = Typography(
-    headlineLarge = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Black,
-        fontSize = 32.sp,
-        color = TextColor
-    ),
-    headlineMedium = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.ExtraBold,
-        fontSize = 28.sp,
-        color = TextColor
-    ),
-    headlineSmall = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 24.sp,
-        color = TextColor
-    ),
-    titleLarge = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 22.sp,
-        color = TextColor
-    ),
-    titleMedium = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 16.sp,
-        color = TextColor
-    ),
-    titleSmall = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        color = TextColor
-    ),
-    labelLarge = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
-        color = TextColor
-    ),
-    labelMedium = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-        color = TextColor
-    ),
-    labelSmall = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Light,
-        fontSize = 11.sp,
-        color = TextColor
-    )
+private fun appTextStyle(
+    weight: FontWeight,
+    size: androidx.compose.ui.unit.TextUnit,
+    color: androidx.compose.ui.graphics.Color,
+) = TextStyle(
+    fontFamily = appFontFamily,
+    fontWeight = weight,
+    fontSize = size,
+    color = color,
 )
 
+val Typography = Typography(
+    headlineLarge = appTextStyle(FontWeight.Black, 32.sp, TextColor),
+    headlineMedium = appTextStyle(FontWeight.ExtraBold, 28.sp, TextColor),
+    headlineSmall = appTextStyle(FontWeight.Bold, 24.sp, TextColor),
+    titleLarge = appTextStyle(FontWeight.Bold, 22.sp, TextColor),
+    titleMedium = appTextStyle(FontWeight.Bold, 16.sp, TextColor),
+    titleSmall = appTextStyle(FontWeight.SemiBold, 14.sp, TextColor),
+    bodyLarge = appTextStyle(FontWeight.Normal, 16.sp, TextColor),
+    bodyMedium = appTextStyle(FontWeight.Normal, 14.sp, TextColor),
+    bodySmall = appTextStyle(FontWeight.Normal, 12.sp, TextColor),
+    labelLarge = appTextStyle(FontWeight.Medium, 14.sp, TextColor),
+    labelMedium = appTextStyle(FontWeight.Normal, 12.sp, TextColor),
+    labelSmall = appTextStyle(FontWeight.Light, 11.sp, TextColor),
+)
 
 val TypographyDark = Typography(
-    headlineLarge = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Black,
-        fontSize = 32.sp,
-        color = TextColorDark
-    ),
-    headlineMedium = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.ExtraBold,
-        fontSize = 28.sp,
-        color = TextColorDark
-    ),
-    headlineSmall = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 24.sp,
-        color = TextColorDark
-    ),
-    titleLarge = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 22.sp,
-        color = TextColorDark
-    ),
-    titleMedium = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Bold,
-        fontSize = 20.sp,
-        color = TextColorDark
-    ),
-    titleSmall = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        color = TextColorDark
-    ),
-    labelLarge = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.sp,
-        color = TextColorDark
-    ),
-    labelMedium = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Normal,
-        fontSize = 12.sp,
-        color = TextColorDark
-    ),
-    labelSmall = TextStyle(
-        fontFamily = appFontFamily,
-        fontWeight = FontWeight.Light,
-        fontSize = 11.sp,
-        color = TextColorDark
-    )
-
+    headlineLarge = appTextStyle(FontWeight.Black, 32.sp, TextColorDark),
+    headlineMedium = appTextStyle(FontWeight.ExtraBold, 28.sp, TextColorDark),
+    headlineSmall = appTextStyle(FontWeight.Bold, 24.sp, TextColorDark),
+    titleLarge = appTextStyle(FontWeight.Bold, 22.sp, TextColorDark),
+    titleMedium = appTextStyle(FontWeight.Bold, 16.sp, TextColorDark),
+    titleSmall = appTextStyle(FontWeight.SemiBold, 14.sp, TextColorDark),
+    bodyLarge = appTextStyle(FontWeight.Normal, 16.sp, TextColorDark),
+    bodyMedium = appTextStyle(FontWeight.Normal, 14.sp, TextColorDark),
+    bodySmall = appTextStyle(FontWeight.Normal, 12.sp, TextColorDark),
+    labelLarge = appTextStyle(FontWeight.Medium, 14.sp, TextColorDark),
+    labelMedium = appTextStyle(FontWeight.Normal, 12.sp, TextColorDark),
+    labelSmall = appTextStyle(FontWeight.Light, 11.sp, TextColorDark),
 )

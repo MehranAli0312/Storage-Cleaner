@@ -17,18 +17,8 @@ import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.BatteryManagerScreen
 import com.example.alldoccompose.ui.screens.CleanerProcessingScreen
 import com.example.alldoccompose.ui.screens.CleanerSuccessScreen
-import com.example.alldoccompose.ui.screens.contacts.backup.ContactBackupDetailScreen
-import com.example.alldoccompose.ui.screens.contacts.backup.ContactBackupsScreen
-import com.example.alldoccompose.ui.screens.contacts.ContactsScreen
-import com.example.alldoccompose.ui.screens.contacts.duplicate.DuplicateContactEmailsScreen
-import com.example.alldoccompose.ui.screens.contacts.duplicate.DuplicateContactNamesScreen
-import com.example.alldoccompose.ui.screens.contacts.duplicate.DuplicateContactNumbersScreen
-import com.example.alldoccompose.ui.screens.contacts.list.AllContactsScreen
-import com.example.alldoccompose.ui.screens.contacts.list.ContactsWithoutNameScreen
-import com.example.alldoccompose.ui.screens.contacts.list.IncompleteContactNamesScreen
-import com.example.alldoccompose.ui.screens.contacts.list.IncompleteContactNumbersScreen
+import com.example.alldoccompose.ui.screens.DeletionSuccessScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
-import com.example.alldoccompose.ui.screens.category.ImageCategoryListScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedGoScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedTestScreen
@@ -37,20 +27,31 @@ import com.example.alldoccompose.ui.screens.LocalizeScreen
 import com.example.alldoccompose.ui.screens.MoreFeatureSuccessScreen
 import com.example.alldoccompose.ui.screens.ProScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
-import com.example.alldoccompose.ui.screens.tools.ToolsScreen
-import com.example.alldoccompose.ui.screens.video.AllVideosScreen
 import com.example.alldoccompose.ui.screens.WAAudioSeeAllScreen
 import com.example.alldoccompose.ui.screens.WACleanerScreen
 import com.example.alldoccompose.ui.screens.WADocSeeAllScreen
 import com.example.alldoccompose.ui.screens.WASeeAllScreen
+import com.example.alldoccompose.ui.screens.category.ImageCategoryListScreen
+import com.example.alldoccompose.ui.screens.contacts.ContactsScreen
+import com.example.alldoccompose.ui.screens.contacts.backup.ContactBackupDetailScreen
+import com.example.alldoccompose.ui.screens.contacts.backup.ContactBackupsScreen
+import com.example.alldoccompose.ui.screens.contacts.duplicate.DuplicateContactEmailsScreen
+import com.example.alldoccompose.ui.screens.contacts.duplicate.DuplicateContactNamesScreen
+import com.example.alldoccompose.ui.screens.contacts.duplicate.DuplicateContactNumbersScreen
+import com.example.alldoccompose.ui.screens.contacts.list.AllContactsScreen
+import com.example.alldoccompose.ui.screens.contacts.list.ContactsWithoutNameScreen
+import com.example.alldoccompose.ui.screens.contacts.list.IncompleteContactNamesScreen
+import com.example.alldoccompose.ui.screens.contacts.list.IncompleteContactNumbersScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicateAudioScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicateFileScreen
 import com.example.alldoccompose.ui.screens.duplicate.DuplicatePhotoScreen
+import com.example.alldoccompose.ui.screens.duplicate.DuplicateVideoScreen
+import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
 import com.example.alldoccompose.ui.screens.duplicate.ScreenshotPhotosScreen
 import com.example.alldoccompose.ui.screens.duplicate.SimilarPhotoScreen
 import com.example.alldoccompose.ui.screens.duplicate.TrashPhotosScreen
-import com.example.alldoccompose.ui.screens.duplicate.DuplicateVideoScreen
-import com.example.alldoccompose.ui.screens.duplicate.RemoveDuplicateScreen
+import com.example.alldoccompose.ui.screens.tools.ToolsScreen
+import com.example.alldoccompose.ui.screens.video.AllVideosScreen
 import com.example.alldoccompose.ui.screens.video.VideoPlayerScreen
 import com.example.alldoccompose.util.WhatsAppMediaType
 
@@ -108,6 +109,7 @@ fun DashboardNavGraph(
         addPhotoCompressGraph(navController, this)
 
         addMoreFeatureSuccessScreen(navController, this)
+        addDeletionSuccessScreen(navController, this)
         addVideoPlayerScreen(navController, this)
 
     }
@@ -528,6 +530,33 @@ private fun addMoreFeatureSuccessScreen(
     ) { backStackEntry ->
         val callerRoute = backStackEntry.arguments?.getString("callerRoute") ?: ""
         MoreFeatureSuccessScreen(navController = navController, callerRoute = callerRoute)
+    }
+}
+
+private fun addDeletionSuccessScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.DeletionSuccessScreenRoute.route,
+        arguments = listOf(
+            navArgument("deletedCount") { type = NavType.IntType },
+            navArgument("freedBytes") { type = NavType.LongType },
+            navArgument("callerRoute") { type = NavType.StringType },
+        ),
+    ) { backStackEntry ->
+        val deletedCount = backStackEntry.arguments?.getInt("deletedCount") ?: 0
+        val freedBytes = backStackEntry.arguments?.getLong("freedBytes") ?: 0L
+        val callerRoute = java.net.URLDecoder.decode(
+            backStackEntry.arguments?.getString("callerRoute").orEmpty(),
+            "UTF-8",
+        )
+        DeletionSuccessScreen(
+            navController = navController,
+            deletedCount = deletedCount,
+            freedBytes = freedBytes,
+            callerRoute = callerRoute,
+        )
     }
 }
 

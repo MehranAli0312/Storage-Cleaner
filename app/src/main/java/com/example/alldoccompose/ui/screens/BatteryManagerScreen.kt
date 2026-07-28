@@ -1,5 +1,7 @@
 package com.example.alldoccompose.ui.screens
 
+import com.example.alldoccompose.ui.theme.AppTheme
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -213,7 +215,7 @@ private fun BatteryOptimizeSelectableRow(
             colors = CheckboxDefaults.colors(
                 checkmarkColor = Color.White,
                 checkedColor = MaterialTheme.colorScheme.primary,
-                uncheckedColor = MaterialTheme.colorScheme.outline,
+                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
             ),
         )
     }

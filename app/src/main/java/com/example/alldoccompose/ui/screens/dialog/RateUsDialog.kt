@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -79,7 +78,10 @@ fun RateUsDialog(
 
                 Text(
                     text = stringResource(R.string.rate_us_description),
-                    style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        color = MaterialTheme.colorScheme.surface,
+                    ),
+                    textAlign = TextAlign.Center,
                 )
 
                 Row(
@@ -119,7 +121,9 @@ fun RateUsDialog(
                 }, contentBlock = {
                     Text(
                         text = stringResource(R.string.please_rate),
-                        style = MaterialTheme.typography.titleMedium.copy(color = Color.White),
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            color = MaterialTheme.colorScheme.onPrimary,
+                        ),
                         textAlign = TextAlign.Center
                     )
                 })

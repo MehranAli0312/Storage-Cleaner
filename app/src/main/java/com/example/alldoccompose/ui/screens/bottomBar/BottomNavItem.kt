@@ -19,15 +19,15 @@ sealed class BottomNavItem(
 
     data object CompressItem : BottomNavItem(
         title = R.string.compress,
-        icon = R.drawable.media_compressor,
-        iconFilled = R.drawable.media_compressor,
+        icon = R.drawable.bottom_compress,
+        iconFilled = R.drawable.bottom_compress_filled,
         route = NavRoute.CompressGraphRoute.route
     )
 
     data object ContactItem : BottomNavItem(
         title = R.string.contacts,
-        icon = R.drawable.ic_contact,
-        iconFilled = R.drawable.ic_contact,
+        icon = R.drawable.bottom_contact,
+        iconFilled = R.drawable.bottom_contact_filled,
         route = NavRoute.ContactsScreenRoute.route
     )
 

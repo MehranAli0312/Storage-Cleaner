@@ -4,6 +4,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,11 +18,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.example.alldoccompose.ui.theme.AppMainColor
+import com.example.alldoccompose.ui.theme.brandGradientBackground
 import com.valentinilk.shimmer.LocalShimmerTheme
 import com.valentinilk.shimmer.defaultShimmerTheme
 import com.valentinilk.shimmer.shimmer
@@ -55,10 +57,11 @@ fun AnimatedButton(
         shimmerWidth = 150.dp,
     )
 
+    val shape = RoundedCornerShape(cornerRadius)
+
     CompositionLocalProvider(
         LocalShimmerTheme provides creditCardTheme
     ) {
-
         Card(
             modifier = Modifier
                 .fillMaxWidth()
@@ -73,20 +76,25 @@ fun AnimatedButton(
                     },
                 ),
             elevation = CardDefaults.cardElevation(5.dp),
-            colors = CardDefaults.cardColors(AppMainColor),
-            shape = RoundedCornerShape(cornerRadius),
+            colors = CardDefaults.cardColors(containerColor = Color.Transparent),
+            shape = shape,
         ) {
-            Row(
-                Modifier
+            Box(
+                modifier = Modifier
                     .fillMaxSize()
-                    .shimmer(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+                    .clip(shape)
+                    .brandGradientBackground(shape),
             ) {
-                contentBlock()
+                Row(
+                    Modifier
+                        .fillMaxSize()
+                        .shimmer(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    contentBlock()
+                }
             }
         }
     }
-
-
 }

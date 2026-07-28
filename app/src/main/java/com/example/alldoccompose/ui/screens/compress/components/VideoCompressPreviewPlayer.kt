@@ -10,7 +10,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.MediaItem
@@ -20,6 +19,7 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.dp
+import com.example.alldoccompose.ui.theme.AppTheme
 import java.io.File
 
 @OptIn(UnstableApi::class)
@@ -59,6 +59,6 @@ fun VideoCompressPreviewPlayer(
         },
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFFE0E0E0)),
+            .background(AppTheme.extendedColors.mediaPlaceholder),
     )
 }

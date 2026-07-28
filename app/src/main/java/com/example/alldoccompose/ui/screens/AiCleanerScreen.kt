@@ -59,6 +59,7 @@ import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.LargeFilesLoadingState
@@ -240,7 +241,7 @@ private fun AiStorageIndicatorCard(
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFEBF4FF)),
+        colors = CardDefaults.cardColors(containerColor = AppTheme.extendedColors.softAccent),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Row(
@@ -253,11 +254,13 @@ private fun AiStorageIndicatorCard(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(100.dp),
             ) {
+                val trackColor = MaterialTheme.colorScheme.primaryContainer
+                val progressColor = MaterialTheme.colorScheme.primary
                 androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
                     val strokeWidth = 10.dp.toPx()
                     val sweepAngle = 270f * (visualPercent / 100f)
                     drawArc(
-                        color = Color(0xFFCCDEFF),
+                        color = trackColor,
                         startAngle = 135f,
                         sweepAngle = 270f,
                         useCenter = false,
@@ -265,7 +268,7 @@ private fun AiStorageIndicatorCard(
                     )
                     if (sweepAngle > 0f) {
                         drawArc(
-                            color = Color(0xFF0075FD),
+                            color = progressColor,
                             startAngle = 135f,
                             sweepAngle = sweepAngle,
                             useCenter = false,
@@ -277,7 +280,7 @@ private fun AiStorageIndicatorCard(
                     text = percentLabel,
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF0075FD),
+                        color = MaterialTheme.colorScheme.primary,
                         fontSize = if (usedPercent < 1f && hasData) 14.sp else 20.sp,
                     ),
                 )
@@ -288,23 +291,35 @@ private fun AiStorageIndicatorCard(
             Column {
                 Text(
                     text = stringResource(R.string.memory_used),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Normal,
+                        color = AppTheme.extendedColors.onSoftAccentMuted,
+                    ),
                 )
                 Text(
                     text = usedBytes.formatStorageSize(),
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Medium,
+                        color = AppTheme.extendedColors.onSoftAccent,
+                    ),
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.remaining_memory),
-                    style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Normal),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        fontWeight = FontWeight.Normal,
+                        color = AppTheme.extendedColors.onSoftAccentMuted,
+                    ),
                 )
                 Text(
                     text = stringResource(
                         R.string.of_storage,
                         totalDeviceBytes.formatStorageSize()
                     ),
-                    style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Medium),
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontWeight = FontWeight.Medium,
+                        color = AppTheme.extendedColors.onSoftAccent,
+                    ),
                 )
             }
         }
@@ -378,7 +393,7 @@ private fun AiImageThumbnailRow(items: List<MediaFile>) {
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFEEEEEE), RoundedCornerShape(10.dp)),
+                    .background(AppTheme.extendedColors.mediaPlaceholder, RoundedCornerShape(10.dp)),
                 error = painterResource(R.drawable.ic_files),
             )
         }
@@ -431,7 +446,7 @@ private fun AiApkThumbnailRow(items: List<AppInfo>) {
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFF0F4FF), RoundedCornerShape(10.dp)),
+                    .background(AppTheme.extendedColors.softAccent, RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 if (imageBitmap != null) {
@@ -486,7 +501,7 @@ private fun AiLargeFileThumbnail(
                     .build(),
                 contentDescription = file.name,
                 contentScale = ContentScale.Crop,
-                modifier = modifier.background(Color(0xFFEEEEEE), shape),
+                modifier = modifier.background(AppTheme.extendedColors.mediaPlaceholder, shape),
                 error = painterResource(R.drawable.ic_files),
             )
         }
@@ -515,7 +530,7 @@ private fun AiLargeFileThumbnail(
 
         else -> {
             Box(
-                modifier = modifier.background(Color(0xFFF5F7FF), shape),
+                modifier = modifier.background(AppTheme.extendedColors.softAccent, shape),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
@@ -541,7 +556,7 @@ private fun AiShimmerThumbnailRow() {
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFDDDDDD)),
+                    .background(AppTheme.extendedColors.mediaPlaceholder),
             )
         }
     }

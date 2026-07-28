@@ -60,8 +60,9 @@ import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
 import com.example.alldoccompose.util.WhatsAppMediaType
 import com.example.alldoccompose.util.formatStorageSize
@@ -188,7 +189,7 @@ fun WASeeAllScreen(
                         colors = CheckboxDefaults.colors(
                             checkmarkColor = Color.White,
                             checkedColor = MaterialTheme.colorScheme.primary,
-                            uncheckedColor = MaterialTheme.colorScheme.outline,
+                            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                         ),
                     )
                 }
@@ -285,7 +286,11 @@ fun WASeeAllScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(NavRoute.WACleanerScreenRoute.route)
+                    navController.navigateToDeletionSuccess(
+                    deletedCount = result.deletedCount,
+                    freedBytes = result.freedBytes,
+                    callerRoute = NavRoute.WACleanerScreenRoute.route,
+                )
                 }
             }
         },
@@ -336,7 +341,7 @@ private fun MediaGridItem(
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(thumbShape)
-                .background(Color(0xFFE0E0E0)),
+                .background(AppTheme.extendedColors.mediaPlaceholder),
         ) {
             when (mediaType) {
                 WhatsAppMediaType.IMAGE -> {
@@ -400,7 +405,7 @@ private fun MediaGridItem(
                 colors = CheckboxDefaults.colors(
                     checkmarkColor = Color.White,
                     checkedColor = MaterialTheme.colorScheme.primary,
-                    uncheckedColor = MaterialTheme.colorScheme.outline,
+                    uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                 ),
             )
         }
@@ -425,7 +430,7 @@ private fun GridShimmer(modifier: Modifier = Modifier) {
                     .fillMaxWidth()
                     .aspectRatio(1f)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFFDDDDDD)),
+                    .background(AppTheme.extendedColors.mediaPlaceholder),
             )
         }
     }

@@ -1,7 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <plurals name="deletion_success_deleted_items">
+        <item quantity="one">Deleted %1$d item</item>
+        <item quantity="other">Deleted %1$d items</item>
+    </plurals>
     <plurals name="contact_backup_count_header">
-        <item quantity="one">%d Backup</item>
-        <item quantity="other">%d Backups</item>
+        <item quantity="one">%1$d backup</item>
+        <item quantity="other">%1$d backups</item>
     </plurals>
 </resources>

@@ -1,5 +1,7 @@
 package com.example.alldoccompose.ui.screens.category
 
+import com.example.alldoccompose.ui.theme.AppTheme
+
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
@@ -37,6 +39,8 @@ import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.MediaGrid
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.ImageCategoryViewModel
 import com.example.alldoccompose.util.formatStorageSize
@@ -119,7 +123,7 @@ fun ImageCategoryListScreen(
                             colors = CheckboxDefaults.colors(
                                 checkmarkColor = Color.White,
                                 checkedColor = MaterialTheme.colorScheme.primary,
-                                uncheckedColor = MaterialTheme.colorScheme.outline,
+                                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                             ),
                         )
                     }
@@ -164,7 +168,7 @@ fun ImageCategoryListScreen(
             ) {
                 Text(
                     text = stringResource(
-                        R.string.remove_button,
+                        R.string.delete_button,
                         totalSelectedBytes.formatStorageSize(),
                     ),
                     style = MaterialTheme.typography.titleMedium.copy(
@@ -181,7 +185,15 @@ fun ImageCategoryListScreen(
         onDismiss = { showDeleteDialog = false },
         onConfirm = {
             showDeleteDialog = false
-            viewModel.deleteSelected { }
+            viewModel.deleteSelected { result ->
+                if (result.deletedCount > 0) {
+                    navController.navigateToDeletionSuccess(
+                        deletedCount = result.deletedCount,
+                        freedBytes = result.freedBytes,
+                        callerRoute = NavRoute.HomeScreenRoute.route,
+                    )
+                }
+            }
         },
     )
 }

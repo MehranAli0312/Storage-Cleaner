@@ -29,6 +29,7 @@ private object Routes {
     const val VIDEO_COMPRESS_PREVIEW_SCREEN = "VIDEO_COMPRESS_PREVIEW_SCREEN"
     const val VIDEO_COMPRESS_SUCCESS_SCREEN = "VIDEO_COMPRESS_SUCCESS_SCREEN"
     const val MORE_FEATURE_SUCCESS_SCREEN = "MORE_FEATURE_SUCCESS_SCREEN/{callerRoute}"
+    const val DELETION_SUCCESS_SCREEN = "DELETION_SUCCESS_SCREEN/{deletedCount}/{freedBytes}/{callerRoute}"
 
     const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
@@ -94,6 +95,11 @@ sealed class NavRoute(val route: String) {
     data object VideoCompressSuccessScreenRoute : NavRoute(Routes.VIDEO_COMPRESS_SUCCESS_SCREEN)
     data object MoreFeatureSuccessScreenRoute : NavRoute(Routes.MORE_FEATURE_SUCCESS_SCREEN) {
         fun createRoute(callerRoute: String) = "MORE_FEATURE_SUCCESS_SCREEN/$callerRoute"
+    }
+
+    data object DeletionSuccessScreenRoute : NavRoute(Routes.DELETION_SUCCESS_SCREEN) {
+        fun createRoute(deletedCount: Int, freedBytes: Long, callerRoute: String) =
+            "DELETION_SUCCESS_SCREEN/$deletedCount/$freedBytes/$callerRoute"
     }
 
 

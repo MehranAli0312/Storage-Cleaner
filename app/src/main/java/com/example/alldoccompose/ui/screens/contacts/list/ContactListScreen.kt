@@ -1,5 +1,7 @@
 package com.example.alldoccompose.ui.screens.contacts.list
 
+import com.example.alldoccompose.ui.theme.AppTheme
+
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -45,7 +47,7 @@ import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.contacts.components.ContactFeatureMessageState
 import com.example.alldoccompose.ui.screens.contacts.components.ContactPermissionLoadEffect
 import com.example.alldoccompose.ui.screens.contacts.components.ContactScanningProgressBar
@@ -137,7 +139,7 @@ fun ContactListScreen(
                             colors = CheckboxDefaults.colors(
                                 checkmarkColor = Color.White,
                                 checkedColor = MaterialTheme.colorScheme.primary,
-                                uncheckedColor = MaterialTheme.colorScheme.outline,
+                                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                             ),
                         )
                     }
@@ -205,7 +207,11 @@ fun ContactListScreen(
             showDeleteDialog = false
             viewModel.deleteSelected(context) { deletedCount ->
                 if (deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(successCallerRoute)
+                    navController.navigateToDeletionSuccess(
+                    deletedCount = deletedCount,
+                    freedBytes = 0L,
+                    callerRoute = successCallerRoute,
+                )
                 }
             }
         },

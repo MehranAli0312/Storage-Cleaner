@@ -7,9 +7,11 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -44,7 +46,8 @@ import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.screens.components.SpeedDisplayText
 import com.example.alldoccompose.ui.screens.components.SpeedGauge
 import com.example.alldoccompose.ui.screens.states.InternetSpeedUiEvent
-import com.example.alldoccompose.ui.theme.AppMainColor
+import com.example.alldoccompose.ui.theme.brandGradientBackground
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.InternetSpeedTestViewModel
 import com.example.alldoccompose.util.SpeedDisplay
 import com.example.alldoccompose.util.speedMetricDisplay
@@ -177,7 +180,7 @@ private fun SpeedMetricCard(
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFEBF4FF)),
+        colors = CardDefaults.cardColors(containerColor = AppTheme.extendedColors.softAccent),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Row(
@@ -189,17 +192,21 @@ private fun SpeedMetricCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = label,
-                    style = MaterialTheme.typography.bodySmall,
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        color = AppTheme.extendedColors.onSoftAccentMuted,
+                    ),
                 )
                 Spacer(Modifier.height(6.dp))
                 SpeedDisplayText(
                     display = display,
                     valueStyle = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold,
+                        color = AppTheme.extendedColors.onSoftAccent,
                     ),
                     unitStyle = MaterialTheme.typography.bodySmall.copy(
                         fontWeight = FontWeight.Medium,
-                        fontSize = 12.sp
+                        fontSize = 12.sp,
+                        color = AppTheme.extendedColors.onSoftAccentMuted,
                     ),
                 )
             }
@@ -219,27 +226,32 @@ private fun TryAgainButton(onClick: () -> Unit) {
             .height(56.dp)
             .bounceClick(onClick = onClick),
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = AppMainColor),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
-        Row(
-            modifier = Modifier.fillMaxSize(),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically,
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .brandGradientBackground(RoundedCornerShape(14.dp)),
+            contentAlignment = Alignment.Center,
         ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
             Icon(
                 painter = painterResource(R.drawable.ic_try_again),
                 contentDescription = null,
-                tint = Color.White
+                tint = MaterialTheme.colorScheme.onPrimary,
             )
             Spacer(Modifier.width(8.dp))
             Text(
                 text = stringResource(R.string.speed_test_try_again),
                 style = MaterialTheme.typography.titleMedium.copy(
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontWeight = FontWeight.SemiBold,
                 ),
             )
+            }
         }
     }
 }

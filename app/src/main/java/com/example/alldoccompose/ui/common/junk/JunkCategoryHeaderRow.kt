@@ -43,10 +43,9 @@ fun JunkCategoryHeaderRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier.fillMaxWidth(),
     ) {
-        Icon(
-            painter = painterResource(category.type.iconRes),
-            contentDescription = stringResource(category.type.titleRes),
-            tint = MaterialTheme.colorScheme.primary,
+        RadioButton(
+            selected = category.isAllSelected,
+            onClick = onSelectAllClick,
         )
 
         Spacer(modifier = Modifier.width(8.dp))
@@ -90,17 +89,12 @@ fun JunkCategoryHeaderRow(
                     contentDescription = stringResource(category.type.titleRes),
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
-                        .size(20.dp)
+                        .size(30.dp)
                         .graphicsLayer { rotationZ = arrowRotation },
                 )
             }
         }
 
         JunkSizeText(sizeBytes = category.totalSizeBytes)
-
-        RadioButton(
-            selected = category.isAllSelected,
-            onClick = onSelectAllClick,
-        )
     }
 }

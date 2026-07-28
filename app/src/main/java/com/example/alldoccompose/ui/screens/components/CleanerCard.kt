@@ -33,7 +33,8 @@ fun CleanerCard(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.background,
+            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.5.dp),
     ) {
@@ -57,6 +58,7 @@ fun CleanerCard(
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = FontWeight.Bold,
                             fontSize = 16.sp,
+                            color = MaterialTheme.colorScheme.surface,
                         ),
                     )
                     Spacer(Modifier.height(4.dp))

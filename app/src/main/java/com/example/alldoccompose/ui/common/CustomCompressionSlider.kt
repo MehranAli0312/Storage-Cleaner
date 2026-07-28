@@ -30,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.theme.AppSecondaryColor
-import com.example.alldoccompose.ui.theme.InactiveInputDark
 import kotlin.math.abs
 
 @Composable
@@ -75,6 +74,7 @@ fun CustomCompressionSlider(
             }
 
             val thumbX = valueToX(value)
+            val tickInactive = MaterialTheme.colorScheme.onSurface
 
             Canvas(
                 modifier = Modifier
@@ -124,12 +124,12 @@ fun CustomCompressionSlider(
 
                 // tick marks
                 snapValues.forEach {
-
                     drawCircle(
-                        color = if (it <= value)
+                        color = if (it <= value) {
                             Color.White
-                        else
-                            InactiveInputDark,
+                        } else {
+                            tickInactive
+                        },
                         radius = 4.dp.toPx(),
                         center = Offset(valueToX(it), centerY)
                     )
@@ -191,14 +191,22 @@ fun CompressType(
                 .padding(5.dp)
                 .clip(MaterialTheme.shapes.medium)
                 .background(
-                    if (selected) MaterialTheme.colorScheme.primary else Color.White,
+                    if (selected) {
+                        MaterialTheme.colorScheme.primary
+                    } else {
+                        MaterialTheme.colorScheme.background
+                    },
                 )
                 .padding(horizontal = 7.dp, vertical = 2.dp),
         ) {
             Text(
                 text = type,
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface,
+                    color = if (selected) {
+                        MaterialTheme.colorScheme.onPrimary
+                    } else {
+                        MaterialTheme.colorScheme.surface
+                    },
                 ),
             )
         }

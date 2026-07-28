@@ -30,6 +30,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.MediaFile
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.util.estimatedCompressionSavings
 import com.example.alldoccompose.util.formatStorageSize
 import java.io.File
@@ -69,7 +70,7 @@ private fun CompressMediaGridCell(
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(thumbShape)
-                .background(Color(0xFFE0E0E0)),
+                .background(AppTheme.extendedColors.mediaPlaceholder),
         ) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)

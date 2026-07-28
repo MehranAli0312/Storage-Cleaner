@@ -22,7 +22,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -31,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.SplashViewModel
 import com.example.alldoccompose.widget.WidgetNavigation
 import com.example.common.Constants.splashEnd
@@ -46,7 +44,6 @@ fun SplashScreen(
     navParentController: NavHostController
 ) {
     var startProgress by rememberSaveable { mutableStateOf(true) }
-    val splashColors = AppTheme.extendedColors
 
     LaunchedEffect(Unit) {
         val splashDelay = if (WidgetNavigation.hasPendingDestination()) 0L else 2000L
@@ -68,14 +65,7 @@ fun SplashScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        splashColors.splashGradientTop,
-                        splashColors.splashGradientBottom
-                    )
-                )
-            )
+            .background(MaterialTheme.colorScheme.background)
             .navigationBarsPadding()
     ) {
         val logoSize = 194.dp

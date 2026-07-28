@@ -44,6 +44,7 @@ import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.compress.components.VideoCompressPreviewPlayer
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.theme.AppSecondaryColor
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.VideoCompressViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.VideoCompressUiState
@@ -126,7 +127,7 @@ fun VideoCompressSuccessScreen(
                     .fillMaxWidth()
                     .height(320.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFFE0E0E0), RoundedCornerShape(12.dp)),
+                    .background(AppTheme.extendedColors.mediaPlaceholder, RoundedCornerShape(12.dp)),
                 playWhenReady = true,
                 useControls = true,
             )

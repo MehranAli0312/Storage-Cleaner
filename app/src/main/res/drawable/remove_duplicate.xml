@@ -13,17 +13,23 @@
           android:endX="24"
           android:endY="48"
           android:type="linear">
-        <item android:offset="0" android:color="#FFFFC279"/>
-        <item android:offset="1" android:color="#FFE6921A"/>
+        <item android:offset="0" android:color="#FFFB7185"/>
+        <item android:offset="1" android:color="#FFE11D48"/>
       </gradient>
     </aapt:attr>
   </path>
   <path
-      android:pathData="M19,21V17C19,14.791 20.791,13 23,13H31C33.209,13 35,14.791 35,17V25C35,27.209 33.209,29 31,29H27"
+      android:pathData="M20,14H30C31.105,14 32,14.895 32,16V26C32,27.105 31.105,28 30,28H20C18.895,28 18,27.105 18,26V16C18,14.895 18.895,14 20,14Z"
       android:strokeWidth="2"
-      android:fillColor="#00000000"
-      android:strokeColor="#ffffff"/>
+      android:strokeColor="#FFFFFF"
+      android:fillColor="#00000000"/>
   <path
-      android:pathData="M28,17C30.209,17 32,18.791 32,21V33C32,35.209 30.209,37 28,37H16C13.791,37 12,35.209 12,33V21C12,18.791 13.791,17 16,17H28ZM25.604,23.903C25.076,23.366 24.218,23.366 23.69,23.903L22,25.62L20.312,23.903C19.783,23.366 18.925,23.366 18.396,23.903C17.868,24.441 17.868,25.313 18.396,25.851L20.085,27.567L18.528,29.15C18,29.688 18,30.56 18.528,31.098C19.057,31.635 19.915,31.635 20.443,31.098L22,29.514L23.558,31.098C24.086,31.635 24.944,31.635 25.473,31.098C26.001,30.56 26.001,29.688 25.473,29.15L23.915,27.567L25.604,25.851C26.133,25.313 26.133,24.441 25.604,23.903Z"
-      android:fillColor="#ffffff"/>
+      android:pathData="M16,20H26C27.105,20 28,20.895 28,22V32C28,33.105 27.105,34 26,34H16C14.895,34 14,33.105 14,32V22C14,20.895 14.895,20 16,20Z"
+      android:fillColor="#FFFFFF"/>
+  <path
+      android:pathData="M17.8,27H24.2"
+      android:strokeColor="#E11D48"
+      android:strokeWidth="2.2"
+      android:strokeLineCap="round"
+      android:fillColor="#00000000"/>
 </vector>

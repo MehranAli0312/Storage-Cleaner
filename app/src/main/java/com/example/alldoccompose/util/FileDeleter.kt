@@ -7,6 +7,7 @@ import java.io.File
 data class DeleteResult(
     val deletedPaths: List<String>,
     val failedPaths: List<String>,
+    val freedBytes: Long = 0L,
 ) {
     val deletedCount: Int get() = deletedPaths.size
     val failedCount: Int get() = failedPaths.size
@@ -29,15 +30,18 @@ object FileDeleter {
     ): DeleteResult = withContext(Dispatchers.IO) {
         val deleted = mutableListOf<String>()
         val failed = mutableListOf<String>()
+        var freedBytes = 0L
         for (path in paths) {
             val file = File(path)
+            val sizeBytes = if (file.exists() && file.isFile) file.length() else 0L
             if (file.exists() && file.delete()) {
                 deleted.add(path)
+                freedBytes += sizeBytes
                 onEachDeleted?.invoke(path)
             } else {
                 failed.add(path)
             }
         }
-        DeleteResult(deletedPaths = deleted, failedPaths = failed)
+        DeleteResult(deletedPaths = deleted, failedPaths = failed, freedBytes = freedBytes)
     }
 }

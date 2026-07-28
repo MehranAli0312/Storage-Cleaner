@@ -56,8 +56,9 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.SortByDropdownRow
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.AllDocumentViewModel
 import com.example.alldoccompose.util.DocumentType
 import com.example.alldoccompose.util.CleanerSortOption
@@ -168,7 +169,7 @@ fun FileCleanerScreen(
                         colors = CheckboxDefaults.colors(
                             checkmarkColor = Color.White,
                             checkedColor = MaterialTheme.colorScheme.primary,
-                            uncheckedColor = MaterialTheme.colorScheme.outline,
+                            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                         ),
                     )
                 }
@@ -224,7 +225,11 @@ fun FileCleanerScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(NavRoute.FileCleanerScreenRoute.route)
+                    navController.navigateToDeletionSuccess(
+                    deletedCount = result.deletedCount,
+                    freedBytes = result.freedBytes,
+                    callerRoute = NavRoute.FileCleanerScreenRoute.route,
+                )
                 }
             }
         },
@@ -275,7 +280,7 @@ private fun FileCleanerListItem(
             modifier = Modifier
                 .size(52.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFFF5F7FF)),
+                .background(AppTheme.extendedColors.softAccent),
             contentAlignment = Alignment.Center,
         ) {
             Image(
@@ -314,7 +319,7 @@ private fun FileCleanerListItem(
             colors = CheckboxDefaults.colors(
                 checkmarkColor = Color.White,
                 checkedColor = MaterialTheme.colorScheme.primary,
-                uncheckedColor = MaterialTheme.colorScheme.outline,
+                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
             ),
         )
     }
@@ -341,7 +346,7 @@ private fun FileCleanerListShimmer(modifier: Modifier = Modifier) {
                     modifier = Modifier
                         .size(52.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFFDDDDDD)),
+                        .background(AppTheme.extendedColors.mediaPlaceholder),
                 )
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -350,7 +355,7 @@ private fun FileCleanerListShimmer(modifier: Modifier = Modifier) {
                             .fillMaxWidth(0.65f)
                             .size(14.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFFDDDDDD)),
+                            .background(AppTheme.extendedColors.mediaPlaceholder),
                     )
                     Spacer(Modifier.size(6.dp))
                     Box(
@@ -358,7 +363,7 @@ private fun FileCleanerListShimmer(modifier: Modifier = Modifier) {
                             .fillMaxWidth(0.4f)
                             .size(11.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFFDDDDDD)),
+                            .background(AppTheme.extendedColors.mediaPlaceholder),
                     )
                 }
             }

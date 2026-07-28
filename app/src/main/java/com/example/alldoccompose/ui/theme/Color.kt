@@ -2,18 +2,19 @@ package com.example.alldoccompose.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-
 val Black = Color(0xFF000000)
 val White = Color(0xFFFFFFFF)
 
-// light
-val SplashGradientTop = Color(0xFFCDE1F4)
-val SplashGradientBottom = Color(0xFFFFFFFF)
-val Background = Color(0xFFFFFFFF)
-val StrokeColor = Color(0xFFEFEFEF)
-//val AppMainColor = Color(0xFF17CE92)
+/**
+ * Brand seed colors — shared across light & dark.
+ * Prefer MaterialTheme.colorScheme.primary / primaryContainer in UI.
+ */
 val AppMainColor = Color(0xFF0075FD)
 val AppSecondaryColor = Color(0xFFAAD2FF)
+
+// ── Light ────────────────────────────────────────────────────────────────────
+val Background = Color(0xFFFFFFFF)
+val StrokeColor = Color(0xFFEFEFEF)
 val TextColor = Color(0xFF212121)
 val InactiveInput = Color(0xFF949494)
 val MessageBackground = Color(0xFFF5F5F5)
@@ -22,16 +23,34 @@ val CardBorder = Color(0xFFEBEBEB)
 val CapabilitiesBackground = Color(0xFFF4F4F4)
 val Red = Color(0xFFFD434C)
 val GrayLightBG = Color(0xFFEDF0F6)
-val GrayDarkBG = Color(0xFF1A1D24)
+val SoftAccentLight = Color(0xFFEAF3FF)
+val OnSoftAccentLight = Color(0xFF0D47A1)
+val OnSoftAccentMutedLight = Color(0xFF5A6F8A)
+val MediaPlaceholderLight = Color(0xFFDDDDDD)
+val CheckboxUncheckedLight = Color(0xFF9E9E9E)
 
-// Dark Colors
-val SplashGradientTopDark = Color(0xFF1E3A5F)
-val SplashGradientBottomDark = Color(0xFF181A20)
-val BackgroundDark = Color(0xFF181A20)
+// ── Dark ─────────────────────────────────────────────────────────────────────
+val BackgroundDark = Color(0xFF121417)
 val StrokeColorDark = Color(0xFF35383F)
 val TextColorDark = Color(0xFFFFFFFF)
-val CardBackgroundDark = Color(0xFF1F222A)
+val CardBackgroundDark = Color(0xFF1C1F26)
 val CardBorderDark = Color(0xFF36383F)
 val CapabilitiesBackgroundDark = Color(0xFF1F222A)
-val InactiveInputDark = Color(0xFFE0E0E0)
-val MessageBackgroundDark = Color(0xFF35383F)
+val InactiveInputDark = Color(0xFFB0B3B8)
+val MessageBackgroundDark = Color(0xFF2A2E36)
+val GrayDarkBG = Color(0xFF1A1D24)
+/** Soft blue panel — clearly lifted from dark background. */
+val SoftAccentDark = Color(0xFF1E4A80)
+val OnSoftAccentDark = Color(0xFFE8F1FF)
+val OnSoftAccentMutedDark = Color(0xFFAAD2FF)
+val MediaPlaceholderDark = Color(0xFF3A3F4A)
+val CheckboxUncheckedDark = Color(0xFFD0D4DB)
+/** Dark-mode filled primary container (tinted from brand blue). */
+val PrimaryContainerDark = Color(0xFF003A7A)
+val OnPrimaryContainerDark = Color(0xFFAAD2FF)
+
+// Legacy aliases (splash gradients removed from screens; kept for any residual refs)
+val SplashGradientTop = SoftAccentLight
+val SplashGradientBottom = Background
+val SplashGradientTopDark = SoftAccentDark
+val SplashGradientBottomDark = BackgroundDark

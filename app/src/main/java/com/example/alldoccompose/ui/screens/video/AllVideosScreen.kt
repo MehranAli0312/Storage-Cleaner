@@ -54,8 +54,9 @@ import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.AllVideosViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.DuplicateMediaUiState
@@ -174,7 +175,11 @@ fun AllVideosScreen(
             showDeleteDialog = false
             vm.deleteSelected { result ->
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(NavRoute.RemoveDuplicateScreenRoute.route)
+                    navController.navigateToDeletionSuccess(
+                    deletedCount = result.deletedCount,
+                    freedBytes = result.freedBytes,
+                    callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,
+                )
                 }
             }
         },
@@ -263,7 +268,7 @@ private fun AllVideoThumbnail(
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFFE0E0E0)),
+                .background(AppTheme.extendedColors.mediaPlaceholder),
         ) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)
@@ -305,7 +310,7 @@ private fun AllVideoThumbnail(
                 colors = CheckboxDefaults.colors(
                     checkmarkColor = Color.White,
                     checkedColor = MaterialTheme.colorScheme.primary,
-                    uncheckedColor = MaterialTheme.colorScheme.outline,
+                    uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                 ),
             )
         }

@@ -57,8 +57,9 @@ import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.WhatsAppMediaLoadingState
@@ -157,7 +158,7 @@ fun WAAudioSeeAllScreen(
                         colors = CheckboxDefaults.colors(
                             checkmarkColor = Color.White,
                             checkedColor = MaterialTheme.colorScheme.primary,
-                            uncheckedColor = MaterialTheme.colorScheme.outline,
+                            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                         ),
                     )
                 }
@@ -248,7 +249,11 @@ fun WAAudioSeeAllScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(NavRoute.WACleanerScreenRoute.route)
+                    navController.navigateToDeletionSuccess(
+                    deletedCount = result.deletedCount,
+                    freedBytes = result.freedBytes,
+                    callerRoute = NavRoute.WACleanerScreenRoute.route,
+                )
                 }
             }
         },
@@ -297,7 +302,7 @@ private fun AudioListItem(
             modifier = Modifier
                 .size(52.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFFEEF4FF)),
+                .background(AppTheme.extendedColors.softAccent),
             contentAlignment = Alignment.Center,
         ) {
             Image(
@@ -334,7 +339,7 @@ private fun AudioListItem(
             colors = CheckboxDefaults.colors(
                 checkmarkColor = Color.White,
                 checkedColor = MaterialTheme.colorScheme.primary,
-                uncheckedColor = MaterialTheme.colorScheme.outline,
+                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
             ),
         )
     }
@@ -361,7 +366,7 @@ private fun AudioListShimmer(modifier: Modifier = Modifier) {
                     modifier = Modifier
                         .size(52.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFFDDDDDD)),
+                        .background(AppTheme.extendedColors.mediaPlaceholder),
                 )
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -370,7 +375,7 @@ private fun AudioListShimmer(modifier: Modifier = Modifier) {
                             .fillMaxWidth(0.6f)
                             .size(14.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFFDDDDDD)),
+                            .background(AppTheme.extendedColors.mediaPlaceholder),
                     )
                     Spacer(Modifier.size(6.dp))
                     Box(
@@ -378,7 +383,7 @@ private fun AudioListShimmer(modifier: Modifier = Modifier) {
                             .fillMaxWidth(0.3f)
                             .size(11.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFFDDDDDD)),
+                            .background(AppTheme.extendedColors.mediaPlaceholder),
                     )
                 }
             }

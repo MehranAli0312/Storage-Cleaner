@@ -34,6 +34,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -50,6 +51,7 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.theme.brandGradientBackground
 import com.example.alldoccompose.ui.screens.states.InternetSpeedUiEvent
 import com.example.alldoccompose.ui.vm.InternetSpeedGoViewModel
 import com.example.common.showToast
@@ -194,7 +196,8 @@ private fun GoAnimation(
             modifier = Modifier
                 .size(90.dp)
                 .alpha(if (isAnimationEnabled) pulseAlpha else 0.5f)
-                .background(MaterialTheme.colorScheme.primary, CircleShape)
+                .clip(CircleShape)
+                .brandGradientBackground(CircleShape)
                 .then(
                     if (isAnimationEnabled) {
                         Modifier.bounceClick(onClick = onGoClick)

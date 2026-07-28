@@ -56,8 +56,9 @@ import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.LargeFilesLoadingState
@@ -153,7 +154,7 @@ fun AiLargeFilesSeeAllScreen(
                         colors = CheckboxDefaults.colors(
                             checkmarkColor = Color.White,
                             checkedColor = MaterialTheme.colorScheme.primary,
-                            uncheckedColor = MaterialTheme.colorScheme.outline,
+                            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                         ),
                     )
                 }
@@ -208,7 +209,11 @@ fun AiLargeFilesSeeAllScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(NavRoute.AiCleanerScreenRoute.route)
+                    navController.navigateToDeletionSuccess(
+                    deletedCount = result.deletedCount,
+                    freedBytes = result.freedBytes,
+                    callerRoute = NavRoute.AiCleanerScreenRoute.route,
+                )
                 }
             }
         },
@@ -263,7 +268,7 @@ private fun LargeFilesListItem(
             modifier = Modifier
                 .size(52.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(if (isImage || isVideo) Color(0xFF1A1A2E) else Color(0xFFF5F7FF)),
+                .background(if (isImage || isVideo) Color(0xFF1A1A2E) else AppTheme.extendedColors.softAccent),
             contentAlignment = Alignment.Center,
         ) {
             when {
@@ -340,7 +345,7 @@ private fun LargeFilesListItem(
             colors = CheckboxDefaults.colors(
                 checkmarkColor = Color.White,
                 checkedColor = MaterialTheme.colorScheme.primary,
-                uncheckedColor = MaterialTheme.colorScheme.outline,
+                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
             ),
         )
     }
@@ -367,7 +372,7 @@ private fun LargeFilesListShimmer(modifier: Modifier = Modifier) {
                     modifier = Modifier
                         .size(52.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFFDDDDDD)),
+                        .background(AppTheme.extendedColors.mediaPlaceholder),
                 )
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -376,7 +381,7 @@ private fun LargeFilesListShimmer(modifier: Modifier = Modifier) {
                             .fillMaxWidth(0.65f)
                             .size(14.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFFDDDDDD)),
+                            .background(AppTheme.extendedColors.mediaPlaceholder),
                     )
                     Spacer(Modifier.size(6.dp))
                     Box(
@@ -384,7 +389,7 @@ private fun LargeFilesListShimmer(modifier: Modifier = Modifier) {
                             .fillMaxWidth(0.4f)
                             .size(11.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFFDDDDDD)),
+                            .background(AppTheme.extendedColors.mediaPlaceholder),
                     )
                 }
             }

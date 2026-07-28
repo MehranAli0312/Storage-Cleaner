@@ -4,6 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,13 +35,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,9 +57,9 @@ import com.example.alldoccompose.ui.models.widgetItems
 import com.example.alldoccompose.ui.screens.bottomSheet.ExitPopUp
 import com.example.alldoccompose.ui.screens.components.WidgetCard
 import com.example.alldoccompose.ui.screens.dialog.RateUsDialog
-import com.example.alldoccompose.ui.theme.AppMainColor
-import com.example.alldoccompose.ui.theme.AppTheme
+import com.example.alldoccompose.ui.theme.brandGradientBackground
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
+import com.example.alldoccompose.ui.vm.ThemeViewModel
 import com.example.alldoccompose.util.PRIVACY_POLICY
 import com.example.alldoccompose.util.contact
 import com.example.alldoccompose.util.getAppLink
@@ -67,22 +68,21 @@ import com.example.alldoccompose.widget.WidgetPinHelper
 import com.example.common.showToast
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 @SuppressLint("LocalContextResourcesRead")
 @Composable
 fun SettingScreen(
     navController: NavHostController,
-    junkCleanerViewModel: JunkCleanerViewModel = koinViewModel()
+    junkCleanerViewModel: JunkCleanerViewModel = koinViewModel(),
+    themeViewModel: ThemeViewModel = koinInject(),
 ) {
-
-    val splashColors = AppTheme.extendedColors
     val context = LocalContext.current
-
     val activity = getActivity()
     val uriHandler = LocalUriHandler.current
-
     val scope = rememberCoroutineScope()
     val junkUiState by junkCleanerViewModel.uiState.collectAsStateWithLifecycle()
+    val isDarkTheme = themeViewModel.isDarkTheme
 
     val sendIntent: Intent = Intent().apply {
         action = Intent.ACTION_SEND
@@ -106,7 +106,7 @@ fun SettingScreen(
     val rateUsDialog = rememberSaveable {
         mutableStateOf(false)
     }
-    var rating by remember { mutableFloatStateOf(0f) } //default rating will be 1
+    var rating by remember { mutableFloatStateOf(0f) }
 
     RateUsDialog(maxStars = 5, rating = rating, rateUsDialog, onRatingChanged = {
         rating = it
@@ -128,18 +128,11 @@ fun SettingScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        splashColors.splashGradientTop, splashColors.splashGradientBottom
-                    )
-                )
-            )
+            .background(MaterialTheme.colorScheme.background)
             .navigationBarsPadding(),
     ) {
         AppBar(
             text = stringResource(R.string.item_settings),
-            mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
@@ -150,16 +143,7 @@ fun SettingScreen(
                     },
                 )
             },
-            menuItems = {
-                LottieView(
-                    animationRes = R.raw.pro_anim,
-                    modifier = Modifier
-                        .size(52.dp)
-                        .bounceClick {
-                            navController.navigate(NavRoute.ProScreenRoute.route)
-                        },
-                )
-            },
+            menuItems = {},
         )
 
         Column(
@@ -169,9 +153,17 @@ fun SettingScreen(
                 .padding(horizontal = 10.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(0.dp),
         ) {
-            RemoveAdsBanner(
-                onClick = { navController.navigate(NavRoute.ProScreenRoute.route) },
-            )
+
+            SettingSectionLabel(text = stringResource(R.string.settings_appearance))
+
+            Spacer(Modifier.height(8.dp))
+
+            SettingGroupCard {
+                ThemeModeSelector(
+                    isDarkTheme = isDarkTheme,
+                    onThemeSelected = { dark -> themeViewModel.updateDarkTheme(dark) },
+                )
+            }
 
             Spacer(Modifier.height(18.dp))
 
@@ -180,8 +172,7 @@ fun SettingScreen(
             Spacer(Modifier.height(8.dp))
 
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 widgetItems.forEach { item ->
                     WidgetCard(
@@ -207,7 +198,6 @@ fun SettingScreen(
                     )
                 }
             }
-
 
             Spacer(Modifier.height(18.dp))
 
@@ -286,17 +276,105 @@ fun SettingScreen(
 }
 
 @Composable
+private fun ThemeModeSelector(
+    isDarkTheme: Boolean,
+    onThemeSelected: (Boolean) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 14.dp, vertical = 14.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.settings_theme),
+            style = MaterialTheme.typography.bodyMedium.copy(
+                fontWeight = FontWeight.Medium,
+                fontSize = 14.sp,
+                color = MaterialTheme.colorScheme.surface,
+            ),
+        )
+        Text(
+            text = stringResource(R.string.settings_theme_desc),
+            style = MaterialTheme.typography.labelSmall.copy(
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                fontSize = 11.sp,
+            ),
+            modifier = Modifier.padding(top = 2.dp, bottom = 12.dp),
+        )
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            ThemeOptionChip(
+                label = stringResource(R.string.light_theme),
+                selected = !isDarkTheme,
+                onClick = { onThemeSelected(false) },
+                modifier = Modifier.weight(1f),
+            )
+            ThemeOptionChip(
+                label = stringResource(R.string.dark_theme),
+                selected = isDarkTheme,
+                onClick = { onThemeSelected(true) },
+                modifier = Modifier.weight(1f),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ThemeOptionChip(
+    label: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(12.dp)
+    val background = if (selected) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.background
+    }
+    val contentColor = if (selected) {
+        MaterialTheme.colorScheme.onPrimary
+    } else {
+        MaterialTheme.colorScheme.surface
+    }
+    val borderColor = if (selected) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
+    }
+
+    Text(
+        text = label,
+        textAlign = TextAlign.Center,
+        style = MaterialTheme.typography.bodyMedium.copy(
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+            fontSize = 14.sp,
+            color = contentColor,
+        ),
+        modifier = modifier
+            .clip(shape)
+            .background(background)
+            .border(width = 1.dp, color = borderColor, shape = shape)
+            .bounceClick(onClick = onClick)
+            .padding(vertical = 12.dp),
+    )
+}
+
+@Composable
 private fun RemoveAdsBanner(onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(15.dp))
-            .background(AppMainColor)
+            .clip(RoundedCornerShape(15.dp))
+            .brandGradientBackground(RoundedCornerShape(15.dp))
             .bounceClick(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-
         LottieView(
             animationRes = R.raw.diamond, modifier = Modifier.size(60.dp)
         )
@@ -307,7 +385,7 @@ private fun RemoveAdsBanner(onClick: () -> Unit) {
             Text(
                 text = stringResource(R.string.settings_remove_ads),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    color = Color.White,
+                    color = MaterialTheme.colorScheme.onPrimary,
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
                 ),
@@ -315,7 +393,7 @@ private fun RemoveAdsBanner(onClick: () -> Unit) {
             Text(
                 text = stringResource(R.string.settings_remove_ads_desc),
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = Color.White.copy(alpha = 0.85f),
+                    color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f),
                 ),
             )
         }
@@ -323,7 +401,7 @@ private fun RemoveAdsBanner(onClick: () -> Unit) {
         Icon(
             painter = painterResource(R.drawable.ic_arrow_forward),
             contentDescription = null,
-            tint = Color.White,
+            tint = MaterialTheme.colorScheme.onPrimary,
             modifier = Modifier.size(18.dp),
         )
     }
@@ -334,7 +412,8 @@ private fun SettingSectionLabel(text: String) {
     Text(
         text = text,
         style = MaterialTheme.typography.labelLarge.copy(
-            fontWeight = FontWeight.SemiBold
+            fontWeight = FontWeight.SemiBold,
+            color = MaterialTheme.colorScheme.surface,
         ),
         modifier = Modifier.padding(horizontal = 4.dp),
     )
@@ -346,7 +425,7 @@ private fun SettingGroupCard(content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.background),
+            .background(MaterialTheme.colorScheme.secondaryContainer),
     ) {
         content()
     }
@@ -389,6 +468,7 @@ private fun SettingItem(
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Medium,
                     fontSize = 14.sp,
+                    color = MaterialTheme.colorScheme.surface,
                 ),
             )
             Text(

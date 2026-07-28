@@ -56,6 +56,7 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.WhatsAppMediaEntity
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
 import com.example.alldoccompose.util.WhatsAppMediaType
 import com.example.alldoccompose.util.formatStorageSize
@@ -241,7 +242,7 @@ private fun StorageIndicatorCard(
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFEBF4FF)),
+        colors = CardDefaults.cardColors(containerColor = AppTheme.extendedColors.softAccent),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Row(
@@ -254,11 +255,13 @@ private fun StorageIndicatorCard(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(100.dp),
             ) {
+                val trackColor = MaterialTheme.colorScheme.primaryContainer
+                val progressColor = MaterialTheme.colorScheme.primary
                 androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
                     val strokeWidth = 10.dp.toPx()
                     val sweepAngle = 270f * (visualPercent / 100f)
                     drawArc(
-                        color = Color(0xFFCCDEFF),
+                        color = trackColor,
                         startAngle = 135f,
                         sweepAngle = 270f,
                         useCenter = false,
@@ -266,7 +269,7 @@ private fun StorageIndicatorCard(
                     )
                     if (sweepAngle > 0f) {
                         drawArc(
-                            color = Color(0xFF0075FD),
+                            color = progressColor,
                             startAngle = 135f,
                             sweepAngle = sweepAngle,
                             useCenter = false,
@@ -278,7 +281,7 @@ private fun StorageIndicatorCard(
                     text = percentLabel,
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF0075FD),
+                        color = MaterialTheme.colorScheme.primary,
                         fontSize = if (waPercent < 1f && hasData) 14.sp else 20.sp,
                     ),
                 )
@@ -290,20 +293,23 @@ private fun StorageIndicatorCard(
                 Text(
                     text = stringResource(R.string.wa_memory_used),
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Normal
+                        fontWeight = FontWeight.Normal,
+                        color = AppTheme.extendedColors.onSoftAccentMuted,
                     ),
                 )
                 Text(
                     text = waUsedBytes.formatStorageSize(),
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Medium
+                        fontWeight = FontWeight.Medium,
+                        color = AppTheme.extendedColors.onSoftAccent,
                     ),
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = stringResource(R.string.remaining_memory),
                     style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Normal
+                        fontWeight = FontWeight.Normal,
+                        color = AppTheme.extendedColors.onSoftAccentMuted,
                     ),
                 )
                 Text(
@@ -313,6 +319,7 @@ private fun StorageIndicatorCard(
                     ),
                     style = MaterialTheme.typography.titleSmall.copy(
                         fontWeight = FontWeight.Medium,
+                        color = AppTheme.extendedColors.onSoftAccent,
                     ),
                 )
             }
@@ -407,7 +414,7 @@ private fun MediaThumbnail(
                     .build(),
                 contentDescription = entity.name,
                 contentScale = ContentScale.Crop,
-                modifier = thumbSize.background(Color(0xFFEEEEEE), shape),
+                modifier = thumbSize.background(AppTheme.extendedColors.mediaPlaceholder, shape),
                 error = painterResource(R.drawable.ic_files),
             )
         }
@@ -445,7 +452,7 @@ private fun MediaThumbnail(
 
         WhatsAppMediaType.AUDIO -> {
             Box(
-                modifier = thumbSize.background(Color(0xFFEEF4FF), shape),
+                modifier = thumbSize.background(AppTheme.extendedColors.softAccent, shape),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
@@ -458,7 +465,7 @@ private fun MediaThumbnail(
         WhatsAppMediaType.DOCUMENT -> {
             val iconRes = docIconRes(File(entity.path).extension.lowercase())
             Box(
-                modifier = thumbSize.background(Color(0xFFEEF4FF), shape),
+                modifier = thumbSize.background(AppTheme.extendedColors.softAccent, shape),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
@@ -482,7 +489,7 @@ private fun ShimmerThumbnailRow() {
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFDDDDDD)),
+                    .background(AppTheme.extendedColors.mediaPlaceholder),
             )
         }
     }

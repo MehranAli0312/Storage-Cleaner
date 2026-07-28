@@ -55,17 +55,17 @@ import com.example.alldoccompose.domain.models.DuplicateGroup
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.KeepOptionCard
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToMoreFeatureSuccess
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.DuplicateMediaUiState
 import org.koin.androidx.compose.koinViewModel
 import java.io.File
-
-private val KeepBestCardColor = Color(0xFFEAF3FF)
 
 @Composable
 fun DuplicateVideoScreen(
@@ -199,7 +199,11 @@ fun DuplicateVideoScreen(
             showDeleteDialog = false
             vm.deleteSelected { result ->
                 if (result.deletedCount > 0) {
-                    navController.navigateToMoreFeatureSuccess(NavRoute.RemoveDuplicateScreenRoute.route)
+                    navController.navigateToDeletionSuccess(
+                    deletedCount = result.deletedCount,
+                    freedBytes = result.freedBytes,
+                    callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,
+                )
                 }
             }
         },
@@ -222,7 +226,8 @@ private fun DuplicateVideoList(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item(key = "keep_best_shots") {
-            KeepBestShotsCard(
+            KeepOptionCard(
+                title = stringResource(R.string.keep_best_shots),
                 checked = keepBestShots,
                 onCheckedChange = onKeepBestShotsChange,
             )
@@ -241,35 +246,6 @@ private fun DuplicateVideoList(
                 onPlay = onPlay,
             )
         }
-    }
-}
-
-@Composable
-private fun KeepBestShotsCard(
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(KeepBestCardColor)
-            .bounceClick { onCheckedChange(!checked) }
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            text = stringResource(R.string.keep_best_shots),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontWeight = FontWeight.Medium,
-                color = MaterialTheme.colorScheme.onSurface,
-            ),
-            modifier = Modifier.weight(1f),
-        )
-        DuplicateVideoCheckbox(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-        )
     }
 }
 
@@ -332,7 +308,7 @@ private fun DuplicateVideoListItem(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(Color(0xFFE0E0E0))
+                    .background(AppTheme.extendedColors.mediaPlaceholder)
                     .bounceClick { onPlay() },
             ) {
                 AsyncImage(
@@ -401,7 +377,7 @@ private fun DuplicateVideoCheckbox(
         colors = CheckboxDefaults.colors(
             checkmarkColor = Color.White,
             checkedColor = MaterialTheme.colorScheme.primary,
-            uncheckedColor = MaterialTheme.colorScheme.outline,
+            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
         ),
     )
 }

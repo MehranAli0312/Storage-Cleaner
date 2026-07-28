@@ -42,7 +42,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
+import com.example.alldoccompose.ui.common.AppButtonJunk
 import com.example.alldoccompose.ui.theme.AppMainColor
+import com.example.alldoccompose.ui.theme.brandGradientBackground
 import com.example.alldoccompose.util.StorageSizeDisplay
 import com.example.alldoccompose.util.toStorageSizeDisplay
 
@@ -183,58 +185,3 @@ private fun JunkSizeBadge(display: StorageSizeDisplay) {
     }
 }
 
-@Composable
-fun AppButtonJunk(
-    text: String,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    containerColor: Color = MaterialTheme.colorScheme.primary,
-    contentColor: Color = Color.White,
-    shape: Shape = RoundedCornerShape(14.dp),
-    onClick: () -> Unit
-) {
-
-    val infiniteTransition = rememberInfiniteTransition(label = "")
-
-    val offsetX by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 8f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(
-                durationMillis = 700,
-                easing = EaseInOut
-            ),
-            repeatMode = RepeatMode.Reverse
-        ),
-        label = ""
-    )
-
-    Box(
-        modifier = modifier
-            .clip(shape)
-            .background(
-                if (enabled) containerColor else containerColor.copy(alpha = 0.5f)
-            )
-            .clickable(enabled = enabled, onClick = onClick)
-            .defaultMinSize(minHeight = 48.dp)
-            .padding(horizontal = 16.dp, vertical = 12.dp)
-    ) {
-
-        Text(
-            text = text,
-            modifier = Modifier.align(Alignment.Center),
-            style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
-            color = contentColor
-        )
-
-        Icon(
-            painter = painterResource(R.drawable.ic_arrow_forward),
-            contentDescription = null,
-            tint = Color.White,
-            modifier = Modifier
-                .align(Alignment.CenterEnd)
-                .offset(x = offsetX.dp)
-                .size(30.dp)
-        )
-    }
-}

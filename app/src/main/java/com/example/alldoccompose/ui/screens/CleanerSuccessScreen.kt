@@ -18,8 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -34,7 +32,6 @@ import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.models.successItems
 import com.example.alldoccompose.ui.screens.components.CleanerCard
-import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import org.koin.androidx.compose.koinViewModel
@@ -44,27 +41,19 @@ fun CleanerSuccessScreen(
     navController: NavHostController,
     viewModel: JunkCleanerViewModel = koinViewModel(),
 ) {
-    val splashColors = AppTheme.extendedColors
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val cleanedSize = uiState.lastFreedBytes.formatStorageSize()
 
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        splashColors.splashGradientTop, splashColors.splashGradientBottom
-                    )
-                )
-            )
+            .background(MaterialTheme.colorScheme.background)
             .navigationBarsPadding(),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
 
         AppBar(
             text = "",
-            mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_back),

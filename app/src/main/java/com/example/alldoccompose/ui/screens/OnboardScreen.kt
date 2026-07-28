@@ -149,7 +149,6 @@ fun OnboardScreen(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    containerColor = AppMainColor,
                     cornerRadius = 14.dp,
                 )
             } else {

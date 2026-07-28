@@ -38,18 +38,16 @@ fun CleanableListItem(
     isSelected: Boolean,
     onSelectionChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    fallbackIconRes: Int = R.drawable.ic_apk_cache,
 ) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .padding(vertical = 8.dp, horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CleanableItemIcon(
-            icon = item.icon,
-            contentDescription = item.title,
-            fallbackIconRes = fallbackIconRes,
+        Checkbox(
+            checked = isSelected,
+            onCheckedChange = onSelectionChange,
         )
 
         Spacer(modifier = Modifier.width(12.dp))
@@ -79,11 +77,6 @@ fun CleanableListItem(
                 )
             }
         }
-
-        Checkbox(
-            checked = isSelected,
-            onCheckedChange = onSelectionChange,
-        )
     }
 }
 

@@ -2,11 +2,12 @@ package com.example.alldoccompose.ui.common
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -15,11 +16,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.alldoccompose.ui.theme.brandGradientBackground
 
 enum class IconPosition {
     Start, End
@@ -33,8 +36,9 @@ fun AppButton(
     iconRes: Int? = null,
     iconPosition: IconPosition = IconPosition.Start,
     iconContentDescription: String? = null,
+    useGradient: Boolean = true,
     containerColor: Color = MaterialTheme.colorScheme.primary,
-    contentColor: Color = Color.White,
+    contentColor: Color = MaterialTheme.colorScheme.onPrimary,
     cornerRadius: Dp = 12.dp,
     horizontalPadding: Dp = 24.dp,
     verticalPadding: Dp = 14.dp,
@@ -47,14 +51,20 @@ fun AppButton(
     } else {
         Modifier
     }
+    val backgroundModifier = if (useGradient) {
+        Modifier.brandGradientBackground(shape)
+    } else {
+        Modifier.background(
+            color = if (enabled) containerColor else containerColor.copy(alpha = 0.5f),
+            shape = shape,
+        )
+    }
 
     Row(
         modifier = modifier
             .clip(shape)
-            .background(
-                color = if (enabled) containerColor else containerColor.copy(alpha = 0.5f),
-                shape = shape,
-            )
+            .then(backgroundModifier)
+            .alpha(if (enabled) 1f else 0.5f)
             .then(clickableModifier)
             .defaultMinSize(minHeight = 48.dp)
             .padding(horizontal = horizontalPadding, vertical = verticalPadding),

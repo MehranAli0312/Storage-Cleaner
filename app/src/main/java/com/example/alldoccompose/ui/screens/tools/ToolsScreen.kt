@@ -39,16 +39,7 @@ fun ToolsScreen(
             text = stringResource(R.string.item_tool),
             mContainerColor = Color.Transparent,
             navItem = { },
-            menuItems = {
-                LottieView(
-                    animationRes = R.raw.pro_anim,
-                    modifier = Modifier
-                        .size(52.dp)
-                        .bounceClick {
-                            navController.navigate(NavRoute.ProScreenRoute.route)
-                        },
-                )
-            },
+            menuItems = {},
         )
 
         LazyColumn(

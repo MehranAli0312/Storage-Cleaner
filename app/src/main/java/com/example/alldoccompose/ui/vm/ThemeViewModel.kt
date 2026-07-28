@@ -13,7 +13,11 @@ class ThemeViewModel(private val themeUseCase: ThemeUseCase) : ViewModel() {
     var isDarkTheme by mutableStateOf(false)
         private set
 
+    private var isLoaded = false
+
     fun loadTheme() {
+        if (isLoaded) return
+        isLoaded = true
         viewModelScope.launch {
             themeUseCase.getDarkMode().collect { isDark ->
                 isDarkTheme = isDark
@@ -22,6 +26,7 @@ class ThemeViewModel(private val themeUseCase: ThemeUseCase) : ViewModel() {
     }
 
     fun updateDarkTheme(isDark: Boolean) {
+        if (isDarkTheme == isDark) return
         isDarkTheme = isDark
         viewModelScope.launch {
             themeUseCase.setDarkMode(isDark)

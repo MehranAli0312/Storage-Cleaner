@@ -39,7 +39,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
@@ -64,7 +63,6 @@ import com.example.alldoccompose.ui.screens.states.BatteryOptimizeStepUi
 import com.example.alldoccompose.ui.screens.states.BatteryTip
 import com.example.alldoccompose.ui.screens.states.BatteryUiState
 import com.example.alldoccompose.ui.theme.AppMainColor
-import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.BatteryViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -82,7 +80,6 @@ fun BatteryInfoScreen(
     val viewModel: BatteryViewModel = koinViewModel(viewModelStoreOwner = storeOwner)
 
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    val splashColors = AppTheme.extendedColors
 
     LaunchedEffect(Unit) {
         viewModel.startOptimizationIfNeeded()
@@ -91,14 +88,7 @@ fun BatteryInfoScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        splashColors.splashGradientTop.copy(alpha = 0.55f),
-                        MaterialTheme.colorScheme.background,
-                    ),
-                ),
-            )
+            .background(MaterialTheme.colorScheme.background)
             .navigationBarsPadding(),
     ) {
         AppBar(
@@ -107,7 +97,6 @@ fun BatteryInfoScreen(
             } else {
                 stringResource(R.string.tool_battery_manager)
             },
-            mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_back),

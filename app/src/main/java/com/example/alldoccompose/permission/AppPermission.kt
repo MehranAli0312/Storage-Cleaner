@@ -14,27 +14,27 @@ sealed class AppPermission(
     @param:DrawableRes @get:DrawableRes val noticeIconRes: Int,
 ) {
     data object AllFilesAccess : AppPermission(
-        noticeTitleRes = R.string.permission_notice_title,
+        noticeTitleRes = R.string.permission_all_files_title,
         noticeMessageRes = R.string.permission_all_files_message,
         noticeIconRes = R.drawable.ic_permission_bell,
     )
 
     data object ModifySystemSettings : AppPermission(
-        noticeTitleRes = R.string.permission_notice_title,
+        noticeTitleRes = R.string.permission_modify_settings_title,
         noticeMessageRes = R.string.permission_modify_settings_message,
         noticeIconRes = R.drawable.ic_red_info,
     )
 
     data object ReadContacts : AppPermission(
-        noticeTitleRes = R.string.permission_notice_title,
+        noticeTitleRes = R.string.permission_contacts_title,
         noticeMessageRes = R.string.permission_contacts_message,
-        noticeIconRes = R.drawable.ic_contact,
+        noticeIconRes = R.drawable.ic_red_info,
     )
 
     data object UsageAccess : AppPermission(
-        noticeTitleRes = R.string.permission_notice_title,
+        noticeTitleRes = R.string.permission_usage_title,
         noticeMessageRes = R.string.permission_usage_access_message,
-        noticeIconRes = R.drawable.app_cleaner_feature,
+        noticeIconRes = R.drawable.ic_red_info,
     )
 
     companion object {

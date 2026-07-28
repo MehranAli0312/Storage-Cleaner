@@ -29,7 +29,6 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.example.alldoccompose.ui.animation.AppAnimation
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.theme.AppMainColor
 
 @Composable
 fun BottomNavigationBar(
@@ -82,13 +81,22 @@ fun BottomNavigationBar(
                                 item.icon
                             ),
                             contentDescription = stringResource(id = item.title),
+                            tint = if (selected) {
+                                MaterialTheme.colorScheme.primary
+                            } else {
+                                MaterialTheme.colorScheme.onSurface
+                            },
                         )
                         Spacer(modifier = Modifier.height(4.dp))
                         Text(
                             text  = stringResource(id = item.title),
                             style = MaterialTheme.typography.labelSmall.copy(
                                 fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
-                                color = if (selected) AppMainColor else MaterialTheme.colorScheme.onSurface
+                                color = if (selected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
                             ),
                         )
                     }

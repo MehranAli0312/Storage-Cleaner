@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Phone Cleaner</string>
+    <string name="app_name">Ai Cleanup</string>
     <string name="continueTv">Continue</string>
     <string name="skip">Skip</string>
     <string name="next">Next</string>
@@ -10,6 +10,9 @@
     <string name="item_battery">Battery</string>
     <string name="light_theme">Light</string>
     <string name="dark_theme">Dark</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_desc">Choose light or dark mode</string>
     <string name="splash_description">App Cleaner frees up space by removing junk files and app leftovers.</string>
     <string name="splash_logo_content_description">App Cleaner logo</string>
     <string name="ai_cleaner">Ai Cleaner</string>
@@ -63,7 +66,7 @@
     <string name="n_selected">%1$d Selected</string>
     <string name="delete_button">Delete (%1$s)</string>
     <string name="compress_save">Compress &amp; Save (%1$s)</string>
-    <string name="remove_button">Remove (%1$s)</string>
+    <string name="remove_button">Delete (%1$s)</string>
     <string name="uninstall_button">Uninstall</string>
     <string name="clear_selection">Clear selection</string>
     <string name="sort_by">Sort by: %1$s</string>
@@ -82,6 +85,10 @@
     <string name="delete_dialog_message">Are you sure you want to permanently delete these files?</string>
     <string name="delete_dialog_confirm">Delete</string>
     <string name="delete_dialog_confirm_countdown">Delete (%1$ds)</string>
+    <string name="deletion_success_congrats">Congratulations!</string>
+    <string name="deletion_success_title">Storage Cleanup Completed</string>
+    <string name="deletion_success_freed">Freed up %1$s</string>
+    <string name="deletion_success_clean_more">Clean More Medias</string>
 
     <!-- Settings Screen -->
     <string name="settings_remove_ads">Remove ADS</string>
@@ -153,13 +160,17 @@
     <string name="no_duplicate_audios">No duplicate audios found</string>
     <string name="no_duplicate_files">No duplicate files found</string>
     <string name="storage_permission_required">Storage permission is required to scan photos</string>
-    <string name="permission_notice_title">Notice</string>
-    <string name="permission_all_files_message">Permission required to read all files.</string>
-    <string name="permission_modify_settings_message">Permission required to modify system settings.</string>
-    <string name="permission_contacts_message">Permission required to read and manage contacts.</string>
-    <string name="permission_usage_access_message">Allow usage access to view installed apps and storage usage.</string>
+    <string name="permission_all_files_title">Storage Access Needed</string>
+    <string name="permission_all_files_message">Scan your device to find and remove junk, cache, and large files.</string>
+    <string name="permission_modify_settings_title">Settings Access Needed</string>
+    <string name="permission_modify_settings_message">Help us optimize battery usage and improve your device performance.</string>
+    <string name="permission_contacts_title">Contacts Access Needed</string>
+    <string name="permission_contacts_message">Find duplicate contacts and keep your address book clean and organized.</string>
+    <string name="permission_usage_title">App Usage Access Needed</string>
+    <string name="permission_usage_access_message">See installed apps and check how much storage each one is using.</string>
     <string name="usage_access_permission_required">Usage access is required to list installed apps.</string>
     <string name="go">Go</string>
+    <string name="allow">Allow</string>
     <string name="retry">Retry</string>
 
     <!-- Tools Screen -->

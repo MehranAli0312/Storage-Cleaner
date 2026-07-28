@@ -14,14 +14,6 @@ data class CleanerSuccessItem(
 
 val successItems = listOf(
     CleanerSuccessItem(
-        iconRes = R.drawable.ai_cleaner_feature,
-        titleRes = R.string.ai_cleaner,
-        descriptionRes = R.string.ai_cleaner_desc,
-        actionRes = R.string.clean,
-        route = NavRoute.AiCleanerScreenRoute.route
-
-    ),
-    CleanerSuccessItem(
         iconRes = R.drawable.wa_cleaner_feature,
         titleRes = R.string.wa_cleaner,
         descriptionRes = R.string.wa_cleaner_desc,

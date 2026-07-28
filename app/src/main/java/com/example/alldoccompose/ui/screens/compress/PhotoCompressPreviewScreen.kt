@@ -41,6 +41,7 @@ import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.compress.components.HighlightedSummary
 import com.example.alldoccompose.ui.theme.AppMainColor
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
 import com.example.alldoccompose.util.compressionSavingsRatio
 import com.example.alldoccompose.util.estimatedAfterCompression
@@ -222,6 +223,6 @@ private fun PreviewImage(path: String) {
         modifier = Modifier
             .fillMaxSize()
             .clip(RoundedCornerShape(12.dp))
-            .background(Color(0xFFE0E0E0), RoundedCornerShape(12.dp)),
+            .background(AppTheme.extendedColors.mediaPlaceholder, RoundedCornerShape(12.dp)),
     )
 }

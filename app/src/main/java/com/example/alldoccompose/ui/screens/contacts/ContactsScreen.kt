@@ -9,27 +9,20 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
@@ -44,7 +37,6 @@ import com.example.alldoccompose.ui.screens.contacts.components.ContactSectionHe
 import com.example.alldoccompose.ui.screens.contacts.model.buildContactMenuSections
 import com.example.alldoccompose.ui.vm.contact.ContactsHubViewModel
 import com.example.alldoccompose.util.states.contact.ContactsHubUiState
-import com.valentinilk.shimmer.shimmer
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -74,16 +66,7 @@ fun ContactsScreen(
     ) {
         AppBar(
             text = stringResource(R.string.contacts),
-            menuItems = {
-                LottieView(
-                    animationRes = R.raw.pro_anim,
-                    modifier = Modifier
-                        .size(52.dp)
-                        .bounceClick {
-                            navController.navigate(NavRoute.ProScreenRoute.route)
-                        },
-                )
-            },
+            menuItems = {},
         )
 
         when (val state = uiState) {

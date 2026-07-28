@@ -44,6 +44,7 @@ import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.theme.AppSecondaryColor
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.PhotoCompressUiState
@@ -131,7 +132,7 @@ fun PhotoCompressSuccessScreen(
                     .fillMaxWidth()
                     .height(320.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFFE0E0E0), RoundedCornerShape(12.dp))
+                    .background(AppTheme.extendedColors.mediaPlaceholder, RoundedCornerShape(12.dp))
             )
         }
 

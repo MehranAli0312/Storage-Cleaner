@@ -31,7 +31,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.toColorInt
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.util.toSpeedDisplay
@@ -53,6 +52,16 @@ fun SpeedGauge(
     )
     val density = LocalDensity.current
     val labelTextSizePx = with(density) { 11.sp.toPx() }
+    val labelColorArgb = MaterialTheme.colorScheme.onSurface
+        .copy(alpha = 0.65f)
+        .let { c ->
+            android.graphics.Color.argb(
+                (c.alpha * 255).toInt(),
+                (c.red * 255).toInt(),
+                (c.green * 255).toInt(),
+                (c.blue * 255).toInt(),
+            )
+        }
     val speedDisplay = animatedSpeed.toSpeedDisplay()
     val horizontalPadding = 24.dp
     val hubRadius = 10.dp
@@ -123,7 +132,7 @@ fun SpeedGauge(
                     )
                     drawContext.canvas.nativeCanvas.apply {
                         val paint = android.graphics.Paint().apply {
-                            color = "#99000000".toColorInt()
+                            color = labelColorArgb
                             textSize = labelTextSizePx
                             textAlign = android.graphics.Paint.Align.CENTER
                             isAntiAlias = true

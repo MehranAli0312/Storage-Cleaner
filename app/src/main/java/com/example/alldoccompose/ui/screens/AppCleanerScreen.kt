@@ -67,6 +67,7 @@ import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.AppManagerSortDropdownRow
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.AppsViewModel
 import com.example.alldoccompose.util.AppManagerSortOption
 import com.example.alldoccompose.util.formatStorageSize
@@ -261,7 +262,7 @@ private fun ApkListItem(
             modifier = Modifier
                 .size(52.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(Color(0xFFF0F4FF)),
+                .background(AppTheme.extendedColors.softAccent),
             contentAlignment = Alignment.Center,
         ) {
             if (imageBitmap != null) {
@@ -316,7 +317,7 @@ private fun ApkListItem(
             colors = CheckboxDefaults.colors(
                 checkmarkColor = Color.White,
                 checkedColor = MaterialTheme.colorScheme.primary,
-                uncheckedColor = MaterialTheme.colorScheme.outline,
+                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
             ),
         )
     }
@@ -343,7 +344,7 @@ private fun ApkListShimmer(modifier: Modifier = Modifier) {
                     modifier = Modifier
                         .size(52.dp)
                         .clip(RoundedCornerShape(10.dp))
-                        .background(Color(0xFFDDDDDD)),
+                        .background(AppTheme.extendedColors.mediaPlaceholder),
                 )
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -352,7 +353,7 @@ private fun ApkListShimmer(modifier: Modifier = Modifier) {
                             .fillMaxWidth(0.55f)
                             .size(14.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFFDDDDDD)),
+                            .background(AppTheme.extendedColors.mediaPlaceholder),
                     )
                     Spacer(Modifier.size(6.dp))
                     Box(
@@ -360,7 +361,7 @@ private fun ApkListShimmer(modifier: Modifier = Modifier) {
                             .fillMaxWidth(0.35f)
                             .size(11.dp)
                             .clip(RoundedCornerShape(4.dp))
-                            .background(Color(0xFFDDDDDD)),
+                            .background(AppTheme.extendedColors.mediaPlaceholder),
                     )
                 }
             }

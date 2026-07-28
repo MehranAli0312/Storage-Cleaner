@@ -132,16 +132,7 @@ fun HomeScreen(
                     },
                 )
             },
-            menuItems = {
-                LottieView(
-                    animationRes = R.raw.pro_anim,
-                    modifier = Modifier
-                        .size(52.dp)
-                        .bounceClick {
-                            navController.navigate(NavRoute.ProScreenRoute.route)
-                        },
-                )
-            },
+            menuItems = {},
         )
 
         Column(
