@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -43,6 +42,7 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.SpeedTestPhase
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.screens.bottomSheet.NoInternetBottomSheet
 import com.example.alldoccompose.ui.screens.components.SpeedDisplayText
 import com.example.alldoccompose.ui.screens.components.SpeedGauge
 import com.example.alldoccompose.ui.screens.states.InternetSpeedUiEvent
@@ -69,10 +69,14 @@ fun InternetSpeedTestScreen(
                 is InternetSpeedUiEvent.ShowToast -> {
                     context.showToast(context.getString(event.messageRes))
                 }
-
-                InternetSpeedUiEvent.NavigateToTest -> Unit
             }
         }
+    }
+
+    if (state.showNoInternetSheet) {
+        NoInternetBottomSheet(
+            onLaterClick = { navController.popBackStack() },
+        )
     }
 
     Column(

@@ -13,7 +13,7 @@ import com.example.alldoccompose.data.repoImpl.CacheFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.CleanJunkFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.EmptyFoldersRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkCleanerRepositoryImpl
-import com.example.alldoccompose.data.repoImpl.ImageCategoryScanRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.SortByAiRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.PhotoGroupScanRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkResidualFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LargeFilesRepositoryImpl
@@ -36,7 +36,7 @@ import com.example.alldoccompose.domain.repo.AppsRepository
 import com.example.alldoccompose.data.repoImpl.WhatsAppMediaRepositoryImpl
 import com.example.alldoccompose.domain.repo.BatteryRepository
 import com.example.alldoccompose.domain.repo.JunkCleanerRepository
-import com.example.alldoccompose.domain.repo.ImageCategoryScanRepository
+import com.example.alldoccompose.domain.repo.SortByAiRepository
 import com.example.alldoccompose.domain.repo.PhotoGroupScanRepository
 import com.example.alldoccompose.domain.repo.JunkResidualFilesRepository
 import com.example.alldoccompose.domain.repo.InternetSpeedRepository
@@ -96,8 +96,8 @@ val repositoryModule = module {
 
     single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get()) }
 
-    single<ImageCategoryScanRepository> {
-        ImageCategoryScanRepositoryImpl(
+    single<SortByAiRepository> {
+        SortByAiRepositoryImpl(
             getMediaFilesUseCase = get(),
             mlKitImageLabeler = get(),
         )

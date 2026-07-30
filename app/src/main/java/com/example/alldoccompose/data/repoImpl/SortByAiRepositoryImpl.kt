@@ -7,13 +7,13 @@ import android.os.Build
 import android.os.Environment
 import androidx.core.content.ContextCompat
 import com.example.alldoccompose.data.local.MlKitImageLabeler
-import com.example.alldoccompose.domain.models.ImageCategory
+import com.example.alldoccompose.domain.models.SortByAiCategory
 import com.example.alldoccompose.domain.models.MediaFile
-import com.example.alldoccompose.domain.repo.ImageCategoryScanRepository
+import com.example.alldoccompose.domain.repo.SortByAiRepository
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.util.DeleteResult
 import com.example.alldoccompose.util.FileDeleter
-import com.example.alldoccompose.util.states.ImageCategoryUiState
+import com.example.alldoccompose.util.states.SortByAiUiState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -28,19 +28,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
-class ImageCategoryScanRepositoryImpl(
+class SortByAiRepositoryImpl(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
     private val mlKitImageLabeler: MlKitImageLabeler,
-) : ImageCategoryScanRepository {
+) : SortByAiRepository {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-    private val _uiState = MutableStateFlow<ImageCategoryUiState>(ImageCategoryUiState.Idle)
+    private val _uiState = MutableStateFlow<SortByAiUiState>(SortByAiUiState.Idle)
     private var scanJob: Job? = null
 
-    override fun uiState(): StateFlow<ImageCategoryUiState> = _uiState.asStateFlow()
+    override fun uiState(): StateFlow<SortByAiUiState> = _uiState.asStateFlow()
 
-    override fun getCategory(categoryId: String): ImageCategory? {
-        val content = _uiState.value as? ImageCategoryUiState.Content ?: return null
+    override fun getCategory(categoryId: String): SortByAiCategory? {
+        val content = _uiState.value as? SortByAiUiState.Content ?: return null
         return content.categories.firstOrNull { it.id == categoryId }
     }
 
@@ -49,7 +49,7 @@ class ImageCategoryScanRepositoryImpl(
         val deleted = result.deletedPaths.toHashSet()
         if (deleted.isNotEmpty()) {
             _uiState.update { current ->
-                if (current is ImageCategoryUiState.Content) {
+                if (current is SortByAiUiState.Content) {
                     val updatedCategories = current.categories.map { category ->
                         val remainingFiles = category.files.filterNot { it.path in deleted }
                         category.copy(
@@ -71,12 +71,12 @@ class ImageCategoryScanRepositoryImpl(
 
     override fun ensureScan(context: Context, force: Boolean) {
         if (!isStoragePermissionGranted(context)) {
-            _uiState.value = ImageCategoryUiState.PermissionRequired
+            _uiState.value = SortByAiUiState.PermissionRequired
             return
         }
 
         val current = _uiState.value
-        if (!force && current is ImageCategoryUiState.Content && !current.isPartial) return
+        if (!force && current is SortByAiUiState.Content && !current.isPartial) return
         if (!force && scanJob?.isActive == true) return
 
         if (force) {
@@ -84,9 +84,9 @@ class ImageCategoryScanRepositoryImpl(
         }
 
         scanJob = scope.launch {
-            val hadCompleteContent = current is ImageCategoryUiState.Content && !current.isPartial
+            val hadCompleteContent = current is SortByAiUiState.Content && !current.isPartial
             if (!hadCompleteContent || force) {
-                _uiState.value = ImageCategoryUiState.Loading
+                _uiState.value = SortByAiUiState.Loading
             }
 
             runCatching {
@@ -94,7 +94,7 @@ class ImageCategoryScanRepositoryImpl(
                     scanAndGroupImages()
                 }
             }.onSuccess { categories ->
-                _uiState.value = ImageCategoryUiState.Content(
+                _uiState.value = SortByAiUiState.Content(
                     categories = categories,
                     scannedCount = categories.sumOf { it.count },
                     totalCount = categories.sumOf { it.count },
@@ -102,14 +102,14 @@ class ImageCategoryScanRepositoryImpl(
                 )
             }.onFailure { error ->
                 if (error is CancellationException) throw error
-                _uiState.value = ImageCategoryUiState.Error(
+                _uiState.value = SortByAiUiState.Error(
                     error.message ?: "Something went wrong",
                 )
             }
         }
     }
 
-    private suspend fun scanAndGroupImages(): List<ImageCategory> {
+    private suspend fun scanAndGroupImages(): List<SortByAiCategory> {
         val images = getMediaFilesUseCase.getImages().toList()
         if (images.isEmpty()) return emptyList()
 
@@ -138,7 +138,7 @@ class ImageCategoryScanRepositoryImpl(
         scannedCount: Int,
         totalCount: Int,
     ) {
-        _uiState.value = ImageCategoryUiState.Content(
+        _uiState.value = SortByAiUiState.Content(
             categories = buildCategories(grouped, titles),
             scannedCount = scannedCount,
             totalCount = totalCount,
@@ -149,17 +149,17 @@ class ImageCategoryScanRepositoryImpl(
     private fun buildCategories(
         grouped: Map<String, List<MediaFile>>,
         titles: Map<String, String>,
-    ): List<ImageCategory> {
+    ): List<SortByAiCategory> {
         return grouped.map { (id, files) ->
             val sortedFiles = files.sortedByDescending { it.dateModified }
-            ImageCategory(
+            SortByAiCategory(
                 id = id,
                 title = titles[id] ?: id.toDisplayTitleFromId(),
                 coverPath = sortedFiles.firstOrNull()?.path,
                 files = sortedFiles,
             )
         }.sortedWith(
-            compareByDescending<ImageCategory> { it.id != OTHER_CATEGORY_ID }
+            compareByDescending<SortByAiCategory> { it.id != OTHER_CATEGORY_ID }
                 .thenByDescending { it.count }
                 .thenBy { it.title.lowercase() },
         )

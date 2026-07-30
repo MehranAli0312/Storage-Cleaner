@@ -19,6 +19,7 @@ import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
@@ -30,11 +31,14 @@ fun CleanerProcessingScreen(
     viewModel: JunkCleanerViewModel = koinViewModel(),
 ) {
     LaunchedEffect(Unit) {
-        viewModel.cleanSelected()
+        val deletedCount = viewModel.uiState.value.categories.sumOf { it.selectedIds.size }
+        val freedBytes = viewModel.cleanSelected()
         delay(2500.milliseconds)
-        navController.navigate(NavRoute.CleanerSuccessScreenRoute.route) {
-            popUpTo(NavRoute.JunkCleanerScreenRoute.route) { inclusive = true }
-        }
+        navController.navigateToDeletionSuccess(
+            deletedCount = deletedCount,
+            freedBytes = freedBytes,
+            callerRoute = NavRoute.JunkCleanerScreenRoute.route,
+        )
     }
 
     Column(

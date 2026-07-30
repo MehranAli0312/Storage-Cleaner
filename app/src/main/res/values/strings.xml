@@ -54,6 +54,9 @@
     <string name="wa_memory_used">WhatsApp Memory Used</string>
     <string name="remaining_memory">Remaining Memory</string>
     <string name="of_storage">of %1$s</string>
+    <string name="wa_storage_of_device">of %1$s device storage</string>
+    <string name="used_label">Used</string>
+    <string name="device_free">Free</string>
     <string name="size_label">Size %1$s</string>
     <string name="scanning">Scanning…</string>
     <string name="see_all">See All</string>
@@ -73,6 +76,14 @@
     <string name="sort_by_size">Size</string>
     <string name="sort_by_date">Date</string>
     <string name="sort_by_usage">Usage</string>
+    <string name="filter_by">Filter by: %1$s</string>
+    <string name="filter_all_files">All Files</string>
+    <string name="filter_pdf">PDF</string>
+    <string name="filter_word">Word</string>
+    <string name="filter_excel">Excel</string>
+    <string name="filter_ppt">PPT</string>
+    <string name="filter_text">Text</string>
+    <string name="filter_html">HTML</string>
     <string name="app_not_in_use">Not in use</string>
     <string name="app_last_used_today">Used today</string>
     <string name="app_last_used_yesterday">Used yesterday</string>
@@ -87,7 +98,7 @@
     <string name="delete_dialog_confirm_countdown">Delete (%1$ds)</string>
     <string name="deletion_success_congrats">Congratulations!</string>
     <string name="deletion_success_title">Storage Cleanup Completed</string>
-    <string name="deletion_success_freed">Freed up %1$s</string>
+    <string name="deletion_success_freed">Freed up</string>
     <string name="deletion_success_clean_more">Clean More Medias</string>
 
     <!-- Settings Screen -->
@@ -249,6 +260,9 @@
 
     <!-- Internet Speed Test -->
     <string name="no_internet_connection">No internet connection</string>
+    <string name="no_network_connection">No Network Connection</string>
+    <string name="no_network_connection_subtitle">Turn on Wi-Fi or mobile data to measure your download and upload speeds.</string>
+    <string name="later">Later</string>
     <string name="connect_to_internet">Connect to Internet</string>
     <string name="speed_test_checking_connection">Checking internet connection…</string>
     <string name="speed_test_preparing">Preparing speed test…</string>
@@ -262,10 +276,10 @@
     <string name="speed_test_try_again">Try Again</string>
     <string name="processing">Processing</string>
     <string name="ai_cleaner_desc">Scan and clean phone files</string>
-    <string name="wa_cleaner_desc">Clear WhatsApp media and junk files</string>
-    <string name="file_cleaner_desc">Remove large and unnecessary files</string>
+    <string name="wa_cleaner_desc">Reclaim space from chats, photos, videos &amp; docs</string>
+    <string name="file_cleaner_desc">Find oversized files quietly draining your storage</string>
     <string name="clean">Clean</string>
-    <string name="app_cleaner_desc">View apps by storage size and usage time</string>
+    <string name="app_cleaner_desc">See which apps hog storage and screen time</string>
     <string name="compress">Compress</string>
     <string name="photo_compress_selected_summary">You have selected %1$d photos taking a total of %2$s of storage space on your device</string>
     <string name="photo_compress_result_summary">After compression, size is %1$s (saved %2$s)</string>

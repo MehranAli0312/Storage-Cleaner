@@ -39,7 +39,7 @@ import com.example.alldoccompose.ui.screens.components.duplicateMediaFilesCardSt
 import com.example.alldoccompose.ui.vm.AllVideosViewModel
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
 import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
-import com.example.alldoccompose.ui.vm.ImageCategoryViewModel
+import com.example.alldoccompose.ui.vm.SortByAiViewModel
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
 import com.example.alldoccompose.ui.vm.ScreenshotPhotosViewModel
 import com.example.alldoccompose.ui.vm.SimilarPhotoViewModel
@@ -51,7 +51,7 @@ import org.koin.androidx.compose.koinViewModel
 fun HomeScreen(
     navController: NavHostController,
     viewModel: JunkCleanerViewModel = koinViewModel(),
-    imageCategoryViewModel: ImageCategoryViewModel = koinViewModel(),
+    sortByAiViewModel: SortByAiViewModel = koinViewModel(),
     similarPhotoViewModel: SimilarPhotoViewModel = koinViewModel(),
     duplicatePhotoViewModel: DuplicatePhotoViewModel = koinViewModel(),
     screenshotPhotosViewModel: ScreenshotPhotosViewModel = koinViewModel(),
@@ -61,7 +61,7 @@ fun HomeScreen(
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val imageCategoryUiState by imageCategoryViewModel.uiState.collectAsStateWithLifecycle()
+    val imageCategoryUiState by sortByAiViewModel.uiState.collectAsStateWithLifecycle()
     val similarUiState by similarPhotoViewModel.uiState.collectAsStateWithLifecycle()
     val duplicateUiState by duplicatePhotoViewModel.uiState.collectAsStateWithLifecycle()
     val screenshotUiState by screenshotPhotosViewModel.uiState.collectAsStateWithLifecycle()
@@ -75,7 +75,7 @@ fun HomeScreen(
 
     LaunchedEffect(hasAllFilesAccess) {
         if (hasAllFilesAccess) {
-            imageCategoryViewModel.ensureScan(context)
+            sortByAiViewModel.ensureScan(context)
             similarPhotoViewModel.loadGroups(context)
             duplicatePhotoViewModel.loadGroups(context)
             screenshotPhotosViewModel.loadGroups(context)

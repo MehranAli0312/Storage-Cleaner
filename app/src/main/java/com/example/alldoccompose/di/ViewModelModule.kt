@@ -8,7 +8,7 @@ import com.example.alldoccompose.ui.vm.DuplicateAudioViewModel
 import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
 import com.example.alldoccompose.ui.vm.AllVideosViewModel
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
-import com.example.alldoccompose.ui.vm.ImageCategoryViewModel
+import com.example.alldoccompose.ui.vm.SortByAiViewModel
 import com.example.alldoccompose.ui.vm.ScreenshotPhotosViewModel
 import com.example.alldoccompose.ui.vm.SimilarPhotoViewModel
 import com.example.alldoccompose.ui.vm.TrashPhotosViewModel
@@ -23,7 +23,6 @@ import com.example.alldoccompose.ui.vm.contact.DuplicateContactNumbersViewModel
 import com.example.alldoccompose.ui.vm.contact.ContactsWithoutNameViewModel
 import com.example.alldoccompose.ui.vm.contact.IncompleteContactNamesViewModel
 import com.example.alldoccompose.ui.vm.contact.IncompleteContactNumbersViewModel
-import com.example.alldoccompose.ui.vm.InternetSpeedGoViewModel
 import com.example.alldoccompose.ui.vm.InternetSpeedTestViewModel
 import com.example.alldoccompose.ui.vm.LanguageViewModel
 import com.example.alldoccompose.ui.vm.SplashViewModel
@@ -48,7 +47,7 @@ val viewModelModule = module {
             optimizeBatteryStepsUseCase = get(),
         )
     }
-    viewModel { ImageCategoryViewModel(imageCategoryScanRepository = get()) }
+    viewModel { SortByAiViewModel(sortByAiRepository = get()) }
     viewModel { SimilarPhotoViewModel(photoGroupScanRepository = get()) }
     viewModel { DuplicatePhotoViewModel(photoGroupScanRepository = get()) }
     viewModel { AllVideosViewModel(photoGroupScanRepository = get()) }
@@ -126,7 +125,6 @@ val viewModelModule = module {
         )
     }
 
-    viewModel { InternetSpeedGoViewModel(get()) }
     viewModel { InternetSpeedTestViewModel(get(), get()) }
     viewModel { PhotoCompressViewModel(getMediaFilesUseCase = get()) }
     viewModel { VideoCompressViewModel(getMediaFilesUseCase = get()) }

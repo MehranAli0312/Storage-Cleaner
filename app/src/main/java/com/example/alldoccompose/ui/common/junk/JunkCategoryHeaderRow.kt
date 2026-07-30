@@ -45,7 +45,9 @@ fun JunkCategoryHeaderRow(
 
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(start = 10.dp),
     ) {
         Checkbox(
             checked = category.isAllSelected,

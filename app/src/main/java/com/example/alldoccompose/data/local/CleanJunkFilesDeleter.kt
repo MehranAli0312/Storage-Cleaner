@@ -15,7 +15,6 @@ class CleanJunkFilesDeleter {
             val file = File(path)
             if (!file.exists()) {
                 failedCount++
-                showLog("CleanJunkFilesDeleter: missing $path")
                 return@forEach
             }
 
@@ -30,10 +29,8 @@ class CleanJunkFilesDeleter {
             if (deleted) {
                 deletedCount++
                 freedBytes += sizeBytes
-                showLog("CleanJunkFilesDeleter: deleted $path")
             } else {
                 failedCount++
-                showLog("CleanJunkFilesDeleter: failed $path")
             }
         }
 

@@ -1,20 +1,12 @@
 package com.example.alldoccompose.ui.screens.category
 
-import com.example.alldoccompose.ui.theme.AppTheme
-
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,7 +18,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -43,7 +34,7 @@ import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
-import com.example.alldoccompose.ui.vm.ImageCategoryViewModel
+import com.example.alldoccompose.ui.vm.SortByAiViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import org.koin.androidx.compose.koinViewModel
 import java.net.URLDecoder
@@ -52,7 +43,7 @@ import java.net.URLDecoder
 fun ImageCategoryListScreen(
     navController: NavHostController,
     categoryIdArg: String,
-    viewModel: ImageCategoryViewModel = koinViewModel(),
+    viewModel: SortByAiViewModel = koinViewModel(),
 ) {
     val categoryId = remember(categoryIdArg) {
         URLDecoder.decode(categoryIdArg, Charsets.UTF_8.name())

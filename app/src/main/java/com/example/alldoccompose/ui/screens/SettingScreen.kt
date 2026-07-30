@@ -35,7 +35,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -53,9 +52,7 @@ import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.common.getActivity
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.models.widgetItems
 import com.example.alldoccompose.ui.screens.bottomSheet.ExitPopUp
-import com.example.alldoccompose.ui.screens.components.WidgetCard
 import com.example.alldoccompose.ui.screens.dialog.RateUsDialog
 import com.example.alldoccompose.ui.theme.brandGradientBackground
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
@@ -64,9 +61,7 @@ import com.example.alldoccompose.util.PRIVACY_POLICY
 import com.example.alldoccompose.util.contact
 import com.example.alldoccompose.util.getAppLink
 import com.example.alldoccompose.util.shareApp
-import com.example.alldoccompose.widget.WidgetPinHelper
 import com.example.common.showToast
-import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -163,40 +158,6 @@ fun SettingScreen(
                     isDarkTheme = isDarkTheme,
                     onThemeSelected = { dark -> themeViewModel.updateDarkTheme(dark) },
                 )
-            }
-
-            Spacer(Modifier.height(18.dp))
-
-            SettingSectionLabel(text = stringResource(R.string.settings_add_widgets))
-
-            Spacer(Modifier.height(8.dp))
-
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                widgetItems.forEach { item ->
-                    WidgetCard(
-                        item = item,
-                        onActionClick = {
-                            when (item.id) {
-                                "phone_cleaner" -> {
-                                    scope.launch {
-                                        when (
-                                            WidgetPinHelper.handlePhoneCleanerWidgetPin(
-                                                context = context,
-                                                junkSizeBytes = junkUiState.totalSelectedSizeBytes,
-                                            )
-                                        ) {
-                                            WidgetPinHelper.PinResult.PinRequested,
-                                            WidgetPinHelper.PinResult.AlreadyPinned,
-                                            WidgetPinHelper.PinResult.NotSupported -> Unit
-                                        }
-                                    }
-                                }
-                            }
-                        },
-                    )
-                }
             }
 
             Spacer(Modifier.height(18.dp))

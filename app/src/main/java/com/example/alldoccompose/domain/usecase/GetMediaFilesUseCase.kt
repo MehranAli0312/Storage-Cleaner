@@ -16,7 +16,8 @@ import java.io.File
 
 class GetMediaFilesUseCase(
     private val repository: MediaFilesRepository
-) {
+)
+{
 
     fun getVideos(): Flow<MediaFile> {
         return repository.getVideosFromStorage()

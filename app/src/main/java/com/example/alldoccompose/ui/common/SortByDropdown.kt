@@ -27,8 +27,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.R
-import com.example.alldoccompose.util.CleanerSortOption
 import com.example.alldoccompose.util.AppManagerSortOption
+import com.example.alldoccompose.util.CleanerSortOption
+import com.example.alldoccompose.util.DocumentTypeFilterOption
 
 @Composable
 fun SortByDropdown(
@@ -94,7 +95,7 @@ fun SortByDropdown(
                     trailingIcon = if (selected == option) {
                         {
                             Icon(
-                                painter = painterResource(R.drawable.ic_selected_language),
+                                painter = painterResource(R.drawable.ic_check_mark),
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp),
@@ -177,7 +178,7 @@ fun AppManagerSortDropdown(
                     trailingIcon = if (selected == option) {
                         {
                             Icon(
-                                painter = painterResource(R.drawable.ic_selected_language),
+                                painter = painterResource(R.drawable.ic_check_mark),
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp),
@@ -228,6 +229,118 @@ fun SortByDropdownRow(
         SortByDropdown(
             selected = selected,
             onSelected = onSelected,
+        )
+    }
+}
+
+@Composable
+fun FilterByTypeDropdown(
+    selected: DocumentTypeFilterOption,
+    onSelected: (DocumentTypeFilterOption) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    val selectedLabel = documentTypeFilterLabel(selected)
+
+    Box(modifier = modifier) {
+        Row(
+            modifier = Modifier
+                .clip(RoundedCornerShape(10.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .clickable { expanded = true }
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.filter_by, selectedLabel),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.surface,
+                ),
+            )
+            Icon(
+                painter = painterResource(R.drawable.ic_arrow_down),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
+                modifier = Modifier.size(16.dp),
+            )
+        }
+
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+            modifier = Modifier
+                .background(
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    shape = RoundedCornerShape(12.dp),
+                ),
+        ) {
+            DocumentTypeFilterOption.entries.forEach { option ->
+                DropdownMenuItem(
+                    text = {
+                        Text(
+                            text = documentTypeFilterLabel(option),
+                            style = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.surface,
+                            ),
+                        )
+                    },
+                    trailingIcon = if (selected == option) {
+                        {
+                            Icon(
+                                painter = painterResource(R.drawable.ic_check_mark),
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
+                    } else {
+                        null
+                    },
+                    onClick = {
+                        expanded = false
+                        onSelected(option)
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun documentTypeFilterLabel(option: DocumentTypeFilterOption): String = when (option) {
+    DocumentTypeFilterOption.ALL -> stringResource(R.string.filter_all_files)
+    DocumentTypeFilterOption.PDF -> stringResource(R.string.filter_pdf)
+    DocumentTypeFilterOption.WORD -> stringResource(R.string.filter_word)
+    DocumentTypeFilterOption.EXCEL -> stringResource(R.string.filter_excel)
+    DocumentTypeFilterOption.POWERPOINT -> stringResource(R.string.filter_ppt)
+    DocumentTypeFilterOption.TEXT -> stringResource(R.string.filter_text)
+    DocumentTypeFilterOption.HTML -> stringResource(R.string.filter_html)
+}
+
+@Composable
+fun FileCleanerFilterRow(
+    sortOption: CleanerSortOption,
+    onSortSelected: (CleanerSortOption) -> Unit,
+    typeFilter: DocumentTypeFilterOption,
+    onTypeFilterSelected: (DocumentTypeFilterOption) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        SortByDropdown(
+            selected = sortOption,
+            onSelected = onSortSelected,
+        )
+        FilterByTypeDropdown(
+            selected = typeFilter,
+            onSelected = onTypeFilterSelected,
         )
     }
 }

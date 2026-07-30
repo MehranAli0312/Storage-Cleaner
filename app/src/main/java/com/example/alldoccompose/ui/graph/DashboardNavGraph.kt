@@ -16,17 +16,14 @@ import com.example.alldoccompose.ui.screens.AppCleanerScreen
 import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.BatteryManagerScreen
 import com.example.alldoccompose.ui.screens.CleanerProcessingScreen
-import com.example.alldoccompose.ui.screens.CleanerSuccessScreen
-import com.example.alldoccompose.ui.screens.DeletionSuccessScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
 import com.example.alldoccompose.ui.screens.HomeScreen
-import com.example.alldoccompose.ui.screens.InternetSpeedGoScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedTestScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.LocalizeScreen
-import com.example.alldoccompose.ui.screens.MoreFeatureSuccessScreen
 import com.example.alldoccompose.ui.screens.ProScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
+import com.example.alldoccompose.ui.screens.SuccessScreen
 import com.example.alldoccompose.ui.screens.WAAudioSeeAllScreen
 import com.example.alldoccompose.ui.screens.WACleanerScreen
 import com.example.alldoccompose.ui.screens.WADocSeeAllScreen
@@ -78,7 +75,6 @@ fun DashboardNavGraph(
 
         addAiCleanerScreen(navController, this)
         addCleanerProcessingScreen(navController, this)
-        addCleanerSuccessScreen(navController, this)
         addAiMediaSeeAllScreen(navController, this)
         addAiApkSeeAllScreen(navController, this)
         addAiLargeFilesSeeAllScreen(navController, this)
@@ -100,7 +96,6 @@ fun DashboardNavGraph(
         addDuplicateFileScreen(navController, this)
 
         addBatteryManagerScreen(navController, this)
-        addInternetSpeedGoScreen(navController, this)
         addInternetSpeedTestScreen(navController, this)
         addLanguageScreen(navController, this)
 
@@ -108,7 +103,6 @@ fun DashboardNavGraph(
 
         addPhotoCompressGraph(navController, this)
 
-        addMoreFeatureSuccessScreen(navController, this)
         addDeletionSuccessScreen(navController, this)
         addVideoPlayerScreen(navController, this)
 
@@ -295,16 +289,6 @@ private fun addCleanerProcessingScreen(
     }
 }
 
-private fun addCleanerSuccessScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.CleanerSuccessScreenRoute.route
-    ) {
-        CleanerSuccessScreen(navController = navController)
-    }
-}
-
 private fun addAiMediaSeeAllScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -477,16 +461,6 @@ private fun addBatteryManagerScreen(
     }
 }
 
-private fun addInternetSpeedGoScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.InternetSpeedGoScreenRoute.route
-    ) {
-        InternetSpeedGoScreen(navController = navController)
-    }
-}
-
 private fun addInternetSpeedTestScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -520,25 +494,12 @@ private fun addProScreen(
     }
 }
 
-private fun addMoreFeatureSuccessScreen(
-    navController: NavHostController,
-    navGraphBuilder: NavGraphBuilder,
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.MoreFeatureSuccessScreenRoute.route,
-        arguments = listOf(navArgument("callerRoute") { type = NavType.StringType }),
-    ) { backStackEntry ->
-        val callerRoute = backStackEntry.arguments?.getString("callerRoute") ?: ""
-        MoreFeatureSuccessScreen(navController = navController, callerRoute = callerRoute)
-    }
-}
-
 private fun addDeletionSuccessScreen(
     navController: NavHostController,
     navGraphBuilder: NavGraphBuilder,
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.DeletionSuccessScreenRoute.route,
+        route = NavRoute.SuccessScreenRoute.route,
         arguments = listOf(
             navArgument("deletedCount") { type = NavType.IntType },
             navArgument("freedBytes") { type = NavType.LongType },
@@ -551,11 +512,10 @@ private fun addDeletionSuccessScreen(
             backStackEntry.arguments?.getString("callerRoute").orEmpty(),
             "UTF-8",
         )
-        DeletionSuccessScreen(
+        SuccessScreen(
             navController = navController,
             deletedCount = deletedCount,
             freedBytes = freedBytes,
-            callerRoute = callerRoute,
         )
     }
 }

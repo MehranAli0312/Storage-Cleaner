@@ -1,14 +1,14 @@
 package com.example.alldoccompose.domain.repo
 
 import android.content.Context
-import com.example.alldoccompose.domain.models.ImageCategory
+import com.example.alldoccompose.domain.models.SortByAiCategory
 import com.example.alldoccompose.util.DeleteResult
-import com.example.alldoccompose.util.states.ImageCategoryUiState
+import com.example.alldoccompose.util.states.SortByAiUiState
 import kotlinx.coroutines.flow.StateFlow
 
-interface ImageCategoryScanRepository {
-    fun uiState(): StateFlow<ImageCategoryUiState>
+interface SortByAiRepository {
+    fun uiState(): StateFlow<SortByAiUiState>
     fun ensureScan(context: Context, force: Boolean = false)
-    fun getCategory(categoryId: String): ImageCategory?
+    fun getCategory(categoryId: String): SortByAiCategory?
     suspend fun deleteFiles(paths: List<String>): DeleteResult
 }

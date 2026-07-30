@@ -3,31 +3,31 @@ package com.example.alldoccompose.ui.vm
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.alldoccompose.domain.models.ImageCategory
-import com.example.alldoccompose.domain.repo.ImageCategoryScanRepository
+import com.example.alldoccompose.domain.models.SortByAiCategory
+import com.example.alldoccompose.domain.repo.SortByAiRepository
 import com.example.alldoccompose.util.DeleteResult
-import com.example.alldoccompose.util.states.ImageCategoryUiState
+import com.example.alldoccompose.util.states.SortByAiUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class ImageCategoryViewModel(
-    private val imageCategoryScanRepository: ImageCategoryScanRepository,
+class SortByAiViewModel(
+    private val sortByAiRepository: SortByAiRepository,
 ) : ViewModel() {
 
-    val uiState: StateFlow<ImageCategoryUiState> = imageCategoryScanRepository.uiState()
+    val uiState: StateFlow<SortByAiUiState> = sortByAiRepository.uiState()
 
     private val _selectedPaths = MutableStateFlow<Set<String>>(emptySet())
     val selectedPaths: StateFlow<Set<String>> = _selectedPaths.asStateFlow()
 
     fun ensureScan(context: Context, force: Boolean = false) {
-        imageCategoryScanRepository.ensureScan(context, force)
+        sortByAiRepository.ensureScan(context, force)
     }
 
-    fun getCategory(categoryId: String): ImageCategory? =
-        imageCategoryScanRepository.getCategory(categoryId)
+    fun getCategory(categoryId: String): SortByAiCategory? =
+        sortByAiRepository.getCategory(categoryId)
 
     fun toggleSelection(path: String) {
         _selectedPaths.update { current ->
@@ -49,7 +49,7 @@ class ImageCategoryViewModel(
         if (paths.isEmpty()) return
 
         viewModelScope.launch {
-            val result = imageCategoryScanRepository.deleteFiles(paths)
+            val result = sortByAiRepository.deleteFiles(paths)
             _selectedPaths.update { it - result.deletedPaths.toSet() }
             onDone(result)
         }

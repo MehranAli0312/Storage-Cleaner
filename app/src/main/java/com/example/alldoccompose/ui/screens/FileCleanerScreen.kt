@@ -54,7 +54,7 @@ import com.example.alldoccompose.domain.models.AllDocumentEntity
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.SelectAllAction
-import com.example.alldoccompose.ui.common.SortByDropdownRow
+import com.example.alldoccompose.ui.common.FileCleanerFilterRow
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
@@ -63,6 +63,8 @@ import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.AllDocumentViewModel
 import com.example.alldoccompose.util.DocumentType
 import com.example.alldoccompose.util.CleanerSortOption
+import com.example.alldoccompose.util.DocumentTypeFilterOption
+import com.example.alldoccompose.util.filteredByDocumentType
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.sortedByCleanerOption
 import com.example.alldoccompose.util.states.AllDocumentsExtractionState
@@ -89,16 +91,23 @@ fun FileCleanerScreen(
     val allItems = state.documentItems()
     val isLoading = state is AllDocumentsExtractionState.Loading
     var sortOption by remember { mutableStateOf(CleanerSortOption.SIZE) }
+    var typeFilter by remember { mutableStateOf(DocumentTypeFilterOption.ALL) }
     val listState = rememberLazyListState()
-    val sortedItems = remember(allItems, sortOption) {
-        allItems.sortedByCleanerOption(
+    val filteredItems = remember(allItems, typeFilter) {
+        allItems.filteredByDocumentType(
+            option = typeFilter,
+            typeSelector = { it.documentType },
+        )
+    }
+    val sortedItems = remember(filteredItems, sortOption) {
+        filteredItems.sortedByCleanerOption(
             option = sortOption,
             sizeSelector = { it.sizeInBytes },
             dateSelector = { it.dateModifiedRaw },
         )
     }
 
-    LaunchedEffect(sortOption) {
+    LaunchedEffect(sortOption, typeFilter) {
         listState.scrollToItem(0)
     }
 
@@ -163,22 +172,28 @@ fun FileCleanerScreen(
 
         when {
             isLoading -> FileCleanerListShimmer(modifier = Modifier.weight(1f))
-            sortedItems.isEmpty() -> FileCleanerEmptyHint(modifier = Modifier.weight(1f))
+            allItems.isEmpty() -> FileCleanerEmptyHint(modifier = Modifier.weight(1f))
             else -> {
-                SortByDropdownRow(
-                    selected = sortOption,
-                    onSelected = { sortOption = it },
+                FileCleanerFilterRow(
+                    sortOption = sortOption,
+                    onSortSelected = { sortOption = it },
+                    typeFilter = typeFilter,
+                    onTypeFilterSelected = { typeFilter = it },
                 )
-                FileCleanerList(
-                    modifier = Modifier.weight(1f),
-                    listState = listState,
-                    items = sortedItems,
-                    selectedPaths = selectedPaths,
-                    onToggle = { path ->
-                        if (path in selectedPaths) selectedPaths.remove(path)
-                        else selectedPaths.add(path)
-                    },
-                )
+                if (sortedItems.isEmpty()) {
+                    FileCleanerEmptyHint(modifier = Modifier.weight(1f))
+                } else {
+                    FileCleanerList(
+                        modifier = Modifier.weight(1f),
+                        listState = listState,
+                        items = sortedItems,
+                        selectedPaths = selectedPaths,
+                        onToggle = { path ->
+                            if (path in selectedPaths) selectedPaths.remove(path)
+                            else selectedPaths.add(path)
+                        },
+                    )
+                }
             }
         }
 

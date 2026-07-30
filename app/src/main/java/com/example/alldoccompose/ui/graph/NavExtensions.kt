@@ -3,16 +3,6 @@ package com.example.alldoccompose.ui.graph
 import androidx.navigation.NavController
 import java.net.URLEncoder
 
-fun NavController.navigateToMoreFeatureSuccess(callerRoute: String? = null) {
-    val finalCallerRoute = callerRoute ?: currentBackStackEntry?.destination?.route ?: ""
-    navigate(NavRoute.MoreFeatureSuccessScreenRoute.createRoute(finalCallerRoute)) {
-        popUpTo(NavRoute.HomeScreenRoute.route) {
-            inclusive = false
-        }
-        launchSingleTop = true
-    }
-}
-
 fun NavController.navigateToDeletionSuccess(
     deletedCount: Int,
     freedBytes: Long,
@@ -23,15 +13,40 @@ fun NavController.navigateToDeletionSuccess(
         "UTF-8",
     )
     navigate(
-        NavRoute.DeletionSuccessScreenRoute.createRoute(
+        NavRoute.SuccessScreenRoute.createRoute(
             deletedCount = deletedCount,
             freedBytes = freedBytes,
             callerRoute = finalCallerRoute,
         ),
     ) {
-        popUpTo(NavRoute.HomeScreenRoute.route) {
-            inclusive = false
-        }
+        popUpTo(graph.id) { inclusive = true }
+        launchSingleTop = true
+    }
+}
+
+/** Clears the entire nav graph stack and lands on [route]. */
+fun NavController.navigateClearingBackStack(route: String) {
+    navigate(route) {
+        popUpTo(graph.id) { inclusive = true }
+        launchSingleTop = true
+    }
+}
+
+/**
+ * Clears the stack, restores Home as root, then opens [route] on top.
+ * Back from [route] returns to Home — never to intermediate/success screens.
+ */
+fun NavController.navigateFromHomeClearingBackStack(route: String) {
+    val home = NavRoute.HomeScreenRoute.route
+    if (route == home) {
+        navigateClearingBackStack(home)
+        return
+    }
+    navigate(home) {
+        popUpTo(graph.id) { inclusive = true }
+        launchSingleTop = true
+    }
+    navigate(route) {
         launchSingleTop = true
     }
 }

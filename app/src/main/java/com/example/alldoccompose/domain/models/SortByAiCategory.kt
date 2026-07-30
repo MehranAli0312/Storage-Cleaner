@@ -6,7 +6,7 @@ import kotlinx.parcelize.Parcelize
 
 @Keep
 @Parcelize
-data class ImageCategory(
+data class SortByAiCategory(
     val id: String,
     val title: String,
     val coverPath: String?,

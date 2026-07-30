@@ -2,8 +2,15 @@ package com.example.alldoccompose.ui.screens
 
 import android.os.Environment
 import android.os.StatFs
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,10 +26,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -36,6 +43,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -50,12 +61,12 @@ import androidx.core.net.toUri
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
-import com.example.alldoccompose.ui.graph.NavRoute
 import coil.request.ImageRequest
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.WhatsAppMediaEntity
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
 import com.example.alldoccompose.util.WhatsAppMediaType
@@ -94,10 +105,11 @@ fun WACleanerScreen(
     val totalWaSizeBytes = imageItems.totalBytes() + videoItems.totalBytes() +
             audioItems.totalBytes() + documentItems.totalBytes()
 
-    val totalDeviceBytes = remember {
+    val (totalDeviceBytes, freeDeviceBytes) = remember {
         runCatching {
-            StatFs(Environment.getExternalStorageDirectory().path).totalBytes
-        }.getOrDefault(128L * 1024 * 1024 * 1024)
+            val stat = StatFs(Environment.getExternalStorageDirectory().path)
+            stat.totalBytes to stat.availableBytes
+        }.getOrDefault(128L * 1024 * 1024 * 1024 to 64L * 1024 * 1024 * 1024)
     }
 
     val waPercent = if (totalDeviceBytes > 0) {
@@ -136,6 +148,7 @@ fun WACleanerScreen(
                 waPercent = waPercent,
                 waUsedBytes = totalWaSizeBytes,
                 totalDeviceBytes = totalDeviceBytes,
+                freeDeviceBytes = freeDeviceBytes,
             )
 
 
@@ -215,115 +228,340 @@ private fun StorageIndicatorCard(
     waPercent: Float,
     waUsedBytes: Long,
     totalDeviceBytes: Long,
+    freeDeviceBytes: Long,
 ) {
-    // Actual percent used for label — keep real precision
+    val hasData = waUsedBytes > 0L
+    val targetFraction = if (hasData) (waPercent / 100f).coerceIn(0.02f, 1f) else 0f
+
+    val animatedFraction by animateFloatAsState(
+        targetValue = targetFraction,
+        animationSpec = tween(durationMillis = 1400, easing = FastOutSlowInEasing),
+        label = "WaProgress",
+    )
     val animatedPercent by animateFloatAsState(
         targetValue = waPercent,
-        animationSpec = tween(durationMillis = 1200),
+        animationSpec = tween(durationMillis = 1400, easing = FastOutSlowInEasing),
         label = "WaPercent",
     )
 
-    // Visual arc always shows at least 2% so the ring is never empty when
-    // there IS data, even if the true value rounds to 0%
-    val hasData = waUsedBytes > 0L
-    val visualPercent by animateFloatAsState(
-        targetValue = if (hasData) waPercent.coerceAtLeast(2f) else 0f,
-        animationSpec = tween(durationMillis = 1200),
-        label = "WaPercentVisual",
-    )
-
-    // Label: show "< 1%" instead of "0%" for tiny but non-zero values
     val percentLabel = when {
         !hasData -> stringResource(R.string.percent_label, 0)
         waPercent < 1f -> stringResource(R.string.less_than_one_percent)
         else -> stringResource(R.string.percent_label, animatedPercent.toInt())
     }
 
+    val primary = MaterialTheme.colorScheme.primary
+    val secondary = MaterialTheme.colorScheme.tertiary
+    val trackColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+    val onAccent = AppTheme.extendedColors.onSoftAccent
+    val onAccentMuted = AppTheme.extendedColors.onSoftAccentMuted
+
+    val infinite = rememberInfiniteTransition(label = "WaStorageLux")
+    val shimmerPhase by infinite.animateFloat(
+        initialValue = -0.35f,
+        targetValue = 1.35f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2200, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "shimmer",
+    )
+    val glowPulse by infinite.animateFloat(
+        initialValue = 0.4f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1400, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "glow",
+    )
+    val ripplePhase by infinite.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1800, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "ripple",
+    )
+
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = AppTheme.extendedColors.softAccent),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
+                .padding(horizontal = 18.dp, vertical = 18.dp),
         ) {
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier.size(100.dp),
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                val trackColor = MaterialTheme.colorScheme.primaryContainer
-                val progressColor = MaterialTheme.colorScheme.primary
-                androidx.compose.foundation.Canvas(modifier = Modifier.fillMaxSize()) {
-                    val strokeWidth = 10.dp.toPx()
-                    val sweepAngle = 270f * (visualPercent / 100f)
-                    drawArc(
-                        color = trackColor,
-                        startAngle = 135f,
-                        sweepAngle = 270f,
-                        useCenter = false,
-                        style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.wa_memory_used),
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            fontWeight = FontWeight.Medium,
+                            color = onAccentMuted,
+                            letterSpacing = 0.3.sp,
+                        ),
                     )
-                    if (sweepAngle > 0f) {
-                        drawArc(
-                            color = progressColor,
-                            startAngle = 135f,
-                            sweepAngle = sweepAngle,
-                            useCenter = false,
-                            style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
-                        )
-                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        text = waUsedBytes.formatStorageSize(),
+                        style = MaterialTheme.typography.headlineSmall.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = onAccent,
+                            fontSize = 26.sp,
+                        ),
+                    )
+                    Text(
+                        text = stringResource(
+                            R.string.wa_storage_of_device,
+                            totalDeviceBytes.formatStorageSize(),
+                        ),
+                        style = MaterialTheme.typography.bodySmall.copy(
+                            color = onAccentMuted,
+                        ),
+                    )
                 }
-                Text(
-                    text = percentLabel,
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary,
-                        fontSize = if (waPercent < 1f && hasData) 14.sp else 20.sp,
-                    ),
-                )
+
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(
+                            Brush.horizontalGradient(
+                                listOf(
+                                    primary.copy(alpha = 0.18f),
+                                    secondary.copy(alpha = 0.28f),
+                                )
+                            )
+                        )
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = percentLabel,
+                        style = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = primary,
+                            fontSize = if (waPercent < 1f && hasData) 15.sp else 18.sp,
+                        ),
+                    )
+                }
             }
 
-            Spacer(Modifier.width(20.dp))
+            Spacer(Modifier.height(18.dp))
 
-            Column {
-                Text(
-                    text = stringResource(R.string.wa_memory_used),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Normal,
-                        color = AppTheme.extendedColors.onSoftAccentMuted,
-                    ),
+            LuxuryLinearProgress(
+                progress = animatedFraction,
+                showEffects = hasData && animatedFraction > 0f,
+                primary = primary,
+                secondary = secondary,
+                trackColor = trackColor,
+                shimmerPhase = shimmerPhase,
+                glowPulse = glowPulse,
+                ripplePhase = ripplePhase,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(28.dp),
+            )
+
+            Spacer(Modifier.height(16.dp))
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                StorageStatChip(
+                    color = primary,
+                    label = stringResource(R.string.used_label),
+                    value = waUsedBytes.formatStorageSize(),
+                    muted = onAccentMuted,
+                    strong = onAccent,
                 )
-                Text(
-                    text = waUsedBytes.formatStorageSize(),
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Medium,
-                        color = AppTheme.extendedColors.onSoftAccent,
-                    ),
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = stringResource(R.string.remaining_memory),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        fontWeight = FontWeight.Normal,
-                        color = AppTheme.extendedColors.onSoftAccentMuted,
-                    ),
-                )
-                Text(
-                    text = stringResource(
-                        R.string.of_storage,
-                        totalDeviceBytes.formatStorageSize()
-                    ),
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.Medium,
-                        color = AppTheme.extendedColors.onSoftAccent,
-                    ),
+                StorageStatChip(
+                    color = secondary,
+                    label = stringResource(R.string.device_free),
+                    value = freeDeviceBytes.formatStorageSize(),
+                    muted = onAccentMuted,
+                    strong = onAccent,
+                    alignEnd = true,
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun StorageStatChip(
+    color: Color,
+    label: String,
+    value: String,
+    muted: Color,
+    strong: Color,
+    alignEnd: Boolean = false,
+) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        if (!alignEnd) {
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(color),
+            )
+            Spacer(Modifier.size(8.dp))
+        }
+        Column(horizontalAlignment = if (alignEnd) Alignment.End else Alignment.Start) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelSmall.copy(color = muted),
+            )
+            Text(
+                text = value,
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    color = strong,
+                ),
+            )
+        }
+        if (alignEnd) {
+            Spacer(Modifier.size(8.dp))
+            Box(
+                modifier = Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(color),
+            )
+        }
+    }
+}
+
+@Composable
+private fun LuxuryLinearProgress(
+    progress: Float,
+    showEffects: Boolean,
+    primary: Color,
+    secondary: Color,
+    trackColor: Color,
+    shimmerPhase: Float,
+    glowPulse: Float,
+    ripplePhase: Float,
+    modifier: Modifier = Modifier,
+) {
+    Canvas(modifier = modifier) {
+        val barHeight = 12.dp.toPx()
+        val top = (size.height - barHeight) / 2f
+        val radius = CornerRadius(barHeight / 2f, barHeight / 2f)
+        val fillWidth = (size.width * progress.coerceIn(0f, 1f)).coerceAtLeast(
+            if (progress > 0f) barHeight else 0f
+        )
+
+        // Soft ambient glow behind the track
+        drawRoundRect(
+            brush = Brush.horizontalGradient(
+                listOf(
+                    primary.copy(alpha = 0.10f * glowPulse),
+                    secondary.copy(alpha = 0.16f * glowPulse),
+                    Color.Transparent,
+                )
+            ),
+            topLeft = Offset(0f, top - 4.dp.toPx()),
+            size = Size(size.width, barHeight + 8.dp.toPx()),
+            cornerRadius = CornerRadius(barHeight, barHeight),
+        )
+
+        // Track
+        drawRoundRect(
+            color = trackColor,
+            topLeft = Offset(0f, top),
+            size = Size(size.width, barHeight),
+            cornerRadius = radius,
+        )
+
+        if (fillWidth <= 0f) return@Canvas
+
+        // Gradient fill
+        drawRoundRect(
+            brush = Brush.horizontalGradient(
+                colors = listOf(primary, secondary, primary.copy(alpha = 0.9f)),
+                startX = 0f,
+                endX = fillWidth,
+            ),
+            topLeft = Offset(0f, top),
+            size = Size(fillWidth, barHeight),
+            cornerRadius = radius,
+        )
+
+        if (!showEffects) return@Canvas
+
+        // Moving shimmer highlight across the filled bar
+        val shimmerCenter = fillWidth * shimmerPhase
+        val shimmerHalf = fillWidth * 0.22f
+        drawRoundRect(
+            brush = Brush.horizontalGradient(
+                colorStops = arrayOf(
+                    0f to Color.Transparent,
+                    0.45f to Color.White.copy(alpha = 0.35f),
+                    0.55f to Color.White.copy(alpha = 0.55f),
+                    1f to Color.Transparent,
+                ),
+                startX = shimmerCenter - shimmerHalf,
+                endX = shimmerCenter + shimmerHalf,
+            ),
+            topLeft = Offset(0f, top),
+            size = Size(fillWidth, barHeight),
+            cornerRadius = radius,
+        )
+
+        // Leading-edge glow + ripple rings
+        val tipX = fillWidth - barHeight / 2f
+        val tipY = size.height / 2f
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(
+                    Color.White.copy(alpha = 0.55f * glowPulse),
+                    secondary.copy(alpha = 0.4f * glowPulse),
+                    Color.Transparent,
+                ),
+                center = Offset(tipX, tipY),
+                radius = barHeight * 2.4f,
+            ),
+            radius = barHeight * 2.4f,
+            center = Offset(tipX, tipY),
+        )
+
+        // Expanding ripple rings at the tip
+        val rippleRadius = barHeight * (0.8f + ripplePhase * 1.8f)
+        drawCircle(
+            color = secondary.copy(alpha = (1f - ripplePhase) * 0.5f),
+            radius = rippleRadius,
+            center = Offset(tipX, tipY),
+            style = Stroke(width = 1.6.dp.toPx(), cap = StrokeCap.Round),
+        )
+        val ripple2 = ((ripplePhase + 0.45f) % 1f)
+        drawCircle(
+            color = primary.copy(alpha = (1f - ripple2) * 0.35f),
+            radius = barHeight * (0.8f + ripple2 * 1.8f),
+            center = Offset(tipX, tipY),
+            style = Stroke(width = 1.2.dp.toPx(), cap = StrokeCap.Round),
+        )
+
+        // Crisp tip jewel
+        drawCircle(
+            color = Color.White.copy(alpha = 0.95f),
+            radius = barHeight * 0.32f,
+            center = Offset(tipX, tipY),
+        )
+        drawCircle(
+            color = primary,
+            radius = barHeight * 0.16f,
+            center = Offset(tipX, tipY),
+        )
     }
 }
 

@@ -28,9 +28,34 @@ class InternetSpeedTestViewModel(
     val events = _events.asSharedFlow()
 
     private var speedTestJob: Job? = null
+    private var hasStartedTest = false
+    private var hasHandledInitialConnection = false
 
     init {
-        startSpeedTest()
+        observeConnectivity()
+    }
+
+    private fun observeConnectivity() {
+        viewModelScope.launch {
+            checkInternetConnectivityUseCase.observe().collect { connected ->
+                _uiState.update { it.copy(isCheckingConnection = false) }
+
+                if (!hasHandledInitialConnection) {
+                    hasHandledInitialConnection = true
+                    if (connected) {
+                        startSpeedTest()
+                    } else {
+                        _uiState.update { it.copy(showNoInternetSheet = true) }
+                    }
+                    return@collect
+                }
+
+                if (connected && _uiState.value.showNoInternetSheet) {
+                    _uiState.update { it.copy(showNoInternetSheet = false) }
+                    startSpeedTest()
+                }
+            }
+        }
     }
 
     fun startSpeedTest() {
@@ -39,14 +64,20 @@ class InternetSpeedTestViewModel(
         speedTestJob = viewModelScope.launch {
             val connected = checkInternetConnectivityUseCase()
             if (!connected) {
-                _uiState.value = InternetSpeedTestUiState(
-                    phase = SpeedTestPhase.ERROR,
-                    statusMessageRes = R.string.no_internet_connection,
-                )
-                _events.emit(InternetSpeedUiEvent.ShowToast(R.string.no_internet_connection))
+                _uiState.update {
+                    it.copy(
+                        showNoInternetSheet = true,
+                        phase = SpeedTestPhase.IDLE,
+                        isRunning = false,
+                        showTryAgain = false,
+                        isCheckingConnection = false,
+                        statusMessageRes = null,
+                    )
+                }
                 return@launch
             }
 
+            hasStartedTest = true
             _uiState.value = InternetSpeedTestUiState(
                 phase = SpeedTestPhase.CONNECTING,
                 isRunning = true,
@@ -83,6 +114,7 @@ class InternetSpeedTestViewModel(
     }
 
     fun onTryAgainClicked() {
+        hasStartedTest = false
         _uiState.value = InternetSpeedTestUiState(
             phase = SpeedTestPhase.IDLE,
             isRunning = true,

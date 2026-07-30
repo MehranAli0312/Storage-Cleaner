@@ -28,8 +28,8 @@ private object Routes {
     const val PHOTO_COMPRESS_SUCCESS_SCREEN = "PHOTO_COMPRESS_SUCCESS_SCREEN"
     const val VIDEO_COMPRESS_PREVIEW_SCREEN = "VIDEO_COMPRESS_PREVIEW_SCREEN"
     const val VIDEO_COMPRESS_SUCCESS_SCREEN = "VIDEO_COMPRESS_SUCCESS_SCREEN"
-    const val MORE_FEATURE_SUCCESS_SCREEN = "MORE_FEATURE_SUCCESS_SCREEN/{callerRoute}"
-    const val DELETION_SUCCESS_SCREEN = "DELETION_SUCCESS_SCREEN/{deletedCount}/{freedBytes}/{callerRoute}"
+    const val SUCCESS_SCREEN =
+        "DELETION_SUCCESS_SCREEN/{deletedCount}/{freedBytes}/{callerRoute}"
 
     const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
@@ -39,7 +39,6 @@ private object Routes {
     const val WA_DOC_SEE_ALL_SCREEN = "WA_DOC_SEE_ALL_SCREEN"
     const val AI_CLEANER_SCREEN = "AI_CLEANER_SCREEN"
     const val CLEANER_PROCESSING_SCREEN = "CLEANER_PROCESSING_SCREEN"
-    const val CLEANER_SUCCESS_SCREEN = "CLEANER_SUCCESS_SCREEN"
     const val AI_MEDIA_SEE_ALL_SCREEN = "AI_MEDIA_SEE_ALL_SCREEN/{mediaType}"
     const val AI_APK_SEE_ALL_SCREEN = "AI_APK_SEE_ALL_SCREEN"
     const val AI_LARGE_FILES_SEE_ALL_SCREEN = "AI_LARGE_FILES_SEE_ALL_SCREEN"
@@ -56,7 +55,6 @@ private object Routes {
     const val DUPLICATE_FILE_SCREEN = "DUPLICATE_FILE_SCREEN"
     const val IMAGE_CATEGORY_LIST_SCREEN = "IMAGE_CATEGORY_LIST_SCREEN/{categoryId}"
     const val BATTERY_MANAGER_SCREEN = "BATTERY_MANAGER_SCREEN"
-    const val INTERNET_SPEED_GO_SCREEN = "INTERNET_SPEED_GO_SCREEN"
     const val INTERNET_SPEED_TEST_SCREEN = "INTERNET_SPEED_TEST_SCREEN"
     const val VIDEO_PLAYER_SCREEN = "VIDEO_PLAYER_SCREEN/{videoPath}"
 }
@@ -68,10 +66,14 @@ sealed class NavRoute(val route: String) {
     data object HomeScreenRoute : NavRoute(Routes.HOME_SCREEN)
     data object ContactsScreenRoute : NavRoute(Routes.CONTACTS_SCREEN)
     data object ContactDuplicateNamesScreenRoute : NavRoute(Routes.CONTACT_DUPLICATE_NAMES_SCREEN)
-    data object ContactDuplicateNumbersScreenRoute : NavRoute(Routes.CONTACT_DUPLICATE_NUMBERS_SCREEN)
+    data object ContactDuplicateNumbersScreenRoute :
+        NavRoute(Routes.CONTACT_DUPLICATE_NUMBERS_SCREEN)
+
     data object ContactDuplicateEmailsScreenRoute : NavRoute(Routes.CONTACT_DUPLICATE_EMAILS_SCREEN)
     data object ContactIncompleteNamesScreenRoute : NavRoute(Routes.CONTACT_INCOMPLETE_NAMES_SCREEN)
-    data object ContactIncompleteNumbersScreenRoute : NavRoute(Routes.CONTACT_INCOMPLETE_NUMBERS_SCREEN)
+    data object ContactIncompleteNumbersScreenRoute :
+        NavRoute(Routes.CONTACT_INCOMPLETE_NUMBERS_SCREEN)
+
     data object ContactWithoutNameScreenRoute : NavRoute(Routes.CONTACT_WITHOUT_NAME_SCREEN)
     data object ContactAllContactsScreenRoute : NavRoute(Routes.CONTACT_ALL_CONTACTS_SCREEN)
     data object ContactBackupContactsScreenRoute : NavRoute(Routes.CONTACT_BACKUP_CONTACTS_SCREEN)
@@ -79,6 +81,7 @@ sealed class NavRoute(val route: String) {
         fun createRoute(backupId: String) =
             "CONTACT_BACKUP_DETAIL_SCREEN/${java.net.URLEncoder.encode(backupId, "UTF-8")}"
     }
+
     data object ToolsScreenRoute : NavRoute(Routes.TOOLS_SCREEN)
 
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
@@ -93,11 +96,8 @@ sealed class NavRoute(val route: String) {
     data object PhotoCompressSuccessScreenRoute : NavRoute(Routes.PHOTO_COMPRESS_SUCCESS_SCREEN)
     data object VideoCompressPreviewScreenRoute : NavRoute(Routes.VIDEO_COMPRESS_PREVIEW_SCREEN)
     data object VideoCompressSuccessScreenRoute : NavRoute(Routes.VIDEO_COMPRESS_SUCCESS_SCREEN)
-    data object MoreFeatureSuccessScreenRoute : NavRoute(Routes.MORE_FEATURE_SUCCESS_SCREEN) {
-        fun createRoute(callerRoute: String) = "MORE_FEATURE_SUCCESS_SCREEN/$callerRoute"
-    }
 
-    data object DeletionSuccessScreenRoute : NavRoute(Routes.DELETION_SUCCESS_SCREEN) {
+    data object SuccessScreenRoute : NavRoute(Routes.SUCCESS_SCREEN) {
         fun createRoute(deletedCount: Int, freedBytes: Long, callerRoute: String) =
             "DELETION_SUCCESS_SCREEN/$deletedCount/$freedBytes/$callerRoute"
     }
@@ -114,7 +114,6 @@ sealed class NavRoute(val route: String) {
     data object WADocSeeAllScreenRoute : NavRoute(Routes.WA_DOC_SEE_ALL_SCREEN)
     data object AiCleanerScreenRoute : NavRoute(Routes.AI_CLEANER_SCREEN)
     data object CleanerProcessingScreenRoute : NavRoute(Routes.CLEANER_PROCESSING_SCREEN)
-    data object CleanerSuccessScreenRoute : NavRoute(Routes.CLEANER_SUCCESS_SCREEN)
     data object AiMediaSeeAllScreenRoute : NavRoute(Routes.AI_MEDIA_SEE_ALL_SCREEN) {
         fun createRoute(mediaType: String) = "AI_MEDIA_SEE_ALL_SCREEN/$mediaType"
     }
@@ -139,7 +138,6 @@ sealed class NavRoute(val route: String) {
     }
 
     data object BatteryManagerScreenRoute : NavRoute(Routes.BATTERY_MANAGER_SCREEN)
-    data object InternetSpeedGoScreenRoute : NavRoute(Routes.INTERNET_SPEED_GO_SCREEN)
     data object InternetSpeedTestScreenRoute : NavRoute(Routes.INTERNET_SPEED_TEST_SCREEN)
 
     data object VideoPlayerScreenRoute : NavRoute(Routes.VIDEO_PLAYER_SCREEN) {

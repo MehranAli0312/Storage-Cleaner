@@ -39,16 +39,16 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.alldoccompose.R
-import com.example.alldoccompose.domain.models.ImageCategory
+import com.example.alldoccompose.domain.models.SortByAiCategory
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.util.formatStorageSize
-import com.example.alldoccompose.util.states.ImageCategoryUiState
+import com.example.alldoccompose.util.states.SortByAiUiState
 import java.io.File
 
 @Composable
 fun HomeImageCategoriesRow(
-    uiState: ImageCategoryUiState,
-    onCategoryClick: (ImageCategory) -> Unit,
+    uiState: SortByAiUiState,
+    onCategoryClick: (SortByAiCategory) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     HomeSection(
@@ -57,8 +57,8 @@ fun HomeImageCategoriesRow(
         subtitle = stringResource(R.string.home_section_categories_desc),
     ) {
         when (uiState) {
-            is ImageCategoryUiState.Idle,
-            is ImageCategoryUiState.Loading -> {
+            is SortByAiUiState.Idle,
+            is SortByAiUiState.Loading -> {
                 LazyRow(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(end = 4.dp),
@@ -69,10 +69,10 @@ fun HomeImageCategoriesRow(
                 }
             }
 
-            is ImageCategoryUiState.PermissionRequired,
-            is ImageCategoryUiState.Error -> Unit
+            is SortByAiUiState.PermissionRequired,
+            is SortByAiUiState.Error -> Unit
 
-            is ImageCategoryUiState.Content -> {
+            is SortByAiUiState.Content -> {
                 if (uiState.categories.isEmpty()) {
                     Box(
                         modifier = Modifier
@@ -111,7 +111,7 @@ fun HomeImageCategoriesRow(
 
 @Composable
 private fun HomeImageCategoryCard(
-    category: ImageCategory,
+    category: SortByAiCategory,
     onClick: () -> Unit,
 ) {
     val shape = RoundedCornerShape(12.dp)

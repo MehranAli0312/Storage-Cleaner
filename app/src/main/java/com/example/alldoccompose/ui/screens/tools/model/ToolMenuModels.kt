@@ -66,7 +66,7 @@ val toolMenuSections: List<ToolMenuSection> = listOf(
                 icon = R.drawable.internet_speed_test_icon,
                 title = R.string.tool_internet_speed,
                 subtitle = R.string.tool_internet_speed_desc,
-                route = NavRoute.InternetSpeedGoScreenRoute.route,
+                route = NavRoute.InternetSpeedTestScreenRoute.route,
             ),
         ),
     ),
