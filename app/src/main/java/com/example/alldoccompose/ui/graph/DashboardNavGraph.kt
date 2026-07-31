@@ -21,7 +21,7 @@ import com.example.alldoccompose.ui.screens.HomeScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedTestScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.LocalizeScreen
-import com.example.alldoccompose.ui.screens.ProScreen
+import com.example.alldoccompose.upgrade.UpgradeScreen
 import com.example.alldoccompose.ui.screens.SettingScreen
 import com.example.alldoccompose.ui.screens.SuccessScreen
 import com.example.alldoccompose.ui.screens.WAAudioSeeAllScreen
@@ -490,7 +490,7 @@ private fun addProScreen(
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.ProScreenRoute.route
     ) {
-        ProScreen(navController = navController)
+        UpgradeScreen(navController = navController)
     }
 }
 

@@ -363,4 +363,55 @@
     <string name="home_junk_scanning_hint">Checking cache, temp files, and leftovers…</string>
     <string name="home_junk_includes">Scans: cache · temp files · APK leftovers · residuals</string>
 
+    <!-- Upgrade / Pro -->
+    <string name="upgrade_title">Clean Your Storage</string>
+    <string name="upgrade_subtitle">Get rid of what you don\'t need</string>
+    <string name="upgrade_photos">Photos</string>
+    <string name="upgrade_files">Files</string>
+    <string name="upgrade_storage_used">%1$d from 100%% used</string>
+    <string name="upgrade_feature_unlimited">Unlimited storage optimizations</string>
+    <string name="upgrade_feature_compress">Compress Photos &amp; Videos</string>
+    <string name="upgrade_feature_ai">AI Cleanup &amp; Smart Albums</string>
+    <string name="upgrade_feature_no_ads">No Ads &amp; VIP Support</string>
+    <string name="upgrade_pro_card_title">AI Cleanup Pro</string>
+    <string name="upgrade_pro_card_features">Smart Photo Cleanup, Video Compress, Duplicate Remover, No Limits</string>
+    <string name="upgrade_free_trial_enabled">Free trial enabled</string>
+    <string name="upgrade_yearly_access">YEARLY ACCESS</string>
+    <string name="upgrade_weekly_access">WEEKLY ACCESS</string>
+    <string name="upgrade_monthly_access">MONTHLY ACCESS</string>
+    <string name="upgrade_best_offer">BEST OFFER</string>
+    <string name="upgrade_just_per_year">Just %1$s per year</string>
+    <string name="upgrade_per_week">%1$s per week</string>
+    <string name="upgrade_per_month">%1$s / month</string>
+    <string name="upgrade_trial_plan_title">%1$d-DAY FREE TRIAL</string>
+    <string name="upgrade_then_per_week">Then %1$s per week</string>
+    <string name="upgrade_then_per_year">Then %1$s / year</string>
+    <string name="upgrade_due_today">Due today</string>
+    <string name="upgrade_due_on">Due %1$s</string>
+    <string name="upgrade_from_today">From Today</string>
+    <string name="upgrade_to_date">To %1$s</string>
+    <string name="upgrade_days_free">%1$d Days Free</string>
+    <string name="upgrade_free_price">%1$s0.00</string>
+    <string name="upgrade_price_zero">Rs0.00</string>
+    <string name="upgrade_start_free_trial">Start Free Trial</string>
+    <string name="upgrade_continue">Continue</string>
+    <string name="upgrade_try_free">Try Free</string>
+    <string name="upgrade_restore">Restore</string>
+    <string name="upgrade_privacy">Privacy</string>
+    <string name="upgrade_terms">Terms</string>
+    <string name="upgrade_cancel_anytime">Cancel anytime</string>
+    <string name="upgrade_auto_renew">Auto Renewable. Cancel Anytime.</string>
+    <string name="upgrade_trial_then_price">%1$d days free trial, then %2$s</string>
+    <string name="upgrade_unlock_trial">Unlock your free trial</string>
+    <string name="upgrade_reminder_title">Receive a reminder</string>
+    <string name="upgrade_reminder_desc">We\'ll remind you before your trial ends</string>
+    <string name="upgrade_subscription_starts">Start your subscription</string>
+    <string name="upgrade_subscription_activates">Your subscription activates on %1$s</string>
+    <string name="welcome_to_pro_version">Welcome to Pro!</string>
+    <string name="upgrade_restore_success">Purchases restored</string>
+    <string name="upgrade_restore_empty">No purchases found</string>
+    <string name="weekly">Weekly</string>
+    <string name="monthly">Monthly</string>
+    <string name="yearly">Yearly</string>
+
 </resources>

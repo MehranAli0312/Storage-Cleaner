@@ -31,6 +31,7 @@ import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
 import com.example.alldoccompose.ui.vm.VideoCompressViewModel
 import com.example.alldoccompose.ui.vm.ThemeViewModel
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
+import com.example.alldoccompose.upgrade.UpgradeViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -128,5 +129,6 @@ val viewModelModule = module {
     viewModel { InternetSpeedTestViewModel(get(), get()) }
     viewModel { PhotoCompressViewModel(getMediaFilesUseCase = get()) }
     viewModel { VideoCompressViewModel(getMediaFilesUseCase = get()) }
+    viewModel { UpgradeViewModel(purchaseHelper = get()) }
 
 }

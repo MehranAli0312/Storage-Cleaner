@@ -14,6 +14,7 @@ val SmartCleaningButtonHalfHeight = 24.dp
 
 
 const val PRIVACY_POLICY = "https://appserstechapps.blogspot.com/p/privacy-policy-1.html"
+const val TERMS_OF_USE = "https://appserstechapps.blogspot.com/p/privacy-policy-1.html"
 
 fun Context.contact() {
     try {

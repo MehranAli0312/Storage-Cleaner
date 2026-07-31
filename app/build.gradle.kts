@@ -115,4 +115,9 @@ dependencies {
     implementation(libs.androidx.media3.effect)
 
     implementation(libs.play.services.mlkit.image.labeling)
+
+//  # Billing
+    implementation(libs.billing.ktx)
+
+
 }

@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -142,7 +143,18 @@ fun HomeScreen(
                     },
                 )
             },
-            menuItems = {},
+            menuItems = {
+               /* Icon(
+                    painter = painterResource(R.drawable.ic_pro),
+                    contentDescription = stringResource(R.string.upgrade_pro_card_title),
+                    tint = Color.Unspecified,
+                    modifier = Modifier
+                        .size(26.dp)
+                        .bounceClick {
+                            navController.navigate(NavRoute.ProScreenRoute.route)
+                        },
+                )*/
+            },
         )
 
         Column(

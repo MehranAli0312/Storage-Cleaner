@@ -22,12 +22,14 @@ import com.example.alldoccompose.data.local.whatsAppMedia.WhatsAppMediaDataSourc
 import com.example.alldoccompose.data.local.whatsAppMedia.WhatsAppMediaDataSourceImpl
 import com.example.alldoccompose.data.receiver.BatteryReceiverManager
 import com.example.alldoccompose.permission.AppPermissionManager
+import com.example.alldoccompose.upgrade.PurchaseHelper
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
 
 val localModule = module {
     single { androidContext().contentResolver }
+    single { PurchaseHelper(androidContext()) }
     single { AllDocumentsSource() }
 
     single { AppDataStore(get()) }
