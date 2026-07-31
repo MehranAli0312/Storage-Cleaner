@@ -141,7 +141,7 @@ private fun CompressDashboardContentBody(
                         Text(
                             text = originalLabel,
                             style = MaterialTheme.typography.titleMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurface.copy(
+                                color = Color.White.copy(
                                     alpha = 0.9f,
                                 ),
                             ),
@@ -149,7 +149,7 @@ private fun CompressDashboardContentBody(
                         Text(
                             text = stringResource(R.string.original),
                             style = MaterialTheme.typography.titleSmall.copy(
-                                color = MaterialTheme.colorScheme.onSurface.copy(
+                                color = Color.White.copy(
                                     alpha = 0.9f,
                                 ),
                             ),
@@ -173,7 +173,7 @@ private fun CompressDashboardContentBody(
                         modifier = Modifier
                             .padding(5.dp)
                             .clip(MaterialTheme.shapes.medium)
-                            .align(Alignment.TopStart)
+                            .align(Alignment.TopEnd)
                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                             .padding(horizontal = 7.dp, vertical = 2.dp),
                     ) {
@@ -187,7 +187,7 @@ private fun CompressDashboardContentBody(
 
                     Column(
                         modifier = Modifier
-                            .align(Alignment.BottomStart)
+                            .align(Alignment.BottomEnd)
                             .padding(5.dp),
                     ) {
                         Text(

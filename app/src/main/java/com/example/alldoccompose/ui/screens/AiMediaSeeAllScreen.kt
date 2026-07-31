@@ -1,19 +1,11 @@
 package com.example.alldoccompose.ui.screens
 
-import com.example.alldoccompose.ui.theme.AppTheme
-
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,10 +16,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateSet
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -45,7 +35,7 @@ import com.example.alldoccompose.ui.common.MediaGridShimmer
 import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
+import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.util.formatStorageSize
@@ -186,7 +176,7 @@ fun AiMediaSeeAllScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToDeletionSuccess(
+                    navController.navigateToSuccess(
                     deletedCount = result.deletedCount,
                     freedBytes = result.freedBytes,
                     callerRoute = NavRoute.AiCleanerScreenRoute.route,

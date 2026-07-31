@@ -1,27 +1,19 @@
 package com.example.alldoccompose.ui.screens.contacts.list
 
-import com.example.alldoccompose.ui.theme.AppTheme
-
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,10 +22,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -48,7 +38,7 @@ import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
+import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.screens.contacts.components.ContactFeatureMessageState
 import com.example.alldoccompose.ui.screens.contacts.components.ContactPermissionLoadEffect
 import com.example.alldoccompose.ui.screens.contacts.components.ContactScanningProgressBar
@@ -182,7 +172,7 @@ fun ContactListScreen(
             showDeleteDialog = false
             viewModel.deleteSelected(context) { deletedCount ->
                 if (deletedCount > 0) {
-                    navController.navigateToDeletionSuccess(
+                    navController.navigateToSuccess(
                     deletedCount = deletedCount,
                     freedBytes = 0L,
                     callerRoute = successCallerRoute,

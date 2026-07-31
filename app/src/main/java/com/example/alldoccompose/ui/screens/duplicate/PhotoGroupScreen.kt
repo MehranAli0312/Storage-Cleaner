@@ -8,7 +8,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
+import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
 import com.example.alldoccompose.ui.vm.PhotoGroupViewModel
 import com.example.alldoccompose.ui.vm.ScreenshotPhotosViewModel
@@ -101,7 +101,7 @@ private fun PhotoGroupScreen(
         onDelete = { onDone ->
             viewModel.deleteSelected { result ->
                 if (result.deletedCount > 0) {
-                    navController.navigateToDeletionSuccess(
+                    navController.navigateToSuccess(
                     deletedCount = result.deletedCount,
                     freedBytes = result.freedBytes,
                     callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,

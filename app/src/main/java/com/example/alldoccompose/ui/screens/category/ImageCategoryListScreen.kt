@@ -32,7 +32,7 @@ import com.example.alldoccompose.ui.common.MediaGrid
 import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
+import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.SortByAiViewModel
 import com.example.alldoccompose.util.formatStorageSize
@@ -157,7 +157,7 @@ fun ImageCategoryListScreen(
             showDeleteDialog = false
             viewModel.deleteSelected { result ->
                 if (result.deletedCount > 0) {
-                    navController.navigateToDeletionSuccess(
+                    navController.navigateToSuccess(
                         deletedCount = result.deletedCount,
                         freedBytes = result.freedBytes,
                         callerRoute = NavRoute.HomeScreenRoute.route,

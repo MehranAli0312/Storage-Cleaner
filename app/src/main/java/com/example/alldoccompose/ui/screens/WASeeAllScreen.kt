@@ -61,7 +61,7 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
+import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
@@ -269,7 +269,7 @@ fun WASeeAllScreen(
             vm.deleteFiles(selectedPaths.toList()) { result ->
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
-                    navController.navigateToDeletionSuccess(
+                    navController.navigateToSuccess(
                     deletedCount = result.deletedCount,
                     freedBytes = result.freedBytes,
                     callerRoute = NavRoute.WACleanerScreenRoute.route,

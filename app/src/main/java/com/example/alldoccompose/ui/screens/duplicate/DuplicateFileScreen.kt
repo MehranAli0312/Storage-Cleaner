@@ -5,7 +5,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -56,7 +55,7 @@ import com.example.alldoccompose.ui.common.KeepOptionCard
 import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.graph.navigateToDeletionSuccess
+import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
@@ -187,7 +186,7 @@ fun DuplicateFileScreen(
             showDeleteDialog = false
             vm.deleteSelected { result ->
                 if (result.deletedCount > 0) {
-                    navController.navigateToDeletionSuccess(
+                    navController.navigateToSuccess(
                     deletedCount = result.deletedCount,
                     freedBytes = result.freedBytes,
                     callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,

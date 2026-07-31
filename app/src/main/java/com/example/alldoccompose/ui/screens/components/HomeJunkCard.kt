@@ -76,7 +76,7 @@ fun HomeJunkCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Image(
-                    painter = painterResource(R.drawable.ic_rocket),
+                    painter = painterResource(R.drawable.ic_cache_files),
                     contentDescription = null,
                     modifier = Modifier.size(28.dp),
                 )

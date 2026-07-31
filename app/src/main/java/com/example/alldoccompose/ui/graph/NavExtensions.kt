@@ -3,7 +3,7 @@ package com.example.alldoccompose.ui.graph
 import androidx.navigation.NavController
 import java.net.URLEncoder
 
-fun NavController.navigateToDeletionSuccess(
+fun NavController.navigateToSuccess(
     deletedCount: Int,
     freedBytes: Long,
     callerRoute: String? = null,
