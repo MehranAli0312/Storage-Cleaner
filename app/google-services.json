@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "486795295771",
-    "project_id": "clpnew-5a7ed",
-    "storage_bucket": "clpnew-5a7ed.firebasestorage.app"
+    "project_number": "286033020937",
+    "project_id": "smart-phone-cleaner-booster",
+    "storage_bucket": "smart-phone-cleaner-booster.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:486795295771:android:4bc9757de58d789416ccbe",
+        "mobilesdk_app_id": "1:286033020937:android:393ac859ec1501315290d8",
         "android_client_info": {
-          "package_name": "com.example.cleaner"
+          "package_name": "com.phonecleaner.aicleaner.cleanstorage"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAsYtVG_1_lzVppenYBL_7OYXX2aV5u38w"
+          "current_key": "AIzaSyCDCr9JCMbmePXSFrunVDNcuNYK5AM7HFo"
         }
       ],
       "services": {

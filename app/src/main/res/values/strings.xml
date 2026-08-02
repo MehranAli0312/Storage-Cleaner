@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Ai Cleanup</string>
+    <string name="app_name">Smart Phone Cleaner &amp; Booster</string>
     <string name="continueTv">Continue</string>
     <string name="skip">Skip</string>
     <string name="next">Next</string>
@@ -13,7 +13,7 @@
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_desc">Choose light or dark mode</string>
-    <string name="splash_description">App Cleaner frees up space by removing junk files and app leftovers.</string>
+    <string name="splash_description">Smart Phone Cleaning &amp; Storage Manager</string>
     <string name="splash_logo_content_description">App Cleaner logo</string>
     <string name="ai_cleaner">Ai Cleaner</string>
     <string name="wa_cleaner">WA Cleaner</string>

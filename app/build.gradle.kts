@@ -11,7 +11,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.cleaner"
+        applicationId = "com.phonecleaner.aicleaner.cleanstorage"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

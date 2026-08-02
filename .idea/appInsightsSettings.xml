@@ -22,7 +22,7 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.example.alldoccompose" />
+                  <option name="appId" value="com.phonecleaner.aicleaner.cleanstorage" />
                   <option name="mobileSdkAppId" value="1:486795295771:android:4bc9757de58d789416ccbe" />
                   <option name="projectId" value="clpnew-5a7ed" />
                   <option name="projectNumber" value="486795295771" />

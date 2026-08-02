@@ -2,6 +2,7 @@ package com.example.alldoccompose.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -14,6 +15,7 @@ import com.example.alldoccompose.ui.graph.AppNavGraph
 import com.example.alldoccompose.ui.theme.MyAppTheme
 import com.example.alldoccompose.ui.vm.LanguageViewModel
 import com.example.alldoccompose.ui.vm.ThemeViewModel
+import com.example.common.showLog
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
@@ -34,17 +36,37 @@ fun MainScreen(
     MyAppTheme(darkTheme = isDarkTheme) {
 
         val context = LocalContext.current
-
-        languageChangeViewModel.getLanguageCode()
         val currentLanguageCode = languageChangeViewModel.currentLanguageCode
-        LaunchedEffect(currentLanguageCode) {
-            languageChangeViewModel.applyLanguage(context, currentLanguageCode)
-        }
+        val isLanguageLoaded = languageChangeViewModel.isLanguageLoaded
 
-        val navParentController = rememberNavController()
-        Box(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
-            AppNavGraph(
-                navParentController = navParentController
+        if (isLanguageLoaded) {
+            // Apply language synchronously before composing the navigation graph
+            androidx.compose.runtime.remember(currentLanguageCode) {
+                if (currentLanguageCode.isNotBlank()) {
+                    languageChangeViewModel.applyLanguage(context, currentLanguageCode)
+                }
+                true
+            }
+
+            val navParentController = rememberNavController()
+            Box(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
+                AppNavGraph(
+                    navParentController = navParentController
+                )
+            }
+        } else {
+            // Placeholder background to match Splash Screen gradient while loading settings
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        brush = androidx.compose.ui.graphics.Brush.verticalGradient(
+                            colors = listOf(
+                                com.example.alldoccompose.ui.theme.AppMainColor,
+                                com.example.alldoccompose.ui.theme.AppSecondaryColor
+                            )
+                        )
+                    )
             )
         }
     }

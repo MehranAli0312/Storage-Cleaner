@@ -12,10 +12,15 @@ import java.util.Locale
 
 class LanguageViewModel(private val languageUseCase: LanguageUseCase) : ViewModel() {
 
-    var currentLanguageCode by mutableStateOf("en")
+    var currentLanguageCode by mutableStateOf("")
+    var isLanguageLoaded by mutableStateOf(false)
+
+    init {
+        getLanguageCode()
+    }
 
     // Change the language and save to DataStore
-    fun changeLanguage(context: Context, languageCode: String) {
+    fun changeLanguage(languageCode: String) {
         currentLanguageCode = languageCode
 
         viewModelScope.launch {
@@ -38,6 +43,7 @@ class LanguageViewModel(private val languageUseCase: LanguageUseCase) : ViewMode
         viewModelScope.launch {
             languageUseCase.getLanguageCode().collect { savedLanguageCode ->
                 currentLanguageCode = savedLanguageCode
+                isLanguageLoaded = true
             }
         }
     }

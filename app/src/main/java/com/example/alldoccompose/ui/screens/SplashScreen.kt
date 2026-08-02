@@ -7,11 +7,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +24,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -30,12 +34,15 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.theme.AppMainColor
+import com.example.alldoccompose.ui.theme.AppSecondaryColor
 import com.example.alldoccompose.ui.vm.SplashViewModel
 import com.example.alldoccompose.widget.WidgetNavigation
 import com.example.common.Constants.splashEnd
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import org.koin.androidx.compose.koinViewModel
+import kotlin.time.Duration.Companion.milliseconds
 
 @SuppressLint("UseOfNonLambdaOffsetOverload")
 @Composable
@@ -46,8 +53,8 @@ fun SplashScreen(
     var startProgress by rememberSaveable { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
-        val splashDelay = if (WidgetNavigation.hasPendingDestination()) 0L else 2000L
-        delay(splashDelay)
+        val splashDelay = if (WidgetNavigation.hasPendingDestination()) 0L else 7000L
+        delay(splashDelay.milliseconds)
 
         if (WidgetNavigation.hasPendingDestination()) {
             goToHome(navParentController)
@@ -65,7 +72,14 @@ fun SplashScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(
+                brush = Brush.verticalGradient(
+                    colors = listOf(
+                        AppMainColor,
+                        AppSecondaryColor
+                    )
+                )
+            )
             .navigationBarsPadding()
     ) {
         val logoSize = 194.dp
@@ -100,10 +114,20 @@ fun SplashScreen(
             Text(
                 text = stringResource(R.string.splash_description),
                 style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Normal),
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.colorScheme.surface,
                 textAlign = TextAlign.Center
             )
         }
+
+
+        LinearProgressIndicator(
+            modifier = Modifier
+                .fillMaxWidth()
+                .align(Alignment.BottomCenter)
+                .padding(vertical = 30.dp, horizontal = 20.dp),
+            color = Color.White,
+            trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.12f),
+        )
     }
 }
 

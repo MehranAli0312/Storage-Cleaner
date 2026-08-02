@@ -58,6 +58,7 @@ import com.example.alldoccompose.ui.models.resolveDefaultLanguageCode
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.theme.BrandGradient
 import com.example.alldoccompose.ui.vm.LanguageViewModel
+import com.example.alldoccompose.ui.vm.SplashViewModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -65,6 +66,7 @@ fun LocalizeScreen(
     navController: NavHostController,
     isFirstSession: Boolean = false,
     languageViewModel: LanguageViewModel = koinViewModel(),
+    splashViewModel: SplashViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
     val listState = rememberLazyListState()
@@ -96,7 +98,7 @@ fun LocalizeScreen(
         val resolvedCode = if (isFirstSession) {
             val systemLanguageCode = resolveDefaultLanguageCode()
             selectedLanguage = systemLanguageCode
-            languageViewModel.changeLanguage(context, systemLanguageCode)
+            languageViewModel.changeLanguage(systemLanguageCode)
             languageViewModel.applyLanguage(context, systemLanguageCode)
             systemLanguageCode
         } else if (languageViewModel.currentLanguageCode.isNotBlank()) {
@@ -113,10 +115,11 @@ fun LocalizeScreen(
     }
 
     val applyAndNavigate: () -> Unit = {
-        languageViewModel.changeLanguage(context, selectedLanguage)
+        languageViewModel.changeLanguage(selectedLanguage)
         languageViewModel.applyLanguage(context, selectedLanguage)
         if (isFirstSession) {
-            goToOnboard(navController)
+            splashViewModel.writeSplashStatus()
+            goToHome(navController)
         } else {
             navController.popBackStack()
         }
