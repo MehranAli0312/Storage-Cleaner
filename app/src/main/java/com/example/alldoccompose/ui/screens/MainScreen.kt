@@ -60,12 +60,7 @@ fun MainScreen(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
-                        brush = androidx.compose.ui.graphics.Brush.verticalGradient(
-                            colors = listOf(
-                                com.example.alldoccompose.ui.theme.AppMainColor,
-                                com.example.alldoccompose.ui.theme.AppSecondaryColor
-                            )
-                        )
+                        MaterialTheme.colorScheme.background
                     )
             )
         }

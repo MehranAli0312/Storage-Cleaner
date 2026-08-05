@@ -9,21 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
-/**
- * Material 3 color schemes built from brand seeds [AppMainColor] / [AppSecondaryColor].
- *
- * Role mapping (stable for existing screens):
- * - primary / onPrimary — CTAs, accents
- * - primaryContainer — soft brand tint chips / highlights
- * - secondaryContainer — cards / grouped surfaces
- * - background — screen canvas
- * - onBackground — primary content color on canvas (default LocalContentColor)
- * - surface — primary text / icon tint (app convention used widely)
- * - onSurface — secondary / muted text
- * - surfaceVariant — tertiary fills (message / muted panels)
- *
- * For app-only tokens (placeholders, soft accents), use [AppTheme.extendedColors].
- */
 private val DarkColorPalette = darkColorScheme(
     primary = AppMainColor,
     onPrimary = White,
