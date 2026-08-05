@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,7 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -34,8 +35,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.theme.AppMainColor
-import com.example.alldoccompose.ui.theme.AppSecondaryColor
 import com.example.alldoccompose.ui.vm.SplashViewModel
 import com.example.alldoccompose.widget.WidgetNavigation
 import com.example.common.Constants.splashEnd
@@ -72,27 +71,21 @@ fun SplashScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        AppMainColor,
-                        AppSecondaryColor
-                    )
-                )
-            )
+            .background(MaterialTheme.colorScheme.background)
             .navigationBarsPadding()
     ) {
-        val logoSize = 194.dp
+        val logoSize = 120.dp
         val logoToTextSpacing = 80.dp
         val logoVerticalOffset = (-100).dp
 
         Image(
-            painter = painterResource(R.drawable.splash_vector),
+            painter = painterResource(R.drawable.app_icon),
             contentDescription = stringResource(R.string.splash_logo_content_description),
             modifier = Modifier
                 .align(Alignment.Center)
                 .offset(y = logoVerticalOffset)
                 .size(logoSize)
+                .clip(RoundedCornerShape(20.dp))
         )
 
         Column(
