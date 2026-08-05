@@ -1,11 +1,6 @@
 package com.example.alldoccompose.ui.vm
 
-import android.Manifest
 import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
-import android.os.Environment
-import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.alldoccompose.domain.models.AppInfo
@@ -14,6 +9,7 @@ import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.LargeFilesUseCase
 import com.example.alldoccompose.domain.usecase.StorageApkFilesUseCase
+import com.example.alldoccompose.permission.StoragePermissionCompat
 import com.example.alldoccompose.util.DeleteResult
 import com.example.alldoccompose.util.FileDeleter
 import com.example.alldoccompose.util.states.LargeFilesLoadingState
@@ -195,15 +191,6 @@ class AiCleanerViewModel(
     }
 
     fun isStoragePermissionGranted(context: Context): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            Environment.isExternalStorageManager()
-        } else {
-            listOf(
-                Manifest.permission.READ_EXTERNAL_STORAGE,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE,
-            ).all { perm ->
-                ContextCompat.checkSelfPermission(context, perm) == PackageManager.PERMISSION_GRANTED
-            }
-        }
+        return StoragePermissionCompat.hasStorageAccess(context)
     }
 }

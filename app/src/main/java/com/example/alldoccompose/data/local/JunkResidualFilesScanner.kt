@@ -3,6 +3,7 @@ package com.example.alldoccompose.data.local
 import android.content.Context
 import android.os.Environment
 import com.example.alldoccompose.domain.models.JunkFile
+import com.example.alldoccompose.permission.StoragePermissionCompat
 import com.example.alldoccompose.util.residualFileExtensions
 import com.example.alldoccompose.util.residualFolderNames
 import com.example.common.showLog
@@ -74,7 +75,7 @@ class JunkResidualFilesScanner(private val context: Context) {
         showLog(
             "JunkResidualFilesScanner: root=${externalRoot.absolutePath} | " +
                     "exists=${externalRoot.exists()} | canRead=${externalRoot.canRead()} | " +
-                    "isExternalStorageManager=${Environment.isExternalStorageManager()} | " +
+                    "isExternalStorageManager=${StoragePermissionCompat.isManagerModeEnabled()} | " +
                     "rootItems=${rootFiles?.size ?: "NULL"}",
         )
     }

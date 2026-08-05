@@ -1,15 +1,11 @@
 package com.example.alldoccompose.data.repoImpl
 
-import android.Manifest
 import android.content.Context
-import android.content.pm.PackageManager
-import android.os.Build
-import android.os.Environment
-import androidx.core.content.ContextCompat
 import com.example.alldoccompose.domain.models.DuplicateGroup
 import com.example.alldoccompose.domain.models.PhotoGroupScanKind
 import com.example.alldoccompose.domain.repo.PhotoGroupScanRepository
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
+import com.example.alldoccompose.permission.StoragePermissionCompat
 import com.example.alldoccompose.util.DeleteResult
 import com.example.alldoccompose.util.FileDeleter
 import com.example.alldoccompose.util.states.DuplicateMediaUiState
@@ -190,16 +186,6 @@ class PhotoGroupScanRepositoryImpl(
     }
 
     private fun isStoragePermissionGranted(context: Context): Boolean {
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            Environment.isExternalStorageManager()
-        } else {
-            listOf(
-                Manifest.permission.READ_EXTERNAL_STORAGE,
-                Manifest.permission.WRITE_EXTERNAL_STORAGE,
-            ).all { permission ->
-                ContextCompat.checkSelfPermission(context, permission) ==
-                    PackageManager.PERMISSION_GRANTED
-            }
-        }
+        return StoragePermissionCompat.hasStorageAccess(context)
     }
 }
