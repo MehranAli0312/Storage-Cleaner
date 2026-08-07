@@ -290,7 +290,7 @@ private fun DuplicateAudioListItem(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(AppTheme.extendedColors.softAccent),
+                    .background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(

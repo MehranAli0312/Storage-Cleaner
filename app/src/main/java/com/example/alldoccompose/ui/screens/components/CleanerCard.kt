@@ -57,7 +57,7 @@ fun CleanerCard(
     val secondary = MaterialTheme.colorScheme.tertiary
     val onAccent = AppTheme.extendedColors.onSoftAccent
     val onAccentMuted = AppTheme.extendedColors.onSoftAccentMuted
-    val softAccent = AppTheme.extendedColors.softAccent
+    val softAccent = MaterialTheme.colorScheme.secondaryContainer
     val shape = RoundedCornerShape(22.dp)
 
     val infinite = rememberInfiniteTransition(label = "CleanerCardLux")
@@ -93,135 +93,22 @@ fun CleanerCard(
         modifier = Modifier
             .fillMaxWidth()
             .clip(shape)
-            .border(
-                width = 1.dp,
-                brush = Brush.linearGradient(
-                    colors = listOf(
-                        primary.copy(alpha = 0.45f),
-                        secondary.copy(alpha = 0.55f),
-                        primary.copy(alpha = 0.2f),
-                    )
-                ),
-                shape = shape,
-            )
-            .background(
-                brush = Brush.linearGradient(
-                    colors = listOf(
-                        softAccent,
-                        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.92f),
-                        softAccent.copy(alpha = 0.85f),
-                    )
-                )
-            )
+            .background(MaterialTheme.colorScheme.secondaryContainer)
             .bounceClick(onClick = onActionClick),
     ) {
-        // Soft ambient glow in the corner
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .offset(x = 28.dp, y = (-24).dp)
-                .size(110.dp)
-                .graphicsLayer { alpha = 0.35f * glowPulse }
-                .background(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            secondary.copy(alpha = 0.55f),
-                            Color.Transparent,
-                        )
-                    ),
-                    shape = CircleShape,
-                ),
-        )
-
-        // Moving diagonal sheen across the card
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .drawBehind {
-                    val band = size.width * 0.28f
-                    val center = size.width * sheenPhase
-                    drawRect(
-                        brush = Brush.linearGradient(
-                            colorStops = arrayOf(
-                                0f to Color.Transparent,
-                                0.45f to Color.White.copy(alpha = 0.08f),
-                                0.5f to Color.White.copy(alpha = 0.18f),
-                                0.55f to Color.White.copy(alpha = 0.08f),
-                                1f to Color.Transparent,
-                            ),
-                            start = Offset(center - band, 0f),
-                            end = Offset(center + band, size.height),
-                        )
-                    )
-                },
-        )
-
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 0.dp, end = 14.dp, top = 14.dp, bottom = 14.dp),
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // Living accent rail
-            Box(
-                modifier = Modifier
-                    .padding(end = 14.dp)
-                    .width(4.dp)
-                    .height(64.dp)
-                    .clip(RoundedCornerShape(topEnd = 8.dp, bottomEnd = 8.dp))
-                    .background(
-                        brush = Brush.verticalGradient(
-                            colors = listOf(
-                                primary.copy(alpha = 0.35f + 0.45f * glowPulse),
-                                secondary,
-                                primary.copy(alpha = 0.55f),
-                            )
-                        )
-                    ),
+
+            Image(
+                painter = painterResource(item.iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(34.dp),
             )
 
-            // Icon jewel
-            Box(
-                contentAlignment = Alignment.Center,
-                modifier = Modifier
-                    .size(56.dp)
-                    .drawBehind {
-                        drawCircle(
-                            brush = Brush.radialGradient(
-                                colors = listOf(
-                                    primary.copy(alpha = 0.28f * glowPulse),
-                                    Color.Transparent,
-                                )
-                            ),
-                            radius = size.minDimension * 0.72f,
-                        )
-                    }
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(
-                        brush = Brush.linearGradient(
-                            colors = listOf(
-                                primary.copy(alpha = 0.16f),
-                                secondary.copy(alpha = 0.22f),
-                            )
-                        )
-                    )
-                    .border(
-                        width = 1.dp,
-                        brush = Brush.linearGradient(
-                            listOf(
-                                Color.White.copy(alpha = 0.55f),
-                                secondary.copy(alpha = 0.35f),
-                            )
-                        ),
-                        shape = RoundedCornerShape(16.dp),
-                    ),
-            ) {
-                Image(
-                    painter = painterResource(item.iconRes),
-                    contentDescription = null,
-                    modifier = Modifier.size(34.dp),
-                )
-            }
 
             Spacer(modifier = Modifier.width(14.dp))
 

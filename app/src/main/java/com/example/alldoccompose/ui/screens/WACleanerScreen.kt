@@ -158,65 +158,65 @@ fun WACleanerScreen(
                     .weight(1f),
                 contentPadding = PaddingValues(top = 6.dp, bottom = 24.dp),
             ) {
-                    item {
-                        MediaSection(
-                            title = stringResource(R.string.images),
-                            items = imageItems,
-                            isLoading = imagesState.isLoading(),
-                            onSeeAll = {
-                                navController.navigate(
-                                    NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.IMAGE.name)
-                                )
-                            },
-                            onPlay = { path ->
-                                navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                            }
-                        )
-                    }
-                    item { MediaSectionDivider() }
-                    item {
-                        MediaSection(
-                            title = stringResource(R.string.video),
-                            items = videoItems,
-                            isLoading = videosState.isLoading(),
-                            onSeeAll = {
-                                navController.navigate(
-                                    NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.VIDEO.name)
-                                )
-                            },
-                            onPlay = { path ->
-                                navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                            }
-                        )
-                    }
-                    item { MediaSectionDivider() }
-                    item {
-                        MediaSection(
-                            title = stringResource(R.string.audio),
-                            items = audioItems,
-                            isLoading = audiosState.isLoading(),
-                            onSeeAll = {
-                                navController.navigate(NavRoute.WAAudioSeeAllScreenRoute.route)
-                            },
-                            onPlay = { path ->
-                                navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                            }
-                        )
-                    }
-                    item { MediaSectionDivider() }
-                    item {
-                        MediaSection(
-                            title = stringResource(R.string.files),
-                            items = documentItems,
-                            isLoading = documentsState.isLoading(),
-                            onSeeAll = {
-                                navController.navigate(NavRoute.WADocSeeAllScreenRoute.route)
-                            },
-                            onPlay = { path ->
-                                navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                            }
-                        )
-                    }
+                item {
+                    MediaSection(
+                        title = stringResource(R.string.images),
+                        items = imageItems,
+                        isLoading = imagesState.isLoading(),
+                        onSeeAll = {
+                            navController.navigate(
+                                NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.IMAGE.name)
+                            )
+                        },
+                        onPlay = { path ->
+                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                        }
+                    )
+                }
+                item { MediaSectionDivider() }
+                item {
+                    MediaSection(
+                        title = stringResource(R.string.video),
+                        items = videoItems,
+                        isLoading = videosState.isLoading(),
+                        onSeeAll = {
+                            navController.navigate(
+                                NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.VIDEO.name)
+                            )
+                        },
+                        onPlay = { path ->
+                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                        }
+                    )
+                }
+                item { MediaSectionDivider() }
+                item {
+                    MediaSection(
+                        title = stringResource(R.string.audio),
+                        items = audioItems,
+                        isLoading = audiosState.isLoading(),
+                        onSeeAll = {
+                            navController.navigate(NavRoute.WAAudioSeeAllScreenRoute.route)
+                        },
+                        onPlay = { path ->
+                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                        }
+                    )
+                }
+                item { MediaSectionDivider() }
+                item {
+                    MediaSection(
+                        title = stringResource(R.string.files),
+                        items = documentItems,
+                        isLoading = documentsState.isLoading(),
+                        onSeeAll = {
+                            navController.navigate(NavRoute.WADocSeeAllScreenRoute.route)
+                        },
+                        onPlay = { path ->
+                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                        }
+                    )
+                }
             }
         }
     }
@@ -653,13 +653,16 @@ private fun MediaThumbnail(
                 contentDescription = entity.name,
                 contentScale = ContentScale.Crop,
                 modifier = thumbSize.background(AppTheme.extendedColors.mediaPlaceholder, shape),
-                error = painterResource(R.drawable.ic_files),
+                error = painterResource(R.drawable.home_feature_empty_photos),
             )
         }
 
         WhatsAppMediaType.VIDEO -> {
             Box(
-                modifier = thumbSize.background(Color(0xFF1A1A2E), shape),
+                modifier = thumbSize.background(
+                    MaterialTheme.colorScheme.secondaryContainer,
+                    shape
+                ),
                 contentAlignment = Alignment.Center,
             ) {
                 // thumbPath on API 29+ is a content:// URI; on older APIs it's a file path
@@ -690,7 +693,10 @@ private fun MediaThumbnail(
 
         WhatsAppMediaType.AUDIO -> {
             Box(
-                modifier = thumbSize.background(AppTheme.extendedColors.softAccent, shape),
+                modifier = thumbSize.background(
+                    MaterialTheme.colorScheme.secondaryContainer,
+                    shape
+                ),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
@@ -703,7 +709,10 @@ private fun MediaThumbnail(
         WhatsAppMediaType.DOCUMENT -> {
             val iconRes = docIconRes(File(entity.path).extension.lowercase())
             Box(
-                modifier = thumbSize.background(AppTheme.extendedColors.softAccent, shape),
+                modifier = thumbSize.background(
+                    MaterialTheme.colorScheme.secondaryContainer,
+                    shape
+                ),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
@@ -738,7 +747,8 @@ private fun EmptyMediaHint(type: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .height(80.dp),
+            .height(80.dp)
+            .background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center,
     ) {
         Text(
