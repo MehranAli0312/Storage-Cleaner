@@ -320,7 +320,11 @@
     <string name="coming_soon">Coming soon</string>
     <string name="unselect_all">Unselect All</string>
     <string name="grant_permission">Grant permission</string>
+    <string name="allow_access">Allow Access</string>
+    <string name="contact_need_access_title">Need Access To Start Scanning</string>
+    <string name="contact_need_access_message">Cleanup needs access to your contacts.</string>
     <string name="contact_permission_required">Contacts permission is required to find and manage duplicate contacts.</string>
+    <string name="contact_access_illustration_cd">Contacts access illustration</string>
     <string name="no_duplicate_contact_names">No duplicate names found</string>
     <string name="no_duplicate_contact_numbers">No duplicate numbers found</string>
     <string name="no_duplicate_contact_emails">No duplicate emails found</string>

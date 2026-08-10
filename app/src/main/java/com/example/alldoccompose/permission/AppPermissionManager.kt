@@ -71,8 +71,10 @@ class AppPermissionManager(
         setActivePermission(AppPermission.AllFilesAccess, pulse = false)
     }
 
-    fun openPermissionSettings(context: Context) {
-        val permission = _uiState.value.activePermission
+    fun openPermissionSettings(
+        context: Context,
+        permission: AppPermission = _uiState.value.activePermission,
+    ) {
         AppPermissionLauncher.createSettingsIntent(context, permission)?.let { intent ->
             context.startActivity(intent)
         }

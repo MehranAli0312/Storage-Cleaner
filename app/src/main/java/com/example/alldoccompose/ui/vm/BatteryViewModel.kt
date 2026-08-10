@@ -50,6 +50,7 @@ class BatteryViewModel(
     }
 
     fun prepareForOptimization() {
+        if (!_uiState.value.hasSelectedSteps) return
         hasStartedOptimization = false
         _uiState.update { state ->
             state.copy(
@@ -65,13 +66,11 @@ class BatteryViewModel(
     /** Call once when BatteryInfoScreen is shown. */
     fun startOptimizationIfNeeded() {
         if (hasStartedOptimization) return
-        hasStartedOptimization = true
 
         val selected = _uiState.value.selectedSteps
-        if (selected.isEmpty()) {
-            _uiState.update { it.copy(isOptimizationComplete = true, isOptimizationRunning = false) }
-            return
-        }
+        if (selected.isEmpty()) return
+
+        hasStartedOptimization = true
 
         viewModelScope.launch {
             _uiState.update { state ->

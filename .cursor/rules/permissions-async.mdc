@@ -1,0 +1,56 @@
+---
+description: PermissionNoticeCard gating and processing→success navigation rules
+alwaysApply: true
+---
+
+# Permissions & Async Success Navigation
+
+## Permission notice card (required)
+
+`PermissionNoticeCard` on `DashboardScreen` is the default place to prompt for missing permissions (Home-style flip/pulse).
+
+### Exception — Contacts hub
+
+`NavRoute.ContactsScreenRoute` is **not** gated by the notice card. Bottom-nav Contact navigates immediately; `ContactsScreen` shows an in-screen permission-required UI and requests `READ_CONTACTS` / `WRITE_CONTACTS` itself. Contact **sub-feature** routes still use `runWithRoute` → notice card.
+
+### Correct flow (other features)
+
+1. Feature click → `permissionManager.runWithRoute(route) { navigate / action }`
+ (or `runWithAllFilesAccess` / `runWithPermission` / `runWithUsageAccess`).
+2. If missing → `requestAttention` flips/pulses the card to that permission; **do not navigate**.
+3. If granted → run the action / navigate.
+4. Route mapping lives in `AppPermissionRoutes.permissionForRoute` — update it when adding gated routes.
+5. `syncNoticeForTab()` resets to All Files on bottom-tab landings only — **not** from deep feature screens.
+
+### Avoid
+
+- Per-feature permission UIs or duplicate “allow access” cards (**except** the Contacts hub in-screen gate above)
+- Toggling `activePermission` on every list-item click after the feature is already open (causes notice flicker near the nav area)
+- Inventing APIs that do not exist on `AppPermissionManager`
+
+If a flow needs multiple permissions, gate with the **first missing** permission in order (extend manager/routes carefully; do not bypass the notice card).
+
+## Processing → success (required)
+
+When showing a processing/loading screen then navigating to success (clean, delete, compress, etc.):
+
+### Correct
+
+1. Start the real work (delete / clean / MediaStore refresh).
+2. **Await full completion** (including MediaStore refresh after deletes).
+3. Only then navigate to success (`navigateToSuccess` or feature success route).
+
+Optional minimum Lottie display so tiny jobs do not flash:
+
+```kotlin
+val started = TimeSource.Monotonic.markNow()
+val result = doRealWork() // await fully
+val remaining = minDisplay - started.elapsedNow()
+if (remaining.isPositive()) delay(remaining)
+navigateToSuccess(...)
+```
+
+### Wrong
+
+- Navigating to success on a **fixed timer alone** while work may still be running (fake success).
+- Success must mean the work **already finished**; long jobs keep the processing UI until done.

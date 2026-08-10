@@ -31,6 +31,8 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 
+private const val SEEK_INCREMENT_MS = 5_000L
+
 @OptIn(UnstableApi::class)
 @Composable
 fun VideoPlayerScreen(
@@ -40,11 +42,15 @@ fun VideoPlayerScreen(
     val context = LocalContext.current
     
     val exoPlayer = remember {
-        ExoPlayer.Builder(context).build().apply {
-            setMediaItem(MediaItem.fromUri(videoPath))
-            prepare()
-            playWhenReady = true
-        }
+        ExoPlayer.Builder(context)
+            .setSeekBackIncrementMs(SEEK_INCREMENT_MS)
+            .setSeekForwardIncrementMs(SEEK_INCREMENT_MS)
+            .build()
+            .apply {
+                setMediaItem(MediaItem.fromUri(videoPath))
+                prepare()
+                playWhenReady = true
+            }
     }
 
     DisposableEffect(Unit) {

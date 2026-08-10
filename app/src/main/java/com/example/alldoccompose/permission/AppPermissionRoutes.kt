@@ -38,8 +38,12 @@ object AppPermissionRoutes {
         NavRoute.BatteryManagerScreenRoute.route,
     )
 
+    /**
+     * Contact hub ([NavRoute.ContactsScreenRoute]) is intentionally omitted:
+     * the hub screen self-gates with an in-screen permission UI.
+     * Sub-feature routes still use the dashboard [PermissionNoticeCard].
+     */
     private val contactsRoutes = setOf(
-        NavRoute.ContactsScreenRoute.route,
         NavRoute.ContactDuplicateNamesScreenRoute.route,
         NavRoute.ContactDuplicateNumbersScreenRoute.route,
         NavRoute.ContactDuplicateEmailsScreenRoute.route,

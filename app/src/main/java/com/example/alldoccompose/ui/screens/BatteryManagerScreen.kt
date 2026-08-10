@@ -138,6 +138,7 @@ fun BatteryManagerScreen(
         ) {
             AnimatedButton(
                 cornerRadius = 12.dp,
+                enabled = state.hasSelectedSteps,
                 onClick = {
                     if (!state.hasSelectedSteps) return@AnimatedButton
                     viewModel.prepareForOptimization()

@@ -22,6 +22,8 @@ import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.ui.theme.AppTheme
 import java.io.File
 
+private const val SEEK_INCREMENT_MS = 5_000L
+
 @OptIn(UnstableApi::class)
 @Composable
 fun VideoCompressPreviewPlayer(
@@ -34,11 +36,15 @@ fun VideoCompressPreviewPlayer(
     val uri = remember(path) { Uri.fromFile(File(path)) }
 
     val exoPlayer = remember(path) {
-        ExoPlayer.Builder(context).build().apply {
-            setMediaItem(MediaItem.fromUri(uri))
-            prepare()
-            this.playWhenReady = playWhenReady
-        }
+        ExoPlayer.Builder(context)
+            .setSeekBackIncrementMs(SEEK_INCREMENT_MS)
+            .setSeekForwardIncrementMs(SEEK_INCREMENT_MS)
+            .build()
+            .apply {
+                setMediaItem(MediaItem.fromUri(uri))
+                prepare()
+                this.playWhenReady = playWhenReady
+            }
     }
 
     DisposableEffect(path) {

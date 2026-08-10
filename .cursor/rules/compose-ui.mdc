@@ -1,0 +1,47 @@
+---
+description: Compose UI, reusable components, and UI state conventions for Cleaner-Compose
+globs: **/ui/**/*.kt
+alwaysApply: false
+---
+
+# Compose & UI Rules
+
+## Screen structure
+
+- Screens collect state and forward events; keep them focused (~150 lines when practical).
+- Extract repeated UI into:
+
+```
+ui/common/           shared across features
+ui/screens/components/
+ui/screens/<feature>/components/
+ui/screens/bottomSheet/ | dialog/
+```
+
+- Prefer project custom composables over restyling Material widgets repeatedly.
+- Expose parameters (colors, text, callbacks) — avoid hardcoding feature-only values in shared components.
+- Follow Material3 / `ui/theme` unless the design requires otherwise.
+
+## State
+
+- Immutable UI state; place new screen states in `ui/screens/states/` (or match feature `util/states/` if that feature already uses it).
+- One state type per file (e.g. `JunkCleanerUiState`, `ContactsHubUiState`).
+- Collect with `collectAsStateWithLifecycle()`.
+- Use `remember` / `rememberSaveable` / `derivedStateOf` to limit recomposition; lists → `LazyColumn` / `LazyGrid`.
+
+## Performance
+
+- No heavy work or MediaStore queries inside Composables.
+- Avoid duplicate collectors for the same Flow.
+- Prefer stable, immutable models for list items.
+
+## Navigation
+
+- Use `NavRoute` + existing graph helpers (`navigateToSuccess`, etc.).
+- Do not hardcode route strings when a `NavRoute` / `createRoute` exists.
+
+## Permissions in screens
+
+- Gate entry/actions via `LocalAppPermissionManager.current` (`runWithRoute` / `runWithAllFilesAccess` / `runWithPermission`).
+- Do not add a second permission banner inside feature screens — the dashboard `PermissionNoticeCard` is the UX.
+- Exception: Contacts hub (`ContactsScreen`) owns its in-screen contacts permission UI; do not reintroduce bottom-nav gating for that route.

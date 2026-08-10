@@ -1,0 +1,20 @@
+- [x] Update main theme color from `001CB9` to `0028EC` in `Color.kt`
+- [x] Update `app_main` and `app_main_dark` in `colors.xml`
+- [x] Update hardcoded colors in vector drawables (replace `001CB9` with `0028EC`)
+    - [x] `app_version.xml`
+    - [x] `audio_place.xml`
+    - [x] `bottom_setting_fill.xml`
+    - [x] `ic_add_widget.xml`
+    - [x] `ic_apk_cache.xml`
+    - [x] `ic_cache_files.xml`
+    - [x] `ic_delete.xml`
+    - [x] `ic_exit.xml`
+    - [x] `ic_files.xml`
+    - [x] `ic_files_sample.xml`
+    - [x] `ic_language.xml`
+    - [x] `ic_privacy_policy.xml`
+    - [x] `ic_rate_us.xml`
+    - [x] `ic_share_app.xml`
+    - [x] `ic_speed_download.xml`
+    - [x] `ic_speed_upload.xml`
+- [x] Verify no residual `001CB9` remains in brand definitions
