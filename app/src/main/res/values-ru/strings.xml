@@ -14,6 +14,11 @@
     <string name="settings_theme">Тема</string>
     <string name="settings_theme_desc">Выберите светлый или темный режим</string>
     <string name="splash_description">Умная очистка и управление хранилищем</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">Ускорение</string>
+    <string name="splash_tagline_clean">Очистка</string>
+    <string name="splash_tagline_protect">Защита</string>
     <string name="splash_logo_content_description">Логотип очистителя приложений</string>
     <string name="ai_cleaner">AI Очистка</string>
     <string name="wa_cleaner">WA Очистка</string>

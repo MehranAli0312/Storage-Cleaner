@@ -1,8 +1,7 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -20,7 +19,6 @@ fun ProScreen(navController: NavHostController) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = "",
@@ -41,3 +39,4 @@ fun ProScreen(navController: NavHostController) {
     }
 
 }
+

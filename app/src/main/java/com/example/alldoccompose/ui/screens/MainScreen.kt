@@ -5,18 +5,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.rememberNavController
-import com.example.alldoccompose.ui.common.DarkStatusBarContent
-import com.example.alldoccompose.ui.common.LightStatusBarContent
+import com.example.alldoccompose.ui.common.AppSystemBars
 import com.example.alldoccompose.ui.graph.AppNavGraph
 import com.example.alldoccompose.ui.theme.MyAppTheme
 import com.example.alldoccompose.ui.vm.LanguageViewModel
 import com.example.alldoccompose.ui.vm.ThemeViewModel
-import com.example.common.showLog
-import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
 
 @Composable
@@ -27,11 +23,7 @@ fun MainScreen(
     themeViewModel.loadTheme()
     val isDarkTheme = themeViewModel.isDarkTheme
 
-    if (isDarkTheme) {
-        LightStatusBarContent()
-    } else {
-        DarkStatusBarContent()
-    }
+    AppSystemBars(isDarkTheme = isDarkTheme)
 
     MyAppTheme(darkTheme = isDarkTheme) {
 

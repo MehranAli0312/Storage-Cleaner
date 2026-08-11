@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -98,7 +97,6 @@ fun AiApkSeeAllScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = screenTitle,
@@ -276,7 +274,7 @@ private fun ApkListItem(
                             if (apk.installed) R.string.installed_apk else R.string.apk_cache_files
                         )
                     )
-                    append("  •  ")
+                    append("  â€¢  ")
                     append((apk.sizeKb.toLong() * 1024L).formatStorageSize())
                 },
                 style = MaterialTheme.typography.labelSmall.copy(
@@ -361,3 +359,4 @@ private fun ApkEmptyHint(modifier: Modifier = Modifier) {
         )
     }
 }
+

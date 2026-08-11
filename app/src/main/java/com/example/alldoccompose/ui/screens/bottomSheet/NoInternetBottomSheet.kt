@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens.bottomSheet
+﻿package com.example.alldoccompose.ui.screens.bottomSheet
 
 import android.content.Intent
 import android.provider.Settings
@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -49,7 +48,6 @@ fun NoInternetBottomSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
                 .padding(horizontal = 24.dp, vertical = 28.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
@@ -110,3 +108,4 @@ fun NoInternetBottomSheet(
         }
     }
 }
+

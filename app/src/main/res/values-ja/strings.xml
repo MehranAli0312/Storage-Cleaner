@@ -14,6 +14,11 @@
     <string name="settings_theme">テーマ</string>
     <string name="settings_theme_desc">ライトまたはダークモードを選択</string>
     <string name="splash_description">スマートクリーニング＆ストレージ管理</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">ブースト</string>
+    <string name="splash_tagline_clean">クリーン</string>
+    <string name="splash_tagline_protect">プロテクト</string>
     <string name="splash_logo_content_description">アプリクリーナーのロゴ</string>
     <string name="ai_cleaner">AIクリーナー</string>
     <string name="wa_cleaner">WAクリーナー</string>

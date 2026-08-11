@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import android.Manifest
 import android.os.Build
@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -161,7 +160,6 @@ fun DashboardScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .navigationBarsPadding()
         ) {
             Box(modifier = Modifier.weight(1f)) {
                 DashboardNavGraph(
@@ -239,3 +237,4 @@ fun DashboardScreen(
         }
     }
 }
+

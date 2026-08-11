@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens.contacts.duplicate
+﻿package com.example.alldoccompose.ui.screens.contacts.duplicate
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Card
@@ -84,7 +83,6 @@ fun DuplicateContactsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = title,
@@ -250,3 +248,4 @@ private fun DuplicateContactGroupsContent(
         }
     }
 }
+

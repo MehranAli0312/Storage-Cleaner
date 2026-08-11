@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens.duplicate
+﻿package com.example.alldoccompose.ui.screens.duplicate
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -100,7 +99,6 @@ fun DuplicateVideoScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = title,
@@ -410,5 +408,6 @@ private fun MessageState(
 
 private fun buildVideoMeta(file: MediaFile): String {
     val date = file.readableDate.substringBefore(' ').ifBlank { file.readableDate }
-    return "${file.sizeInBytes.formatStorageSize()} • $date"
+    return "${file.sizeInBytes.formatStorageSize()} â€¢ $date"
 }
+

@@ -14,6 +14,11 @@
     <string name="settings_theme">थीम</string>
     <string name="settings_theme_desc">लाइट या डार्क मोड चुनें</string>
     <string name="splash_description">स्मार्ट फोन क्लीनिंग और स्टोरेज मैनेजर</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">बूस्ट</string>
+    <string name="splash_tagline_clean">क्लीन</string>
+    <string name="splash_tagline_protect">प्रोटेक्ट</string>
     <string name="splash_logo_content_description">ऐप क्लीनर लोगो</string>
     <string name="ai_cleaner">एआई क्लीनर</string>
     <string name="wa_cleaner">डब्ल्यूए क्लीनर</string>

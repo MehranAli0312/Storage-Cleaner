@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.DrawableRes
@@ -10,10 +10,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -62,8 +60,6 @@ fun SuccessScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .statusBarsPadding()
-            .navigationBarsPadding(),
     ) {
         IconButton(
             onClick = {
@@ -203,3 +199,4 @@ private fun DeletionStatCard(
         }
     }
 }
+

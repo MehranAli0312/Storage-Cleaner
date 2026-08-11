@@ -1,4 +1,4 @@
-package com.example.alldoccompose.upgrade
+﻿package com.example.alldoccompose.upgrade
 
 import android.content.Context
 import android.os.Environment
@@ -19,11 +19,9 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -157,8 +155,6 @@ fun UpgradeScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .statusBarsPadding()
-                .navigationBarsPadding()
         ) {
             UpgradeTopBar(
                 onRestore = {
@@ -249,7 +245,7 @@ fun UpgradeScreen(
                     title = stringResource(R.string.upgrade_yearly_access),
                     primaryPrice = stringResource(
                         R.string.upgrade_just_per_year,
-                        yearlyPrice.displayPrice().ifEmpty { "—" },
+                        yearlyPrice.displayPrice().ifEmpty { "â€”" },
                     ),
                     secondaryPrice = if (yearlyPrice.isAvailable) {
                         stringResource(
@@ -275,7 +271,7 @@ fun UpgradeScreen(
                         ),
                         primaryPrice = stringResource(
                             R.string.upgrade_then_per_week,
-                            weeklyPrice.displayPrice().ifEmpty { "—" },
+                            weeklyPrice.displayPrice().ifEmpty { "â€”" },
                         ),
                         secondaryPrice = null,
                         selected = selectedPlan == ProVersionTypeEnum.WEEKLY,
@@ -286,7 +282,7 @@ fun UpgradeScreen(
                 } else {
                     PlanOptionCard(
                         title = stringResource(R.string.upgrade_weekly_access),
-                        primaryPrice = weeklyPrice.displayPrice().ifEmpty { "—" },
+                        primaryPrice = weeklyPrice.displayPrice().ifEmpty { "â€”" },
                         secondaryPrice = stringResource(R.string.weekly),
                         selected = selectedPlan == ProVersionTypeEnum.WEEKLY,
                         showBestOffer = false,
@@ -709,7 +705,7 @@ private fun BillingTimeline(
             label = stringResource(R.string.upgrade_to_date, trialEndLabel),
             trailing = {
                 Text(
-                    text = priceLabel.ifEmpty { "—" },
+                    text = priceLabel.ifEmpty { "â€”" },
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                     color = colors.surface,
                 )
@@ -905,7 +901,8 @@ private fun formatTrialEndDate(trialDays: Int): String {
 }
 
 private fun formatCurrencyAmount(currencyCode: String, amount: Double): String {
-    if (amount <= 0.0) return "—"
+    if (amount <= 0.0) return "â€”"
     val code = currencyCode.ifEmpty { "PKR" }
     return "$code ${"%.2f".format(amount)}"
 }
+

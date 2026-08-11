@@ -14,6 +14,11 @@
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_desc">Choose light or dark mode</string>
     <string name="splash_description">Smart Phone Cleaning &amp; Storage Manager</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">Boost</string>
+    <string name="splash_tagline_clean">Clean</string>
+    <string name="splash_tagline_protect">Protect</string>
     <string name="splash_logo_content_description">App Cleaner logo</string>
     <string name="ai_cleaner">Ai Cleaner</string>
     <string name="wa_cleaner">WA Cleaner</string>
@@ -279,6 +284,7 @@
     <string name="wa_cleaner_desc">Reclaim space from chats, photos, videos &amp; docs</string>
     <string name="file_cleaner_desc">Find oversized files quietly draining your storage</string>
     <string name="clean">Clean</string>
+    <string name="clean_now">Clean Now</string>
     <string name="app_cleaner_desc">See which apps hog storage and screen time</string>
     <string name="compress">Compress</string>
     <string name="photo_compress_selected_summary">You have selected %1$d photos taking a total of %2$s of storage space on your device</string>
@@ -417,5 +423,6 @@
     <string name="weekly">Weekly</string>
     <string name="monthly">Monthly</string>
     <string name="yearly">Yearly</string>
+    <string name="smart_cleaning_desc">Junk found- Review Items and clean to free up space</string>
 
 </resources>

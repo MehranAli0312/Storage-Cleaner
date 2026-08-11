@@ -14,6 +14,11 @@
     <string name="settings_theme">Thème</string>
     <string name="settings_theme_desc">Choisir le mode clair ou sombre</string>
     <string name="splash_description">Nettoyage intelligent et gestion du stockage</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">Boost</string>
+    <string name="splash_tagline_clean">Nettoyer</string>
+    <string name="splash_tagline_protect">Protéger</string>
     <string name="splash_logo_content_description">Logo du nettoyeur d\'applications</string>
     <string name="ai_cleaner">Nettoyeur IA</string>
     <string name="wa_cleaner">Nettoyeur WA</string>

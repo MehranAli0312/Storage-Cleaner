@@ -1,11 +1,10 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -88,7 +87,6 @@ fun AiMediaSeeAllScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = screenTitle,
@@ -193,3 +191,4 @@ private fun MediaLoadingState.mediaItems(): List<MediaFile> = when (this) {
     is MediaLoadingState.Complete -> mediaFiles
     else -> emptyList()
 }
+

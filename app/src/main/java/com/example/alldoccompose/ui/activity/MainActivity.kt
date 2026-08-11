@@ -2,19 +2,38 @@ package com.example.alldoccompose.ui.activity
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.example.alldoccompose.R
+import com.example.alldoccompose.ui.common.applyAppImmersiveSystemBars
 import com.example.alldoccompose.ui.screens.MainScreen
 import com.example.alldoccompose.widget.WidgetNavigation
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // Default app theme is dark; avoid light system-bar contrast before Compose applies theme.
+        val darkBar = ContextCompat.getColor(this, R.color.background_dark)
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(darkBar),
+            navigationBarStyle = SystemBarStyle.dark(darkBar),
+        )
+        // Global immersive + native transient swipe (also reinforced by AppSystemBars).
+        window.applyAppImmersiveSystemBars()
         WidgetNavigation.handleIntent(intent)
 
         goToNext()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // Re-apply after focus returns (e.g. settings / other app) without per-screen controllers.
+        if (hasFocus) {
+            window.applyAppImmersiveSystemBars()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -28,5 +47,4 @@ class MainActivity : AppCompatActivity() {
             MainScreen()
         }
     }
-
 }

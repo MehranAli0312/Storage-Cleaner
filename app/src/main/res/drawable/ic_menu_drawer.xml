@@ -1,24 +1,12 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
-    android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
+    android:width="69dp"
+    android:height="72dp"
+    android:viewportWidth="69"
+    android:viewportHeight="72">
     <path
-        android:fillColor="#00000000"
-        android:pathData="M1.3,12H6.65"
-        android:strokeWidth="2.2"
-        android:strokeColor="#2F3030"
-        android:strokeLineCap="round" />
+        android:fillColor="#ffffff"
+        android:pathData="M33,18L33,18A13,13 0,0 1,46 31L46,31A13,13 0,0 1,33 44L33,44A13,13 0,0 1,20 31L20,31A13,13 0,0 1,33 18z" />
     <path
-        android:fillColor="#00000000"
-        android:pathData="M1.3,17H12"
-        android:strokeWidth="2.2"
-        android:strokeColor="#2F3030"
-        android:strokeLineCap="round" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M1.3,7H12"
-        android:strokeWidth="2.2"
-        android:strokeColor="#2F3030"
-        android:strokeLineCap="round" />
+        android:fillColor="#000000"
+        android:pathData="M27,25.938C27,26.087 27.059,26.23 27.165,26.335C27.27,26.441 27.413,26.5 27.563,26.5H34.688C34.837,26.5 34.98,26.441 35.085,26.335C35.191,26.23 35.25,26.087 35.25,25.938C35.25,25.788 35.191,25.645 35.085,25.54C34.98,25.434 34.837,25.375 34.688,25.375H27.563C27.413,25.375 27.27,25.434 27.165,25.54C27.059,25.645 27,25.788 27,25.938ZM38.438,30.25H27.563C27.413,30.25 27.27,30.309 27.165,30.415C27.059,30.52 27,30.663 27,30.813C27,30.962 27.059,31.105 27.165,31.21C27.27,31.316 27.413,31.375 27.563,31.375H38.438C38.587,31.375 38.73,31.316 38.835,31.21C38.941,31.105 39,30.962 39,30.813C39,30.663 38.941,30.52 38.835,30.415C38.73,30.309 38.587,30.25 38.438,30.25ZM38.438,35.5H31.313C31.163,35.5 31.02,35.559 30.915,35.665C30.809,35.77 30.75,35.913 30.75,36.063C30.75,36.212 30.809,36.355 30.915,36.46C31.02,36.566 31.163,36.625 31.313,36.625H38.438C38.587,36.625 38.73,36.566 38.835,36.46C38.941,36.355 39,36.212 39,36.063C39,35.913 38.941,35.77 38.835,35.665C38.73,35.559 38.587,35.5 38.438,35.5Z" />
 </vector>

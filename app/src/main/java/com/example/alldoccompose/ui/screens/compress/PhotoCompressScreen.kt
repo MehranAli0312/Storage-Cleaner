@@ -1,8 +1,7 @@
-package com.example.alldoccompose.ui.screens.compress
+﻿package com.example.alldoccompose.ui.screens.compress
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -44,7 +43,6 @@ fun PhotoCompressScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = stringResource(R.string.photo_compressor),
@@ -75,3 +73,4 @@ fun PhotoCompressScreen(
         }
     }
 }
+

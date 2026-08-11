@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens.compress
+﻿package com.example.alldoccompose.ui.screens.compress
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -86,7 +85,6 @@ fun PhotoCompressPreviewScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = stringResource(R.string.photo_compressor),
@@ -226,3 +224,4 @@ private fun PreviewImage(path: String) {
             .background(AppTheme.extendedColors.mediaPlaceholder, RoundedCornerShape(12.dp)),
     )
 }
+

@@ -14,6 +14,11 @@
     <string name="settings_theme">السمة</string>
     <string name="settings_theme_desc">اختر الوضع الفاتح أو الداكن</string>
     <string name="splash_description">تنظيف الهاتف الذكي ومدير التخزين</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">تعزيز</string>
+    <string name="splash_tagline_clean">تنظيف</string>
+    <string name="splash_tagline_protect">حماية</string>
     <string name="splash_logo_content_description">شعار منظف التطبيقات</string>
     <string name="ai_cleaner">منظف بالذكاء الاصطناعي</string>
     <string name="wa_cleaner">منظف واتساب</string>

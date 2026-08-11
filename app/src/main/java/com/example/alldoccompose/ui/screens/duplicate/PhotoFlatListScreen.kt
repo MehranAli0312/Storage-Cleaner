@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens.duplicate
+﻿package com.example.alldoccompose.ui.screens.duplicate
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -7,7 +7,6 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -77,7 +76,6 @@ fun PhotoFlatListScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = title,
@@ -193,3 +191,4 @@ private fun MessageState(
         )
     }
 }
+

@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import android.os.Environment
 import android.os.StatFs
@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -119,7 +118,6 @@ fun WACleanerScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = stringResource(R.string.wa_cleaner),
@@ -785,3 +783,4 @@ private fun WhatsAppMediaLoadingState.isLoading(): Boolean =
     this is WhatsAppMediaLoadingState.Loading || this is WhatsAppMediaLoadingState.Idle
 
 private fun List<WhatsAppMediaEntity>.totalBytes(): Long = sumOf { it.sizeInBytes }
+

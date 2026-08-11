@@ -14,6 +14,11 @@
     <string name="settings_theme">테마</string>
     <string name="settings_theme_desc">라이트 또는 다크 모드 선택</string>
     <string name="splash_description">스마트 폰 클리닝 &amp; 저장공간 관리</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">부스트</string>
+    <string name="splash_tagline_clean">클린</string>
+    <string name="splash_tagline_protect">보호</string>
     <string name="splash_logo_content_description">앱 클리너 로고</string>
     <string name="ai_cleaner">AI 클리너</string>
     <string name="wa_cleaner">WA 클리너</string>

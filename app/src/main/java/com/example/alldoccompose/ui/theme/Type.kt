@@ -10,11 +10,11 @@ import com.example.alldoccompose.R
 
 val appFontFamily = FontFamily(
     fonts = listOf(
-        Font(R.font.poppins, FontWeight.Normal),
-        Font(R.font.poppins_medium, FontWeight.Medium),
-        Font(R.font.poppins_semibold, FontWeight.SemiBold),
-        Font(R.font.poppins_bold, FontWeight.Bold),
-        Font(R.font.poppins_black, FontWeight.Black)
+        Font(R.font.inter, FontWeight.Normal),
+        Font(R.font.inter_medium, FontWeight.Medium),
+        Font(R.font.inter_semibold, FontWeight.SemiBold),
+        Font(R.font.inter_bold, FontWeight.Bold),
+        Font(R.font.inter_black, FontWeight.Black)
     )
 )
 

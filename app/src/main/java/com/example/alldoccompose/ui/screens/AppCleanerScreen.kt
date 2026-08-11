@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import android.content.Intent
 import android.net.Uri
@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -149,7 +148,6 @@ fun AppCleanerScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = stringResource(R.string.app_cleaner),
@@ -295,7 +293,7 @@ private fun ApkListItem(
             Text(
                 text = buildString {
                     append(apk.lastUsedLabel.ifBlank { stringResource(R.string.app_not_in_use) })
-                    append("  •  ")
+                    append("  â€¢  ")
                     append((apk.sizeKb.toLong() * 1024L).formatStorageSize())
                 },
                 style = MaterialTheme.typography.labelSmall.copy(
@@ -416,3 +414,4 @@ private fun ApkEmptyHint(modifier: Modifier = Modifier) {
         )
     }
 }
+

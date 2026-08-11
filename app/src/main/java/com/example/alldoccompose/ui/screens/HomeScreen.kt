@@ -1,11 +1,11 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -129,31 +129,29 @@ fun HomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = stringResource(R.string.app_name),
             navItem = {
-                Icon(
+                Image(
                     painter = painterResource(R.drawable.ic_menu_drawer),
                     contentDescription = stringResource(R.string.item_settings),
-                    tint = MaterialTheme.colorScheme.surface,
                     modifier = Modifier.bounceClick {
                         navController.navigate(NavRoute.SettingScreenRoute.route)
                     },
                 )
             },
             menuItems = {
-               /* Icon(
-                    painter = painterResource(R.drawable.ic_pro),
-                    contentDescription = stringResource(R.string.upgrade_pro_card_title),
-                    tint = Color.Unspecified,
-                    modifier = Modifier
-                        .size(26.dp)
-                        .bounceClick {
-                            navController.navigate(NavRoute.ProScreenRoute.route)
-                        },
-                )*/
+                /* Icon(
+                     painter = painterResource(R.drawable.ic_pro),
+                     contentDescription = stringResource(R.string.upgrade_pro_card_title),
+                     tint = Color.Unspecified,
+                     modifier = Modifier
+                         .size(26.dp)
+                         .bounceClick {
+                             navController.navigate(NavRoute.ProScreenRoute.route)
+                         },
+                 )*/
             },
         )
 
@@ -277,3 +275,4 @@ fun HomeScreen(
         }
     }
 }
+

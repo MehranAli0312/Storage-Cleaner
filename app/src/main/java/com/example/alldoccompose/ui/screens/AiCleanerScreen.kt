@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import android.os.Environment
 import android.os.StatFs
@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -112,7 +111,6 @@ fun AiCleanerScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = stringResource(R.string.ai_cleaner),
@@ -212,7 +210,7 @@ fun AiCleanerScreen(
     }
 }
 
-// ── Storage indicator card ────────────────────────────────────────────────────
+// â”€â”€ Storage indicator card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @Composable
 private fun AiStorageIndicatorCard(
@@ -326,7 +324,7 @@ private fun AiStorageIndicatorCard(
     }
 }
 
-// ── Generic section header + shimmer wrapper ──────────────────────────────────
+// â”€â”€ Generic section header + shimmer wrapper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @Composable
 private fun AiMediaSection(
@@ -377,7 +375,7 @@ private fun AiMediaSection(
     }
 }
 
-// ── Thumbnail rows ────────────────────────────────────────────────────────────
+// â”€â”€ Thumbnail rows â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @Composable
 private fun AiImageThumbnailRow(items: List<MediaFile>) {
@@ -542,7 +540,7 @@ private fun AiLargeFileThumbnail(
     }
 }
 
-// ── Shimmer + empty helpers ───────────────────────────────────────────────────
+// â”€â”€ Shimmer + empty helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 @Composable
 private fun AiShimmerThumbnailRow() {
@@ -584,7 +582,7 @@ private fun AiSectionDivider() {
     Spacer(Modifier.height(4.dp))
 }
 
-// ── State helpers ─────────────────────────────────────────────────────────────
+// â”€â”€ State helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 private fun MediaLoadingState.mediaItems(): List<MediaFile> = when (this) {
     is MediaLoadingState.Success -> mediaFiles
@@ -604,7 +602,7 @@ private fun LargeFilesLoadingState.largeFileItems(): List<LargeFileEntity> = whe
 private fun LargeFilesLoadingState.isLoading(): Boolean =
     this is LargeFilesLoadingState.Loading || this is LargeFilesLoadingState.Idle
 
-// ── Icon helper ───────────────────────────────────────────────────────────────
+// â”€â”€ Icon helper â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 internal fun largeFileIconRes(extension: String, mimeType: String?): Int = when {
     extension == "pdf" -> R.drawable.ic_pdf
@@ -628,3 +626,4 @@ internal fun largeFileIconRes(extension: String, mimeType: String?): Int = when 
     mimeType?.startsWith("audio/") == true -> R.drawable.audio_place
     else -> R.drawable.ic_text
 }
+

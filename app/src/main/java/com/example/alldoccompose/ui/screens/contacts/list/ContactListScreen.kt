@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens.contacts.list
+﻿package com.example.alldoccompose.ui.screens.contacts.list
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Card
@@ -81,7 +80,6 @@ fun ContactListScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = title,
@@ -216,3 +214,4 @@ private fun ContactFlatListContent(
         }
     }
 }
+

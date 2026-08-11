@@ -14,6 +14,11 @@
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_desc">Scegli la modalità chiara o scura</string>
     <string name="splash_description">Pulizia smartphone e gestione archiviazione</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">Boost</string>
+    <string name="splash_tagline_clean">Pulisci</string>
+    <string name="splash_tagline_protect">Proteggi</string>
     <string name="splash_logo_content_description">Logo App Cleaner</string>
     <string name="ai_cleaner">Pulitore AI</string>
     <string name="wa_cleaner">Pulitore WA</string>

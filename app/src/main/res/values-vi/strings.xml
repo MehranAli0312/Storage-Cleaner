@@ -14,6 +14,11 @@
     <string name="settings_theme">Chủ đề</string>
     <string name="settings_theme_desc">Chọn chế độ sáng hoặc tối</string>
     <string name="splash_description">Trình dọn dẹp &amp; Quản lý lưu trữ thông minh</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">Tăng tốc</string>
+    <string name="splash_tagline_clean">Dọn dẹp</string>
+    <string name="splash_tagline_protect">Bảo vệ</string>
     <string name="splash_logo_content_description">Logo trình dọn dẹp</string>
     <string name="ai_cleaner">Dọn dẹp AI</string>
     <string name="wa_cleaner">Dọn dẹp WA</string>

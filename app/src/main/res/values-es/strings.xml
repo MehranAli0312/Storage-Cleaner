@@ -14,6 +14,11 @@
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_desc">Elegir modo claro u oscuro</string>
     <string name="splash_description">Limpiador inteligente y gestor de almacenamiento</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">Acelerar</string>
+    <string name="splash_tagline_clean">Limpiar</string>
+    <string name="splash_tagline_protect">Proteger</string>
     <string name="splash_logo_content_description">Logotipo del limpiador de aplicaciones</string>
     <string name="ai_cleaner">Limpiador IA</string>
     <string name="wa_cleaner">Limpiador WA</string>

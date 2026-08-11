@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens.compress
+﻿package com.example.alldoccompose.ui.screens.compress
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.OptIn
@@ -10,10 +10,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -113,8 +111,6 @@ fun VideoCompressSuccessScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding()
-            .statusBarsPadding()
             .padding(horizontal = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
@@ -247,3 +243,4 @@ fun VideoCompressSuccessScreen(
         }
     }
 }
+

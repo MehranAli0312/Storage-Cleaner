@@ -1,9 +1,8 @@
-package com.example.alldoccompose.ui.screens.tools
+﻿package com.example.alldoccompose.ui.screens.tools
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -33,7 +32,6 @@ fun ToolsScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = stringResource(R.string.item_tool),
@@ -73,3 +71,4 @@ fun ToolsScreen(
         }
     }
 }
+

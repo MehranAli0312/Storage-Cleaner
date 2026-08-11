@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -131,7 +130,6 @@ fun FileCleanerScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = screenTitle,
@@ -299,7 +297,7 @@ private fun FileCleanerListItem(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "${doc.readableDate}  •  ${doc.sizeInBytes.formatStorageSize()}",
+                text = "${doc.readableDate}  â€¢  ${doc.sizeInBytes.formatStorageSize()}",
                 style = MaterialTheme.typography.labelSmall.copy(
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
                 ),
@@ -397,3 +395,4 @@ private fun AllDocumentsExtractionState.documentItems(): List<AllDocumentEntity>
     is AllDocumentsExtractionState.Complete -> documents
     else -> emptyList()
 }
+

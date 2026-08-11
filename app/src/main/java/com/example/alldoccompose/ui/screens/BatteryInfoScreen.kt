@@ -1,4 +1,4 @@
-package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -89,7 +88,6 @@ fun BatteryInfoScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .navigationBarsPadding(),
     ) {
         AppBar(
             text = if (state.isOptimizationComplete) {
@@ -202,7 +200,7 @@ private fun BatteryCompletePhase(
             .padding(horizontal = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // Success block stays at the top — nothing above Lottie except app bar
+        // Success block stays at the top â€” nothing above Lottie except app bar
         LottieView(
             animationRes = R.raw.cleaner_success,
             modifier = Modifier.size(168.dp),
@@ -366,7 +364,7 @@ private fun BatteryInfoGrid(state: BatteryUiState) {
             BatteryInfoCard(
                 modifier = Modifier.weight(1f),
                 iconRes = R.drawable.ic_battery_health,
-                value = state.health.ifBlank { "—" },
+                value = state.health.ifBlank { "â€”" },
                 labelRes = R.string.battery_health,
             )
             BatteryInfoCard(
@@ -455,7 +453,7 @@ private fun BatteryTipsSection(tips: List<BatteryTip>) {
                 verticalAlignment = Alignment.Top,
             ) {
                 Text(
-                    text = "•",
+                    text = "â€¢",
                     style = MaterialTheme.typography.bodyMedium.copy(
                         color = AppMainColor,
                         fontWeight = FontWeight.Bold,
@@ -537,3 +535,4 @@ private fun BatteryInfoCard(
         }
     }
 }
+

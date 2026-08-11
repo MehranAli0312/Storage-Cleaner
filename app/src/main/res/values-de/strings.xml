@@ -14,6 +14,11 @@
     <string name="settings_theme">Design</string>
     <string name="settings_theme_desc">Hellen oder dunklen Modus wählen</string>
     <string name="splash_description">Smart Phone Reinigung &amp; Speicher-Manager</string>
+    <string name="splash_brand_smart">Smart</string>
+    <string name="splash_brand_cleaner">Cleaner</string>
+    <string name="splash_tagline_boost">Boost</string>
+    <string name="splash_tagline_clean">Reinigen</string>
+    <string name="splash_tagline_protect">Schützen</string>
     <string name="splash_logo_content_description">App Cleaner Logo</string>
     <string name="ai_cleaner">KI-Reiniger</string>
     <string name="wa_cleaner">WA-Reiniger</string>
