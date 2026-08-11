@@ -10,7 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -176,7 +176,12 @@ private fun BackupContactList(
                     ),
                 )
             }
-            items(sectionContacts, key = { "${letter}_${contactDisplayTitleForBackup(it)}" }) { contact ->
+            itemsIndexed(
+                items = sectionContacts,
+                key = { index, contact ->
+                    "${letter}_${index}_${contactDisplayTitleForBackup(contact)}"
+                },
+            ) { _, contact ->
                 BackupContactRow(contact = contact)
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 16.dp),

@@ -33,13 +33,14 @@ import com.example.alldoccompose.ui.theme.topRound
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoInternetBottomSheet(
+    onDismissRequest: () -> Unit,
     onLaterClick: () -> Unit,
 ) {
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     ModalBottomSheet(
-        onDismissRequest = onLaterClick,
+        onDismissRequest = onDismissRequest,
         sheetState = sheetState,
         shape = topRound,
         containerColor = MaterialTheme.colorScheme.secondaryContainer,

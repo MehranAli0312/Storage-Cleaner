@@ -113,6 +113,10 @@ class InternetSpeedTestViewModel(
         }
     }
 
+    fun dismissNoInternetSheet() {
+        _uiState.update { it.copy(showNoInternetSheet = false) }
+    }
+
     fun onTryAgainClicked() {
         hasStartedTest = false
         _uiState.value = InternetSpeedTestUiState(

@@ -25,6 +25,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -61,6 +64,7 @@ fun InternetSpeedTestScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    var pendingNavigateBack by remember { mutableStateOf(false) }
 
     LaunchedEffect(viewModel) {
         viewModel.events.collect { event ->
@@ -72,9 +76,22 @@ fun InternetSpeedTestScreen(
         }
     }
 
+    // Pop only after ModalBottomSheet is removed from composition.
+    // Popping while the sheet Dialog is tearing down leaves ToolsScreen blank.
+    LaunchedEffect(state.showNoInternetSheet, pendingNavigateBack) {
+        if (!state.showNoInternetSheet && pendingNavigateBack) {
+            pendingNavigateBack = false
+            navController.popBackStack()
+        }
+    }
+
     if (state.showNoInternetSheet) {
         NoInternetBottomSheet(
-            onLaterClick = { navController.popBackStack() },
+            onDismissRequest = viewModel::dismissNoInternetSheet,
+            onLaterClick = {
+                pendingNavigateBack = true
+                viewModel.dismissNoInternetSheet()
+            },
         )
     }
 
