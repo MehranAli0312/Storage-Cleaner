@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.theme.GrayGeneric
 import com.example.alldoccompose.ui.theme.brandGradientBackground
 
 @Composable
@@ -55,18 +56,19 @@ fun PermissionNoticeCard(
     Card(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 12.dp, vertical = 8.dp)
+            .padding(horizontal = 20.dp)
             .graphicsLayer {
                 scaleX = scale.value
                 scaleY = scale.value
             },
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(10.dp),
         colors = CardDefaults.cardColors(
-            containerColor = colorScheme.errorContainer,
+            containerColor = colorScheme.secondaryContainer,
+            contentColor = colorScheme.onSecondaryContainer,
         ),
         border = BorderStroke(
             width = 1.dp,
-            color = colorScheme.error.copy(alpha = 0.25f),
+            color = GrayGeneric.copy(alpha = 0.35f),
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
@@ -77,56 +79,35 @@ fun PermissionNoticeCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Box(
-                modifier = Modifier
-                    .size(44.dp)
-                    .clip(CircleShape)
-                    .brandGradientBackground(CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painter = painterResource(permission.noticeIconRes),
-                    contentDescription = null,
-                    tint = colorScheme.onPrimary,
-                    modifier = Modifier.size(22.dp),
-                )
-            }
-
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Text(
                     text = stringResource(permission.noticeTitleRes),
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 14.sp,
-                        color = colorScheme.onErrorContainer,
-                    ),
+                    style = MaterialTheme.typography.titleSmall,
                 )
                 Text(
                     text = stringResource(permission.noticeMessageRes),
-                    style = MaterialTheme.typography.bodySmall.copy(
-                        color = colorScheme.onErrorContainer.copy(alpha = 0.78f),
-                        fontSize = 12.sp,
-                        lineHeight = 16.sp,
+                    style = MaterialTheme.typography.labelMedium.copy(
+                        color = GrayGeneric,
+                        fontSize = 10.sp
                     ),
                 )
             }
 
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
-                    .brandGradientBackground(RoundedCornerShape(12.dp))
+                    .clip(CircleShape)
+                    .brandGradientBackground(CircleShape)
                     .bounceClick(onClick = onGoClick)
-                    .padding(horizontal = 14.dp, vertical = 9.dp),
+                    .padding(horizontal = 20.dp, vertical = 9.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
                     text = stringResource(R.string.allow),
-                    style = MaterialTheme.typography.labelMedium.copy(
+                    style = MaterialTheme.typography.titleSmall.copy(
                         color = colorScheme.onPrimary,
-                        fontWeight = FontWeight.SemiBold,
                         fontSize = 13.sp,
                     ),
                 )

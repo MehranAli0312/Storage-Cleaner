@@ -27,7 +27,7 @@ internal fun OnboardContentPage() {
                 .fillMaxWidth()
                 .height(280.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)),
+                .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.06f)),
         )
     }
 }

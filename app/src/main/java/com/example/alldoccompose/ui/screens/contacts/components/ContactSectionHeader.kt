@@ -25,7 +25,7 @@ fun ContactSectionHeader(
         style = MaterialTheme.typography.titleSmall.copy(
             fontWeight = FontWeight.Bold,
             fontSize = 17.sp,
-            color = MaterialTheme.colorScheme.surface,
+            color = MaterialTheme.colorScheme.onBackground,
         ),
     )
 }

@@ -31,7 +31,7 @@ internal fun OnboardPagerIndicator(
                     .clip(CircleShape)
                     .background(
                         if (selected) AppMainColor
-                        else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
+                        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.25f)
                     )
             )
         }

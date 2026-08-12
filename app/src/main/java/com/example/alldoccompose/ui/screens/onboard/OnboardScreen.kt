@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens
+﻿package com.example.alldoccompose.ui.screens.onboard
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -28,6 +28,7 @@ import com.example.alldoccompose.ui.screens.onboard.components.OnboardContentPag
 import com.example.alldoccompose.ui.screens.onboard.components.OnboardPagerIndicator
 import com.example.alldoccompose.ui.screens.onboard.data.buildOnboardPages
 import com.example.alldoccompose.ui.screens.onboard.models.OnboardPageType
+import com.example.alldoccompose.ui.screens.splash.goToHome
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.vm.SplashViewModel
 import com.example.common.Constants

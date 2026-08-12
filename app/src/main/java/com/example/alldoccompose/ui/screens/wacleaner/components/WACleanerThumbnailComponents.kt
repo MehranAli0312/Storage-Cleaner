@@ -156,7 +156,7 @@ internal fun EmptyMediaHint(type: String) {
         Text(
             text = stringResource(R.string.no_wa_media_found, type),
             style = MaterialTheme.typography.bodySmall.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
             ),
         )
     }

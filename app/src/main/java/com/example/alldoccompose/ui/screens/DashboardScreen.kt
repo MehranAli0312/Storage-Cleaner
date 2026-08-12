@@ -7,8 +7,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -19,8 +23,11 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -40,6 +47,7 @@ import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.bottomBarRoutes
 import com.example.alldoccompose.ui.screens.bottomBar.BottomNavigationBar
 import com.example.alldoccompose.ui.screens.bottomSheet.ExitPopUp
+import com.example.alldoccompose.ui.theme.GrayGeneric
 import com.example.alldoccompose.widget.WidgetNavigation
 import org.koin.compose.koinInject
 
@@ -168,6 +176,7 @@ fun DashboardScreen(
             }
 
             if (shouldShowBottomBar && permissionUiState.showNotice) {
+                Spacer(Modifier.height(10.dp))
                 PermissionNoticeCard(
                     permission = permissionUiState.activePermission,
                     pulseTrigger = permissionUiState.pulseTrigger,
@@ -191,10 +200,9 @@ fun DashboardScreen(
                             }
 
                             AppPermission.ReadContacts -> {
-                                val hostActivity = activity
-                                if (hostActivity != null &&
+                                if (activity != null &&
                                     AppPermissionChecker.shouldRequestContactsRuntime(
-                                        activity = hostActivity,
+                                        activity = activity,
                                         hasAttemptedRequest = contactsPermissionAttempted.value,
                                     )
                                 ) {
@@ -215,8 +223,17 @@ fun DashboardScreen(
             }
             if (shouldShowBottomBar) {
                 BottomAppBar(
-                    modifier = Modifier.fillMaxWidth(),
-                    containerColor = MaterialTheme.colorScheme.background,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp)
+                        .clip(RoundedCornerShape(10.dp))
+                        .shadow(
+                            elevation = 15.dp,
+                            shape = RoundedCornerShape(10.dp),
+                            clip = false,
+                            spotColor = GrayGeneric,
+                        ),
+                    containerColor = MaterialTheme.colorScheme.surface
                 ) {
                     BottomNavigationBar(
                         navController = navController,

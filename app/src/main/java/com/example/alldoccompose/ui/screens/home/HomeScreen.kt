@@ -1,8 +1,5 @@
 package com.example.alldoccompose.ui.screens.home
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -12,29 +9,31 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.permission.AppPermission
 import com.example.alldoccompose.permission.LocalAppPermissionManager
-import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.AppBarMixTitle
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.home.components.HomeFeatures
-import com.example.alldoccompose.ui.screens.home.components.HomeImageCategoriesRow
+import com.example.alldoccompose.ui.screens.home.components.HomeMlImageCategories
 import com.example.alldoccompose.ui.screens.home.components.HomeJunkCard
 import com.example.alldoccompose.ui.screens.home.components.HomeSection
 import com.example.alldoccompose.ui.screens.home.data.duplicateGroupCardState
@@ -135,29 +134,36 @@ fun HomeScreen(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        AppBar(
-            text = stringResource(R.string.app_name),
-            navItem = {
-                Box(
-                    modifier = Modifier
-                        .size(26.dp)
-                        .shadow(
-                            elevation = 8.dp,
-                            shape = CircleShape,
-                            clip = false,
-                            spotColor = colorScheme.onPrimary,
-                        )
-                        .background(colorScheme.onPrimary, CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_menu_drawer),
-                        contentDescription = stringResource(R.string.item_settings),
-                        modifier = Modifier.bounceClick {
-                            navController.navigate(NavRoute.SettingScreenRoute.route)
-                        },
+        AppBarMixTitle(
+            text = buildAnnotatedString {
+                withStyle(
+                    SpanStyle(
+                        color = colorScheme.onBackground,
+                        fontWeight = FontWeight.Bold,
                     )
+                ) {
+                    append(stringResource(R.string.splash_brand_smart))
                 }
+                append(" ")
+                withStyle(
+                    SpanStyle(
+                        color = colorScheme.primary,
+                        fontWeight = FontWeight.Bold,
+                    )
+                ) {
+                    append(stringResource(R.string.splash_brand_cleaner))
+                }
+            },
+            subTitle = stringResource(R.string.home_sub_title),
+            navItem = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_menu_drawer),
+                    contentDescription = stringResource(R.string.item_settings),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.bounceClick {
+                        navController.navigate(NavRoute.SettingScreenRoute.route)
+                    },
+                )
             },
             menuItems = {},
         )
@@ -179,7 +185,7 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.size(16.dp))
 
-            HomeImageCategoriesRow(
+            HomeMlImageCategories(
                 uiState = imageCategoryUiState,
                 onCategoryClick = { category ->
                     permissionManager.runWithAllFilesAccess {
@@ -220,7 +226,7 @@ fun HomeScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.size(10.dp))
+                Spacer(modifier = Modifier.size(12.dp))
 
                 Row(modifier = Modifier.fillMaxWidth()) {
                     HomeFeatures(
@@ -247,7 +253,7 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.size(8.dp))
+            Spacer(modifier = Modifier.size(20.dp))
 
             HomeSection(
                 title = stringResource(R.string.home_section_videos),

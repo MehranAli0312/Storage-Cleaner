@@ -188,7 +188,7 @@ internal fun AiMediaSection(
                     text = if (isLoading) stringResource(R.string.scanning)
                     else stringResource(R.string.size_label, totalBytes.formatStorageSize()),
                     style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                     ),
                 )
             }

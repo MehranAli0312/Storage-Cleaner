@@ -63,7 +63,7 @@ fun ContactPermissionRequiredContent(
             Text(
                 text = stringResource(R.string.contact_need_access_message),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     lineHeight = 20.sp,
                 ),
                 textAlign = TextAlign.Center,

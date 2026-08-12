@@ -46,7 +46,7 @@ fun HomeJunkCard(
     val sizeLabel = "${storageDisplay.value} ${storageDisplay.unit}"
 
     Card(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().padding(top = 8.dp),
         shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(containerColor = colorScheme.primary),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
@@ -54,7 +54,7 @@ fun HomeJunkCard(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 18.dp),
+                .padding(horizontal = 10.dp, vertical = 10.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -62,21 +62,22 @@ fun HomeJunkCard(
             ) {
                 Box(
                     modifier = Modifier
-                        .size(48.dp)
-                        .background(colorScheme.onPrimary, CircleShape),
+                        .background(colorScheme.onPrimary, CircleShape)
+                        .padding(7.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Image(
                         painter = painterResource(R.drawable.ic_cache_files),
-                        contentDescription = null,
-                        modifier = Modifier.size(26.dp),
+                        contentDescription = null
                     )
                 }
 
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(10.dp))
 
                 Column(
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 10.dp),
                 ) {
                     Text(
                         text = stringResource(R.string.smart_cleaning),

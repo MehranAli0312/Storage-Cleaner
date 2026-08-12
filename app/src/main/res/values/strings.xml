@@ -424,5 +424,7 @@
     <string name="monthly">Monthly</string>
     <string name="yearly">Yearly</string>
     <string name="smart_cleaning_desc">Junk found- Review Items and clean to free up space</string>
+    <string name="home_sub_title"><![CDATA[Cleaner & Booster]]></string>
+    <string name="phone">Phone</string>
 
 </resources>

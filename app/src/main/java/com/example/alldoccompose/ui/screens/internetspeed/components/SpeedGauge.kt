@@ -78,7 +78,7 @@ fun SpeedGauge(
     )
     val speedDisplay = animatedSpeed.toSpeedDisplay()
     val density = LocalDensity.current
-    val onSurfaceColor = MaterialTheme.colorScheme.onSurface
+    val onSurfaceColor = MaterialTheme.colorScheme.onSurfaceVariant
     val labelTextSizePx = with(density) { 11.sp.toPx() }
     val labelColorArgb = onSurfaceColor
         .copy(alpha = 0.72f)
@@ -275,7 +275,7 @@ fun SpeedGauge(
                     style = MaterialTheme.typography.headlineLarge.copy(
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 30.sp,
-                        color = MaterialTheme.colorScheme.onSurface,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -289,7 +289,7 @@ fun SpeedGauge(
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Medium,
                             fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.8f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                         ),
                     )
                 }

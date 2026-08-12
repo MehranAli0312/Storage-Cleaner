@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens
+package com.example.alldoccompose.ui.screens.aicleaner
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -25,7 +25,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
-import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.MediaEmptyHint
@@ -96,14 +95,14 @@ fun AiMediaSeeAllScreen(
                     Icon(
                         painter = painterResource(R.drawable.ic_close),
                         contentDescription = stringResource(R.string.clear_selection),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { selectedPaths.clear() },
                     )
                 } else {
                     Icon(
                         painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { navController.popBackStack() },
                     )
                 }

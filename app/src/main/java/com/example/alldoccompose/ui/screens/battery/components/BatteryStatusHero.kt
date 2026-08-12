@@ -105,7 +105,7 @@ internal fun BatteryStatusHeroFull(
             Text(
                 text = stringResource(R.string.battery_level),
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                     letterSpacing = 0.4.sp,
                 ),
             )
@@ -118,7 +118,7 @@ internal fun BatteryStatusHeroFull(
                     style = MaterialTheme.typography.displayMedium.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 48.sp,
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.onBackground,
                         lineHeight = 52.sp,
                     ),
                 )
@@ -141,7 +141,7 @@ internal fun BatteryStatusHeroFull(
                 BatteryChip(text = state.chargeStatus, accent = levelColor)
                 BatteryChip(
                     text = state.powerStatus,
-                    accent = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                    accent = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
                 )
             }
         }
@@ -177,13 +177,13 @@ internal fun BatteryStatusHeroCompact(
                 text = "$level%",
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Text(
                 text = "${state.chargeStatus} · ${state.powerStatus}",
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                 ),
                 maxLines = 1,
             )
@@ -200,7 +200,7 @@ internal fun BatteryChip(
         text = text,
         style = MaterialTheme.typography.labelSmall.copy(
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.surface,
+            color = MaterialTheme.colorScheme.onBackground,
             fontSize = 11.sp,
         ),
         modifier = Modifier
@@ -217,8 +217,8 @@ internal fun BatteryGlyph(
     color: Color,
     modifier: Modifier = Modifier,
 ) {
-    val outline = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.22f)
-    val track = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f)
+    val outline = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.22f)
+    val track = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.06f)
 
     Canvas(modifier = modifier) {
         val w = size.width

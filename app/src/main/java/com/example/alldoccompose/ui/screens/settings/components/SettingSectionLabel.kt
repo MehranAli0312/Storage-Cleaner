@@ -14,7 +14,7 @@ internal fun SettingSectionLabel(text: String) {
         text = text,
         style = MaterialTheme.typography.labelLarge.copy(
             fontWeight = FontWeight.SemiBold,
-            color = MaterialTheme.colorScheme.surface,
+            color = MaterialTheme.colorScheme.onBackground,
         ),
         modifier = Modifier.padding(horizontal = 4.dp),
     )

@@ -14,8 +14,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
-import com.example.alldoccompose.ui.theme.Background
-import com.example.alldoccompose.ui.theme.BackgroundDark
+import com.example.alldoccompose.ui.theme.SurfaceBar
+import com.example.alldoccompose.ui.theme.SurfaceBarDark
 
 /** Status + navigation bars — global immersive policy (not caption bar). */
 private val AppImmersiveBarTypes: Int =
@@ -51,8 +51,8 @@ fun AppSystemBars(isDarkTheme: Boolean) {
     if (view.isInEditMode) return
 
     val activity = LocalContext.current as? ComponentActivity ?: return
-    val barColor = (if (isDarkTheme) BackgroundDark else Background).toArgb()
-    val darkScrim = BackgroundDark.toArgb()
+    val barColor = (if (isDarkTheme) SurfaceBarDark else SurfaceBar).toArgb()
+    val darkScrim = SurfaceBarDark.toArgb()
 
     SideEffect {
         val statusBarStyle = if (isDarkTheme) {

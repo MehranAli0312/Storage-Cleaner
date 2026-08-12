@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens.wacleaner.components
+package com.example.alldoccompose.ui.screens.wacleaner.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -58,7 +58,7 @@ internal fun WaDocList(
                 onToggle = { onToggle(entity.path) },
             )
             HorizontalDivider(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.1f),
                 thickness = 0.5.dp,
             )
         }
@@ -106,7 +106,7 @@ internal fun WaDocListItem(
             Text(
                 text = "${entity.readableDate}  â€¢  ${entity.sizeInBytes.formatStorageSize()}",
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -176,7 +176,7 @@ internal fun WaDocEmptyHint(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.no_wa_media_found, stringResource(R.string.files)),
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
             ),
         )
     }

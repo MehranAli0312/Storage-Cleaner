@@ -66,14 +66,14 @@ internal fun JunkStorageIndicator(
                         modifier = Modifier.size(72.dp),
                         strokeWidth = 3.dp,
                         color = MaterialTheme.colorScheme.primary,
-                        trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f),
+                        trackColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.14f),
                     )
                 }
                 Text(
                     text = if (isScanning) "..." else sizeDisplay.value,
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                 )
             }
@@ -86,7 +86,7 @@ internal fun JunkStorageIndicator(
                     text = if (isScanning) stringResource(R.string.scanning) else stringResource(R.string.junkFiles),
                     style = MaterialTheme.typography.titleSmall.copy(
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                 )
                 Spacer(modifier = Modifier.height(2.dp))
@@ -100,7 +100,7 @@ internal fun JunkStorageIndicator(
                         )
                     },
                     style = MaterialTheme.typography.labelMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.72f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f),
                         fontSize = 11.sp,
                     ),
                 )

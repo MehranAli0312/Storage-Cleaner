@@ -110,7 +110,7 @@ internal fun DuplicateFileListItem(
             Icon(
                 painter = painterResource(R.drawable.ic_duplicate_branch),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
                 modifier = Modifier
                     .padding(start = 4.dp, end = 6.dp)
                     .size(18.dp),
@@ -148,7 +148,7 @@ internal fun DuplicateFileListItem(
                     text = file.name,
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -157,7 +157,7 @@ internal fun DuplicateFileListItem(
                 Text(
                     text = buildFileMeta(file),
                     style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                         fontSize = 12.sp,
                     ),
                     maxLines = 1,

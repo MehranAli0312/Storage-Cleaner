@@ -36,7 +36,10 @@ fun BottomNavigationBar(
     onBeforeNavigate: (BottomNavItem) -> Boolean = { true },
 ) {
     val items = listOf(
-        BottomNavItem.HomeItem, BottomNavItem.CompressItem, BottomNavItem.ContactItem, BottomNavItem.ToolItem
+        BottomNavItem.HomeItem,
+        BottomNavItem.CompressItem,
+        BottomNavItem.ContactItem,
+        BottomNavItem.ToolItem
     )
     AnimatedVisibility(
         visible = true, enter = slideInVertically(
@@ -84,18 +87,18 @@ fun BottomNavigationBar(
                             tint = if (selected) {
                                 MaterialTheme.colorScheme.primary
                             } else {
-                                MaterialTheme.colorScheme.onSurface
+                                MaterialTheme.colorScheme.onSurfaceVariant
                             },
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text  = stringResource(id = item.title),
-                            style = MaterialTheme.typography.labelSmall.copy(
+                            text = stringResource(id = item.title),
+                            style = MaterialTheme.typography.labelMedium.copy(
                                 fontWeight = if (selected) FontWeight.Medium else FontWeight.Normal,
                                 color = if (selected) {
                                     MaterialTheme.colorScheme.primary
                                 } else {
-                                    MaterialTheme.colorScheme.onSurface
+                                    MaterialTheme.colorScheme.onSurfaceVariant
                                 },
                             ),
                         )

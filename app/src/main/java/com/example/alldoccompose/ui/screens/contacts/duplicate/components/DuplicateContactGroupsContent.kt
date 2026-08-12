@@ -73,7 +73,7 @@ internal fun DuplicateContactGroupsContent(
                             if (contactIndex < group.contacts.lastIndex) {
                                 HorizontalDivider(
                                     modifier = Modifier.padding(horizontal = 12.dp),
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.08f),
                                     thickness = 0.5.dp,
                                 )
                             }

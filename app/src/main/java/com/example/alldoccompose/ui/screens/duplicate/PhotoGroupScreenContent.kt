@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens.duplicate
+package com.example.alldoccompose.ui.screens.duplicate
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -73,7 +73,7 @@ internal fun PhotoGroupScreenContent(
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },

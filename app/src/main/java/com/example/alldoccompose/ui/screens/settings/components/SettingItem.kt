@@ -50,13 +50,13 @@ internal fun SettingItem(
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Medium,
                     fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Text(
                 text = subtitle,
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                     fontSize = 11.sp,
                 ),
             )
@@ -67,7 +67,7 @@ internal fun SettingItem(
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_forward),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
                 modifier = Modifier.wrapContentSize(),
             )
         }

@@ -9,9 +9,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
 import com.example.alldoccompose.ui.screens.DashboardScreen
-import com.example.alldoccompose.ui.screens.LocalizeScreen
-import com.example.alldoccompose.ui.screens.OnboardScreen
-import com.example.alldoccompose.ui.screens.SplashScreen
+import com.example.alldoccompose.ui.screens.language.LocalizeScreen
+import com.example.alldoccompose.ui.screens.onboard.OnboardScreen
+import com.example.alldoccompose.ui.screens.splash.SplashScreen
 
 @Composable
 fun AppNavGraph(

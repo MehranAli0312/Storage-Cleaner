@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens
+package com.example.alldoccompose.ui.screens.battery
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
@@ -72,7 +72,7 @@ fun BatteryInfoScreen(
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },

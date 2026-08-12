@@ -17,7 +17,7 @@ fun JunkSizeText(
     Text(
         text = sizeBytes.formatStorageSize(),
         style = MaterialTheme.typography.labelMedium.copy(
-            color = MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = 14.sp,
         ),
         modifier = modifier.padding(end = 14.dp),

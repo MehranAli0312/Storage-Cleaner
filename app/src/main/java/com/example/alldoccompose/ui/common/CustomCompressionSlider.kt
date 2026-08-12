@@ -74,7 +74,7 @@ fun CustomCompressionSlider(
             }
 
             val thumbX = valueToX(value)
-            val tickInactive = MaterialTheme.colorScheme.onSurface
+            val tickInactive = MaterialTheme.colorScheme.onSurfaceVariant
 
             Canvas(
                 modifier = Modifier
@@ -205,7 +205,7 @@ fun CompressType(
                     color = if (selected) {
                         MaterialTheme.colorScheme.onPrimary
                     } else {
-                        MaterialTheme.colorScheme.surface
+                        MaterialTheme.colorScheme.onBackground
                     },
                 ),
             )
@@ -214,7 +214,7 @@ fun CompressType(
         Text(
             text = stringResource(R.string.compress_level, compressPercent),
             style = MaterialTheme.typography.labelSmall.copy(
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
         )
     }

@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens.battery.components
+package com.example.alldoccompose.ui.screens.battery.components
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
@@ -69,7 +69,7 @@ internal fun BatteryOptimizingPhase(
                 .padding(bottom = 10.dp),
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.surface,
+                color = MaterialTheme.colorScheme.onBackground,
             ),
         )
 
@@ -99,7 +99,7 @@ internal fun BatteryCompletePhase(
             text = stringResource(R.string.battery_successful),
             style = MaterialTheme.typography.titleLarge.copy(
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.surface,
+                color = MaterialTheme.colorScheme.onBackground,
             ),
             textAlign = TextAlign.Center,
         )
@@ -107,7 +107,7 @@ internal fun BatteryCompletePhase(
         Text(
             text = stringResource(R.string.battery_successful_desc),
             style = MaterialTheme.typography.bodySmall.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 textAlign = TextAlign.Center,
             ),
             modifier = Modifier.padding(top = 6.dp, start = 24.dp, end = 24.dp),
@@ -187,14 +187,14 @@ internal fun BatteryOptimizeStepRow(stepUi: BatteryOptimizeStepUi) {
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Bold,
                     fontSize = 15.sp,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             if (stepUi.status == BatteryOptimizeStepStatus.SKIPPED) {
                 Text(
                     text = stringResource(R.string.battery_step_skipped),
                     style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                     ),
                 )
             }
@@ -346,7 +346,7 @@ internal fun BatteryTipsSection(tips: List<BatteryTip>) {
                 Text(
                     text = stringResource(tip.stringRes),
                     style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                         fontSize = 12.sp,
                         lineHeight = 16.sp,
                     ),
@@ -400,7 +400,7 @@ internal fun BatteryInfoCard(
                 text = value,
                 style = MaterialTheme.typography.titleSmall.copy(
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
                 textAlign = TextAlign.Center,
                 maxLines = 2,
@@ -411,7 +411,7 @@ internal fun BatteryInfoCard(
             Text(
                 text = stringResource(labelRes),
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                 ),
                 textAlign = TextAlign.Center,
             )

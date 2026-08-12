@@ -26,12 +26,12 @@ internal fun ThemeOptionChip(
     val background = if (selected) {
         MaterialTheme.colorScheme.primary
     } else {
-        MaterialTheme.colorScheme.background
+        MaterialTheme.colorScheme.secondaryContainer
     }
     val contentColor = if (selected) {
         MaterialTheme.colorScheme.onPrimary
     } else {
-        MaterialTheme.colorScheme.surface
+        MaterialTheme.colorScheme.onBackground
     }
     val borderColor = if (selected) {
         MaterialTheme.colorScheme.primary

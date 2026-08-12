@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens.contacts
+package com.example.alldoccompose.ui.screens.contacts
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -110,7 +110,7 @@ fun ContactsScreen(
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.bounceClick { navigateBackToHome() },
                 )
             },
@@ -137,7 +137,7 @@ fun ContactsScreen(
                                 .fillMaxWidth()
                                 .height(2.dp),
                             color = MaterialTheme.colorScheme.primary,
-                            trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.2f),
+                            trackColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.2f),
                         )
                     }
                     LazyColumn(

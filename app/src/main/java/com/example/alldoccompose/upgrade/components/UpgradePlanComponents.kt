@@ -263,7 +263,7 @@ internal fun FooterLink(text: String, onClick: () -> Unit) {
         style = MaterialTheme.typography.labelSmall.copy(
             textDecoration = TextDecoration.Underline,
         ),
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f),
+        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
         modifier = Modifier.bounceClick(onClick = onClick),
     )
 }

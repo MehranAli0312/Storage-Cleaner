@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens.category
+package com.example.alldoccompose.ui.screens.category
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -74,14 +74,14 @@ fun ImageCategoryListScreen(
                     Icon(
                         painter = painterResource(R.drawable.ic_close),
                         contentDescription = stringResource(R.string.clear_selection),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { viewModel.clearSelection() },
                     )
                 } else {
                     Icon(
                         painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { navController.popBackStack() },
                     )
                 }
@@ -110,7 +110,7 @@ fun ImageCategoryListScreen(
                     text = stringResource(R.string.no_image_categories),
                     textAlign = TextAlign.Center,
                     style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                     ),
                 )
             }

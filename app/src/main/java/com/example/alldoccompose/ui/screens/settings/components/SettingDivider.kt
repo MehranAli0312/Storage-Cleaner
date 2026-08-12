@@ -8,7 +8,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 internal fun SettingDivider() {
     HorizontalDivider(
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.08f),
         thickness = 0.8.dp,
     )
 }

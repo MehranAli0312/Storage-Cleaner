@@ -9,6 +9,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 
+/**
+ * Material 3 roles (light / dark):
+ * - [background] — screen content (#F1F4FD / #080B0F)
+ * - [surface] — app bar & bottom bar chrome (#FDFDFD / #0F1216)
+ * - [secondaryContainer] — generic cards on content background
+ * - [onBackground] / [onSurface] — primary text
+ * - [onSurfaceVariant] — secondary / muted text
+ * Brand [primary] / [tertiary] stay constant across themes.
+ */
 private val DarkColorPalette = darkColorScheme(
     primary = AppMainColor,
     onPrimary = White,
@@ -22,8 +31,8 @@ private val DarkColorPalette = darkColorScheme(
     onTertiary = White,
     background = BackgroundDark,
     onBackground = TextColorDark,
-    surface = TextColorDark,
-    onSurface = InactiveInputDark,
+    surface = SurfaceBarDark,
+    onSurface = TextColorDark,
     surfaceVariant = MessageBackgroundDark,
     onSurfaceVariant = InactiveInputDark,
     outline = StrokeColorDark,
@@ -44,8 +53,8 @@ private val LightColorPalette = lightColorScheme(
     onTertiary = White,
     background = Background,
     onBackground = TextColor,
-    surface = TextColor,
-    onSurface = InactiveInput,
+    surface = SurfaceBar,
+    onSurface = TextColor,
     surfaceVariant = MessageBackground,
     onSurfaceVariant = InactiveInput,
     outline = StrokeColor,

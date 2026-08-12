@@ -65,7 +65,7 @@ internal fun ApkList(
                 onToggle = { onSelect(apk.path) },
             )
             HorizontalDivider(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.1f),
                 thickness = 0.5.dp,
             )
         }
@@ -130,7 +130,7 @@ internal fun ApkListItem(
                     append((apk.sizeKb.toLong() * 1024L).formatStorageSize())
                 },
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -209,7 +209,7 @@ internal fun UsageAccessRequiredHint(
             Text(
                 text = stringResource(R.string.usage_access_permission_required),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                     textAlign = TextAlign.Center,
                 ),
             )
@@ -236,7 +236,7 @@ internal fun ApkEmptyHint(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.no_media_found, stringResource(R.string.apk_files)),
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
             ),
         )
     }

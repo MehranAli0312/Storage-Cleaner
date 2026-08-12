@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens
+package com.example.alldoccompose.ui.screens.appcleaner
 
 import android.content.Intent
 import android.net.Uri
@@ -127,7 +127,7 @@ fun AppCleanerScreen(
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },

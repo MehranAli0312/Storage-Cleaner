@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens
+package com.example.alldoccompose.ui.screens.aicleaner
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -17,7 +17,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateSet
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -31,51 +30,43 @@ import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToSuccess
+import com.example.alldoccompose.ui.screens.aicleaner.components.AiApkEmptyHint
+import com.example.alldoccompose.ui.screens.aicleaner.components.AiApkList
+import com.example.alldoccompose.ui.screens.aicleaner.components.AiApkListShimmer
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
-import com.example.alldoccompose.ui.screens.wacleaner.components.WaDocEmptyHint
-import com.example.alldoccompose.ui.screens.wacleaner.components.WaDocList
-import com.example.alldoccompose.ui.screens.wacleaner.components.WaDocListShimmer
-import com.example.alldoccompose.ui.screens.wacleaner.data.docAllItems
-import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
+import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.util.formatStorageSize
-import com.example.alldoccompose.util.states.WhatsAppMediaLoadingState
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun WADocSeeAllScreen(
+fun AiApkSeeAllScreen(
     navController: NavHostController,
-    vm: WhatsAppMediaVM = koinViewModel(),
+    vm: AiCleanerViewModel = koinViewModel(),
 ) {
-    val context = LocalContext.current
-
     LaunchedEffect(Unit) {
-        if (vm.documentsState.value is WhatsAppMediaLoadingState.Idle) vm.loadDocuments(context)
+        if (vm.apkFiles.value.isEmpty() && !vm.apkLoading.value) vm.loadApks()
     }
 
-    val state by vm.documentsState.collectAsStateWithLifecycle()
-
-    val allItems = state.docAllItems()
-    val isLoading =
-        state is WhatsAppMediaLoadingState.Loading || state is WhatsAppMediaLoadingState.Idle
+    val apkFiles by vm.apkFiles.collectAsStateWithLifecycle()
+    val isLoading by vm.apkLoading.collectAsStateWithLifecycle()
 
     val selectedPaths = remember { SnapshotStateSet<String>() }
 
-    LaunchedEffect(allItems) {
-        val validPaths = allItems.map { it.path }.toHashSet()
-        selectedPaths.retainAll(validPaths)
+    LaunchedEffect(apkFiles) {
+        val valid = apkFiles.map { it.path }.toHashSet()
+        selectedPaths.retainAll(valid)
     }
 
     val selectedCount = selectedPaths.size
-    val totalSelectedBytes = allItems
-        .filter { it.path in selectedPaths }
-        .sumOf { it.sizeInBytes }
-    val allSelected = allItems.isNotEmpty() && allItems.all { it.path in selectedPaths }
+    val totalSelectedBytes = apkFiles.filter { it.path in selectedPaths }
+        .sumOf { it.sizeKb.toLong() * 1024L }
+    val allSelected = apkFiles.isNotEmpty() && apkFiles.all { it.path in selectedPaths }
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     val screenTitle = if (selectedCount > 0)
         stringResource(R.string.n_selected, selectedCount)
     else
-        stringResource(R.string.files)
+        stringResource(R.string.apk_files)
 
     Column(
         modifier = Modifier
@@ -86,29 +77,29 @@ fun WADocSeeAllScreen(
             navItem = {
                 if (selectedCount > 0) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_close),
+                        painter = painterResource(R.drawable.ic_close),
                         contentDescription = stringResource(R.string.clear_selection),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { selectedPaths.clear() },
                     )
                 } else {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_back),
+                        painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { navController.popBackStack() },
                     )
                 }
             },
-            menuItems = if (allItems.isNotEmpty()) {
+            menuItems = if (apkFiles.isNotEmpty()) {
                 {
                     SelectAllAction(
                         allSelected = allSelected,
                         onToggle = {
                             if (allSelected) {
-                                selectedPaths.removeAll(allItems.map { it.path }.toHashSet())
+                                selectedPaths.removeAll(apkFiles.map { it.path }.toHashSet())
                             } else {
-                                selectedPaths.addAll(allItems.map { it.path })
+                                selectedPaths.addAll(apkFiles.map { it.path })
                             }
                         },
                     )
@@ -119,14 +110,15 @@ fun WADocSeeAllScreen(
         )
 
         when {
-            isLoading -> WaDocListShimmer(modifier = Modifier.weight(1f))
-            allItems.isEmpty() -> WaDocEmptyHint(modifier = Modifier.weight(1f))
-            else -> WaDocList(
+            isLoading -> AiApkListShimmer(modifier = Modifier.weight(1f))
+            apkFiles.isEmpty() -> AiApkEmptyHint(modifier = Modifier.weight(1f))
+            else -> AiApkList(
                 modifier = Modifier.weight(1f),
-                items = allItems,
+                items = apkFiles,
                 selectedPaths = selectedPaths,
                 onToggle = { path ->
-                    if (path in selectedPaths) selectedPaths.remove(path) else selectedPaths.add(path)
+                    if (path in selectedPaths) selectedPaths.remove(path)
+                    else selectedPaths.add(path)
                 },
             )
         }
@@ -143,7 +135,7 @@ fun WADocSeeAllScreen(
                 Text(
                     text = stringResource(
                         R.string.delete_button,
-                        totalSelectedBytes.formatStorageSize(),
+                        totalSelectedBytes.formatStorageSize()
                     ),
                     style = MaterialTheme.typography.titleMedium.copy(
                         color = Color.White,
@@ -165,7 +157,7 @@ fun WADocSeeAllScreen(
                     navController.navigateToSuccess(
                         deletedCount = result.deletedCount,
                         freedBytes = result.freedBytes,
-                        callerRoute = NavRoute.WACleanerScreenRoute.route,
+                        callerRoute = NavRoute.AiCleanerScreenRoute.route,
                     )
                 }
             }

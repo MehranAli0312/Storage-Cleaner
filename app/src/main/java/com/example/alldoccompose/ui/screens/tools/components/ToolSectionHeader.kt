@@ -26,7 +26,7 @@ fun ToolSectionHeader(
         style = MaterialTheme.typography.titleMedium.copy(
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
-            color = MaterialTheme.colorScheme.surface,
+            color = MaterialTheme.colorScheme.onBackground,
         ),
     )
     Text(
@@ -35,7 +35,7 @@ fun ToolSectionHeader(
             .fillMaxWidth()
             .padding(start = 4.dp, top = 2.dp, bottom = 10.dp),
         style = MaterialTheme.typography.bodySmall.copy(
-            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
         ),
     )
 }

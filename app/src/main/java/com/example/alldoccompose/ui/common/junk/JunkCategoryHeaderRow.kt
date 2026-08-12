@@ -92,7 +92,7 @@ fun JunkCategoryHeaderRow(
                 Icon(
                     painter = painterResource(R.drawable.ic_arrow_down),
                     contentDescription = stringResource(category.type.titleRes),
-                    tint = MaterialTheme.colorScheme.onSurface,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
                         .size(30.dp)
                         .graphicsLayer { rotationZ = arrowRotation },

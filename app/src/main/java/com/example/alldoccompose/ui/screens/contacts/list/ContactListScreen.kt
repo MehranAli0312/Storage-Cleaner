@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens.contacts.list
+package com.example.alldoccompose.ui.screens.contacts.list
 
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
@@ -79,14 +79,14 @@ fun ContactListScreen(
                     Icon(
                         painter = painterResource(R.drawable.ic_close),
                         contentDescription = stringResource(R.string.clear_selection),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { viewModel.clearSelection() },
                     )
                 } else {
                     Icon(
                         painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { navController.popBackStack() },
                     )
                 }

@@ -33,7 +33,7 @@ fun ContactFeaturePlaceholderScreen(
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .size(32.dp)
                         .bounceClick { navController.popBackStack() },
@@ -50,7 +50,7 @@ fun ContactFeaturePlaceholderScreen(
                 text = stringResource(R.string.coming_soon),
                 style = MaterialTheme.typography.bodyLarge.copy(
                     fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                     fontSize = 15.sp,
                 ),
             )

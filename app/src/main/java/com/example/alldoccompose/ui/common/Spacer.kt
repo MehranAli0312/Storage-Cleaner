@@ -12,7 +12,7 @@ import androidx.compose.ui.unit.dp
 fun AddSpacer() {
     Spacer(Modifier.height(10.dp))
     HorizontalDivider(
-        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.1f),
         thickness = 0.5.dp,
     )
     Spacer(Modifier.height(10.dp))

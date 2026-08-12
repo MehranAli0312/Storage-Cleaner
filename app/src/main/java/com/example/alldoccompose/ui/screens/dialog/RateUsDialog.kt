@@ -51,7 +51,7 @@ fun RateUsDialog(
             Column(
                 modifier = Modifier
                     .background(
-                        MaterialTheme.colorScheme.background, MaterialTheme.shapes.medium
+                        MaterialTheme.colorScheme.secondaryContainer, MaterialTheme.shapes.medium
                     )
                     .padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -64,7 +64,7 @@ fun RateUsDialog(
                     Icon(
                         painter = painterResource(id = R.drawable.ic_close),
                         contentDescription = stringResource(R.string.clear_selection),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick {
                             openFullDialogCustom.value = false
                         },
@@ -79,7 +79,7 @@ fun RateUsDialog(
                 Text(
                     text = stringResource(R.string.rate_us_description),
                     style = MaterialTheme.typography.titleSmall.copy(
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                     textAlign = TextAlign.Center,
                 )

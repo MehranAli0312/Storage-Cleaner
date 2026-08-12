@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens
+package com.example.alldoccompose.ui.screens.filecleaner
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -28,51 +28,79 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.SelectAllAction
+import com.example.alldoccompose.ui.common.FileCleanerFilterRow
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToSuccess
-import com.example.alldoccompose.ui.screens.aicleaner.components.AiLargeFilesEmptyHint
-import com.example.alldoccompose.ui.screens.aicleaner.components.AiLargeFilesList
-import com.example.alldoccompose.ui.screens.aicleaner.components.AiLargeFilesListShimmer
-import com.example.alldoccompose.ui.screens.aicleaner.data.largeFileItems
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
-import com.example.alldoccompose.ui.vm.AiCleanerViewModel
+import com.example.alldoccompose.ui.screens.filecleaner.components.FileCleanerEmptyHint
+import com.example.alldoccompose.ui.screens.filecleaner.components.FileCleanerList
+import com.example.alldoccompose.ui.screens.filecleaner.components.FileCleanerListShimmer
+import com.example.alldoccompose.ui.screens.filecleaner.data.documentItems
+import com.example.alldoccompose.ui.vm.AllDocumentViewModel
+import com.example.alldoccompose.util.CleanerSortOption
+import com.example.alldoccompose.util.DocumentTypeFilterOption
+import com.example.alldoccompose.util.filteredByDocumentType
 import com.example.alldoccompose.util.formatStorageSize
-import com.example.alldoccompose.util.states.LargeFilesLoadingState
+import com.example.alldoccompose.util.sortedByCleanerOption
+import com.example.alldoccompose.util.states.AllDocumentsExtractionState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun AiLargeFilesSeeAllScreen(
+fun FileCleanerScreen(
     navController: NavHostController,
-    vm: AiCleanerViewModel = koinViewModel(),
+    vm: AllDocumentViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
-        if (vm.largeFilesState.value is LargeFilesLoadingState.Idle) vm.loadLargeFiles(context)
+        if (vm.documentsState.value is AllDocumentsExtractionState.Loading) {
+            vm.getAllDocuments(context)
+        }
     }
 
-    val state by vm.largeFilesState.collectAsStateWithLifecycle()
+    val state by vm.documentsState.collectAsStateWithLifecycle()
 
-    val allItems = state.largeFileItems()
-    val isLoading = state is LargeFilesLoadingState.Loading || state is LargeFilesLoadingState.Idle
+    val allItems = state.documentItems()
+    val isLoading = state is AllDocumentsExtractionState.Loading
+    var sortOption by remember { mutableStateOf(CleanerSortOption.SIZE) }
+    var typeFilter by remember { mutableStateOf(DocumentTypeFilterOption.ALL) }
+    val listState = rememberLazyListState()
+    val filteredItems = remember(allItems, typeFilter) {
+        allItems.filteredByDocumentType(
+            option = typeFilter,
+            typeSelector = { it.documentType },
+        )
+    }
+    val sortedItems = remember(filteredItems, sortOption) {
+        filteredItems.sortedByCleanerOption(
+            option = sortOption,
+            sizeSelector = { it.sizeInBytes },
+            dateSelector = { it.dateModifiedRaw },
+        )
+    }
+
+    LaunchedEffect(sortOption, typeFilter) {
+        listState.scrollToItem(0)
+    }
 
     val selectedPaths = remember { SnapshotStateSet<String>() }
 
-    LaunchedEffect(allItems) {
-        val valid = allItems.map { it.path }.toHashSet()
-        selectedPaths.retainAll(valid)
+    LaunchedEffect(sortedItems) {
+        val validPaths = sortedItems.map { it.path }.toHashSet()
+        selectedPaths.retainAll(validPaths)
     }
 
     val selectedCount = selectedPaths.size
-    val totalSelectedBytes = allItems.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
-    val allSelected = allItems.isNotEmpty() && allItems.all { it.path in selectedPaths }
+    val totalSelectedBytes = sortedItems.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
+    val allSelected = sortedItems.isNotEmpty() && sortedItems.all { it.path in selectedPaths }
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     val screenTitle = if (selectedCount > 0)
         stringResource(R.string.n_selected, selectedCount)
     else
-        stringResource(R.string.large_files)
+        stringResource(R.string.file_cleaner)
 
     Column(
         modifier = Modifier
@@ -85,27 +113,27 @@ fun AiLargeFilesSeeAllScreen(
                     Icon(
                         painter = painterResource(R.drawable.ic_close),
                         contentDescription = stringResource(R.string.clear_selection),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { selectedPaths.clear() },
                     )
                 } else {
                     Icon(
                         painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { navController.popBackStack() },
                     )
                 }
             },
-            menuItems = if (allItems.isNotEmpty()) {
+            menuItems = if (sortedItems.isNotEmpty()) {
                 {
                     SelectAllAction(
                         allSelected = allSelected,
                         onToggle = {
                             if (allSelected) {
-                                selectedPaths.removeAll(allItems.map { it.path }.toHashSet())
+                                selectedPaths.removeAll(sortedItems.map { it.path }.toHashSet())
                             } else {
-                                selectedPaths.addAll(allItems.map { it.path })
+                                selectedPaths.addAll(sortedItems.map { it.path })
                             }
                         },
                     )
@@ -116,20 +144,30 @@ fun AiLargeFilesSeeAllScreen(
         )
 
         when {
-            isLoading -> AiLargeFilesListShimmer(modifier = Modifier.weight(1f))
-            allItems.isEmpty() -> AiLargeFilesEmptyHint(modifier = Modifier.weight(1f))
-            else -> AiLargeFilesList(
-                modifier = Modifier.weight(1f),
-                items = allItems,
-                selectedPaths = selectedPaths,
-                onToggle = { path ->
-                    if (path in selectedPaths) selectedPaths.remove(path)
-                    else selectedPaths.add(path)
-                },
-                onPlay = { path ->
-                    navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                },
-            )
+            isLoading -> FileCleanerListShimmer(modifier = Modifier.weight(1f))
+            allItems.isEmpty() -> FileCleanerEmptyHint(modifier = Modifier.weight(1f))
+            else -> {
+                FileCleanerFilterRow(
+                    sortOption = sortOption,
+                    onSortSelected = { sortOption = it },
+                    typeFilter = typeFilter,
+                    onTypeFilterSelected = { typeFilter = it },
+                )
+                if (sortedItems.isEmpty()) {
+                    FileCleanerEmptyHint(modifier = Modifier.weight(1f))
+                } else {
+                    FileCleanerList(
+                        modifier = Modifier.weight(1f),
+                        listState = listState,
+                        items = sortedItems,
+                        selectedPaths = selectedPaths,
+                        onToggle = { path ->
+                            if (path in selectedPaths) selectedPaths.remove(path)
+                            else selectedPaths.add(path)
+                        },
+                    )
+                }
+            }
         }
 
         AnimatedVisibility(
@@ -142,10 +180,7 @@ fun AiLargeFilesSeeAllScreen(
                 onClick = { showDeleteDialog = true },
             ) {
                 Text(
-                    text = stringResource(
-                        R.string.delete_button,
-                        totalSelectedBytes.formatStorageSize()
-                    ),
+                    text = stringResource( R.string.delete_button, totalSelectedBytes.formatStorageSize()),
                     style = MaterialTheme.typography.titleMedium.copy(
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold,
@@ -164,10 +199,10 @@ fun AiLargeFilesSeeAllScreen(
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
                     navController.navigateToSuccess(
-                        deletedCount = result.deletedCount,
-                        freedBytes = result.freedBytes,
-                        callerRoute = NavRoute.AiCleanerScreenRoute.route,
-                    )
+                    deletedCount = result.deletedCount,
+                    freedBytes = result.freedBytes,
+                    callerRoute = NavRoute.FileCleanerScreenRoute.route,
+                )
                 }
             }
         },

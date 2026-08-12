@@ -74,7 +74,7 @@ internal fun LanguageItemCard(
                 selected = isSelected,
                 onClick = onClick,
                 selectedColor = AppMainColor,
-                unselectedColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
+                unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
             )
         }
     }

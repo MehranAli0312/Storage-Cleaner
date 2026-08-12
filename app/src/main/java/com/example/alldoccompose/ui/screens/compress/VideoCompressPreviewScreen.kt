@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens.compress
+package com.example.alldoccompose.ui.screens.compress
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -90,7 +90,7 @@ fun VideoCompressPreviewScreen(
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },
@@ -148,7 +148,7 @@ fun VideoCompressPreviewScreen(
                             Text(
                                 text = stringResource(R.string.original),
                                 style = MaterialTheme.typography.labelMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                                 ),
                             )
                             Text(
@@ -163,7 +163,7 @@ fun VideoCompressPreviewScreen(
                             Text(
                                 text = stringResource(R.string.compressed),
                                 style = MaterialTheme.typography.labelMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                                 ),
                             )
                             Text(

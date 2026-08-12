@@ -33,7 +33,7 @@ fun ContactBackupActionButton(
         if (loading) {
             CircularProgressIndicator(
                 modifier = Modifier.size(22.dp),
-                color = MaterialTheme.colorScheme.surface,
+                color = MaterialTheme.colorScheme.onBackground,
                 strokeWidth = 2.dp,
             )
         } else {
@@ -45,7 +45,7 @@ fun ContactBackupActionButton(
                 Icon(
                     painter = painterResource(iconRes),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.size(22.dp),
                 )
                 Text(
@@ -53,7 +53,7 @@ fun ContactBackupActionButton(
                     modifier = Modifier.padding(start = 8.dp),
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                 )
             }

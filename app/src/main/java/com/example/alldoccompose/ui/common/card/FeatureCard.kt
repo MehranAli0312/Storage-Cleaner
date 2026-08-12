@@ -62,7 +62,7 @@ fun FeatureCard(
             Text(
                 text = stringResource(item.title),
                 style = MaterialTheme.typography.labelLarge.copy(
-                    color = MaterialTheme.colorScheme.surface
+                    color = MaterialTheme.colorScheme.onBackground
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -71,7 +71,7 @@ fun FeatureCard(
             Text(
                 text = stringResource(item.subtitle),
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 10.sp
                 ),
                 maxLines = 1,

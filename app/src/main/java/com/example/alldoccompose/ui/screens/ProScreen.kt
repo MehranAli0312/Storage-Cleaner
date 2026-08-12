@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens
+package com.example.alldoccompose.ui.screens
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -31,7 +31,7 @@ fun ProScreen(navController: NavHostController) {
                     },
                     painter = painterResource(id = R.drawable.ic_close),
                     contentDescription = "",
-                    tint = MaterialTheme.colorScheme.surface
+                    tint = MaterialTheme.colorScheme.onBackground
 
                 )
             },

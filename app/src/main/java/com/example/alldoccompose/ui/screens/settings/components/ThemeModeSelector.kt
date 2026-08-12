@@ -30,13 +30,13 @@ internal fun ThemeModeSelector(
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontWeight = FontWeight.Medium,
                 fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.surface,
+                color = MaterialTheme.colorScheme.onBackground,
             ),
         )
         Text(
             text = stringResource(R.string.settings_theme_desc),
             style = MaterialTheme.typography.labelSmall.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                 fontSize = 11.sp,
             ),
             modifier = Modifier.padding(top = 2.dp, bottom = 12.dp),

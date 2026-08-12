@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.alldoccompose.ui.theme.GrayGeneric
 
 @Composable
 fun HomeSection(
@@ -28,8 +29,7 @@ fun HomeSection(
     ) {
         Text(
             text = title,
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontWeight = FontWeight.Bold,
+            style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = 18.sp,
             ),
         )
@@ -37,7 +37,7 @@ fun HomeSection(
         if (subtitle != null) {
             Text(
                 text = subtitle,
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodyMedium.copy(color = GrayGeneric),
                 modifier = Modifier.padding(top = 2.dp),
             )
         }

@@ -69,7 +69,7 @@ fun ContactMenuCard(
                     style = MaterialTheme.typography.bodyMedium.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 16.sp,
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                 )
                 if (isCountLoading) {
@@ -85,7 +85,7 @@ fun ContactMenuCard(
                     Text(
                         text = stringResource(item.countLabel.formatRes, item.count),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
                             fontSize = 13.sp,
                         ),
                     )

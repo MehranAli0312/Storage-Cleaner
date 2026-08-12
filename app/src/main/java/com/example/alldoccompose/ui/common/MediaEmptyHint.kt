@@ -16,7 +16,7 @@ fun MediaEmptyHint(modifier: Modifier = Modifier) {
         Text(
             text = stringResource(R.string.no_media_found, ""),
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
             ),
         )
     }

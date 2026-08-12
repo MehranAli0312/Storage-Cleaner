@@ -1,7 +1,9 @@
 package com.example.alldoccompose.ui.screens.home.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -32,60 +34,29 @@ fun HomeFeatures(
         Modifier
     }
 
-    Box(
+    Column(
         modifier = modifier
-            .height(200.dp)
-            .clip(shape)
             .then(clickModifier),
     ) {
-        when (cardState) {
-            HomeFeatureCardState.Loading -> HomeFeatureLoadingBackground()
-            is HomeFeatureCardState.Empty -> HomeFeatureEmptyBackground(type = cardState.type)
-            is HomeFeatureCardState.Ready -> HomeFeatureReadyBackground(
-                thumbnailPath = cardState.thumbnailPath,
-                iconRes = cardState.iconRes,
-            )
-        }
-
-        HomeFeatureCardOverlay()
-
-        Column(
+        Box(
             modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(8.dp),
+                .height(100.dp)
+                .clip(shape)
+
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
-                ),
-            )
-
             when (cardState) {
-                HomeFeatureCardState.Loading -> Unit
-                is HomeFeatureCardState.Empty -> {
-                    Text(
-                        text = "0 GB",
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Medium,
-                            color = Color.White.copy(alpha = 0.85f),
-                            fontSize = 24.sp,
-                        ),
-                    )
-                }
-
-                is HomeFeatureCardState.Ready -> {
-                    Text(
-                        text = cardState.sizeLabel,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Medium,
-                            color = Color.White,
-                            fontSize = 30.sp,
-                        ),
-                    )
-                }
+                is HomeFeatureCardState.Loading -> HomeFeatureLoadingBackground(type = cardState.type)
+                is HomeFeatureCardState.Empty -> HomeFeatureEmptyBackground(type = cardState.type)
+                is HomeFeatureCardState.Ready -> HomeFeatureReadyBackground(
+                    thumbnailPath = cardState.thumbnailPath,
+                    iconRes = cardState.iconRes,
+                )
             }
         }
+        Spacer(Modifier.height(10.dp))
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelLarge
+        )
     }
 }

@@ -43,7 +43,7 @@ fun ContactScanningProgressBar(isScanning: Boolean) {
             .fillMaxWidth()
             .height(2.dp),
         color = MaterialTheme.colorScheme.primary,
-        trackColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.2f),
+        trackColor = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.2f),
     )
 }
 
@@ -58,7 +58,7 @@ fun ContactFeatureMessageState(modifier: Modifier = Modifier, message: String) {
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 textAlign = TextAlign.Center,
             ),
         )

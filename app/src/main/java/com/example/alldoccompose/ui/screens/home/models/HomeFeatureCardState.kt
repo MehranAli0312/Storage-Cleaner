@@ -1,7 +1,9 @@
 package com.example.alldoccompose.ui.screens.home.models
 
 sealed interface HomeFeatureCardState {
-    data object Loading : HomeFeatureCardState
+    data class Loading(
+        val type: HomeFeatureEmptyType = HomeFeatureEmptyType.Photo,
+    ) : HomeFeatureCardState
     data class Empty(
         val type: HomeFeatureEmptyType = HomeFeatureEmptyType.Photo,
     ) : HomeFeatureCardState

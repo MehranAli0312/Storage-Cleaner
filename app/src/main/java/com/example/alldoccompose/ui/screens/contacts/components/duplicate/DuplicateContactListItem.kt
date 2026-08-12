@@ -55,7 +55,7 @@ fun DuplicateContactListItem(
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 15.sp,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -65,7 +65,7 @@ fun DuplicateContactListItem(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                         fontSize = 12.sp,
                     ),
                     maxLines = 1,
@@ -121,7 +121,7 @@ fun DuplicateContactGroupHeader(
         style = MaterialTheme.typography.bodyMedium.copy(
             fontWeight = FontWeight.Bold,
             fontSize = 15.sp,
-            color = MaterialTheme.colorScheme.surface,
+            color = MaterialTheme.colorScheme.onBackground,
         ),
     )
 }

@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens
+package com.example.alldoccompose.ui.screens.wacleaner
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
@@ -95,14 +95,14 @@ fun WAAudioSeeAllScreen(
                     Icon(
                         painter = painterResource(id = R.drawable.ic_close),
                         contentDescription = stringResource(R.string.clear_selection),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { selectedPaths.clear() },
                     )
                 } else {
                     Icon(
                         painter = painterResource(id = R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick { navController.popBackStack() },
                     )
                 }
@@ -139,7 +139,7 @@ fun WAAudioSeeAllScreen(
                 selected = selectedTab == 0,
                 onClick = { selectedTab = 0; selectedPaths.clear() },
                 selectedContentColor = MaterialTheme.colorScheme.primary,
-                unselectedContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
+                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
                 text = {
                     Text(
                         text = stringResource(R.string.received),
@@ -153,7 +153,7 @@ fun WAAudioSeeAllScreen(
                 selected = selectedTab == 1,
                 onClick = { selectedTab = 1; selectedPaths.clear() },
                 selectedContentColor = MaterialTheme.colorScheme.primary,
-                unselectedContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.9f),
+                unselectedContentColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.9f),
                 text = {
                     Text(
                         text = stringResource(R.string.sent),

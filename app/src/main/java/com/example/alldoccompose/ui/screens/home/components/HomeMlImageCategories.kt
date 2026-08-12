@@ -23,7 +23,7 @@ import com.example.alldoccompose.domain.models.SortByAiCategory
 import com.example.alldoccompose.util.states.SortByAiUiState
 
 @Composable
-fun HomeImageCategoriesRow(
+fun HomeMlImageCategories(
     uiState: SortByAiUiState,
     onCategoryClick: (SortByAiCategory) -> Unit,
     modifier: Modifier = Modifier,
@@ -40,8 +40,8 @@ fun HomeImageCategoriesRow(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(end = 4.dp),
                 ) {
-                    items(3) {
-                        HomeCategoryPlaceholderCard()
+                    items(5) {
+                        HomeMlPlaceholder()
                     }
                 }
             }

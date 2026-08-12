@@ -25,7 +25,7 @@ internal fun DuplicateLoadingState(modifier: Modifier = Modifier) {
             Text(
                 text = stringResource(R.string.scanning),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 ),
             )
         }
@@ -41,7 +41,7 @@ internal fun DuplicateMessageState(
         Text(
             text = message,
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                 fontSize = 14.sp,
             ),
         )

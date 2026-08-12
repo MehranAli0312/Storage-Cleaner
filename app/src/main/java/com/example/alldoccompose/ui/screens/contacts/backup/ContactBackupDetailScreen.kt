@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens.contacts.backup
+package com.example.alldoccompose.ui.screens.contacts.backup
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -59,7 +59,7 @@ fun ContactBackupDetailScreen(
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .size(32.dp)
                         .bounceClick { navController.popBackStack() },

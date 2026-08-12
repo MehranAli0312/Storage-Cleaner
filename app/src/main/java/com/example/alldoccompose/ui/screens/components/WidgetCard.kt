@@ -56,14 +56,14 @@ fun WidgetCard(
                             style = MaterialTheme.typography.titleSmall.copy(
                                 fontWeight = FontWeight.Bold,
                                 fontSize = 16.sp,
-                                color = MaterialTheme.colorScheme.surface,
+                                color = MaterialTheme.colorScheme.onBackground,
                             ),
                         )
                         Spacer(Modifier.height(4.dp))
                         Text(
                             text = stringResource(item.descriptionRes),
                             style = MaterialTheme.typography.labelSmall.copy(
-                                color = MaterialTheme.colorScheme.onSurface,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 fontSize = 12.sp,
                             ),
                         )

@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens.bottomSheet
+package com.example.alldoccompose.ui.screens.bottomSheet
 
 import android.content.Intent
 import android.provider.Settings
@@ -63,7 +63,7 @@ fun NoInternetBottomSheet(
                 text = stringResource(R.string.no_network_connection),
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
                 textAlign = TextAlign.Center,
             )
@@ -73,7 +73,7 @@ fun NoInternetBottomSheet(
             Text(
                 text = stringResource(R.string.no_network_connection_subtitle),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 ),
                 modifier = Modifier.padding(horizontal = 8.dp),

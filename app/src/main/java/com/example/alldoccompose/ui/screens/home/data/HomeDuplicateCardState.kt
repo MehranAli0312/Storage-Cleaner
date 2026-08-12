@@ -19,7 +19,7 @@ fun duplicateGroupCardState(
     return when (uiState) {
         is DuplicateMediaUiState.Loading,
         is DuplicateMediaUiState.Idle,
-        -> HomeFeatureCardState.Loading
+            -> HomeFeatureCardState.Loading(type = emptyType)
 
         is DuplicateMediaUiState.Content -> {
             val firstFile = groups.firstOrNull()?.files?.firstOrNull()
@@ -47,7 +47,7 @@ fun duplicateMediaFilesCardState(
     return when (uiState) {
         is DuplicateMediaUiState.Loading,
         is DuplicateMediaUiState.Idle,
-        -> HomeFeatureCardState.Loading
+            -> HomeFeatureCardState.Loading(type = emptyType)
 
         is DuplicateMediaUiState.Content -> {
             val firstFile = files.firstOrNull()
@@ -72,7 +72,7 @@ fun duplicateDocumentCardState(
     @DrawableRes iconRes: Int,
 ): HomeFeatureCardState {
     return when (uiState) {
-        is DuplicateDocumentUiState.Loading -> HomeFeatureCardState.Loading
+        is DuplicateDocumentUiState.Loading -> HomeFeatureCardState.Loading(type = HomeFeatureEmptyType.File)
 
         is DuplicateDocumentUiState.Content -> {
             if (groups.isEmpty()) {

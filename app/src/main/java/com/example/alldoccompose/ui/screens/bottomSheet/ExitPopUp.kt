@@ -59,7 +59,7 @@ fun ExitPopUp(
                     Icon(
                         painter = painterResource(id = R.drawable.ic_close),
                         contentDescription = stringResource(R.string.clear_selection),
-                        tint = MaterialTheme.colorScheme.surface,
+                        tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick {
                             openFullDialogCustom.value = false
                         },
@@ -83,7 +83,7 @@ fun ExitPopUp(
                         text = stringResource(R.string.exitApp),
                         style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Black,
-                            color = MaterialTheme.colorScheme.surface,
+                            color = MaterialTheme.colorScheme.onBackground,
                         ),
                         textAlign = TextAlign.Center
                     )
@@ -93,7 +93,7 @@ fun ExitPopUp(
                     Text(
                         text = stringResource(R.string.exitAppDescription),
                         style = MaterialTheme.typography.labelMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurface,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                         textAlign = TextAlign.Center
                     )
@@ -120,7 +120,7 @@ fun ExitPopUp(
                             Text(
                                 text = stringResource(R.string.no),
                                 style = MaterialTheme.typography.labelMedium.copy(
-                                    color = MaterialTheme.colorScheme.surface,
+                                    color = MaterialTheme.colorScheme.onBackground,
                                 ),
                             )
                         }

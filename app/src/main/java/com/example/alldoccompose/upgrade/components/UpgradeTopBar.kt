@@ -33,13 +33,13 @@ internal fun UpgradeTopBar(
         Text(
             text = stringResource(R.string.upgrade_restore),
             style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-            color = MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.bounceClick(onClick = onRestore),
         )
         Icon(
             painter = painterResource(R.drawable.ic_close),
             contentDescription = stringResource(R.string.close),
-            tint = MaterialTheme.colorScheme.surface,
+            tint = MaterialTheme.colorScheme.onBackground,
             modifier = Modifier
                 .size(24.dp)
                 .bounceClick(onClick = onClose),

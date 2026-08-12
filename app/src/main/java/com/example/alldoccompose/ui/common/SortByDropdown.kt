@@ -58,13 +58,13 @@ fun SortByDropdown(
                 text = stringResource(R.string.sort_by, selectedLabel),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_down),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
+                tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -88,7 +88,7 @@ fun SortByDropdown(
                         Text(
                             text = label,
                             style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.surface,
+                                color = MaterialTheme.colorScheme.onBackground,
                             ),
                         )
                     },
@@ -141,13 +141,13 @@ fun AppManagerSortDropdown(
                 text = stringResource(R.string.sort_by, selectedLabel),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_down),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
+                tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -171,7 +171,7 @@ fun AppManagerSortDropdown(
                         Text(
                             text = label,
                             style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.surface,
+                                color = MaterialTheme.colorScheme.onBackground,
                             ),
                         )
                     },
@@ -257,13 +257,13 @@ fun FilterByTypeDropdown(
                 text = stringResource(R.string.filter_by, selectedLabel),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.Medium,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_down),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
+                tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
                 modifier = Modifier.size(16.dp),
             )
         }
@@ -283,7 +283,7 @@ fun FilterByTypeDropdown(
                         Text(
                             text = documentTypeFilterLabel(option),
                             style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.surface,
+                                color = MaterialTheme.colorScheme.onBackground,
                             ),
                         )
                     },

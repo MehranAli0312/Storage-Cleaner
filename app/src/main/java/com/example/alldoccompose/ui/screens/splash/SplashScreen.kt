@@ -1,4 +1,4 @@
-﻿package com.example.alldoccompose.ui.screens
+package com.example.alldoccompose.ui.screens.splash
 
 import android.annotation.SuppressLint
 import androidx.compose.animation.core.Animatable
@@ -42,13 +42,12 @@ import com.example.common.Constants.splashEnd
 import kotlinx.coroutines.flow.first
 import org.koin.androidx.compose.koinViewModel
 
-private const val SplashDurationMs = 7000
+private const val SplashDurationMs = 1000
 
 @SuppressLint("UseOfNonLambdaOffsetOverload")
 @Composable
 fun SplashScreen(
-    viewModel: SplashViewModel = koinViewModel(),
-    navParentController: NavHostController
+    viewModel: SplashViewModel = koinViewModel(), navParentController: NavHostController
 ) {
     val progress = remember { Animatable(0f) }
     val colorScheme = MaterialTheme.colorScheme
@@ -81,8 +80,7 @@ fun SplashScreen(
         SplashAmbientBackground(modifier = Modifier.fillMaxSize())
 
         Box(
-            modifier = Modifier
-                .fillMaxSize()
+            modifier = Modifier.fillMaxSize()
         ) {
             val logoSize = 200.dp
             val logoToTextSpacing = 80.dp
@@ -101,8 +99,7 @@ fun SplashScreen(
                 modifier = Modifier
                     .align(Alignment.Center)
                     .offset(y = logoSize / 2 + logoToTextSpacing + logoVerticalOffset)
-                    .padding(horizontal = 32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .padding(horizontal = 32.dp), horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
                     text = buildAnnotatedString {
@@ -121,7 +118,7 @@ fun SplashScreen(
                                 fontWeight = FontWeight.Bold,
                             )
                         ) {
-                            append(stringResource(R.string.splash_brand_cleaner))
+                            append(stringResource(R.string.phone))
                         }
                     },
                     style = MaterialTheme.typography.headlineSmall.copy(fontSize = 32.sp),
@@ -131,7 +128,7 @@ fun SplashScreen(
                 Spacer(modifier = Modifier.height(10.dp))
 
                 SplashTagline(
-                    mutedColor = colorScheme.onSurface,
+                    mutedColor = colorScheme.onSurfaceVariant,
                     accentColor = colorScheme.primary,
                 )
             }
@@ -143,7 +140,7 @@ fun SplashScreen(
                     .align(Alignment.BottomCenter)
                     .padding(vertical = 40.dp, horizontal = 30.dp),
                 color = colorScheme.primary,
-                trackColor = colorScheme.onSurface.copy(alpha = 0.12f),
+                trackColor = colorScheme.onSurfaceVariant.copy(alpha = 0.12f),
             )
         }
     }

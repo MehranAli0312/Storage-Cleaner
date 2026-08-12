@@ -38,7 +38,7 @@ internal fun ContactBackupDetailHeader(summary: ContactBackupSummary) {
                 ContactBackupFormatters.formatBackupTime(summary.createdAtMillis),
             ),
             style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
             ),
         )
     }
@@ -69,7 +69,7 @@ internal fun BackupContactList(
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     style = MaterialTheme.typography.titleSmall.copy(
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                 )
             }
@@ -82,7 +82,7 @@ internal fun BackupContactList(
                 BackupContactRow(contact = contact)
                 HorizontalDivider(
                     modifier = Modifier.padding(horizontal = 16.dp),
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.08f),
                 )
             }
         }
@@ -108,7 +108,7 @@ internal fun BackupContactRow(contact: BackedUpContact) {
                 text = title,
                 style = MaterialTheme.typography.bodyMedium.copy(
                     fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                     fontSize = 15.sp,
                 ),
             )
@@ -116,7 +116,7 @@ internal fun BackupContactRow(contact: BackedUpContact) {
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                     ),
                 )
             }

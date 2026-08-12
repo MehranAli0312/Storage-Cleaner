@@ -19,8 +19,8 @@ import androidx.compose.ui.unit.sp
 fun AppBar(
     text: String,
     modifier: Modifier = Modifier,
-    mContainerColor: Color = MaterialTheme.colorScheme.background,
-    mTitleColor: Color = MaterialTheme.colorScheme.surface,
+    mContainerColor: Color = MaterialTheme.colorScheme.surface,
+    mTitleColor: Color = MaterialTheme.colorScheme.onSurface,
     navItem: (@Composable () -> Unit)? = null,
     menuItems: (@Composable () -> Unit)? = null
 ) {

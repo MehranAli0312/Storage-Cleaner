@@ -63,7 +63,7 @@ internal fun FeatureChecklist() {
                 Text(
                     text = stringResource(res),
                     style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-                    color = MaterialTheme.colorScheme.surface,
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             }
         }

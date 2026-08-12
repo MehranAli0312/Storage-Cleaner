@@ -38,14 +38,14 @@ internal fun ContactBackupsEmptyState(modifier: Modifier = Modifier) {
             Icon(
                 painter = painterResource(R.drawable.ic_speed_upload),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
                 modifier = Modifier.size(72.dp),
             )
             Spacer(Modifier.height(16.dp))
             Text(
                 text = stringResource(R.string.contact_no_backups_found),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                 ),
             )
         }
@@ -78,7 +78,7 @@ internal fun ContactBackupListCard(
                     text = ContactBackupFormatters.formatBackupDate(backup.createdAtMillis),
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.surface,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                 )
                 Text(
@@ -87,7 +87,7 @@ internal fun ContactBackupListCard(
                         backup.contactCount,
                     ),
                     style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                     ),
                 )
             }
@@ -95,13 +95,13 @@ internal fun ContactBackupListCard(
                 Icon(
                     painter = painterResource(R.drawable.ic_arrow_forward),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier.size(18.dp),
                 )
                 Text(
                     text = ContactBackupFormatters.formatBackupTime(backup.createdAtMillis),
                     style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.55f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                         fontSize = 12.sp,
                     ),
                 )

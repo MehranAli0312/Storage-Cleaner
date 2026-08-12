@@ -83,7 +83,7 @@ fun RemoveDuplicateScreen(
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.surface,
+                    tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .bounceClick { navController.popBackStack() },
                 )

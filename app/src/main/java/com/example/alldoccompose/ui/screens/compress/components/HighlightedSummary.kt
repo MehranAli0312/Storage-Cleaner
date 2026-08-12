@@ -42,7 +42,7 @@ fun HighlightedSummary(
             }
         },
         style = MaterialTheme.typography.bodyMedium.copy(
-            color = MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
         textAlign = textAlign,
         modifier = modifier,
