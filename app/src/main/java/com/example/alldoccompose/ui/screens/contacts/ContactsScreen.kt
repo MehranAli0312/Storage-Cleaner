@@ -42,6 +42,7 @@ import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.contacts.components.ContactMenuCard
 import com.example.alldoccompose.ui.screens.contacts.components.ContactPermissionRequiredContent
 import com.example.alldoccompose.ui.screens.contacts.components.ContactSectionHeader
+import com.example.alldoccompose.ui.screens.contacts.components.ContactsHubMessage
 import com.example.alldoccompose.ui.screens.contacts.model.buildContactMenuSections
 import com.example.alldoccompose.ui.vm.contact.ContactsHubViewModel
 import com.example.alldoccompose.util.states.contact.ContactsHubUiState
@@ -169,22 +170,3 @@ fun ContactsScreen(
         }
     }
 }
-
-@Composable
-private fun ContactsHubMessage(message: String) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f),
-                textAlign = TextAlign.Center,
-            ),
-        )
-    }
-}
-

@@ -5,11 +5,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,8 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,11 +22,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
@@ -44,6 +34,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.screens.splash.components.SplashAmbientBackground
+import com.example.alldoccompose.ui.screens.splash.components.SplashTagline
 import com.example.alldoccompose.ui.vm.SplashViewModel
 import com.example.alldoccompose.widget.WidgetNavigation
 import com.example.common.Constants.splashEnd
@@ -152,112 +144,6 @@ fun SplashScreen(
                     .padding(vertical = 40.dp, horizontal = 30.dp),
                 color = colorScheme.primary,
                 trackColor = colorScheme.onSurface.copy(alpha = 0.12f),
-            )
-        }
-    }
-}
-
-/**
- * White/black base with soft brand glows:
- * top-right = tertiary (purple), bottom-left = primary (blue).
- * Alphas differ for light vs dark so the atmosphere matches each theme.
- */
-@Composable
-private fun SplashAmbientBackground(modifier: Modifier = Modifier) {
-    val colorScheme = MaterialTheme.colorScheme
-    val isDark = colorScheme.background.luminance() < 0.5f
-    val primary = colorScheme.primary
-    val tertiary = colorScheme.tertiary
-
-    val topRightAlpha = if (isDark) 0.50f else 0.28f
-    val bottomLeftAlpha = if (isDark) 0.42f else 0.22f
-    val midGlowAlpha = if (isDark) 0.12f else 0.06f
-
-    Box(
-        modifier = modifier
-            .background(colorScheme.background)
-            .drawBehind {
-                val w = size.width
-                val h = size.height
-                val glowRadius = maxOf(w, h) * 0.72f
-
-                // Top-right purple glow
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            tertiary.copy(alpha = topRightAlpha),
-                            tertiary.copy(alpha = topRightAlpha * 0.35f),
-                            Color.Transparent,
-                        ),
-                        center = Offset(w * 0.92f, h * 0.06f),
-                        radius = glowRadius,
-                    ),
-                    radius = glowRadius,
-                    center = Offset(w * 0.92f, h * 0.06f),
-                )
-
-                // Bottom-left blue glow
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            primary.copy(alpha = bottomLeftAlpha),
-                            primary.copy(alpha = bottomLeftAlpha * 0.35f),
-                            Color.Transparent,
-                        ),
-                        center = Offset(w * 0.08f, h * 0.94f),
-                        radius = glowRadius,
-                    ),
-                    radius = glowRadius,
-                    center = Offset(w * 0.08f, h * 0.94f),
-                )
-
-                // Soft center wash so corners blend into the base
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            primary.copy(alpha = midGlowAlpha),
-                            Color.Transparent,
-                        ),
-                        center = Offset(w * 0.5f, h * 0.42f),
-                        radius = maxOf(w, h) * 0.45f,
-                    ),
-                    radius = maxOf(w, h) * 0.45f,
-                    center = Offset(w * 0.5f, h * 0.42f),
-                )
-            }
-    )
-}
-
-@Composable
-private fun SplashTagline(
-    mutedColor: Color,
-    accentColor: Color,
-) {
-    val taglineStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Medium)
-    val words = listOf(
-        stringResource(R.string.splash_tagline_boost),
-        stringResource(R.string.splash_tagline_clean),
-        stringResource(R.string.splash_tagline_protect),
-    )
-
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        words.forEachIndexed { index, word ->
-            if (index > 0) {
-                Spacer(modifier = Modifier.width(8.dp))
-                Box(
-                    modifier = Modifier
-                        .size(6.dp)
-                        .background(accentColor, CircleShape)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-            }
-            Text(
-                text = word,
-                style = taglineStyle,
-                color = mutedColor,
             )
         }
     }

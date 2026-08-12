@@ -4,15 +4,8 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -31,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
-import com.example.alldoccompose.domain.contact.model.ContactRecord
 import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
@@ -41,8 +33,7 @@ import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.screens.contacts.components.ContactFeatureMessageState
 import com.example.alldoccompose.ui.screens.contacts.components.ContactPermissionLoadEffect
 import com.example.alldoccompose.ui.screens.contacts.components.ContactScanningProgressBar
-import com.example.alldoccompose.ui.screens.contacts.components.duplicate.DuplicateContactListItem
-import com.example.alldoccompose.ui.screens.contacts.components.duplicate.contactGroupCardShape
+import com.example.alldoccompose.ui.screens.contacts.list.components.ContactFlatListContent
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.contact.ContactSelectionViewModel
 import com.example.alldoccompose.util.states.contact.ContactListUiState
@@ -180,38 +171,3 @@ fun ContactListScreen(
         },
     )
 }
-
-@Composable
-private fun ContactFlatListContent(
-    modifier: Modifier = Modifier,
-    contacts: List<ContactRecord>,
-    selectedIds: Set<Long>,
-    onToggle: (Long) -> Unit,
-) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        items(
-            items = contacts,
-            key = { contact -> contact.id },
-        ) { contact ->
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = contactGroupCardShape(),
-                colors = CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                ),
-                elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-            ) {
-                DuplicateContactListItem(
-                    contact = contact,
-                    isSelected = contact.id in selectedIds,
-                    onToggle = { onToggle(contact.id) },
-                )
-            }
-        }
-    }
-}
-

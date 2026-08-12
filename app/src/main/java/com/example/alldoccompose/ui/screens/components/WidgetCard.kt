@@ -1,6 +1,5 @@
 package com.example.alldoccompose.ui.screens.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,7 +15,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -48,7 +46,7 @@ fun WidgetCard(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    WidgetIcon(item = item)
+                    WidgetCardIcon(item = item)
 
                     Spacer(Modifier.width(12.dp))
 
@@ -85,12 +83,4 @@ fun WidgetCard(
         }
 
     }
-}
-
-@Composable
-private fun WidgetIcon(item: WidgetItem) {
-    Image(
-        painter = painterResource(item.iconRes),
-        contentDescription = null
-    )
 }

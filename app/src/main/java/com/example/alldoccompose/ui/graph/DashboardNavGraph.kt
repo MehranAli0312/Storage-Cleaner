@@ -17,7 +17,7 @@ import com.example.alldoccompose.ui.screens.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.BatteryManagerScreen
 import com.example.alldoccompose.ui.screens.CleanerProcessingScreen
 import com.example.alldoccompose.ui.screens.FileCleanerScreen
-import com.example.alldoccompose.ui.screens.HomeScreen
+import com.example.alldoccompose.ui.screens.home.HomeScreen
 import com.example.alldoccompose.ui.screens.InternetSpeedTestScreen
 import com.example.alldoccompose.ui.screens.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.LocalizeScreen

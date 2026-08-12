@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Icon
@@ -16,7 +15,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -24,7 +22,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
@@ -37,6 +34,7 @@ import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
+import com.example.alldoccompose.ui.screens.duplicate.components.DuplicateMessageState
 import com.example.alldoccompose.ui.vm.PhotoGroupViewModel
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.DuplicateMediaUiState
@@ -105,12 +103,12 @@ fun PhotoFlatListScreen(
             is DuplicateMediaUiState.Idle,
             is DuplicateMediaUiState.Loading -> MediaGridShimmer(Modifier.weight(1f))
 
-            is DuplicateMediaUiState.PermissionRequired -> MessageState(
+            is DuplicateMediaUiState.PermissionRequired -> DuplicateMessageState(
                 modifier = Modifier.weight(1f),
                 message = stringResource(R.string.storage_permission_required),
             )
 
-            is DuplicateMediaUiState.Error -> MessageState(
+            is DuplicateMediaUiState.Error -> DuplicateMessageState(
                 modifier = Modifier.weight(1f),
                 message = (uiState as DuplicateMediaUiState.Error).message,
             )
@@ -118,7 +116,7 @@ fun PhotoFlatListScreen(
             is DuplicateMediaUiState.Content -> {
                 val content = uiState as DuplicateMediaUiState.Content
                 if (content.isEmpty) {
-                    MessageState(
+                    DuplicateMessageState(
                         modifier = Modifier.weight(1f),
                         message = stringResource(emptyMessageRes),
                     )
@@ -175,20 +173,3 @@ fun PhotoFlatListScreen(
         },
     )
 }
-
-@Composable
-private fun MessageState(
-    modifier: Modifier = Modifier,
-    message: String,
-) {
-    Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
-                fontSize = 14.sp,
-            ),
-        )
-    }
-}
-

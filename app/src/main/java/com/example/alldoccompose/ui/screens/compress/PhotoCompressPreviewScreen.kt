@@ -21,7 +21,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -29,8 +28,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
@@ -39,8 +36,8 @@ import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.compress.components.HighlightedSummary
+import com.example.alldoccompose.ui.screens.compress.components.PhotoCompressPreviewImage
 import com.example.alldoccompose.ui.theme.AppMainColor
-import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
 import com.example.alldoccompose.util.compressionSavingsRatio
 import com.example.alldoccompose.util.estimatedAfterCompression
@@ -48,7 +45,6 @@ import com.example.alldoccompose.util.estimatedCompressionSavings
 import com.example.alldoccompose.util.formatStorageSize
 import com.example.alldoccompose.util.states.PhotoCompressUiState
 import com.example.common.showToast
-import java.io.File
 
 @Composable
 fun PhotoCompressPreviewScreen(
@@ -126,7 +122,7 @@ fun PhotoCompressPreviewScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 10.dp, vertical = 8.dp),
                     ) {
-                        PreviewImage(path = photo.path)
+                        PhotoCompressPreviewImage(path = photo.path)
 
                         if (isBusy) {
                             Box(
@@ -207,21 +203,3 @@ fun PhotoCompressPreviewScreen(
         }
     }
 }
-
-
-@Composable
-private fun PreviewImage(path: String) {
-    AsyncImage(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(File(path))
-            .crossfade(true)
-            .build(),
-        contentDescription = null,
-        contentScale = ContentScale.Crop,
-        modifier = Modifier
-            .fillMaxSize()
-            .clip(RoundedCornerShape(12.dp))
-            .background(AppTheme.extendedColors.mediaPlaceholder, RoundedCornerShape(12.dp)),
-    )
-}
-

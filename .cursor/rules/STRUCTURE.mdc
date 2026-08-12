@@ -1,0 +1,34 @@
+You are applying a mandatory UI file-structure standard across this project.
+
+## Goal
+Refactor screens so each screen file is a thin orchestrator only. Extract enums, UI models, static data, and sub-composables into feature-local packages.
+
+This is a **structure-only** refactor:
+- No behavior changes
+- No visual/UI design changes
+- No navigation / ViewModel / architecture changes
+- Prefer `internal` for feature-only types
+- Do not commit unless I ask
+
+## Mandatory rule — Screen File Structure
+
+A `*Screen` / main screen entry file must contain ONLY:
+- The public screen composable (entry point)
+- Minimal orchestration (collect state, navigate, wire callbacks)
+- Tiny private helpers (< ~15 lines) only if extracting hurts clarity
+
+A screen file must NOT contain:
+- `enum` / sealed class / sealed interface for tabs, filters, sort, modes
+- UI / presentation `data class` models
+- Static lists, fake/demo data, category definitions, mapping tables
+- List / grid / row / card / shimmer / empty / loading sub-composables beyond a thin call-site
+- Feature-only reusable widgets that can live in the feature package
+
+### Required layout (per feature)
+
+```text
+ui/<feature>/   OR   screens/<feature>/   (match this repo’s existing package style)
+├── <Feature>Screen.kt          # entry + orchestration only
+├── components/                 # list, item, shimmer, empty, bars, dialogs
+├── models/                     # UI enums, sealed tabs/filters, presentation models
+└── data/                       # static lists / category configs (only if not domain)

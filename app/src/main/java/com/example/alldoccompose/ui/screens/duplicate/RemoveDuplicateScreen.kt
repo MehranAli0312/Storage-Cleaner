@@ -28,10 +28,10 @@ import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
-import com.example.alldoccompose.ui.screens.components.HomeFeatures
-import com.example.alldoccompose.ui.screens.components.HomeFeatureEmptyType
-import com.example.alldoccompose.ui.screens.components.duplicateDocumentCardState
-import com.example.alldoccompose.ui.screens.components.duplicateGroupCardState
+import com.example.alldoccompose.ui.screens.home.components.HomeFeatures
+import com.example.alldoccompose.ui.screens.home.data.duplicateDocumentCardState
+import com.example.alldoccompose.ui.screens.home.data.duplicateGroupCardState
+import com.example.alldoccompose.ui.screens.home.models.HomeFeatureEmptyType
 import com.example.alldoccompose.ui.vm.DuplicateAudioViewModel
 import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
 import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel

@@ -1,7 +1,6 @@
 ﻿package com.example.alldoccompose.ui.screens
 
 import androidx.activity.compose.BackHandler
-import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,8 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -39,12 +36,11 @@ import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateClearingBackStack
 import com.example.alldoccompose.ui.graph.navigateFromHomeClearingBackStack
 import com.example.alldoccompose.ui.models.successItems
+import com.example.alldoccompose.ui.screens.success.components.DeletionStatCard
+import com.example.alldoccompose.ui.screens.success.data.StatBroomTint
+import com.example.alldoccompose.ui.screens.success.data.StatTrashTint
 import com.example.alldoccompose.ui.screens.components.CleanerCard
 import com.example.alldoccompose.util.formatStorageSize
-
-private val SuccessGreen = Color(0xFF1A9352)
-private val StatTrashTint = Color(0xFFE57373)
-private val StatBroomTint = Color(0xFF4DB6AC)
 
 @Composable
 fun SuccessScreen(
@@ -140,62 +136,6 @@ fun SuccessScreen(
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun DeletionStatCard(
-    @DrawableRes iconRes: Int,
-    iconTint: Color,
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier,
-) {
-    Card(
-        modifier = modifier.size(90.dp),
-        shape = androidx.compose.foundation.shape.CircleShape,
-        colors = CardDefaults.cardColors(
-            containerColor = iconTint.copy(alpha = 0.2f),
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(5.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center,
-        ) {
-            Icon(
-                painter = painterResource(iconRes),
-                contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(24.dp),
-            )
-            Spacer(Modifier.height(5.dp))
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Medium,
-                    textAlign = TextAlign.Center,
-                    fontSize = 10.sp,
-                ),
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = value,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp,
-                ),
-                textAlign = TextAlign.Center,
-            )
         }
     }
 }

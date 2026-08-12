@@ -35,6 +35,7 @@ import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateToSuccess
+import com.example.alldoccompose.ui.screens.aicleaner.data.mediaItems
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.util.formatStorageSize
@@ -184,11 +185,3 @@ fun AiMediaSeeAllScreen(
         },
     )
 }
-
-
-private fun MediaLoadingState.mediaItems(): List<MediaFile> = when (this) {
-    is MediaLoadingState.Success -> mediaFiles
-    is MediaLoadingState.Complete -> mediaFiles
-    else -> emptyList()
-}
-

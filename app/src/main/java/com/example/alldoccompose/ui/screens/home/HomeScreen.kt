@@ -1,0 +1,284 @@
+package com.example.alldoccompose.ui.screens.home
+
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavHostController
+import com.example.alldoccompose.R
+import com.example.alldoccompose.permission.AppPermission
+import com.example.alldoccompose.permission.LocalAppPermissionManager
+import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.screens.home.components.HomeFeatures
+import com.example.alldoccompose.ui.screens.home.components.HomeImageCategoriesRow
+import com.example.alldoccompose.ui.screens.home.components.HomeJunkCard
+import com.example.alldoccompose.ui.screens.home.components.HomeSection
+import com.example.alldoccompose.ui.screens.home.data.duplicateGroupCardState
+import com.example.alldoccompose.ui.screens.home.data.duplicateMediaFilesCardState
+import com.example.alldoccompose.ui.screens.home.models.HomeFeatureEmptyType
+import com.example.alldoccompose.ui.vm.AllVideosViewModel
+import com.example.alldoccompose.ui.vm.DuplicatePhotoViewModel
+import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
+import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
+import com.example.alldoccompose.ui.vm.ScreenshotPhotosViewModel
+import com.example.alldoccompose.ui.vm.SimilarPhotoViewModel
+import com.example.alldoccompose.ui.vm.SortByAiViewModel
+import com.example.alldoccompose.ui.vm.TrashPhotosViewModel
+import com.example.alldoccompose.util.states.DuplicateMediaUiState
+import org.koin.androidx.compose.koinViewModel
+
+@Composable
+fun HomeScreen(
+    navController: NavHostController,
+    viewModel: JunkCleanerViewModel = koinViewModel(),
+    sortByAiViewModel: SortByAiViewModel = koinViewModel(),
+    similarPhotoViewModel: SimilarPhotoViewModel = koinViewModel(),
+    duplicatePhotoViewModel: DuplicatePhotoViewModel = koinViewModel(),
+    screenshotPhotosViewModel: ScreenshotPhotosViewModel = koinViewModel(),
+    trashPhotosViewModel: TrashPhotosViewModel = koinViewModel(),
+    allVideosViewModel: AllVideosViewModel = koinViewModel(),
+    duplicateVideoViewModel: DuplicateVideoViewModel = koinViewModel(),
+) {
+    val context = LocalContext.current
+    val colorScheme = MaterialTheme.colorScheme
+
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val imageCategoryUiState by sortByAiViewModel.uiState.collectAsStateWithLifecycle()
+    val similarUiState by similarPhotoViewModel.uiState.collectAsStateWithLifecycle()
+    val duplicateUiState by duplicatePhotoViewModel.uiState.collectAsStateWithLifecycle()
+    val screenshotUiState by screenshotPhotosViewModel.uiState.collectAsStateWithLifecycle()
+    val trashUiState by trashPhotosViewModel.uiState.collectAsStateWithLifecycle()
+    val allVideosUiState by allVideosViewModel.uiState.collectAsStateWithLifecycle()
+    val duplicateVideoUiState by duplicateVideoViewModel.uiState.collectAsStateWithLifecycle()
+    val permissionManager = LocalAppPermissionManager.current
+    val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
+    val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
+    val scrollState = rememberScrollState()
+
+    LaunchedEffect(hasAllFilesAccess) {
+        if (hasAllFilesAccess) {
+            sortByAiViewModel.ensureScan(context)
+            similarPhotoViewModel.loadGroups(context)
+            duplicatePhotoViewModel.loadGroups(context)
+            screenshotPhotosViewModel.loadGroups(context)
+            trashPhotosViewModel.loadGroups(context)
+            allVideosViewModel.loadGroups(context)
+            duplicateVideoViewModel.loadGroups(context)
+        }
+    }
+
+    val similarGroups = (similarUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
+    val similarCardState = duplicateGroupCardState(similarUiState, similarGroups)
+
+    val duplicateGroups = (duplicateUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
+    val duplicatePhotoCardState = duplicateGroupCardState(
+        uiState = duplicateUiState,
+        groups = duplicateGroups,
+        emptyType = HomeFeatureEmptyType.Photo,
+    )
+
+    val screenshotFiles = (screenshotUiState as? DuplicateMediaUiState.Content)
+        ?.groups
+        ?.flatMap { it.files }
+        .orEmpty()
+    val screenshotCardState = duplicateMediaFilesCardState(screenshotUiState, screenshotFiles)
+
+    val trashFiles = (trashUiState as? DuplicateMediaUiState.Content)
+        ?.groups
+        ?.flatMap { it.files }
+        .orEmpty()
+    val trashCardState = duplicateMediaFilesCardState(trashUiState, trashFiles)
+
+    val allVideoFiles = (allVideosUiState as? DuplicateMediaUiState.Content)
+        ?.groups
+        ?.flatMap { it.files }
+        .orEmpty()
+    val allVideosCardState = duplicateMediaFilesCardState(
+        uiState = allVideosUiState,
+        files = allVideoFiles,
+        emptyType = HomeFeatureEmptyType.Video,
+    )
+
+    val duplicateVideoGroups =
+        (duplicateVideoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
+    val duplicateVideoCardState = duplicateGroupCardState(
+        uiState = duplicateVideoUiState,
+        groups = duplicateVideoGroups,
+        emptyType = HomeFeatureEmptyType.Video,
+    )
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        AppBar(
+            text = stringResource(R.string.app_name),
+            navItem = {
+                Box(
+                    modifier = Modifier
+                        .size(26.dp)
+                        .shadow(
+                            elevation = 8.dp,
+                            shape = CircleShape,
+                            clip = false,
+                            spotColor = colorScheme.onPrimary,
+                        )
+                        .background(colorScheme.onPrimary, CircleShape),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.ic_menu_drawer),
+                        contentDescription = stringResource(R.string.item_settings),
+                        modifier = Modifier.bounceClick {
+                            navController.navigate(NavRoute.SettingScreenRoute.route)
+                        },
+                    )
+                }
+            },
+            menuItems = {},
+        )
+
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(scrollState)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        ) {
+            HomeJunkCard(
+                totalSizeBytes = uiState.totalSelectedSizeBytes,
+                isScanning = uiState.isScanning,
+            ) {
+                permissionManager.runWithAllFilesAccess {
+                    navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
+                }
+            }
+
+            Spacer(modifier = Modifier.size(16.dp))
+
+            HomeImageCategoriesRow(
+                uiState = imageCategoryUiState,
+                onCategoryClick = { category ->
+                    permissionManager.runWithAllFilesAccess {
+                        navController.navigate(
+                            NavRoute.ImageCategoryListScreenRoute.createRoute(category.id),
+                        )
+                    }
+                },
+            )
+
+            Spacer(modifier = Modifier.size(20.dp))
+
+            HomeSection(
+                title = stringResource(R.string.home_section_photos),
+                subtitle = stringResource(R.string.home_section_photos_desc),
+            ) {
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    HomeFeatures(
+                        modifier = Modifier.weight(1f),
+                        title = stringResource(R.string.similar_photos),
+                        cardState = similarCardState,
+                        onClick = {
+                            permissionManager.runWithAllFilesAccess {
+                                navController.navigate(NavRoute.SimilarPhotoScreenRoute.route)
+                            }
+                        },
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    HomeFeatures(
+                        modifier = Modifier.weight(1f),
+                        title = stringResource(R.string.dup_photos),
+                        cardState = duplicatePhotoCardState,
+                        onClick = {
+                            permissionManager.runWithAllFilesAccess {
+                                navController.navigate(NavRoute.DuplicatePhotoScreenRoute.route)
+                            }
+                        },
+                    )
+                }
+
+                Spacer(modifier = Modifier.size(10.dp))
+
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    HomeFeatures(
+                        modifier = Modifier.weight(1f),
+                        title = stringResource(R.string.screenshot_photos),
+                        cardState = screenshotCardState,
+                        onClick = {
+                            permissionManager.runWithAllFilesAccess {
+                                navController.navigate(NavRoute.ScreenshotPhotosScreenRoute.route)
+                            }
+                        },
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    HomeFeatures(
+                        modifier = Modifier.weight(1f),
+                        title = stringResource(R.string.trash_photos),
+                        cardState = trashCardState,
+                        onClick = {
+                            permissionManager.runWithAllFilesAccess {
+                                navController.navigate(NavRoute.TrashPhotosScreenRoute.route)
+                            }
+                        },
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.size(8.dp))
+
+            HomeSection(
+                title = stringResource(R.string.home_section_videos),
+                subtitle = stringResource(R.string.home_section_videos_desc),
+            ) {
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    HomeFeatures(
+                        modifier = Modifier.weight(1f),
+                        title = stringResource(R.string.all_videos),
+                        cardState = allVideosCardState,
+                        onClick = {
+                            permissionManager.runWithAllFilesAccess {
+                                navController.navigate(NavRoute.AllVideosScreenRoute.route)
+                            }
+                        },
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    HomeFeatures(
+                        modifier = Modifier.weight(1f),
+                        title = stringResource(R.string.dup_videos),
+                        cardState = duplicateVideoCardState,
+                        onClick = {
+                            permissionManager.runWithAllFilesAccess {
+                                navController.navigate(NavRoute.DuplicateVideoScreenRoute.route)
+                            }
+                        },
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.size(12.dp))
+        }
+    }
+}
