@@ -17,8 +17,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,8 +24,6 @@ import androidx.compose.runtime.snapshots.SnapshotStateSet
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -39,6 +35,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.WhatsAppMediaEntity
+import com.example.alldoccompose.ui.common.AppCheckbox
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.util.WhatsAppMediaType
@@ -147,17 +144,11 @@ internal fun WaMediaGridItem(
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f),
             )
-            Checkbox(
+            AppCheckbox(
                 checked = isSelected,
-                onCheckedChange = { onToggle() },
-                modifier = Modifier.size(20.dp),
-                checkmarkStroke = Stroke(5f),
-                outlineStroke = Stroke(5f),
-                colors = CheckboxDefaults.colors(
-                    checkmarkColor = Color.White,
-                    checkedColor = MaterialTheme.colorScheme.primary,
-                    uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
-                ),
+                onCheckedChange = onToggle,
+                size = 20.dp,
+                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
             )
         }
     }

@@ -169,7 +169,7 @@ internal fun DuplicateFileListItem(
 
             DuplicateSelectionCheckbox(
                 checked = isSelected,
-                onCheckedChange = { onToggle() },
+                onCheckedChange = onToggle,
             )
         }
     }

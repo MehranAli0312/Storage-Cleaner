@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -30,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.graphics.drawable.toBitmap
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.CleanableItem
+import com.example.alldoccompose.ui.common.AppCheckbox
 import com.example.alldoccompose.util.formatStorageSize
 
 @Composable
@@ -45,9 +45,9 @@ fun CleanableListItem(
             .padding(vertical = 8.dp, horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Checkbox(
+        AppCheckbox(
             checked = isSelected,
-            onCheckedChange = onSelectionChange,
+            onCheckedChange = { onSelectionChange(!isSelected) },
         )
 
         Spacer(modifier = Modifier.width(12.dp))

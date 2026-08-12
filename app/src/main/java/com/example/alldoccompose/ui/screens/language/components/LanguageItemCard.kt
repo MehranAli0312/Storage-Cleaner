@@ -10,8 +10,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,6 +19,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.alldoccompose.ui.common.AppRadioButton
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.theme.AppMainColor
 
@@ -71,13 +70,11 @@ internal fun LanguageItemCard(
                     .padding(horizontal = 14.dp),
             )
 
-            RadioButton(
+            AppRadioButton(
                 selected = isSelected,
                 onClick = onClick,
-                colors = RadioButtonDefaults.colors(
-                    selectedColor = AppMainColor,
-                    unselectedColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
-                ),
+                selectedColor = AppMainColor,
+                unselectedColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
             )
         }
     }

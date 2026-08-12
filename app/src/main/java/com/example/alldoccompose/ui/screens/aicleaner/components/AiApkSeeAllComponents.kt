@@ -16,8 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -28,9 +26,7 @@ import androidx.compose.runtime.snapshots.SnapshotStateSet
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -39,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.AppInfo
+import com.example.alldoccompose.ui.common.AppCheckbox
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.util.formatStorageSize
 import com.valentinilk.shimmer.ShimmerBounds
@@ -141,17 +138,11 @@ internal fun AiApkListItem(
 
         Spacer(Modifier.width(8.dp))
 
-        Checkbox(
+        AppCheckbox(
             checked = isSelected,
-            onCheckedChange = { onToggle() },
-            modifier = Modifier.size(20.dp),
-            checkmarkStroke = Stroke(5f),
-            outlineStroke = Stroke(5f),
-            colors = CheckboxDefaults.colors(
-                checkmarkColor = Color.White,
-                checkedColor = MaterialTheme.colorScheme.primary,
-                uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
-            ),
+            onCheckedChange = onToggle,
+            size = 20.dp,
+            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
         )
     }
 }

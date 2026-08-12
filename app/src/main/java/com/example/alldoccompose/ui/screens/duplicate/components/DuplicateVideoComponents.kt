@@ -189,7 +189,7 @@ internal fun DuplicateVideoListItem(
 
             DuplicateSelectionCheckbox(
                 checked = isSelected,
-                onCheckedChange = { onToggle() },
+                onCheckedChange = onToggle,
             )
         }
     }

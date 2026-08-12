@@ -167,7 +167,7 @@ internal fun DuplicateAudioListItem(
 
             DuplicateSelectionCheckbox(
                 checked = isSelected,
-                onCheckedChange = { onToggle() },
+                onCheckedChange = onToggle,
             )
         }
     }

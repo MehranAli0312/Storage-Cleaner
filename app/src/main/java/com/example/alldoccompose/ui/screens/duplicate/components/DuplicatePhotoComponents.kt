@@ -178,7 +178,7 @@ internal fun DuplicatePhotoListItem(
 
             DuplicateSelectionCheckbox(
                 checked = isSelected,
-                onCheckedChange = { onToggle() },
+                onCheckedChange = onToggle,
             )
         }
     }
