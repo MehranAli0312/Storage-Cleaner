@@ -5,7 +5,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,6 +28,7 @@ import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.navigateToSuccess
@@ -119,7 +122,7 @@ fun DuplicateContactsScreen(
 
             is DuplicateContactsUiState.Content -> {
                 if (state.isEmpty) {
-                    ContactFeatureMessageState(
+                    MediaEmptyHint(
                         modifier = Modifier.weight(1f),
                         message = stringResource(emptyMessageRes),
                     )
@@ -142,7 +145,6 @@ fun DuplicateContactsScreen(
             exit = slideOutVertically(targetOffsetY = { it }),
         ) {
             AnimatedButton(
-                cornerRadius = 12.dp,
                 onClick = { showDeleteDialog = true },
             ) {
                 Text(
@@ -154,6 +156,7 @@ fun DuplicateContactsScreen(
                 )
             }
         }
+        Spacer(modifier = Modifier.height(20.dp))
     }
 
     DeleteConfirmationDialog(
@@ -164,10 +167,10 @@ fun DuplicateContactsScreen(
             viewModel.deleteSelected(context) { deletedCount ->
                 if (deletedCount > 0) {
                     navController.navigateToSuccess(
-                    deletedCount = deletedCount,
-                    freedBytes = 0L,
-                    callerRoute = successCallerRoute,
-                )
+                        deletedCount = deletedCount,
+                        freedBytes = 0L,
+                        callerRoute = successCallerRoute,
+                    )
                 }
             }
         },

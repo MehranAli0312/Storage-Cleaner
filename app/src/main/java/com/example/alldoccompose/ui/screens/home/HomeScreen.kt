@@ -231,7 +231,7 @@ fun HomeScreen(
                 Row(modifier = Modifier.fillMaxWidth()) {
                     HomeFeatures(
                         modifier = Modifier.weight(1f),
-                        title = stringResource(R.string.screenshot_photos),
+                        title = stringResource(R.string.screenshot),
                         cardState = screenshotCardState,
                         onClick = {
                             permissionManager.runWithAllFilesAccess {

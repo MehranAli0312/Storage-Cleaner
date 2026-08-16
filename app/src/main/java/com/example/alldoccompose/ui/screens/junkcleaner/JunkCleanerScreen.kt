@@ -144,7 +144,6 @@ fun JunkCleanerScreen(
             }
 
             AnimatedButton(
-                cornerRadius = 12.dp,
                 enabled = isCleanEnabled,
                 onClick = {
                     navController.navigate(NavRoute.CleanerProcessingScreenRoute.route)
@@ -161,7 +160,7 @@ fun JunkCleanerScreen(
                     ),
                 )
             }
-
+            Spacer(modifier = Modifier.height(20.dp))
         }
     }
 }

@@ -4,7 +4,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecondaryTabRow
@@ -215,7 +217,6 @@ fun WASeeAllScreen(
             exit = slideOutVertically(targetOffsetY = { it }),
         ) {
             AnimatedButton(
-                cornerRadius = 12.dp,
                 onClick = { showDeleteDialog = true },
             ) {
                 Text(
@@ -230,6 +231,7 @@ fun WASeeAllScreen(
                 )
             }
         }
+        Spacer(modifier = Modifier.height(20.dp))
     }
 
     DeleteConfirmationDialog(

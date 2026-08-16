@@ -123,7 +123,6 @@ fun BatteryManagerScreen(
             exit = slideOutVertically(targetOffsetY = { it }),
         ) {
             AnimatedButton(
-                cornerRadius = 12.dp,
                 enabled = state.hasSelectedSteps,
                 onClick = {
                     if (!state.hasSelectedSteps) return@AnimatedButton
@@ -141,7 +140,7 @@ fun BatteryManagerScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(20.dp))
     }
 }
 

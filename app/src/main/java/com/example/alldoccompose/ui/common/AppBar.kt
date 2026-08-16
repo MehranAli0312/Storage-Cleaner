@@ -31,7 +31,7 @@ fun AppBar(
             Text(
                 text = text,
                 style = MaterialTheme.typography.titleSmall.copy(
-                    fontSize = 18.sp,
+                    fontSize = 16.sp,
                     color = mTitleColor
                 ),
                 modifier = modifier

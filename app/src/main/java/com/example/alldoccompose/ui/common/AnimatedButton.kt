@@ -13,12 +13,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
@@ -31,9 +33,9 @@ import com.valentinilk.shimmer.shimmer
 
 @Composable
 fun AnimatedButton(
-    cornerRadius: Dp = 12.dp,
+    cornerRadius: Dp = 40.dp,
     enabled: Boolean = true,
-    horizontal: Dp = 10.dp,
+    horizontal: Dp = 20.dp,
     vertical: Dp = 10.dp,
     onClick: () -> Unit = {},
     contentBlock: (@Composable () -> Unit)
@@ -67,6 +69,12 @@ fun AnimatedButton(
                 .fillMaxWidth()
                 .height(70.dp)
                 .padding(horizontal = horizontal, vertical = vertical)
+                .shadow(
+                    elevation = 8.dp,
+                    shape = shape,
+                    clip = false,
+                    spotColor = MaterialTheme.colorScheme.primary,
+                )
                 .alpha(if (enabled) 1f else 0.5f)
                 .then(
                     if (enabled) {
@@ -75,7 +83,7 @@ fun AnimatedButton(
                         Modifier
                     },
                 ),
-            elevation = CardDefaults.cardElevation(5.dp),
+            elevation = CardDefaults.cardElevation(0.dp),
             colors = CardDefaults.cardColors(containerColor = Color.Transparent),
             shape = shape,
         ) {

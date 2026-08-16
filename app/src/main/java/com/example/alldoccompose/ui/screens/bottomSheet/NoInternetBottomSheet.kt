@@ -82,7 +82,6 @@ fun NoInternetBottomSheet(
             Spacer(Modifier.height(24.dp))
 
             AnimatedButton(
-                cornerRadius = 12.dp,
                 onClick = {
                     context.startActivity(Intent(Settings.ACTION_WIFI_SETTINGS))
                 },

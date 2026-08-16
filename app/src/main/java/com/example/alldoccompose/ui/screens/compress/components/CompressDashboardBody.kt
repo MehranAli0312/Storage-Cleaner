@@ -162,14 +162,12 @@ internal fun CompressDashboardContentBody(
         }
 
         AnimatedButton(
-            cornerRadius = 12.dp,
             horizontal = 0.dp,
-            vertical = 10.dp,
             onClick = onClick,
         ) {
             Text(
                 text = stringResource(R.string.compress_save, savingsLabel),
-                style = MaterialTheme.typography.titleSmall.copy(
+                style = MaterialTheme.typography.titleMedium.copy(
                     color = Color.White,
                     fontWeight = FontWeight.SemiBold,
                 ),

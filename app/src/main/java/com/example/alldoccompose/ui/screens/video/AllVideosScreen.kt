@@ -4,7 +4,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,6 +28,7 @@ import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
@@ -114,7 +117,7 @@ fun AllVideosScreen(
 
             is DuplicateMediaUiState.Content -> {
                 if (videos.isEmpty()) {
-                    DuplicateMessageState(
+                    MediaEmptyHint(
                         modifier = Modifier.weight(1f),
                         message = stringResource(R.string.no_videos_found),
                     )
@@ -138,7 +141,6 @@ fun AllVideosScreen(
             exit = slideOutVertically(targetOffsetY = { it }),
         ) {
             AnimatedButton(
-                cornerRadius = 12.dp,
                 onClick = { showDeleteDialog = true },
             ) {
                 Text(
@@ -152,6 +154,7 @@ fun AllVideosScreen(
                     ),
                 )
             }
+            Spacer(modifier = Modifier.height(20.dp))
         }
     }
 

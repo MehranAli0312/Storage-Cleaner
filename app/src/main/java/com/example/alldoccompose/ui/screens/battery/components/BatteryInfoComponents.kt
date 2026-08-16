@@ -214,8 +214,6 @@ internal fun BatteryOptimizeStepRow(stepUi: BatteryOptimizeStepUi) {
                     checked = true,
                     onCheckedChange = {},
                     enabled = false,
-                    size = 22.dp,
-                    checkedColor = AppMainColor,
                 )
             }
 

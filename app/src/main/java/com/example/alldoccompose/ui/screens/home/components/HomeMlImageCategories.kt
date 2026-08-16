@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -20,6 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.SortByAiCategory
+import com.example.alldoccompose.ui.common.BoxCard
+import com.example.alldoccompose.ui.common.PlaceHolder
 import com.example.alldoccompose.util.states.SortByAiUiState
 
 @Composable
@@ -51,18 +54,13 @@ fun HomeMlImageCategories(
 
             is SortByAiUiState.Content -> {
                 if (uiState.categories.isEmpty()) {
-                    Box(
+                    BoxCard(
+                        showProg = false,
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .width(120.dp)
                             .height(140.dp)
-                            .clip(RoundedCornerShape(12.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant),
-                        contentAlignment = Alignment.Center,
                     ) {
-                        Image(
-                            painter = painterResource(R.drawable.place_image),
-                            contentDescription = null,
-                        )
+                        PlaceHolder(R.drawable.place_image)
                     }
                 } else {
                     LazyRow(

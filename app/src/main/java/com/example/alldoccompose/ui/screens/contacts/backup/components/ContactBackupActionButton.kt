@@ -12,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -26,7 +27,6 @@ fun ContactBackupActionButton(
     onClick: () -> Unit,
 ) {
     AnimatedButton(
-        cornerRadius = 14.dp,
         enabled = enabled && !loading,
         onClick = onClick,
     ) {
@@ -45,15 +45,14 @@ fun ContactBackupActionButton(
                 Icon(
                     painter = painterResource(iconRes),
                     contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.size(22.dp),
+                    tint = Color.White,
                 )
                 Text(
                     text = text,
                     modifier = Modifier.padding(start = 8.dp),
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onBackground,
+                        color = Color.White,
                     ),
                 )
             }

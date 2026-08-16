@@ -142,8 +142,6 @@ internal fun ApkListItem(
         AppCheckbox(
             checked = isSelected,
             onCheckedChange = onToggle,
-            size = 20.dp,
-            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
         )
     }
 }

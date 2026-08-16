@@ -5,7 +5,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -24,6 +26,7 @@ import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
@@ -51,9 +54,7 @@ internal fun PhotoGroupScreenContent(
     val groups = (uiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
     val allFiles = groups.flatMap { it.files }
     val selectedCount = selectedPaths.size
-    val totalSelectedBytes = allFiles
-        .filter { it.path in selectedPaths }
-        .sumOf { it.sizeInBytes }
+    val totalSelectedBytes = allFiles.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
     val allSelected = allFiles.isNotEmpty() && allFiles.all { it.path in selectedPaths }
 
     val title = if (selectedCount > 0) {
@@ -64,8 +65,7 @@ internal fun PhotoGroupScreenContent(
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
+        modifier = Modifier.fillMaxSize()
     ) {
         AppBar(
             text = title,
@@ -92,8 +92,9 @@ internal fun PhotoGroupScreenContent(
         )
 
         when (uiState) {
-            is DuplicateMediaUiState.Idle,
-            is DuplicateMediaUiState.Loading -> DuplicateLoadingState(Modifier.weight(1f))
+            is DuplicateMediaUiState.Idle, is DuplicateMediaUiState.Loading -> DuplicateLoadingState(
+                Modifier.weight(1f)
+            )
 
             is DuplicateMediaUiState.PermissionRequired -> DuplicateMessageState(
                 modifier = Modifier.weight(1f),
@@ -107,7 +108,7 @@ internal fun PhotoGroupScreenContent(
 
             is DuplicateMediaUiState.Content -> {
                 if (uiState.isEmpty) {
-                    DuplicateMessageState(
+                    MediaEmptyHint(
                         modifier = Modifier.weight(1f),
                         message = stringResource(emptyMessageRes),
                     )
@@ -131,7 +132,6 @@ internal fun PhotoGroupScreenContent(
             exit = slideOutVertically(targetOffsetY = { it }),
         ) {
             AnimatedButton(
-                cornerRadius = 12.dp,
                 onClick = { showDeleteDialog = true },
             ) {
                 Text(
@@ -146,6 +146,7 @@ internal fun PhotoGroupScreenContent(
                 )
             }
         }
+        Spacer(modifier = Modifier.height(20.dp))
     }
 
     DeleteConfirmationDialog(

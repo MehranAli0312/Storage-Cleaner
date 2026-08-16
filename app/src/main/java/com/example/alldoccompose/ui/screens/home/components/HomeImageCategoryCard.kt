@@ -26,6 +26,8 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.SortByAiCategory
+import com.example.alldoccompose.ui.common.BoxCard
+import com.example.alldoccompose.ui.common.PlaceHolder
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.util.formatStorageSize
 import java.io.File
@@ -35,14 +37,14 @@ internal fun HomeImageCategoryCard(
     category: SortByAiCategory,
     onClick: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(12.dp)
-
     Box(
         modifier = Modifier
             .width(120.dp)
             .height(140.dp)
-            .clip(shape)
-            .bounceClick(onClick = onClick),
+            .clip(RoundedCornerShape(12.dp))
+            .bounceClick(onClick = onClick)
+            .background(MaterialTheme.colorScheme.secondaryContainer),
+        contentAlignment = Alignment.Center,
     ) {
         if (category.coverPath != null) {
             AsyncImage(
@@ -55,11 +57,7 @@ internal fun HomeImageCategoryCard(
                 contentScale = ContentScale.Crop,
             )
         } else {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
-            )
+            PlaceHolder(R.drawable.place_image)
         }
 
         Box(

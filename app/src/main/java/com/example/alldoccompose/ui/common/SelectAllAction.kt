@@ -12,7 +12,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.R
-import com.example.alldoccompose.ui.theme.AppTheme
 
 /**
  * Shared app-bar Select All / Unselect All control.
@@ -33,16 +32,14 @@ fun SelectAllAction(
                 if (allSelected) R.string.unselect_all else R.string.select_all,
             ),
             style = MaterialTheme.typography.bodySmall.copy(
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.primary,
             ),
-            modifier = Modifier.padding(end = 6.dp),
+            modifier = Modifier.padding(end = 7.dp),
         )
         AppCheckbox(
             checked = allSelected,
             onCheckedChange = onToggle,
-            size = 20.dp,
-            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
         )
     }
 }

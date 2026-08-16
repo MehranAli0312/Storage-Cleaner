@@ -18,24 +18,23 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun PlaceHolder(src: Int) {
     Image(
-        painter = painterResource(src),
-        contentDescription = null
+        painter = painterResource(src), contentDescription = null
     )
 }
 
 @Composable
 fun BoxCard(
+    showProg: Boolean = true,
     modifier: Modifier = Modifier,
     content: (@Composable () -> Unit),
 ) {
     Box(
-        modifier = modifier
-            .background(MaterialTheme.colorScheme.secondaryContainer),
+        modifier = modifier.background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center,
     ) {
         content()
 
-        CircularProgressIndicator(
+        if (showProg) CircularProgressIndicator(
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(10.dp)

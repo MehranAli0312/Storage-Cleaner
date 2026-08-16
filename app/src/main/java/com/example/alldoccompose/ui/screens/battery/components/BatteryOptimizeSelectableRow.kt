@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.domain.models.BatteryOptimizeStep
 import com.example.alldoccompose.ui.common.AppCheckbox
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.theme.AppTheme
 
 @Composable
 internal fun BatteryOptimizeSelectableRow(
@@ -70,8 +69,6 @@ internal fun BatteryOptimizeSelectableRow(
         AppCheckbox(
             checked = checked,
             onCheckedChange = onToggle,
-            size = 22.dp,
-            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
         )
     }
 }

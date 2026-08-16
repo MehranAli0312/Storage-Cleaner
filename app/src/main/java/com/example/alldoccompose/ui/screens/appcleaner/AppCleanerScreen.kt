@@ -8,7 +8,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -139,6 +141,7 @@ fun AppCleanerScreen(
                 modifier = Modifier.weight(1f),
                 onAllowClick = { permissionManager.openPermissionSettings(context) },
             )
+
             isLoading -> ApkListShimmer(modifier = Modifier.weight(1f))
             sortedApps.isEmpty() -> ApkEmptyHint(modifier = Modifier.weight(1f))
             else -> {
@@ -162,7 +165,6 @@ fun AppCleanerScreen(
             exit = slideOutVertically(targetOffsetY = { it }),
         ) {
             AnimatedButton(
-                cornerRadius = 12.dp,
                 onClick = {
                     val pkg = sortedApps.find { it.path == selectedPath }?.packageName.orEmpty()
                     if (pkg.isNotEmpty()) {
@@ -181,5 +183,7 @@ fun AppCleanerScreen(
                 )
             }
         }
+
+        Spacer(Modifier.height(20.dp))
     }
 }

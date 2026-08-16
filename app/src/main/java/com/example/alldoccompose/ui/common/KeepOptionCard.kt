@@ -55,7 +55,7 @@ fun KeepOptionCard(
             )
             if (hasDescription) {
                 Text(
-                    text = description.orEmpty(),
+                    text = description,
                     style = MaterialTheme.typography.labelSmall.copy(
                         color = accent.onSoftAccentMuted,
                     ),
@@ -67,8 +67,6 @@ fun KeepOptionCard(
         AppCheckbox(
             checked = checked,
             onCheckedChange = { onCheckedChange(!checked) },
-            size = 22.dp,
-            uncheckedColor = accent.checkboxUnchecked,
         )
     }
 }

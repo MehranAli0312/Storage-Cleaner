@@ -117,8 +117,6 @@ internal fun FileCleanerListItem(
         AppCheckbox(
             checked = isSelected,
             onCheckedChange = onToggle,
-            size = 20.dp,
-            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
         )
     }
 }

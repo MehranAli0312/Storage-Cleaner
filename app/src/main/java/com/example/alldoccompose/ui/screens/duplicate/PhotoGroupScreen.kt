@@ -44,7 +44,7 @@ fun ScreenshotPhotosScreen(
     PhotoFlatListScreen(
         navController = navController,
         viewModel = vm,
-        defaultTitleRes = R.string.screenshot_photos,
+        defaultTitleRes = R.string.screenshot,
         emptyMessageRes = R.string.no_screenshot_photos,
     )
 }

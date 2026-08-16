@@ -156,7 +156,7 @@
     <string name="dup_photos_desc">Clean duplicate photos from your device</string>
     <string name="dup_videos">Duplicate Videos</string>
     <string name="all_videos">All Videos</string>
-    <string name="screenshot_photos">Screenshot Photos</string>
+    <string name="screenshot">Screenshots</string>
     <string name="trash_photos">Trash Photos</string>
     <string name="no_videos_found">No videos found</string>
     <string name="n_videos_total">%1$d videos · %2$s</string>
@@ -426,5 +426,6 @@
     <string name="smart_cleaning_desc">Junk found- Review Items and clean to free up space</string>
     <string name="home_sub_title"><![CDATA[Cleaner & Booster]]></string>
     <string name="phone">Phone</string>
+    <string name="no_data">No Data</string>
 
 </resources>

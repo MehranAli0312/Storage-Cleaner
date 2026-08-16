@@ -60,7 +60,6 @@ fun BatteryInfoScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
     ) {
         AppBar(
             text = if (state.isOptimizationComplete) {
@@ -106,7 +105,6 @@ fun BatteryInfoScreen(
         ) {
             Column {
                 AnimatedButton(
-                    cornerRadius = 12.dp,
                     onClick = {
                         navController.popBackStack(
                             route = NavRoute.BatteryManagerScreenRoute.route,

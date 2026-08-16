@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
@@ -38,7 +39,7 @@ import java.io.File
 @Composable
 fun MediaGrid(
     modifier: Modifier = Modifier,
-    cell : Int =3,
+    cell: Int = 3,
     items: List<MediaFile>,
     isVideo: Boolean,
     selectedPaths: Set<String>,
@@ -51,8 +52,8 @@ fun MediaGrid(
         columns = GridCells.Fixed(cell),
         modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(5.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         items(items = items, key = { it.path }) { file ->
             MediaGridItem(
@@ -78,7 +79,7 @@ private fun MediaGridItem(
     onPlay: () -> Unit,
     onItemClick: (() -> Unit)?,
 ) {
-    val thumbShape = RoundedCornerShape(8.dp)
+    val thumbShape = RoundedCornerShape(12.dp)
     val onThumbnailClick = onItemClick ?: onToggle
     Column(modifier = Modifier.clickable(onClick = onThumbnailClick)) {
         Box(
@@ -119,7 +120,7 @@ private fun MediaGridItem(
         ) {
             Text(
                 text = file.sizeInBytes.formatStorageSize(),
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = if (showCheckbox) Modifier.weight(1f) else Modifier.fillMaxWidth(),
@@ -128,8 +129,6 @@ private fun MediaGridItem(
                 AppCheckbox(
                     checked = isSelected,
                     onCheckedChange = onToggle,
-                    size = 20.dp,
-                    uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
                 )
             }
         }

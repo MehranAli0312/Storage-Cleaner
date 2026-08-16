@@ -5,7 +5,9 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -27,6 +29,7 @@ import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.MediaGrid
 import com.example.alldoccompose.ui.common.MediaGridShimmer
 import com.example.alldoccompose.ui.common.SelectAllAction
@@ -57,7 +60,8 @@ fun PhotoFlatListScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val selectedPaths by viewModel.selectedPaths.collectAsStateWithLifecycle()
 
-    val allFiles = (uiState as? DuplicateMediaUiState.Content)?.groups?.flatMap { it.files }.orEmpty()
+    val allFiles =
+        (uiState as? DuplicateMediaUiState.Content)?.groups?.flatMap { it.files }.orEmpty()
     val selectedCount = selectedPaths.size
     val totalSelectedBytes = allFiles
         .filter { it.path in selectedPaths }
@@ -116,7 +120,7 @@ fun PhotoFlatListScreen(
             is DuplicateMediaUiState.Content -> {
                 val content = uiState as DuplicateMediaUiState.Content
                 if (content.isEmpty) {
-                    DuplicateMessageState(
+                    MediaEmptyHint(
                         modifier = Modifier.weight(1f),
                         message = stringResource(emptyMessageRes),
                     )
@@ -139,7 +143,6 @@ fun PhotoFlatListScreen(
             exit = slideOutVertically(targetOffsetY = { it }),
         ) {
             AnimatedButton(
-                cornerRadius = 12.dp,
                 onClick = { showDeleteDialog = true },
             ) {
                 Text(
@@ -154,6 +157,7 @@ fun PhotoFlatListScreen(
                 )
             }
         }
+        Spacer(modifier = Modifier.height(20.dp))
     }
 
     DeleteConfirmationDialog(
@@ -164,10 +168,10 @@ fun PhotoFlatListScreen(
             viewModel.deleteSelected { result ->
                 if (result.deletedCount > 0) {
                     navController.navigateToSuccess(
-                    deletedCount = result.deletedCount,
-                    freedBytes = result.freedBytes,
-                    callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,
-                )
+                        deletedCount = result.deletedCount,
+                        freedBytes = result.freedBytes,
+                        callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,
+                    )
                 }
             }
         },

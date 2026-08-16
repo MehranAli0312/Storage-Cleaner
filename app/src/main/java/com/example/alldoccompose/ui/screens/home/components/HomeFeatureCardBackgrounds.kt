@@ -49,7 +49,9 @@ internal fun HomeFeatureLoadingBackground(type: HomeFeatureEmptyType) {
 @Composable
 internal fun HomeFeatureEmptyBackground(type: HomeFeatureEmptyType) {
     BoxCard(
+        showProg = false,
         modifier = Modifier.fillMaxSize()
+
     ) {
         PlaceHolder(getPlaceHolder(type))
     }
@@ -60,31 +62,23 @@ internal fun HomeFeatureReadyBackground(
     thumbnailPath: String?,
     iconRes: Int?,
 ) {
-    if (thumbnailPath != null) {
-        AsyncImage(
-            model = ImageRequest.Builder(LocalContext.current).data(File(thumbnailPath))
-                .crossfade(true).build(),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop,
-        )
-    } else if (iconRes != null) {
-        BoxCard(
-            modifier = Modifier
-                .fillMaxSize()
-        ) {
+    BoxCard(
+        showProg = false,
+        modifier = Modifier.fillMaxSize()
+
+    ) {
+        if (thumbnailPath != null) {
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current).data(File(thumbnailPath))
+                    .crossfade(true).build(),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop,
+            )
+        } else if (iconRes != null) {
             PlaceHolder(iconRes)
         }
     }
-}
-
-@Composable
-internal fun HomeFeatureCardOverlay() {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(Color.Black.copy(alpha = 0.2f)),
-    )
 }
 
 @Composable

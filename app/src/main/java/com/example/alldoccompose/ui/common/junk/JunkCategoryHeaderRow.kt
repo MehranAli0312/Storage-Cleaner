@@ -25,7 +25,6 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.JunkCategory
 import com.example.alldoccompose.ui.common.AppCheckbox
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.theme.AppTheme
 
 @Composable
 fun JunkCategoryHeaderRow(
@@ -49,8 +48,6 @@ fun JunkCategoryHeaderRow(
         AppCheckbox(
             checked = category.isAllSelected,
             onCheckedChange = onSelectAllClick,
-            size = 20.dp,
-            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
         )
 
         Spacer(modifier = Modifier.width(8.dp))

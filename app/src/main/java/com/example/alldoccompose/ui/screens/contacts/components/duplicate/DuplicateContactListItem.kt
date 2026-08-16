@@ -28,7 +28,6 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.contact.model.ContactRecord
 import com.example.alldoccompose.ui.common.AppCheckbox
 import com.example.alldoccompose.ui.theme.AppMainColor
-import com.example.alldoccompose.ui.theme.AppTheme
 
 @Composable
 fun DuplicateContactListItem(
@@ -79,8 +78,6 @@ fun DuplicateContactListItem(
         AppCheckbox(
             checked = isSelected,
             onCheckedChange = onToggle,
-            size = 22.dp,
-            uncheckedColor = AppTheme.extendedColors.checkboxUnchecked,
         )
     }
 }

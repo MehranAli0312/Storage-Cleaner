@@ -23,11 +23,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.contacts.backup.components.ContactBackupActionButton
 import com.example.alldoccompose.ui.screens.contacts.backup.components.ContactBackupListCard
-import com.example.alldoccompose.ui.screens.contacts.backup.components.ContactBackupsEmptyState
 import com.example.alldoccompose.ui.screens.contacts.components.ContactFeatureMessageState
 import com.example.alldoccompose.ui.screens.contacts.components.ContactPermissionLoadEffect
 import com.example.alldoccompose.ui.vm.contact.ContactBackupsViewModel
@@ -48,8 +48,7 @@ fun ContactBackupsScreen(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
+        modifier = Modifier.fillMaxSize()
     ) {
         AppBar(
             text = stringResource(R.string.contact_backups_title),
@@ -79,7 +78,10 @@ fun ContactBackupsScreen(
 
             is ContactBackupsUiState.Content -> {
                 if (state.backups.isEmpty()) {
-                    ContactBackupsEmptyState(modifier = Modifier.weight(1f))
+                    MediaEmptyHint(
+                        modifier = Modifier.weight(1f),
+                        stringResource(R.string.contact_no_backups_found)
+                    )
                 } else {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -102,7 +104,9 @@ fun ContactBackupsScreen(
                                     backup = backup,
                                     onClick = {
                                         navController.navigate(
-                                            NavRoute.ContactBackupDetailScreenRoute.createRoute(backup.id),
+                                            NavRoute.ContactBackupDetailScreenRoute.createRoute(
+                                                backup.id
+                                            ),
                                         )
                                     },
                                 )

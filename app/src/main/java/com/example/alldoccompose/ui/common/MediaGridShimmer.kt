@@ -31,13 +31,12 @@ fun MediaGridShimmer(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         items(12) {
-            Box(
+            BoxCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(1f)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(AppTheme.extendedColors.mediaPlaceholder),
-            )
+                    .clip(RoundedCornerShape(12.dp))
+            ) {}
         }
     }
 }
