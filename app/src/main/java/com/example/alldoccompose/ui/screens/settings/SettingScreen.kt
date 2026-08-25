@@ -2,7 +2,6 @@ package com.example.alldoccompose.ui.screens.settings
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -35,13 +34,13 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.common.getActivity
 import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.screens.bottomSheet.ExitPopUp
+import com.example.alldoccompose.ui.screens.dialog.RateUsDialog
 import com.example.alldoccompose.ui.screens.settings.components.SettingDivider
 import com.example.alldoccompose.ui.screens.settings.components.SettingGroupCard
 import com.example.alldoccompose.ui.screens.settings.components.SettingItem
 import com.example.alldoccompose.ui.screens.settings.components.SettingSectionLabel
 import com.example.alldoccompose.ui.screens.settings.components.ThemeModeSelector
-import com.example.alldoccompose.ui.screens.bottomSheet.ExitPopUp
-import com.example.alldoccompose.ui.screens.dialog.RateUsDialog
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
 import com.example.alldoccompose.ui.vm.ThemeViewModel
 import com.example.alldoccompose.util.PRIVACY_POLICY
@@ -110,7 +109,6 @@ fun SettingScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
     ) {
         AppBar(
             text = stringResource(R.string.item_settings),

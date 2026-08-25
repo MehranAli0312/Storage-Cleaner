@@ -1,6 +1,7 @@
 package com.example.alldoccompose.ui.screens.success.components
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -11,33 +12,27 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
 internal fun DeletionStatCard(
     @DrawableRes iconRes: Int,
-    iconTint: Color,
     label: String,
     value: String,
     modifier: Modifier = Modifier,
 ) {
     Card(
-        modifier = modifier.size(90.dp),
+        modifier = modifier.size(12.dp),
         shape = CircleShape,
-        colors = CardDefaults.cardColors(
-            containerColor = iconTint.copy(alpha = 0.2f),
-        ),
+        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.secondaryContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
@@ -47,34 +42,25 @@ internal fun DeletionStatCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            Icon(
+            Image(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = iconTint,
-                modifier = Modifier.size(24.dp),
             )
-            Spacer(Modifier.height(5.dp))
+            Spacer(Modifier.height(10.dp))
             Text(
                 text = label,
-                style = MaterialTheme.typography.labelMedium.copy(
+                style = MaterialTheme.typography.bodyLarge.copy(
                     color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Medium,
-                    textAlign = TextAlign.Center,
-                    fontSize = 10.sp,
-                ),
-                textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.SemiBold,
+                )
             )
-            Spacer(Modifier.height(4.dp))
+            Spacer(Modifier.height(3.dp))
             Text(
                 text = value,
                 style = MaterialTheme.typography.labelMedium.copy(
                     color = MaterialTheme.colorScheme.onBackground,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = TextAlign.Center,
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp,
+                    fontSize = 14.sp,
                 ),
-                textAlign = TextAlign.Center,
             )
         }
     }

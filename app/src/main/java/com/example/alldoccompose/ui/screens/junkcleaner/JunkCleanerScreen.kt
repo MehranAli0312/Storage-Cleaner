@@ -1,6 +1,5 @@
 package com.example.alldoccompose.ui.screens.junkcleaner
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -54,7 +53,6 @@ fun JunkCleanerScreen(
     ) {
         AppBar(
             text = stringResource(R.string.cleaner),
-            mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
                     painter = painterResource(id = R.drawable.ic_back),
@@ -69,7 +67,6 @@ fun JunkCleanerScreen(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .background(MaterialTheme.colorScheme.background),
         ) {
             JunkStorageIndicator(
                 modifier = Modifier.fillMaxWidth(),

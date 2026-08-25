@@ -59,7 +59,7 @@ fun DeleteConfirmationDialog(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(16.dp))
+                .clip(RoundedCornerShape(20.dp))
                 .background(MaterialTheme.colorScheme.secondaryContainer)
                 .padding(horizontal = 24.dp, vertical = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -118,7 +118,7 @@ fun DeleteConfirmationDialog(
                 Box(
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(10.dp))
+                        .clip(RoundedCornerShape(40.dp))
                         .then(
                             if (isDeleteEnabled) {
                                 Modifier.brandGradientBackground(RoundedCornerShape(10.dp))
@@ -148,7 +148,7 @@ fun DeleteConfirmationDialog(
                                 remainingSeconds
                             )
                         },
-                        style = MaterialTheme.typography.labelLarge.copy(
+                        style = MaterialTheme.typography.labelMedium.copy(
                             color = MaterialTheme.colorScheme.onPrimary,
                             fontWeight = FontWeight.SemiBold,
                         ),

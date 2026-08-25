@@ -63,7 +63,6 @@ fun OnboardScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
     ) {
         Box(
             modifier = Modifier

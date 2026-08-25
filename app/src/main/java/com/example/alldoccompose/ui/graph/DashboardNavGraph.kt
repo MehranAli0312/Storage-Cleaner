@@ -23,7 +23,7 @@ import com.example.alldoccompose.ui.screens.junkcleaner.JunkCleanerScreen
 import com.example.alldoccompose.ui.screens.language.LocalizeScreen
 import com.example.alldoccompose.upgrade.UpgradeScreen
 import com.example.alldoccompose.ui.screens.settings.SettingScreen
-import com.example.alldoccompose.ui.screens.SuccessScreen
+import com.example.alldoccompose.ui.screens.success.SuccessScreen
 import com.example.alldoccompose.ui.screens.wacleaner.WAAudioSeeAllScreen
 import com.example.alldoccompose.ui.screens.wacleaner.WACleanerScreen
 import com.example.alldoccompose.ui.screens.wacleaner.WADocSeeAllScreen

@@ -58,7 +58,7 @@ fun HomeMlImageCategories(
                         showProg = false,
                         modifier = Modifier
                             .width(120.dp)
-                            .height(140.dp)
+                            .height(140.dp).clip(RoundedCornerShape(12.dp))
                     ) {
                         PlaceHolder(R.drawable.place_image)
                     }
