@@ -93,7 +93,8 @@ internal fun PhotoGroupScreenContent(
 
         when (uiState) {
             is DuplicateMediaUiState.Idle, is DuplicateMediaUiState.Loading -> DuplicateLoadingState(
-                Modifier.weight(1f)
+                modifier = Modifier.weight(1f),
+                showKeepBestShots = showKeepBestShots,
             )
 
             is DuplicateMediaUiState.PermissionRequired -> DuplicateMessageState(

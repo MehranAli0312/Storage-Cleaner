@@ -30,7 +30,9 @@ class LanguageViewModel(private val languageUseCase: LanguageUseCase) : ViewMode
 
     // Apply the language configuration to the app
     fun applyLanguage(context: Context, languageCode: String) {
-        val locale = Locale(languageCode)
+        // forLanguageTag handles region tags such as "zh-CN"; Locale(String) would treat the
+        // whole tag as a language code and fail to match values-zh-rCN.
+        val locale = Locale.forLanguageTag(languageCode)
         Locale.setDefault(locale)
 
         val config = context.resources.configuration

@@ -2,13 +2,16 @@ package com.example.alldoccompose.ui.screens.compress.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,14 +24,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.MediaFile
 import com.example.alldoccompose.ui.common.AnimatedButton
+import com.example.alldoccompose.ui.common.click
 import com.example.alldoccompose.ui.screens.compress.ContentModel
+import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.util.estimatedAfterCompression
 import com.example.alldoccompose.util.estimatedCompressionSavings
 import com.example.alldoccompose.util.formatStorageSize
@@ -46,119 +51,36 @@ internal fun CompressDashboardContentBody(
     val savingsLabel = totalBytes.estimatedCompressionSavings().formatStorageSize()
     val previewPath = items.firstOrNull()?.path
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 10.dp),
-    ) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         Text(
-            modifier = Modifier.padding(vertical = 16.dp),
             text = contentModel.title,
-            style = MaterialTheme.typography.titleMedium,
-            textAlign = TextAlign.Start,
+            style = MaterialTheme.typography.titleSmall.copy(
+                color = MaterialTheme.colorScheme.onBackground,
+            ),
         )
 
-        Box(
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(MaterialTheme.shapes.small),
+                .padding(top = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Row(modifier = Modifier.fillMaxWidth()) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(200.dp),
-                ) {
-                    CompressDashboardPreviewImage(path = previewPath)
-
-                    Box(
-                        modifier = Modifier
-                            .padding(5.dp)
-                            .clip(MaterialTheme.shapes.medium)
-                            .align(Alignment.TopStart)
-                            .background(Color.Red.copy(alpha = 0.5f))
-                            .padding(horizontal = 7.dp, vertical = 2.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.before),
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                color = Color.White,
-                            ),
-                        )
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.BottomStart)
-                            .padding(5.dp),
-                    ) {
-                        Text(
-                            text = originalLabel,
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                color = Color.White.copy(
-                                    alpha = 0.9f,
-                                ),
-                            ),
-                        )
-                        Text(
-                            text = stringResource(R.string.original),
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                color = Color.White.copy(
-                                    alpha = 0.9f,
-                                ),
-                            ),
-                        )
-                    }
-                }
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(200.dp),
-                ) {
-                    CompressDashboardPreviewImage(path = previewPath)
-
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(Color.Black.copy(alpha = 0.35f)),
-                    )
-
-                    Box(
-                        modifier = Modifier
-                            .padding(5.dp)
-                            .clip(MaterialTheme.shapes.medium)
-                            .align(Alignment.TopEnd)
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
-                            .padding(horizontal = 7.dp, vertical = 2.dp),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.after),
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                color = Color.White,
-                            ),
-                        )
-                    }
-
-                    Column(
-                        modifier = Modifier
-                            .align(Alignment.BottomEnd)
-                            .padding(5.dp),
-                    ) {
-                        Text(
-                            text = afterLabel,
-                            style = MaterialTheme.typography.titleMedium.copy(
-                                color = Color.White,
-                            ),
-                        )
-                        Text(
-                            text = stringResource(R.string.pixel_perfect),
-                            style = MaterialTheme.typography.titleSmall.copy(
-                                color = Color.White,
-                            ),
-                        )
-                    }
-                }
-            }
+            CompressComparisonTile(
+                path = previewPath,
+                badgeText = stringResource(R.string.before),
+                badgeColor = MaterialTheme.colorScheme.primary,
+                label = stringResource(R.string.original),
+                sizeLabel = originalLabel,
+                onClick = onClick,
+            )
+            CompressComparisonTile(
+                path = previewPath,
+                badgeText = stringResource(R.string.after),
+                badgeColor = MaterialTheme.colorScheme.tertiary,
+                label = stringResource(R.string.pixel_perfect),
+                sizeLabel = afterLabel,
+                onClick = onClick,
+            )
         }
 
         AnimatedButton(
@@ -170,6 +92,66 @@ internal fun CompressDashboardContentBody(
                 style = MaterialTheme.typography.titleMedium.copy(
                     color = Color.White,
                     fontWeight = FontWeight.SemiBold,
+                ),
+            )
+        }
+    }
+}
+
+@Composable
+private fun RowScope.CompressComparisonTile(
+    path: String?,
+    badgeText: String,
+    badgeColor: Color,
+    label: String,
+    sizeLabel: String,
+    onClick: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .click(onClick = onClick),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(96.dp)
+                .clip(RoundedCornerShape(12.dp))
+        ) {
+            CompressDashboardPreviewImage(path = path)
+
+            Box(
+                modifier = Modifier
+                    .padding(10.dp)
+                    .align(Alignment.TopStart)
+                    .clip(RoundedCornerShape(60.dp))
+                    .background(badgeColor.copy(alpha = 0.5f))
+                    .padding(horizontal = 10.dp, vertical = 5.dp),
+            ) {
+                Text(
+                    text = badgeText,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = Color.White,
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = 10.sp,
+                    ),
+                )
+            }
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleSmall.copy(
+                    color = MaterialTheme.colorScheme.onBackground,
+                ),
+            )
+            Text(
+                text = sizeLabel,
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Normal,
                 ),
             )
         }
@@ -190,7 +172,7 @@ internal fun CompressDashboardPreviewImage(path: String?) {
         )
     } else {
         Image(
-            painter = painterResource(R.drawable.test),
+            painter = painterResource(R.drawable.place_image),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,

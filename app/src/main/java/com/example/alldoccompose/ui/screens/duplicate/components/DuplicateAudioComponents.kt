@@ -133,7 +133,7 @@ internal fun DuplicateAudioListItem(
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
-                    painter = painterResource(R.drawable.audio_place),
+                    painter = painterResource(R.drawable.ic_audio),
                     contentDescription = file.name,
                     modifier = Modifier.size(28.dp),
                 )

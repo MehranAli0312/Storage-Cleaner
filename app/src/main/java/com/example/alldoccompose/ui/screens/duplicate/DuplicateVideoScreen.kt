@@ -103,7 +103,7 @@ fun DuplicateVideoScreen(
 
         when (val state = uiState) {
             is DuplicateMediaUiState.Idle,
-            is DuplicateMediaUiState.Loading -> DuplicateLoadingState(Modifier.weight(1f))
+            is DuplicateMediaUiState.Loading -> DuplicateLoadingState(modifier = Modifier.weight(1f))
 
             is DuplicateMediaUiState.PermissionRequired -> DuplicateMessageState(
                 modifier = Modifier.weight(1f),

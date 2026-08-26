@@ -3,6 +3,7 @@ package com.example.alldoccompose.ui.screens.compress.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -26,6 +27,6 @@ internal fun PhotoCompressPreviewImage(path: String) {
         modifier = Modifier
             .fillMaxSize()
             .clip(RoundedCornerShape(12.dp))
-            .background(AppTheme.extendedColors.mediaPlaceholder, RoundedCornerShape(12.dp)),
+            .background(MaterialTheme.colorScheme.secondaryContainer, RoundedCornerShape(12.dp)),
     )
 }

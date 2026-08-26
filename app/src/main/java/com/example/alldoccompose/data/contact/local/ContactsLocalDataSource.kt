@@ -2,6 +2,9 @@ package com.example.alldoccompose.data.contact.local
 
 import android.content.ContentUris
 import android.content.Context
+import android.database.ContentObserver
+import android.os.Handler
+import android.os.Looper
 import android.net.Uri
 import android.provider.ContactsContract
 import com.example.alldoccompose.domain.contact.model.BackedUpContact
@@ -12,17 +15,38 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.yield
+import kotlinx.coroutines.currentCoroutineContext
 
 class ContactsLocalDataSource(
     private val appContext: Context,
 ) {
 
+    private companion object {
+        const val CONTACT_BATCH_SIZE = 120
+    }
+
     /**
-     * Emits contacts one-by-one as the cursor reads (UI can render progressively).
+     * Notifies [onChange] whenever the contacts provider changes (edits from the system app,
+     * a sync adapter, our own deletes), so cached snapshots never go stale.
      */
-    fun streamAllContacts(): Flow<ContactRecord> = flow {
+    fun registerContactChangeObserver(onChange: () -> Unit) {
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) = onChange()
+        }
+        appContext.contentResolver.registerContentObserver(
+            ContactsContract.Contacts.CONTENT_URI,
+            true,
+            observer,
+        )
+    }
+
+    /**
+     * Emits contacts in batches as the cursor reads, so the UI can render progressively
+     * without paying a flow emission (and a downstream rebuild) per single row.
+     */
+    fun streamContactBatches(batchSize: Int = CONTACT_BATCH_SIZE): Flow<List<ContactRecord>> = flow {
         val maps = coroutineScope {
             val phones = async { loadPrimaryPhones() }
             val emails = async { loadPrimaryEmails() }
@@ -51,25 +75,25 @@ class ContactsLocalDataSource(
             val hasPhoneIndex =
                 cursor.getColumnIndexOrThrow(ContactsContract.Contacts.HAS_PHONE_NUMBER)
 
-            var emitted = 0
+            var batch = ArrayList<ContactRecord>(batchSize)
             while (cursor.moveToNext()) {
+                currentCoroutineContext().ensureActive()
                 val id = cursor.getLong(idIndex)
-                emit(
-                    toContactRecord(
-                        id = id,
-                        lookupKey = cursor.getString(lookupIndex).orEmpty(),
-                        name = cursor.getString(nameIndex)?.trim().orEmpty(),
-                        photoUri = cursor.getString(photoIndex),
-                        hasPhoneNumber = cursor.getInt(hasPhoneIndex) == 1,
-                        maps = maps,
-                        phoneResolveCache = phoneResolveCache,
-                    ),
+                batch += toContactRecord(
+                    id = id,
+                    lookupKey = cursor.getString(lookupIndex).orEmpty(),
+                    name = cursor.getString(nameIndex)?.trim().orEmpty(),
+                    photoUri = cursor.getString(photoIndex),
+                    hasPhoneNumber = cursor.getInt(hasPhoneIndex) == 1,
+                    maps = maps,
+                    phoneResolveCache = phoneResolveCache,
                 )
-                emitted++
-                if (emitted % 12 == 0) {
-                    yield()
+                if (batch.size >= batchSize) {
+                    emit(batch)
+                    batch = ArrayList(batchSize)
                 }
             }
+            if (batch.isNotEmpty()) emit(batch)
         }
     }.flowOn(Dispatchers.IO)
 
@@ -168,10 +192,14 @@ class ContactsLocalDataSource(
         return null
     }
 
+    /**
+     * One pass over [ContactsContract.CommonDataKinds.Phone] — it is already a view over the
+     * phone rows of the Data table, so a second Data scan would only repeat the same work.
+     * Contacts the bulk pass misses fall back to [loadFirstPhoneForContact] (cached per scan).
+     */
     private fun loadPrimaryPhones(): Map<Long, String> {
         val map = mutableMapOf<Long, String>()
         mergePhonesFromPhoneContentUri(map)
-        mergePhonesFromDataContentUri(map)
         return map
     }
 
@@ -195,31 +223,6 @@ class ContactsLocalDataSource(
             while (cursor.moveToNext()) {
                 val contactId = cursor.getLong(contactIdIndex)
                 val number = cursor.getString(numberIndex)?.trim().orEmpty()
-                if (number.isBlank()) continue
-                map.putIfAbsent(contactId, number)
-            }
-        }
-    }
-
-    private fun mergePhonesFromDataContentUri(map: MutableMap<Long, String>) {
-        val projection = arrayOf(
-            ContactsContract.Data.CONTACT_ID,
-            ContactsContract.Data.DATA1,
-        )
-        appContext.contentResolver.query(
-            ContactsContract.Data.CONTENT_URI,
-            projection,
-            "${ContactsContract.Data.MIMETYPE} = ?",
-            arrayOf(ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE),
-            null,
-        )?.use { cursor ->
-            val contactIdIndex =
-                cursor.getColumnIndexOrThrow(ContactsContract.Data.CONTACT_ID)
-            val dataIndex = cursor.getColumnIndexOrThrow(ContactsContract.Data.DATA1)
-
-            while (cursor.moveToNext()) {
-                val contactId = cursor.getLong(contactIdIndex)
-                val number = cursor.getString(dataIndex)?.trim().orEmpty()
                 if (number.isBlank()) continue
                 map.putIfAbsent(contactId, number)
             }

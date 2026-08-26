@@ -18,6 +18,7 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.ui.theme.AppTheme
 import java.io.File
@@ -65,6 +66,6 @@ fun VideoCompressPreviewPlayer(
         },
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(AppTheme.extendedColors.mediaPlaceholder),
+            .background(MaterialTheme.colorScheme.secondaryContainer),
     )
 }

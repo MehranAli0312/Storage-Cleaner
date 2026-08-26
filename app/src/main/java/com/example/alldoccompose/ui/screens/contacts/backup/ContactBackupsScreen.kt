@@ -2,8 +2,9 @@ package com.example.alldoccompose.ui.screens.contacts.backup
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -13,6 +14,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -25,11 +29,13 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.domain.contact.model.ContactBackupSummary
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.contacts.backup.components.ContactBackupActionButton
 import com.example.alldoccompose.ui.screens.contacts.backup.components.ContactBackupListCard
 import com.example.alldoccompose.ui.screens.contacts.components.ContactFeatureMessageState
 import com.example.alldoccompose.ui.screens.contacts.components.ContactPermissionLoadEffect
+import com.example.alldoccompose.ui.screens.dialog.DeleteConfirmationDialog
 import com.example.alldoccompose.ui.vm.contact.ContactBackupsViewModel
 import com.example.alldoccompose.util.states.contact.ContactBackupsUiState
 import org.koin.androidx.compose.koinViewModel
@@ -46,6 +52,9 @@ fun ContactBackupsScreen(
     }
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    // Holds the backup awaiting confirmation; null means no dialog is showing.
+    var backupPendingDelete by remember { mutableStateOf<ContactBackupSummary?>(null) }
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -83,25 +92,33 @@ fun ContactBackupsScreen(
                         stringResource(R.string.contact_no_backups_found)
                     )
                 } else {
-                    Column(modifier = Modifier.weight(1f)) {
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 20.dp, vertical = 20.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
                         Text(
                             text = pluralStringResource(
                                 R.plurals.contact_backup_count_header,
                                 state.backups.size,
                                 state.backups.size,
                             ),
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             ),
                         )
                         LazyColumn(
-                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(10.dp),
                         ) {
-                            items(state.backups, key = { it.id }) { backup ->
+                            items(
+                                items = state.backups,
+                                key = { it.id },
+                                contentType = { "backup" },
+                            ) { backup ->
                                 ContactBackupListCard(
                                     backup = backup,
+                                    isDeleting = state.deletingBackupId == backup.id,
                                     onClick = {
                                         navController.navigate(
                                             NavRoute.ContactBackupDetailScreenRoute.createRoute(
@@ -109,6 +126,7 @@ fun ContactBackupsScreen(
                                             ),
                                         )
                                     },
+                                    onDelete = { backupPendingDelete = backup },
                                 )
                             }
                         }
@@ -117,7 +135,7 @@ fun ContactBackupsScreen(
 
                 ContactBackupActionButton(
                     text = stringResource(R.string.contact_create_backup),
-                    iconRes = R.drawable.ic_add_widget,
+                    iconRes = R.drawable.ic_create_backup,
                     enabled = !state.isCreating,
                     loading = state.isCreating,
                     onClick = {
@@ -128,7 +146,23 @@ fun ContactBackupsScreen(
                         }
                     },
                 )
+
+                Spacer(Modifier.height(20.dp))
             }
         }
     }
+
+    val pendingDelete = backupPendingDelete
+    DeleteConfirmationDialog(
+        visible = pendingDelete != null,
+        title = stringResource(R.string.contact_delete_backup_title),
+        message = stringResource(R.string.contact_delete_backup_message),
+        // Deleting a saved backup does not touch the phone's contacts, so no countdown guard.
+        countdownSeconds = 0,
+        onDismiss = { backupPendingDelete = null },
+        onConfirm = {
+            backupPendingDelete = null
+            pendingDelete?.let { viewModel.deleteBackup(it.id) }
+        },
+    )
 }

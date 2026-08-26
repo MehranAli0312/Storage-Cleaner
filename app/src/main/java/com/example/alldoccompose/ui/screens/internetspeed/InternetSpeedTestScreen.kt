@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -34,8 +35,10 @@ import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.SpeedTestPhase
 import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.BoxCard
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.screens.bottomSheet.NoInternetBottomSheet
+import com.example.alldoccompose.ui.screens.contacts.components.duplicate.commonShape
 import com.example.alldoccompose.ui.screens.internetspeed.components.SpeedGauge
 import com.example.alldoccompose.ui.screens.internetspeed.components.SpeedMetricCard
 import com.example.alldoccompose.ui.screens.internetspeed.components.TryAgainButton
@@ -90,7 +93,6 @@ fun InternetSpeedTestScreen(
     ) {
         AppBar(
             text = stringResource(R.string.tool_internet_speed),
-            mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
@@ -109,21 +111,18 @@ fun InternetSpeedTestScreen(
                 .padding(horizontal = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            SpeedGauge(
-                speedMbps = state.gaugeSpeedMbps,
-                modifier = Modifier.fillMaxWidth(),
-            )
 
-            state.statusMessageRes?.let { messageRes ->
-                Text(
-                    text = stringResource(messageRes),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                        textAlign = TextAlign.Center,
-                    ),
+            BoxCard(
+                showProg = false,
+                modifier = Modifier
+                    .padding(top = 20.dp)
+                    .clip(commonShape())
+            ) {
+                SpeedGauge(
+                    speedMbps = state.gaugeSpeedMbps,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(top = 50.dp, bottom = 20.dp),
+                        .padding(bottom = 20.dp),
                 )
             }
 

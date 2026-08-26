@@ -28,9 +28,11 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.LargeFileEntity
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.screens.aicleaner.data.largeFileIconRes
+import com.example.alldoccompose.ui.common.shimmerBlockColor
 import com.example.alldoccompose.ui.theme.AppTheme
+import com.example.alldoccompose.ui.common.ShimmerBlock
+import com.example.alldoccompose.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
-import com.valentinilk.shimmer.rememberShimmer
 import com.valentinilk.shimmer.shimmer
 import java.io.File
 
@@ -53,7 +55,7 @@ internal fun AiLargeFileThumbnail(
                     .build(),
                 contentDescription = file.name,
                 contentScale = ContentScale.Crop,
-                modifier = modifier.background(AppTheme.extendedColors.mediaPlaceholder, shape),
+                modifier = modifier.background(MaterialTheme.colorScheme.secondaryContainer, shape),
                 error = painterResource(R.drawable.ic_files),
             )
         }
@@ -82,7 +84,7 @@ internal fun AiLargeFileThumbnail(
 
         else -> {
             Box(
-                modifier = modifier.background(AppTheme.extendedColors.softAccent, shape),
+                modifier = modifier.background(MaterialTheme.colorScheme.secondaryContainer, shape),
                 contentAlignment = Alignment.Center,
             ) {
                 Image(
@@ -96,17 +98,15 @@ internal fun AiLargeFileThumbnail(
 
 @Composable
 internal fun AiShimmerThumbnailRow() {
-    val shimmer = rememberShimmer(shimmerBounds = ShimmerBounds.View)
-    LazyRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier = Modifier.shimmer(shimmer),
-    ) {
+    // Window bounds keep one highlight travelling across every tile in the row.
+    val shimmer = rememberAppShimmer(ShimmerBounds.Window)
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(5) {
-            Box(
+            ShimmerBlock(
                 modifier = Modifier
                     .size(80.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(AppTheme.extendedColors.mediaPlaceholder),
+                    .shimmer(shimmer),
+                corner = 10.dp,
             )
         }
     }

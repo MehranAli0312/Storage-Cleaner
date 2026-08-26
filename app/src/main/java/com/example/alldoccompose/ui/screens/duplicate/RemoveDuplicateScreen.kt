@@ -1,19 +1,16 @@
 package com.example.alldoccompose.ui.screens.duplicate
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import com.example.alldoccompose.ui.common.OnResumeEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -31,6 +28,7 @@ import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.home.components.HomeFeatures
 import com.example.alldoccompose.ui.screens.home.data.duplicateDocumentCardState
 import com.example.alldoccompose.ui.screens.home.data.duplicateGroupCardState
+import com.example.alldoccompose.ui.screens.home.models.HomeFeatureCardState
 import com.example.alldoccompose.ui.screens.home.models.HomeFeatureEmptyType
 import com.example.alldoccompose.ui.vm.DuplicateAudioViewModel
 import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
@@ -39,6 +37,14 @@ import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
 import com.example.alldoccompose.util.states.DuplicateDocumentUiState
 import com.example.alldoccompose.util.states.DuplicateMediaUiState
 import org.koin.androidx.compose.koinViewModel
+
+/** One duplicate category tile: its label, its card state, and where tapping it goes. */
+private data class DuplicateFeature(
+    val key: String,
+    val title: String,
+    val cardState: HomeFeatureCardState,
+    val route: String,
+)
 
 @Composable
 fun RemoveDuplicateScreen(
@@ -58,7 +64,9 @@ fun RemoveDuplicateScreen(
     val duplicateAudioUiState by duplicateAudioViewModel.uiState.collectAsStateWithLifecycle()
     val duplicateFileUiState by duplicateFileViewModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(hasAllFilesAccess) {
+    // Re-checked on every resume: each call is a no-op unless the media library changed since the
+    // last scan, so returning from the gallery with new photos refreshes the counts.
+    OnResumeEffect {
         if (hasAllFilesAccess) {
             duplicatePhotoViewModel.loadGroups(context)
             duplicateVideoViewModel.loadGroups(context)
@@ -67,14 +75,47 @@ fun RemoveDuplicateScreen(
         }
     }
 
-    val duplicatePhotoGroups =
-        (duplicatePhotoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val duplicateVideoGroups =
-        (duplicateVideoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val duplicateAudioGroups =
-        (duplicateAudioUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val duplicateFileGroups =
-        (duplicateFileUiState as? DuplicateDocumentUiState.Content)?.groups.orEmpty()
+    val features = listOf(
+        DuplicateFeature(
+            key = "duplicate_photos",
+            title = stringResource(R.string.dup_photos),
+            cardState = duplicateGroupCardState(
+                uiState = duplicatePhotoUiState,
+                groups = (duplicatePhotoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty(),
+                emptyType = HomeFeatureEmptyType.Photo,
+            ),
+            route = NavRoute.DuplicatePhotoScreenRoute.route,
+        ),
+        DuplicateFeature(
+            key = "duplicate_videos",
+            title = stringResource(R.string.dup_videos),
+            cardState = duplicateGroupCardState(
+                uiState = duplicateVideoUiState,
+                groups = (duplicateVideoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty(),
+                emptyType = HomeFeatureEmptyType.Video,
+            ),
+            route = NavRoute.DuplicateVideoScreenRoute.route,
+        ),
+        DuplicateFeature(
+            key = "duplicate_audios",
+            title = stringResource(R.string.dup_audios),
+            cardState = duplicateGroupCardState(
+                uiState = duplicateAudioUiState,
+                groups = (duplicateAudioUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty(),
+                emptyType = HomeFeatureEmptyType.Audio,
+            ),
+            route = NavRoute.DuplicateAudioScreenRoute.route,
+        ),
+        DuplicateFeature(
+            key = "duplicate_files",
+            title = stringResource(R.string.dup_files),
+            cardState = duplicateDocumentCardState(
+                uiState = duplicateFileUiState,
+                groups = (duplicateFileUiState as? DuplicateDocumentUiState.Content)?.groups.orEmpty(),
+            ),
+            route = NavRoute.DuplicateFileScreenRoute.route,
+        ),
+    )
 
     Column(modifier = Modifier.fillMaxSize()) {
         AppBar(
@@ -82,89 +123,36 @@ fun RemoveDuplicateScreen(
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
-                    contentDescription = null,
+                    contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier
-                        .bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },
             menuItems = null,
         )
 
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+            horizontalArrangement = Arrangement.spacedBy(15.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-
-            Row(modifier = Modifier.fillMaxWidth()) {
+            items(
+                items = features,
+                key = { it.key },
+                contentType = { "duplicate_feature" },
+            ) { feature ->
                 HomeFeatures(
-                    modifier = Modifier.weight(1f),
-                    title = stringResource(R.string.dup_photos),
-                    cardState = duplicateGroupCardState(
-                        uiState = duplicatePhotoUiState,
-                        groups = duplicatePhotoGroups,
-                        emptyType = HomeFeatureEmptyType.Photo,
-                    ),
+                    title = feature.title,
+                    cardState = feature.cardState,
                     onClick = {
                         permissionManager.runWithAllFilesAccess {
-                            navController.navigate(NavRoute.DuplicatePhotoScreenRoute.route)
-                        }
-                    },
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                HomeFeatures(
-                    modifier = Modifier.weight(1f),
-                    title = stringResource(R.string.dup_videos),
-                    cardState = duplicateGroupCardState(
-                        uiState = duplicateVideoUiState,
-                        groups = duplicateVideoGroups,
-                        emptyType = HomeFeatureEmptyType.Video,
-                    ),
-                    onClick = {
-                        permissionManager.runWithAllFilesAccess {
-                            navController.navigate(NavRoute.DuplicateVideoScreenRoute.route)
+                            navController.navigate(feature.route)
                         }
                     },
                 )
             }
-
-            Spacer(modifier = Modifier.size(10.dp))
-
-            Row(modifier = Modifier.fillMaxWidth()) {
-                HomeFeatures(
-                    modifier = Modifier.weight(1f),
-                    title = stringResource(R.string.dup_audios),
-                    cardState = duplicateGroupCardState(
-                        uiState = duplicateAudioUiState,
-                        groups = duplicateAudioGroups,
-                        emptyType = HomeFeatureEmptyType.Audio,
-                        fallbackIconRes = R.drawable.audio_place,
-                    ),
-                    onClick = {
-                        permissionManager.runWithAllFilesAccess {
-                            navController.navigate(NavRoute.DuplicateAudioScreenRoute.route)
-                        }
-                    },
-                )
-                Spacer(modifier = Modifier.width(10.dp))
-                HomeFeatures(
-                    modifier = Modifier.weight(1f),
-                    title = stringResource(R.string.dup_files),
-                    cardState = duplicateDocumentCardState(
-                        uiState = duplicateFileUiState,
-                        groups = duplicateFileGroups,
-                        iconRes = R.drawable.ic_files_sample,
-                    ),
-                    onClick = {
-                        permissionManager.runWithAllFilesAccess {
-                            navController.navigate(NavRoute.DuplicateFileScreenRoute.route)
-                        }
-                    },
-                )
-            }
-
         }
     }
 }

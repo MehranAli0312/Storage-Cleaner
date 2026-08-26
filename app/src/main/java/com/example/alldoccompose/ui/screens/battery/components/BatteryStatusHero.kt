@@ -105,7 +105,6 @@ internal fun BatteryStatusHeroFull(
             Text(
                 text = stringResource(R.string.battery_level),
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
                     letterSpacing = 0.4.sp,
                 ),
             )

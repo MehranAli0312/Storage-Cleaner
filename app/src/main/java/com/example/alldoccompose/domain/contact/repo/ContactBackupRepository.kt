@@ -11,4 +11,7 @@ interface ContactBackupRepository {
     suspend fun getBackupDetail(backupId: String): ContactBackupDetail?
     suspend fun createBackup(): ContactBackupSummary
     suspend fun restoreBackup(backupId: String): ContactBackupRestoreResult
+
+    /** Returns false when the backup no longer exists. */
+    suspend fun deleteBackup(backupId: String): Boolean
 }

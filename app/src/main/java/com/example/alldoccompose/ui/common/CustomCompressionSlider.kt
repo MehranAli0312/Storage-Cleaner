@@ -4,15 +4,16 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -20,16 +21,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.ui.theme.AppSecondaryColor
+import com.example.alldoccompose.ui.theme.AppTheme
 import kotlin.math.abs
 
 @Composable
@@ -42,14 +48,12 @@ fun CustomCompressionSlider(
 
     val snapValues = listOf(10, 50, 90)
 
-    Column(
-        modifier = modifier.padding(horizontal = 10.dp)
-    ) {
+    Column(modifier = modifier) {
 
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(40.dp)
+                .height(20.dp)
         ) {
 
             val widthPx = constraints.maxWidth.toFloat()
@@ -74,7 +78,10 @@ fun CustomCompressionSlider(
             }
 
             val thumbX = valueToX(value)
-            val tickInactive = MaterialTheme.colorScheme.onSurfaceVariant
+            val trackInactive = AppMainColor.copy(alpha = 0.3f)
+            val trackActive = Brush.horizontalGradient(
+                colors = listOf(AppMainColor, AppSecondaryColor),
+            )
 
             Canvas(
                 modifier = Modifier
@@ -106,115 +113,124 @@ fun CustomCompressionSlider(
 
                 // inactive track
                 drawLine(
-                    color = AppSecondaryColor,
+                    color = trackInactive,
                     start = Offset(thumbRadius, centerY),
                     end = Offset(size.width - thumbRadius, centerY),
-                    strokeWidth = 8.dp.toPx(),
+                    strokeWidth = 5.dp.toPx(),
                     cap = StrokeCap.Round
                 )
 
                 // active track
                 drawLine(
-                    color = AppMainColor,
+                    brush = trackActive,
                     start = Offset(thumbRadius, centerY),
                     end = Offset(activeEnd, centerY),
-                    strokeWidth = 8.dp.toPx(),
+                    strokeWidth = 5.dp.toPx(),
                     cap = StrokeCap.Round
                 )
 
                 // tick marks
                 snapValues.forEach {
-                    drawCircle(
-                        color = if (it <= value) {
-                            Color.White
-                        } else {
-                            tickInactive
-                        },
-                        radius = 4.dp.toPx(),
-                        center = Offset(valueToX(it), centerY)
-                    )
+                    if (it < value) {
+                        drawCircle(
+                            color = Color.White,
+                            radius = 2.dp.toPx(),
+                            center = Offset(valueToX(it), centerY)
+                        )
+                    }
                 }
 
                 // thumb
                 drawCircle(
                     color = Color.White,
-                    radius = 6.dp.toPx(),
+                    radius = 10.dp.toPx(),
                     center = Offset(thumbX, centerY)
                 )
                 drawCircle(
                     color = AppMainColor,
-                    radius = 6.dp.toPx(),
+                    radius = 7.dp.toPx(),
                     center = Offset(thumbX, centerY),
                     style = Stroke(width = 6.dp.toPx())
                 )
             }
         }
 
-        Spacer(Modifier.height(10.dp))
+        Spacer(Modifier.height(20.dp))
 
-        CardBlock(modifier = Modifier) {
-            Row(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(8.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                CompressType(
-                    type = stringResource(R.string.low),
-                    compressPercent = "15",
-                    selected = value == snapValues[0],
-                )
-                CompressType(
-                    type = stringResource(R.string.medium),
-                    compressPercent = "50",
-                    selected = value == snapValues[1],
-                )
-                CompressType(
-                    type = stringResource(R.string.high),
-                    compressPercent = "80",
-                    selected = value == snapValues[2],
-                )
-            }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .padding(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            CompressType(
+                type = stringResource(R.string.low),
+                compressPercent = "15",
+                selected = value == snapValues[0],
+            )
+            CompressType(
+                type = stringResource(R.string.medium),
+                compressPercent = "50",
+                selected = value == snapValues[1],
+            )
+            CompressType(
+                type = stringResource(R.string.high),
+                compressPercent = "80",
+                selected = value == snapValues[2],
+            )
         }
     }
 }
 
 @Composable
-fun CompressType(
+private fun RowScope.CompressType(
     type: String,
     compressPercent: String,
     selected: Boolean,
 ) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Box(
-            modifier = Modifier
-                .padding(5.dp)
-                .clip(MaterialTheme.shapes.medium)
-                .background(
-                    if (selected) {
-                        MaterialTheme.colorScheme.primary
-                    } else {
-                        MaterialTheme.colorScheme.background
-                    },
-                )
-                .padding(horizontal = 7.dp, vertical = 2.dp),
-        ) {
-            Text(
-                text = type,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    color = if (selected) {
-                        MaterialTheme.colorScheme.onPrimary
-                    } else {
-                        MaterialTheme.colorScheme.onBackground
-                    },
-                ),
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .clip(RoundedCornerShape(5.dp))
+            .background(
+                if (selected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    AppTheme.extendedColors.mutedBackground
+                },
             )
-        }
+            .padding(horizontal = 10.dp, vertical = 5.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        Text(
+            text = type,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelMedium.copy(
+                color = if (selected) {
+                    MaterialTheme.colorScheme.onPrimary
+                } else {
+                    MaterialTheme.colorScheme.onBackground
+                },
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 12.sp,
+            ),
+        )
 
         Text(
             text = stringResource(R.string.compress_level, compressPercent),
+            textAlign = TextAlign.Center,
             style = MaterialTheme.typography.labelSmall.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (selected) {
+                    MaterialTheme.colorScheme.onPrimary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
+                fontWeight = FontWeight.Normal,
+                fontSize = 10.sp,
             ),
         )
     }

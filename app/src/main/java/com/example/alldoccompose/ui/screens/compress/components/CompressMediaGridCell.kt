@@ -1,12 +1,10 @@
 package com.example.alldoccompose.ui.screens.compress.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -19,12 +17,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.MediaFile
+import com.example.alldoccompose.ui.common.click
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.util.estimatedCompressionSavings
 import com.example.alldoccompose.util.formatStorageSize
@@ -35,45 +36,45 @@ internal fun CompressMediaGridCell(
     file: MediaFile,
     onClick: () -> Unit,
 ) {
-    val thumbShape = RoundedCornerShape(8.dp)
-    Column(modifier = Modifier.clickable(onClick = onClick)) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(96.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .click(onClick = onClick),
+    ) {
+        AsyncImage(
+            model = ImageRequest.Builder(LocalContext.current)
+                .data(File(file.path))
+                .crossfade(true)
+                .build(),
+            contentDescription = file.name,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(1f)
-                .clip(thumbShape)
-                .background(AppTheme.extendedColors.mediaPlaceholder),
+                .padding(10.dp)
+                .align(Alignment.BottomStart)
+                .clip(RoundedCornerShape(60.dp))
+                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
+                .padding(horizontal = 10.dp, vertical = 5.dp),
         ) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(File(file.path))
-                    .crossfade(true)
-                    .build(),
-                contentDescription = file.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
+            Text(
+                text = stringResource(
+                    R.string.save_size,
+                    file.sizeInBytes.estimatedCompressionSavings().formatStorageSize(),
+                ),
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = Color.White,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 10.sp,
+                ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
-
-            Box(
-                modifier = Modifier
-                    .padding(5.dp)
-                    .clip(MaterialTheme.shapes.medium)
-                    .align(Alignment.BottomStart)
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
-                    .padding(horizontal = 7.dp, vertical = 2.dp),
-            ) {
-                Text(
-                    text = stringResource(
-                        R.string.save_size,
-                        file.sizeInBytes.estimatedCompressionSavings().formatStorageSize(),
-                    ),
-                    style = MaterialTheme.typography.titleSmall.copy(
-                        color = Color.White,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
         }
     }
 }

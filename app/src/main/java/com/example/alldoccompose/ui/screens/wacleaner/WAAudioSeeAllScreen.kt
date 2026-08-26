@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecondaryTabRow
@@ -62,7 +63,8 @@ fun WAAudioSeeAllScreen(
 
     val receivedItems = state.audioTabItems(isSent = false)
     val sentItems = state.audioTabItems(isSent = true)
-    val isLoading = state is WhatsAppMediaLoadingState.Loading || state is WhatsAppMediaLoadingState.Idle
+    val isLoading =
+        state is WhatsAppMediaLoadingState.Loading || state is WhatsAppMediaLoadingState.Idle
 
     var selectedTab by remember { mutableIntStateOf(0) }
     val currentItems = if (selectedTab == 0) receivedItems else sentItems
@@ -130,7 +132,12 @@ fun WAAudioSeeAllScreen(
         SecondaryTabRow(
             selectedTabIndex = selectedTab,
             containerColor = MaterialTheme.colorScheme.background,
-            divider = {},
+            divider = {
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
+                    thickness = 0.5.dp,
+                )
+            },
             indicator = {
                 TabRowDefaults.SecondaryIndicator(
                     modifier = Modifier.tabIndicatorOffset(selectedTab, matchContentSize = true),
@@ -175,7 +182,9 @@ fun WAAudioSeeAllScreen(
                 items = currentItems,
                 selectedPaths = selectedPaths,
                 onToggle = { path ->
-                    if (path in selectedPaths) selectedPaths.remove(path) else selectedPaths.add(path)
+                    if (path in selectedPaths) selectedPaths.remove(path) else selectedPaths.add(
+                        path
+                    )
                 },
             )
         }

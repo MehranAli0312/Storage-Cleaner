@@ -84,7 +84,6 @@ fun VideoPlayerScreen(
                     modifier = Modifier.bounceClick { onBack() },
                 )
             },
-            mContainerColor = Color.Transparent,
             mTitleColor = Color.White
         )
 

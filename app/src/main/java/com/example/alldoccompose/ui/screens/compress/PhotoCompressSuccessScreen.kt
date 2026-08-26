@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,6 +58,7 @@ fun PhotoCompressSuccessScreen(
                 navigateToCompressDashboard()
                 vm.clearSelection()
             }
+
             else -> Unit
         }
     }
@@ -102,10 +104,10 @@ fun PhotoCompressSuccessScreen(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(320.dp)
+                        .height(302.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(
-                            AppTheme.extendedColors.mediaPlaceholder,
+                            MaterialTheme.colorScheme.secondaryContainer,
                             RoundedCornerShape(12.dp),
                         ),
                 )
@@ -113,5 +115,9 @@ fun PhotoCompressSuccessScreen(
         },
         onKeepBoth = { vm.saveCompressed(context, deleteOriginal = false) },
         onDeleteOriginal = { vm.saveCompressed(context, deleteOriginal = true) },
+        back = {
+            navigateToCompressDashboard()
+            vm.clearSelection()
+        }
     )
 }

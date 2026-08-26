@@ -23,28 +23,29 @@ internal fun ThemeModeSelector(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 14.dp),
+            .padding(13.dp),
+        verticalArrangement = Arrangement.spacedBy(15.dp),
     ) {
-        Text(
-            text = stringResource(R.string.settings_theme),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontWeight = FontWeight.Medium,
-                fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-        )
-        Text(
-            text = stringResource(R.string.settings_theme_desc),
-            style = MaterialTheme.typography.labelSmall.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
-                fontSize = 11.sp,
-            ),
-            modifier = Modifier.padding(top = 2.dp, bottom = 12.dp),
-        )
+        Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(
+                text = stringResource(R.string.settings_theme),
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                ),
+            )
+            Text(
+                text = stringResource(R.string.settings_theme_desc),
+                style = MaterialTheme.typography.bodySmall.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.sp,
+                ),
+            )
+        }
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
         ) {
             ThemeOptionChip(
                 label = stringResource(R.string.light_theme),

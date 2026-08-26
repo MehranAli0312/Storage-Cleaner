@@ -1,12 +1,13 @@
 package com.example.alldoccompose.ui.screens.settings.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
@@ -14,6 +15,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.theme.AppTheme
 
 @Composable
 internal fun ThemeOptionChip(
@@ -22,36 +24,34 @@ internal fun ThemeOptionChip(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(40.dp)
     val background = if (selected) {
         MaterialTheme.colorScheme.primary
     } else {
-        MaterialTheme.colorScheme.secondaryContainer
+        AppTheme.extendedColors.mutedBackground
     }
     val contentColor = if (selected) {
         MaterialTheme.colorScheme.onPrimary
     } else {
         MaterialTheme.colorScheme.onBackground
     }
-    val borderColor = if (selected) {
-        MaterialTheme.colorScheme.primary
-    } else {
-        MaterialTheme.colorScheme.outline.copy(alpha = 0.6f)
-    }
 
-    Text(
-        text = label,
-        textAlign = TextAlign.Center,
-        style = MaterialTheme.typography.bodyMedium.copy(
-            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-            fontSize = 14.sp,
-            color = contentColor,
-        ),
+    Box(
         modifier = modifier
+            .height(36.dp)
             .clip(shape)
             .background(background)
-            .border(width = 1.dp, color = borderColor, shape = shape)
-            .bounceClick(onClick = onClick)
-            .padding(vertical = 12.dp),
-    )
+            .bounceClick(onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(
+            text = label,
+            textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.labelMedium.copy(
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 13.sp,
+                color = contentColor,
+            ),
+        )
+    }
 }

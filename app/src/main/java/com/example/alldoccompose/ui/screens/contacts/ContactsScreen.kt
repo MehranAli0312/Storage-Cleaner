@@ -108,10 +108,12 @@ fun ContactsScreen(
             text = stringResource(R.string.contacts),
             navItem = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_back),
-                    contentDescription = stringResource(R.string.back),
-                    tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navigateBackToHome() },
+                    painter = painterResource(R.drawable.ic_menu_drawer),
+                    contentDescription = stringResource(R.string.item_settings),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.bounceClick {
+                        navController.navigate(NavRoute.SettingScreenRoute.route)
+                    },
                 )
             },
             menuItems = {},

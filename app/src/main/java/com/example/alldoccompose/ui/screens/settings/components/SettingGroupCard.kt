@@ -15,7 +15,7 @@ internal fun SettingGroupCard(content: @Composable () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(13.dp))
             .background(MaterialTheme.colorScheme.secondaryContainer),
     ) {
         content()

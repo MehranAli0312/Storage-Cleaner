@@ -34,14 +34,8 @@ internal fun LanguageItemCard(
         modifier = Modifier
             .fillMaxWidth()
             .bounceClick(onClick = onClick),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = if (isSelected) {
-                AppMainColor.copy(alpha = 0.1f)
-            } else {
-                MaterialTheme.colorScheme.secondaryContainer
-            },
-        ),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.secondaryContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Row(
@@ -71,10 +65,8 @@ internal fun LanguageItemCard(
             )
 
             AppRadioButton(
-                selected = isSelected,
-                onClick = onClick,
-                selectedColor = AppMainColor,
-                unselectedColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                checked = isSelected,
+                onCheckedChange = onClick,
             )
         }
     }

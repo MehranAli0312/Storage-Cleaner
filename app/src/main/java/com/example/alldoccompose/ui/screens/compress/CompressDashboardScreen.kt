@@ -1,24 +1,23 @@
-﻿package com.example.alldoccompose.ui.screens.compress
+package com.example.alldoccompose.ui.screens.compress
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AppBar
-import com.example.alldoccompose.ui.common.CardBlock
-import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.common.click
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.compress.components.CompressDashboardContent
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
@@ -30,25 +29,29 @@ fun CompressDashboardScreen(
     photoVm: PhotoCompressViewModel,
     videoVm: VideoCompressViewModel,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
-    ) {
+    Column(modifier = Modifier.fillMaxSize()) {
         AppBar(
             text = stringResource(R.string.compressor),
-            navItem = { },
+            navItem = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_menu_drawer),
+                    contentDescription = stringResource(R.string.item_settings),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.bounceClick {
+                        navController.navigate(NavRoute.SettingScreenRoute.route)
+                    },
+                )
+            },
             menuItems = {},
         )
 
-        CardBlock(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .wrapContentSize()
-                .padding(horizontal = 10.dp)
-                .click {
-                    navController.navigate(NavRoute.VideosCompressScreenRoute.route)
-                },
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             CompressDashboardContent(
                 contentModel = ContentModel(
@@ -60,16 +63,7 @@ fun CompressDashboardScreen(
                     navController.navigate(NavRoute.VideosCompressScreenRoute.route)
                 },
             )
-        }
-        CardBlock(
-            modifier = Modifier
-                .fillMaxWidth()
-                .wrapContentSize()
-                .padding(10.dp)
-                .click {
-                    navController.navigate(NavRoute.PhotoCompressScreenRoute.route)
-                },
-        ) {
+
             CompressDashboardContent(
                 contentModel = ContentModel(
                     title = stringResource(R.string.photo_compressor),
@@ -83,4 +77,3 @@ fun CompressDashboardScreen(
         }
     }
 }
-

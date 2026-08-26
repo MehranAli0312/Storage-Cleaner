@@ -1,5 +1,6 @@
 package com.example.alldoccompose.upgrade
 
+import com.example.alldoccompose.R
 import android.app.Activity
 import android.content.Context
 import com.android.billingclient.api.AcknowledgePurchaseParams
@@ -94,7 +95,7 @@ class PurchaseHelper(private val context: Context) {
             override fun onBillingServiceDisconnected() {
                 _statusText.value = "Billing Client Connection Lost"
             }
-        }) ?: context.showToast("Billing issues")
+        }) ?: context.showToast(context.getString(R.string.error_billing_issue))
     }
 
     private fun queryAllProducts() {
@@ -219,16 +220,16 @@ class PurchaseHelper(private val context: Context) {
         preferFreeTrial: Boolean = true,
     ) {
         val itemSku = skuList.getOrNull(proType.getIndex()) ?: run {
-            context.showToast("SKU not valid")
+            context.showToast(context.getString(R.string.error_sku_not_valid))
             return
         }
         val product = productDetailsList.firstOrNull { it.productId == itemSku } ?: run {
-            context.showToast("SKU not valid")
+            context.showToast(context.getString(R.string.error_sku_not_valid))
             return
         }
 
         if (MyApp.purchasedProducts.any { it.products.contains(itemSku) }) {
-            context.showToast("Already Purchased!")
+            context.showToast(context.getString(R.string.error_already_purchased))
             return
         }
 
@@ -264,7 +265,7 @@ class PurchaseHelper(private val context: Context) {
 
         val billingResult = billingClient?.launchBillingFlow(activity, billingFlowParams)
         if (billingResult?.responseCode != BillingClient.BillingResponseCode.OK) {
-            activity.showToast("Billing Launch Failed")
+            activity.showToast(activity.getString(R.string.error_billing_launch_failed))
         }
     }
 

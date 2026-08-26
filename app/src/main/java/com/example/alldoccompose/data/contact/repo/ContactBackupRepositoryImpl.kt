@@ -31,6 +31,10 @@ class ContactBackupRepositoryImpl(
         return backupFileStore.writeBackup(contacts)
     }
 
+    override suspend fun deleteBackup(backupId: String): Boolean {
+        return backupFileStore.deleteBackup(backupId)
+    }
+
     override suspend fun restoreBackup(backupId: String): ContactBackupRestoreResult {
         val detail = backupFileStore.readDetail(backupId)
             ?: return ContactBackupRestoreResult(restoredCount = 0, failedCount = 0)

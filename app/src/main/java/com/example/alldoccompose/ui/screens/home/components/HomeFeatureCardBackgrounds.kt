@@ -28,12 +28,8 @@ import com.example.alldoccompose.ui.screens.home.models.HomeFeatureEmptyType
 import java.io.File
 
 
-internal fun getPlaceHolder(type: HomeFeatureEmptyType): Int = when (type) {
-    HomeFeatureEmptyType.Photo -> R.drawable.place_image
-    HomeFeatureEmptyType.Video -> R.drawable.place_video
-    HomeFeatureEmptyType.Audio -> R.drawable.place_video
-    HomeFeatureEmptyType.File -> R.drawable.place_video
-}
+/** Placeholder art for a media kind, used for both the loading and empty states. */
+internal fun getPlaceHolder(type: HomeFeatureEmptyType): Int = type.placeholderRes
 
 @Composable
 internal fun HomeFeatureLoadingBackground(type: HomeFeatureEmptyType) {

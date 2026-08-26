@@ -46,7 +46,7 @@ import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
-import com.example.alldoccompose.ui.models.allLanguages
+import com.example.alldoccompose.ui.models.allLanguageItems
 import com.example.alldoccompose.ui.models.resolveDefaultLanguageCode
 import com.example.alldoccompose.ui.screens.splash.goToHome
 import com.example.alldoccompose.ui.screens.language.components.LanguageItemCard
@@ -102,7 +102,7 @@ fun LocalizeScreen(
             selectedLanguage
         }
 
-        val index = allLanguages.indexOfFirst { it.code.equals(resolvedCode, ignoreCase = true) }
+        val index = allLanguageItems.indexOfFirst { it.code.equals(resolvedCode, ignoreCase = true) }
         if (index >= 0) {
             listState.scrollToItem(index)
         }
@@ -149,7 +149,7 @@ fun LocalizeScreen(
                             }
                             .clip(RoundedCornerShape(50))
                             .background(brush = BrandGradient.brush, shape = RoundedCornerShape(50))
-                            .padding(horizontal = 12.dp, vertical = 9.dp),
+                            .padding(horizontal = 12.dp, vertical = 7.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.Center,
                     ) {
@@ -187,7 +187,7 @@ fun LocalizeScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 items(
-                    items = allLanguages,
+                    items = allLanguageItems,
                     key = { language -> language.code },
                 ) { language ->
                     val isSelected = language.code.equals(selectedLanguage, ignoreCase = true)

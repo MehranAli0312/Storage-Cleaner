@@ -56,10 +56,14 @@ open class ContactSelectionViewModel(
 
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
-            _uiState.value = ContactListUiState.Content(contacts = emptyList(), isScanning = true)
+            // Keep whatever is already on screen while rescanning so the list does not blink empty.
+            _uiState.value = ContactListUiState.Content(
+                contacts = content?.contacts.orEmpty(),
+                isScanning = true,
+            )
             _selectedContactIds.value = emptySet()
 
-            getContactFeatureUseCase.observe(featureFilter)
+            getContactFeatureUseCase.observe(featureFilter, forceRefresh = force)
                 .catch { error ->
                     if (error is CancellationException) throw error
                     _uiState.value = ContactListUiState.Error(

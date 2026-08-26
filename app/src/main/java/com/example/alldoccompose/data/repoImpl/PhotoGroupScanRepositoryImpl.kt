@@ -1,6 +1,7 @@
 package com.example.alldoccompose.data.repoImpl
 
 import android.content.Context
+import com.example.alldoccompose.data.local.MediaLibraryVersionTracker
 import com.example.alldoccompose.domain.models.DuplicateGroup
 import com.example.alldoccompose.domain.models.PhotoGroupScanKind
 import com.example.alldoccompose.domain.repo.PhotoGroupScanRepository
@@ -23,6 +24,7 @@ import kotlinx.coroutines.withContext
 
 class PhotoGroupScanRepositoryImpl(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
+    private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
 ) : PhotoGroupScanRepository {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -32,6 +34,12 @@ class PhotoGroupScanRepositoryImpl(
         val selectedPaths = MutableStateFlow<Set<String>>(emptySet())
         val keepBestShots = MutableStateFlow(false)
         var job: Job? = null
+
+        /** Media library version the cached result was produced from. */
+        var scannedVersion: Long? = null
+
+        /** Version the in-flight scan is running against. */
+        var scanningVersion: Long? = null
     }
 
     private val sessions = PhotoGroupScanKind.entries.associateWith { ScanSession() }
@@ -53,24 +61,32 @@ class PhotoGroupScanRepositoryImpl(
             return
         }
 
-        if (!force && session.state.value is DuplicateMediaUiState.Content) return
-        if (!force && session.job?.isActive == true) return
+        // Version is captured up front, so a change landing mid-scan leaves the result stale and
+        // the next visit rescans rather than trusting a snapshot that missed it.
+        val currentVersion = mediaLibraryVersionTracker.version
+        val isStale = session.scannedVersion != currentVersion
+        val isScanUpToDate = session.job?.isActive == true && session.scanningVersion == currentVersion
 
-        if (force) {
-            session.job?.cancel()
+        if (!force) {
+            // A cached result or an in-flight scan for this exact library version is enough.
+            if (!isStale && session.state.value is DuplicateMediaUiState.Content) return
+            if (isScanUpToDate) return
         }
+
+        session.job?.cancel()
+        session.scanningVersion = currentVersion
 
         session.job = scope.launch {
             val showLoading = session.state.value !is DuplicateMediaUiState.Content || force
             if (showLoading) {
                 session.state.value = DuplicateMediaUiState.Loading
             }
-            if (force) {
-                session.selectedPaths.value = emptySet()
-            }
+            // Paths from the previous scan may no longer exist, so start the selection over.
+            session.selectedPaths.value = emptySet()
 
             runCatching { loadGroups(kind) }
                 .onSuccess { groups ->
+                    session.scannedVersion = currentVersion
                     session.state.value = DuplicateMediaUiState.Content(groups)
                     if (session.keepBestShots.value) {
                         selectDuplicatesKeepingBest(session, groups)

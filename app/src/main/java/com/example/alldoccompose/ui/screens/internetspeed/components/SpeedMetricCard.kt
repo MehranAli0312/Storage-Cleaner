@@ -32,17 +32,23 @@ internal fun SpeedMetricCard(
 ) {
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = AppTheme.extendedColors.softAccent),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .padding(12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Image(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+            )
+            Column(modifier = Modifier
+                .weight(1f)
+                .padding(start = 4.dp)) {
                 Text(
                     text = label,
                     style = MaterialTheme.typography.bodySmall.copy(
@@ -63,10 +69,6 @@ internal fun SpeedMetricCard(
                     ),
                 )
             }
-            Image(
-                painter = painterResource(iconRes),
-                contentDescription = null,
-            )
         }
     }
 }

@@ -32,7 +32,7 @@ internal fun largeFileIconRes(extension: String, mimeType: String?): Int = when 
     extension == "txt" -> R.drawable.ic_text
     extension in listOf("zip", "rar", "7z", "gz", "tar", "bz2") -> R.drawable.ic_text
     extension == "apk" -> R.drawable.ic_apk_cache
-    extension in listOf("mp3", "m4a", "aac", "wav", "ogg", "flac", "opus", "wma") -> R.drawable.audio_place
-    mimeType?.startsWith("audio/") == true -> R.drawable.audio_place
+    extension in listOf("mp3", "m4a", "aac", "wav", "ogg", "flac", "opus", "wma") -> R.drawable.ic_audio
+    mimeType?.startsWith("audio/") == true -> R.drawable.ic_audio
     else -> R.drawable.ic_text
 }

@@ -103,7 +103,12 @@ fun AllVideosScreen(
 
         when (val state = uiState) {
             is DuplicateMediaUiState.Idle,
-            is DuplicateMediaUiState.Loading -> DuplicateLoadingState(Modifier.weight(1f))
+            is DuplicateMediaUiState.Loading -> DuplicateLoadingState(
+                modifier = Modifier.weight(1f),
+                showKeepBestShots = false,
+                groupCount = 6,
+                filesPerGroup = 1,
+            )
 
             is DuplicateMediaUiState.PermissionRequired -> DuplicateMessageState(
                 modifier = Modifier.weight(1f),

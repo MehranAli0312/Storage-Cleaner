@@ -3,6 +3,7 @@ package com.example.alldoccompose.ui.vm
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.alldoccompose.data.local.MediaLibraryVersionTracker
 import com.example.alldoccompose.domain.models.DuplicateDocumentGroup
 import com.example.alldoccompose.domain.usecase.AllDocumentsUseCase
 import com.example.alldoccompose.permission.StoragePermissionCompat
@@ -19,6 +20,7 @@ import kotlinx.coroutines.launch
 
 class DuplicateFileViewModel(
     private val getAllDocumentsUseCase: AllDocumentsUseCase,
+    private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
 ) : ViewModel() {
 
     private val _uiState =
@@ -33,13 +35,19 @@ class DuplicateFileViewModel(
 
     private var scanJob: Job? = null
 
-    fun loadDuplicates(context: Context, force: Boolean = false) {
-        if (!force && _uiState.value is DuplicateDocumentUiState.Content) return
+    /** Media library version the cached result was produced from. */
+    private var scannedVersion: Long? = null
 
+    fun loadDuplicates(context: Context, force: Boolean = false) {
         if (!isStoragePermissionGranted(context)) {
             _uiState.value = DuplicateDocumentUiState.PermissionRequired
             return
         }
+
+        // Cached results are only good until files are added or removed.
+        val currentVersion = mediaLibraryVersionTracker.version
+        val isStale = scannedVersion != currentVersion
+        if (!force && !isStale && _uiState.value is DuplicateDocumentUiState.Content) return
 
         scanJob?.cancel()
         scanJob = viewModelScope.launch {
@@ -48,6 +56,7 @@ class DuplicateFileViewModel(
 
             runCatching { getAllDocumentsUseCase.getDuplicateDocuments(context) }
                 .onSuccess { groups ->
+                    scannedVersion = currentVersion
                     _uiState.value = DuplicateDocumentUiState.Content(groups)
                     if (_keepBestShots.value) selectDuplicatesKeepingBest(groups)
                 }

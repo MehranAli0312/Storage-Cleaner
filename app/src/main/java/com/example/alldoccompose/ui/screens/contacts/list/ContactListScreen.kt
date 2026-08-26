@@ -34,6 +34,7 @@ import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.screens.contacts.components.ContactFeatureMessageState
+import com.example.alldoccompose.ui.screens.contacts.components.ContactListShimmer
 import com.example.alldoccompose.ui.screens.contacts.components.ContactPermissionLoadEffect
 import com.example.alldoccompose.ui.screens.contacts.components.ContactScanningProgressBar
 import com.example.alldoccompose.ui.screens.contacts.list.components.ContactFlatListContent
@@ -121,7 +122,13 @@ fun ContactListScreen(
             )
 
             is ContactListUiState.Content -> {
-                if (state.isEmpty) {
+                if (state.contacts.isEmpty() && state.isScanning) {
+                    ContactListShimmer(
+                        modifier = Modifier.weight(1f),
+                        groupCount = 1,
+                        rowsPerGroup = 8,
+                    )
+                } else if (state.isEmpty) {
                     MediaEmptyHint(
                         modifier = Modifier.weight(1f),
                         message = stringResource(emptyMessageRes),

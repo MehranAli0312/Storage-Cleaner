@@ -120,7 +120,7 @@ internal fun AllVideoThumbnail(
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(RoundedCornerShape(10.dp))
-                .background(AppTheme.extendedColors.mediaPlaceholder),
+                .background(MaterialTheme.colorScheme.secondaryContainer),
         ) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,10 +37,11 @@ import androidx.core.graphics.drawable.toBitmap
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.AppInfo
 import com.example.alldoccompose.ui.common.AppCheckbox
-import com.example.alldoccompose.ui.theme.AppTheme
+import com.example.alldoccompose.ui.common.shimmerBlockColor
 import com.example.alldoccompose.util.formatStorageSize
+import com.example.alldoccompose.ui.common.ShimmerBlock
+import com.example.alldoccompose.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
-import com.valentinilk.shimmer.rememberShimmer
 import com.valentinilk.shimmer.shimmer
 
 @Composable
@@ -88,7 +90,7 @@ internal fun AiApkListItem(
             modifier = Modifier
                 .size(52.dp)
                 .clip(RoundedCornerShape(10.dp))
-                .background(AppTheme.extendedColors.softAccent),
+                .background(MaterialTheme.colorScheme.secondaryContainer),
             contentAlignment = Alignment.Center,
         ) {
             if (imageBitmap != null) {
@@ -147,11 +149,10 @@ internal fun AiApkListItem(
 
 @Composable
 internal fun AiApkListShimmer(modifier: Modifier = Modifier) {
-    val shimmer = rememberShimmer(shimmerBounds = ShimmerBounds.View)
+    // Window bounds keep one highlight travelling across every placeholder in the list.
+    val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyColumn(
-        modifier = modifier
-            .fillMaxWidth()
-            .shimmer(shimmer),
+        modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(0.dp),
     ) {
@@ -162,28 +163,30 @@ internal fun AiApkListShimmer(modifier: Modifier = Modifier) {
                     .padding(horizontal = 6.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(
+                ShimmerBlock(
                     modifier = Modifier
                         .size(52.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(AppTheme.extendedColors.mediaPlaceholder),
+                        .shimmer(shimmer),
+                    corner = 10.dp,
                 )
                 Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Box(
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .shimmer(shimmer),
+                ) {
+                    ShimmerBlock(
                         modifier = Modifier
                             .fillMaxWidth(0.55f)
-                            .size(14.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(AppTheme.extendedColors.mediaPlaceholder),
+                            .height(14.dp),
+                        corner = 4.dp,
                     )
                     Spacer(Modifier.size(6.dp))
-                    Box(
+                    ShimmerBlock(
                         modifier = Modifier
                             .fillMaxWidth(0.35f)
-                            .size(11.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(AppTheme.extendedColors.mediaPlaceholder),
+                            .height(11.dp),
+                        corner = 4.dp,
                     )
                 }
             }

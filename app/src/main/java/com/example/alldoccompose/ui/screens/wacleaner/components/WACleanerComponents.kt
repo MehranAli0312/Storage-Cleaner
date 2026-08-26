@@ -1,12 +1,7 @@
 package com.example.alldoccompose.ui.screens.wacleaner.components
 
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -14,7 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,14 +24,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.WhatsAppMediaEntity
-import com.example.alldoccompose.ui.theme.AppTheme
+import com.example.alldoccompose.util.WhatsAppMediaType
 import com.example.alldoccompose.util.formatStorageSize
 
 @Composable
@@ -45,20 +40,18 @@ internal fun StorageIndicatorCard(
     waPercent: Float,
     waUsedBytes: Long,
     totalDeviceBytes: Long,
-    freeDeviceBytes: Long,
 ) {
     val hasData = waUsedBytes > 0L
-    val targetFraction = if (hasData) (waPercent / 100f).coerceIn(0.02f, 1f) else 0f
 
-    val animatedFraction by animateFloatAsState(
-        targetValue = targetFraction,
-        animationSpec = tween(durationMillis = 1400, easing = FastOutSlowInEasing),
-        label = "WaProgress",
-    )
     val animatedPercent by animateFloatAsState(
         targetValue = waPercent,
         animationSpec = tween(durationMillis = 1400, easing = FastOutSlowInEasing),
         label = "WaPercent",
+    )
+    val animatedFraction by animateFloatAsState(
+        targetValue = if (hasData) (waPercent / 100f).coerceIn(0.02f, 1f) else 0f,
+        animationSpec = tween(durationMillis = 1400, easing = FastOutSlowInEasing),
+        label = "WaProgress",
     )
 
     val percentLabel = when {
@@ -67,73 +60,43 @@ internal fun StorageIndicatorCard(
         else -> stringResource(R.string.percent_label, animatedPercent.toInt())
     }
 
-    val primary = MaterialTheme.colorScheme.primary
-    val secondary = MaterialTheme.colorScheme.tertiary
-    val trackColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-    val onAccent = AppTheme.extendedColors.onSoftAccent
-    val onAccentMuted = AppTheme.extendedColors.onSoftAccentMuted
-
-    val infinite = rememberInfiniteTransition(label = "WaStorageLux")
-    val shimmerPhase by infinite.animateFloat(
-        initialValue = -0.35f,
-        targetValue = 1.35f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(2200, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "shimmer",
-    )
-    val glowPulse by infinite.animateFloat(
-        initialValue = 0.4f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1400, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "glow",
-    )
-    val ripplePhase by infinite.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(1800, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "ripple",
-    )
+    val onAccentMuted = Color.White.copy(alpha = 0.85f)
 
     Card(
         modifier = modifier,
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = AppTheme.extendedColors.softAccent),
+        shape = RoundedCornerShape(12.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 18.dp, vertical = 18.dp),
+                .padding(10.dp),
+            verticalArrangement = Arrangement.spacedBy(30.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Column(modifier = Modifier.weight(1f)) {
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
                     Text(
                         text = stringResource(R.string.wa_memory_used),
-                        style = MaterialTheme.typography.labelMedium.copy(
+                        style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Medium,
                             color = onAccentMuted,
-                            letterSpacing = 0.3.sp,
+                            fontSize = 11.sp,
                         ),
                     )
-                    Spacer(Modifier.height(4.dp))
                     Text(
                         text = waUsedBytes.formatStorageSize(),
-                        style = MaterialTheme.typography.headlineSmall.copy(
+                        style = MaterialTheme.typography.titleMedium.copy(
                             fontWeight = FontWeight.Bold,
-                            color = onAccent,
-                            fontSize = 26.sp,
+                            color = Color.White,
+                            fontSize = 18.sp,
                         ),
                     )
                     Text(
@@ -141,132 +104,118 @@ internal fun StorageIndicatorCard(
                             R.string.wa_storage_of_device,
                             totalDeviceBytes.formatStorageSize(),
                         ),
-                        style = MaterialTheme.typography.bodySmall.copy(
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            fontWeight = FontWeight.Medium,
                             color = onAccentMuted,
+                            fontSize = 11.sp,
                         ),
                     )
                 }
 
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(
-                                    primary.copy(alpha = 0.18f),
-                                    secondary.copy(alpha = 0.28f),
-                                )
-                            )
-                        )
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                        .clip(RoundedCornerShape(60.dp))
+                        .background(Color.White.copy(alpha = 0.14f))
+                        .padding(horizontal = 20.dp, vertical = 10.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
                         text = percentLabel,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                            color = primary,
-                            fontSize = if (waPercent < 1f && hasData) 15.sp else 18.sp,
+                        style = MaterialTheme.typography.titleSmall.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            color = Color.White,
                         ),
                     )
                 }
             }
 
-            Spacer(Modifier.height(18.dp))
-
-            LuxuryLinearProgress(
-                progress = animatedFraction,
-                showEffects = hasData && animatedFraction > 0f,
-                primary = primary,
-                secondary = secondary,
-                trackColor = trackColor,
-                shimmerPhase = shimmerPhase,
-                glowPulse = glowPulse,
-                ripplePhase = ripplePhase,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(28.dp),
-            )
-
-            Spacer(Modifier.height(16.dp))
-
-            Row(
+            WaStorageProgressBar(
+                fraction = animatedFraction,
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                StorageStatChip(
-                    color = primary,
-                    label = stringResource(R.string.used_label),
-                    value = waUsedBytes.formatStorageSize(),
-                    muted = onAccentMuted,
-                    strong = onAccent,
-                )
-                StorageStatChip(
-                    color = secondary,
-                    label = stringResource(R.string.device_free),
-                    value = freeDeviceBytes.formatStorageSize(),
-                    muted = onAccentMuted,
-                    strong = onAccent,
-                    alignEnd = true,
-                )
-            }
+            )
         }
+    }
+}
+
+/** Flat track with a white fill showing how much of the device WhatsApp takes up. */
+@Composable
+private fun WaStorageProgressBar(
+    fraction: Float,
+    modifier: Modifier = Modifier,
+) {
+    val shape = RoundedCornerShape(60.dp)
+    Box(
+        modifier = modifier
+            .height(6.dp)
+            .clip(shape)
+            .background(Color.White.copy(alpha = 0.3f)),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxHeight()
+                .fillMaxWidth(fraction.coerceIn(0f, 1f))
+                .clip(shape)
+                .background(Color.White),
+        )
     }
 }
 
 @Composable
 internal fun MediaSection(
+    mediaType: WhatsAppMediaType,
     title: String,
     items: List<WhatsAppMediaEntity>,
     isLoading: Boolean,
     onSeeAll: () -> Unit,
-    onPlay: (String) -> Unit
+    onPlay: (String) -> Unit,
 ) {
     val totalSize = remember(items) { items.sumOf { it.sizeInBytes }.formatStorageSize() }
 
-    Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp)) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
                 Text(
                     text = if (isLoading) title else "$title (${items.size})",
                     style = MaterialTheme.typography.titleSmall.copy(
-                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                 )
                 Text(
-                    text = if (isLoading) stringResource(R.string.scanning)
-                    else stringResource(R.string.size_label, totalSize),
+                    text = if (isLoading) {
+                        stringResource(R.string.scanning)
+                    } else {
+                        stringResource(R.string.size_label, totalSize)
+                    },
                     style = MaterialTheme.typography.bodySmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 12.sp,
                     ),
                 )
             }
             if (!isLoading && items.isNotEmpty()) {
                 Text(
                     text = stringResource(R.string.see_all),
-                    style = MaterialTheme.typography.bodySmall.copy(
+                    style = MaterialTheme.typography.titleSmall.copy(
                         color = MaterialTheme.colorScheme.primary,
-                        fontWeight = FontWeight.Medium,
                     ),
                     modifier = Modifier.clickable(onClick = onSeeAll),
                 )
             }
         }
 
-        Spacer(Modifier.height(10.dp))
-
         when {
-            isLoading -> ShimmerThumbnailRow()
+            isLoading -> ShimmerThumbnailRow(mediaType = mediaType)
             items.isEmpty() -> EmptyMediaHint(title)
             else -> ThumbnailRow(items = items, onPlay = onPlay)
         }
     }
-}
-
-@Composable
-internal fun MediaSectionDivider() {
-    Spacer(Modifier.height(4.dp))
 }

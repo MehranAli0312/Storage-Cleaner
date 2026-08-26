@@ -51,7 +51,7 @@ class ContactsHubViewModel(
                 }
             }
 
-            runCatching { getContactHubCountsUseCase() }
+            runCatching { getContactHubCountsUseCase(forceRefresh = force) }
                 .onSuccess { counts ->
                     hasLoadedOnce = true
                     _uiState.value = ContactsHubUiState.Content(

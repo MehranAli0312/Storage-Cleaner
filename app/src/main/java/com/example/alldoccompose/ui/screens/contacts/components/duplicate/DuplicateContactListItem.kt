@@ -2,14 +2,13 @@ package com.example.alldoccompose.ui.screens.contacts.components.duplicate
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -40,20 +39,21 @@ fun DuplicateContactListItem(
         modifier = modifier
             .fillMaxWidth()
             .clickable(onClick = onToggle)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(13.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(15.dp),
     ) {
         val title = contactDisplayTitle(contact)
         ContactAvatar(label = title)
 
-        Spacer(Modifier.width(12.dp))
-
-        Column(modifier = Modifier.weight(1f)) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
+        ) {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 15.sp,
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
                 maxLines = 1,
@@ -64,16 +64,15 @@ fun DuplicateContactListItem(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 11.sp,
                     ),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
         }
-
-        Spacer(Modifier.width(8.dp))
 
         AppCheckbox(
             checked = isSelected,
@@ -87,19 +86,20 @@ fun ContactAvatar(
     label: String,
     modifier: Modifier = Modifier,
 ) {
-    val initial = label.trim().firstOrNull { it.isLetterOrDigit() }?.uppercaseChar()?.toString() ?: "?"
+    val initial =
+        label.trim().firstOrNull { it.isLetterOrDigit() }?.uppercaseChar()?.toString() ?: "?"
     Box(
         modifier = modifier
-            .size(46.dp)
+            .size(30.dp)
             .clip(CircleShape)
-            .background(AppMainColor.copy(alpha = 0.85f)),
+            .background(AppMainColor),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             text = initial,
-            style = MaterialTheme.typography.titleMedium.copy(
+            style = MaterialTheme.typography.titleSmall.copy(
                 color = Color.White,
-                fontWeight = FontWeight.Bold,
+                fontWeight = FontWeight.SemiBold,
             ),
         )
     }
@@ -112,12 +112,8 @@ fun DuplicateContactGroupHeader(
 ) {
     Text(
         text = title,
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        style = MaterialTheme.typography.bodyMedium.copy(
-            fontWeight = FontWeight.Bold,
-            fontSize = 15.sp,
+        modifier = modifier.fillMaxWidth(),
+        style = MaterialTheme.typography.titleSmall.copy(
             color = MaterialTheme.colorScheme.onBackground,
         ),
     )
@@ -142,4 +138,4 @@ fun contactSubtitle(contact: ContactRecord, title: String): String {
     }
 }
 
-fun contactGroupCardShape() = RoundedCornerShape(20.dp)
+fun commonShape() = RoundedCornerShape(12.dp)

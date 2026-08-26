@@ -36,11 +36,13 @@ import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.WhatsAppMediaEntity
 import com.example.alldoccompose.ui.common.AppCheckbox
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.common.shimmerBlockColor
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.util.WhatsAppMediaType
 import com.example.alldoccompose.util.formatStorageSize
+import com.example.alldoccompose.ui.common.ShimmerBlock
+import com.example.alldoccompose.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
-import com.valentinilk.shimmer.rememberShimmer
 import com.valentinilk.shimmer.shimmer
 import java.io.File
 
@@ -88,7 +90,7 @@ internal fun WaMediaGridItem(
                 .fillMaxWidth()
                 .aspectRatio(1f)
                 .clip(thumbShape)
-                .background(AppTheme.extendedColors.mediaPlaceholder),
+                .background(MaterialTheme.colorScheme.secondaryContainer),
         ) {
             when (mediaType) {
                 WhatsAppMediaType.IMAGE -> {
@@ -153,23 +155,22 @@ internal fun WaMediaGridItem(
 
 @Composable
 internal fun WaGridShimmer(modifier: Modifier = Modifier) {
-    val shimmerInstance = rememberShimmer(shimmerBounds = ShimmerBounds.View)
+    // Window bounds keep one highlight travelling across every tile in the grid.
+    val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
-        modifier = modifier
-            .fillMaxWidth()
-            .shimmer(shimmerInstance),
+        modifier = modifier.fillMaxWidth(),
         contentPadding = PaddingValues(4.dp),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         items(12) {
-            Box(
+            ShimmerBlock(
                 modifier = Modifier
                     .fillMaxWidth()
                     .aspectRatio(1f)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(AppTheme.extendedColors.mediaPlaceholder),
+                    .shimmer(shimmer),
+                corner = 8.dp,
             )
         }
     }

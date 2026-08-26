@@ -16,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.example.alldoccompose.permission.AppPermission
 import com.example.alldoccompose.permission.LocalAppPermissionManager
 
 @Composable
@@ -26,12 +25,10 @@ fun ContactPermissionLoadEffect(
     val permissionManager = LocalAppPermissionManager.current
     val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
 
+    // Not a forced reload: the repository keeps one shared contact snapshot, so re-entering a
+    // contact screen reuses it instead of rescanning the provider behind the navigation animation.
     LaunchedEffect(permissionUiState.grantedPermissions) {
-        if (permissionUiState.isGranted(AppPermission.ReadContacts)) {
-            onLoad(true)
-        } else {
-            onLoad(false)
-        }
+        onLoad(false)
     }
 }
 

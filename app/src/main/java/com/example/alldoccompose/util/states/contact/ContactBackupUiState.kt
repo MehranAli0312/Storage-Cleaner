@@ -8,6 +8,8 @@ sealed interface ContactBackupsUiState {
     data class Content(
         val backups: List<ContactBackupSummary>,
         val isCreating: Boolean = false,
+        /** Id of the backup currently being deleted, so only that row shows progress. */
+        val deletingBackupId: String? = null,
     ) : ContactBackupsUiState
 
     data class Error(val message: String) : ContactBackupsUiState

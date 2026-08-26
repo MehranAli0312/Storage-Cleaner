@@ -22,7 +22,6 @@ fun ProScreen(navController: NavHostController) {
     ) {
         AppBar(
             text = "",
-            mContainerColor = Color.Transparent,
             navItem = {},
             menuItems = {
                 Icon(

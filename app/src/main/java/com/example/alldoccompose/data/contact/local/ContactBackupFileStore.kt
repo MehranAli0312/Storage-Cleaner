@@ -62,6 +62,20 @@ class ContactBackupFileStore(
         summary
     }
 
+    /**
+     * Removes the payload file and its manifest entry. Returns false when the id is unknown.
+     * The manifest is rewritten even if the payload file is already gone, so a partially
+     * deleted backup can never linger as a phantom row in the list.
+     */
+    suspend fun deleteBackup(backupId: String): Boolean = withContext(Dispatchers.IO) {
+        val manifest = readManifest()
+        if (manifest.none { it.id == backupId }) return@withContext false
+
+        File(backupDir, backupFileName(backupId)).delete()
+        writeManifest(manifest.filterNot { it.id == backupId })
+        true
+    }
+
     private fun readManifest(): List<ContactBackupSummary> {
         if (!manifestFile.exists()) return emptyList()
         return runCatching {

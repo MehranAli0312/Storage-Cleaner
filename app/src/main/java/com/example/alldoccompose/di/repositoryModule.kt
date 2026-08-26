@@ -14,6 +14,7 @@ import com.example.alldoccompose.data.repoImpl.CleanJunkFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.EmptyFoldersRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkCleanerRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.SortByAiRepositoryImpl
+import com.example.alldoccompose.data.local.MediaLibraryVersionTracker
 import com.example.alldoccompose.data.repoImpl.PhotoGroupScanRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.JunkResidualFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.LargeFilesRepositoryImpl
@@ -94,7 +95,8 @@ val repositoryModule = module {
 
     single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get(), get(), get()) }
 
-    single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get()) }
+    single { MediaLibraryVersionTracker(androidContext()) }
+    single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get(), get()) }
 
     single<SortByAiRepository> {
         SortByAiRepositoryImpl(

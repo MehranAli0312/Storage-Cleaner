@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.alldoccompose.domain.contact.usecase.CreateContactBackupUseCase
+import com.example.alldoccompose.domain.contact.usecase.DeleteContactBackupUseCase
 import com.example.alldoccompose.domain.contact.usecase.ListContactBackupsUseCase
 import com.example.alldoccompose.permission.AppPermission
 import com.example.alldoccompose.permission.AppPermissionChecker
@@ -17,6 +18,7 @@ import kotlinx.coroutines.launch
 class ContactBackupsViewModel(
     private val listContactBackupsUseCase: ListContactBackupsUseCase,
     private val createContactBackupUseCase: CreateContactBackupUseCase,
+    private val deleteContactBackupUseCase: DeleteContactBackupUseCase,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<ContactBackupsUiState>(
@@ -40,6 +42,36 @@ class ContactBackupsViewModel(
                     _uiState.value = ContactBackupsUiState.Error(
                         error.message ?: "Something went wrong",
                     )
+                }
+        }
+    }
+
+    /**
+     * Deletes one saved backup. The list is re-read from the store afterwards so the row and the
+     * "N Backups" header can never drift apart from what is actually on disk.
+     */
+    fun deleteBackup(backupId: String, onDeleted: () -> Unit = {}) {
+        val current = _uiState.value as? ContactBackupsUiState.Content ?: return
+        if (current.deletingBackupId != null) return
+
+        _uiState.value = current.copy(deletingBackupId = backupId)
+
+        viewModelScope.launch {
+            runCatching {
+                deleteContactBackupUseCase(backupId)
+                listContactBackupsUseCase()
+            }
+                .onSuccess { backups ->
+                    _uiState.value = ContactBackupsUiState.Content(
+                        backups = backups,
+                        isCreating = current.isCreating,
+                        deletingBackupId = null,
+                    )
+                    onDeleted()
+                }
+                .onFailure { error ->
+                    if (error is CancellationException) throw error
+                    _uiState.value = current.copy(deletingBackupId = null)
                 }
         }
     }

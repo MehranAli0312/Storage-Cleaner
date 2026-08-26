@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.example.alldoccompose.domain.contact.model.ContactRecord
 import com.example.alldoccompose.ui.screens.contacts.components.duplicate.DuplicateContactListItem
-import com.example.alldoccompose.ui.screens.contacts.components.duplicate.contactGroupCardShape
+import com.example.alldoccompose.ui.screens.contacts.components.duplicate.commonShape
 
 @Composable
 internal fun ContactFlatListContent(
@@ -25,16 +25,19 @@ internal fun ContactFlatListContent(
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         items(
             items = contacts,
             key = { contact -> contact.id },
+            contentType = { "contact" },
         ) { contact ->
             Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = contactGroupCardShape(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .animateItem(),
+                shape = commonShape(),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.secondaryContainer,
                 ),

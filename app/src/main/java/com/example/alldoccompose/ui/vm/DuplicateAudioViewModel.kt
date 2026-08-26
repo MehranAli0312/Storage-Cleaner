@@ -3,6 +3,7 @@ package com.example.alldoccompose.ui.vm
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.alldoccompose.data.local.MediaLibraryVersionTracker
 import com.example.alldoccompose.domain.models.DuplicateGroup
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.permission.StoragePermissionCompat
@@ -18,7 +19,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class DuplicateAudioViewModel(
-    private val getMediaFilesUseCase: GetMediaFilesUseCase
+    private val getMediaFilesUseCase: GetMediaFilesUseCase,
+    private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<DuplicateMediaUiState>(DuplicateMediaUiState.Loading)
@@ -32,13 +34,19 @@ class DuplicateAudioViewModel(
 
     private var scanJob: Job? = null
 
-    fun loadDuplicates(context: Context, force: Boolean = false) {
-        if (!force && _uiState.value is DuplicateMediaUiState.Content) return
+    /** Media library version the cached result was produced from. */
+    private var scannedVersion: Long? = null
 
+    fun loadDuplicates(context: Context, force: Boolean = false) {
         if (!isStoragePermissionGranted(context)) {
             _uiState.value = DuplicateMediaUiState.PermissionRequired
             return
         }
+
+        // Cached results are only good until the audio library changes.
+        val currentVersion = mediaLibraryVersionTracker.version
+        val isStale = scannedVersion != currentVersion
+        if (!force && !isStale && _uiState.value is DuplicateMediaUiState.Content) return
 
         scanJob?.cancel()
         scanJob = viewModelScope.launch {
@@ -47,6 +55,7 @@ class DuplicateAudioViewModel(
 
             runCatching { getMediaFilesUseCase.getDuplicateAudios() }
                 .onSuccess { groups ->
+                    scannedVersion = currentVersion
                     _uiState.value = DuplicateMediaUiState.Content(groups)
                     if (_keepBestShots.value) selectDuplicatesKeepingBest(groups)
                 }

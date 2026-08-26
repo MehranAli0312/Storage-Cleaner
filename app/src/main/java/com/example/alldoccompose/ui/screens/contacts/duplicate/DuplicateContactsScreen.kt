@@ -33,6 +33,7 @@ import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.navigateToSuccess
 import com.example.alldoccompose.ui.screens.contacts.components.ContactFeatureMessageState
+import com.example.alldoccompose.ui.screens.contacts.components.ContactListShimmer
 import com.example.alldoccompose.ui.screens.contacts.components.ContactPermissionLoadEffect
 import com.example.alldoccompose.ui.screens.contacts.components.ContactScanningProgressBar
 import com.example.alldoccompose.ui.screens.contacts.duplicate.components.DuplicateContactGroupsContent
@@ -121,7 +122,9 @@ fun DuplicateContactsScreen(
             )
 
             is DuplicateContactsUiState.Content -> {
-                if (state.isEmpty) {
+                if (state.groups.isEmpty() && state.isScanning) {
+                    ContactListShimmer(modifier = Modifier.weight(1f))
+                } else if (state.isEmpty) {
                     MediaEmptyHint(
                         modifier = Modifier.weight(1f),
                         message = stringResource(emptyMessageRes),

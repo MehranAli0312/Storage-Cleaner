@@ -55,8 +55,8 @@ val viewModelModule = module {
     viewModel { ScreenshotPhotosViewModel(photoGroupScanRepository = get()) }
     viewModel { TrashPhotosViewModel(photoGroupScanRepository = get()) }
     viewModel { DuplicateVideoViewModel(photoGroupScanRepository = get()) }
-    viewModel { DuplicateAudioViewModel(getMediaFilesUseCase = get()) }
-    viewModel { DuplicateFileViewModel(getAllDocumentsUseCase = get()) }
+    viewModel { DuplicateAudioViewModel(getMediaFilesUseCase = get(), mediaLibraryVersionTracker = get()) }
+    viewModel { DuplicateFileViewModel(getAllDocumentsUseCase = get(), mediaLibraryVersionTracker = get()) }
     viewModel { ContactsHubViewModel(getContactHubCountsUseCase = get()) }
     viewModel {
         DuplicateContactNamesViewModel(
@@ -104,6 +104,7 @@ val viewModelModule = module {
         ContactBackupsViewModel(
             listContactBackupsUseCase = get(),
             createContactBackupUseCase = get(),
+            deleteContactBackupUseCase = get(),
         )
     }
     viewModel {

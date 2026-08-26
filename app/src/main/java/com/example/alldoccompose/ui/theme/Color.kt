@@ -40,6 +40,7 @@ val Red = Color(0xFFFD434C)
 val GrayLightBG = Color(0xFFEDF0F6)
 val OnSoftAccentMutedLight = Color(0xFF5F6368)
 val MediaPlaceholderLight = Color(0xFFDDDDDD)
+
 val CheckboxUncheckedLight = Color(0xFF9E9E9E)
 
 // ── Dark ─────────────────────────────────────────────────────────────────────
@@ -60,6 +61,7 @@ val MessageBackgroundDark = Color(0xFF1A1E24)
 val GrayDarkBG = Color(0xFF0C1014)
 val OnSoftAccentMutedDark = Color(0xFFE6F1FF)
 val MediaPlaceholderDark = Color(0xFF3A3F4A)
+
 val CheckboxUncheckedDark = Color(0xFFD0D4DB)
 
 // Legacy aliases (splash gradients removed from screens; kept for any residual refs)

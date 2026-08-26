@@ -36,3 +36,11 @@ class RestoreContactBackupUseCase(
         return contactBackupRepository.restoreBackup(backupId)
     }
 }
+
+class DeleteContactBackupUseCase(
+    private val contactBackupRepository: ContactBackupRepository,
+) {
+    suspend operator fun invoke(backupId: String): Boolean {
+        return contactBackupRepository.deleteBackup(backupId)
+    }
+}

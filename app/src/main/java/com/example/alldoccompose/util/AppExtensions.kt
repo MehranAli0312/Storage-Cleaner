@@ -27,6 +27,6 @@ fun Context.contact() {
         }
         startActivity(emailIntent)
     } catch (e: ActivityNotFoundException) {
-        showToast("Not Found")
+        showToast(getString(R.string.error_not_found))
     }
 }

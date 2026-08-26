@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -37,6 +36,7 @@ import com.example.alldoccompose.ui.common.CustomCompressionSlider
 import com.example.alldoccompose.ui.common.MediaEmptyHint
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
+import com.example.alldoccompose.ui.screens.compress.components.CompressSizeSummary
 import com.example.alldoccompose.ui.screens.compress.components.HighlightedSummary
 import com.example.alldoccompose.ui.screens.compress.components.PhotoCompressPreviewImage
 import com.example.alldoccompose.ui.theme.AppMainColor
@@ -86,7 +86,6 @@ fun PhotoCompressPreviewScreen(
     ) {
         AppBar(
             text = stringResource(R.string.photo_compressor),
-            mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_back),
@@ -106,7 +105,7 @@ fun PhotoCompressPreviewScreen(
             highlights = listOf(savingsLabel),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 20.dp, vertical = 12.dp),
+                .padding(start = 20.dp, end = 20.dp, bottom = 15.dp, top = 20.dp),
         )
 
         when {
@@ -116,13 +115,14 @@ fun PhotoCompressPreviewScreen(
                 Column(
                     modifier = Modifier
                         .weight(1f)
-                        .fillMaxWidth(),
+                        .fillMaxWidth()
+                        .padding(horizontal = 20.dp),
+                    verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .fillMaxWidth()
-                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                            .fillMaxWidth(),
                     ) {
                         PhotoCompressPreviewImage(path = photo.path)
 
@@ -140,41 +140,18 @@ fun PhotoCompressPreviewScreen(
                     }
 
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 20.dp, vertical = 8.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
-                        Column(modifier = Modifier.wrapContentSize()) {
-                            Text(
-                                text = stringResource(R.string.original),
-                                style = MaterialTheme.typography.labelMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
-                                ),
-                            )
-                            Text(
-                                text = totalSizeLabel,
-                                style = MaterialTheme.typography.titleSmall.copy(
-                                    color = AppMainColor,
-                                    fontWeight = FontWeight.SemiBold,
-                                ),
-                            )
-                        }
-                        Column(modifier = Modifier.wrapContentSize()) {
-                            Text(
-                                text = stringResource(R.string.compressed),
-                                style = MaterialTheme.typography.labelMedium.copy(
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
-                                )
-                            )
-                            Text(
-                                text = compressedLabel,
-                                style = MaterialTheme.typography.titleSmall.copy(
-                                    color = AppMainColor,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                            )
-                        }
+                        CompressSizeSummary(
+                            label = stringResource(R.string.original),
+                            value = totalSizeLabel,
+                        )
+                        CompressSizeSummary(
+                            label = stringResource(R.string.compressed),
+                            value = compressedLabel,
+                            horizontalAlignment = Alignment.End,
+                        )
                     }
 
                     CustomCompressionSlider(

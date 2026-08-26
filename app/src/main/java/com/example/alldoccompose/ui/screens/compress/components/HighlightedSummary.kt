@@ -9,7 +9,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import com.example.alldoccompose.ui.theme.AppMainColor
+import com.example.alldoccompose.ui.theme.AppSecondaryColor
 
 @Composable
 fun HighlightedSummary(
@@ -30,7 +30,7 @@ fun HighlightedSummary(
                         val end = start + highlight.length
                         addStyle(
                             style = SpanStyle(
-                                color = AppMainColor,
+                                color = AppSecondaryColor,
                                 fontWeight = FontWeight.SemiBold,
                             ),
                             start = start,
@@ -41,8 +41,8 @@ fun HighlightedSummary(
                 }
             }
         },
-        style = MaterialTheme.typography.bodyMedium.copy(
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        style = MaterialTheme.typography.titleSmall.copy(
+            color = MaterialTheme.colorScheme.onBackground,
         ),
         textAlign = textAlign,
         modifier = modifier,

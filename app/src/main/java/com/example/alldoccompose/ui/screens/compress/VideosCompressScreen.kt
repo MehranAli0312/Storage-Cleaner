@@ -46,7 +46,6 @@ fun VideosCompressScreen(
     ) {
         AppBar(
             text = stringResource(R.string.video_compressor),
-            mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_back),

@@ -8,8 +8,8 @@ class GetContactHubCountsUseCase(
     private val contactsRepository: ContactsRepository,
     private val contactBackupRepository: ContactBackupRepository,
 ) {
-    suspend operator fun invoke(): ContactHubCounts {
-        val counts = contactsRepository.getContactHubCounts()
+    suspend operator fun invoke(forceRefresh: Boolean = false): ContactHubCounts {
+        val counts = contactsRepository.getContactHubCounts(forceRefresh)
         return counts.copy(backupContactsCount = contactBackupRepository.getBackupCount())
     }
 }

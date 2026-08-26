@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -31,6 +32,8 @@ import androidx.compose.ui.window.Dialog
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.LottieView
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.ui.screens.bottomSheet.ExitDialogButton
+import com.example.alldoccompose.ui.theme.BrandGradient
 import com.example.alldoccompose.ui.theme.brandGradientBackground
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
@@ -41,6 +44,8 @@ fun DeleteConfirmationDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
     countdownSeconds: Int = 3,
+    title: String? = null,
+    message: String? = null,
 ) {
     if (!visible) return
 
@@ -73,7 +78,7 @@ fun DeleteConfirmationDialog(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = stringResource(R.string.delete_dialog_title),
+                text = title ?: stringResource(R.string.delete_dialog_title),
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onBackground,
@@ -84,7 +89,7 @@ fun DeleteConfirmationDialog(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(
-                text = stringResource(R.string.delete_dialog_message),
+                text = message ?: stringResource(R.string.delete_dialog_message),
                 style = MaterialTheme.typography.bodyMedium.copy(
                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.75f),
                 ),
@@ -94,66 +99,40 @@ fun DeleteConfirmationDialog(
             Spacer(modifier = Modifier.height(16.dp))
 
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 10.dp),
-                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(20.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(R.string.cancel),
-                    style = MaterialTheme.typography.labelLarge.copy(
-                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-                        fontWeight = FontWeight.Medium,
-                    ),
-                    textAlign = TextAlign.Center,
+                ExitDialogButton(
+                    text = stringResource(R.string.no),
+                    textColor = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .weight(1f)
-                        .bounceClick(onClick = onDismiss)
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
+                        .background(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
+                            shape = RoundedCornerShape(40.dp),
+                        ),
+                    onClick = { onDismiss() },
                 )
 
-                Spacer(modifier = Modifier.size(12.dp))
-
-                Box(
+                ExitDialogButton(
+                    text = if (isDeleteEnabled) {
+                        stringResource(R.string.delete_dialog_confirm)
+                    } else {
+                        stringResource(
+                            R.string.delete_dialog_confirm_countdown,
+                            remainingSeconds
+                        )
+                    },
+                    textColor = Color.White,
                     modifier = Modifier
                         .weight(1f)
-                        .clip(RoundedCornerShape(40.dp))
-                        .then(
-                            if (isDeleteEnabled) {
-                                Modifier.brandGradientBackground(RoundedCornerShape(10.dp))
-                            } else {
-                                Modifier.background(
-                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
-                                )
-                            },
-                        )
-                        .alpha(if (isDeleteEnabled) 1f else 0.7f)
-                        .then(
-                            if (isDeleteEnabled) {
-                                Modifier.bounceClick(onClick = onConfirm)
-                            } else {
-                                Modifier
-                            },
-                        )
-                        .padding(horizontal = 20.dp, vertical = 10.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = if (isDeleteEnabled) {
-                            stringResource(R.string.delete_dialog_confirm)
-                        } else {
-                            stringResource(
-                                R.string.delete_dialog_confirm_countdown,
-                                remainingSeconds
-                            )
-                        },
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            color = MaterialTheme.colorScheme.onPrimary,
-                            fontWeight = FontWeight.SemiBold,
+                        .background(
+                            brush = BrandGradient.brush,
+                            shape = RoundedCornerShape(40.dp),
                         ),
-                    )
-                }
+                    onClick = onConfirm,
+                )
             }
         }
     }

@@ -80,7 +80,7 @@ internal fun AiStorageIndicatorCard(
     Card(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = AppTheme.extendedColors.softAccent),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Row(
@@ -228,7 +228,10 @@ internal fun AiImageThumbnailRow(items: List<MediaFile>) {
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(AppTheme.extendedColors.mediaPlaceholder, RoundedCornerShape(10.dp)),
+                    .background(
+                        MaterialTheme.colorScheme.secondaryContainer,
+                        RoundedCornerShape(10.dp)
+                    ),
                 error = painterResource(R.drawable.ic_files),
             )
         }
@@ -280,7 +283,10 @@ internal fun AiApkThumbnailRow(items: List<AppInfo>) {
                 modifier = Modifier
                     .size(80.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(AppTheme.extendedColors.softAccent, RoundedCornerShape(10.dp)),
+                    .background(
+                        MaterialTheme.colorScheme.secondaryContainer,
+                        RoundedCornerShape(10.dp)
+                    ),
                 contentAlignment = Alignment.Center,
             ) {
                 if (imageBitmap != null) {

@@ -1,7 +1,7 @@
 package com.example.alldoccompose.ui.screens.duplicate.components
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import com.example.alldoccompose.ui.common.OnResumeEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -21,7 +21,7 @@ internal fun PhotoGroupScreenHost(
 ) {
     val context = LocalContext.current
 
-    LaunchedEffect(Unit) {
+    OnResumeEffect {
         viewModel.loadGroups(context, force = false)
     }
 

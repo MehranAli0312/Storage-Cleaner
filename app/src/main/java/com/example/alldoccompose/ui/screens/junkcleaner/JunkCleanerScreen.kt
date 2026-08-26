@@ -68,29 +68,29 @@ fun JunkCleanerScreen(
             modifier = Modifier
                 .weight(1f)
         ) {
-            JunkStorageIndicator(
-                modifier = Modifier.fillMaxWidth(),
-                isScanning = uiState.isScanning,
-                totalSizeBytes = uiState.totalSelectedSizeBytes,
-            )
-
-            Spacer(modifier = Modifier.height(20.dp))
-
             LazyColumn(
                 modifier = Modifier
                     .weight(1f)
-                    .fillMaxWidth()
-                    .padding(horizontal = 10.dp),
-                contentPadding = PaddingValues(top = 14.dp, bottom = 12.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                    .fillMaxWidth(),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(15.dp),
             ) {
+                item(key = "junk_storage_indicator") {
+                    JunkStorageIndicator(
+                        modifier = Modifier.fillMaxWidth(),
+                        isScanning = uiState.isScanning,
+                        totalSizeBytes = uiState.totalSelectedSizeBytes,
+                    )
+                }
+
                 items(
                     items = uiState.categories,
                     key = { "category_card_${it.type.name}" },
+                    contentType = { "junk_category" },
                 ) { category ->
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(12.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = MaterialTheme.colorScheme.secondaryContainer,
                         ),
@@ -99,7 +99,8 @@ fun JunkCleanerScreen(
                         Column(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 2.dp, vertical = 12.dp),
+                                .padding(13.dp),
+                            verticalArrangement = Arrangement.spacedBy(20.dp),
                         ) {
                             JunkCategoryHeaderRow(
                                 category = category,
@@ -108,12 +109,11 @@ fun JunkCleanerScreen(
                             )
 
                             if (category.type.isExpandable && category.isExpanded && category.items.isNotEmpty()) {
-                                Spacer(modifier = Modifier.height(6.dp))
                                 LazyColumn(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .heightIn(max = 360.dp),
-                                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(10.dp),
                                     userScrollEnabled = category.items.size > 5,
                                 ) {
                                     items(

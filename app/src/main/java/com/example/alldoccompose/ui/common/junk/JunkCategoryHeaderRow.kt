@@ -2,12 +2,11 @@ package com.example.alldoccompose.ui.common.junk
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -21,10 +20,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.JunkCategory
-import com.example.alldoccompose.ui.common.AppCheckbox
+import com.example.alldoccompose.ui.common.AppRadioButton
 import com.example.alldoccompose.ui.common.bounceClick
+import com.example.alldoccompose.util.formatStorageSize
 
 @Composable
 fun JunkCategoryHeaderRow(
@@ -40,22 +41,13 @@ fun JunkCategoryHeaderRow(
     )
 
     Row(
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(start = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(30.dp),
     ) {
-        AppCheckbox(
-            checked = category.isAllSelected,
-            onCheckedChange = onSelectAllClick,
-        )
-
-        Spacer(modifier = Modifier.width(8.dp))
-
-        Row(
+        Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(end = 10.dp)
                 .then(
                     if (canExpand) {
                         Modifier.bounceClick(onClick = onExpandClick)
@@ -63,40 +55,54 @@ fun JunkCategoryHeaderRow(
                         Modifier
                     },
                 ),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Text(
-                modifier = Modifier
-                    .weight(1f, fill = false)
-                    .then(
-                        if (canExpand) {
-                            Modifier.basicMarquee(
-                                iterations = Int.MAX_VALUE,
-                                initialDelayMillis = 1_500,
-                                repeatDelayMillis = 1_500,
-                            )
-                        } else {
-                            Modifier
-                        },
-                    ),
+                modifier = Modifier.then(
+                    if (canExpand) {
+                        Modifier.basicMarquee(
+                            iterations = Int.MAX_VALUE,
+                            initialDelayMillis = 1_500,
+                            repeatDelayMillis = 1_500,
+                        )
+                    } else {
+                        Modifier
+                    },
+                ),
                 maxLines = 1,
                 textAlign = TextAlign.Start,
                 text = stringResource(category.type.titleRes),
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                ),
             )
 
-            if (canExpand) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_arrow_down),
-                    contentDescription = stringResource(category.type.titleRes),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier
-                        .size(30.dp)
-                        .graphicsLayer { rotationZ = arrowRotation },
-                )
-            }
+            Text(
+                text = category.totalSizeBytes.formatStorageSize(),
+                style = MaterialTheme.typography.labelSmall.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 11.sp,
+                ),
+            )
         }
 
-        JunkSizeText(sizeBytes = category.totalSizeBytes)
+        if (canExpand) {
+            Icon(
+                painter = painterResource(R.drawable.ic_arrow_down),
+                contentDescription = stringResource(category.type.titleRes),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier
+                    .size(24.dp)
+                    .graphicsLayer { rotationZ = arrowRotation }
+                    .bounceClick(onClick = onExpandClick),
+            )
+        }
+
+        AppRadioButton(
+            checked = category.isAllSelected,
+            onCheckedChange = onSelectAllClick,
+        )
     }
 }

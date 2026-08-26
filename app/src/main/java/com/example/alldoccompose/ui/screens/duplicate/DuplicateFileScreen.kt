@@ -11,7 +11,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import com.example.alldoccompose.ui.common.OnResumeEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,7 +49,7 @@ fun DuplicateFileScreen(
 ) {
     val context = LocalContext.current
 
-    LaunchedEffect(Unit) {
+    OnResumeEffect {
         vm.loadDuplicates(context)
     }
 
@@ -102,7 +102,7 @@ fun DuplicateFileScreen(
         )
 
         when (val state = uiState) {
-            is DuplicateDocumentUiState.Loading -> DuplicateLoadingState(Modifier.weight(1f))
+            is DuplicateDocumentUiState.Loading -> DuplicateLoadingState(modifier = Modifier.weight(1f))
 
             is DuplicateDocumentUiState.PermissionRequired -> DuplicateMessageState(
                 modifier = Modifier.weight(1f),

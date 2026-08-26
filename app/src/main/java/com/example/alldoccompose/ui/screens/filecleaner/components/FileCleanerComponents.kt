@@ -8,16 +8,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -30,15 +28,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.AllDocumentEntity
 import com.example.alldoccompose.ui.common.AppCheckbox
+import com.example.alldoccompose.ui.common.ShimmerBlock
+import com.example.alldoccompose.ui.common.rememberAppShimmer
+import com.example.alldoccompose.ui.screens.contacts.components.duplicate.commonShape
 import com.example.alldoccompose.ui.screens.filecleaner.data.documentTypeIconRes
-import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.util.formatStorageSize
 import com.valentinilk.shimmer.ShimmerBounds
-import com.valentinilk.shimmer.rememberShimmer
 import com.valentinilk.shimmer.shimmer
+
+private val FileCardShape = RoundedCornerShape(12.dp)
 
 @Composable
 internal fun FileCleanerList(
@@ -51,17 +53,14 @@ internal fun FileCleanerList(
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(15.dp),
     ) {
-        items(items = items, key = { it.path }) { doc ->
+        items(items = items, key = { it.path }, contentType = { "file" }) { doc ->
             FileCleanerListItem(
                 doc = doc,
                 isSelected = doc.path in selectedPaths,
                 onToggle = { onToggle(doc.path) },
-            )
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.1f),
-                thickness = 0.5.dp,
             )
         }
     }
@@ -76,43 +75,43 @@ internal fun FileCleanerListItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(FileCardShape)
+            .background(MaterialTheme.colorScheme.secondaryContainer)
             .clickable(onClick = onToggle)
-            .padding(horizontal = 6.dp, vertical = 10.dp),
+            .padding(13.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(52.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(AppTheme.extendedColors.softAccent),
-            contentAlignment = Alignment.Center,
+        Image(
+            painter = painterResource(documentTypeIconRes(doc.documentType, doc.fileExtension)),
+            contentDescription = doc.fileExtension,
+            modifier = Modifier.size(30.dp),
+        )
+
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            Image(
-                painter = painterResource(documentTypeIconRes(doc.documentType, doc.fileExtension)),
-                contentDescription = doc.fileExtension
-            )
-        }
-
-        Spacer(Modifier.width(12.dp))
-
-        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = doc.name,
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = "${doc.readableDate}  •  ${doc.sizeInBytes.formatStorageSize()}",
+                text = "${doc.readableDate}   ${doc.sizeInBytes.formatStorageSize()}",
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 11.sp,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-
-        Spacer(Modifier.width(8.dp))
 
         AppCheckbox(
             checked = isSelected,
@@ -123,45 +122,52 @@ internal fun FileCleanerListItem(
 
 @Composable
 internal fun FileCleanerListShimmer(modifier: Modifier = Modifier) {
-    val shimmer = rememberShimmer(shimmerBounds = ShimmerBounds.View)
+    // Window bounds keep one highlight travelling across every placeholder in the list.
+    val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyColumn(
-        modifier = modifier
-            .fillMaxWidth()
-            .shimmer(shimmer),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(0.dp),
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(15.dp),
+        userScrollEnabled = false,
     ) {
-        items(12) {
+        items(10) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 6.dp, vertical = 12.dp),
+                    .background(MaterialTheme.colorScheme.secondaryContainer, commonShape())
+                    .padding(13.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Box(
+                ShimmerBlock(
                     modifier = Modifier
-                        .size(52.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(AppTheme.extendedColors.mediaPlaceholder),
+                        .size(30.dp)
+                        .shimmer(shimmer),
                 )
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Box(
+
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .shimmer(shimmer),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    ShimmerBlock(
                         modifier = Modifier
-                            .fillMaxWidth(0.65f)
-                            .size(14.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(AppTheme.extendedColors.mediaPlaceholder),
+                            .fillMaxWidth(0.6f)
+                            .height(13.dp),
                     )
-                    Spacer(Modifier.size(6.dp))
-                    Box(
+                    ShimmerBlock(
                         modifier = Modifier
                             .fillMaxWidth(0.4f)
-                            .size(11.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(AppTheme.extendedColors.mediaPlaceholder),
+                            .height(11.dp),
                     )
                 }
+                ShimmerBlock(
+                    modifier = Modifier
+                        .size(16.dp)
+                        .shimmer(shimmer),
+                    corner = 5.dp,
+                )
             }
         }
     }
@@ -169,12 +175,48 @@ internal fun FileCleanerListShimmer(modifier: Modifier = Modifier) {
 
 @Composable
 internal fun FileCleanerEmptyHint(modifier: Modifier = Modifier) {
-    Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Text(
-            text = stringResource(R.string.no_media_found, stringResource(R.string.files)),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
-            ),
-        )
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(20.dp),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(FileCardShape)
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .padding(13.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(15.dp),
+        ) {
+            Image(
+                painter = painterResource(R.drawable.no_data),
+                contentDescription = null,
+                modifier = Modifier.size(34.dp),
+            )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.no_data),
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        color = MaterialTheme.colorScheme.onBackground,
+                    ),
+                )
+                Text(
+                    text = stringResource(
+                        R.string.no_media_found,
+                        stringResource(R.string.files),
+                    ),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 11.sp,
+                    ),
+                )
+            }
+        }
     }
 }

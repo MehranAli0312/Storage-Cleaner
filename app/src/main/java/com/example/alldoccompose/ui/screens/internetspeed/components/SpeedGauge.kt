@@ -1,51 +1,45 @@
 package com.example.alldoccompose.ui.screens.internetspeed.components
 
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.alldoccompose.R
+import com.example.alldoccompose.ui.screens.internetspeed.data.SPEED_GAUGE_START_ANGLE
+import com.example.alldoccompose.ui.screens.internetspeed.data.SPEED_GAUGE_SWEEP
+import com.example.alldoccompose.ui.screens.internetspeed.data.gaugeAngleAt
+import com.example.alldoccompose.ui.screens.internetspeed.data.speedGaugeArcHead
+import com.example.alldoccompose.ui.screens.internetspeed.data.speedGaugeArcTail
+import com.example.alldoccompose.ui.screens.internetspeed.data.speedGaugeInnerRing
+import com.example.alldoccompose.ui.screens.internetspeed.data.speedGaugeLabelColor
 import com.example.alldoccompose.ui.screens.internetspeed.data.speedGaugeLabels
-import com.example.alldoccompose.ui.screens.internetspeed.data.speedGaugePremiumCenter
-import com.example.alldoccompose.ui.screens.internetspeed.data.speedGaugePremiumEnd
-import com.example.alldoccompose.ui.screens.internetspeed.data.speedGaugePremiumStart
-import com.example.alldoccompose.ui.screens.internetspeed.data.speedToAngle
-import com.example.alldoccompose.util.toSpeedDisplay
+import com.example.alldoccompose.ui.screens.internetspeed.data.speedToGaugeFraction
 import kotlin.math.cos
 import kotlin.math.sin
+
+/** Number of slices the progress arc is drawn in; enough that the taper reads as smooth. */
+private const val ARC_SEGMENTS = 220
 
 @Composable
 fun SpeedGauge(
@@ -57,243 +51,196 @@ fun SpeedGauge(
         animationSpec = tween(durationMillis = 700, easing = FastOutSlowInEasing),
         label = "speedGauge",
     )
-    val infiniteTransition = rememberInfiniteTransition(label = "gaugeEffects")
-    val shimmerShift by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 2400, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "shimmerShift",
-    )
-    val rippleProgress by infiniteTransition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1800, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "rippleProgress",
-    )
-    val speedDisplay = animatedSpeed.toSpeedDisplay()
+
     val density = LocalDensity.current
-    val onSurfaceColor = MaterialTheme.colorScheme.onSurfaceVariant
-    val labelTextSizePx = with(density) { 11.sp.toPx() }
-    val labelColorArgb = onSurfaceColor
-        .copy(alpha = 0.72f)
-        .let { c ->
-            android.graphics.Color.argb(
-                (c.alpha * 255).toInt(),
-                (c.red * 255).toInt(),
-                (c.green * 255).toInt(),
-                (c.blue * 255).toInt(),
-            )
+    val labelTextSizePx = with(density) { 13.sp.toPx() }
+    val labelArgb = speedGaugeLabelColor.toArgb()
+
+    // Hoisted: allocating a Paint per label on every frame would churn the draw pass.
+    val labelPaint = remember(labelArgb, labelTextSizePx) {
+        android.graphics.Paint().apply {
+            color = labelArgb
+            textSize = labelTextSizePx
+            textAlign = android.graphics.Paint.Align.CENTER
+            isAntiAlias = true
+            typeface = android.graphics.Typeface.DEFAULT_BOLD
         }
+    }
 
     BoxWithConstraints(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 20.dp),
     ) {
-        val radiusDp = maxWidth / 2 - 10.dp
-        val canvasHeight = radiusDp + 44.dp
+        Canvas(
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f),
+        ) {
+            val center = Offset(size.width / 2f, size.height / 2f)
+            val maxArcStroke = 26.dp.toPx()
+            val outerRadius = size.minDimension / 2f - maxArcStroke / 2f
+            val progress = speedToGaugeFraction(animatedSpeed)
 
-        Box(modifier = Modifier.fillMaxWidth()) {
-            Canvas(
-                modifier = Modifier
-                    .padding(top = 22.dp, bottom = 50.dp)
-                    .fillMaxWidth()
-                    .height(canvasHeight),
-            ) {
-                val trackStroke = 17.dp.toPx()
-                val activeStroke = 18.dp.toPx()
-                val radius = size.width / 2f - 10.dp.toPx()
-                val center = Offset(size.width / 2f, radius + 8.dp.toPx())
-                val arcSize = Size(radius * 2f, radius * 2f)
-                val topLeft = Offset(center.x - radius, center.y - radius)
-                val needleAngle = speedToAngle(animatedSpeed)
-                val activeSweep = 180f - needleAngle
+            drawTaperedArc(
+                center = center,
+                outerRadius = outerRadius,
+                progress = progress,
+                maxStroke = maxArcStroke,
+            )
 
-                drawArc(
-                    color = onSurfaceColor.copy(alpha = 0.10f),
-                    startAngle = 180f,
-                    sweepAngle = 180f,
-                    useCenter = false,
-                    topLeft = topLeft,
-                    size = arcSize,
-                    style = Stroke(width = trackStroke, cap = StrokeCap.Round),
-                )
+            val labelRadius = outerRadius - maxArcStroke
+            drawGaugeLabels(
+                center = center,
+                labelRadius = labelRadius,
+                paint = labelPaint,
+                baselineShift = labelTextSizePx / 3f,
+            )
 
-                if (activeSweep > 0f) {
-                    drawArc(
-                        brush = Brush.sweepGradient(
-                            colors = listOf(
-                                speedGaugePremiumStart,
-                                speedGaugePremiumCenter.copy(alpha = 0.85f),
-                                speedGaugePremiumEnd,
-                                speedGaugePremiumStart.copy(alpha = 0.85f),
-                            ),
-                            center = center.copy(
-                                x = center.x + (shimmerShift - 0.5f) * 24.dp.toPx(),
-                            ),
-                        ),
-                        startAngle = 180f,
-                        sweepAngle = activeSweep,
-                        useCenter = false,
-                        topLeft = topLeft,
-                        size = arcSize,
-                        style = Stroke(width = activeStroke, cap = StrokeCap.Round),
-                    )
-                }
+            // Soft inner ring the needle sweeps inside.
+            val ringRadius = labelRadius - 22.dp.toPx()
+            drawCircle(
+                color = speedGaugeInnerRing,
+                radius = ringRadius,
+                center = center,
+                style = Stroke(width = 6.dp.toPx()),
+            )
 
-                val tickOuterRadius = radius - 6.dp.toPx()
-                val tickInnerRadius = radius - 22.dp.toPx()
-                val majorTickInnerRadius = radius - 28.dp.toPx()
-                repeat(49) { tickIndex ->
-                    val angle = 180f - (tickIndex / 48f) * 180f
-                    val radians = Math.toRadians(angle.toDouble())
-                    val isMajor = tickIndex % 6 == 0
-                    val startR = if (isMajor) majorTickInnerRadius else tickInnerRadius
-                    val alpha = if (isMajor) 0.55f else 0.24f
-                    val tickColor = if (angle >= needleAngle) {
-                        onSurfaceColor.copy(alpha = alpha)
-                    } else {
-                        speedGaugePremiumCenter.copy(alpha = if (isMajor) 0.60f else 0.34f)
-                    }
-                    val start = Offset(
-                        x = center.x + startR * cos(radians).toFloat(),
-                        y = center.y - startR * sin(radians).toFloat(),
-                    )
-                    val end = Offset(
-                        x = center.x + tickOuterRadius * cos(radians).toFloat(),
-                        y = center.y - tickOuterRadius * sin(radians).toFloat(),
-                    )
-                    drawLine(
-                        color = tickColor,
-                        start = start,
-                        end = end,
-                        strokeWidth = if (isMajor) 2.2.dp.toPx() else 1.3.dp.toPx(),
-                        cap = StrokeCap.Round,
-                    )
-                }
+            drawNeedle(
+                center = center,
+                length = ringRadius + 16.dp.toPx(),
+                angleDegrees = gaugeAngleAt(progress),
+                baseHalfWidth = 7.dp.toPx(),
+            )
 
-                val labelRadius = radius - 44.dp.toPx()
-                speedGaugeLabels.forEachIndexed { index, label ->
-                    val angleDegrees = 180f - (index * 180f / (speedGaugeLabels.size - 1))
-                    val angleRadians = Math.toRadians(angleDegrees.toDouble())
-                    val labelOffset = Offset(
-                        x = center.x + labelRadius * cos(angleRadians).toFloat(),
-                        y = center.y - labelRadius * sin(angleRadians).toFloat(),
-                    )
-                    drawContext.canvas.nativeCanvas.drawText(
-                        label,
-                        labelOffset.x,
-                        labelOffset.y + 4.dp.toPx(),
-                        android.graphics.Paint().apply {
-                            color = labelColorArgb
-                            textSize = labelTextSizePx
-                            textAlign = android.graphics.Paint.Align.CENTER
-                            isAntiAlias = true
-                        },
-                    )
-                }
-
-                val needleLength = radius - 34.dp.toPx()
-                val needleRadians = Math.toRadians(needleAngle.toDouble())
-                val needleEnd = Offset(
-                    x = center.x + needleLength * cos(needleRadians).toFloat(),
-                    y = center.y - needleLength * sin(needleRadians).toFloat(),
-                )
-
-                drawLine(
-                    brush = Brush.linearGradient(
-                        colors = listOf(
-                            speedGaugePremiumCenter.copy(alpha = 0.3f),
-                            speedGaugePremiumEnd.copy(alpha = 0.85f),
-                        ),
-                        start = center,
-                        end = needleEnd,
-                    ),
-                    start = center,
-                    end = needleEnd,
-                    strokeWidth = 9.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
-                drawLine(
-                    color = Color.White.copy(alpha = 0.95f),
-                    start = center,
-                    end = needleEnd,
-                    strokeWidth = 3.5.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
-
-                val rippleBase = 11.dp.toPx()
-                val rippleRadius = rippleBase + rippleProgress * 16.dp.toPx()
-                val rippleAlpha = (1f - rippleProgress) * 0.30f
-                drawCircle(
-                    color = speedGaugePremiumCenter.copy(alpha = rippleAlpha),
-                    radius = rippleRadius,
-                    center = center,
-                    style = Stroke(width = 2.dp.toPx()),
-                )
-                val rippleRadius2 = rippleBase + ((rippleProgress + 0.45f) % 1f) * 16.dp.toPx()
-                val rippleAlpha2 = (1f - ((rippleProgress + 0.45f) % 1f)) * 0.24f
-                drawCircle(
-                    color = speedGaugePremiumStart.copy(alpha = rippleAlpha2),
-                    radius = rippleRadius2,
-                    center = center,
-                    style = Stroke(width = 1.6.dp.toPx()),
-                )
-
-                drawCircle(
-                    brush = Brush.radialGradient(
-                        colors = listOf(
-                            Color.White,
-                            speedGaugePremiumCenter.copy(alpha = 0.95f),
-                            speedGaugePremiumStart.copy(alpha = 0.9f),
-                        ),
-                        center = center,
-                        radius = 16.dp.toPx(),
-                    ),
-                    radius = 12.dp.toPx(),
-                    center = center,
-                )
-                drawCircle(
-                    color = Color.White.copy(alpha = 0.95f),
-                    radius = 3.dp.toPx(),
-                    center = center,
-                )
-            }
-
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.align(Alignment.BottomCenter),
-            ) {
-                Text(
-                    text = speedDisplay.value,
-                    style = MaterialTheme.typography.headlineLarge.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 30.sp,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    ),
-                )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_speed_download),
-                        contentDescription = null,
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        text = speedDisplay.unit,
-                        style = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Medium,
-                            fontSize = 13.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
-                        ),
-                    )
-                }
-            }
+            drawHub(center = center, radius = 15.dp.toPx())
         }
     }
+}
+
+/**
+ * Progress arc that starts as a hairline at the tail and thickens towards the head, matching the
+ * comet-like sweep in the design. Compose has no variable-width stroke, so the arc is walked in
+ * short segments whose width, radius and colour are interpolated.
+ */
+private fun DrawScope.drawTaperedArc(
+    center: Offset,
+    outerRadius: Float,
+    progress: Float,
+    maxStroke: Float,
+) {
+    if (progress <= 0f) return
+
+    val minStroke = 1.5.dp.toPx()
+    val tailRadius = outerRadius - maxStroke * 0.55f
+    val sweptDegrees = SPEED_GAUGE_SWEEP * progress
+    val segmentDegrees = sweptDegrees / ARC_SEGMENTS
+
+    for (index in 0 until ARC_SEGMENTS) {
+        val fraction = index / (ARC_SEGMENTS - 1f)
+        val stroke = minStroke + (maxStroke - minStroke) * fraction * fraction
+        val radius = tailRadius + (outerRadius - tailRadius) * fraction
+        val color = lerp(speedGaugeArcTail, speedGaugeArcHead, fraction)
+
+        // Segments overlap by a hair so no seams show between them.
+        val startAngle = SPEED_GAUGE_START_ANGLE + index * segmentDegrees
+        drawArc(
+            color = color,
+            startAngle = startAngle,
+            sweepAngle = segmentDegrees * 1.35f,
+            useCenter = false,
+            topLeft = Offset(center.x - radius, center.y - radius),
+            size = Size(radius * 2f, radius * 2f),
+            style = Stroke(width = stroke, cap = StrokeCap.Butt),
+        )
+    }
+
+    // Rounded cap on the leading end.
+    val headAngle = Math.toRadians((SPEED_GAUGE_START_ANGLE + sweptDegrees).toDouble())
+    drawCircle(
+        color = speedGaugeArcHead,
+        radius = maxStroke / 2f,
+        center = Offset(
+            x = center.x + outerRadius * cos(headAngle).toFloat(),
+            y = center.y + outerRadius * sin(headAngle).toFloat(),
+        ),
+    )
+}
+
+private fun DrawScope.drawGaugeLabels(
+    center: Offset,
+    labelRadius: Float,
+    paint: android.graphics.Paint,
+    baselineShift: Float,
+) {
+    val lastIndex = speedGaugeLabels.lastIndex.coerceAtLeast(1)
+    speedGaugeLabels.forEachIndexed { index, label ->
+        val angle = Math.toRadians(gaugeAngleAt(index / lastIndex.toFloat()).toDouble())
+        drawContext.canvas.nativeCanvas.drawText(
+            label,
+            center.x + labelRadius * cos(angle).toFloat(),
+            center.y + labelRadius * sin(angle).toFloat() + baselineShift,
+            paint,
+        )
+    }
+}
+
+/** Tapered pointer: wide at the hub, sharp at the tip. */
+private fun DrawScope.drawNeedle(
+    center: Offset,
+    length: Float,
+    angleDegrees: Float,
+    baseHalfWidth: Float,
+) {
+    val radians = Math.toRadians(angleDegrees.toDouble())
+    val dirX = cos(radians).toFloat()
+    val dirY = sin(radians).toFloat()
+    // Perpendicular to the needle, used to spread the base.
+    val normalX = -dirY
+    val normalY = dirX
+
+    val tip = Offset(center.x + length * dirX, center.y + length * dirY)
+    val baseLeft = Offset(center.x + normalX * baseHalfWidth, center.y + normalY * baseHalfWidth)
+    val baseRight = Offset(center.x - normalX * baseHalfWidth, center.y - normalY * baseHalfWidth)
+
+    val needle = Path().apply {
+        moveTo(baseLeft.x, baseLeft.y)
+        lineTo(tip.x, tip.y)
+        lineTo(baseRight.x, baseRight.y)
+        close()
+    }
+
+    drawPath(
+        path = needle,
+        brush = Brush.linearGradient(
+            colors = listOf(speedGaugeArcHead, speedGaugeArcTail),
+            start = tip,
+            end = center,
+        ),
+    )
+}
+
+/** Hub with the soft halo the design shows behind the pivot. */
+private fun DrawScope.drawHub(center: Offset, radius: Float) {
+    drawCircle(
+        brush = Brush.radialGradient(
+            colors = listOf(
+                speedGaugeArcHead.copy(alpha = 0.28f),
+                Color.Transparent,
+            ),
+            center = center,
+            radius = radius * 2.6f,
+        ),
+        radius = radius * 2.6f,
+        center = center,
+    )
+    drawCircle(
+        brush = Brush.linearGradient(
+            colors = listOf(speedGaugeArcHead, speedGaugeArcTail),
+            start = Offset(center.x - radius, center.y - radius),
+            end = Offset(center.x + radius, center.y + radius),
+        ),
+        radius = radius,
+        center = center,
+    )
 }

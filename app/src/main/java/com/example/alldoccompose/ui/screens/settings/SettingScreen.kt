@@ -4,9 +4,7 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -129,13 +127,11 @@ fun SettingScreen(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 10.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(0.dp),
+                .padding(horizontal = 20.dp, vertical = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
 
             SettingSectionLabel(text = stringResource(R.string.settings_appearance))
-
-            Spacer(Modifier.height(8.dp))
 
             SettingGroupCard {
                 ThemeModeSelector(
@@ -144,11 +140,7 @@ fun SettingScreen(
                 )
             }
 
-            Spacer(Modifier.height(18.dp))
-
             SettingSectionLabel(text = stringResource(R.string.settings_more))
-
-            Spacer(Modifier.height(8.dp))
 
             SettingGroupCard {
                 SettingItem(
@@ -214,8 +206,6 @@ fun SettingScreen(
                     },
                 )
             }
-
-            Spacer(Modifier.height(8.dp))
         }
     }
 }

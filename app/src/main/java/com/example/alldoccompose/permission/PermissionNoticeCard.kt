@@ -61,7 +61,7 @@ fun PermissionNoticeCard(
                 scaleX = scale.value
                 scaleY = scale.value
             },
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
             containerColor = colorScheme.secondaryContainer,
             contentColor = colorScheme.onSecondaryContainer,

@@ -26,6 +26,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
+import com.example.alldoccompose.ui.common.ShimmerBlock
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.screens.contacts.model.ContactMenuItem
 import com.example.alldoccompose.ui.theme.AppMainColor
@@ -37,13 +38,12 @@ fun ContactMenuCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     isCountLoading: Boolean = false,
-)
-{
+) {
     Card(
         modifier = modifier
             .fillMaxWidth()
             .bounceClick(onClick = onClick),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(12.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
         ),
@@ -57,8 +57,7 @@ fun ContactMenuCard(
         ) {
             Image(
                 painter = painterResource(item.iconRes),
-                contentDescription = null,
-                modifier = Modifier.size(48.dp),
+                contentDescription = null
             )
 
             Spacer(Modifier.width(14.dp))
@@ -73,13 +72,13 @@ fun ContactMenuCard(
                     ),
                 )
                 if (isCountLoading) {
-                    Box(
+                    ShimmerBlock(
                         modifier = Modifier
                             .padding(top = 6.dp)
                             .width(96.dp)
                             .height(14.dp)
-                            .clip(RoundedCornerShape(4.dp))
                             .shimmer(),
+                        corner = 4.dp,
                     )
                 } else {
                     Text(

@@ -1,19 +1,16 @@
 <resources>
     <string name="app_name">Smart Phone Cleaner &amp; Booster</string>
-    <string name="continueTv">Continue</string>
     <string name="skip">Skip</string>
     <string name="next">Next</string>
     <string name="get_started">Get Started</string>
     <string name="item_home">Home</string>
     <string name="item_tool">Tools</string>
     <string name="item_settings">Settings</string>
-    <string name="item_battery">Battery</string>
     <string name="light_theme">Light</string>
     <string name="dark_theme">Dark</string>
     <string name="settings_appearance">Appearance</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_desc">Choose light or dark mode</string>
-    <string name="splash_description">Smart Phone Cleaning &amp; Storage Manager</string>
     <string name="splash_brand_smart">Smart</string>
     <string name="splash_brand_cleaner">Cleaner</string>
     <string name="splash_tagline_boost">Boost</string>
@@ -24,14 +21,10 @@
     <string name="wa_cleaner">WA Cleaner</string>
     <string name="file_cleaner">File Cleaner</string>
     <string name="app_cleaner">App Manager</string>
-    <string name="storage_of_percentage">60% of storage</string>
     <string name="smart_cleaning">Smart Cleaning</string>
     <string name="junk_files">Junk files</string>
-    <string name="junk_files_size">0 B</string>
     <string name="junkFiles">Junk Files</string>
-    <string name="junk_size">4.69</string>
     <string name="cleaner">Cleaner</string>
-    <string name="no_personal_data">No personal data is deleted in this process</string>
     <string name="temporary_files">Temporary files</string>
     <string name="cache_files">Cache files</string>
     <string name="apk_cache_files">APK Cache files</string>
@@ -41,8 +34,6 @@
     <string name="never_used">Never Used</string>
     <string name="installed_apk">Installed</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
-    <string name="cleaning_in_progress">Cleaning…</string>
-    <string name="cleaner_success_message">%1$s of files cleaned and space freed</string>
     <string name="audio">Audios</string>
     <string name="video">Videos</string>
 
@@ -60,8 +51,6 @@
     <string name="remaining_memory">Remaining Memory</string>
     <string name="of_storage">of %1$s</string>
     <string name="wa_storage_of_device">of %1$s device storage</string>
-    <string name="used_label">Used</string>
-    <string name="device_free">Free</string>
     <string name="size_label">Size %1$s</string>
     <string name="scanning">Scanning…</string>
     <string name="see_all">See All</string>
@@ -74,7 +63,6 @@
     <string name="n_selected">%1$d Selected</string>
     <string name="delete_button">Delete (%1$s)</string>
     <string name="compress_save">Compress &amp; Save (%1$s)</string>
-    <string name="remove_button">Delete (%1$s)</string>
     <string name="uninstall_button">Uninstall</string>
     <string name="clear_selection">Clear selection</string>
     <string name="sort_by">Sort by: %1$s</string>
@@ -96,39 +84,22 @@
     <string name="app_last_used_one_week_ago">Used 1 week ago</string>
     <string name="app_last_used_on_date">Last used %1$s</string>
     <string name="close">Close</string>
-    <string name="cancel">Cancel</string>
     <string name="delete_dialog_title">Delete</string>
     <string name="delete_dialog_message">Are you sure you want to permanently delete these files?</string>
     <string name="delete_dialog_confirm">Delete</string>
     <string name="delete_dialog_confirm_countdown">Delete (%1$ds)</string>
-    <string name="deletion_success_congrats">Congratulations!</string>
-    <string name="deletion_success_title">Storage Cleanup Completed</string>
     <string name="deletion_success_freed">Freed up</string>
-    <string name="deletion_success_clean_more">Clean More Medias</string>
 
     <!-- Settings Screen -->
-    <string name="settings_remove_ads">Remove ADS</string>
-    <string name="settings_remove_ads_desc">Enjoy seamless experience</string>
-    <string name="settings_general">General</string>
-    <string name="settings_add_widgets">Add Widgets</string>
-    <string name="settings_add_widgets_desc">Make your experience better with widget.</string>
     <string name="widget_phone_cleaner">Phone Cleaner</string>
     <string name="widget_phone_cleaner_desc">Powerful widget to quickly free up space</string>
     <string name="widget_clean_size">Clean %1$s</string>
-    <string name="widget_remove_duplicate">Remove Duplicate</string>
-    <string name="widget_remove_duplicate_desc">Find Duplicate files and free extra space</string>
-    <string name="widget_remove_size">Remove %1$s</string>
-    <string name="widget_media_compressor">Media Compressor</string>
-    <string name="widget_media_compressor_desc">Use this widget to save your space</string>
-    <string name="widget_save_size">Save %1$s</string>
-    <string name="widget_add_to_widgets">Add to Widgets</string>
     <string name="widget_pin_not_supported">Long press home screen, choose Widgets, then add Phone Cleaner manually.</string>
     <string name="widget_already_added">Widget already added. Existing widget updated.</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_value">English</string>
     <string name="settings_more">More</string>
     <string name="settings_app_version">App Version</string>
-    <string name="settings_app_version_value">2.3.5</string>
     <string name="settings_rate_us">Rate Us</string>
     <string name="settings_rate_us_desc">Your feedback and rating matters</string>
     <string name="settings_privacy_policy">Privacy Policy</string>
@@ -141,7 +112,6 @@
     <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Duplicate Photos</string>
     <string name="similar_photos">Similar Photos</string>
-    <string name="similar_photos_desc">Clean visually similar photos from your device</string>
     <string name="image_categories">Smart Categories</string>
     <string name="home_section_categories">Smart Albums</string>
     <string name="home_section_categories_desc">AI-sorted photos by scene, people &amp; more</string>
@@ -149,8 +119,6 @@
     <string name="home_section_photos_desc">Duplicates, similar shots &amp; screenshots</string>
     <string name="home_section_videos">Video Manager</string>
     <string name="home_section_videos_desc">Browse clips and remove duplicates</string>
-    <string name="home_section_duplicates">Remove Duplicates</string>
-    <string name="home_section_duplicates_desc">Find duplicate audios and files to free space</string>
     <string name="no_image_categories">No categorized photos found</string>
     <string name="category_photo_count">%1$d photos · %2$s</string>
     <string name="dup_photos_desc">Clean duplicate photos from your device</string>
@@ -166,10 +134,6 @@
     <string name="dup_files">Duplicate Files</string>
     <string name="dup_files_desc">Clean duplicate files from your device</string>
     <string name="keep_best_shots">Keep Best Shots</string>
-    <string name="n_images_group">%1$d Images (%2$s)</string>
-    <string name="n_videos_group">%1$d %2$s (%3$s)</string>
-    <string name="n_audios_group">%1$d %2$s (%3$s)</string>
-    <string name="n_files_group">%1$d %2$s (%3$s)</string>
     <string name="no_duplicate_photos">No duplicate photos found</string>
     <string name="no_similar_photos">No similar photos found</string>
     <string name="no_screenshot_photos">No screenshot photos found</string>
@@ -189,7 +153,6 @@
     <string name="usage_access_permission_required">Usage access is required to list installed apps.</string>
     <string name="go">Go</string>
     <string name="allow">Allow</string>
-    <string name="retry">Retry</string>
 
     <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Remove Duplicate</string>
@@ -225,7 +188,6 @@
     <string name="battery_power">Power Source</string>
     <string name="battery_technology">Technology</string>
     <string name="battery_current">Current Draw</string>
-    <string name="battery_step_number">%1$d.</string>
     <string name="battery_optimize_now">Optimize Now</string>
     <string name="battery_optimizing">Optimizing…</string>
     <string name="battery_select_steps">Choose optimizations</string>
@@ -261,15 +223,12 @@
     <string name="please_rate">Please Rate</string>
     <string name="rate_us_description">"If you Enjoy using our app,\nPlease rate us "</string>
     <string name="done">Done</string>
-    <string name="you_are_connected_to_the_internet">You are connected to the internet</string>
 
     <!-- Internet Speed Test -->
-    <string name="no_internet_connection">No internet connection</string>
     <string name="no_network_connection">No Network Connection</string>
     <string name="no_network_connection_subtitle">Turn on Wi-Fi or mobile data to measure your download and upload speeds.</string>
     <string name="later">Later</string>
     <string name="connect_to_internet">Connect to Internet</string>
-    <string name="speed_test_checking_connection">Checking internet connection…</string>
     <string name="speed_test_preparing">Preparing speed test…</string>
     <string name="speed_test_connecting">Connecting to server…</string>
     <string name="speed_test_testing_download">Testing download speed…</string>
@@ -287,21 +246,12 @@
     <string name="clean_now">Clean Now</string>
     <string name="app_cleaner_desc">See which apps hog storage and screen time</string>
     <string name="compress">Compress</string>
-    <string name="photo_compress_selected_summary">You have selected %1$d photos taking a total of %2$s of storage space on your device</string>
-    <string name="photo_compress_result_summary">After compression, size is %1$s (saved %2$s)</string>
     <string name="compress_level">%1$s%% compress</string>
-    <string name="photo_compress_level_hint">Higher compression means smaller file size</string>
-    <string name="photo_compress_compare">Compare before &amp; after</string>
-    <string name="compress_with_size">Compress (%1$d / %2$s)</string>
-    <string name="compress_done">Compressed</string>
-    <string name="save">Save</string>
     <string name="save_size">Save %1$s</string>
-    <string name="saving">Saving…</string>
     <string name="save_photos_failed">Failed to save photos. Please try again.</string>
-    <string name="max_photos_selected">You can select up to 10 photos</string>
     <string name="video_player">Video Player</string>
     <string name="contacts">Contacts</string>
-    <string name="contact_section_duplicate">Duplicate</string>
+    <string name="contact_section_duplicates">Duplicates</string>
     <string name="contact_section_incomplete">Incomplete</string>
     <string name="contact_section_general">General</string>
     <string name="contact_duplicate_names">Duplicate Names</string>
@@ -317,6 +267,9 @@
     <string name="contact_create_backup">Create Backup</string>
     <string name="contact_restore_backup">Restore Backup</string>
     <string name="contact_no_backups_found">There are no backups found!</string>
+    <string name="contact_delete_backup">Delete backup</string>
+    <string name="contact_delete_backup_title">Delete backup?</string>
+    <string name="contact_delete_backup_message">This saved backup will be removed permanently. Your contacts on the phone are not affected.</string>
     <string name="contact_backup_contacts_count">%1$d contacts</string>
     <string name="contact_backup_header_subtitle">%1$d Contacts • %2$s</string>
     <string name="contact_backup_not_found">Backup not found</string>
@@ -325,7 +278,6 @@
     <string name="contact_backup_count_label">Backup: %1$d</string>
     <string name="coming_soon">Coming soon</string>
     <string name="unselect_all">Unselect All</string>
-    <string name="grant_permission">Grant permission</string>
     <string name="allow_access">Allow Access</string>
     <string name="contact_need_access_title">Need Access To Start Scanning</string>
     <string name="contact_need_access_message">Cleanup needs access to your contacts.</string>
@@ -344,7 +296,6 @@
     <string name="contact_delete_selected">Delete selected (%1$d)</string>
     <string name="compressor">Compressor</string>
     <string name="video_compressor">Video Compressor</string>
-    <string name="vid">Video Compressor</string>
     <string name="before">Before</string>
     <string name="original">Original</string>
     <string name="pixel_perfect">Pixel Perfect</string>
@@ -360,72 +311,54 @@
     <string name="compress_success_hint">Keep the new version and delete the original to free up space.</string>
     <string name="keep_both">Keep both</string>
     <string name="delete_original_photo">Delete original photo</string>
-    <string name="delete_original_photos">Delete original photos</string>
-    <string name="new_version">New Version</string>
     <string name="delete_original_video">Delete original video</string>
     <string name="save_videos_failed">Could not save compressed video</string>
-    <string name="scan_for_junk">Scan for junk</string>
-    <string name="reclaim">Reclaim %1$s %2$s of storage by deleting junk files</string>
-    <string name="home_junk_card_desc">Safely find app cache, temporary files, old APKs, and other clutter you can remove.</string>
-    <string name="home_junk_card_ready_hint">Junk found — review items and clean to free up space.</string>
-    <string name="home_junk_card_empty">Nothing to clean right now. Run a scan to check for new junk on your phone.</string>
-    <string name="home_junk_scan_now">Scan now</string>
     <string name="home_junk_scanning_hint">Checking cache, temp files, and leftovers…</string>
-    <string name="home_junk_includes">Scans: cache · temp files · APK leftovers · residuals</string>
 
     <!-- Upgrade / Pro -->
     <string name="upgrade_title">Clean Your Storage</string>
     <string name="upgrade_subtitle">Get rid of what you don\'t need</string>
     <string name="upgrade_photos">Photos</string>
     <string name="upgrade_files">Files</string>
-    <string name="upgrade_storage_used">%1$d from 100%% used</string>
     <string name="upgrade_feature_unlimited">Unlimited storage optimizations</string>
     <string name="upgrade_feature_compress">Compress Photos &amp; Videos</string>
     <string name="upgrade_feature_ai">AI Cleanup &amp; Smart Albums</string>
-    <string name="upgrade_feature_no_ads">No Ads &amp; VIP Support</string>
     <string name="upgrade_pro_card_title">AI Cleanup Pro</string>
     <string name="upgrade_pro_card_features">Smart Photo Cleanup, Video Compress, Duplicate Remover, No Limits</string>
     <string name="upgrade_free_trial_enabled">Free trial enabled</string>
     <string name="upgrade_yearly_access">YEARLY ACCESS</string>
     <string name="upgrade_weekly_access">WEEKLY ACCESS</string>
-    <string name="upgrade_monthly_access">MONTHLY ACCESS</string>
     <string name="upgrade_best_offer">BEST OFFER</string>
     <string name="upgrade_just_per_year">Just %1$s per year</string>
     <string name="upgrade_per_week">%1$s per week</string>
-    <string name="upgrade_per_month">%1$s / month</string>
     <string name="upgrade_trial_plan_title">%1$d-DAY FREE TRIAL</string>
     <string name="upgrade_then_per_week">Then %1$s per week</string>
-    <string name="upgrade_then_per_year">Then %1$s / year</string>
-    <string name="upgrade_due_today">Due today</string>
-    <string name="upgrade_due_on">Due %1$s</string>
     <string name="upgrade_from_today">From Today</string>
     <string name="upgrade_to_date">To %1$s</string>
     <string name="upgrade_days_free">%1$d Days Free</string>
-    <string name="upgrade_free_price">%1$s0.00</string>
     <string name="upgrade_price_zero">Rs0.00</string>
     <string name="upgrade_start_free_trial">Start Free Trial</string>
     <string name="upgrade_continue">Continue</string>
-    <string name="upgrade_try_free">Try Free</string>
     <string name="upgrade_restore">Restore</string>
     <string name="upgrade_privacy">Privacy</string>
     <string name="upgrade_terms">Terms</string>
     <string name="upgrade_cancel_anytime">Cancel anytime</string>
     <string name="upgrade_auto_renew">Auto Renewable. Cancel Anytime.</string>
     <string name="upgrade_trial_then_price">%1$d days free trial, then %2$s</string>
-    <string name="upgrade_unlock_trial">Unlock your free trial</string>
-    <string name="upgrade_reminder_title">Receive a reminder</string>
-    <string name="upgrade_reminder_desc">We\'ll remind you before your trial ends</string>
-    <string name="upgrade_subscription_starts">Start your subscription</string>
-    <string name="upgrade_subscription_activates">Your subscription activates on %1$s</string>
     <string name="welcome_to_pro_version">Welcome to Pro!</string>
     <string name="upgrade_restore_success">Purchases restored</string>
     <string name="upgrade_restore_empty">No purchases found</string>
     <string name="weekly">Weekly</string>
-    <string name="monthly">Monthly</string>
-    <string name="yearly">Yearly</string>
     <string name="smart_cleaning_desc">Junk found- Review Items and clean to free up space</string>
     <string name="home_sub_title"><![CDATA[Cleaner & Booster]]></string>
     <string name="phone">Phone</string>
     <string name="no_data">No Data</string>
+
+    <!-- Billing / generic messages -->
+    <string name="error_billing_issue">Billing issue. Please try again.</string>
+    <string name="error_sku_not_valid">This product is not available.</string>
+    <string name="error_already_purchased">Already purchased!</string>
+    <string name="error_billing_launch_failed">Could not open the purchase screen.</string>
+    <string name="error_not_found">Not found</string>
 
 </resources>

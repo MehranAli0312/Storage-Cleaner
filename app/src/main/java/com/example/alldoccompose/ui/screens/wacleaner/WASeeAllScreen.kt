@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SecondaryTabRow
@@ -155,7 +156,12 @@ fun WASeeAllScreen(
         SecondaryTabRow(
             selectedTabIndex = selectedTab,
             containerColor = MaterialTheme.colorScheme.background,
-            divider = {},
+            divider = {
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f),
+                    thickness = 0.5.dp,
+                )
+            },
             indicator = {
                 TabRowDefaults.SecondaryIndicator(
                     modifier = Modifier.tabIndicatorOffset(selectedTab, matchContentSize = true),
@@ -243,10 +249,10 @@ fun WASeeAllScreen(
                 selectedPaths.clear()
                 if (result.deletedCount > 0) {
                     navController.navigateToSuccess(
-                    deletedCount = result.deletedCount,
-                    freedBytes = result.freedBytes,
-                    callerRoute = NavRoute.WACleanerScreenRoute.route,
-                )
+                        deletedCount = result.deletedCount,
+                        freedBytes = result.freedBytes,
+                        callerRoute = NavRoute.WACleanerScreenRoute.route,
+                    )
                 }
             }
         },

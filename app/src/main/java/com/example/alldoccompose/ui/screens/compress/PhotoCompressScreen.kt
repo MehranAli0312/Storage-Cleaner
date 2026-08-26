@@ -46,7 +46,6 @@ fun PhotoCompressScreen(
     ) {
         AppBar(
             text = stringResource(R.string.photo_compressor),
-            mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_back),

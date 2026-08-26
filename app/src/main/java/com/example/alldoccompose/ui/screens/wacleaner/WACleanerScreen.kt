@@ -2,6 +2,7 @@ package com.example.alldoccompose.ui.screens.wacleaner
 
 import android.os.Environment
 import android.os.StatFs
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +27,6 @@ import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.wacleaner.components.MediaSection
-import com.example.alldoccompose.ui.screens.wacleaner.components.MediaSectionDivider
 import com.example.alldoccompose.ui.screens.wacleaner.components.StorageIndicatorCard
 import com.example.alldoccompose.ui.screens.wacleaner.data.allItems
 import com.example.alldoccompose.ui.screens.wacleaner.data.isLoading
@@ -62,7 +62,7 @@ fun WACleanerScreen(
     val totalWaSizeBytes = imageItems.totalBytes() + videoItems.totalBytes() +
             audioItems.totalBytes() + documentItems.totalBytes()
 
-    val (totalDeviceBytes, freeDeviceBytes) = remember {
+    val (totalDeviceBytes, _) = remember {
         runCatching {
             val stat = StatFs(Environment.getExternalStorageDirectory().path)
             stat.totalBytes to stat.availableBytes
@@ -96,26 +96,25 @@ fun WACleanerScreen(
             modifier = Modifier
                 .weight(1f),
         ) {
-            StorageIndicatorCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 10.dp)
-                    .padding(top = 8.dp, bottom = 12.dp),
-                waPercent = waPercent,
-                waUsedBytes = totalWaSizeBytes,
-                totalDeviceBytes = totalDeviceBytes,
-                freeDeviceBytes = freeDeviceBytes,
-            )
-
-
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
-                contentPadding = PaddingValues(top = 6.dp, bottom = 24.dp),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+                verticalArrangement = Arrangement.spacedBy(20.dp),
             ) {
+                item(key = "wa_storage_card") {
+                    StorageIndicatorCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        waPercent = waPercent,
+                        waUsedBytes = totalWaSizeBytes,
+                        totalDeviceBytes = totalDeviceBytes,
+                    )
+                }
+
                 item {
                     MediaSection(
+                        mediaType = WhatsAppMediaType.IMAGE,
                         title = stringResource(R.string.images),
                         items = imageItems,
                         isLoading = imagesState.isLoading(),
@@ -129,9 +128,9 @@ fun WACleanerScreen(
                         }
                     )
                 }
-                item { MediaSectionDivider() }
                 item {
                     MediaSection(
+                        mediaType = WhatsAppMediaType.VIDEO,
                         title = stringResource(R.string.video),
                         items = videoItems,
                         isLoading = videosState.isLoading(),
@@ -145,9 +144,9 @@ fun WACleanerScreen(
                         }
                     )
                 }
-                item { MediaSectionDivider() }
                 item {
                     MediaSection(
+                        mediaType = WhatsAppMediaType.AUDIO,
                         title = stringResource(R.string.audio),
                         items = audioItems,
                         isLoading = audiosState.isLoading(),
@@ -159,9 +158,9 @@ fun WACleanerScreen(
                         }
                     )
                 }
-                item { MediaSectionDivider() }
                 item {
                     MediaSection(
+                        mediaType = WhatsAppMediaType.DOCUMENT,
                         title = stringResource(R.string.files),
                         items = documentItems,
                         isLoading = documentsState.isLoading(),

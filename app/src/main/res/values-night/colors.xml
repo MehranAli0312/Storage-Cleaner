@@ -1,0 +1,4 @@
+<resources>
+    <!-- Pre-splash window background in dark mode. Matches the Compose BackgroundDark. -->
+    <color name="splash_background">#FF080B0F</color>
+</resources>

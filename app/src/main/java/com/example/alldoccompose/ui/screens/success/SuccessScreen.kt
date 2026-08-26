@@ -1,22 +1,16 @@
-﻿package com.example.alldoccompose.ui.screens.success
+package com.example.alldoccompose.ui.screens.success
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -28,12 +22,14 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.alldoccompose.R
 import com.example.alldoccompose.ui.common.LottieView
+import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.graph.navigateClearingBackStack
 import com.example.alldoccompose.ui.graph.navigateFromHomeClearingBackStack
 import com.example.alldoccompose.ui.models.successItems
 import com.example.alldoccompose.ui.screens.components.CleanerCard
 import com.example.alldoccompose.ui.screens.success.components.DeletionStatCard
+import com.example.alldoccompose.ui.theme.AppMainColor
 import com.example.alldoccompose.util.formatStorageSize
 
 @Composable
@@ -47,72 +43,69 @@ fun SuccessScreen(
     }
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
     ) {
-        IconButton(
-            onClick = {
-                navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)
-            },
-            modifier = Modifier.padding(start = 4.dp, top = 4.dp),
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_close),
-                contentDescription = stringResource(R.string.back),
-                tint = MaterialTheme.colorScheme.onBackground,
-            )
-        }
+        Icon(
+            painter = painterResource(R.drawable.ic_close),
+            contentDescription = stringResource(R.string.back),
+            tint = MaterialTheme.colorScheme.onBackground,
+            modifier = Modifier
+                .padding(top = 30.dp, start = 20.dp)
+                .size(26.dp)
+                .bounceClick {
+                    navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)
+                },
+        )
 
-        Column(
+        LazyColumn(
             modifier = Modifier
                 .weight(1f)
                 .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 10.dp),
+                .padding(horizontal = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            LottieView(
-                animationRes = R.raw.cleaner_success,
-                modifier = Modifier
-                    .size(150.dp)
-            )
-
-            Spacer(Modifier.height(5.dp))
-
-            Row(
-                modifier = Modifier
-                    .wrapContentSize()
-                    .padding(horizontal = 24.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                DeletionStatCard(
-                    iconRes = R.drawable.ic_delete,
-                    label = pluralStringResource(
-                        R.plurals.deletion_success_deleted_items,
-                        deletedCount
-                    ),
-                    value = "$deletedCount",
-                    modifier = Modifier.wrapContentSize(),
-                )
-                DeletionStatCard(
-                    iconRes = R.drawable.ic_free_files,
-                    label = stringResource(R.string.deletion_success_freed),
-                    value = freedBytes.formatStorageSize(),
-                    modifier = Modifier.wrapContentSize(),
+            item(key = "success_animation") {
+                LottieView(
+                    animationRes = R.raw.cleaner_success,
+                    modifier = Modifier.size(120.dp),
                 )
             }
 
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                items(successItems) { item ->
-                    CleanerCard(item = item) {
-                        navController.navigateFromHomeClearingBackStack(item.route)
-                    }
+            item(key = "success_stats") {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(20.dp),
+                ) {
+                    DeletionStatCard(
+                        iconRes = R.drawable.ic_delete,
+                        label = pluralStringResource(
+                            R.plurals.deletion_success_deleted_items,
+                            deletedCount,
+                        ),
+                        value = "($deletedCount)",
+                        accentColor = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.weight(1f),
+                    )
+                    DeletionStatCard(
+                        iconRes = R.drawable.ic_free_files,
+                        label = stringResource(R.string.deletion_success_freed),
+                        value = freedBytes.formatStorageSize(),
+                        accentColor = AppMainColor,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+
+            items(
+                items = successItems,
+                key = { it.route },
+                contentType = { "cleaner_card" },
+            ) { item ->
+                CleanerCard(item = item) {
+                    navController.navigateFromHomeClearingBackStack(item.route)
                 }
             }
         }
     }
 }
-

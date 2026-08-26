@@ -2,6 +2,7 @@ package com.example.alldoccompose.ui.screens.appcleaner.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,14 +11,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,16 +34,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.graphics.drawable.toBitmap
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.AppInfo
 import com.example.alldoccompose.ui.common.AnimatedButton
 import com.example.alldoccompose.ui.common.AppCheckbox
-import com.example.alldoccompose.ui.theme.AppTheme
+import com.example.alldoccompose.ui.common.ShimmerBlock
 import com.example.alldoccompose.util.formatStorageSize
+import com.example.alldoccompose.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
-import com.valentinilk.shimmer.rememberShimmer
 import com.valentinilk.shimmer.shimmer
+
+private val AppCardShape = RoundedCornerShape(12.dp)
 
 @Composable
 internal fun ApkList(
@@ -56,17 +59,14 @@ internal fun ApkList(
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(15.dp),
     ) {
-        items(items = items, key = { it.path }) { apk ->
+        items(items = items, key = { it.path }, contentType = { "app" }) { apk ->
             ApkListItem(
                 apk = apk,
                 isSelected = apk.path == selectedPath,
                 onToggle = { onSelect(apk.path) },
-            )
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.1f),
-                thickness = 0.5.dp,
             )
         }
     }
@@ -85,59 +85,56 @@ internal fun ApkListItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(AppCardShape)
+            .background(MaterialTheme.colorScheme.secondaryContainer)
             .clickable(onClick = onToggle)
-            .padding(horizontal = 6.dp, vertical = 10.dp),
+            .padding(13.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(52.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(AppTheme.extendedColors.softAccent),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (imageBitmap != null) {
-                Image(
-                    bitmap = imageBitmap,
-                    contentDescription = apk.appName,
-                    modifier = Modifier
-                        .size(36.dp)
-                        .clip(RoundedCornerShape(8.dp)),
-                )
-            } else {
-                Icon(
-                    painter = painterResource(R.drawable.ic_apk_cache),
-                    contentDescription = apk.appName,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(24.dp),
-                )
-            }
+        if (imageBitmap != null) {
+            Image(
+                bitmap = imageBitmap,
+                contentDescription = apk.appName,
+                modifier = Modifier.size(30.dp),
+            )
+        } else {
+            Icon(
+                painter = painterResource(R.drawable.ic_apk_cache),
+                contentDescription = apk.appName,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(30.dp),
+            )
         }
 
-        Spacer(Modifier.width(12.dp))
-
-        Column(modifier = Modifier.weight(1f)) {
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
+        ) {
             Text(
                 text = apk.appName.ifBlank { apk.path.substringAfterLast("/") },
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = buildString {
                     append(apk.lastUsedLabel.ifBlank { stringResource(R.string.app_not_in_use) })
-                    append("  •  ")
+                    append("   ")
                     append((apk.sizeKb.toLong() * 1024L).formatStorageSize())
                 },
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 11.sp,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-
-        Spacer(Modifier.width(8.dp))
 
         AppCheckbox(
             checked = isSelected,
@@ -148,45 +145,57 @@ internal fun ApkListItem(
 
 @Composable
 internal fun ApkListShimmer(modifier: Modifier = Modifier) {
-    val shimmer = rememberShimmer(shimmerBounds = ShimmerBounds.View)
+    // Window bounds so every row's placeholders share one sweep across the screen; with View
+    // bounds each small block would run its own highlight and the rows would look out of step.
+    val shimmer = rememberAppShimmer(ShimmerBounds.Window)
+
     LazyColumn(
-        modifier = modifier
-            .fillMaxWidth()
-            .shimmer(shimmer),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(0.dp),
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(15.dp),
+        userScrollEnabled = false,
     ) {
-        items(12) {
+        items(10) {
+            // The card itself stays static — only its contents shimmer.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 6.dp, vertical = 12.dp),
+                    .background(MaterialTheme.colorScheme.secondaryContainer, AppCardShape)
+                    .padding(13.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Box(
+                ShimmerBlock(
                     modifier = Modifier
-                        .size(52.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(AppTheme.extendedColors.mediaPlaceholder),
+                        .size(30.dp)
+                        .shimmer(shimmer),
+                    corner = 8.dp,
                 )
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Box(
+
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .shimmer(shimmer),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    ShimmerBlock(
                         modifier = Modifier
-                            .fillMaxWidth(0.55f)
-                            .size(14.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(AppTheme.extendedColors.mediaPlaceholder),
+                            .fillMaxWidth(0.5f)
+                            .height(13.dp),
                     )
-                    Spacer(Modifier.size(6.dp))
-                    Box(
+                    ShimmerBlock(
                         modifier = Modifier
-                            .fillMaxWidth(0.35f)
-                            .size(11.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(AppTheme.extendedColors.mediaPlaceholder),
+                            .fillMaxWidth(0.7f)
+                            .height(11.dp),
                     )
                 }
+
+                ShimmerBlock(
+                    modifier = Modifier
+                        .size(16.dp)
+                        .shimmer(shimmer),
+                    corner = 5.dp,
+                )
             }
         }
     }
@@ -207,13 +216,13 @@ internal fun UsageAccessRequiredHint(
             Text(
                 text = stringResource(R.string.usage_access_permission_required),
                 style = MaterialTheme.typography.bodyMedium.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 ),
             )
             Spacer(modifier = Modifier.size(16.dp))
             AnimatedButton(
-                cornerRadius = 12.dp,
+                cornerRadius = 40.dp,
                 onClick = onAllowClick,
             ) {
                 Text(
@@ -230,12 +239,48 @@ internal fun UsageAccessRequiredHint(
 
 @Composable
 internal fun ApkEmptyHint(modifier: Modifier = Modifier) {
-    Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Text(
-            text = stringResource(R.string.no_media_found, stringResource(R.string.apk_files)),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
-            ),
-        )
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(20.dp),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(AppCardShape)
+                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .padding(13.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(15.dp),
+        ) {
+            Image(
+                painter = painterResource(R.drawable.no_data),
+                contentDescription = null,
+                modifier = Modifier.size(34.dp),
+            )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(3.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.no_data),
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        color = MaterialTheme.colorScheme.onBackground,
+                    ),
+                )
+                Text(
+                    text = stringResource(
+                        R.string.no_media_found,
+                        stringResource(R.string.apk_files),
+                    ),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 11.sp,
+                    ),
+                )
+            }
+        }
     }
 }

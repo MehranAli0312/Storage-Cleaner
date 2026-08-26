@@ -125,7 +125,7 @@ private fun StorageAppBadge(
                 modifier = Modifier
                     .size(64.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(extended.softAccent)
+                    .background(MaterialTheme.colorScheme.secondaryContainer)
                     .border(1.dp, extended.cardBorder, RoundedCornerShape(16.dp)),
                 contentAlignment = Alignment.Center,
             ) {

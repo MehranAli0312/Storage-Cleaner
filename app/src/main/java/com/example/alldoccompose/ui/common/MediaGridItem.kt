@@ -32,6 +32,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.MediaFile
+import com.example.alldoccompose.ui.screens.contacts.components.duplicate.commonShape
 import com.example.alldoccompose.ui.theme.AppTheme
 import com.example.alldoccompose.util.formatStorageSize
 import java.io.File
@@ -79,15 +80,14 @@ private fun MediaGridItem(
     onPlay: () -> Unit,
     onItemClick: (() -> Unit)?,
 ) {
-    val thumbShape = RoundedCornerShape(12.dp)
     val onThumbnailClick = onItemClick ?: onToggle
     Column(modifier = Modifier.clickable(onClick = onThumbnailClick)) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(thumbShape)
-                .background(AppTheme.extendedColors.mediaPlaceholder),
+                .clip(commonShape())
+                .background(MaterialTheme.colorScheme.secondaryContainer),
         ) {
             AsyncImage(
                 model = ImageRequest.Builder(LocalContext.current)

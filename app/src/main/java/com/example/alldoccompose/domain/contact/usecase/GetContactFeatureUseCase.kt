@@ -8,7 +8,10 @@ import kotlinx.coroutines.flow.Flow
 class GetContactFeatureUseCase(
     private val contactsRepository: ContactsRepository,
 ) {
-    fun observe(filter: ContactFeatureFilter): Flow<ContactFeatureProgress> {
-        return contactsRepository.queryFeatureFlow(filter)
+    fun observe(
+        filter: ContactFeatureFilter,
+        forceRefresh: Boolean = false,
+    ): Flow<ContactFeatureProgress> {
+        return contactsRepository.queryFeatureFlow(filter, forceRefresh)
     }
 }

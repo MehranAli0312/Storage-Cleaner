@@ -1,6 +1,7 @@
 package com.example.alldoccompose.di
 
 import com.example.alldoccompose.domain.contact.usecase.CreateContactBackupUseCase
+import com.example.alldoccompose.domain.contact.usecase.DeleteContactBackupUseCase
 import com.example.alldoccompose.domain.contact.usecase.DeleteContactsUseCase
 import com.example.alldoccompose.domain.contact.usecase.GetContactBackupDetailUseCase
 import com.example.alldoccompose.domain.contact.usecase.GetContactFeatureUseCase
@@ -61,4 +62,5 @@ val useCaseModule = module {
     factory { GetContactBackupDetailUseCase(get()) }
     factory { CreateContactBackupUseCase(get()) }
     factory { RestoreContactBackupUseCase(get()) }
+    factory { DeleteContactBackupUseCase(get()) }
 }

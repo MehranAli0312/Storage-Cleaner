@@ -10,13 +10,12 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,14 +28,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.WhatsAppMediaEntity
 import com.example.alldoccompose.ui.common.AppCheckbox
-import com.example.alldoccompose.ui.theme.AppTheme
+import com.example.alldoccompose.ui.common.shimmerBlockColor
 import com.example.alldoccompose.util.formatStorageSize
+import com.example.alldoccompose.ui.common.ShimmerBlock
+import com.example.alldoccompose.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
-import com.valentinilk.shimmer.rememberShimmer
 import com.valentinilk.shimmer.shimmer
+
+private val AudioCardShape = RoundedCornerShape(12.dp)
 
 @Composable
 internal fun WaAudioList(
@@ -47,17 +50,14 @@ internal fun WaAudioList(
 ) {
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(15.dp),
     ) {
-        items(items = items, key = { it.path }) { entity ->
+        items(items = items, key = { it.path }, contentType = { "wa_audio" }) { entity ->
             WaAudioListItem(
                 entity = entity,
                 isSelected = entity.path in selectedPaths,
                 onToggle = { onToggle(entity.path) },
-            )
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.1f),
-                thickness = 0.5.dp,
             )
         }
     }
@@ -72,41 +72,43 @@ internal fun WaAudioListItem(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(AudioCardShape)
+            .background(MaterialTheme.colorScheme.secondaryContainer)
             .clickable(onClick = onToggle)
-            .padding(horizontal = 6.dp, vertical = 10.dp),
+            .padding(13.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(52.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .background(AppTheme.extendedColors.softAccent),
-            contentAlignment = Alignment.Center,
+        Image(
+            painter = painterResource(R.drawable.ic_audio),
+            contentDescription = null,
+            modifier = Modifier.size(30.dp),
+        )
+
+        Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            Image(
-                painter = painterResource(R.drawable.audio_place),
-                contentDescription = null
-            )
-        }
-
-        Spacer(Modifier.width(12.dp))
-
-        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = entity.name,
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = entity.sizeInBytes.formatStorageSize(),
+                text = "${entity.readableDate}   ${entity.sizeInBytes.formatStorageSize()}",
                 style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 11.sp,
                 ),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
-
-        Spacer(Modifier.width(8.dp))
 
         AppCheckbox(
             checked = isSelected,
@@ -117,45 +119,52 @@ internal fun WaAudioListItem(
 
 @Composable
 internal fun WaAudioListShimmer(modifier: Modifier = Modifier) {
-    val shimmerInstance = rememberShimmer(shimmerBounds = ShimmerBounds.View)
+    // Window bounds keep one highlight travelling across every placeholder in the list.
+    val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyColumn(
-        modifier = modifier
-            .fillMaxWidth()
-            .shimmer(shimmerInstance),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(0.dp),
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(15.dp),
+        userScrollEnabled = false,
     ) {
-        items(12) {
+        items(10) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 6.dp, vertical = 12.dp),
+                    .clip(AudioCardShape)
+                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                    .padding(13.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                Box(
+                ShimmerBlock(
                     modifier = Modifier
-                        .size(52.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .background(AppTheme.extendedColors.mediaPlaceholder),
+                        .size(30.dp)
+                        .shimmer(shimmer),
                 )
-                Spacer(Modifier.width(12.dp))
-                Column(modifier = Modifier.weight(1f)) {
-                    Box(
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .shimmer(shimmer),
+                    verticalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    ShimmerBlock(
                         modifier = Modifier
                             .fillMaxWidth(0.6f)
-                            .size(14.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(AppTheme.extendedColors.mediaPlaceholder),
+                            .height(13.dp),
                     )
-                    Spacer(Modifier.size(6.dp))
-                    Box(
+                    ShimmerBlock(
                         modifier = Modifier
-                            .fillMaxWidth(0.3f)
-                            .size(11.dp)
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(AppTheme.extendedColors.mediaPlaceholder),
+                            .fillMaxWidth(0.35f)
+                            .height(11.dp),
                     )
                 }
+                ShimmerBlock(
+                    modifier = Modifier
+                        .size(16.dp)
+                        .shimmer(shimmer),
+                    corner = 5.dp,
+                )
             }
         }
     }
@@ -163,12 +172,12 @@ internal fun WaAudioListShimmer(modifier: Modifier = Modifier) {
 
 @Composable
 internal fun WaAudioEmptyHint(modifier: Modifier = Modifier) {
-    Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-        Text(
-            text = stringResource(R.string.no_wa_media_found, stringResource(R.string.audio)),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.38f),
-            ),
-        )
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(20.dp),
+        contentAlignment = Alignment.TopCenter,
+    ) {
+        EmptyMediaHint(stringResource(R.string.audio))
     }
 }

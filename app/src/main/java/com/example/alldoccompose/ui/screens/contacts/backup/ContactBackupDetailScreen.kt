@@ -1,17 +1,14 @@
 package com.example.alldoccompose.ui.screens.contacts.backup
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -26,6 +23,7 @@ import com.example.alldoccompose.ui.screens.contacts.backup.components.BackupCon
 import com.example.alldoccompose.ui.screens.contacts.backup.components.ContactBackupActionButton
 import com.example.alldoccompose.ui.screens.contacts.backup.components.ContactBackupDetailHeader
 import com.example.alldoccompose.ui.screens.contacts.components.ContactFeatureMessageState
+import com.example.alldoccompose.ui.screens.contacts.components.ContactListShimmer
 import com.example.alldoccompose.ui.vm.contact.ContactBackupDetailViewModel
 import com.example.alldoccompose.util.states.contact.ContactBackupDetailUiState
 import org.koin.androidx.compose.koinViewModel
@@ -70,13 +68,11 @@ fun ContactBackupDetailScreen(
 
         when (val state = uiState) {
             ContactBackupDetailUiState.Loading -> {
-                Column(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalArrangement = Arrangement.Center,
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
-                }
+                ContactListShimmer(
+                    modifier = Modifier.weight(1f),
+                    groupCount = 1,
+                    rowsPerGroup = 8,
+                )
             }
 
             ContactBackupDetailUiState.PermissionRequired -> {

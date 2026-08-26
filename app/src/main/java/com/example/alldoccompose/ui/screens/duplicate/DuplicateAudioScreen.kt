@@ -11,7 +11,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import com.example.alldoccompose.ui.common.OnResumeEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -49,7 +49,7 @@ fun DuplicateAudioScreen(
 ) {
     val context = LocalContext.current
 
-    LaunchedEffect(Unit) {
+    OnResumeEffect {
         vm.loadDuplicates(context)
     }
 
@@ -103,7 +103,7 @@ fun DuplicateAudioScreen(
 
         when (val state = uiState) {
             is DuplicateMediaUiState.Idle,
-            is DuplicateMediaUiState.Loading -> DuplicateLoadingState(Modifier.weight(1f))
+            is DuplicateMediaUiState.Loading -> DuplicateLoadingState(modifier = Modifier.weight(1f))
 
             is DuplicateMediaUiState.PermissionRequired -> DuplicateMessageState(
                 modifier = Modifier.weight(1f),

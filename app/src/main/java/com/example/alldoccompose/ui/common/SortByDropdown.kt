@@ -22,14 +22,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.alldoccompose.R
+import com.example.alldoccompose.ui.screens.contacts.components.duplicate.commonShape
+import com.example.alldoccompose.ui.theme.AppMainColor
+import com.example.alldoccompose.ui.theme.AppSecondaryColor
 import com.example.alldoccompose.util.AppManagerSortOption
 import com.example.alldoccompose.util.CleanerSortOption
 import com.example.alldoccompose.util.DocumentTypeFilterOption
+
+/** 20%-opacity brand wash used behind the sort / filter chips. */
+private val FilterChipGradient = Brush.horizontalGradient(
+    colors = listOf(AppMainColor.copy(alpha = 0.2f), AppSecondaryColor.copy(alpha = 0.2f)),
+)
 
 @Composable
 fun SortByDropdown(
@@ -47,17 +57,18 @@ fun SortByDropdown(
     Box(modifier = modifier) {
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(10.dp))
-                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .clip(RoundedCornerShape(40.dp))
+                .background(brush = FilterChipGradient, shape = RoundedCornerShape(40.dp))
                 .clickable { expanded = true }
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .padding(horizontal = 18.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Text(
                 text = stringResource(R.string.sort_by, selectedLabel),
-                style = MaterialTheme.typography.bodyMedium.copy(
+                style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.Medium,
+                    fontSize = 10.sp,
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
@@ -65,7 +76,7 @@ fun SortByDropdown(
                 painter = painterResource(R.drawable.ic_arrow_down),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.size(20.dp),
             )
         }
 
@@ -75,8 +86,9 @@ fun SortByDropdown(
             modifier = Modifier
                 .background(
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = commonShape(),
                 ),
+            shape = commonShape()
         ) {
             CleanerSortOption.entries.forEach { option ->
                 val label = when (option) {
@@ -130,17 +142,18 @@ fun AppManagerSortDropdown(
     Box(modifier = modifier) {
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(10.dp))
-                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .clip(RoundedCornerShape(40.dp))
+                .background(brush = FilterChipGradient, shape = RoundedCornerShape(40.dp))
                 .clickable { expanded = true }
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .padding(horizontal = 18.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Text(
                 text = stringResource(R.string.sort_by, selectedLabel),
-                style = MaterialTheme.typography.bodyMedium.copy(
+                style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.Medium,
+                    fontSize = 10.sp,
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
@@ -148,7 +161,7 @@ fun AppManagerSortDropdown(
                 painter = painterResource(R.drawable.ic_arrow_down),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.size(20.dp),
             )
         }
 
@@ -158,8 +171,9 @@ fun AppManagerSortDropdown(
             modifier = Modifier
                 .background(
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = commonShape(),
                 ),
+            shape = commonShape()
         ) {
             AppManagerSortOption.entries.forEach { option ->
                 val label = when (option) {
@@ -206,7 +220,7 @@ fun AppManagerSortDropdownRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 20.dp),
     ) {
         AppManagerSortDropdown(
             selected = selected,
@@ -215,23 +229,6 @@ fun AppManagerSortDropdownRow(
     }
 }
 
-@Composable
-fun SortByDropdownRow(
-    selected: CleanerSortOption,
-    onSelected: (CleanerSortOption) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-    ) {
-        SortByDropdown(
-            selected = selected,
-            onSelected = onSelected,
-        )
-    }
-}
 
 @Composable
 fun FilterByTypeDropdown(
@@ -246,17 +243,18 @@ fun FilterByTypeDropdown(
     Box(modifier = modifier) {
         Row(
             modifier = Modifier
-                .clip(RoundedCornerShape(10.dp))
-                .background(MaterialTheme.colorScheme.secondaryContainer)
+                .clip(RoundedCornerShape(40.dp))
+                .background(brush = FilterChipGradient, shape = RoundedCornerShape(40.dp))
                 .clickable { expanded = true }
-                .padding(horizontal = 14.dp, vertical = 10.dp),
+                .padding(horizontal = 18.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Text(
                 text = stringResource(R.string.filter_by, selectedLabel),
-                style = MaterialTheme.typography.bodyMedium.copy(
+                style = MaterialTheme.typography.labelSmall.copy(
                     fontWeight = FontWeight.Medium,
+                    fontSize = 10.sp,
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
@@ -264,7 +262,7 @@ fun FilterByTypeDropdown(
                 painter = painterResource(R.drawable.ic_arrow_down),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
-                modifier = Modifier.size(16.dp),
+                modifier = Modifier.size(20.dp),
             )
         }
 
@@ -274,8 +272,9 @@ fun FilterByTypeDropdown(
             modifier = Modifier
                 .background(
                     color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = commonShape(),
                 ),
+            shape = commonShape()
         ) {
             DocumentTypeFilterOption.entries.forEach { option ->
                 DropdownMenuItem(
@@ -331,8 +330,8 @@ fun FileCleanerFilterRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 10.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(start = 20.dp, end = 20.dp, top = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         SortByDropdown(
             selected = sortOption,
