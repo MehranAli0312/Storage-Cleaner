@@ -11,11 +11,18 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.contact.usecase.Resto
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AllDocumentsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AppInternalStorageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppsUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppUsageUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDataUsageUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDeviceInfoUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetBatteryInfoUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteCalendarEventsUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetCalendarEventsUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDailyUsageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.OptimizeBatteryStepsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CacheFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CheckInternetConnectivityUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DiagnoseFixMyPhoneUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.RunSpeedTestUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.EmptyFoldersUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CleanSelectedJunkUseCase
@@ -37,6 +44,9 @@ val useCaseModule = module {
     factory { ThemeUseCase(get()) }
 
     factory { GetBatteryInfoUseCase(get()) }
+    factory { GetDailyUsageUseCase(get()) }
+    factory { GetCalendarEventsUseCase(get()) }
+    factory { DeleteCalendarEventsUseCase(get()) }
     factory { OptimizeBatteryStepsUseCase(get()) }
 
     factory { JunkResidualFilesUseCase(get()) }
@@ -51,8 +61,22 @@ val useCaseModule = module {
     factory { WhatsAppMediaUseCase(get()) }
 
     factory { GetAppsUseCase(repository = get()) }
+    factory { GetAppUsageUseCase(get()) }
+    factory { GetDataUsageUseCase(get()) }
+    factory { GetDeviceInfoUseCase(get()) }
 
     factory { CheckInternetConnectivityUseCase(get()) }
+
+    // Fix My Phone owns no scanner of its own: it composes the readings these already expose.
+    factory {
+        DiagnoseFixMyPhoneUseCase(
+            getDeviceInfoUseCase = get(),
+            getAppUsageUseCase = get(),
+            getDataUsageUseCase = get(),
+            getAppsUseCase = get(),
+            checkInternetConnectivityUseCase = get(),
+        )
+    }
     factory { RunSpeedTestUseCase(get()) }
 
     factory { GetContactFeatureUseCase(get()) }

@@ -8,7 +8,12 @@ import com.phone.cleaner.junk.remover.storage.boost.data.contact.repo.ContactsRe
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AllDocumentRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppInternalStorageRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppsRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppUsageRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.DataUsageRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.DeviceInfoRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BatteryRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BatteryUsageRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CalendarRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CacheFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CleanJunkFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.EmptyFoldersRepositoryImpl
@@ -34,8 +39,13 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CleanJunkFilesRe
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.EmptyFoldersRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppInternalStorageRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppsRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppUsageRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.DataUsageRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.DeviceInfoRepository
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.WhatsAppMediaRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BatteryRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BatteryUsageRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CalendarRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkCleanerRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.SortByAiRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRepository
@@ -65,6 +75,36 @@ val repositoryModule = module {
     single<ThemeRepository> { ThemeRepositoryImpl(get()) }
 
     single<BatteryRepository> { BatteryRepositoryImpl(get(), get()) }
+
+    single<BatteryUsageRepository> { BatteryUsageRepositoryImpl(get(), get()) }
+
+    single<CalendarRepository> { CalendarRepositoryImpl(get(), get()) }
+
+    single<AppUsageRepository> {
+        AppUsageRepositoryImpl(
+            context = androidContext(),
+            appUsageDataSource = get(),
+        )
+    }
+
+    single<DataUsageRepository> {
+        DataUsageRepositoryImpl(
+            context = androidContext(),
+            networkUsageDataSource = get(),
+            installedAppsScanner = get(),
+        )
+    }
+
+    single<DeviceInfoRepository> {
+        DeviceInfoRepositoryImpl(
+            deviceSpecsDataSource = get(),
+            processorDataSource = get(),
+            cameraSpecsDataSource = get(),
+            displaySpecsDataSource = get(),
+            networkSpecsDataSource = get(),
+            batteryReceiverManager = get(),
+        )
+    }
 
     single<JunkResidualFilesRepository> { JunkResidualFilesRepositoryImpl(get()) }
 
@@ -96,7 +136,7 @@ val repositoryModule = module {
     single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get(), get(), get()) }
 
     single { MediaLibraryVersionTracker(androidContext()) }
-    single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get(), get()) }
+    single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get(), get(), get()) }
 
     single<SortByAiRepository> {
         SortByAiRepositoryImpl(

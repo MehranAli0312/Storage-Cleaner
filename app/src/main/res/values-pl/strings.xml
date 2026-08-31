@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Nie można otworzyć ekranu zakupu.</string>
     <string name="error_not_found">Nie znaleziono</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Menedżer procesów</string>
+    <string name="tool_process_manager">Menedżer procesów</string>
+    <string name="tool_process_manager_desc">Zatrzymaj działające aplikacje, aby zwolnić pamięć i przyspieszyć telefon</string>
+    <string name="apps">Aplikacje</string>
+    <string name="system_apps">Aplikacje systemowe</string>
+    <string name="vital_apps">Aplikacje krytyczne</string>
+    <string name="automatic_mode">Tryb automatyczny</string>
+    <string name="automatic_mode_message">Odpocznij: korzystanie z telefonu może przerwać czyszczenie.</string>
+    <string name="manual_stop">Zatrzymanie ręczne</string>
+    <string name="manual_stop_message">Na następnym ekranie wybierz i zatrzymaj każdą aplikację ręcznie</string>
+    <string name="stop">Zatrzymaj</string>
+    <string name="cancel">Anuluj</string>
+    <string name="proceed">Kontynuuj</string>
+    <string name="info">Informacje</string>
+    <string name="more_options">Więcej opcji</string>
+    <string name="selected_of_total">%1$d z %2$d</string>
+    <string name="no_apps_found">Nie znaleziono aplikacji</string>
+    <string name="select_apps_to_stop">Wybierz aplikacje do zatrzymania</string>
+    <string name="enable_accessibility_for_auto">Włącz ułatwienia dostępu, aby korzystać z trybu automatycznego</string>
+    <string name="running_apps">Działające aplikacje</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Nie zamykaj aplikacji, gdy proces trwa…</string>
+    <string name="process_manager_success_message">Zatrzymano aplikacje: %1$d</string>
+    <string name="force_stop_accessibility_description">Pozwala Menedżerowi procesów naciskać „Wymuś zatrzymanie” w ustawieniach aplikacji w trybie automatycznym.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Właściwości</string>
+    <string name="property_type">Typ</string>
+    <string name="property_version">Wersja</string>
+    <string name="property_size">Rozmiar</string>
+    <string name="property_changed">Zmieniono</string>
+    <string name="property_app_type">Aplikacja</string>
+    <string name="property_system_app_type">Aplikacja systemowa</string>
+    <string name="property_version_value">%1$s (w. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s bajtów)</string>
+    <string name="property_settings">Ustawienia</string>
+    <string name="share_apk">Udostępnij APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Otwórz</string>
+    <string name="unable_to_share_apk">Nie można udostępnić pliku APK</string>
+    <string name="unable_to_open_app">Nie można otworzyć tej aplikacji</string>
+    <string name="value_unavailable">-</string>
 </resources>

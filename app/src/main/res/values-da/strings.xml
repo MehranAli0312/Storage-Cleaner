@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Købsskærmen kunne ikke åbnes.</string>
     <string name="error_not_found">Ikke fundet</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Proceshåndtering</string>
+    <string name="tool_process_manager">Proceshåndtering</string>
+    <string name="tool_process_manager_desc">Stop kørende apps for at frigøre hukommelse og øge hastigheden</string>
+    <string name="apps">Apps</string>
+    <string name="system_apps">Systemapps</string>
+    <string name="vital_apps">Kritiske apps</string>
+    <string name="automatic_mode">Automatisk tilstand</string>
+    <string name="automatic_mode_message">Læn dig tilbage – brug af telefonen kan afbryde oprydningen.</string>
+    <string name="manual_stop">Stop manuelt</string>
+    <string name="manual_stop_message">Vælg og stop hver app manuelt på næste skærm</string>
+    <string name="stop">Stop</string>
+    <string name="cancel">Annuller</string>
+    <string name="proceed">Fortsæt</string>
+    <string name="info">Info</string>
+    <string name="more_options">Flere valgmuligheder</string>
+    <string name="selected_of_total">%1$d af %2$d</string>
+    <string name="no_apps_found">Ingen apps fundet</string>
+    <string name="select_apps_to_stop">Vælg apps, der skal stoppes</string>
+    <string name="enable_accessibility_for_auto">Slå tilgængelighed til for at bruge automatisk tilstand</string>
+    <string name="running_apps">Kørende apps</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Luk ikke appen, mens processen er i gang…</string>
+    <string name="process_manager_success_message">%1$d apps stoppet</string>
+    <string name="force_stop_accessibility_description">Tillader Proceshåndtering at trykke på Gennemtving stop i appindstillingerne i automatisk tilstand.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Egenskaber</string>
+    <string name="property_type">Type</string>
+    <string name="property_version">Version</string>
+    <string name="property_size">Størrelse</string>
+    <string name="property_changed">Ændret</string>
+    <string name="property_app_type">App</string>
+    <string name="property_system_app_type">Systemapp</string>
+    <string name="property_version_value">%1$s (v. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s byte)</string>
+    <string name="property_settings">Indstillinger</string>
+    <string name="share_apk">Del APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Åbn</string>
+    <string name="unable_to_share_apk">APK-filen kunne ikke deles</string>
+    <string name="unable_to_open_app">Denne app kunne ikke åbnes</string>
+    <string name="value_unavailable">-</string>
 </resources>

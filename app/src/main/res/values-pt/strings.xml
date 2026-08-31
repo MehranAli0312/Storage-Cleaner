@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Não foi possível abrir o ecrã de compra.</string>
     <string name="error_not_found">Não encontrado</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Gerenciador de processos</string>
+    <string name="tool_process_manager">Gerenciador de processos</string>
+    <string name="tool_process_manager_desc">Pare os apps em execução para liberar memória e ganhar velocidade</string>
+    <string name="apps">Apps</string>
+    <string name="system_apps">Apps do sistema</string>
+    <string name="vital_apps">Apps essenciais</string>
+    <string name="automatic_mode">Modo automático</string>
+    <string name="automatic_mode_message">Relaxe: usar o telefone pode interromper a limpeza.</string>
+    <string name="manual_stop">Parada manual</string>
+    <string name="manual_stop_message">Na próxima tela, selecione e pare cada app manualmente</string>
+    <string name="stop">Parar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="proceed">Continuar</string>
+    <string name="info">Informações</string>
+    <string name="more_options">Mais opções</string>
+    <string name="selected_of_total">%1$d de %2$d</string>
+    <string name="no_apps_found">Nenhum app encontrado</string>
+    <string name="select_apps_to_stop">Selecione os apps que deseja parar</string>
+    <string name="enable_accessibility_for_auto">Ative a acessibilidade para usar o modo automático</string>
+    <string name="running_apps">Apps em execução</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Não feche o app enquanto o processo estiver em andamento…</string>
+    <string name="process_manager_success_message">%1$d apps parados</string>
+    <string name="force_stop_accessibility_description">Permite que o Gerenciador de processos toque em Forçar parada nas configurações dos apps durante o modo automático.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Propriedades</string>
+    <string name="property_type">Tipo</string>
+    <string name="property_version">Versão</string>
+    <string name="property_size">Tamanho</string>
+    <string name="property_changed">Alterado</string>
+    <string name="property_app_type">App</string>
+    <string name="property_system_app_type">App do sistema</string>
+    <string name="property_version_value">%1$s (v. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s bytes)</string>
+    <string name="property_settings">Configurações</string>
+    <string name="share_apk">Compartilhar APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Abrir</string>
+    <string name="unable_to_share_apk">Não foi possível compartilhar o APK</string>
+    <string name="unable_to_open_app">Não foi possível abrir este app</string>
+    <string name="value_unavailable">-</string>
 </resources>

@@ -17,6 +17,13 @@ sealed class BottomNavItem(
         route = NavRoute.HomeScreenRoute.route
     )
 
+    data object AiSmartItem : BottomNavItem(
+        title = R.string.item_ai_smart,
+        icon = R.drawable.bottom_ai,
+        iconFilled = R.drawable.bottom_ai_filled,
+        route = NavRoute.AiSmartScreenRoute.route
+    )
+
     data object CompressItem : BottomNavItem(
         title = R.string.compress,
         icon = R.drawable.bottom_compress,

@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
@@ -13,12 +12,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.LottieView
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuCard
@@ -35,8 +34,9 @@ fun ToolsScreen(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        AppBar(
-            text = stringResource(R.string.item_tool),
+        AppBarMixTitle(
+            text = AnnotatedString(stringResource(R.string.item_tool)),
+            subTitle = stringResource(R.string.tools_subtitle),
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_drawer),

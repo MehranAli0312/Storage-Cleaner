@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,16 +14,20 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -31,7 +36,7 @@ import com.phone.cleaner.junk.remover.storage.boost.data.contact.ContactPermissi
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChecker
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
@@ -83,9 +88,10 @@ fun ContactsScreen(
     }
 
     fun onAllowAccessClick() {
-        if (activity != null &&
+        val hostActivity = activity
+        if (hostActivity != null &&
             AppPermissionChecker.shouldRequestContactsRuntime(
-                activity = activity,
+                activity = hostActivity,
                 hasAttemptedRequest = contactsPermissionAttempted,
             )
         ) {
@@ -99,8 +105,9 @@ fun ContactsScreen(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        AppBar(
-            text = stringResource(R.string.contacts),
+        AppBarMixTitle(
+            text = AnnotatedString(stringResource(R.string.contacts)),
+            subTitle = stringResource(R.string.contacts_subtitle),
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_drawer),

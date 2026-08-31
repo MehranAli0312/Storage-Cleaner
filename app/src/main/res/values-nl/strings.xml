@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Kan het aankoopscherm niet openen.</string>
     <string name="error_not_found">Niet gevonden</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Procesbeheer</string>
+    <string name="tool_process_manager">Procesbeheer</string>
+    <string name="tool_process_manager_desc">Stop actieve apps om geheugen vrij te maken en je toestel te versnellen</string>
+    <string name="apps">Apps</string>
+    <string name="system_apps">Systeem-apps</string>
+    <string name="vital_apps">Essentiële apps</string>
+    <string name="automatic_mode">Automatische modus</string>
+    <string name="automatic_mode_message">Ontspan: je telefoon gebruiken kan het opschonen onderbreken.</string>
+    <string name="manual_stop">Handmatig stoppen</string>
+    <string name="manual_stop_message">Selecteer en stop elke app handmatig in het volgende scherm</string>
+    <string name="stop">Stoppen</string>
+    <string name="cancel">Annuleren</string>
+    <string name="proceed">Doorgaan</string>
+    <string name="info">Info</string>
+    <string name="more_options">Meer opties</string>
+    <string name="selected_of_total">%1$d van %2$d</string>
+    <string name="no_apps_found">Geen apps gevonden</string>
+    <string name="select_apps_to_stop">Selecteer de apps die je wilt stoppen</string>
+    <string name="enable_accessibility_for_auto">Schakel toegankelijkheid in om de automatische modus te gebruiken</string>
+    <string name="running_apps">Actieve apps</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Sluit de app niet terwijl het proces bezig is…</string>
+    <string name="process_manager_success_message">%1$d apps gestopt</string>
+    <string name="force_stop_accessibility_description">Laat Procesbeheer in de automatische modus op Gedwongen stoppen tikken in de app-instellingen.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Eigenschappen</string>
+    <string name="property_type">Type</string>
+    <string name="property_version">Versie</string>
+    <string name="property_size">Grootte</string>
+    <string name="property_changed">Gewijzigd</string>
+    <string name="property_app_type">App</string>
+    <string name="property_system_app_type">Systeem-app</string>
+    <string name="property_version_value">%1$s (v. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s bytes)</string>
+    <string name="property_settings">Instellingen</string>
+    <string name="share_apk">APK delen</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Openen</string>
+    <string name="unable_to_share_apk">Kan APK niet delen</string>
+    <string name="unable_to_open_app">Kan deze app niet openen</string>
+    <string name="value_unavailable">-</string>
 </resources>

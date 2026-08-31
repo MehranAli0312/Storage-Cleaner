@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Satın alma ekranı açılamadı.</string>
     <string name="error_not_found">Bulunamadı</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">İşlem Yöneticisi</string>
+    <string name="tool_process_manager">İşlem Yöneticisi</string>
+    <string name="tool_process_manager_desc">Bellek açmak ve hızlanmak için çalışan uygulamaları durdurun</string>
+    <string name="apps">Uygulamalar</string>
+    <string name="system_apps">Sistem uygulamaları</string>
+    <string name="vital_apps">Kritik uygulamalar</string>
+    <string name="automatic_mode">Otomatik mod</string>
+    <string name="automatic_mode_message">Arkanıza yaslanın: telefonu kullanmak temizliği kesintiye uğratabilir.</string>
+    <string name="manual_stop">Elle durdurma</string>
+    <string name="manual_stop_message">Sonraki ekranda her uygulamayı seçip elle durdurun</string>
+    <string name="stop">Durdur</string>
+    <string name="cancel">İptal</string>
+    <string name="proceed">Devam et</string>
+    <string name="info">Bilgi</string>
+    <string name="more_options">Diğer seçenekler</string>
+    <string name="selected_of_total">%1$d / %2$d</string>
+    <string name="no_apps_found">Uygulama bulunamadı</string>
+    <string name="select_apps_to_stop">Durdurulacak uygulamaları seçin</string>
+    <string name="enable_accessibility_for_auto">Otomatik modu kullanmak için erişilebilirliği etkinleştirin</string>
+    <string name="running_apps">Çalışan uygulamalar</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">İşlem sürerken uygulamayı kapatmayın…</string>
+    <string name="process_manager_success_message">%1$d uygulama durduruldu</string>
+    <string name="force_stop_accessibility_description">İşlem Yöneticisi\'nin otomatik modda uygulama ayarlarında Zorla durdur\'a dokunmasına izin verir.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Özellikler</string>
+    <string name="property_type">Tür</string>
+    <string name="property_version">Sürüm</string>
+    <string name="property_size">Boyut</string>
+    <string name="property_changed">Değiştirilme</string>
+    <string name="property_app_type">Uygulama</string>
+    <string name="property_system_app_type">Sistem uygulaması</string>
+    <string name="property_version_value">%1$s (s. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s bayt)</string>
+    <string name="property_settings">Ayarlar</string>
+    <string name="share_apk">APK\'yı paylaş</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Aç</string>
+    <string name="unable_to_share_apk">APK paylaşılamadı</string>
+    <string name="unable_to_open_app">Bu uygulama açılamadı</string>
+    <string name="value_unavailable">-</string>
 </resources>

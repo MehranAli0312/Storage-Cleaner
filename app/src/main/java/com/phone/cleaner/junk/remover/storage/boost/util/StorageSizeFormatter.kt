@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.util
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
+import java.text.DecimalFormat
 
 data class StorageSizeDisplay(
     val value: String,
@@ -32,6 +33,39 @@ fun Long.formatStorageSize(): String {
         else -> "$this B"
     }
 }
+
+/**
+ * Same binary units as [formatStorageSize], but with one precision rule for every unit
+ * instead of a different number of decimals per unit.
+ *
+ * That matters wherever one size is shown as a share of another: at `%.1f MB` a half of
+ * `4.3 MB` prints as `2.2 MB`, which does not read as half. Two decimals keep the
+ * relationship visible (`2.15 MB`), and trailing zeros are dropped so whole values stay
+ * short (`4.3 MB`, not `4.30 MB`).
+ *
+ * Rounding happens here and nowhere else — callers pass exact byte counts.
+ */
+fun Long.formatPreciseStorageSize(): String {
+    if (this <= 0L) return "0 B"
+
+    val kb = this / 1024.0
+    val mb = kb / 1024.0
+    val gb = mb / 1024.0
+
+    return when {
+        gb >= 1.0 -> "${gb.toTrimmedDecimals()} GB"
+        mb >= 1.0 -> "${mb.toTrimmedDecimals()} MB"
+        kb >= 1.0 -> "${kb.toTrimmedDecimals()} KB"
+        else -> "$this B"
+    }
+}
+
+/**
+ * Up to two decimals, trailing zeros removed. Built per call so the separator follows the
+ * locale currently selected in the app rather than the one in force at first use.
+ */
+private fun Double.toTrimmedDecimals(): String =
+    DecimalFormat("0.##").format(this)
 
 fun Long.toStorageSizeDisplay(): StorageSizeDisplay {
     if (this <= 0L) return StorageSizeDisplay("0", "B")

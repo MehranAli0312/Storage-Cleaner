@@ -2,12 +2,22 @@ package com.phone.cleaner.junk.remover.storage.boost.di
 
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllDocumentViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AiCleanerViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppActivityViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppsViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageDetailViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryUsageViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CalendarCleanerViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DataUsageViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DeviceInfoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateAudioViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateFileViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllVideosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.FixMyPhoneViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProcessManagerViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProcessRunningAppsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SortByAiViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarPhotoViewModel
@@ -46,6 +56,13 @@ val viewModelModule = module {
         BatteryViewModel(
             getBatteryInfoUseCase = get(),
             optimizeBatteryStepsUseCase = get(),
+        )
+    }
+    viewModel { BatteryUsageViewModel(getDailyUsageUseCase = get()) }
+    viewModel {
+        CalendarCleanerViewModel(
+            getCalendarEventsUseCase = get(),
+            deleteCalendarEventsUseCase = get(),
         )
     }
     viewModel { SortByAiViewModel(sortByAiRepository = get()) }
@@ -114,6 +131,20 @@ val viewModelModule = module {
         )
     }
     viewModel { AppsViewModel(getAppsUseCase = get()) }
+    viewModel { AppUsageViewModel(getAppUsageUseCase = get()) }
+    viewModel { DataUsageViewModel(getDataUsageUseCase = get()) }
+    viewModel { DeviceInfoViewModel(getDeviceInfoUseCase = get()) }
+    viewModel { AppActivityViewModel(getAppUsageUseCase = get()) }
+    viewModel { parameters ->
+        AppUsageDetailViewModel(
+            getAppUsageUseCase = get(),
+            packageName = parameters.get(),
+            metric = parameters.get(),
+        )
+    }
+    viewModel { ProcessManagerViewModel(getAppsUseCase = get()) }
+    viewModel { ProcessRunningAppsViewModel() }
+    viewModel { FixMyPhoneViewModel(diagnoseFixMyPhoneUseCase = get()) }
     viewModel {
         AiCleanerViewModel(
             getMediaFilesUseCase = get(),

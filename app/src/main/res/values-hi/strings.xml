@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">खरीद स्क्रीन नहीं खुल सकी।</string>
     <string name="error_not_found">नहीं मिला</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">प्रोसेस मैनेजर</string>
+    <string name="tool_process_manager">प्रोसेस मैनेजर</string>
+    <string name="tool_process_manager_desc">मेमोरी खाली करने और स्पीड बढ़ाने के लिए चल रहे ऐप्स बंद करें</string>
+    <string name="apps">ऐप्स</string>
+    <string name="system_apps">सिस्टम ऐप्स</string>
+    <string name="vital_apps">ज़रूरी ऐप्स</string>
+    <string name="automatic_mode">स्वचालित मोड</string>
+    <string name="automatic_mode_message">आराम से बैठें — फ़ोन इस्तेमाल करने से सफ़ाई बीच में रुक सकती है।</string>
+    <string name="manual_stop">मैन्युअल रूप से बंद करें</string>
+    <string name="manual_stop_message">अगली स्क्रीन पर हर ऐप चुनकर मैन्युअल रूप से बंद करें</string>
+    <string name="stop">बंद करें</string>
+    <string name="cancel">रद्द करें</string>
+    <string name="proceed">आगे बढ़ें</string>
+    <string name="info">जानकारी</string>
+    <string name="more_options">और विकल्प</string>
+    <string name="selected_of_total">%2$d में से %1$d</string>
+    <string name="no_apps_found">कोई ऐप नहीं मिला</string>
+    <string name="select_apps_to_stop">बंद करने के लिए ऐप्स चुनें</string>
+    <string name="enable_accessibility_for_auto">स्वचालित मोड इस्तेमाल करने के लिए एक्सेसिबिलिटी चालू करें</string>
+    <string name="running_apps">चल रहे ऐप्स</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">प्रक्रिया चलने के दौरान ऐप बंद न करें…</string>
+    <string name="process_manager_success_message">%1$d ऐप्स बंद किए गए</string>
+    <string name="force_stop_accessibility_description">स्वचालित मोड में प्रोसेस मैनेजर को ऐप सेटिंग में “फ़ोर्स स्टॉप” दबाने की अनुमति देता है।</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">प्रॉपर्टीज़</string>
+    <string name="property_type">प्रकार</string>
+    <string name="property_version">वर्शन</string>
+    <string name="property_size">आकार</string>
+    <string name="property_changed">बदला गया</string>
+    <string name="property_app_type">ऐप</string>
+    <string name="property_system_app_type">सिस्टम ऐप</string>
+    <string name="property_version_value">%1$s (v. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s बाइट)</string>
+    <string name="property_settings">सेटिंग</string>
+    <string name="share_apk">APK शेयर करें</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">खोलें</string>
+    <string name="unable_to_share_apk">APK शेयर नहीं किया जा सका</string>
+    <string name="unable_to_open_app">यह ऐप नहीं खोला जा सका</string>
+    <string name="value_unavailable">-</string>
 </resources>

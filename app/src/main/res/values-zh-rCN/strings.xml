@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">无法打开购买页面。</string>
     <string name="error_not_found">未找到</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">进程管理器</string>
+    <string name="tool_process_manager">进程管理器</string>
+    <string name="tool_process_manager_desc">停止正在运行的应用，释放内存并提升速度</string>
+    <string name="apps">应用</string>
+    <string name="system_apps">系统应用</string>
+    <string name="vital_apps">关键应用</string>
+    <string name="automatic_mode">自动模式</string>
+    <string name="automatic_mode_message">请稍候，使用手机可能会中断清理过程。</string>
+    <string name="manual_stop">手动停止</string>
+    <string name="manual_stop_message">在下一个界面中逐个选择并手动停止应用</string>
+    <string name="stop">停止</string>
+    <string name="cancel">取消</string>
+    <string name="proceed">继续</string>
+    <string name="info">信息</string>
+    <string name="more_options">更多选项</string>
+    <string name="selected_of_total">%1$d / %2$d</string>
+    <string name="no_apps_found">未找到应用</string>
+    <string name="select_apps_to_stop">请选择要停止的应用</string>
+    <string name="enable_accessibility_for_auto">开启无障碍权限即可使用自动模式</string>
+    <string name="running_apps">正在运行的应用</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">处理过程中请勿关闭应用…</string>
+    <string name="process_manager_success_message">已停止 %1$d 个应用</string>
+    <string name="force_stop_accessibility_description">允许进程管理器在自动模式下点按应用设置中的“强行停止”。</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">属性</string>
+    <string name="property_type">类型</string>
+    <string name="property_version">版本</string>
+    <string name="property_size">大小</string>
+    <string name="property_changed">修改时间</string>
+    <string name="property_app_type">应用</string>
+    <string name="property_system_app_type">系统应用</string>
+    <string name="property_version_value">%1$s (v. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s 字节)</string>
+    <string name="property_settings">设置</string>
+    <string name="share_apk">分享 APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">打开</string>
+    <string name="unable_to_share_apk">无法分享 APK</string>
+    <string name="unable_to_open_app">无法打开此应用</string>
+    <string name="value_unavailable">-</string>
 </resources>

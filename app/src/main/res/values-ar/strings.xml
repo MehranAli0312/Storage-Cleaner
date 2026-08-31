@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">تعذّر فتح شاشة الشراء.</string>
     <string name="error_not_found">غير موجود</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">مدير العمليات</string>
+    <string name="tool_process_manager">مدير العمليات</string>
+    <string name="tool_process_manager_desc">أوقف التطبيقات النشطة لتحرير الذاكرة وزيادة السرعة</string>
+    <string name="apps">التطبيقات</string>
+    <string name="system_apps">تطبيقات النظام</string>
+    <string name="vital_apps">التطبيقات الأساسية</string>
+    <string name="automatic_mode">الوضع التلقائي</string>
+    <string name="automatic_mode_message">استرخِ، فاستخدام هاتفك قد يقاطع عملية التنظيف.</string>
+    <string name="manual_stop">الإيقاف اليدوي</string>
+    <string name="manual_stop_message">في الشاشة التالية، حدّد كل تطبيق وأوقفه يدويًا</string>
+    <string name="stop">إيقاف</string>
+    <string name="cancel">إلغاء</string>
+    <string name="proceed">متابعة</string>
+    <string name="info">معلومات</string>
+    <string name="more_options">خيارات أخرى</string>
+    <string name="selected_of_total">%1$d من %2$d</string>
+    <string name="no_apps_found">لم يتم العثور على تطبيقات</string>
+    <string name="select_apps_to_stop">حدّد التطبيقات المراد إيقافها</string>
+    <string name="enable_accessibility_for_auto">فعّل إمكانية الوصول لاستخدام الوضع التلقائي</string>
+    <string name="running_apps">التطبيقات النشطة</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">لا تغلق التطبيق أثناء تنفيذ العملية…</string>
+    <string name="process_manager_success_message">تم إيقاف %1$d من التطبيقات</string>
+    <string name="force_stop_accessibility_description">يسمح لمدير العمليات بالضغط على «فرض الإيقاف» في إعدادات التطبيقات أثناء الوضع التلقائي.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">الخصائص</string>
+    <string name="property_type">النوع</string>
+    <string name="property_version">الإصدار</string>
+    <string name="property_size">الحجم</string>
+    <string name="property_changed">آخر تعديل</string>
+    <string name="property_app_type">تطبيق</string>
+    <string name="property_system_app_type">تطبيق نظام</string>
+    <string name="property_version_value">%1$s (إصدار %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s بايت)</string>
+    <string name="property_settings">الإعدادات</string>
+    <string name="share_apk">مشاركة ملف APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">فتح</string>
+    <string name="unable_to_share_apk">تعذّرت مشاركة ملف APK</string>
+    <string name="unable_to_open_app">تعذّر فتح هذا التطبيق</string>
+    <string name="value_unavailable">-</string>
 </resources>

@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Impossible d\'ouvrir l\'écran d\'achat.</string>
     <string name="error_not_found">Introuvable</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Gestionnaire de processus</string>
+    <string name="tool_process_manager">Gestionnaire de processus</string>
+    <string name="tool_process_manager_desc">Arrêtez les applications actives pour libérer de la mémoire et gagner en rapidité</string>
+    <string name="apps">Applications</string>
+    <string name="system_apps">Applications système</string>
+    <string name="vital_apps">Applications essentielles</string>
+    <string name="automatic_mode">Mode automatique</string>
+    <string name="automatic_mode_message">Détendez-vous : utiliser votre téléphone peut interrompre le nettoyage.</string>
+    <string name="manual_stop">Arrêt manuel</string>
+    <string name="manual_stop_message">Sur l\'écran suivant, sélectionnez et arrêtez chaque application manuellement</string>
+    <string name="stop">Arrêter</string>
+    <string name="cancel">Annuler</string>
+    <string name="proceed">Continuer</string>
+    <string name="info">Infos</string>
+    <string name="more_options">Plus d\'options</string>
+    <string name="selected_of_total">%1$d sur %2$d</string>
+    <string name="no_apps_found">Aucune application trouvée</string>
+    <string name="select_apps_to_stop">Sélectionnez les applications à arrêter</string>
+    <string name="enable_accessibility_for_auto">Activez l\'accessibilité pour utiliser le mode automatique</string>
+    <string name="running_apps">Applications actives</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Ne fermez pas l\'application pendant le processus…</string>
+    <string name="process_manager_success_message">%1$d applications arrêtées</string>
+    <string name="force_stop_accessibility_description">Permet au Gestionnaire de processus d\'appuyer sur Forcer l\'arrêt dans les paramètres des applications en mode automatique.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Propriétés</string>
+    <string name="property_type">Type</string>
+    <string name="property_version">Version</string>
+    <string name="property_size">Taille</string>
+    <string name="property_changed">Modifié</string>
+    <string name="property_app_type">Application</string>
+    <string name="property_system_app_type">Application système</string>
+    <string name="property_version_value">%1$s (v. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s octets)</string>
+    <string name="property_settings">Paramètres</string>
+    <string name="share_apk">Partager l\'APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Ouvrir</string>
+    <string name="unable_to_share_apk">Impossible de partager l\'APK</string>
+    <string name="unable_to_open_app">Impossible d\'ouvrir cette application</string>
+    <string name="value_unavailable">-</string>
 </resources>

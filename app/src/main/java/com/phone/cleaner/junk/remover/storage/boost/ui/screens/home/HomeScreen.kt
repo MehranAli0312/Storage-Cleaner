@@ -32,8 +32,8 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissio
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.HomeFixMyPhoneCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeFeatures
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeMlImageCategories
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeJunkCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeSection
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.duplicateGroupCardState
@@ -45,7 +45,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateVideoViewMode
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarPhotoViewModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SortByAiViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.TrashPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 import org.koin.androidx.compose.koinViewModel
@@ -54,7 +53,6 @@ import org.koin.androidx.compose.koinViewModel
 fun HomeScreen(
     navController: NavHostController,
     viewModel: JunkCleanerViewModel = koinViewModel(),
-    sortByAiViewModel: SortByAiViewModel = koinViewModel(),
     similarPhotoViewModel: SimilarPhotoViewModel = koinViewModel(),
     duplicatePhotoViewModel: DuplicatePhotoViewModel = koinViewModel(),
     screenshotPhotosViewModel: ScreenshotPhotosViewModel = koinViewModel(),
@@ -66,7 +64,6 @@ fun HomeScreen(
     val colorScheme = MaterialTheme.colorScheme
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val imageCategoryUiState by sortByAiViewModel.uiState.collectAsStateWithLifecycle()
     val similarUiState by similarPhotoViewModel.uiState.collectAsStateWithLifecycle()
     val duplicateUiState by duplicatePhotoViewModel.uiState.collectAsStateWithLifecycle()
     val screenshotUiState by screenshotPhotosViewModel.uiState.collectAsStateWithLifecycle()
@@ -80,7 +77,6 @@ fun HomeScreen(
 
     LaunchedEffect(hasAllFilesAccess) {
         if (hasAllFilesAccess) {
-            sortByAiViewModel.ensureScan(context)
             similarPhotoViewModel.loadGroups(context)
             duplicatePhotoViewModel.loadGroups(context)
             screenshotPhotosViewModel.loadGroups(context)
@@ -185,14 +181,9 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.size(16.dp))
 
-            HomeMlImageCategories(
-                uiState = imageCategoryUiState,
-                onCategoryClick = { category ->
-                    permissionManager.runWithAllFilesAccess {
-                        navController.navigate(
-                            NavRoute.ImageCategoryListScreenRoute.createRoute(category.id),
-                        )
-                    }
+            HomeFixMyPhoneCard(
+                onClick = {
+                    navController.navigate(NavRoute.FixMyPhoneScreenRoute.route)
                 },
             )
 

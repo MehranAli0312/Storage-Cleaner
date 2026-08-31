@@ -32,6 +32,9 @@ object AppPermissionRoutes {
 
     private val usageAccessRoutes = setOf(
         NavRoute.AppCleanerScreenRoute.route,
+        NavRoute.ProcessManagerScreenRoute.route,
+        NavRoute.AppUsageScreenRoute.route,
+        NavRoute.AppActivityDetailsScreenRoute.route,
     )
 
     private val modifySettingsRoutes = setOf(
@@ -67,7 +70,11 @@ object AppPermissionRoutes {
     fun hasInScreenPermissionUi(route: String?): Boolean = route in selfGatedTabRoutes
 
     fun permissionForRoute(route: String): AppPermission? {
-        if (route in usageAccessRoutes) return AppPermission.UsageAccess
+        if (route in usageAccessRoutes ||
+            route.startsWith("APP_USAGE_DETAIL_SCREEN")
+        ) {
+            return AppPermission.UsageAccess
+        }
         if (route in modifySettingsRoutes) return AppPermission.ModifySystemSettings
         if (route in contactsRoutes) return AppPermission.ReadContacts
         if (route in allFilesAccessRoutes) return AppPermission.AllFilesAccess

@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -37,6 +38,7 @@ fun BottomNavigationBar(
 ) {
     val items = listOf(
         BottomNavItem.HomeItem,
+        BottomNavItem.AiSmartItem,
         BottomNavItem.CompressItem,
         BottomNavItem.ContactItem,
         BottomNavItem.ToolItem
@@ -101,6 +103,10 @@ fun BottomNavigationBar(
                                     MaterialTheme.colorScheme.onSurfaceVariant
                                 },
                             ),
+                            // Five tabs share the width now, so a long label shortens
+                            // rather than wrapping onto a second line and clipping.
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
 

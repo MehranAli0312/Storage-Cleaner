@@ -220,6 +220,10 @@ fun DashboardScreen(
                             AppPermission.UsageAccess -> {
                                 permissionManager.openPermissionSettings(context)
                             }
+
+                            AppPermission.NotificationAccess -> {
+                                permissionManager.openPermissionSettings(context)
+                            }
                         }
                     },
                 )

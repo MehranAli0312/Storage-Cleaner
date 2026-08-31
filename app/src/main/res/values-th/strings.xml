@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">ไม่สามารถเปิดหน้าจอการซื้อได้</string>
     <string name="error_not_found">ไม่พบ</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">ตัวจัดการโปรเซส</string>
+    <string name="tool_process_manager">ตัวจัดการโปรเซส</string>
+    <string name="tool_process_manager_desc">หยุดแอปที่กำลังทำงานเพื่อเพิ่มหน่วยความจำและความเร็ว</string>
+    <string name="apps">แอป</string>
+    <string name="system_apps">แอประบบ</string>
+    <string name="vital_apps">แอปสำคัญ</string>
+    <string name="automatic_mode">โหมดอัตโนมัติ</string>
+    <string name="automatic_mode_message">พักผ่อนได้เลย การใช้โทรศัพท์อาจขัดจังหวะการล้างข้อมูล</string>
+    <string name="manual_stop">หยุดด้วยตนเอง</string>
+    <string name="manual_stop_message">ในหน้าจอถัดไป ให้เลือกและหยุดแต่ละแอปด้วยตนเอง</string>
+    <string name="stop">หยุด</string>
+    <string name="cancel">ยกเลิก</string>
+    <string name="proceed">ดำเนินการต่อ</string>
+    <string name="info">ข้อมูล</string>
+    <string name="more_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="selected_of_total">%1$d จาก %2$d</string>
+    <string name="no_apps_found">ไม่พบแอป</string>
+    <string name="select_apps_to_stop">เลือกแอปที่ต้องการหยุด</string>
+    <string name="enable_accessibility_for_auto">เปิดการช่วยเหลือพิเศษเพื่อใช้โหมดอัตโนมัติ</string>
+    <string name="running_apps">แอปที่กำลังทำงาน</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">อย่าปิดแอปขณะที่กำลังดำเนินการ…</string>
+    <string name="process_manager_success_message">หยุดแล้ว %1$d แอป</string>
+    <string name="force_stop_accessibility_description">อนุญาตให้ตัวจัดการโปรเซสแตะ “บังคับหยุด” ในการตั้งค่าแอประหว่างโหมดอัตโนมัติ</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">คุณสมบัติ</string>
+    <string name="property_type">ประเภท</string>
+    <string name="property_version">เวอร์ชัน</string>
+    <string name="property_size">ขนาด</string>
+    <string name="property_changed">แก้ไขเมื่อ</string>
+    <string name="property_app_type">แอป</string>
+    <string name="property_system_app_type">แอประบบ</string>
+    <string name="property_version_value">%1$s (v. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s ไบต์)</string>
+    <string name="property_settings">การตั้งค่า</string>
+    <string name="share_apk">แชร์ APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">เปิด</string>
+    <string name="unable_to_share_apk">ไม่สามารถแชร์ APK ได้</string>
+    <string name="unable_to_open_app">ไม่สามารถเปิดแอปนี้ได้</string>
+    <string name="value_unavailable">-</string>
 </resources>

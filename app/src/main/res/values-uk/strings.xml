@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Не вдалося відкрити екран покупки.</string>
     <string name="error_not_found">Не знайдено</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Диспетчер процесів</string>
+    <string name="tool_process_manager">Диспетчер процесів</string>
+    <string name="tool_process_manager_desc">Зупиняйте активні застосунки, щоб звільнити пам\'ять і пришвидшити телефон</string>
+    <string name="apps">Застосунки</string>
+    <string name="system_apps">Системні застосунки</string>
+    <string name="vital_apps">Важливі застосунки</string>
+    <string name="automatic_mode">Автоматичний режим</string>
+    <string name="automatic_mode_message">Розслабтеся: користування телефоном може перервати очищення.</string>
+    <string name="manual_stop">Ручна зупинка</string>
+    <string name="manual_stop_message">На наступному екрані виберіть і зупиніть кожен застосунок вручну</string>
+    <string name="stop">Зупинити</string>
+    <string name="cancel">Скасувати</string>
+    <string name="proceed">Продовжити</string>
+    <string name="info">Інформація</string>
+    <string name="more_options">Інші дії</string>
+    <string name="selected_of_total">%1$d з %2$d</string>
+    <string name="no_apps_found">Застосунків не знайдено</string>
+    <string name="select_apps_to_stop">Виберіть застосунки для зупинки</string>
+    <string name="enable_accessibility_for_auto">Увімкніть спеціальні можливості, щоб користуватися автоматичним режимом</string>
+    <string name="running_apps">Активні застосунки</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Не закривайте застосунок, поки триває процес…</string>
+    <string name="process_manager_success_message">Зупинено застосунків: %1$d</string>
+    <string name="force_stop_accessibility_description">Дозволяє диспетчеру процесів натискати «Примусово зупинити» в налаштуваннях застосунків в автоматичному режимі.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Властивості</string>
+    <string name="property_type">Тип</string>
+    <string name="property_version">Версія</string>
+    <string name="property_size">Розмір</string>
+    <string name="property_changed">Змінено</string>
+    <string name="property_app_type">Застосунок</string>
+    <string name="property_system_app_type">Системний застосунок</string>
+    <string name="property_version_value">%1$s (в. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s байт)</string>
+    <string name="property_settings">Налаштування</string>
+    <string name="share_apk">Поділитися APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Відкрити</string>
+    <string name="unable_to_share_apk">Не вдалося поділитися APK</string>
+    <string name="unable_to_open_app">Не вдалося відкрити цей застосунок</string>
+    <string name="value_unavailable">-</string>
 </resources>

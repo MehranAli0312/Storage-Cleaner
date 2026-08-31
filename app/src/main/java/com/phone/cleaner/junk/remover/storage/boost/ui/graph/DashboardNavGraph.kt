@@ -8,18 +8,31 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.addScreenWithTransitions
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aiSmart.AiSmartScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.AiApkSeeAllScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.AiCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.AiLargeFilesSeeAllScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.AiMediaSeeAllScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.AppCleanerScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppActivityDetailsScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppUsageDetailScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppUsageScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.DataUsageScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.deviceInfo.DeviceInfoScreen
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryInfoScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryManagerScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.BatteryUsageScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.CleanerProcessingScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.FileCleanerScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.FixMyPhoneScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.HomeScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.internetspeed.InternetSpeedTestScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.JunkCleanerScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerSuccessScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessRunningAppsScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.LocalizeScreen
 import com.phone.cleaner.junk.remover.storage.boost.upgrade.UpgradeScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.SettingScreen
@@ -65,6 +78,7 @@ fun DashboardNavGraph(
         addContactsScreen(navController, this)
         addContactDetailScreens(navController, this)
         addToolsScreen(navController, this)
+        addAiSmartScreen(navController, this)
         addSettingScreen(navController, this)
 
         addJunkCleanerScreen(navController, this)
@@ -97,6 +111,13 @@ fun DashboardNavGraph(
 
         addBatteryManagerScreen(navController, this)
         addInternetSpeedTestScreen(navController, this)
+        addBatteryUsageScreen(navController, this)
+        addCalendarCleanerScreen(navController, this)
+        addProcessManagerScreens(navController, this)
+        addAppUsageScreens(navController, this)
+        addDataUsageScreen(navController, this)
+        addDeviceInfoScreen(navController, this)
+        addFixMyPhoneScreen(navController, this)
         addLanguageScreen(navController, this)
 
         addProScreen(navController, this)
@@ -192,6 +213,16 @@ private fun addToolsScreen(
         route = NavRoute.ToolsScreenRoute.route,
     ) {
         ToolsScreen(navController = navController)
+    }
+}
+
+private fun addAiSmartScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AiSmartScreenRoute.route,
+    ) {
+        AiSmartScreen(navController = navController)
     }
 }
 
@@ -471,6 +502,114 @@ private fun addInternetSpeedTestScreen(
     }
 }
 
+private fun addBatteryUsageScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.BatteryUsageScreenRoute.route
+    ) {
+        BatteryUsageScreen(navController = navController)
+    }
+}
+
+private fun addCalendarCleanerScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.CalendarCleanerScreenRoute.route
+    ) {
+        CalendarCleanerScreen(navController = navController)
+    }
+}
+
+private fun addAppUsageScreens(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AppUsageScreenRoute.route,
+    ) {
+        AppUsageScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AppActivityDetailsScreenRoute.route,
+    ) {
+        AppActivityDetailsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AppUsageDetailScreenRoute.route,
+        arguments = listOf(
+            navArgument(NavRoute.AppUsageDetailScreenRoute.ARG_PACKAGE_NAME) {
+                type = NavType.StringType
+            },
+            navArgument(NavRoute.AppUsageDetailScreenRoute.ARG_METRIC) {
+                type = NavType.StringType
+            },
+        ),
+    ) { backStackEntry ->
+        val arguments = backStackEntry.arguments
+        AppUsageDetailScreen(
+            navController = navController,
+            packageName = arguments
+                ?.getString(NavRoute.AppUsageDetailScreenRoute.ARG_PACKAGE_NAME)
+                .orEmpty(),
+            metric = arguments
+                ?.getString(NavRoute.AppUsageDetailScreenRoute.ARG_METRIC)
+                ?.let { name -> AppUsageMetric.entries.firstOrNull { it.name == name } }
+                ?: AppUsageMetric.SCREEN_TIME,
+        )
+    }
+}
+
+private fun addDataUsageScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.DataUsageScreenRoute.route,
+    ) {
+        DataUsageScreen(navController = navController)
+    }
+}
+
+private fun addDeviceInfoScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.DeviceInfoScreenRoute.route,
+    ) {
+        DeviceInfoScreen(navController = navController)
+    }
+}
+
+private fun addFixMyPhoneScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.FixMyPhoneScreenRoute.route,
+    ) {
+        FixMyPhoneScreen(navController = navController)
+    }
+}
+
+private fun addProcessManagerScreens(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ProcessManagerScreenRoute.route
+    ) {
+        ProcessManagerScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ProcessRunningAppsScreenRoute.route
+    ) {
+        ProcessRunningAppsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ProcessManagerSuccessScreenRoute.route
+    ) {
+        ProcessManagerSuccessScreen(navController = navController)
+    }
+}
+
 private fun addLanguageScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -516,6 +655,7 @@ private fun addDeletionSuccessScreen(
             navController = navController,
             deletedCount = deletedCount,
             freedBytes = freedBytes,
+            callerRoute = callerRoute,
         )
     }
 }
@@ -540,6 +680,7 @@ private fun addVideoPlayerScreen(
 val bottomBarRoutes =
     setOf(
         NavRoute.HomeScreenRoute.route,
+        NavRoute.AiSmartScreenRoute.route,
         NavRoute.CompressDashboardScreenRoute.route,
         NavRoute.CompressGraphRoute.route,
         NavRoute.ContactsScreenRoute.route,

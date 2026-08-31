@@ -13,10 +13,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressDashboardContent
@@ -30,8 +31,9 @@ fun CompressDashboardScreen(
     videoVm: VideoCompressViewModel,
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
-        AppBar(
-            text = stringResource(R.string.compressor),
+        AppBarMixTitle(
+            text = AnnotatedString(stringResource(R.string.compressor)),
+            subTitle = stringResource(R.string.compress_subtitle),
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_drawer),

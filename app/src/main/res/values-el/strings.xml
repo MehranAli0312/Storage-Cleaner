@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Δεν ήταν δυνατό το άνοιγμα της οθόνης αγοράς.</string>
     <string name="error_not_found">Δεν βρέθηκε</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Διαχείριση διεργασιών</string>
+    <string name="tool_process_manager">Διαχείριση διεργασιών</string>
+    <string name="tool_process_manager_desc">Σταματήστε τις ενεργές εφαρμογές για να ελευθερώσετε μνήμη και να αυξήσετε την ταχύτητα</string>
+    <string name="apps">Εφαρμογές</string>
+    <string name="system_apps">Εφαρμογές συστήματος</string>
+    <string name="vital_apps">Κρίσιμες εφαρμογές</string>
+    <string name="automatic_mode">Αυτόματη λειτουργία</string>
+    <string name="automatic_mode_message">Χαλαρώστε: η χρήση του τηλεφώνου μπορεί να διακόψει τον καθαρισμό.</string>
+    <string name="manual_stop">Μη αυτόματη διακοπή</string>
+    <string name="manual_stop_message">Στην επόμενη οθόνη επιλέξτε και σταματήστε κάθε εφαρμογή χειροκίνητα</string>
+    <string name="stop">Διακοπή</string>
+    <string name="cancel">Ακύρωση</string>
+    <string name="proceed">Συνέχεια</string>
+    <string name="info">Πληροφορίες</string>
+    <string name="more_options">Περισσότερες επιλογές</string>
+    <string name="selected_of_total">%1$d από %2$d</string>
+    <string name="no_apps_found">Δεν βρέθηκαν εφαρμογές</string>
+    <string name="select_apps_to_stop">Επιλέξτε τις εφαρμογές που θα σταματήσουν</string>
+    <string name="enable_accessibility_for_auto">Ενεργοποιήστε την προσβασιμότητα για να χρησιμοποιήσετε την αυτόματη λειτουργία</string>
+    <string name="running_apps">Ενεργές εφαρμογές</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Μην κλείνετε την εφαρμογή όσο η διαδικασία βρίσκεται σε εξέλιξη…</string>
+    <string name="process_manager_success_message">Σταμάτησαν %1$d εφαρμογές</string>
+    <string name="force_stop_accessibility_description">Επιτρέπει στη Διαχείριση διεργασιών να πατά «Αναγκαστική διακοπή» στις ρυθμίσεις εφαρμογών κατά την αυτόματη λειτουργία.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Ιδιότητες</string>
+    <string name="property_type">Τύπος</string>
+    <string name="property_version">Έκδοση</string>
+    <string name="property_size">Μέγεθος</string>
+    <string name="property_changed">Τροποποιήθηκε</string>
+    <string name="property_app_type">Εφαρμογή</string>
+    <string name="property_system_app_type">Εφαρμογή συστήματος</string>
+    <string name="property_version_value">%1$s (έκδ. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s byte)</string>
+    <string name="property_settings">Ρυθμίσεις</string>
+    <string name="share_apk">Κοινή χρήση APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Άνοιγμα</string>
+    <string name="unable_to_share_apk">Δεν ήταν δυνατή η κοινή χρήση του APK</string>
+    <string name="unable_to_open_app">Δεν ήταν δυνατό το άνοιγμα αυτής της εφαρμογής</string>
+    <string name="value_unavailable">-</string>
 </resources>
