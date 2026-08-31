@@ -1,12 +1,12 @@
-package com.example.alldoccompose.ui.screens.home.components
+package com.example.alldoccompose.ui.screens.aiSmart.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -26,22 +27,28 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.SortByAiCategory
-import com.example.alldoccompose.ui.common.BoxCard
 import com.example.alldoccompose.ui.common.PlaceHolder
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.util.formatStorageSize
 import java.io.File
 
+/**
+ * One album in the grid: its cover photo, what it is, and how much of the phone it takes up.
+ *
+ * The label sits on a gradient rather than a flat scrim so it stays readable over a bright cover
+ * without dimming the whole photo, which is the only thing telling two albums apart at a glance.
+ */
 @Composable
-internal fun HomeImageCategoryCard(
+internal fun AiSmartCategoryCard(
     category: SortByAiCategory,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = Modifier
-            .width(120.dp)
-            .height(140.dp)
-            .clip(RoundedCornerShape(12.dp))
+        modifier = modifier
+            .fillMaxWidth()
+            .aspectRatio(1f)
+            .clip(RoundedCornerShape(14.dp))
             .bounceClick(onClick = onClick)
             .background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center,
@@ -63,19 +70,29 @@ internal fun HomeImageCategoryCard(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .background(Color.Black.copy(alpha = 0.32f)),
+                .background(
+                    Brush.verticalGradient(
+                        colors = listOf(
+                            Color.Transparent,
+                            Color.Black.copy(alpha = 0.15f),
+                            Color.Black.copy(alpha = 0.62f),
+                        ),
+                    ),
+                ),
         )
 
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(8.dp),
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 10.dp),
         ) {
             Text(
                 text = category.title,
-                style = MaterialTheme.typography.labelMedium.copy(
+                style = MaterialTheme.typography.labelLarge.copy(
                     fontWeight = FontWeight.SemiBold,
                     color = Color.White,
+                    fontSize = 14.sp,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
@@ -88,7 +105,7 @@ internal fun HomeImageCategoryCard(
                 ),
                 style = MaterialTheme.typography.labelSmall.copy(
                     color = Color.White.copy(alpha = 0.9f),
-                    fontSize = 10.sp,
+                    fontSize = 11.sp,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

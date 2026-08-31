@@ -8,6 +8,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
 import com.example.alldoccompose.ui.common.addScreenWithTransitions
+import com.example.alldoccompose.ui.screens.aiSmart.AiSmartScreen
 import com.example.alldoccompose.ui.screens.aicleaner.AiApkSeeAllScreen
 import com.example.alldoccompose.ui.screens.aicleaner.AiCleanerScreen
 import com.example.alldoccompose.ui.screens.aicleaner.AiLargeFilesSeeAllScreen
@@ -25,6 +26,7 @@ import com.example.alldoccompose.ui.screens.batteryusage.BatteryUsageScreen
 import com.example.alldoccompose.ui.screens.calendar.CalendarCleanerScreen
 import com.example.alldoccompose.ui.screens.CleanerProcessingScreen
 import com.example.alldoccompose.ui.screens.filecleaner.FileCleanerScreen
+import com.example.alldoccompose.ui.screens.fix.FixMyPhoneScreen
 import com.example.alldoccompose.ui.screens.home.HomeScreen
 import com.example.alldoccompose.ui.screens.internetspeed.InternetSpeedTestScreen
 import com.example.alldoccompose.ui.screens.junkcleaner.JunkCleanerScreen
@@ -76,6 +78,7 @@ fun DashboardNavGraph(
         addContactsScreen(navController, this)
         addContactDetailScreens(navController, this)
         addToolsScreen(navController, this)
+        addAiSmartScreen(navController, this)
         addSettingScreen(navController, this)
 
         addJunkCleanerScreen(navController, this)
@@ -114,6 +117,7 @@ fun DashboardNavGraph(
         addAppUsageScreens(navController, this)
         addDataUsageScreen(navController, this)
         addDeviceInfoScreen(navController, this)
+        addFixMyPhoneScreen(navController, this)
         addLanguageScreen(navController, this)
 
         addProScreen(navController, this)
@@ -209,6 +213,16 @@ private fun addToolsScreen(
         route = NavRoute.ToolsScreenRoute.route,
     ) {
         ToolsScreen(navController = navController)
+    }
+}
+
+private fun addAiSmartScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AiSmartScreenRoute.route,
+    ) {
+        AiSmartScreen(navController = navController)
     }
 }
 
@@ -566,6 +580,16 @@ private fun addDeviceInfoScreen(
     }
 }
 
+private fun addFixMyPhoneScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.FixMyPhoneScreenRoute.route,
+    ) {
+        FixMyPhoneScreen(navController = navController)
+    }
+}
+
 private fun addProcessManagerScreens(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -631,6 +655,7 @@ private fun addDeletionSuccessScreen(
             navController = navController,
             deletedCount = deletedCount,
             freedBytes = freedBytes,
+            callerRoute = callerRoute,
         )
     }
 }
@@ -655,6 +680,7 @@ private fun addVideoPlayerScreen(
 val bottomBarRoutes =
     setOf(
         NavRoute.HomeScreenRoute.route,
+        NavRoute.AiSmartScreenRoute.route,
         NavRoute.CompressDashboardScreenRoute.route,
         NavRoute.CompressGraphRoute.route,
         NavRoute.ContactsScreenRoute.route,

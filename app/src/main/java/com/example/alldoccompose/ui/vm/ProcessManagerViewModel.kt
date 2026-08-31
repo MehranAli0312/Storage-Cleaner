@@ -37,10 +37,10 @@ class ProcessManagerViewModel(
             }
             hasLoaded = true
             _uiState.update {
+                // Vital apps are dropped rather than listed: the system will not stop them,
+                // so a row for one is a row the user can do nothing with.
                 it.copy(
-                    installedApps = apps.installedApps,
-                    systemApps = apps.systemApps,
-                    vitalApps = apps.vitalApps,
+                    apps = apps.installedApps + apps.systemApps,
                     isLoading = false,
                 )
             }
@@ -51,11 +51,7 @@ class ProcessManagerViewModel(
     fun removeStoppedApps(packageNames: Set<String>) {
         if (packageNames.isEmpty()) return
         _uiState.update { state ->
-            state.copy(
-                installedApps = state.installedApps.filterNot { it.packageName in packageNames },
-                systemApps = state.systemApps.filterNot { it.packageName in packageNames },
-                vitalApps = state.vitalApps.filterNot { it.packageName in packageNames },
-            )
+            state.copy(apps = state.apps.filterNot { it.packageName in packageNames })
         }
     }
 }

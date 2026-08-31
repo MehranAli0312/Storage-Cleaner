@@ -20,6 +20,7 @@ import com.example.alldoccompose.ui.vm.ScreenshotPhotosViewModel
 import com.example.alldoccompose.ui.vm.SimilarPhotoViewModel
 import com.example.alldoccompose.ui.vm.TrashPhotosViewModel
 import com.example.alldoccompose.ui.vm.DuplicateVideoViewModel
+import com.example.alldoccompose.ui.vm.FixMyPhoneViewModel
 import com.example.alldoccompose.ui.vm.contact.ContactBackupDetailViewModel
 import com.example.alldoccompose.ui.vm.contact.ContactBackupsViewModel
 import com.example.alldoccompose.ui.vm.contact.AllContactsViewModel
@@ -143,6 +144,7 @@ val viewModelModule = module {
     }
     viewModel { ProcessManagerViewModel(getAppsUseCase = get()) }
     viewModel { ProcessRunningAppsViewModel() }
+    viewModel { FixMyPhoneViewModel(diagnoseFixMyPhoneUseCase = get()) }
     viewModel {
         AiCleanerViewModel(
             getMediaFilesUseCase = get(),

@@ -22,6 +22,7 @@ import com.example.alldoccompose.domain.usecase.OptimizeBatteryStepsUseCase
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.CacheFilesUseCase
 import com.example.alldoccompose.domain.usecase.CheckInternetConnectivityUseCase
+import com.example.alldoccompose.domain.usecase.DiagnoseFixMyPhoneUseCase
 import com.example.alldoccompose.domain.usecase.RunSpeedTestUseCase
 import com.example.alldoccompose.domain.usecase.EmptyFoldersUseCase
 import com.example.alldoccompose.domain.usecase.CleanSelectedJunkUseCase
@@ -65,6 +66,17 @@ val useCaseModule = module {
     factory { GetDeviceInfoUseCase(get()) }
 
     factory { CheckInternetConnectivityUseCase(get()) }
+
+    // Fix My Phone owns no scanner of its own: it composes the readings these already expose.
+    factory {
+        DiagnoseFixMyPhoneUseCase(
+            getDeviceInfoUseCase = get(),
+            getAppUsageUseCase = get(),
+            getDataUsageUseCase = get(),
+            getAppsUseCase = get(),
+            checkInternetConnectivityUseCase = get(),
+        )
+    }
     factory { RunSpeedTestUseCase(get()) }
 
     factory { GetContactFeatureUseCase(get()) }

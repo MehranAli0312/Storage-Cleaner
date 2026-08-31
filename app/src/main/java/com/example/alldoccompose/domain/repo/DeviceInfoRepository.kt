@@ -8,6 +8,7 @@ import com.example.alldoccompose.domain.models.NetworkSpecs
 import com.example.alldoccompose.domain.models.NetworkThroughput
 import com.example.alldoccompose.domain.models.ProcessorLoad
 import com.example.alldoccompose.domain.models.ProcessorSpecs
+import com.example.alldoccompose.domain.models.StorageSpecs
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -33,6 +34,9 @@ interface DeviceInfoRepository {
     suspend fun getDisplaySpecs(): DisplaySpecs
 
     suspend fun getNetworkSpecs(): NetworkSpecs
+
+    /** Size and free space of the internal volume, read fresh on every call. */
+    suspend fun getStorageSpecs(): StorageSpecs
 
     /** One reading per second, derived from the platform's cumulative traffic counters. */
     fun observeNetworkThroughput(): Flow<NetworkThroughput>

@@ -1,5 +1,6 @@
 package com.example.alldoccompose.data.repoImpl
 
+import android.content.ContentResolver
 import android.content.Context
 import com.example.alldoccompose.data.local.MediaLibraryVersionTracker
 import com.example.alldoccompose.domain.models.DuplicateGroup
@@ -25,6 +26,7 @@ import kotlinx.coroutines.withContext
 class PhotoGroupScanRepositoryImpl(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
     private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
+    private val contentResolver: ContentResolver,
 ) : PhotoGroupScanRepository {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -135,7 +137,9 @@ class PhotoGroupScanRepositoryImpl(
 
         scope.launch {
             val result = withContext(Dispatchers.IO) {
-                FileDeleter.deleteFiles(paths)
+                // Trashed rows arrive as content URIs, not readable file paths, so the
+                // resolver is what actually removes them.
+                FileDeleter.deleteFiles(paths, contentResolver)
             }
             val deleted = result.deletedPaths.toHashSet()
 

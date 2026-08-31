@@ -32,6 +32,7 @@ import com.example.alldoccompose.permission.AppPermission
 import com.example.alldoccompose.permission.LocalAppPermissionManager
 import com.example.alldoccompose.ui.common.AppBar
 import com.example.alldoccompose.ui.common.AppButton
+import com.example.alldoccompose.ui.common.SelectAllAction
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.graph.NavRoute
 import com.example.alldoccompose.ui.screens.appcleaner.components.UsageAccessRequiredHint
@@ -41,7 +42,6 @@ import com.example.alldoccompose.ui.screens.process.components.ProcessManagerEmp
 import com.example.alldoccompose.ui.screens.process.components.ProcessManagerListShimmer
 import com.example.alldoccompose.ui.screens.process.components.ProcessManagerProceedDialog
 import com.example.alldoccompose.ui.screens.process.components.ProcessManagerPropertiesSheet
-import com.example.alldoccompose.ui.screens.process.components.ProcessManagerSelectAllBar
 import com.example.alldoccompose.ui.screens.process.data.ProcessManagerAccessibility
 import com.example.alldoccompose.ui.screens.process.data.ProcessManagerAppActions
 import com.example.alldoccompose.ui.screens.process.data.ProcessManagerPropertyAction
@@ -71,7 +71,7 @@ fun ProcessManagerScreen(
     var propertiesApp by remember { mutableStateOf<AppInfo?>(null) }
     var showStopDialog by remember { mutableStateOf(false) }
 
-    val selectableApps = uiState.selectableApps
+    val runningApps = uiState.apps
 
     // Toast text is resolved here so the callbacks below stay outside the composition.
     val accessibilityToast = stringResource(R.string.enable_accessibility_for_auto)
@@ -87,8 +87,8 @@ fun ProcessManagerScreen(
         }
     }
 
-    LaunchedEffect(selectableApps, uiState.isLoading) {
-        val valid = selectableApps.map { it.packageName }.toHashSet()
+    LaunchedEffect(runningApps, uiState.isLoading) {
+        val valid = runningApps.map { it.packageName }.toHashSet()
         selectedPackages.retainAll(valid)
         if (!didInitialSelect && !uiState.isLoading && valid.isNotEmpty()) {
             selectedPackages.addAll(valid)
@@ -97,8 +97,7 @@ fun ProcessManagerScreen(
     }
 
     val selectedCount = selectedPackages.size
-    val totalCount = selectableApps.size
-    val allSelected = totalCount > 0 && selectedCount == totalCount
+    val allSelected = runningApps.isNotEmpty() && selectedCount == runningApps.size
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -118,7 +117,7 @@ fun ProcessManagerScreen(
     }
 
     fun startStopFlow() {
-        val selectedApps = selectableApps.filter { it.packageName in selectedPackages }
+        val selectedApps = runningApps.filter { it.packageName in selectedPackages }
         ProcessManagerSession.start(apps = selectedApps, automaticMode = automaticMode)
         showStopDialog = false
         navController.navigate(NavRoute.ProcessRunningAppsScreenRoute.route)
@@ -139,13 +138,21 @@ fun ProcessManagerScreen(
                     modifier = Modifier.bounceClick { navController.popBackStack() },
                 )
             },
-            menuItems = {
-                Icon(
-                    painter = painterResource(R.drawable.ic_info),
-                    contentDescription = stringResource(R.string.info),
-                    tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick(),
-                )
+            menuItems = if (hasUsageAccess && runningApps.isNotEmpty()) {
+                {
+                    SelectAllAction(
+                        allSelected = allSelected,
+                        onToggle = {
+                            if (allSelected) {
+                                selectedPackages.clear()
+                            } else {
+                                selectedPackages.addAll(runningApps.map { it.packageName })
+                            }
+                        },
+                    )
+                }
+            } else {
+                null
             },
         )
 
@@ -172,8 +179,7 @@ fun ProcessManagerScreen(
                             ProcessManagerAccessibility.isForceStopServiceEnabled(context) -> {
                                 automaticMode = true
                             }
-                            // Flag the intent so the switch flips itself once the user
-                            // comes back from Accessibility settings with it granted.
+
                             else -> {
                                 pendingAutomaticMode = true
                                 context.showToast(accessibilityToast)
@@ -183,24 +189,9 @@ fun ProcessManagerScreen(
                     },
                     modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
                 )
-                ProcessManagerSelectAllBar(
-                    allSelected = allSelected,
-                    selectedCount = selectedCount,
-                    totalCount = totalCount,
-                    onToggle = {
-                        if (allSelected) {
-                            selectedPackages.clear()
-                        } else {
-                            selectedPackages.addAll(selectableApps.map { it.packageName })
-                        }
-                    },
-                    modifier = Modifier.padding(horizontal = 20.dp),
-                )
                 ProcessManagerAppList(
                     modifier = Modifier.weight(1f),
-                    installedApps = uiState.installedApps,
-                    systemApps = uiState.systemApps,
-                    vitalApps = uiState.vitalApps,
+                    apps = runningApps,
                     selectedPackages = selectedPackages,
                     onToggle = { pkg ->
                         if (pkg in selectedPackages) {

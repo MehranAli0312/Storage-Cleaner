@@ -5,6 +5,7 @@
     <string name="get_started">Get Started</string>
     <string name="item_home">Home</string>
     <string name="item_tool">Tools</string>
+    <string name="item_ai_smart">AI</string>
     <string name="item_settings">Settings</string>
     <string name="light_theme">Light</string>
     <string name="dark_theme">Dark</string>
@@ -113,8 +114,12 @@
     <string name="dup_photos">Duplicate Photos</string>
     <string name="similar_photos">Similar Photos</string>
     <string name="image_categories">Smart Categories</string>
-    <string name="home_section_categories">Smart Albums</string>
-    <string name="home_section_categories_desc">AI-sorted photos by scene, people &amp; more</string>
+    <string name="ai_smart_title">Smart Albums</string>
+    <string name="ai_smart_subtitle">AI-sorted photos by scene, people &amp; more</string>
+    <string name="tools_subtitle">Every cleanup and insight tool, in one place</string>
+    <string name="compress_subtitle">Shrink photos and videos without losing the moment</string>
+    <string name="contacts_subtitle">Find duplicates, fill the gaps, keep a backup</string>
+    <string name="ai_smart_scanning">Sorting your photos&#8230; %1$d of %2$d</string>
     <string name="home_section_photos">Photo Cleanup</string>
     <string name="home_section_photos_desc">Duplicates, similar shots &amp; screenshots</string>
     <string name="home_section_videos">Video Manager</string>
@@ -635,4 +640,157 @@
 
     <string name="device_info_chart_now">Now</string>
     <string name="device_info_chart_seconds">%1$ds</string>
+
+
+    <!-- Fix My Phone -->
+    <string name="fix_my_phone">Fix My Phone</string>
+    <string name="fix_my_phone_home_desc">Tell us what feels wrong and we will check what your device can actually prove</string>
+    <string name="fix_my_phone_home_cta">Start a check</string>
+
+    <string name="fix_pick_title">What is wrong with your phone?</string>
+    <string name="fix_pick_subtitle">Pick what you have noticed. Nothing is scanned until you do.</string>
+
+    <string name="fix_problem_slow">My phone feels slow</string>
+    <string name="fix_problem_slow_desc">Everything takes longer than it used to</string>
+    <string name="fix_problem_battery">Battery drains too fast</string>
+    <string name="fix_problem_battery_desc">It does not last the day any more</string>
+    <string name="fix_problem_hot">Phone is getting hot</string>
+    <string name="fix_problem_hot_desc">It feels warm even when you are not doing much</string>
+    <string name="fix_problem_internet">Internet is slow</string>
+    <string name="fix_problem_internet_desc">Pages and videos take ages to load</string>
+    <string name="fix_problem_crash">An app keeps crashing</string>
+    <string name="fix_problem_crash_desc">One app closes itself while you use it</string>
+    <string name="fix_problem_launch">Apps take too long to open</string>
+    <string name="fix_problem_launch_desc">There is a pause before anything appears</string>
+    <string name="fix_problem_data">Too much mobile data is being used</string>
+    <string name="fix_problem_data_desc">Your allowance runs out before the month does</string>
+    <string name="fix_problem_notifications">Too many notifications</string>
+    <string name="fix_problem_notifications_desc">Your phone will not stop buzzing</string>
+    <string name="fix_problem_other">Something else</string>
+    <string name="fix_problem_other_desc">Not sure &#8212; check the phone in general</string>
+
+    <string name="fix_result_measured">Here is what your device reports right now.</string>
+    <string name="fix_result_unmeasured">Your device does not report anything unusual we can point at.</string>
+    <string name="fix_findings_title">What we found</string>
+    <string name="fix_plan_title">What to do</string>
+    <string name="fix_plan_subtitle">Work through these in order. Each one opens the right screen for you.</string>
+    <string name="fix_plan_opens">Opens %1$s</string>
+    <string name="fix_plan_other_ways">Other ways to help</string>
+    <string name="fix_change_problem">Choose a different problem</string>
+
+    <string name="fix_confidence_high">LIKELY CAUSE</string>
+    <string name="fix_confidence_possible">POSSIBLE CAUSE</string>
+    <string name="fix_confidence_info">GOOD TO KNOW</string>
+    <string name="fix_why_show">Why am I seeing this?</string>
+    <string name="fix_why_hide">Hide explanation</string>
+
+    <string name="fix_finding_low_storage">Storage is almost full</string>
+    <string name="fix_finding_storage_tight">Storage is getting tight</string>
+    <string name="fix_finding_hot">Your battery is running hot</string>
+    <string name="fix_finding_warm_charging">Warm while charging</string>
+    <string name="fix_finding_running_apps">A lot of apps are running in the background</string>
+    <string name="fix_finding_cpu_busy">The processor is busy right now</string>
+    <string name="fix_finding_cpu_unknown">We cannot read processor load on this device</string>
+    <string name="fix_finding_brightness">Screen brightness is high</string>
+    <string name="fix_finding_timeout">The screen stays on for a long time</string>
+    <string name="fix_finding_screen_time_app">%1$s was on screen the longest today</string>
+    <string name="fix_finding_unused_apps">Some apps have not been opened in a while</string>
+    <string name="fix_finding_no_internet">There is no working internet connection</string>
+    <string name="fix_finding_slow_wifi">The Wi-Fi link is weak</string>
+    <string name="fix_finding_on_mobile">You are on mobile data</string>
+    <string name="fix_finding_mobile_total">Mobile data used this month</string>
+    <string name="fix_finding_data_app">%1$s used most of your mobile data</string>
+    <string name="fix_finding_notifications">You are getting a lot of notifications</string>
+    <string name="fix_finding_noisy_app">%1$s sends most of your notifications</string>
+    <string name="fix_finding_crash">Android does not tell us when an app crashes</string>
+    <string name="fix_finding_launch">App opening speed cannot be measured</string>
+    <string name="fix_finding_usage_access">Usage access is off</string>
+    <string name="fix_finding_notification_access">Notification access is off</string>
+    <string name="fix_finding_nothing">Nothing unusual we can measure</string>
+
+    <string name="fix_why_low_storage">We read the free space on your internal storage. Below about a gigabyte Android itself starts to slow down, and apps can fail to save.</string>
+    <string name="fix_why_storage_tight">We read the free space on your internal storage. It is not critical yet, but a nearly full phone is a common reason things start to feel sluggish.</string>
+    <string name="fix_why_hot">This is the battery temperature your phone reports. At this level the system usually slows itself down to cool off.</string>
+    <string name="fix_why_warm_charging">This is the battery temperature your phone reports. Warming up while charging is normal, so we are mentioning it rather than blaming it.</string>
+    <string name="fix_why_running_apps">We counted the apps your system is currently keeping alive. That is a fair sign of background activity, but it does not prove any one of them is the problem.</string>
+    <string name="fix_why_cpu_busy">We sampled processor load twice, a second apart. It shows the phone was busy at that moment, not necessarily all the time.</string>
+    <string name="fix_why_cpu_unknown">Most recent Android versions block apps from reading processor load, so we cannot tell you what the processor is doing.</string>
+    <string name="fix_why_brightness">We read your current brightness setting. A bright screen is usually the single largest drain on a phone battery.</string>
+    <string name="fix_why_timeout">We read your screen timeout setting. A longer timeout means the screen stays lit after you stop using it.</string>
+    <string name="fix_why_screen_time_app">This comes from Android usage statistics. Screen time is not the same as battery use, so treat it as a place to look rather than an answer.</string>
+    <string name="fix_why_unused_apps">We compared each app last-used time from Android usage statistics against the last 30 days.</string>
+    <string name="fix_why_no_internet">We checked whether your phone can actually reach the internet, not just whether it is joined to a network.</string>
+    <string name="fix_why_slow_wifi">This is the speed your phone negotiated with the router. It caps how fast things can be, but it says nothing about the connection behind it.</string>
+    <string name="fix_why_on_mobile">We read which network you are using. Mobile speed varies with signal and location in a way Wi-Fi usually does not.</string>
+    <string name="fix_why_mobile_total">This is what Android has counted for this calendar month. Whether it is too much depends on your plan, which we cannot see.</string>
+    <string name="fix_why_data_app">We compared each app mobile data against the total for the month. A large share explains where the data went, not whether it was wasted.</string>
+    <string name="fix_why_notifications">This is the number of notifications counted since you turned notification access on.</string>
+    <string name="fix_why_noisy_app">We compared each app notifications against the total counted today.</string>
+    <string name="fix_why_crash">Android gives an ordinary app no record of another app crashing, so we have not detected a crash. We can only point you at the places where a misbehaving app is usually sorted out.</string>
+    <string name="fix_why_launch">No app can measure how long another app takes to open, so anything listed here is a general cause of slowness rather than a measurement of the delay you saw.</string>
+    <string name="fix_why_usage_access">Usage access is what lets us read screen time, app activity and data usage. Without it, parts of this check simply have no data to work from.</string>
+    <string name="fix_why_notification_access">Notification counts only start being recorded once you turn this on, so there is no history to look back at yet.</string>
+    <string name="fix_why_nothing">We read what your device makes available and nothing stood out. That does not mean nothing is wrong, only that this check cannot see it.</string>
+
+    <string name="fix_detail_storage">%1$s free (%2$d%%)</string>
+    <string name="fix_detail_storage_only">%1$s free</string>
+    <string name="fix_detail_temperature">%1$s °C</string>
+    <string name="fix_detail_running_apps">%1$d apps</string>
+    <string name="fix_detail_cpu">%1$d%% load</string>
+    <string name="fix_detail_brightness">%1$d%%</string>
+    <string name="fix_detail_timeout">%1$d min</string>
+    <string name="fix_detail_screen_time">%1$s on screen</string>
+    <string name="fix_detail_unused_apps">%1$d apps</string>
+    <string name="fix_detail_link_speed">%1$d Mbps</string>
+    <string name="fix_detail_mobile_total">%1$s this month</string>
+    <string name="fix_detail_data_app">%1$s (%2$d%%)</string>
+    <string name="fix_detail_notifications">%1$d today</string>
+    <string name="fix_detail_noisy_app">%1$d (%2$d%%)</string>
+
+    <string name="fix_action_junk_cleaner">Clean junk files</string>
+    <string name="fix_action_file_cleaner">Find your largest files</string>
+    <string name="fix_action_compress">Compress photos and videos</string>
+    <string name="fix_action_app_cleaner">Review your apps</string>
+    <string name="fix_action_process_manager">Stop background apps</string>
+    <string name="fix_action_battery_manager">Adjust battery settings</string>
+    <string name="fix_action_battery_usage">See what used the battery</string>
+    <string name="fix_action_app_usage">See your screen time</string>
+    <string name="fix_action_app_activity">See notification activity</string>
+    <string name="fix_action_data_usage">See data usage by app</string>
+    <string name="fix_action_speed_test">Run a speed test</string>
+    <string name="fix_action_device_info">Check device details</string>
+    <string name="fix_action_app_settings">Open this app in settings</string>
+    <string name="fix_action_app_data_settings">Limit this app data</string>
+    <string name="fix_action_play_store">Check for an app update</string>
+    <string name="fix_action_wifi_settings">Open Wi-Fi settings</string>
+    <string name="fix_action_grant_usage">Turn on usage access</string>
+    <string name="fix_action_grant_notifications">Turn on notification access</string>
+
+    <string name="fix_feature_junk_cleaner">Junk cleaning</string>
+    <string name="fix_feature_file_cleaner">Large files</string>
+    <string name="fix_feature_compress">Compressor</string>
+    <string name="fix_feature_app_cleaner">App Manager</string>
+    <string name="fix_feature_process_manager">Running apps</string>
+    <string name="fix_feature_battery_manager">Battery settings</string>
+    <string name="fix_feature_battery_usage">Battery usage</string>
+    <string name="fix_feature_app_usage">Screen time</string>
+    <string name="fix_feature_app_activity">App activity</string>
+    <string name="fix_feature_data_usage">Data usage</string>
+    <string name="fix_feature_speed_test">Speed test</string>
+    <string name="fix_feature_device_info">Device info</string>
+    <string name="fix_feature_android_settings">Android settings</string>
+    <string name="fix_feature_play_store">Google Play</string>
+
+    <string name="fix_verify_title">Did it help?</string>
+    <string name="fix_verify_unconfirmed">We cannot confirm a change from your device for that step.</string>
+    <string name="fix_verify_no_change">Nothing measurable changed, so we cannot call it fixed.</string>
+    <string name="fix_verify_before_after">%1$s &#8594; %2$s</string>
+    <string name="fix_metric_free_storage">Free storage</string>
+    <string name="fix_metric_brightness">Brightness</string>
+    <string name="fix_metric_screen_timeout">Screen timeout</string>
+    <string name="fix_metric_running_apps">Running apps</string>
+    <string name="fix_value_percent">%1$d%%</string>
+    <string name="fix_value_minutes">%1$d min</string>
+    <string name="fix_value_seconds">%1$d sec</string>
+    <string name="fix_value_count">%1$d</string>
 </resources>

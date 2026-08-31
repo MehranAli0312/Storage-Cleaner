@@ -8,6 +8,7 @@ import com.example.alldoccompose.domain.models.NetworkSpecs
 import com.example.alldoccompose.domain.models.NetworkThroughput
 import com.example.alldoccompose.domain.models.ProcessorLoad
 import com.example.alldoccompose.domain.models.ProcessorSpecs
+import com.example.alldoccompose.domain.models.StorageSpecs
 import com.example.alldoccompose.domain.repo.DeviceInfoRepository
 import kotlinx.coroutines.flow.Flow
 
@@ -32,6 +33,14 @@ class GetDeviceInfoUseCase(
     suspend fun cameraSpecs(): List<CameraSpecs> = repository.getCameraSpecs()
 
     suspend fun displaySpecs(): DisplaySpecs = repository.getDisplaySpecs()
+
+    /**
+     * Free space on the internal volume.
+     *
+     * Read on demand rather than observed: it only moves when something is written or
+     * deleted, and the callers that care re-read it once that has happened.
+     */
+    suspend fun storageSpecs(): StorageSpecs = repository.getStorageSpecs()
 
     suspend fun networkSpecs(): NetworkSpecs = repository.getNetworkSpecs()
 

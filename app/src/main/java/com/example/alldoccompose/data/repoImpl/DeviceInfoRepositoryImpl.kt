@@ -1,5 +1,7 @@
 package com.example.alldoccompose.data.repoImpl
 
+import android.os.Environment
+import android.os.StatFs
 import com.example.alldoccompose.data.local.deviceInfo.CameraSpecsDataSource
 import com.example.alldoccompose.data.local.deviceInfo.DeviceSpecsDataSource
 import com.example.alldoccompose.data.local.deviceInfo.DisplaySpecsDataSource
@@ -14,6 +16,7 @@ import com.example.alldoccompose.domain.models.NetworkSpecs
 import com.example.alldoccompose.domain.models.NetworkThroughput
 import com.example.alldoccompose.domain.models.ProcessorLoad
 import com.example.alldoccompose.domain.models.ProcessorSpecs
+import com.example.alldoccompose.domain.models.StorageSpecs
 import com.example.alldoccompose.domain.repo.DeviceInfoRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -74,6 +77,26 @@ class DeviceInfoRepositoryImpl(
 
     override suspend fun getNetworkSpecs(): NetworkSpecs = withContext(Dispatchers.IO) {
         networkSpecsDataSource.getNetworkSpecs()
+    }
+
+    /**
+     * The data volume, straight from the filesystem.
+     *
+     * [Environment.getDataDirectory] is the partition that both app data and the emulated
+     * external storage sit on, so this is the number that moves when the cleaners delete
+     * something. Available blocks rather than free ones: the difference is the reserve the
+     * filesystem keeps for itself, which no app is allowed to use.
+     *
+     * A volume the platform will not describe reports zero rather than a guess.
+     */
+    override suspend fun getStorageSpecs(): StorageSpecs = withContext(Dispatchers.IO) {
+        runCatching {
+            val stats = StatFs(Environment.getDataDirectory().path)
+            StorageSpecs(
+                totalBytes = stats.blockCountLong * stats.blockSizeLong,
+                availableBytes = stats.availableBlocksLong * stats.blockSizeLong,
+            )
+        }.getOrDefault(StorageSpecs(totalBytes = 0L, availableBytes = 0L))
     }
 
     /**

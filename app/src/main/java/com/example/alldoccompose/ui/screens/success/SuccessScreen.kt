@@ -37,6 +37,7 @@ fun SuccessScreen(
     navController: NavHostController,
     deletedCount: Int,
     freedBytes: Long,
+    callerRoute: String = "",
 ) {
     BackHandler {
         navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)

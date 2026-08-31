@@ -19,6 +19,7 @@ private object Routes {
     const val CONTACT_BACKUP_CONTACTS_SCREEN = "CONTACT_BACKUP_CONTACTS_SCREEN"
     const val CONTACT_BACKUP_DETAIL_SCREEN = "CONTACT_BACKUP_DETAIL_SCREEN/{backupId}"
     const val TOOLS_SCREEN = "TOOLS_SCREEN"
+    const val AI_SMART_SCREEN = "AI_SMART_SCREEN"
     const val PRO_SCREEN = "UPGRADE_SCREEN"
     const val COMPRESS_GRAPH = "PHOTO_COMPRESS_GRAPH"
     const val COMPRESS_DASHBOARD_SCREEN = "COMPRESS_DASHBOARD_SCREEN"
@@ -66,6 +67,7 @@ private object Routes {
     const val APP_USAGE_DETAIL_SCREEN = "APP_USAGE_DETAIL_SCREEN/{packageName}/{metric}"
     const val DATA_USAGE_SCREEN = "DATA_USAGE_SCREEN"
     const val DEVICE_INFO_SCREEN = "DEVICE_INFO_SCREEN"
+    const val FIX_MY_PHONE_SCREEN = "FIX_MY_PHONE_SCREEN"
     const val VIDEO_PLAYER_SCREEN = "VIDEO_PLAYER_SCREEN/{videoPath}"
 }
 
@@ -93,6 +95,8 @@ sealed class NavRoute(val route: String) {
     }
 
     data object ToolsScreenRoute : NavRoute(Routes.TOOLS_SCREEN)
+
+    data object AiSmartScreenRoute : NavRoute(Routes.AI_SMART_SCREEN)
 
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
     data object OnboardScreenRoute : NavRoute(Routes.ONBOARD_SCREEN)
@@ -176,6 +180,8 @@ sealed class NavRoute(val route: String) {
     data object DataUsageScreenRoute : NavRoute(Routes.DATA_USAGE_SCREEN)
 
     data object DeviceInfoScreenRoute : NavRoute(Routes.DEVICE_INFO_SCREEN)
+
+    data object FixMyPhoneScreenRoute : NavRoute(Routes.FIX_MY_PHONE_SCREEN)
 
     data object VideoPlayerScreenRoute : NavRoute(Routes.VIDEO_PLAYER_SCREEN) {
         fun createRoute(videoPath: String) =

@@ -160,7 +160,7 @@ fun ImageCategoryListScreen(
                     navController.navigateToSuccess(
                         deletedCount = result.deletedCount,
                         freedBytes = result.freedBytes,
-                        callerRoute = NavRoute.HomeScreenRoute.route,
+                        callerRoute = NavRoute.AiSmartScreenRoute.route,
                     )
                 }
             }

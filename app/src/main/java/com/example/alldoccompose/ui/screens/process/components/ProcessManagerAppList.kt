@@ -1,6 +1,5 @@
 package com.example.alldoccompose.ui.screens.process.components
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -21,9 +19,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.painterResource
@@ -33,7 +31,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.drawable.toBitmap
-import androidx.compose.runtime.remember
 import com.example.alldoccompose.R
 import com.example.alldoccompose.domain.models.AppInfo
 import com.example.alldoccompose.ui.common.AppCheckbox
@@ -41,11 +38,16 @@ import com.example.alldoccompose.ui.common.bounceClick
 
 private val GroupCorner = 12.dp
 
+/**
+ * Every running app in one list.
+ *
+ * The rows are drawn as a single rounded card — rounding only the first and last row — so the
+ * list still virtualizes while reading as one surface, the same shape the rest of the app uses
+ * for a selectable list.
+ */
 @Composable
 internal fun ProcessManagerAppList(
-    installedApps: List<AppInfo>,
-    systemApps: List<AppInfo>,
-    vitalApps: List<AppInfo>,
+    apps: List<AppInfo>,
     selectedPackages: Set<String>,
     onToggle: (String) -> Unit,
     onMenuClick: (AppInfo) -> Unit,
@@ -53,92 +55,21 @@ internal fun ProcessManagerAppList(
 ) {
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 16.dp),
+        contentPadding = PaddingValues(start = 10.dp, end = 10.dp, top = 16.dp, bottom = 16.dp),
     ) {
-        processManagerAppGroup(
-            keyPrefix = "installed",
-            titleRes = R.string.apps,
-            apps = installedApps,
-            selectedPackages = selectedPackages,
-            enabled = true,
-            showPackageName = true,
-            onToggle = onToggle,
-            onMenuClick = onMenuClick,
-            showTopSpacing = false,
-        )
-        processManagerAppGroup(
-            keyPrefix = "system",
-            titleRes = R.string.system_apps,
-            apps = systemApps,
-            selectedPackages = selectedPackages,
-            enabled = true,
-            showPackageName = false,
-            onToggle = onToggle,
-            onMenuClick = onMenuClick,
-            showTopSpacing = installedApps.isNotEmpty(),
-        )
-        processManagerAppGroup(
-            keyPrefix = "vital",
-            titleRes = R.string.vital_apps,
-            apps = vitalApps,
-            selectedPackages = selectedPackages,
-            enabled = false,
-            showPackageName = false,
-            onToggle = onToggle,
-            onMenuClick = onMenuClick,
-            showTopSpacing = installedApps.isNotEmpty() || systemApps.isNotEmpty(),
-        )
-    }
-}
-
-/**
- * One titled section drawn as a single rounded card. Rows stay separate lazy items — the card
- * look comes from rounding only the first and last row — so long lists still virtualize.
- */
-private fun LazyListScope.processManagerAppGroup(
-    keyPrefix: String,
-    @StringRes titleRes: Int,
-    apps: List<AppInfo>,
-    selectedPackages: Set<String>,
-    enabled: Boolean,
-    showPackageName: Boolean,
-    onToggle: (String) -> Unit,
-    onMenuClick: (AppInfo) -> Unit,
-    showTopSpacing: Boolean,
-) {
-    if (apps.isEmpty()) return
-
-    item(key = "${keyPrefix}_header") {
-        Text(
-            text = stringResource(titleRes),
-            style = MaterialTheme.typography.titleSmall.copy(
-                fontSize = 15.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = if (showTopSpacing) 18.dp else 12.dp, bottom = 10.dp),
-        )
-    }
-
-    itemsIndexed(
-        items = apps,
-        key = { _, app -> "$keyPrefix:${app.packageName.ifBlank { app.path }}" },
-        contentType = { _, _ -> "process_app" },
-    ) { index, app ->
-        ProcessManagerAppRow(
-            app = app,
-            isSelected = enabled && app.packageName in selectedPackages,
-            enabled = enabled,
-            showPackageName = showPackageName,
-            showDivider = index != apps.lastIndex,
-            onToggle = { onToggle(app.packageName) },
-            onMenuClick = { onMenuClick(app) },
-            modifier = Modifier.groupCardSurface(
-                isFirst = index == 0,
-                isLast = index == apps.lastIndex,
-            ),
-        )
+        itemsIndexed(
+            items = apps,
+            key = { _, app -> app.packageName.ifBlank { app.path } },
+            contentType = { _, _ -> "process_app" },
+        ) { index, app ->
+            ProcessManagerAppRow(
+                app = app,
+                isSelected = app.packageName in selectedPackages,
+                showDivider = index != apps.lastIndex,
+                onToggle = { onToggle(app.packageName) },
+                onMenuClick = { onMenuClick(app) },
+            )
+        }
     }
 }
 
@@ -146,8 +77,6 @@ private fun LazyListScope.processManagerAppGroup(
 private fun ProcessManagerAppRow(
     app: AppInfo,
     isSelected: Boolean,
-    enabled: Boolean,
-    showPackageName: Boolean,
     showDivider: Boolean,
     onToggle: () -> Unit,
     onMenuClick: () -> Unit,
@@ -161,16 +90,13 @@ private fun ProcessManagerAppRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(if (enabled) Modifier.clickable(onClick = onToggle) else Modifier)
-                .padding(horizontal = 13.dp, vertical = 13.dp)
-                // Vital apps are shown for context only, so the whole row reads as inactive.
-                .alpha(if (enabled) 1f else 0.42f),
+                .clickable(onClick = onToggle)
+                .padding(horizontal = 13.dp, vertical = 13.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppCheckbox(
                 checked = isSelected,
                 onCheckedChange = onToggle,
-                enabled = enabled,
             )
 
             Spacer(modifier = Modifier.width(14.dp))
@@ -204,7 +130,7 @@ private fun ProcessManagerAppRow(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (showPackageName && app.packageName.isNotBlank()) {
+                if (app.packageName.isNotBlank()) {
                     Text(
                         text = app.packageName,
                         style = MaterialTheme.typography.labelSmall.copy(

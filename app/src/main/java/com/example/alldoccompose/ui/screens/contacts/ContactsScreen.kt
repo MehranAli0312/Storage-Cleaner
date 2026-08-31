@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -35,7 +36,7 @@ import com.example.alldoccompose.data.contact.ContactPermissionHelper
 import com.example.alldoccompose.permission.AppPermission
 import com.example.alldoccompose.permission.AppPermissionChecker
 import com.example.alldoccompose.permission.LocalAppPermissionManager
-import com.example.alldoccompose.ui.common.AppBar
+import com.example.alldoccompose.ui.common.AppBarMixTitle
 import com.example.alldoccompose.ui.common.bounceClick
 import com.example.alldoccompose.ui.common.getActivity
 import com.example.alldoccompose.ui.graph.NavRoute
@@ -104,8 +105,9 @@ fun ContactsScreen(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        AppBar(
-            text = stringResource(R.string.contacts),
+        AppBarMixTitle(
+            text = AnnotatedString(stringResource(R.string.contacts)),
+            subTitle = stringResource(R.string.contacts_subtitle),
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_drawer),

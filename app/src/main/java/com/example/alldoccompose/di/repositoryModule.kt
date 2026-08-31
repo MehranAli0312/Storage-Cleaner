@@ -136,7 +136,7 @@ val repositoryModule = module {
     single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get(), get(), get()) }
 
     single { MediaLibraryVersionTracker(androidContext()) }
-    single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get(), get()) }
+    single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get(), get(), get()) }
 
     single<SortByAiRepository> {
         SortByAiRepositoryImpl(
