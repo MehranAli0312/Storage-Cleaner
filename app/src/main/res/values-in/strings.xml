@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Tidak dapat membuka layar pembelian.</string>
     <string name="error_not_found">Tidak ditemukan</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Pengelola Proses</string>
+    <string name="tool_process_manager">Pengelola Proses</string>
+    <string name="tool_process_manager_desc">Hentikan aplikasi yang berjalan untuk membebaskan memori dan mempercepat ponsel</string>
+    <string name="apps">Aplikasi</string>
+    <string name="system_apps">Aplikasi sistem</string>
+    <string name="vital_apps">Aplikasi penting</string>
+    <string name="automatic_mode">Mode otomatis</string>
+    <string name="automatic_mode_message">Santai saja: menggunakan ponsel dapat mengganggu proses pembersihan.</string>
+    <string name="manual_stop">Hentikan manual</string>
+    <string name="manual_stop_message">Di layar berikutnya, pilih dan hentikan setiap aplikasi secara manual</string>
+    <string name="stop">Hentikan</string>
+    <string name="cancel">Batal</string>
+    <string name="proceed">Lanjutkan</string>
+    <string name="info">Info</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="selected_of_total">%1$d dari %2$d</string>
+    <string name="no_apps_found">Aplikasi tidak ditemukan</string>
+    <string name="select_apps_to_stop">Pilih aplikasi yang akan dihentikan</string>
+    <string name="enable_accessibility_for_auto">Aktifkan aksesibilitas untuk menggunakan mode otomatis</string>
+    <string name="running_apps">Aplikasi yang berjalan</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Jangan tutup aplikasi selama proses berlangsung…</string>
+    <string name="process_manager_success_message">%1$d aplikasi dihentikan</string>
+    <string name="force_stop_accessibility_description">Mengizinkan Pengelola Proses mengetuk Paksa berhenti di setelan aplikasi selama mode otomatis.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Properti</string>
+    <string name="property_type">Jenis</string>
+    <string name="property_version">Versi</string>
+    <string name="property_size">Ukuran</string>
+    <string name="property_changed">Diubah</string>
+    <string name="property_app_type">Aplikasi</string>
+    <string name="property_system_app_type">Aplikasi sistem</string>
+    <string name="property_version_value">%1$s (v. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s byte)</string>
+    <string name="property_settings">Setelan</string>
+    <string name="share_apk">Bagikan APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Buka</string>
+    <string name="unable_to_share_apk">Tidak dapat membagikan APK</string>
+    <string name="unable_to_open_app">Tidak dapat membuka aplikasi ini</string>
+    <string name="value_unavailable">-</string>
 </resources>

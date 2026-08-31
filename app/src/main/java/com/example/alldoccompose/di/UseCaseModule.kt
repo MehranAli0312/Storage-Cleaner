@@ -11,7 +11,13 @@ import com.example.alldoccompose.domain.contact.usecase.RestoreContactBackupUseC
 import com.example.alldoccompose.domain.usecase.AllDocumentsUseCase
 import com.example.alldoccompose.domain.usecase.AppInternalStorageUseCase
 import com.example.alldoccompose.domain.usecase.GetAppsUseCase
+import com.example.alldoccompose.domain.usecase.GetAppUsageUseCase
+import com.example.alldoccompose.domain.usecase.GetDataUsageUseCase
+import com.example.alldoccompose.domain.usecase.GetDeviceInfoUseCase
 import com.example.alldoccompose.domain.usecase.GetBatteryInfoUseCase
+import com.example.alldoccompose.domain.usecase.DeleteCalendarEventsUseCase
+import com.example.alldoccompose.domain.usecase.GetCalendarEventsUseCase
+import com.example.alldoccompose.domain.usecase.GetDailyUsageUseCase
 import com.example.alldoccompose.domain.usecase.OptimizeBatteryStepsUseCase
 import com.example.alldoccompose.domain.usecase.GetMediaFilesUseCase
 import com.example.alldoccompose.domain.usecase.CacheFilesUseCase
@@ -37,6 +43,9 @@ val useCaseModule = module {
     factory { ThemeUseCase(get()) }
 
     factory { GetBatteryInfoUseCase(get()) }
+    factory { GetDailyUsageUseCase(get()) }
+    factory { GetCalendarEventsUseCase(get()) }
+    factory { DeleteCalendarEventsUseCase(get()) }
     factory { OptimizeBatteryStepsUseCase(get()) }
 
     factory { JunkResidualFilesUseCase(get()) }
@@ -51,6 +60,9 @@ val useCaseModule = module {
     factory { WhatsAppMediaUseCase(get()) }
 
     factory { GetAppsUseCase(repository = get()) }
+    factory { GetAppUsageUseCase(get()) }
+    factory { GetDataUsageUseCase(get()) }
+    factory { GetDeviceInfoUseCase(get()) }
 
     factory { CheckInternetConnectivityUseCase(get()) }
     factory { RunSpeedTestUseCase(get()) }

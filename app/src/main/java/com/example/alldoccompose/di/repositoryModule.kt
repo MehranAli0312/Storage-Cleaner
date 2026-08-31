@@ -8,7 +8,12 @@ import com.example.alldoccompose.data.contact.repo.ContactsRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.AllDocumentRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.AppInternalStorageRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.AppsRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.AppUsageRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.DataUsageRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.DeviceInfoRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.BatteryRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.BatteryUsageRepositoryImpl
+import com.example.alldoccompose.data.repoImpl.CalendarRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.CacheFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.CleanJunkFilesRepositoryImpl
 import com.example.alldoccompose.data.repoImpl.EmptyFoldersRepositoryImpl
@@ -34,8 +39,13 @@ import com.example.alldoccompose.domain.repo.CleanJunkFilesRepository
 import com.example.alldoccompose.domain.repo.EmptyFoldersRepository
 import com.example.alldoccompose.domain.repo.AppInternalStorageRepository
 import com.example.alldoccompose.domain.repo.AppsRepository
+import com.example.alldoccompose.domain.repo.AppUsageRepository
+import com.example.alldoccompose.domain.repo.DataUsageRepository
+import com.example.alldoccompose.domain.repo.DeviceInfoRepository
 import com.example.alldoccompose.data.repoImpl.WhatsAppMediaRepositoryImpl
 import com.example.alldoccompose.domain.repo.BatteryRepository
+import com.example.alldoccompose.domain.repo.BatteryUsageRepository
+import com.example.alldoccompose.domain.repo.CalendarRepository
 import com.example.alldoccompose.domain.repo.JunkCleanerRepository
 import com.example.alldoccompose.domain.repo.SortByAiRepository
 import com.example.alldoccompose.domain.repo.PhotoGroupScanRepository
@@ -65,6 +75,36 @@ val repositoryModule = module {
     single<ThemeRepository> { ThemeRepositoryImpl(get()) }
 
     single<BatteryRepository> { BatteryRepositoryImpl(get(), get()) }
+
+    single<BatteryUsageRepository> { BatteryUsageRepositoryImpl(get(), get()) }
+
+    single<CalendarRepository> { CalendarRepositoryImpl(get(), get()) }
+
+    single<AppUsageRepository> {
+        AppUsageRepositoryImpl(
+            context = androidContext(),
+            appUsageDataSource = get(),
+        )
+    }
+
+    single<DataUsageRepository> {
+        DataUsageRepositoryImpl(
+            context = androidContext(),
+            networkUsageDataSource = get(),
+            installedAppsScanner = get(),
+        )
+    }
+
+    single<DeviceInfoRepository> {
+        DeviceInfoRepositoryImpl(
+            deviceSpecsDataSource = get(),
+            processorDataSource = get(),
+            cameraSpecsDataSource = get(),
+            displaySpecsDataSource = get(),
+            networkSpecsDataSource = get(),
+            batteryReceiverManager = get(),
+        )
+    }
 
     single<JunkResidualFilesRepository> { JunkResidualFilesRepositoryImpl(get()) }
 

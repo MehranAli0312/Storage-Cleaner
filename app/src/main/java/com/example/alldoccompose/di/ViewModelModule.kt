@@ -3,6 +3,13 @@ package com.example.alldoccompose.di
 import com.example.alldoccompose.ui.vm.AllDocumentViewModel
 import com.example.alldoccompose.ui.vm.AiCleanerViewModel
 import com.example.alldoccompose.ui.vm.AppsViewModel
+import com.example.alldoccompose.ui.vm.AppActivityViewModel
+import com.example.alldoccompose.ui.vm.AppUsageDetailViewModel
+import com.example.alldoccompose.ui.vm.AppUsageViewModel
+import com.example.alldoccompose.ui.vm.DataUsageViewModel
+import com.example.alldoccompose.ui.vm.DeviceInfoViewModel
+import com.example.alldoccompose.ui.vm.BatteryUsageViewModel
+import com.example.alldoccompose.ui.vm.CalendarCleanerViewModel
 import com.example.alldoccompose.ui.vm.BatteryViewModel
 import com.example.alldoccompose.ui.vm.DuplicateAudioViewModel
 import com.example.alldoccompose.ui.vm.DuplicateFileViewModel
@@ -28,6 +35,8 @@ import com.example.alldoccompose.ui.vm.LanguageViewModel
 import com.example.alldoccompose.ui.vm.SplashViewModel
 import com.example.alldoccompose.ui.vm.JunkCleanerViewModel
 import com.example.alldoccompose.ui.vm.PhotoCompressViewModel
+import com.example.alldoccompose.ui.vm.ProcessManagerViewModel
+import com.example.alldoccompose.ui.vm.ProcessRunningAppsViewModel
 import com.example.alldoccompose.ui.vm.VideoCompressViewModel
 import com.example.alldoccompose.ui.vm.ThemeViewModel
 import com.example.alldoccompose.ui.vm.WhatsAppMediaVM
@@ -46,6 +55,13 @@ val viewModelModule = module {
         BatteryViewModel(
             getBatteryInfoUseCase = get(),
             optimizeBatteryStepsUseCase = get(),
+        )
+    }
+    viewModel { BatteryUsageViewModel(getDailyUsageUseCase = get()) }
+    viewModel {
+        CalendarCleanerViewModel(
+            getCalendarEventsUseCase = get(),
+            deleteCalendarEventsUseCase = get(),
         )
     }
     viewModel { SortByAiViewModel(sortByAiRepository = get()) }
@@ -114,6 +130,19 @@ val viewModelModule = module {
         )
     }
     viewModel { AppsViewModel(getAppsUseCase = get()) }
+    viewModel { AppUsageViewModel(getAppUsageUseCase = get()) }
+    viewModel { DataUsageViewModel(getDataUsageUseCase = get()) }
+    viewModel { DeviceInfoViewModel(getDeviceInfoUseCase = get()) }
+    viewModel { AppActivityViewModel(getAppUsageUseCase = get()) }
+    viewModel { parameters ->
+        AppUsageDetailViewModel(
+            getAppUsageUseCase = get(),
+            packageName = parameters.get(),
+            metric = parameters.get(),
+        )
+    }
+    viewModel { ProcessManagerViewModel(getAppsUseCase = get()) }
+    viewModel { ProcessRunningAppsViewModel() }
     viewModel {
         AiCleanerViewModel(
             getMediaFilesUseCase = get(),

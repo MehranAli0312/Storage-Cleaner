@@ -5,6 +5,18 @@ import com.example.alldoccompose.data.local.AppInternalStorageScanner
 import com.example.alldoccompose.data.local.AudioDataSource
 import com.example.alldoccompose.data.local.AppDataStore
 import com.example.alldoccompose.data.local.BatteryOptimizeHelper
+import com.example.alldoccompose.data.local.BatteryUsageDataSource
+import com.example.alldoccompose.data.local.BatteryUsageStatusSource
+import com.example.alldoccompose.data.local.appUsage.AppUsageDataSource
+import com.example.alldoccompose.data.local.dataUsage.NetworkUsageDataSource
+import com.example.alldoccompose.data.local.calendar.CalendarEventDeleter
+import com.example.alldoccompose.data.local.deviceInfo.CameraSpecsDataSource
+import com.example.alldoccompose.data.local.deviceInfo.DeviceSpecsDataSource
+import com.example.alldoccompose.data.local.deviceInfo.DisplaySpecsDataSource
+import com.example.alldoccompose.data.local.deviceInfo.NetworkSpecsDataSource
+import com.example.alldoccompose.data.local.deviceInfo.ProcessorDataSource
+import com.example.alldoccompose.data.local.calendar.CalendarEventScanner
+import com.example.alldoccompose.data.local.notification.NotificationCountStore
 import com.example.alldoccompose.data.local.CacheFilesScanner
 import com.example.alldoccompose.data.local.MlKitImageLabeler
 import com.example.alldoccompose.data.local.EmptyFoldersScanner
@@ -37,6 +49,13 @@ val localModule = module {
 
     single { BatteryReceiverManager(get()) }
     single { BatteryOptimizeHelper(get()) }
+    single { BatteryUsageDataSource(androidContext()) }
+    single { BatteryUsageStatusSource(androidContext()) }
+    single { CalendarEventScanner(androidContext()) }
+    single { CalendarEventDeleter(androidContext()) }
+    single { NotificationCountStore(androidContext()) }
+    single { AppUsageDataSource(androidContext(), get()) }
+    single { NetworkUsageDataSource(androidContext()) }
     single { JunkResidualFilesScanner(get()) }
     single { TempFilesScanner(get()) }
     single { CacheFilesScanner(get()) }
@@ -53,6 +72,14 @@ val localModule = module {
     single { LargeFilesDataSource() }
 
     single { NetworkConnectivityChecker(androidContext()) }
+
+    // Device Info reads one subject per data source; the network one reuses the same
+    // connectivity checker the speed test screens read from.
+    single { DeviceSpecsDataSource(androidContext(), get()) }
+    single { ProcessorDataSource() }
+    single { CameraSpecsDataSource(androidContext()) }
+    single { DisplaySpecsDataSource(androidContext()) }
+    single { NetworkSpecsDataSource(androidContext(), get()) }
 
     single<WhatsAppMediaDataSource> { WhatsAppMediaDataSourceImpl(get()) }
 

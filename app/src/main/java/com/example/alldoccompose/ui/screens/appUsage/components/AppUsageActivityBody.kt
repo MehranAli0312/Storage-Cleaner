@@ -1,0 +1,130 @@
+package com.example.alldoccompose.ui.screens.appUsage.components
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.alldoccompose.R
+import com.example.alldoccompose.domain.models.AppUsageMetric
+import com.example.alldoccompose.domain.models.DayUsageReport
+import com.example.alldoccompose.domain.models.DayUsageTotals
+import com.example.alldoccompose.ui.common.UsageDateSelector
+import com.example.alldoccompose.util.usage.UsageDay
+
+/**
+ * One day of activity: the headline, the week it sits in, the day stepper, and the apps
+ * ranked by the metric in force.
+ *
+ * The chrome stays put and only the list scrolls, so stepping through days moves the
+ * numbers rather than the layout.
+ */
+@Composable
+internal fun AppUsageActivityBody(
+    day: UsageDay,
+    metric: AppUsageMetric,
+    report: DayUsageReport,
+    week: List<DayUsageTotals>,
+    canMoveForward: Boolean,
+    onPreviousDay: () -> Unit,
+    onNextDay: () -> Unit,
+    onAppClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val apps = report.appsRankedBy(metric)
+
+    Column(modifier = modifier.fillMaxSize()) {
+        Spacer(Modifier.height(30.dp))
+
+        Text(
+            text = relativeDayText(day),
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.labelMedium.copy(
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 13.sp,
+            ),
+            textAlign = TextAlign.Center,
+        )
+
+        Spacer(Modifier.height(4.dp))
+
+        Text(
+            text = metricHeadlineText(metric, report.totals.headlineValue(metric)),
+            modifier = Modifier.fillMaxWidth(),
+            style = MaterialTheme.typography.titleSmall.copy(fontSize = 20.sp),
+            textAlign = TextAlign.Center,
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        AppUsageBarChart(
+            values = week.map { it.headlineValue(metric) },
+            metric = metric,
+            slotLabels = week.map { weekdayText(it.dayStartMs) },
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
+
+        Spacer(Modifier.height(26.dp))
+
+        UsageDateSelector(
+            label = usageDayText(day),
+            canMoveForward = canMoveForward,
+            onPrevious = onPreviousDay,
+            onNext = onNextDay,
+        )
+
+        Spacer(Modifier.height(16.dp))
+
+        if (apps.isEmpty()) {
+            AppUsageMessage(
+                messageRes = R.string.app_usage_empty,
+                modifier = Modifier.weight(1f),
+            )
+        } else {
+            LazyColumn(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth(),
+                contentPadding = PaddingValues(bottom = 16.dp),
+            ) {
+                itemsIndexed(apps, key = { _, app -> app.packageName }) { index, app ->
+                    AppUsageAppRow(
+                        app = app,
+                        metric = metric,
+                        showDivider = index < apps.lastIndex,
+                        onClick = { onAppClick(app.packageName) },
+                        modifier = Modifier.padding(horizontal = 10.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** "All apps (166)", the count beside the metric filter. */
+@Composable
+internal fun AppUsageCountLabel(
+    count: Int,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = stringResource(R.string.app_usage_all_apps, count),
+        modifier = modifier,
+        style = MaterialTheme.typography.labelMedium.copy(
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = 13.sp,
+        ),
+    )
+}

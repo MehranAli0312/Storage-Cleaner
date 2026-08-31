@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.provider.Settings
 import androidx.core.app.ActivityCompat
+import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 
 object AppPermissionChecker {
@@ -16,6 +17,7 @@ object AppPermissionChecker {
             AppPermission.ModifySystemSettings -> Settings.System.canWrite(context)
             AppPermission.ReadContacts -> isContactsAccessGranted(context)
             AppPermission.UsageAccess -> UsageAccessHelper.isGranted(context)
+            AppPermission.NotificationAccess -> isNotificationAccessGranted(context)
         }
     }
 
@@ -44,6 +46,16 @@ object AppPermissionChecker {
         )
         return canExplainRead || canExplainWrite
     }
+
+    /**
+     * Whether this app is in the platform's list of enabled notification listeners.
+     *
+     * Notification access is not a manifest permission the user can be prompted for — it is
+     * a per-app toggle in Settings, and this is the only way to ask about it.
+     */
+    private fun isNotificationAccessGranted(context: Context): Boolean = runCatching {
+        context.packageName in NotificationManagerCompat.getEnabledListenerPackages(context)
+    }.getOrDefault(false)
 
     private fun isContactsAccessGranted(context: Context): Boolean {
         return listOf(

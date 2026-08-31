@@ -13,13 +13,24 @@ import com.example.alldoccompose.ui.screens.aicleaner.AiCleanerScreen
 import com.example.alldoccompose.ui.screens.aicleaner.AiLargeFilesSeeAllScreen
 import com.example.alldoccompose.ui.screens.aicleaner.AiMediaSeeAllScreen
 import com.example.alldoccompose.ui.screens.appcleaner.AppCleanerScreen
+import com.example.alldoccompose.ui.screens.appUsage.AppActivityDetailsScreen
+import com.example.alldoccompose.ui.screens.appUsage.AppUsageDetailScreen
+import com.example.alldoccompose.ui.screens.appUsage.AppUsageScreen
+import com.example.alldoccompose.ui.screens.dataUsage.DataUsageScreen
+import com.example.alldoccompose.ui.screens.deviceInfo.DeviceInfoScreen
+import com.example.alldoccompose.domain.models.AppUsageMetric
 import com.example.alldoccompose.ui.screens.battery.BatteryInfoScreen
 import com.example.alldoccompose.ui.screens.battery.BatteryManagerScreen
+import com.example.alldoccompose.ui.screens.batteryusage.BatteryUsageScreen
+import com.example.alldoccompose.ui.screens.calendar.CalendarCleanerScreen
 import com.example.alldoccompose.ui.screens.CleanerProcessingScreen
 import com.example.alldoccompose.ui.screens.filecleaner.FileCleanerScreen
 import com.example.alldoccompose.ui.screens.home.HomeScreen
 import com.example.alldoccompose.ui.screens.internetspeed.InternetSpeedTestScreen
 import com.example.alldoccompose.ui.screens.junkcleaner.JunkCleanerScreen
+import com.example.alldoccompose.ui.screens.process.ProcessManagerScreen
+import com.example.alldoccompose.ui.screens.process.ProcessManagerSuccessScreen
+import com.example.alldoccompose.ui.screens.process.ProcessRunningAppsScreen
 import com.example.alldoccompose.ui.screens.language.LocalizeScreen
 import com.example.alldoccompose.upgrade.UpgradeScreen
 import com.example.alldoccompose.ui.screens.settings.SettingScreen
@@ -97,6 +108,12 @@ fun DashboardNavGraph(
 
         addBatteryManagerScreen(navController, this)
         addInternetSpeedTestScreen(navController, this)
+        addBatteryUsageScreen(navController, this)
+        addCalendarCleanerScreen(navController, this)
+        addProcessManagerScreens(navController, this)
+        addAppUsageScreens(navController, this)
+        addDataUsageScreen(navController, this)
+        addDeviceInfoScreen(navController, this)
         addLanguageScreen(navController, this)
 
         addProScreen(navController, this)
@@ -468,6 +485,104 @@ private fun addInternetSpeedTestScreen(
         route = NavRoute.InternetSpeedTestScreenRoute.route
     ) {
         InternetSpeedTestScreen(navController = navController)
+    }
+}
+
+private fun addBatteryUsageScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.BatteryUsageScreenRoute.route
+    ) {
+        BatteryUsageScreen(navController = navController)
+    }
+}
+
+private fun addCalendarCleanerScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.CalendarCleanerScreenRoute.route
+    ) {
+        CalendarCleanerScreen(navController = navController)
+    }
+}
+
+private fun addAppUsageScreens(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AppUsageScreenRoute.route,
+    ) {
+        AppUsageScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AppActivityDetailsScreenRoute.route,
+    ) {
+        AppActivityDetailsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.AppUsageDetailScreenRoute.route,
+        arguments = listOf(
+            navArgument(NavRoute.AppUsageDetailScreenRoute.ARG_PACKAGE_NAME) {
+                type = NavType.StringType
+            },
+            navArgument(NavRoute.AppUsageDetailScreenRoute.ARG_METRIC) {
+                type = NavType.StringType
+            },
+        ),
+    ) { backStackEntry ->
+        val arguments = backStackEntry.arguments
+        AppUsageDetailScreen(
+            navController = navController,
+            packageName = arguments
+                ?.getString(NavRoute.AppUsageDetailScreenRoute.ARG_PACKAGE_NAME)
+                .orEmpty(),
+            metric = arguments
+                ?.getString(NavRoute.AppUsageDetailScreenRoute.ARG_METRIC)
+                ?.let { name -> AppUsageMetric.entries.firstOrNull { it.name == name } }
+                ?: AppUsageMetric.SCREEN_TIME,
+        )
+    }
+}
+
+private fun addDataUsageScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.DataUsageScreenRoute.route,
+    ) {
+        DataUsageScreen(navController = navController)
+    }
+}
+
+private fun addDeviceInfoScreen(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.DeviceInfoScreenRoute.route,
+    ) {
+        DeviceInfoScreen(navController = navController)
+    }
+}
+
+private fun addProcessManagerScreens(
+    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ProcessManagerScreenRoute.route
+    ) {
+        ProcessManagerScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ProcessRunningAppsScreenRoute.route
+    ) {
+        ProcessRunningAppsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ProcessManagerSuccessScreenRoute.route
+    ) {
+        ProcessManagerSuccessScreen(navController = navController)
     }
 }
 

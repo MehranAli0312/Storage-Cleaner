@@ -15,4 +15,8 @@ class AppsRepositoryImpl(
     override suspend fun getSystemApps(): List<AppInfo> {
         return installedAppsScanner.getSystemApps()
     }
+
+    override suspend fun getAllApps(): List<AppInfo> {
+        return installedAppsScanner.getAllApps()
+    }
 }

@@ -37,12 +37,19 @@ sealed class AppPermission(
         noticeIconRes = R.drawable.ic_red_info,
     )
 
+    data object NotificationAccess : AppPermission(
+        noticeTitleRes = R.string.permission_notification_title,
+        noticeMessageRes = R.string.permission_notification_access_message,
+        noticeIconRes = R.drawable.ic_red_info,
+    )
+
     companion object {
         val allPermissions: List<AppPermission> = listOf(
             AllFilesAccess,
             ModifySystemSettings,
             ReadContacts,
             UsageAccess,
+            NotificationAccess,
         )
     }
 }

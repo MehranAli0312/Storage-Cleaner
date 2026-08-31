@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Не удалось открыть экран покупки.</string>
     <string name="error_not_found">Не найдено</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Диспетчер процессов</string>
+    <string name="tool_process_manager">Диспетчер процессов</string>
+    <string name="tool_process_manager_desc">Останавливайте работающие приложения, чтобы освободить память и ускорить телефон</string>
+    <string name="apps">Приложения</string>
+    <string name="system_apps">Системные приложения</string>
+    <string name="vital_apps">Важные приложения</string>
+    <string name="automatic_mode">Автоматический режим</string>
+    <string name="automatic_mode_message">Расслабьтесь: использование телефона может прервать очистку.</string>
+    <string name="manual_stop">Остановка вручную</string>
+    <string name="manual_stop_message">На следующем экране выберите и остановите каждое приложение вручную</string>
+    <string name="stop">Остановить</string>
+    <string name="cancel">Отмена</string>
+    <string name="proceed">Продолжить</string>
+    <string name="info">Информация</string>
+    <string name="more_options">Другие действия</string>
+    <string name="selected_of_total">%1$d из %2$d</string>
+    <string name="no_apps_found">Приложения не найдены</string>
+    <string name="select_apps_to_stop">Выберите приложения для остановки</string>
+    <string name="enable_accessibility_for_auto">Включите специальные возможности, чтобы использовать автоматический режим</string>
+    <string name="running_apps">Работающие приложения</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Не закрывайте приложение, пока идёт процесс…</string>
+    <string name="process_manager_success_message">Остановлено приложений: %1$d</string>
+    <string name="force_stop_accessibility_description">Позволяет диспетчеру процессов нажимать «Остановить» в настройках приложений в автоматическом режиме.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Свойства</string>
+    <string name="property_type">Тип</string>
+    <string name="property_version">Версия</string>
+    <string name="property_size">Размер</string>
+    <string name="property_changed">Изменено</string>
+    <string name="property_app_type">Приложение</string>
+    <string name="property_system_app_type">Системное приложение</string>
+    <string name="property_version_value">%1$s (в. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s байт)</string>
+    <string name="property_settings">Настройки</string>
+    <string name="share_apk">Поделиться APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Открыть</string>
+    <string name="unable_to_share_apk">Не удалось поделиться APK</string>
+    <string name="unable_to_open_app">Не удалось открыть это приложение</string>
+    <string name="value_unavailable">-</string>
 </resources>

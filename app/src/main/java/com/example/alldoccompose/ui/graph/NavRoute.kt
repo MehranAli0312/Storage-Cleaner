@@ -56,6 +56,16 @@ private object Routes {
     const val IMAGE_CATEGORY_LIST_SCREEN = "IMAGE_CATEGORY_LIST_SCREEN/{categoryId}"
     const val BATTERY_MANAGER_SCREEN = "BATTERY_MANAGER_SCREEN"
     const val INTERNET_SPEED_TEST_SCREEN = "INTERNET_SPEED_TEST_SCREEN"
+    const val BATTERY_USAGE_SCREEN = "BATTERY_USAGE_SCREEN"
+    const val CALENDAR_CLEANER_SCREEN = "CALENDAR_CLEANER_SCREEN"
+    const val PROCESS_MANAGER_SCREEN = "PROCESS_MANAGER_SCREEN"
+    const val PROCESS_RUNNING_APPS_SCREEN = "PROCESS_RUNNING_APPS_SCREEN"
+    const val PROCESS_MANAGER_SUCCESS_SCREEN = "PROCESS_MANAGER_SUCCESS_SCREEN"
+    const val APP_USAGE_SCREEN = "APP_USAGE_SCREEN"
+    const val APP_ACTIVITY_DETAILS_SCREEN = "APP_ACTIVITY_DETAILS_SCREEN"
+    const val APP_USAGE_DETAIL_SCREEN = "APP_USAGE_DETAIL_SCREEN/{packageName}/{metric}"
+    const val DATA_USAGE_SCREEN = "DATA_USAGE_SCREEN"
+    const val DEVICE_INFO_SCREEN = "DEVICE_INFO_SCREEN"
     const val VIDEO_PLAYER_SCREEN = "VIDEO_PLAYER_SCREEN/{videoPath}"
 }
 
@@ -139,6 +149,33 @@ sealed class NavRoute(val route: String) {
 
     data object BatteryManagerScreenRoute : NavRoute(Routes.BATTERY_MANAGER_SCREEN)
     data object InternetSpeedTestScreenRoute : NavRoute(Routes.INTERNET_SPEED_TEST_SCREEN)
+
+    data object BatteryUsageScreenRoute : NavRoute(Routes.BATTERY_USAGE_SCREEN)
+    data object CalendarCleanerScreenRoute : NavRoute(Routes.CALENDAR_CLEANER_SCREEN)
+
+    data object ProcessManagerScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SCREEN)
+    data object ProcessRunningAppsScreenRoute : NavRoute(Routes.PROCESS_RUNNING_APPS_SCREEN)
+    data object ProcessManagerSuccessScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SUCCESS_SCREEN)
+
+    data object AppUsageScreenRoute : NavRoute(Routes.APP_USAGE_SCREEN)
+
+    data object AppActivityDetailsScreenRoute : NavRoute(Routes.APP_ACTIVITY_DETAILS_SCREEN)
+
+    data object AppUsageDetailScreenRoute : NavRoute(Routes.APP_USAGE_DETAIL_SCREEN) {
+        /**
+         * The metric travels with the package because this screen reports whichever figure
+         * the list was ranked on, not one of its own choosing.
+         */
+        fun createRoute(packageName: String, metric: String) =
+            "APP_USAGE_DETAIL_SCREEN/" + java.net.URLEncoder.encode(packageName, "UTF-8") + "/" + metric
+
+        const val ARG_PACKAGE_NAME = "packageName"
+        const val ARG_METRIC = "metric"
+    }
+
+    data object DataUsageScreenRoute : NavRoute(Routes.DATA_USAGE_SCREEN)
+
+    data object DeviceInfoScreenRoute : NavRoute(Routes.DEVICE_INFO_SCREEN)
 
     data object VideoPlayerScreenRoute : NavRoute(Routes.VIDEO_PLAYER_SCREEN) {
         fun createRoute(videoPath: String) =

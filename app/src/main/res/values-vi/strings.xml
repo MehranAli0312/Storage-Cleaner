@@ -361,4 +361,48 @@
     <string name="error_billing_launch_failed">Không thể mở màn hình mua hàng.</string>
     <string name="error_not_found">Không tìm thấy</string>
 
+
+    <!-- Process Manager -->
+    <string name="process_manager">Trình quản lý tiến trình</string>
+    <string name="tool_process_manager">Trình quản lý tiến trình</string>
+    <string name="tool_process_manager_desc">Dừng các ứng dụng đang chạy để giải phóng bộ nhớ và tăng tốc máy</string>
+    <string name="apps">Ứng dụng</string>
+    <string name="system_apps">Ứng dụng hệ thống</string>
+    <string name="vital_apps">Ứng dụng thiết yếu</string>
+    <string name="automatic_mode">Chế độ tự động</string>
+    <string name="automatic_mode_message">Hãy thư giãn: dùng điện thoại có thể làm gián đoạn quá trình dọn dẹp.</string>
+    <string name="manual_stop">Dừng thủ công</string>
+    <string name="manual_stop_message">Ở màn hình tiếp theo, hãy chọn và dừng từng ứng dụng theo cách thủ công</string>
+    <string name="stop">Dừng</string>
+    <string name="cancel">Hủy</string>
+    <string name="proceed">Tiếp tục</string>
+    <string name="info">Thông tin</string>
+    <string name="more_options">Tùy chọn khác</string>
+    <string name="selected_of_total">%1$d trên %2$d</string>
+    <string name="no_apps_found">Không tìm thấy ứng dụng nào</string>
+    <string name="select_apps_to_stop">Chọn ứng dụng cần dừng</string>
+    <string name="enable_accessibility_for_auto">Bật trợ năng để dùng chế độ tự động</string>
+    <string name="running_apps">Ứng dụng đang chạy</string>
+    <string name="process_progress_count">%1$d/%2$d</string>
+    <string name="do_not_close_app">Đừng đóng ứng dụng khi tiến trình đang chạy…</string>
+    <string name="process_manager_success_message">Đã dừng %1$d ứng dụng</string>
+    <string name="force_stop_accessibility_description">Cho phép Trình quản lý tiến trình nhấn “Buộc dừng” trong cài đặt ứng dụng khi ở chế độ tự động.</string>
+
+    <!-- Process Manager: app properties sheet -->
+    <string name="properties">Thuộc tính</string>
+    <string name="property_type">Loại</string>
+    <string name="property_version">Phiên bản</string>
+    <string name="property_size">Kích thước</string>
+    <string name="property_changed">Đã thay đổi</string>
+    <string name="property_app_type">Ứng dụng</string>
+    <string name="property_system_app_type">Ứng dụng hệ thống</string>
+    <string name="property_version_value">%1$s (v. %2$d)</string>
+    <string name="property_size_value">%1$s (%2$s byte)</string>
+    <string name="property_settings">Cài đặt</string>
+    <string name="share_apk">Chia sẻ APK</string>
+    <string name="google_play">Google Play</string>
+    <string name="open">Mở</string>
+    <string name="unable_to_share_apk">Không thể chia sẻ tệp APK</string>
+    <string name="unable_to_open_app">Không thể mở ứng dụng này</string>
+    <string name="value_unavailable">-</string>
 </resources>
