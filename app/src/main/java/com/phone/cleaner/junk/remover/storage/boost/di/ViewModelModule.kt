@@ -1,0 +1,135 @@
+package com.phone.cleaner.junk.remover.storage.boost.di
+
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllDocumentViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AiCleanerViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppsViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateAudioViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateFileViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllVideosViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SortByAiViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarPhotoViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.TrashPhotosViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateVideoViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.ContactBackupDetailViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.ContactBackupsViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.AllContactsViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.ContactsHubViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.DuplicateContactEmailsViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.DuplicateContactNamesViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.DuplicateContactNumbersViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.ContactsWithoutNameViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.IncompleteContactNamesViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.IncompleteContactNumbersViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.InternetSpeedTestViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.LanguageViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SplashViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoCompressViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ThemeViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.WhatsAppMediaVM
+import com.phone.cleaner.junk.remover.storage.boost.upgrade.UpgradeViewModel
+import org.koin.core.module.dsl.viewModel
+import org.koin.dsl.module
+
+val viewModelModule = module {
+    viewModel { AllDocumentViewModel(getAllDocumentsUseCase = get()) }
+    viewModel { SplashViewModel(get()) }
+    single { LanguageViewModel(get()) }
+    single { ThemeViewModel(get()) }
+
+    viewModel { WhatsAppMediaVM(whatsAppMediaUseCase = get()) }
+    viewModel {
+        BatteryViewModel(
+            getBatteryInfoUseCase = get(),
+            optimizeBatteryStepsUseCase = get(),
+        )
+    }
+    viewModel { SortByAiViewModel(sortByAiRepository = get()) }
+    viewModel { SimilarPhotoViewModel(photoGroupScanRepository = get()) }
+    viewModel { DuplicatePhotoViewModel(photoGroupScanRepository = get()) }
+    viewModel { AllVideosViewModel(photoGroupScanRepository = get()) }
+    viewModel { ScreenshotPhotosViewModel(photoGroupScanRepository = get()) }
+    viewModel { TrashPhotosViewModel(photoGroupScanRepository = get()) }
+    viewModel { DuplicateVideoViewModel(photoGroupScanRepository = get()) }
+    viewModel { DuplicateAudioViewModel(getMediaFilesUseCase = get(), mediaLibraryVersionTracker = get()) }
+    viewModel { DuplicateFileViewModel(getAllDocumentsUseCase = get(), mediaLibraryVersionTracker = get()) }
+    viewModel { ContactsHubViewModel(getContactHubCountsUseCase = get()) }
+    viewModel {
+        DuplicateContactNamesViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        DuplicateContactNumbersViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        DuplicateContactEmailsViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        IncompleteContactNamesViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        IncompleteContactNumbersViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        ContactsWithoutNameViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        AllContactsViewModel(
+            getContactFeatureUseCase = get(),
+            deleteContactsUseCase = get(),
+        )
+    }
+    viewModel {
+        ContactBackupsViewModel(
+            listContactBackupsUseCase = get(),
+            createContactBackupUseCase = get(),
+            deleteContactBackupUseCase = get(),
+        )
+    }
+    viewModel {
+        ContactBackupDetailViewModel(
+            getContactBackupDetailUseCase = get(),
+            restoreContactBackupUseCase = get(),
+        )
+    }
+    viewModel { AppsViewModel(getAppsUseCase = get()) }
+    viewModel {
+        AiCleanerViewModel(
+            getMediaFilesUseCase = get(),
+            storageApkFilesUseCase = get(),
+            largeFilesUseCase = get(),
+        )
+    }
+    viewModel {
+        JunkCleanerViewModel(
+            junkCleanerRepository = get(),
+        )
+    }
+
+    viewModel { InternetSpeedTestViewModel(get(), get()) }
+    viewModel { PhotoCompressViewModel(getMediaFilesUseCase = get()) }
+    viewModel { VideoCompressViewModel(getMediaFilesUseCase = get()) }
+    viewModel { UpgradeViewModel(purchaseHelper = get()) }
+
+}

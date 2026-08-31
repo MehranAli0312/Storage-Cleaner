@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Project Context — Cleaner-Compose
 
-Android phone cleaner (Kotlin, Jetpack Compose, Material3). Application ID: `com.phonecleaner.aicleaner.cleanstorage`. Source package: `com.example.alldoccompose`.
+Android phone cleaner (Kotlin, Jetpack Compose, Material3). Application ID: `com.phonecleaner.aicleaner.cleanstorage`. Source package: `com.phone.cleaner.junk.remover.storage.boost`.
 
 ## Modules
 
@@ -14,7 +14,7 @@ Android phone cleaner (Kotlin, Jetpack Compose, Material3). Application ID: `com
 | `:app` | App UI, domain, data, DI, permissions, navigation |
 | `:common` | Shared helpers (`com.example.common`) — keep thin; prefer app-layer reuse |
 
-## Layer map (`app/.../com/example/alldoccompose/`)
+## Layer map (`app/.../com/phone/cleaner/junk/remover/storage/boost/`)
 
 ```
 ui/          screens, vm, graph, common composables, theme

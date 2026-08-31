@@ -1,0 +1,73 @@
+package com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model
+
+import androidx.annotation.StringRes
+import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.models.FeatureCardModel
+
+data class ToolMenuSection(
+    @param:StringRes @get:StringRes val titleRes: Int,
+    @param:StringRes @get:StringRes val subtitleRes: Int,
+    val items: List<FeatureCardModel>,
+)
+
+private val mediaToolItems = listOf(
+    FeatureCardModel(
+        icon = R.drawable.ai_cleaner_feature,
+        title = R.string.ai_cleaner,
+        subtitle = R.string.ai_cleaner_desc,
+        route = NavRoute.AiCleanerScreenRoute.route,
+    ),
+    FeatureCardModel(
+        icon = R.drawable.wa_cleaner_feature,
+        title = R.string.wa_cleaner,
+        subtitle = R.string.wa_cleaner_desc,
+        route = NavRoute.WACleanerScreenRoute.route,
+    ),
+    FeatureCardModel(
+        icon = R.drawable.file_cleaner_feature,
+        title = R.string.file_cleaner,
+        subtitle = R.string.file_cleaner_desc,
+        route = NavRoute.FileCleanerScreenRoute.route,
+    ),
+    FeatureCardModel(
+        icon = R.drawable.app_cleaner_feature,
+        title = R.string.app_cleaner,
+        subtitle = R.string.app_cleaner_desc,
+        route = NavRoute.AppCleanerScreenRoute.route,
+    ),
+).filter {
+    it.route != NavRoute.AiCleanerScreenRoute.route
+}
+
+val toolMenuSections: List<ToolMenuSection> = listOf(
+    ToolMenuSection(
+        titleRes = R.string.tools_section_media,
+        subtitleRes = R.string.tools_section_media_desc,
+        items = mediaToolItems,
+    ),
+    ToolMenuSection(
+        titleRes = R.string.tools_section_general,
+        subtitleRes = R.string.tools_section_general_desc,
+        items = listOf(
+            FeatureCardModel(
+                icon = R.drawable.remove_duplicate,
+                title = R.string.tool_remove_duplicate,
+                subtitle = R.string.tool_remove_duplicate_desc,
+                route = NavRoute.RemoveDuplicateScreenRoute.route,
+            ),
+            FeatureCardModel(
+                icon = R.drawable.battery_manager,
+                title = R.string.tool_battery_manager,
+                subtitle = R.string.tool_battery_manager_desc,
+                route = NavRoute.BatteryManagerScreenRoute.route,
+            ),
+            FeatureCardModel(
+                icon = R.drawable.internet_speed_test_icon,
+                title = R.string.tool_internet_speed,
+                subtitle = R.string.tool_internet_speed_desc,
+                route = NavRoute.InternetSpeedTestScreenRoute.route,
+            ),
+        ),
+    ),
+)

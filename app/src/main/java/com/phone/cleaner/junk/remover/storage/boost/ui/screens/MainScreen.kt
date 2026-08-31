@@ -1,0 +1,60 @@
+package com.phone.cleaner.junk.remover.storage.boost.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.compose.rememberNavController
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppSystemBars
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.AppNavGraph
+import com.phone.cleaner.junk.remover.storage.boost.ui.theme.MyAppTheme
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.LanguageViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ThemeViewModel
+import org.koin.compose.koinInject
+
+@Composable
+fun MainScreen(
+    languageChangeViewModel: LanguageViewModel = koinInject(),
+    themeViewModel: ThemeViewModel = koinInject()
+) {
+    themeViewModel.loadTheme()
+    val isDarkTheme = themeViewModel.isDarkTheme
+
+    AppSystemBars(isDarkTheme = isDarkTheme)
+
+    MyAppTheme(darkTheme = isDarkTheme) {
+
+        val context = LocalContext.current
+        val currentLanguageCode = languageChangeViewModel.currentLanguageCode
+        val isLanguageLoaded = languageChangeViewModel.isLanguageLoaded
+
+        if (isLanguageLoaded) {
+            // Apply language synchronously before composing the navigation graph
+            androidx.compose.runtime.remember(currentLanguageCode) {
+                if (currentLanguageCode.isNotBlank()) {
+                    languageChangeViewModel.applyLanguage(context, currentLanguageCode)
+                }
+                true
+            }
+
+            val navParentController = rememberNavController()
+            Box(modifier = Modifier.background(MaterialTheme.colorScheme.background)) {
+                AppNavGraph(
+                    navParentController = navParentController
+                )
+            }
+        } else {
+            // Placeholder background to match Splash Screen gradient while loading settings
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        MaterialTheme.colorScheme.background
+                    )
+            )
+        }
+    }
+}

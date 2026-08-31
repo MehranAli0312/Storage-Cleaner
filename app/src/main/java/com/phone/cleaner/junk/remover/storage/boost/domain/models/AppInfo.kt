@@ -1,0 +1,16 @@
+package com.phone.cleaner.junk.remover.storage.boost.domain.models
+
+import android.graphics.drawable.Drawable
+
+data class AppInfo(
+    val appName: String = "",
+    val path: String = "",
+    val packageName: String = "",
+    val icon: Drawable? = null,
+    val sizeKb: Int = 0,
+    val installed: Boolean = true,
+    val lastUsedLabel: String = "",
+    val lastUsedTimeMs: Long = 0L,
+    val readableDate: String = "",
+    val dateModifiedRaw: Long = 0L,
+)

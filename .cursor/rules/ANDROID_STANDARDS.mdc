@@ -157,7 +157,7 @@ The project uses a feature-oriented structure.
 General structure:
 
 ```text
-com.example.alldoccompose/
+com.phone.cleaner.junk.remover.storage.boost/
 
 ├── ui/
 │   ├── screens/

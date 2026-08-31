@@ -1,0 +1,87 @@
+package com.phone.cleaner.junk.remover.storage.boost.permission
+
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+
+object AppPermissionRoutes {
+
+    private val allFilesAccessRoutes = setOf(
+        NavRoute.JunkCleanerScreenRoute.route,
+        NavRoute.AiCleanerScreenRoute.route,
+        NavRoute.WACleanerScreenRoute.route,
+        NavRoute.WAAudioSeeAllScreenRoute.route,
+        NavRoute.WADocSeeAllScreenRoute.route,
+        NavRoute.AiApkSeeAllScreenRoute.route,
+        NavRoute.AiLargeFilesSeeAllScreenRoute.route,
+        NavRoute.FileCleanerScreenRoute.route,
+        NavRoute.RemoveDuplicateScreenRoute.route,
+        NavRoute.DuplicatePhotoScreenRoute.route,
+        NavRoute.SimilarPhotoScreenRoute.route,
+        NavRoute.DuplicateVideoScreenRoute.route,
+        NavRoute.AllVideosScreenRoute.route,
+        NavRoute.ScreenshotPhotosScreenRoute.route,
+        NavRoute.TrashPhotosScreenRoute.route,
+        NavRoute.DuplicateAudioScreenRoute.route,
+        NavRoute.DuplicateFileScreenRoute.route,
+        NavRoute.CompressGraphRoute.route,
+        NavRoute.PhotoCompressScreenRoute.route,
+        NavRoute.VideosCompressScreenRoute.route,
+        NavRoute.PhotoCompressPreviewScreenRoute.route,
+        NavRoute.VideoCompressPreviewScreenRoute.route,
+        NavRoute.VideoCompressSuccessScreenRoute.route,
+    )
+
+    private val usageAccessRoutes = setOf(
+        NavRoute.AppCleanerScreenRoute.route,
+    )
+
+    private val modifySettingsRoutes = setOf(
+        NavRoute.BatteryManagerScreenRoute.route,
+    )
+
+    /**
+     * Contact hub ([NavRoute.ContactsScreenRoute]) is intentionally omitted:
+     * the hub screen self-gates with an in-screen permission UI.
+     * Sub-feature routes still use the dashboard [PermissionNoticeCard].
+     */
+    private val contactsRoutes = setOf(
+        NavRoute.ContactDuplicateNamesScreenRoute.route,
+        NavRoute.ContactDuplicateNumbersScreenRoute.route,
+        NavRoute.ContactDuplicateEmailsScreenRoute.route,
+        NavRoute.ContactIncompleteNamesScreenRoute.route,
+        NavRoute.ContactIncompleteNumbersScreenRoute.route,
+        NavRoute.ContactWithoutNameScreenRoute.route,
+        NavRoute.ContactAllContactsScreenRoute.route,
+        NavRoute.ContactBackupContactsScreenRoute.route,
+        NavRoute.ContactBackupDetailScreenRoute.route,
+    )
+
+    /**
+     * Bottom tabs that ask for their own permission inside the screen. Showing the dashboard
+     * [PermissionNoticeCard] on top of that would put two different asks on one screen — the tab's
+     * own (contacts) and the tab-default All Files card — so the card stays hidden here.
+     */
+    private val selfGatedTabRoutes = setOf(
+        NavRoute.ContactsScreenRoute.route,
+    )
+
+    fun hasInScreenPermissionUi(route: String?): Boolean = route in selfGatedTabRoutes
+
+    fun permissionForRoute(route: String): AppPermission? {
+        if (route in usageAccessRoutes) return AppPermission.UsageAccess
+        if (route in modifySettingsRoutes) return AppPermission.ModifySystemSettings
+        if (route in contactsRoutes) return AppPermission.ReadContacts
+        if (route in allFilesAccessRoutes) return AppPermission.AllFilesAccess
+        if (route.startsWith("WA_SEE_ALL_SCREEN/") ||
+            route.startsWith("AI_MEDIA_SEE_ALL_SCREEN/")
+        ) {
+            return AppPermission.AllFilesAccess
+        }
+        if (route.startsWith("IMAGE_CATEGORY_LIST_SCREEN/")) {
+            return AppPermission.AllFilesAccess
+        }
+        if (route.startsWith("CONTACT_BACKUP_DETAIL_SCREEN/")) {
+            return AppPermission.ReadContacts
+        }
+        return null
+    }
+}

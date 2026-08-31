@@ -1,0 +1,84 @@
+﻿package com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
+import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.LottieView
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolSectionHeader
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuSections
+
+@Composable
+fun ToolsScreen(
+    navController: NavHostController,
+) {
+    val permissionManager = LocalAppPermissionManager.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+    ) {
+        AppBar(
+            text = stringResource(R.string.item_tool),
+            navItem = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_menu_drawer),
+                    contentDescription = stringResource(R.string.item_settings),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.bounceClick {
+                        navController.navigate(NavRoute.SettingScreenRoute.route)
+                    },
+                )
+            },
+            menuItems = {},
+        )
+
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+        ) {
+            toolMenuSections.forEach { section ->
+                item(key = "section_header_${section.titleRes}") {
+                    ToolSectionHeader(
+                        titleRes = section.titleRes,
+                        subtitleRes = section.subtitleRes,
+                    )
+                }
+                items(
+                    items = section.items,
+                    key = { item -> item.route },
+                ) { item ->
+                    ToolMenuCard(
+                        item = item,
+                        onClick = {
+                            if (item.route.isNotEmpty()) {
+                                permissionManager.runWithRoute(item.route) {
+                                    navController.navigate(item.route)
+                                }
+                            }
+                        },
+                        modifier = Modifier.padding(bottom = 8.dp),
+                    )
+                }
+            }
+        }
+    }
+}
+

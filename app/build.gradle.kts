@@ -7,11 +7,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.alldoccompose"
+    namespace = "com.phone.cleaner.junk.remover.storage.boost"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.phonecleaner.aicleaner.cleanstorage"
+        applicationId = "com.phone.cleaner.junk.remover.storage.boost.test"
         minSdk = 24
         targetSdk = 37
         versionCode = 1

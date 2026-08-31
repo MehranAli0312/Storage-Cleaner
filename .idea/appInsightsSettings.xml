@@ -22,10 +22,10 @@
             <InsightsFilterSettings>
               <option name="connection">
                 <ConnectionSetting>
-                  <option name="appId" value="com.phonecleaner.aicleaner.cleanstorage" />
-                  <option name="mobileSdkAppId" value="1:286033020937:android:393ac859ec1501315290d8" />
-                  <option name="projectId" value="smart-phone-cleaner-booster" />
-                  <option name="projectNumber" value="286033020937" />
+                  <option name="appId" value="com.phone.cleaner.junk.remover.storage.boost.test" />
+                  <option name="mobileSdkAppId" value="1:812813935301:android:5bcf733e71fa8e07fc46ac" />
+                  <option name="projectId" value="ai-phone-cleaner-junk-remover" />
+                  <option name="projectNumber" value="812813935301" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />
