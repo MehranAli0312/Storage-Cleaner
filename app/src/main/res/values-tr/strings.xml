@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">İşlem Yöneticisi</string>
-    <string name="tool_process_manager">İşlem Yöneticisi</string>
+    <string name="process_manager">Uygulamaları durdur</string>
+    <string name="tool_process_manager">Uygulamaları durdur</string>
     <string name="tool_process_manager_desc">Bellek açmak ve hızlanmak için çalışan uygulamaları durdurun</string>
     <string name="apps">Uygulamalar</string>
     <string name="system_apps">Sistem uygulamaları</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">İşlem sürerken uygulamayı kapatmayın…</string>
     <string name="process_manager_success_message">%1$d uygulama durduruldu</string>
-    <string name="force_stop_accessibility_description">İşlem Yöneticisi\'nin otomatik modda uygulama ayarlarında Zorla durdur\'a dokunmasına izin verir.</string>
+    <string name="force_stop_accessibility_description">Uygulamaları durdur özelliğinin otomatik modda uygulama ayarlarında Zorla durdur\'a dokunmasına izin verir.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Özellikler</string>

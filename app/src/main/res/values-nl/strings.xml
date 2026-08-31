@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Procesbeheer</string>
-    <string name="tool_process_manager">Procesbeheer</string>
+    <string name="process_manager">Apps sluimeren</string>
+    <string name="tool_process_manager">Apps sluimeren</string>
     <string name="tool_process_manager_desc">Stop actieve apps om geheugen vrij te maken en je toestel te versnellen</string>
     <string name="apps">Apps</string>
     <string name="system_apps">Systeem-apps</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Sluit de app niet terwijl het proces bezig is…</string>
     <string name="process_manager_success_message">%1$d apps gestopt</string>
-    <string name="force_stop_accessibility_description">Laat Procesbeheer in de automatische modus op Gedwongen stoppen tikken in de app-instellingen.</string>
+    <string name="force_stop_accessibility_description">Laat Apps sluimeren in de automatische modus op Gedwongen stoppen tikken in de app-instellingen.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Eigenschappen</string>

@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">进程管理器</string>
-    <string name="tool_process_manager">进程管理器</string>
+    <string name="process_manager">休眠应用</string>
+    <string name="tool_process_manager">休眠应用</string>
     <string name="tool_process_manager_desc">停止正在运行的应用，释放内存并提升速度</string>
     <string name="apps">应用</string>
     <string name="system_apps">系统应用</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">处理过程中请勿关闭应用…</string>
     <string name="process_manager_success_message">已停止 %1$d 个应用</string>
-    <string name="force_stop_accessibility_description">允许进程管理器在自动模式下点按应用设置中的“强行停止”。</string>
+    <string name="force_stop_accessibility_description">允许休眠应用在自动模式下点按应用设置中的“强行停止”。</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">属性</string>

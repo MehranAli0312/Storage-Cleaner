@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">مدير العمليات</string>
-    <string name="tool_process_manager">مدير العمليات</string>
+    <string name="process_manager">إسبات التطبيقات</string>
+    <string name="tool_process_manager">إسبات التطبيقات</string>
     <string name="tool_process_manager_desc">أوقف التطبيقات النشطة لتحرير الذاكرة وزيادة السرعة</string>
     <string name="apps">التطبيقات</string>
     <string name="system_apps">تطبيقات النظام</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">لا تغلق التطبيق أثناء تنفيذ العملية…</string>
     <string name="process_manager_success_message">تم إيقاف %1$d من التطبيقات</string>
-    <string name="force_stop_accessibility_description">يسمح لمدير العمليات بالضغط على «فرض الإيقاف» في إعدادات التطبيقات أثناء الوضع التلقائي.</string>
+    <string name="force_stop_accessibility_description">يسمح لإسبات التطبيقات بالضغط على «فرض الإيقاف» في إعدادات التطبيقات أثناء الوضع التلقائي.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">الخصائص</string>

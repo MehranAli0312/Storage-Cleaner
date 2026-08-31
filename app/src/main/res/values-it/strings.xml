@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Gestione processi</string>
-    <string name="tool_process_manager">Gestione processi</string>
+    <string name="process_manager">Ibernazione app</string>
+    <string name="tool_process_manager">Ibernazione app</string>
     <string name="tool_process_manager_desc">Arresta le app attive per liberare memoria e velocizzare il telefono</string>
     <string name="apps">App</string>
     <string name="system_apps">App di sistema</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Non chiudere l\'app mentre il processo è in corso…</string>
     <string name="process_manager_success_message">%1$d app arrestate</string>
-    <string name="force_stop_accessibility_description">Consente a Gestione processi di toccare Arresto forzato nelle impostazioni delle app durante la modalità automatica.</string>
+    <string name="force_stop_accessibility_description">Consente a Ibernazione app di toccare Arresto forzato nelle impostazioni delle app durante la modalità automatica.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Proprietà</string>

@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Pengelola Proses</string>
-    <string name="tool_process_manager">Pengelola Proses</string>
+    <string name="process_manager">Istirahatkan aplikasi</string>
+    <string name="tool_process_manager">Istirahatkan aplikasi</string>
     <string name="tool_process_manager_desc">Hentikan aplikasi yang berjalan untuk membebaskan memori dan mempercepat ponsel</string>
     <string name="apps">Aplikasi</string>
     <string name="system_apps">Aplikasi sistem</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Jangan tutup aplikasi selama proses berlangsung…</string>
     <string name="process_manager_success_message">%1$d aplikasi dihentikan</string>
-    <string name="force_stop_accessibility_description">Mengizinkan Pengelola Proses mengetuk Paksa berhenti di setelan aplikasi selama mode otomatis.</string>
+    <string name="force_stop_accessibility_description">Mengizinkan Istirahatkan aplikasi mengetuk Paksa berhenti di setelan aplikasi selama mode otomatis.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Properti</string>

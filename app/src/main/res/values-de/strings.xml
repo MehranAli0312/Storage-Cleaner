@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Prozessmanager</string>
-    <string name="tool_process_manager">Prozessmanager</string>
+    <string name="process_manager">Apps ruhen lassen</string>
+    <string name="tool_process_manager">Apps ruhen lassen</string>
     <string name="tool_process_manager_desc">Laufende Apps beenden, um Speicher freizugeben und das Tempo zu erhöhen</string>
     <string name="apps">Apps</string>
     <string name="system_apps">System-Apps</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Schließe die App nicht, während der Vorgang läuft …</string>
     <string name="process_manager_success_message">%1$d Apps beendet</string>
-    <string name="force_stop_accessibility_description">Erlaubt dem Prozessmanager, im Automatikmodus in den App-Einstellungen auf „Beenden erzwingen“ zu tippen.</string>
+    <string name="force_stop_accessibility_description">Erlaubt Apps ruhen lassen, im Automatikmodus in den App-Einstellungen auf „Beenden erzwingen“ zu tippen.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Eigenschaften</string>

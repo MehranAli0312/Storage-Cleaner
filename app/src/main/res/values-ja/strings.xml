@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">プロセスマネージャー</string>
-    <string name="tool_process_manager">プロセスマネージャー</string>
+    <string name="process_manager">アプリを休止</string>
+    <string name="tool_process_manager">アプリを休止</string>
     <string name="tool_process_manager_desc">実行中のアプリを停止してメモリを解放し、動作を高速化します</string>
     <string name="apps">アプリ</string>
     <string name="system_apps">システムアプリ</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">処理中はアプリを閉じないでください…</string>
     <string name="process_manager_success_message">%1$d 個のアプリを停止しました</string>
-    <string name="force_stop_accessibility_description">自動モード中に、プロセスマネージャーがアプリ設定の「強制停止」をタップできるようにします。</string>
+    <string name="force_stop_accessibility_description">自動モード中に、アプリを休止がアプリ設定の「強制停止」をタップできるようにします。</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">プロパティ</string>

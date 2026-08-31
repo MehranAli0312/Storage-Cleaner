@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Menedżer procesów</string>
-    <string name="tool_process_manager">Menedżer procesów</string>
+    <string name="process_manager">Uśpij aplikacje</string>
+    <string name="tool_process_manager">Uśpij aplikacje</string>
     <string name="tool_process_manager_desc">Zatrzymaj działające aplikacje, aby zwolnić pamięć i przyspieszyć telefon</string>
     <string name="apps">Aplikacje</string>
     <string name="system_apps">Aplikacje systemowe</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Nie zamykaj aplikacji, gdy proces trwa…</string>
     <string name="process_manager_success_message">Zatrzymano aplikacje: %1$d</string>
-    <string name="force_stop_accessibility_description">Pozwala Menedżerowi procesów naciskać „Wymuś zatrzymanie” w ustawieniach aplikacji w trybie automatycznym.</string>
+    <string name="force_stop_accessibility_description">Pozwala funkcji Uśpij aplikacje naciskać „Wymuś zatrzymanie” w ustawieniach aplikacji w trybie automatycznym.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Właściwości</string>

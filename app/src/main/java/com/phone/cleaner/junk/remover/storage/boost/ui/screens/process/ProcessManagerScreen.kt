@@ -36,11 +36,10 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.UsageAccessRequiredHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerAccessibilitySheet
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerAppList
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerAutomaticModeBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerListShimmer
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerProceedDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerPropertiesSheet
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerAccessibility
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerAppActions
@@ -65,16 +64,13 @@ fun ProcessManagerScreen(
     val hasUsageAccess = permissionUiState.isGranted(AppPermission.UsageAccess)
 
     val selectedPackages = remember { SnapshotStateSet<String>() }
-    var automaticMode by remember { mutableStateOf(false) }
-    var pendingAutomaticMode by remember { mutableStateOf(false) }
-    var didInitialSelect by remember { mutableStateOf(false) }
+    var pendingStopRequest by remember { mutableStateOf(false) }
+    var showAccessibilitySheet by remember { mutableStateOf(false) }
     var propertiesApp by remember { mutableStateOf<AppInfo?>(null) }
-    var showStopDialog by remember { mutableStateOf(false) }
 
     val runningApps = uiState.apps
 
-    // Toast text is resolved here so the callbacks below stay outside the composition.
-    val accessibilityToast = stringResource(R.string.enable_accessibility_for_auto)
+    // Toast text is resolved here so the callback below stays outside the composition.
     val selectAppsToast = stringResource(R.string.select_apps_to_stop)
 
     LaunchedEffect(Unit) { permissionManager.refresh() }
@@ -90,37 +86,50 @@ fun ProcessManagerScreen(
     LaunchedEffect(runningApps, uiState.isLoading) {
         val valid = runningApps.map { it.packageName }.toHashSet()
         selectedPackages.retainAll(valid)
-        if (!didInitialSelect && !uiState.isLoading && valid.isNotEmpty()) {
-            selectedPackages.addAll(valid)
-            didInitialSelect = true
-        }
     }
 
+    val skipStartIntro by vm.skipStartIntro.collectAsStateWithLifecycle()
     val selectedCount = selectedPackages.size
     val allSelected = runningApps.isNotEmpty() && selectedCount == runningApps.size
 
-    DisposableEffect(lifecycleOwner) {
+    // The run itself lives in the session, so this screen owns the hand-off to the result screen
+    // no matter whether the intro was shown or skipped.
+    val stopState by ProcessManagerSession.state.collectAsStateWithLifecycle()
+    LaunchedEffect(stopState.isFinished) {
+        if (stopState.isFinished) {
+            navController.navigate(NavRoute.ProcessManagerSuccessScreenRoute.route)
+        }
+    }
+
+    fun beginStopRun() {
+        val selectedApps = runningApps.filter { it.packageName in selectedPackages }
+        if (selectedApps.isEmpty()) return
+        ProcessManagerSession.prepare(selectedApps)
+        if (skipStartIntro) {
+            // The user asked not to see the intro again: go straight into App Info.
+            ProcessManagerAppActions.startForceStopRun(context)
+        } else {
+            navController.navigate(NavRoute.ProcessManagerStartScreenRoute.route)
+        }
+    }
+
+    DisposableEffect(lifecycleOwner, skipStartIntro) {
         val observer = LifecycleEventObserver { _, event ->
             if (event != Lifecycle.Event.ON_RESUME) return@LifecycleEventObserver
             permissionManager.refresh()
             // Apps the stop run already handled are dropped without rescanning packages.
             vm.removeStoppedApps(ProcessManagerSession.consumeStoppedPackages())
-            if (pendingAutomaticMode &&
+            // The user was sent to accessibility settings from Stop; pick that flow back up.
+            if (pendingStopRequest &&
                 ProcessManagerAccessibility.isForceStopServiceEnabled(context)
             ) {
-                automaticMode = true
-                pendingAutomaticMode = false
+                pendingStopRequest = false
+                showAccessibilitySheet = false
+                beginStopRun()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-
-    fun startStopFlow() {
-        val selectedApps = runningApps.filter { it.packageName in selectedPackages }
-        ProcessManagerSession.start(apps = selectedApps, automaticMode = automaticMode)
-        showStopDialog = false
-        navController.navigate(NavRoute.ProcessRunningAppsScreenRoute.route)
     }
 
     Column(
@@ -167,28 +176,6 @@ fun ProcessManagerScreen(
             uiState.isLoading -> ProcessManagerListShimmer(modifier = Modifier.weight(1f))
             uiState.isEmpty -> ProcessManagerEmptyHint(modifier = Modifier.weight(1f))
             else -> {
-                ProcessManagerAutomaticModeBar(
-                    checked = automaticMode,
-                    onCheckedChange = { enabled ->
-                        when {
-                            !enabled -> {
-                                automaticMode = false
-                                pendingAutomaticMode = false
-                            }
-
-                            ProcessManagerAccessibility.isForceStopServiceEnabled(context) -> {
-                                automaticMode = true
-                            }
-
-                            else -> {
-                                pendingAutomaticMode = true
-                                context.showToast(accessibilityToast)
-                                ProcessManagerAccessibility.openAccessibilitySettings(context)
-                            }
-                        }
-                    },
-                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
-                )
                 ProcessManagerAppList(
                     modifier = Modifier.weight(1f),
                     apps = runningApps,
@@ -213,7 +200,12 @@ fun ProcessManagerScreen(
                         context.showToast(selectAppsToast)
                         return@AppButton
                     }
-                    showStopDialog = true
+                    // Stopping always runs automatically, so accessibility is required upfront.
+                    if (!ProcessManagerAccessibility.isForceStopServiceEnabled(context)) {
+                        showAccessibilitySheet = true
+                        return@AppButton
+                    }
+                    beginStopRun()
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -222,26 +214,13 @@ fun ProcessManagerScreen(
         }
     }
 
-    ProcessManagerProceedDialog(
-        visible = showStopDialog,
-        titleRes = if (automaticMode) R.string.automatic_mode else R.string.manual_stop,
-        messageRes = if (automaticMode) {
-            R.string.automatic_mode_message
-        } else {
-            R.string.manual_stop_message
-        },
-        onDismiss = { showStopDialog = false },
-        onProceed = {
-            // Accessibility can be revoked between switching it on and pressing Stop.
-            if (automaticMode &&
-                !ProcessManagerAccessibility.isForceStopServiceEnabled(context)
-            ) {
-                pendingAutomaticMode = true
-                context.showToast(accessibilityToast)
-                ProcessManagerAccessibility.openAccessibilitySettings(context)
-                return@ProcessManagerProceedDialog
-            }
-            startStopFlow()
+    ProcessManagerAccessibilitySheet(
+        visible = showAccessibilitySheet,
+        onDismiss = { showAccessibilitySheet = false },
+        onOpenSettings = {
+            // Kept open behind Settings so a denied permission still explains itself on return.
+            pendingStopRequest = true
+            ProcessManagerAccessibility.openAccessibilitySettings(context)
         },
     )
 

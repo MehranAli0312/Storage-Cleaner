@@ -17,6 +17,8 @@ class AppDataStore(private val context: Context) {
         val IS_ON_SPLASH_FIRST_RUN = booleanPreferencesKey("IS_ON_SPLASH_FIRST_RUN")
         val DARK_MODE = booleanPreferencesKey("DARK_MODE")
         val Language = stringPreferencesKey("Language")
+        val SKIP_PROCESS_MANAGER_START_INTRO =
+            booleanPreferencesKey("SKIP_PROCESS_MANAGER_START_INTRO")
     }
 
     fun readOnBoardStatus() = context.applicationContext.dataStore.data.map { preferences ->
@@ -49,5 +51,15 @@ class AppDataStore(private val context: Context) {
         }
     }
 
+    fun skipProcessManagerStartIntro() =
+        context.applicationContext.dataStore.data.map { preferences ->
+            preferences[AppPreferencesKeys.SKIP_PROCESS_MANAGER_START_INTRO] ?: false
+        }
+
+    suspend fun setSkipProcessManagerStartIntro(skip: Boolean) {
+        context.applicationContext.dataStore.edit { preferences ->
+            preferences[AppPreferencesKeys.SKIP_PROCESS_MANAGER_START_INTRO] = skip
+        }
+    }
 
 }

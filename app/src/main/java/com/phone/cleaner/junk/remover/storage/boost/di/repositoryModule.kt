@@ -21,6 +21,7 @@ import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.JunkCleanerRep
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.SortByAiRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.PhotoGroupScanRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.ProcessManagerPreferencesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.JunkResidualFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.LargeFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.InternetSpeedRepositoryImpl
@@ -49,6 +50,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CalendarReposito
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkCleanerRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.SortByAiRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.ProcessManagerPreferencesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkResidualFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.InternetSpeedRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.LargeFilesRepository
@@ -73,6 +75,8 @@ val repositoryModule = module {
     single<LanguageRepository> { LanguageRepositoryImpl(get()) }
 
     single<ThemeRepository> { ThemeRepositoryImpl(get()) }
+
+    single<ProcessManagerPreferencesRepository> { ProcessManagerPreferencesRepositoryImpl(get()) }
 
     single<BatteryRepository> { BatteryRepositoryImpl(get(), get()) }
 

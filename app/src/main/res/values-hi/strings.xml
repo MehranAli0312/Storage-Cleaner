@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">प्रोसेस मैनेजर</string>
-    <string name="tool_process_manager">प्रोसेस मैनेजर</string>
+    <string name="process_manager">ऐप्स हाइबरनेट करें</string>
+    <string name="tool_process_manager">ऐप्स हाइबरनेट करें</string>
     <string name="tool_process_manager_desc">मेमोरी खाली करने और स्पीड बढ़ाने के लिए चल रहे ऐप्स बंद करें</string>
     <string name="apps">ऐप्स</string>
     <string name="system_apps">सिस्टम ऐप्स</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">प्रक्रिया चलने के दौरान ऐप बंद न करें…</string>
     <string name="process_manager_success_message">%1$d ऐप्स बंद किए गए</string>
-    <string name="force_stop_accessibility_description">स्वचालित मोड में प्रोसेस मैनेजर को ऐप सेटिंग में “फ़ोर्स स्टॉप” दबाने की अनुमति देता है।</string>
+    <string name="force_stop_accessibility_description">स्वचालित मोड में ऐप्स हाइबरनेट करें को ऐप सेटिंग में “फ़ोर्स स्टॉप” दबाने की अनुमति देता है।</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">प्रॉपर्टीज़</string>

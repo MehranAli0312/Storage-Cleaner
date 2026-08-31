@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Диспетчер процесів</string>
-    <string name="tool_process_manager">Диспетчер процесів</string>
+    <string name="process_manager">Призупинити застосунки</string>
+    <string name="tool_process_manager">Призупинити застосунки</string>
     <string name="tool_process_manager_desc">Зупиняйте активні застосунки, щоб звільнити пам\'ять і пришвидшити телефон</string>
     <string name="apps">Застосунки</string>
     <string name="system_apps">Системні застосунки</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Не закривайте застосунок, поки триває процес…</string>
     <string name="process_manager_success_message">Зупинено застосунків: %1$d</string>
-    <string name="force_stop_accessibility_description">Дозволяє диспетчеру процесів натискати «Примусово зупинити» в налаштуваннях застосунків в автоматичному режимі.</string>
+    <string name="force_stop_accessibility_description">Дозволяє функції «Призупинити застосунки» натискати «Примусово зупинити» в налаштуваннях застосунків в автоматичному режимі.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Властивості</string>

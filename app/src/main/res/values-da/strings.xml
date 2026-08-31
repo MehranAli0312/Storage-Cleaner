@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Proceshåndtering</string>
-    <string name="tool_process_manager">Proceshåndtering</string>
+    <string name="process_manager">Sæt apps i dvale</string>
+    <string name="tool_process_manager">Sæt apps i dvale</string>
     <string name="tool_process_manager_desc">Stop kørende apps for at frigøre hukommelse og øge hastigheden</string>
     <string name="apps">Apps</string>
     <string name="system_apps">Systemapps</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Luk ikke appen, mens processen er i gang…</string>
     <string name="process_manager_success_message">%1$d apps stoppet</string>
-    <string name="force_stop_accessibility_description">Tillader Proceshåndtering at trykke på Gennemtving stop i appindstillingerne i automatisk tilstand.</string>
+    <string name="force_stop_accessibility_description">Tillader Sæt apps i dvale at trykke på Gennemtving stop i appindstillingerne i automatisk tilstand.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Egenskaber</string>

@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Processhanterare</string>
-    <string name="tool_process_manager">Processhanterare</string>
+    <string name="process_manager">Försätt appar i vila</string>
+    <string name="tool_process_manager">Försätt appar i vila</string>
     <string name="tool_process_manager_desc">Stoppa appar som körs för att frigöra minne och öka hastigheten</string>
     <string name="apps">Appar</string>
     <string name="system_apps">Systemappar</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Stäng inte appen medan processen pågår…</string>
     <string name="process_manager_success_message">%1$d appar stoppade</string>
-    <string name="force_stop_accessibility_description">Låter Processhanteraren trycka på Tvinga att avsluta i appinställningarna i automatiskt läge.</string>
+    <string name="force_stop_accessibility_description">Låter Försätt appar i vila trycka på Tvinga att avsluta i appinställningarna i automatiskt läge.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Egenskaper</string>

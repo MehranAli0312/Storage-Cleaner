@@ -370,14 +370,16 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Process Manager</string>
-    <string name="tool_process_manager">Process Manager</string>
-    <string name="tool_process_manager_desc">Stop running apps to free memory and boost speed</string>
+    <string name="process_manager">Hibernate Apps</string>
+    <string name="tool_process_manager">Hibernate Apps</string>
+    <string name="tool_process_manager_desc">Put running apps to rest to free memory and boost speed</string>
     <string name="apps">Apps</string>
     <string name="system_apps">System Apps</string>
     <string name="vital_apps">Vital Apps</string>
-    <string name="automatic_mode">Automatic Mode</string>
-    <string name="automatic_mode_message">Sit back and relax using your phone may interrupt the cleaning.</string>
+    <string name="automatic_mode">Starting automatic stop</string>
+    <string name="automatic_mode_message">After you tap Proceed, please do not use your device until the result screen appears.</string>
+    <string name="automatic_mode_detail">Selected apps will be force stopped automatically from system settings, one after another.</string>
+    <string name="dont_show_this_again">Don\'t show this again</string>
     <string name="manual_stop">Manual Stop</string>
     <string name="manual_stop_message">In the next screen select and stop each app manually</string>
     <string name="stop">Stop</string>
@@ -389,11 +391,18 @@
     <string name="no_apps_found">No apps found</string>
     <string name="select_apps_to_stop">Select apps to stop</string>
     <string name="enable_accessibility_for_auto">Enable accessibility to use Automatic Mode</string>
+    <string name="permission_needed">Permission needed</string>
+    <string name="accessibility">Accessibility</string>
+    <string name="accessibility_permission_message">This allows us to automatically navigate through your system settings and force stop the selected apps.</string>
+    <string name="accessibility_step_find_app">Tap &lt;b&gt;Installed apps&lt;/b&gt;, then select &lt;b&gt;%1$s&lt;/b&gt;</string>
+    <string name="accessibility_step_toggle">Tap the toggle &lt;b&gt;On&lt;/b&gt;</string>
+    <string name="accessibility_step_allow">Select &lt;b&gt;Allow&lt;/b&gt;</string>
+    <string name="go_to_settings">Go to Settings</string>
     <string name="running_apps">Running Apps</string>
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Do not close the app while the process is in progress...</string>
     <string name="process_manager_success_message">Stopped %1$d Apps</string>
-    <string name="force_stop_accessibility_description">Allows Process Manager to tap Force Stop in app settings during Automatic Mode.</string>
+    <string name="force_stop_accessibility_description">Allows Hibernate Apps to tap Force Stop in app settings during automatic stop.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Properties</string>

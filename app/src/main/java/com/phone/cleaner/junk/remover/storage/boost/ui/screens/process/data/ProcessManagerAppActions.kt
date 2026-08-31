@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data
 
-import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -10,7 +9,6 @@ import android.provider.Settings
 import androidx.core.content.FileProvider
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
-import com.phone.cleaner.junk.remover.storage.boost.ui.activity.MainActivity
 import com.example.common.showToast
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -34,13 +32,14 @@ internal object ProcessManagerAppActions {
         context.startActivity(intent)
     }
 
-    fun bringAppToFront(context: Context) {
-        val intent = Intent(context, MainActivity::class.java).apply {
-            addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
-            addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            if (context !is Activity) addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
-        context.startActivity(intent)
+    /** Same action as Proceed on the start screen: begin the run and open the first App Info page. */
+    fun startForceStopRun(context: Context) {
+        val first = ProcessManagerSession.start() ?: return
+        openSettings(
+            context = context,
+            packageName = first.packageName,
+            finishWhenLeft = true,
+        )
     }
 
     fun isForceStopped(context: Context, packageName: String): Boolean {

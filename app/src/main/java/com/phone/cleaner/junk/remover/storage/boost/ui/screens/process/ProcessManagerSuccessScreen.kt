@@ -13,6 +13,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,6 +41,9 @@ fun ProcessManagerSuccessScreen(
     val permissionManager = LocalAppPermissionManager.current
     // Snapshotted once — the session is mutable global state a later run would overwrite.
     val stoppedCount = remember { ProcessManagerSession.stoppedCount }
+
+    // The result has landed, so the finished run must not send the list screen here again.
+    LaunchedEffect(Unit) { ProcessManagerSession.clear() }
 
     BackHandler {
         navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)

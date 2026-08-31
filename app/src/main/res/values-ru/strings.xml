@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Диспетчер процессов</string>
-    <string name="tool_process_manager">Диспетчер процессов</string>
+    <string name="process_manager">Гибернация приложений</string>
+    <string name="tool_process_manager">Гибернация приложений</string>
     <string name="tool_process_manager_desc">Останавливайте работающие приложения, чтобы освободить память и ускорить телефон</string>
     <string name="apps">Приложения</string>
     <string name="system_apps">Системные приложения</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Не закрывайте приложение, пока идёт процесс…</string>
     <string name="process_manager_success_message">Остановлено приложений: %1$d</string>
-    <string name="force_stop_accessibility_description">Позволяет диспетчеру процессов нажимать «Остановить» в настройках приложений в автоматическом режиме.</string>
+    <string name="force_stop_accessibility_description">Позволяет гибернации приложений нажимать «Остановить» в настройках приложений в автоматическом режиме.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Свойства</string>

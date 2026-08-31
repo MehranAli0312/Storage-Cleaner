@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Administrador de procesos</string>
-    <string name="tool_process_manager">Administrador de procesos</string>
+    <string name="process_manager">Hibernar apps</string>
+    <string name="tool_process_manager">Hibernar apps</string>
     <string name="tool_process_manager_desc">Detén las apps en ejecución para liberar memoria y ganar velocidad</string>
     <string name="apps">Aplicaciones</string>
     <string name="system_apps">Aplicaciones del sistema</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">No cierres la aplicación mientras el proceso está en curso…</string>
     <string name="process_manager_success_message">%1$d aplicaciones detenidas</string>
-    <string name="force_stop_accessibility_description">Permite que el Administrador de procesos pulse Forzar detención en los ajustes de las apps durante el modo automático.</string>
+    <string name="force_stop_accessibility_description">Permite que Hibernar apps pulse Forzar detención en los ajustes de las apps durante el modo automático.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Propiedades</string>

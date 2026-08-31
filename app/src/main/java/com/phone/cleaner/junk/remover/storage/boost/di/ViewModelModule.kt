@@ -17,7 +17,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllVideosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.FixMyPhoneViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProcessManagerViewModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProcessRunningAppsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SortByAiViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarPhotoViewModel
@@ -142,8 +141,12 @@ val viewModelModule = module {
             metric = parameters.get(),
         )
     }
-    viewModel { ProcessManagerViewModel(getAppsUseCase = get()) }
-    viewModel { ProcessRunningAppsViewModel() }
+    viewModel {
+        ProcessManagerViewModel(
+            getAppsUseCase = get(),
+            preferencesUseCase = get(),
+        )
+    }
     viewModel { FixMyPhoneViewModel(diagnoseFixMyPhoneUseCase = get()) }
     viewModel {
         AiCleanerViewModel(

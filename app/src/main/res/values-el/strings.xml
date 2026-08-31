@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Διαχείριση διεργασιών</string>
-    <string name="tool_process_manager">Διαχείριση διεργασιών</string>
+    <string name="process_manager">Αδρανοποίηση εφαρμογών</string>
+    <string name="tool_process_manager">Αδρανοποίηση εφαρμογών</string>
     <string name="tool_process_manager_desc">Σταματήστε τις ενεργές εφαρμογές για να ελευθερώσετε μνήμη και να αυξήσετε την ταχύτητα</string>
     <string name="apps">Εφαρμογές</string>
     <string name="system_apps">Εφαρμογές συστήματος</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Μην κλείνετε την εφαρμογή όσο η διαδικασία βρίσκεται σε εξέλιξη…</string>
     <string name="process_manager_success_message">Σταμάτησαν %1$d εφαρμογές</string>
-    <string name="force_stop_accessibility_description">Επιτρέπει στη Διαχείριση διεργασιών να πατά «Αναγκαστική διακοπή» στις ρυθμίσεις εφαρμογών κατά την αυτόματη λειτουργία.</string>
+    <string name="force_stop_accessibility_description">Επιτρέπει στην Αδρανοποίηση εφαρμογών να πατά «Αναγκαστική διακοπή» στις ρυθμίσεις εφαρμογών κατά την αυτόματη λειτουργία.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Ιδιότητες</string>

@@ -32,7 +32,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.internetspeed.Int
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.JunkCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerSuccessScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessRunningAppsScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerStartScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.LocalizeScreen
 import com.phone.cleaner.junk.remover.storage.boost.upgrade.UpgradeScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.SettingScreen
@@ -599,9 +599,9 @@ private fun addProcessManagerScreens(
         ProcessManagerScreen(navController = navController)
     }
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ProcessRunningAppsScreenRoute.route
+        route = NavRoute.ProcessManagerStartScreenRoute.route
     ) {
-        ProcessRunningAppsScreen(navController = navController)
+        ProcessManagerStartScreen(navController = navController)
     }
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.ProcessManagerSuccessScreenRoute.route

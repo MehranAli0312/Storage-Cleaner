@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">프로세스 관리자</string>
-    <string name="tool_process_manager">프로세스 관리자</string>
+    <string name="process_manager">앱 최대 절전</string>
+    <string name="tool_process_manager">앱 최대 절전</string>
     <string name="tool_process_manager_desc">실행 중인 앱을 중지해 메모리를 확보하고 속도를 높이세요</string>
     <string name="apps">앱</string>
     <string name="system_apps">시스템 앱</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">작업이 진행되는 동안 앱을 닫지 마세요…</string>
     <string name="process_manager_success_message">앱 %1$d개를 중지했습니다</string>
-    <string name="force_stop_accessibility_description">자동 모드에서 프로세스 관리자가 앱 설정의 \'강제 중지\'를 탭할 수 있도록 허용합니다.</string>
+    <string name="force_stop_accessibility_description">자동 모드에서 앱 최대 절전이 앱 설정의 \'강제 중지\'를 탭할 수 있도록 허용합니다.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">속성</string>

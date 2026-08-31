@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Gestionnaire de processus</string>
-    <string name="tool_process_manager">Gestionnaire de processus</string>
+    <string name="process_manager">Mise en veille</string>
+    <string name="tool_process_manager">Mise en veille</string>
     <string name="tool_process_manager_desc">Arrêtez les applications actives pour libérer de la mémoire et gagner en rapidité</string>
     <string name="apps">Applications</string>
     <string name="system_apps">Applications système</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Ne fermez pas l\'application pendant le processus…</string>
     <string name="process_manager_success_message">%1$d applications arrêtées</string>
-    <string name="force_stop_accessibility_description">Permet au Gestionnaire de processus d\'appuyer sur Forcer l\'arrêt dans les paramètres des applications en mode automatique.</string>
+    <string name="force_stop_accessibility_description">Permet à Mise en veille d\'appuyer sur Forcer l\'arrêt dans les paramètres des applications en mode automatique.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Propriétés</string>

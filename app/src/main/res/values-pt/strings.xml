@@ -363,8 +363,8 @@
 
 
     <!-- Process Manager -->
-    <string name="process_manager">Gerenciador de processos</string>
-    <string name="tool_process_manager">Gerenciador de processos</string>
+    <string name="process_manager">Hibernar apps</string>
+    <string name="tool_process_manager">Hibernar apps</string>
     <string name="tool_process_manager_desc">Pare os apps em execução para liberar memória e ganhar velocidade</string>
     <string name="apps">Apps</string>
     <string name="system_apps">Apps do sistema</string>
@@ -386,7 +386,7 @@
     <string name="process_progress_count">%1$d/%2$d</string>
     <string name="do_not_close_app">Não feche o app enquanto o processo estiver em andamento…</string>
     <string name="process_manager_success_message">%1$d apps parados</string>
-    <string name="force_stop_accessibility_description">Permite que o Gerenciador de processos toque em Forçar parada nas configurações dos apps durante o modo automático.</string>
+    <string name="force_stop_accessibility_description">Permite que Hibernar apps toque em Forçar parada nas configurações dos apps durante o modo automático.</string>
 
     <!-- Process Manager: app properties sheet -->
     <string name="properties">Propriedades</string>

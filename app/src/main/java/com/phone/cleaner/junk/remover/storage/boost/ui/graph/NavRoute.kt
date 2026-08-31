@@ -60,7 +60,7 @@ private object Routes {
     const val BATTERY_USAGE_SCREEN = "BATTERY_USAGE_SCREEN"
     const val CALENDAR_CLEANER_SCREEN = "CALENDAR_CLEANER_SCREEN"
     const val PROCESS_MANAGER_SCREEN = "PROCESS_MANAGER_SCREEN"
-    const val PROCESS_RUNNING_APPS_SCREEN = "PROCESS_RUNNING_APPS_SCREEN"
+    const val PROCESS_MANAGER_START_SCREEN = "PROCESS_MANAGER_START_SCREEN"
     const val PROCESS_MANAGER_SUCCESS_SCREEN = "PROCESS_MANAGER_SUCCESS_SCREEN"
     const val APP_USAGE_SCREEN = "APP_USAGE_SCREEN"
     const val APP_ACTIVITY_DETAILS_SCREEN = "APP_ACTIVITY_DETAILS_SCREEN"
@@ -158,7 +158,7 @@ sealed class NavRoute(val route: String) {
     data object CalendarCleanerScreenRoute : NavRoute(Routes.CALENDAR_CLEANER_SCREEN)
 
     data object ProcessManagerScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SCREEN)
-    data object ProcessRunningAppsScreenRoute : NavRoute(Routes.PROCESS_RUNNING_APPS_SCREEN)
+    data object ProcessManagerStartScreenRoute : NavRoute(Routes.PROCESS_MANAGER_START_SCREEN)
     data object ProcessManagerSuccessScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SUCCESS_SCREEN)
 
     data object AppUsageScreenRoute : NavRoute(Routes.APP_USAGE_SCREEN)

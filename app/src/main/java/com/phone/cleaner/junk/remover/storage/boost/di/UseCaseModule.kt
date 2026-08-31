@@ -19,6 +19,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteCalenda
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetCalendarEventsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDailyUsageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.OptimizeBatteryStepsUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ProcessManagerPreferencesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CacheFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CheckInternetConnectivityUseCase
@@ -42,6 +43,7 @@ val useCaseModule = module {
     factory { SplashStatusUseCase(get()) }
     factory { LanguageUseCase(get()) }
     factory { ThemeUseCase(get()) }
+    factory { ProcessManagerPreferencesUseCase(get()) }
 
     factory { GetBatteryInfoUseCase(get()) }
     factory { GetDailyUsageUseCase(get()) }
