@@ -46,7 +46,6 @@ class TempFilesScanner(private val context: Context) {
             maxDepth = 6,
         )
 
-        showLog("TempFilesScanner: total found = ${result.size}")
         return result
     }
 

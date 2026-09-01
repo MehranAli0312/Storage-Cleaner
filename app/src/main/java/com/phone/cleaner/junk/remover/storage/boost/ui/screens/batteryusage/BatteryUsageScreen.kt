@@ -36,6 +36,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.UsageDateSelector
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryDrainRibbon
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryDrainRibbonShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageMessage
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.batteryDrainSections
@@ -120,12 +121,23 @@ fun BatteryUsageScreen(
                 .weight(1f),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
         ) {
-            if (content is BatteryUsageContent.Ready || content is BatteryUsageContent.Empty) {
+            // The ribbon belongs to states that have a day to describe, plus the load that
+            // is about to have one: its placeholder holds the space so the day picker below
+            // does not jump down the moment the read finishes.
+            val showsRibbon = content is BatteryUsageContent.Ready ||
+                content is BatteryUsageContent.Empty ||
+                content is BatteryUsageContent.Loading
+
+            if (showsRibbon) {
                 item(key = "ribbon") {
-                    BatteryDrainRibbon(
-                        screenOnTimeMs = usage?.screenOnTimeMs ?: 0L,
-                        daySpanMs = state.daySpanMs,
-                    )
+                    if (content is BatteryUsageContent.Loading) {
+                        BatteryDrainRibbonShimmer()
+                    } else {
+                        BatteryDrainRibbon(
+                            screenOnTimeMs = usage?.screenOnTimeMs ?: 0L,
+                            daySpanMs = state.daySpanMs,
+                        )
+                    }
                     Spacer(Modifier.height(18.dp))
                 }
             }

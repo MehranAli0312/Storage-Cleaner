@@ -24,7 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 
-private val RibbonHeight = 10.dp
+/** Shared with the loading skeleton so the band does not change height once it loads. */
+internal val RibbonHeight = 10.dp
 
 /**
  * One band for the selected day: the share of it the screen was on against the standby that

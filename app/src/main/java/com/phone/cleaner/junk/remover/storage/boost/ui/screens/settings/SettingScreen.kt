@@ -1,7 +1,10 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +14,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -22,10 +26,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.common.showToast
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationPermissionRequest
+import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationPermissionStep
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
@@ -38,6 +48,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.componen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingSectionLabel
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingToggleItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.ThemeModeSelector
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.NotificationConsentViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ThemeViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.PRIVACY_POLICY
 import com.phone.cleaner.junk.remover.storage.boost.util.contact
@@ -50,6 +61,7 @@ import org.koin.compose.koinInject
 fun SettingScreen(
     navController: NavHostController,
     themeViewModel: ThemeViewModel = koinInject(),
+    notificationViewModel: NotificationConsentViewModel = koinInject(),
 ) {
     val context = LocalContext.current
     val activity = getActivity()
@@ -75,9 +87,31 @@ fun SettingScreen(
         activity?.finishAffinity()
     }
 
-    // UI only for now: the switch remembers its position for this screen and nothing else
-    // reads it yet, so nothing here claims to have changed a notification setting.
-    var notificationsEnabled by rememberSaveable { mutableStateOf(true) }
+    // The switch shows consent AND system permission together, because either one alone
+    // would let it sit on while nothing can actually be posted. Turning it on records the
+    // consent and then asks for whatever is still missing.
+    val notificationsEnabled by notificationViewModel.enabled.collectAsStateWithLifecycle()
+
+    val notificationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission(),
+    ) {
+        // The result is ignored in favour of re-reading the platform: the dialog reports
+        // only the runtime grant, while the switch also depends on the app-info toggle.
+        notificationViewModel.refreshPermission()
+    }
+
+    // Re-read on every return to the screen: the permission can also be changed from system
+    // settings while the app is in the background, and the switch has to follow it back.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                notificationViewModel.refreshPermission()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     val rateUsDialog = rememberSaveable {
         mutableStateOf(false)
@@ -145,7 +179,27 @@ fun SettingScreen(
                     title = stringResource(R.string.settings_notifications),
                     subtitle = stringResource(R.string.settings_notifications_desc),
                     checked = notificationsEnabled,
-                    onCheckedChange = { notificationsEnabled = it },
+                    onCheckedChange = { isEnabled ->
+                        notificationViewModel.setConsent(isEnabled)
+                        if (isEnabled) {
+                            when (notificationViewModel.permissionStep()) {
+                                NotificationPermissionStep.NONE -> Unit
+
+                                NotificationPermissionStep.SYSTEM_DIALOG -> {
+                                    notificationViewModel.markPermissionAsked()
+                                    notificationPermissionLauncher.launch(
+                                        Manifest.permission.POST_NOTIFICATIONS,
+                                    )
+                                }
+
+                                // The switch stays off until the user comes back having
+                                // granted it; the resume observer is what turns it on.
+                                NotificationPermissionStep.APP_SETTINGS ->
+                                    NotificationPermissionRequest
+                                        .openAppNotificationSettings(context)
+                            }
+                        }
+                    },
                 )
             }
 

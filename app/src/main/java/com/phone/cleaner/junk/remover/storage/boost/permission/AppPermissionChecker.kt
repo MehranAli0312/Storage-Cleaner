@@ -8,6 +8,7 @@ import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarPermissionHelper
 
 object AppPermissionChecker {
 
@@ -18,6 +19,7 @@ object AppPermissionChecker {
             AppPermission.ReadContacts -> isContactsAccessGranted(context)
             AppPermission.UsageAccess -> UsageAccessHelper.isGranted(context)
             AppPermission.NotificationAccess -> isNotificationAccessGranted(context)
+            AppPermission.CalendarAccess -> CalendarPermissionHelper.hasReadWriteCalendar(context)
         }
     }
 
@@ -32,19 +34,47 @@ object AppPermissionChecker {
     fun shouldRequestContactsRuntime(
         activity: Activity,
         hasAttemptedRequest: Boolean,
+    ): Boolean = shouldRequestRuntime(
+        activity = activity,
+        hasAttemptedRequest = hasAttemptedRequest,
+        isGranted = isContactsAccessGranted(activity),
+        permissions = listOf(
+            Manifest.permission.READ_CONTACTS,
+            Manifest.permission.WRITE_CONTACTS,
+        ),
+    )
+
+    /** Calendar is the same one-dialog-then-settings story that contacts is. */
+    fun shouldRequestCalendarRuntime(
+        activity: Activity,
+        hasAttemptedRequest: Boolean,
+    ): Boolean = shouldRequestRuntime(
+        activity = activity,
+        hasAttemptedRequest = hasAttemptedRequest,
+        isGranted = CalendarPermissionHelper.hasReadWriteCalendar(activity),
+        permissions = CalendarPermissionHelper.readWritePermissions.toList(),
+    )
+
+    /**
+     * Whether the system will still raise a dialog, or whether the only way left is
+     * settings.
+     *
+     * The rationale flag is the platform's own answer to "would asking again do anything",
+     * and it only becomes meaningful once the app has asked at least once — before that a
+     * false reading would send a first-time user to settings for no reason.
+     */
+    private fun shouldRequestRuntime(
+        activity: Activity,
+        hasAttemptedRequest: Boolean,
+        isGranted: Boolean,
+        permissions: List<String>,
     ): Boolean {
-        if (isContactsAccessGranted(activity)) return false
+        if (isGranted) return false
         if (!hasAttemptedRequest) return true
 
-        val canExplainRead = ActivityCompat.shouldShowRequestPermissionRationale(
-            activity,
-            Manifest.permission.READ_CONTACTS,
-        )
-        val canExplainWrite = ActivityCompat.shouldShowRequestPermissionRationale(
-            activity,
-            Manifest.permission.WRITE_CONTACTS,
-        )
-        return canExplainRead || canExplainWrite
+        return permissions.any { permission ->
+            ActivityCompat.shouldShowRequestPermissionRationale(activity, permission)
+        }
     }
 
     /**

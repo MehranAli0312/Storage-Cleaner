@@ -15,6 +15,7 @@ object AppPermissionLauncher {
             AppPermission.ReadContacts -> createAppDetailsSettingsIntent(context)
             AppPermission.UsageAccess -> createUsageAccessIntent(context)
             AppPermission.NotificationAccess -> createNotificationAccessIntent()
+            AppPermission.CalendarAccess -> createAppDetailsSettingsIntent(context)
         }
     }
 

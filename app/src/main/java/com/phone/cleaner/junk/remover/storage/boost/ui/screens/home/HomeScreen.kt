@@ -174,7 +174,7 @@ fun HomeScreen(
                 totalSizeBytes = uiState.totalSelectedSizeBytes,
                 isScanning = uiState.isScanning,
             ) {
-                permissionManager.runWithAllFilesAccess {
+                permissionManager.runWithRoute(NavRoute.JunkCleanerScreenRoute.route) {
                     navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
                 }
             }
@@ -199,7 +199,7 @@ fun HomeScreen(
                         title = stringResource(R.string.similar_photos),
                         cardState = similarCardState,
                         onClick = {
-                            permissionManager.runWithAllFilesAccess {
+                            permissionManager.runWithRoute(NavRoute.SimilarPhotoScreenRoute.route) {
                                 navController.navigate(NavRoute.SimilarPhotoScreenRoute.route)
                             }
                         },
@@ -210,7 +210,7 @@ fun HomeScreen(
                         title = stringResource(R.string.dup_photos),
                         cardState = duplicatePhotoCardState,
                         onClick = {
-                            permissionManager.runWithAllFilesAccess {
+                            permissionManager.runWithRoute(NavRoute.DuplicatePhotoScreenRoute.route) {
                                 navController.navigate(NavRoute.DuplicatePhotoScreenRoute.route)
                             }
                         },
@@ -225,7 +225,7 @@ fun HomeScreen(
                         title = stringResource(R.string.screenshot),
                         cardState = screenshotCardState,
                         onClick = {
-                            permissionManager.runWithAllFilesAccess {
+                            permissionManager.runWithRoute(NavRoute.ScreenshotPhotosScreenRoute.route) {
                                 navController.navigate(NavRoute.ScreenshotPhotosScreenRoute.route)
                             }
                         },
@@ -236,7 +236,7 @@ fun HomeScreen(
                         title = stringResource(R.string.trash_photos),
                         cardState = trashCardState,
                         onClick = {
-                            permissionManager.runWithAllFilesAccess {
+                            permissionManager.runWithRoute(NavRoute.TrashPhotosScreenRoute.route) {
                                 navController.navigate(NavRoute.TrashPhotosScreenRoute.route)
                             }
                         },
@@ -256,7 +256,7 @@ fun HomeScreen(
                         title = stringResource(R.string.all_videos),
                         cardState = allVideosCardState,
                         onClick = {
-                            permissionManager.runWithAllFilesAccess {
+                            permissionManager.runWithRoute(NavRoute.AllVideosScreenRoute.route) {
                                 navController.navigate(NavRoute.AllVideosScreenRoute.route)
                             }
                         },
@@ -267,7 +267,7 @@ fun HomeScreen(
                         title = stringResource(R.string.dup_videos),
                         cardState = duplicateVideoCardState,
                         onClick = {
-                            permissionManager.runWithAllFilesAccess {
+                            permissionManager.runWithRoute(NavRoute.DuplicateVideoScreenRoute.route) {
                                 navController.navigate(NavRoute.DuplicateVideoScreenRoute.route)
                             }
                         },

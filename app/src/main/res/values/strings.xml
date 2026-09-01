@@ -159,6 +159,8 @@
     <string name="permission_usage_access_message">See installed apps and check how much storage each one is using.</string>
     <string name="permission_notification_title">Notification Access Needed</string>
     <string name="permission_notification_access_message">Permission required to read and block notifications.</string>
+    <string name="permission_calendar_title">Calendar Access Needed</string>
+    <string name="permission_calendar_message">Find old events, birthdays and reminders cluttering your calendar.</string>
     <string name="usage_access_permission_required">Usage access is required to list installed apps.</string>
     <string name="go">Go</string>
     <string name="allow">Allow</string>
@@ -699,4 +701,56 @@
     <string name="fix_value_seconds">%1$d sec</string>
     <string name="fix_value_count">%1$d</string>
     <string name="app_notification">App Notifications</string>
+
+    <!-- Daily notification: channels the user can mute one at a time. -->
+    <string name="notif_channel_storage">Storage &amp; Cleaning</string>
+    <string name="notif_channel_storage_desc">One alert a day, only when there is something real to clean.</string>
+    <string name="notif_channel_weekly">Weekly Report</string>
+    <string name="notif_channel_weekly_desc">A Sunday summary of what you freed this week.</string>
+    <string name="notif_channel_tips">Tips &amp; Features</string>
+    <string name="notif_channel_tips_desc">Occasional pointers to a feature you have not opened yet.</string>
+
+    <!-- Daily notification copy. Every title carries a real, device-specific number. -->
+    <string name="notif_storage_title">Only %1$d%% storage left</string>
+    <string name="notif_storage_body">See what is taking up the most room.</string>
+    <string name="notif_junk_title">%1$s of junk has built up</string>
+    <string name="notif_junk_body">Cache and residual files since your last clean.</string>
+    <plurals name="notif_duplicate_title">
+        <item quantity="one">%1$d duplicate photo found</item>
+        <item quantity="other">%1$d duplicate photos found</item>
+    </plurals>
+    <string name="notif_duplicate_body">Exact copies, taking up the space twice.</string>
+    <string name="notif_whatsapp_title">WhatsApp media is using %1$s</string>
+    <string name="notif_whatsapp_body">Photos, videos and voice notes you already have.</string>
+    <plurals name="notif_unused_apps_title">
+        <item quantity="one">%1$d app unused for 30 days</item>
+        <item quantity="other">%1$d apps unused for 30 days</item>
+    </plurals>
+    <string name="notif_unused_apps_body">They still take up room on your phone.</string>
+    <plurals name="notif_blocked_title">
+        <item quantity="one">%1$d notification reached you this week</item>
+        <item quantity="other">%1$d notifications reached you this week</item>
+    </plurals>
+    <string name="notif_blocked_body">See which apps are the noisiest, and mute them.</string>
+    <plurals name="notif_screenshots_title">
+        <item quantity="one">%1$d screenshot piled up</item>
+        <item quantity="other">%1$d screenshots piled up</item>
+    </plurals>
+    <string name="notif_screenshots_body">Most are read once and never opened again.</string>
+    <string name="notif_compress_title">You could save %1$s by compressing</string>
+    <string name="notif_compress_body">The same photos and videos, in smaller files.</string>
+    <string name="notif_ram_title">%1$d%% of your RAM is in use</string>
+    <string name="notif_ram_body">See what is running in the background.</string>
+    <string name="notif_data_title">You have used %1$d%% of last month\'s data</string>
+    <string name="notif_data_body">And this month is not over yet.</string>
+
+    <!-- First week, weekly report and win-back. -->
+    <string name="notif_first_week_day7_title">In your first week you freed %1$s</string>
+    <string name="notif_first_week_day7_body">Here is what is worth cleaning next.</string>
+    <string name="notif_weekly_report_title">This week you freed %1$s</string>
+    <string name="notif_weekly_report_body">See the full breakdown.</string>
+    <plurals name="notif_weekly_report_body_with_notifications">
+        <item quantity="one">%1$d notification tracked this week, too.</item>
+        <item quantity="other">%1$d notifications tracked this week, too.</item>
+    </plurals>
 </resources>

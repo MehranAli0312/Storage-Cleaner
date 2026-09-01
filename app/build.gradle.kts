@@ -92,6 +92,9 @@ dependencies {
     implementation(libs.glance.appwidget)
     implementation(libs.glance.material3)
 
+    // # WorkManager — the daily notification planner reschedules itself through it
+    implementation(libs.work.runtime.ktx)
+
     // # Coil image loading
     implementation(libs.coil.compose)
     implementation(libs.coil.video)

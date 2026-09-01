@@ -54,7 +54,6 @@ fun File.contentHash(bufferSize: Int = 8 * 1024): String? {
         }
         digest.digest().joinToString("") { "%02x".format(it) }
     } catch (e: Exception) {
-        showLog("contentHash: failed for $path -> ${e.message}")
         null
     }
 }
@@ -66,7 +65,6 @@ suspend fun refreshMediaStore(context: Context, file: String, callback: () -> Un
             arrayOf(file),
             null
         ) { _, _ ->
-            showLog("refreshMediaStore: ")
             callback()
         }
     }

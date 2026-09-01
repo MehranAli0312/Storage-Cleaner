@@ -43,6 +43,12 @@ sealed class AppPermission(
         noticeIconRes = R.drawable.ic_red_info,
     )
 
+    data object CalendarAccess : AppPermission(
+        noticeTitleRes = R.string.permission_calendar_title,
+        noticeMessageRes = R.string.permission_calendar_message,
+        noticeIconRes = R.drawable.ic_red_info,
+    )
+
     companion object {
         val allPermissions: List<AppPermission> = listOf(
             AllFilesAccess,
@@ -50,6 +56,7 @@ sealed class AppPermission(
             ReadContacts,
             UsageAccess,
             NotificationAccess,
+            CalendarAccess,
         )
     }
 }

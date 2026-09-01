@@ -36,6 +36,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SplashViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoCompressViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.NotificationConsentViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ThemeViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.WhatsAppMediaVM
 import com.phone.cleaner.junk.remover.storage.boost.upgrade.UpgradeViewModel
@@ -47,6 +48,7 @@ val viewModelModule = module {
     viewModel { SplashViewModel(get()) }
     single { LanguageViewModel(get()) }
     single { ThemeViewModel(get()) }
+    single { NotificationConsentViewModel(appDataStore = get(), scheduler = get(), poster = get()) }
 
     viewModel { WhatsAppMediaVM(whatsAppMediaUseCase = get()) }
     viewModel {

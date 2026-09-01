@@ -28,6 +28,9 @@
 
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
+    <!-- The daily cleaning alert. Runtime-prompted from Android 13; granted by install below. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
     <uses-permission
         android:name="android.permission.WRITE_SETTINGS"
         tools:ignore="ProtectedPermissions" />
@@ -86,6 +89,21 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/phone_cleaner_widget_info" />
+        </receiver>
+
+        <!-- Daily notification: a swipe-away is measured, not just a tap. -->
+        <receiver
+            android:name=".notification.daily.NotificationDismissReceiver"
+            android:exported="false" />
+
+        <!-- Daily notification: going on charge is the one good moment the clock cannot know
+             about. Every rule still applies to the run it asks for, the daily cap included. -->
+        <receiver
+            android:name=".notification.daily.ChargingTriggerReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+            </intent-filter>
         </receiver>
 
         <meta-data

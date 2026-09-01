@@ -65,7 +65,7 @@ fun AiSmartScreen(
     }
 
     val openCategory: (SortByAiCategory) -> Unit = { category ->
-        permissionManager.runWithAllFilesAccess {
+        permissionManager.runWithRoute(NavRoute.ImageCategoryListScreenRoute.createRoute(category.id)) {
             navController.navigate(
                 NavRoute.ImageCategoryListScreenRoute.createRoute(category.id),
             )

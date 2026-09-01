@@ -147,7 +147,7 @@ fun RemoveDuplicateScreen(
                     title = feature.title,
                     cardState = feature.cardState,
                     onClick = {
-                        permissionManager.runWithAllFilesAccess {
+                        permissionManager.runWithRoute(feature.route) {
                             navController.navigate(feature.route)
                         }
                     },
