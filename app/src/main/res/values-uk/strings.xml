@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Перевірте стан і оптимізуйте використання батареї</string>
     <string name="tool_internet_speed">Тест швидкості інтернету</string>
     <string name="tool_internet_speed_desc">Виміряйте швидкість завантаження та передавання</string>
-    <string name="tools_section_media">Медіа та пам\'ять</string>
-    <string name="tools_section_media_desc">ШІ-очищення, WhatsApp, файли та додатки</string>
-    <string name="tools_section_general">Розумні інструменти</string>
-    <string name="tools_section_general_desc">Інструменти для дублікатів, батареї та мережі</string>
+    <string name="tools_section_media_files">Медіа та файли</string>
+    <string name="tools_section_apps">Додатки</string>
+    <string name="tools_section_battery">Батарея</string>
+    <string name="tools_section_activity">Активність</string>
+    <string name="tools_section_network">Мережа</string>
+    <string name="tools_section_calendar">Календар</string>
     <string name="photo_compressor">Стиснення фото</string>
     <string name="screen_time_out">Час вимкнення екрана</string>
     <string name="screen_time_out_desc">Екран вимкнеться автоматично через 15 секунд</string>

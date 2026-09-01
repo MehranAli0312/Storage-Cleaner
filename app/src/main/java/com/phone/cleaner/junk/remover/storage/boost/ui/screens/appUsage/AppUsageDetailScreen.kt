@@ -33,7 +33,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.componen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageDetailBody
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageFilterChip
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageMessage
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.chipWidth
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.labelRes
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppUsageDetailContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageDetailViewModel
@@ -98,17 +97,6 @@ fun AppUsageDetailScreen(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             AppUsageFilterChip(
-                labelRes = state.metric.labelRes(),
-                width = state.metric.chipWidth(),
-                menuWidth = 190.dp,
-                options = listOf(state.metric),
-                selected = state.metric,
-                optionLabel = { it.labelRes() },
-                onSelect = { },
-                enabled = false,
-            )
-
-            AppUsageFilterChip(
                 labelRes = state.breakdown.labelRes(),
                 width = 73.dp,
                 menuWidth = 130.dp,
@@ -156,8 +144,9 @@ fun AppUsageDetailScreen(
                 metric = state.metric,
                 breakdown = state.breakdown,
                 canMoveForward = state.canMoveForward,
-                onPreviousDay = viewModel::previousDay,
-                onNextDay = viewModel::nextDay,
+                onDaySelected = viewModel::selectDayInWeek,
+                onPreviousSpan = viewModel::previousSpan,
+                onNextSpan = viewModel::nextSpan,
                 modifier = Modifier.weight(1f),
             )
         }

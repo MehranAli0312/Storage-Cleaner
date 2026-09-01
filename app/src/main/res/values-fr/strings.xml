@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Surveillez la santé et optimisez la batterie</string>
     <string name="tool_internet_speed">Test de débit Internet</string>
     <string name="tool_internet_speed_desc">Testez votre vitesse de téléchargement et d\'envoi</string>
-    <string name="tools_section_media">Médias et stockage</string>
-    <string name="tools_section_media_desc">Nettoyage IA, WhatsApp, fichiers et applis</string>
-    <string name="tools_section_general">Utilitaires intelligents</string>
-    <string name="tools_section_general_desc">Doublons, batterie et outils réseau</string>
+    <string name="tools_section_media_files">Médias et fichiers</string>
+    <string name="tools_section_apps">Applications</string>
+    <string name="tools_section_battery">Batterie</string>
+    <string name="tools_section_activity">Activité</string>
+    <string name="tools_section_network">Réseau</string>
+    <string name="tools_section_calendar">Calendrier</string>
     <string name="photo_compressor">Compresseur de photos</string>
     <string name="screen_time_out">Mise en veille de l\'écran</string>
     <string name="screen_time_out_desc">L\'écran s\'éteint automatiquement après 15 secondes</string>

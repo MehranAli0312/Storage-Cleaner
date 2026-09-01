@@ -9,7 +9,9 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppUsageUs
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppUsageDetailContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppUsageDetailUiState
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDay
+import com.phone.cleaner.junk.remover.storage.boost.util.usage.DAYS_PER_WEEK
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDayFactory
+import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageWeekFactory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
@@ -46,18 +48,45 @@ class AppUsageDetailViewModel(
         load(_uiState.value.day, breakdown)
     }
 
-    fun previousDay() {
+    /**
+     * Picks a day out of the week the daily chart draws.
+     *
+     * Only the daily breakdown has days to pick: the hourly one is already inside a single
+     * day, and its slots are hours the screen has no separate view of.
+     */
+    fun selectDayInWeek(index: Int) {
+        val state = _uiState.value
+        if (state.breakdown != AppUsageBreakdown.DAILY) return
+
+        val day = UsageWeekFactory.weekContaining(state.day).days.getOrNull(index) ?: return
+        if (day.startMs == state.day.startMs) return
+        if (day.startMs > System.currentTimeMillis()) return
+
+        load(day = day, breakdown = state.breakdown)
+    }
+
+    /**
+     * Steps by whatever the chart is showing: a week when it draws days, a day when it draws
+     * that day's hours. The stepper never moves the same span the chart already covers.
+     */
+    fun previousSpan() {
+        val state = _uiState.value
         load(
-            day = UsageDayFactory.shifted(_uiState.value.day, dayOffset = -1),
-            breakdown = _uiState.value.breakdown,
+            day = UsageDayFactory.shifted(state.day, dayOffset = -state.breakdown.spanDays()),
+            breakdown = state.breakdown,
         )
     }
 
-    fun nextDay() {
-        if (!_uiState.value.canMoveForward) return
+    fun nextSpan() {
+        val state = _uiState.value
+        if (!state.canMoveForward) return
+
+        val next = UsageDayFactory.shifted(state.day, dayOffset = state.breakdown.spanDays())
+        // A week forward can overshoot today; land on today rather than on an empty future.
+        val now = System.currentTimeMillis()
         load(
-            day = UsageDayFactory.shifted(_uiState.value.day, dayOffset = 1),
-            breakdown = _uiState.value.breakdown,
+            day = if (next.startMs > now) UsageDayFactory.dayContaining(now) else next,
+            breakdown = state.breakdown,
         )
     }
 
@@ -73,10 +102,18 @@ class AppUsageDetailViewModel(
                 state.copy(
                     day = day,
                     breakdown = breakdown,
-                    canMoveForward = UsageDayFactory.canMoveForward(
-                        day = day,
-                        nowMs = System.currentTimeMillis(),
-                    ),
+                    // Matched to what the stepper moves, so a forward arrow is only live
+                    // when there is another span of that size to move onto.
+                    canMoveForward = when (breakdown) {
+                        AppUsageBreakdown.DAILY ->
+                            UsageWeekFactory.weekContaining(day).endMs <=
+                                System.currentTimeMillis()
+
+                        AppUsageBreakdown.HOURLY -> UsageDayFactory.canMoveForward(
+                            day = day,
+                            nowMs = System.currentTimeMillis(),
+                        )
+                    },
                     content = AppUsageDetailContent.Loading,
                 )
             }
@@ -140,4 +177,10 @@ class AppUsageDetailViewModel(
         metric = metric,
         appName = packageName,
     )
+}
+
+/** How far one step of the date selector moves, given what the chart already covers. */
+private fun AppUsageBreakdown.spanDays(): Int = when (this) {
+    AppUsageBreakdown.DAILY -> DAYS_PER_WEEK
+    AppUsageBreakdown.HOURLY -> 1
 }

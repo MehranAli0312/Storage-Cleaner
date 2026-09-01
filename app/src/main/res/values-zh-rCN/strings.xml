@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">监测健康度并优化电池使用</string>
     <string name="tool_internet_speed">网速测试</string>
     <string name="tool_internet_speed_desc">测试您的下载和上传速度</string>
-    <string name="tools_section_media">媒体与存储</string>
-    <string name="tools_section_media_desc">AI 清理、WhatsApp、文件和应用</string>
-    <string name="tools_section_general">智能工具</string>
-    <string name="tools_section_general_desc">重复项、电池和网络工具</string>
+    <string name="tools_section_media_files">媒体与文件</string>
+    <string name="tools_section_apps">应用</string>
+    <string name="tools_section_battery">电池</string>
+    <string name="tools_section_activity">活动</string>
+    <string name="tools_section_network">网络</string>
+    <string name="tools_section_calendar">日历</string>
     <string name="photo_compressor">图片压缩</string>
     <string name="screen_time_out">屏幕超时</string>
     <string name="screen_time_out_desc">屏幕将在 15 秒后自动休眠</string>

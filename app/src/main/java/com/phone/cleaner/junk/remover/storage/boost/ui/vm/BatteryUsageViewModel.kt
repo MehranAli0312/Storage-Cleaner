@@ -52,10 +52,12 @@ class BatteryUsageViewModel(
     private fun load(day: UsageDay) {
         loadJob?.cancel()
         loadJob = viewModelScope.launch {
+            val now = nowProvider()
             _uiState.update { state ->
                 state.copy(
                     day = day,
-                    canMoveForward = UsageDayFactory.canMoveForward(day, nowProvider()),
+                    canMoveForward = UsageDayFactory.canMoveForward(day, now),
+                    daySpanMs = day.queryEndMs(now) - day.startMs,
                     content = BatteryUsageContent.Loading,
                 )
             }
@@ -90,7 +92,12 @@ class BatteryUsageViewModel(
     }
 
     private fun initialState(): BatteryUsageUiState {
-        val today = UsageDayFactory.dayContaining(nowProvider())
-        return BatteryUsageUiState(day = today, canMoveForward = false)
+        val now = nowProvider()
+        val today = UsageDayFactory.dayContaining(now)
+        return BatteryUsageUiState(
+            day = today,
+            canMoveForward = false,
+            daySpanMs = today.queryEndMs(now) - today.startMs,
+        )
     }
 }

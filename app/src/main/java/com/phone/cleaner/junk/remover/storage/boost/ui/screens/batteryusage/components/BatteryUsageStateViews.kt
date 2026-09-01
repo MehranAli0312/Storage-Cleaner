@@ -4,7 +4,6 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,13 +26,20 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
 import com.valentinilk.shimmer.shimmer
 
-/** Shared empty / error placeholder for the Battery Usage screen. */
+private const val SHIMMER_ROWS = 6
+
+/** Shared empty / error placeholder for the Battery Drain screen. */
 @Composable
 internal fun BatteryUsageMessage(
     @StringRes messageRes: Int,
     modifier: Modifier = Modifier,
 ) {
-    Box(modifier = modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(120.dp),
+        contentAlignment = Alignment.Center,
+    ) {
         Text(
             text = stringResource(messageRes),
             modifier = Modifier.padding(horizontal = 32.dp),
@@ -46,25 +51,27 @@ internal fun BatteryUsageMessage(
     }
 }
 
+/**
+ * Placeholder rows for the culprits list. A plain [Column] rather than its own list: it is
+ * emitted into the screen's single scroll alongside the header and the day picker.
+ */
 @Composable
 internal fun BatteryUsageShimmer(modifier: Modifier = Modifier) {
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
 
-    LazyColumn(
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 10.dp)
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer),
-        contentPadding = PaddingValues(vertical = 5.dp),
-        userScrollEnabled = false,
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(vertical = 4.dp),
     ) {
-        items(6) {
+        repeat(SHIMMER_ROWS) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(60.dp)
-                    .padding(horizontal = 6.dp),
+                    .padding(horizontal = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 ShimmerBlock(
@@ -73,7 +80,7 @@ internal fun BatteryUsageShimmer(modifier: Modifier = Modifier) {
                         .shimmer(shimmer),
                     corner = 10.dp,
                 )
-                Spacer(Modifier.width(16.dp))
+                Spacer(Modifier.width(14.dp))
                 Column(
                     modifier = Modifier
                         .weight(1f)
@@ -96,10 +103,10 @@ internal fun BatteryUsageShimmer(modifier: Modifier = Modifier) {
                 Spacer(Modifier.width(8.dp))
                 ShimmerBlock(
                     modifier = Modifier
-                        .width(36.dp)
-                        .height(12.dp)
+                        .width(40.dp)
+                        .height(20.dp)
                         .shimmer(shimmer),
-                    corner = 4.dp,
+                    corner = 8.dp,
                 )
             }
         }

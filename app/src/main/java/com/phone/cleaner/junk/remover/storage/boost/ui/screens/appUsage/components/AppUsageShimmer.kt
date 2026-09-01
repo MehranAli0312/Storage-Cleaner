@@ -9,9 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -26,57 +24,6 @@ import com.valentinilk.shimmer.shimmer
 
 private val PlaceholderColor = Color(0xFFDDDDDD)
 private const val ROW_COUNT = 6
-
-/**
- * Placeholder for the overview while the platform is being queried. The blocks sit where
- * the ring, the button and the two cards land, so the real figures replace them in place
- * instead of shifting the screen on arrival.
- */
-@Composable
-internal fun AppUsageOverviewShimmer(modifier: Modifier = Modifier) {
-    val shimmer = rememberShimmer(shimmerBounds = ShimmerBounds.View)
-
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 10.dp)
-            .shimmer(shimmer),
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(18.dp))
-                .background(PlaceholderColor.copy(alpha = 0.25f))
-                .padding(vertical = 26.dp, horizontal = 13.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(180.dp)
-                    .clip(CircleShape)
-                    .background(PlaceholderColor),
-            )
-            Spacer(Modifier.height(22.dp))
-            PlaceholderBlock(
-                height = 50.dp,
-                radius = 12.dp,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-
-        Spacer(Modifier.height(10.dp))
-
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            repeat(2) {
-                PlaceholderBlock(
-                    height = 90.dp,
-                    radius = 16.dp,
-                    modifier = Modifier.weight(1f),
-                )
-            }
-        }
-    }
-}
 
 /**
  * Placeholder for a whole day of activity: the headline, the chart, the day stepper and

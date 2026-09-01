@@ -6,10 +6,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -20,7 +21,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -29,39 +30,35 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.graphics.drawable.toBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppDataUsage
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
-import com.phone.cleaner.junk.remover.storage.boost.util.formatPreciseStorageSize
 
-private val IconBackground = Color(0x140075FD)
-private val TrackColor = Color(0xFFF5F5F7)
+private const val ICON_BITMAP_SIZE = 128
 
 /**
- * One app's traffic for the period.
+ * One app's traffic for the period: what it ate, and what share of the device total that is.
  *
- * The bar is drawn against the heaviest app rather than the device total, so the top app
- * fills it and the rest read as a share of that — which is how the design ranks them. The
- * device total includes traffic no app owns, so measuring against it would leave even the
- * busiest app looking half used.
+ * The share is measured against the device total rather than against the heaviest app. A bar
+ * scaled to the top app makes every list look the same — the leader always full, the rest
+ * relative to it — while the real question is how much of the month's data one app took.
+ *
+ * Tapping the row opens this app's own screen; [onLimitClick] is the shortcut straight to
+ * Settings for someone who already knows which app they came to throttle.
  */
 @Composable
 internal fun DataUsageAppRow(
     usage: AppDataUsage,
-    peakBytes: Long,
+    totalBytes: Long,
+    isHeavy: Boolean,
     showDivider: Boolean,
     onClick: () -> Unit,
+    onLimitClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val imageBitmap = remember(usage.app.icon) {
-        usage.app.icon?.toBitmap(width = 128, height = 128)?.asImageBitmap()
-    }
-    val fraction = if (peakBytes > 0L) {
-        (usage.bytes.toFloat() / peakBytes).coerceIn(0f, 1f)
-    } else {
-        0f
+        usage.app.icon?.toBitmap(width = ICON_BITMAP_SIZE, height = ICON_BITMAP_SIZE)
+            ?.asImageBitmap()
     }
 
     Column(modifier = modifier.fillMaxWidth()) {
@@ -69,15 +66,14 @@ internal fun DataUsageAppRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .bounceClick(onClick = onClick)
-                .padding(horizontal = 6.dp, vertical = 9.dp),
+                .padding(horizontal = 6.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Box(
                 modifier = Modifier
                     .size(42.dp)
                     .clip(RoundedCornerShape(10.dp))
-                    .background(IconBackground),
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)),
                 contentAlignment = Alignment.Center,
             ) {
                 if (imageBitmap != null) {
@@ -89,61 +85,64 @@ internal fun DataUsageAppRow(
                             .size(32.dp)
                             .clip(RoundedCornerShape(7.dp)),
                     )
+                } else {
+                    Icon(
+                        painter = painterResource(R.drawable.ic_junk_installed_apk),
+                        contentDescription = usage.app.appName,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(32.dp),
+                    )
                 }
             }
 
+            Spacer(Modifier.width(14.dp))
+
             Column(
                 modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.Top,
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                     Text(
                         text = usage.app.appName,
                         style = MaterialTheme.typography.labelMedium.copy(
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onBackground,
                         ),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    Text(
-                        text = usage.bytes.formatPreciseStorageSize(),
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Light,
-                        ),
-                        maxLines = 1,
-                    )
+                    if (isHeavy) HeavyBadge()
                 }
 
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(4.dp)
-                        .clip(RoundedCornerShape(2.dp))
-                        .background(TrackColor),
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth(fraction)
-                            .height(4.dp)
-                            .clip(RoundedCornerShape(2.dp))
-                            .background(AppMainColor),
-                    )
-                }
+                Text(
+                    text = dataUsageShareText(bytes = usage.bytes, totalBytes = totalBytes),
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 10.sp,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
 
-            Icon(
-                painter = painterResource(R.drawable.ic_setting_chevron),
-                contentDescription = stringResource(R.string.data_usage_app_details),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.size(24.dp),
+            Spacer(Modifier.width(8.dp))
+
+            Text(
+                text = stringResource(R.string.data_usage_app_details),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .bounceClick(onClick = onLimitClick)
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                style = MaterialTheme.typography.labelMedium.copy(
+                    color = MaterialTheme.colorScheme.primary,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Medium,
+                ),
             )
         }
 
@@ -154,4 +153,21 @@ internal fun DataUsageAppRow(
             )
         }
     }
+}
+
+/** Marks the handful of apps actually worth acting on, so the label stays meaningful. */
+@Composable
+private fun HeavyBadge() {
+    Text(
+        text = stringResource(R.string.data_usage_heavy),
+        modifier = Modifier
+            .clip(RoundedCornerShape(6.dp))
+            .background(MaterialTheme.colorScheme.error.copy(alpha = 0.12f))
+            .padding(horizontal = 6.dp, vertical = 2.dp),
+        style = MaterialTheme.typography.labelSmall.copy(
+            color = MaterialTheme.colorScheme.error,
+            fontSize = 9.sp,
+            fontWeight = FontWeight.Medium,
+        ),
+    )
 }

@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Durumu kontrol edin ve pil kullanımını optimize edin</string>
     <string name="tool_internet_speed">İnternet Hız Testi</string>
     <string name="tool_internet_speed_desc">İndirme ve yükleme hızınızı ölçün</string>
-    <string name="tools_section_media">Medya &amp; Depolama</string>
-    <string name="tools_section_media_desc">AI temizleyici, WhatsApp, dosyalar ve uygulamalar</string>
-    <string name="tools_section_general">Akıllı Araçlar</string>
-    <string name="tools_section_general_desc">Yinelenen, pil ve ağ araçları</string>
+    <string name="tools_section_media_files">Medya &amp; dosyalar</string>
+    <string name="tools_section_apps">Uygulamalar</string>
+    <string name="tools_section_battery">Pil</string>
+    <string name="tools_section_activity">Etkinlik</string>
+    <string name="tools_section_network">Ağ</string>
+    <string name="tools_section_calendar">Takvim</string>
     <string name="photo_compressor">Fotoğraf Sıkıştırıcı</string>
     <string name="screen_time_out">Ekran Zaman Aşımı</string>
     <string name="screen_time_out_desc">Ekran 15 saniye sonra otomatik olarak kapanır</string>

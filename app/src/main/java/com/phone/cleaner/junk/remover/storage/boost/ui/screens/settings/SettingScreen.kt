@@ -25,7 +25,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.example.common.showToast
-import com.phone.cleaner.junk.remover.storage.boost.BuildConfig
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
@@ -37,6 +36,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.componen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingGroupCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingSectionLabel
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingToggleItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.ThemeModeSelector
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ThemeViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.PRIVACY_POLICY
@@ -74,6 +74,10 @@ fun SettingScreen(
         showExitDialog.value = false
         activity?.finishAffinity()
     }
+
+    // UI only for now: the switch remembers its position for this screen and nothing else
+    // reads it yet, so nothing here claims to have changed a notification setting.
+    var notificationsEnabled by rememberSaveable { mutableStateOf(true) }
 
     val rateUsDialog = rememberSaveable {
         mutableStateOf(false)
@@ -133,6 +137,18 @@ fun SettingScreen(
                 )
             }
 
+            SettingSectionLabel(text = stringResource(R.string.app_notification))
+
+            SettingGroupCard {
+                SettingToggleItem(
+                    iconRes = R.drawable.ic_notifications,
+                    title = stringResource(R.string.settings_notifications),
+                    subtitle = stringResource(R.string.settings_notifications_desc),
+                    checked = notificationsEnabled,
+                    onCheckedChange = { notificationsEnabled = it },
+                )
+            }
+
             SettingSectionLabel(text = stringResource(R.string.settings_more))
 
             SettingGroupCard {
@@ -144,14 +160,6 @@ fun SettingScreen(
                     onClick = {
                         navController.navigate(NavRoute.LanguageScreenRoute.route)
                     },
-                )
-                SettingDivider()
-                SettingItem(
-                    iconRes = R.drawable.app_version,
-                    title = stringResource(R.string.settings_app_version),
-                    subtitle = BuildConfig.VERSION_NAME,
-                    showChevron = false,
-                    onClick = {},
                 )
                 SettingDivider()
                 SettingItem(

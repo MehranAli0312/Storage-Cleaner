@@ -2,12 +2,8 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -18,8 +14,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -36,24 +30,21 @@ import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarPermissionHelper
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarCategoryCards
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarCleanerEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarCleanerShimmer
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarEventGroupList
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarPermissionRequiredHint
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CalendarCleanerViewModel
-import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
 /**
- * Calendar events grouped into month cards, each with its own Select All.
+ * The Calendar Cleaner hub: one card per kind of clutter the scan found, each opening its own
+ * list. Nothing is deleted from here — the counts are the whole point of the screen.
  *
- * Calendar access is a runtime permission the card does not gate on, so the screen asks for
- * it itself and only scans once it has been granted.
+ * Calendar access is a runtime permission the tool card does not gate on, so the screen asks
+ * for it itself and only scans once it has been granted.
  */
 @Composable
 fun CalendarCleanerScreen(
@@ -62,10 +53,8 @@ fun CalendarCleanerScreen(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val scope = rememberCoroutineScope()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    var showConfirmDialog by remember { mutableStateOf(false) }
     var hasCalendarAccess by rememberSaveable {
         mutableStateOf(CalendarPermissionHelper.hasReadWriteCalendar(context))
     }
@@ -143,47 +132,16 @@ fun CalendarCleanerScreen(
                 modifier = Modifier.weight(1f),
             )
 
-            else -> CalendarEventGroupList(
-                groups = uiState.groups,
-                selectedIds = uiState.selectedIds,
-                isGroupSelected = uiState::isGroupSelected,
-                onGroupSelectAll = viewModel::toggleGroupSelectAll,
-                onEventSelectedChange = viewModel::toggleEvent,
+            else -> CalendarCategoryCards(
+                junk = uiState.junk,
+                onCategoryClick = { category ->
+                    viewModel.openCategory(category)
+                    navController.navigate(
+                        NavRoute.CalendarCleanerCategoryScreenRoute.createRoute(category),
+                    )
+                },
                 modifier = Modifier.weight(1f),
             )
         }
-
-        // The design only draws the delete action once something is ticked.
-        AnimatedVisibility(
-            visible = uiState.selectedCount > 0,
-            enter = slideInVertically(initialOffsetY = { it }),
-            exit = slideOutVertically(targetOffsetY = { it }),
-        ) {
-            AppButton(
-                text = stringResource(R.string.delete),
-                onClick = { showConfirmDialog = true },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 10.dp, bottom = 24.dp, start = 23.dp, end = 23.dp),
-            )
-        }
     }
-
-    DeleteConfirmationDialog(
-        visible = showConfirmDialog,
-        onDismiss = { showConfirmDialog = false },
-        message = stringResource(R.string.delete_dialog_calendar_message),
-        onConfirm = {
-            showConfirmDialog = false
-            scope.launch {
-                // Events free no storage, so success reports what was removed, not bytes.
-                val deletedCount = viewModel.deleteSelected()
-                navController.navigateToSuccess(
-                    deletedCount = deletedCount,
-                    freedBytes = 0L,
-                    callerRoute = NavRoute.CalendarCleanerScreenRoute.route,
-                )
-            }
-        },
-    )
 }

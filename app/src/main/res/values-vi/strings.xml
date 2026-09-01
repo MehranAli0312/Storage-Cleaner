@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Kiểm tra trạng thái và tối ưu mức dùng pin</string>
     <string name="tool_internet_speed">Kiểm tra tốc độ Internet</string>
     <string name="tool_internet_speed_desc">Đo tốc độ tải xuống và tải lên của bạn</string>
-    <string name="tools_section_media">Đa phương tiện &amp; bộ nhớ</string>
-    <string name="tools_section_media_desc">Dọn dẹp AI, WhatsApp, tệp và ứng dụng</string>
-    <string name="tools_section_general">Công cụ thông minh</string>
-    <string name="tools_section_general_desc">Công cụ trùng lặp, pin và mạng</string>
+    <string name="tools_section_media_files">Đa phương tiện &amp; tệp</string>
+    <string name="tools_section_apps">Ứng dụng</string>
+    <string name="tools_section_battery">Pin</string>
+    <string name="tools_section_activity">Hoạt động</string>
+    <string name="tools_section_network">Mạng</string>
+    <string name="tools_section_calendar">Lịch</string>
     <string name="photo_compressor">Nén ảnh</string>
     <string name="screen_time_out">Thời gian tắt màn hình</string>
     <string name="screen_time_out_desc">Màn hình sẽ tự tắt sau 15 giây</string>

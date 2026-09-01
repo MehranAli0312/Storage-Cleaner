@@ -56,7 +56,18 @@ class BatteryUsageStatusSource(
             level = percentage,
             isCharging = isCharging,
             estimate = batteryEstimate(isCharging),
+            temperatureCelsius = temperatureCelsius(intent),
         )
+    }
+
+    /**
+     * The intent reports tenths of a degree Celsius, and 0 is the value the extra also
+     * carries on devices that do not sense the battery at all, so only a positive
+     * reading is treated as real.
+     */
+    private fun temperatureCelsius(intent: Intent): Float? {
+        val tenths = intent.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, UNKNOWN_TEMPERATURE)
+        return if (tenths > 0) tenths / 10f else null
     }
 
     /**
@@ -118,5 +129,6 @@ class BatteryUsageStatusSource(
 
     private companion object {
         const val UNKNOWN_CHARGE_TIME = -1L
+        const val UNKNOWN_TEMPERATURE = 0
     }
 }

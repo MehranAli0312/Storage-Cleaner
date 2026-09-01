@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Ελέγξτε την κατάσταση και βελτιστοποιήστε τη χρήση της μπαταρίας</string>
     <string name="tool_internet_speed">Τεστ ταχύτητας internet</string>
     <string name="tool_internet_speed_desc">Μετρήστε την ταχύτητα λήψης και αποστολής</string>
-    <string name="tools_section_media">Πολυμέσα &amp; αποθήκευση</string>
-    <string name="tools_section_media_desc">Καθαριστής AI, WhatsApp, αρχεία και εφαρμογές</string>
-    <string name="tools_section_general">Έξυπνα εργαλεία</string>
-    <string name="tools_section_general_desc">Εργαλεία διπλότυπων, μπαταρίας και δικτύου</string>
+    <string name="tools_section_media_files">Πολυμέσα &amp; αρχεία</string>
+    <string name="tools_section_apps">Εφαρμογές</string>
+    <string name="tools_section_battery">Μπαταρία</string>
+    <string name="tools_section_activity">Δραστηριότητα</string>
+    <string name="tools_section_network">Δίκτυο</string>
+    <string name="tools_section_calendar">Ημερολόγιο</string>
     <string name="photo_compressor">Συμπίεση φωτογραφιών</string>
     <string name="screen_time_out">Χρόνος απενεργοποίησης οθόνης</string>
     <string name="screen_time_out_desc">Η οθόνη θα σβήσει αυτόματα μετά από 15 δευτερόλεπτα</string>

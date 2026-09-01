@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.graph
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -16,13 +17,14 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.AiMedia
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.AppCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppActivityDetailsScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppUsageDetailScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppUsageScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.DataUsageAppScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.DataUsageScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.deviceInfo.DeviceInfoScreen
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryInfoScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryManagerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.BatteryUsageScreen
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCategoryScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.CleanerProcessingScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.FileCleanerScreen
@@ -116,7 +118,6 @@ fun DashboardNavGraph(
         addProcessManagerScreens(navController, this)
         addAppUsageScreens(navController, this)
         addDataUsageScreen(navController, this)
-        addDeviceInfoScreen(navController, this)
         addFixMyPhoneScreen(navController, this)
         addLanguageScreen(navController, this)
 
@@ -520,20 +521,48 @@ private fun addCalendarCleanerScreen(
     ) {
         CalendarCleanerScreen(navController = navController)
     }
+
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.CalendarCleanerCategoryScreenRoute.route,
+        arguments = listOf(
+            navArgument(NavRoute.CalendarCleanerCategoryScreenRoute.ARG_CATEGORY) {
+                type = NavType.StringType
+            },
+        ),
+    ) { backStackEntry ->
+        val category = backStackEntry.arguments
+            ?.getString(NavRoute.CalendarCleanerCategoryScreenRoute.ARG_CATEGORY)
+            ?.let { name -> CalendarJunkCategory.entries.firstOrNull { it.name == name } }
+
+        // An unknown category name is nobody's list, so the screen is skipped rather than
+        // opened onto an arbitrary one.
+        if (category != null) {
+            CalendarCategoryScreen(navController = navController, category = category)
+        } else {
+            LaunchedEffect(Unit) { navController.popBackStack() }
+        }
+    }
 }
 
 private fun addAppUsageScreens(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.AppUsageScreenRoute.route,
-    ) {
-        AppUsageScreen(navController = navController)
-    }
+    // One list for both usage tools; the metric is what tells them apart.
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.AppActivityDetailsScreenRoute.route,
-    ) {
-        AppActivityDetailsScreen(navController = navController)
+        arguments = listOf(
+            navArgument(NavRoute.AppActivityDetailsScreenRoute.ARG_METRIC) {
+                type = NavType.StringType
+            },
+        ),
+    ) { backStackEntry ->
+        AppActivityDetailsScreen(
+            navController = navController,
+            metric = backStackEntry.arguments
+                ?.getString(NavRoute.AppActivityDetailsScreenRoute.ARG_METRIC)
+                ?.let { name -> AppUsageMetric.entries.firstOrNull { it.name == name } }
+                ?: AppUsageMetric.SCREEN_TIME,
+        )
     }
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.AppUsageDetailScreenRoute.route,
@@ -568,15 +597,21 @@ private fun addDataUsageScreen(
     ) {
         DataUsageScreen(navController = navController)
     }
-}
 
-private fun addDeviceInfoScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.DeviceInfoScreenRoute.route,
-    ) {
-        DeviceInfoScreen(navController = navController)
+        route = NavRoute.DataUsageAppScreenRoute.route,
+        arguments = listOf(
+            navArgument(NavRoute.DataUsageAppScreenRoute.ARG_PACKAGE_NAME) {
+                type = NavType.StringType
+            },
+        ),
+    ) { backStackEntry ->
+        DataUsageAppScreen(
+            navController = navController,
+            packageName = backStackEntry.arguments
+                ?.getString(NavRoute.DataUsageAppScreenRoute.ARG_PACKAGE_NAME)
+                .orEmpty(),
+        )
     }
 }
 
@@ -594,9 +629,21 @@ private fun addProcessManagerScreens(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ProcessManagerScreenRoute.route
-    ) {
-        ProcessManagerScreen(navController = navController)
+        route = NavRoute.ProcessManagerScreenRoute.route,
+        arguments = listOf(
+            navArgument(NavRoute.ProcessManagerScreenRoute.ARG_PACKAGE_NAME) {
+                type = NavType.StringType
+                nullable = true
+                defaultValue = null
+            },
+        ),
+    ) { backStackEntry ->
+        ProcessManagerScreen(
+            navController = navController,
+            // Only Battery Drain passes one; every other entry point opens the full list.
+            preselectPackage = backStackEntry.arguments
+                ?.getString(NavRoute.ProcessManagerScreenRoute.ARG_PACKAGE_NAME),
+        )
     }
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.ProcessManagerStartScreenRoute.route

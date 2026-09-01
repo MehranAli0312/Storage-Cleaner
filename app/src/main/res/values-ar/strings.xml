@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">راقب الحالة وحسّن استهلاك البطارية</string>
     <string name="tool_internet_speed">اختبار سرعة الإنترنت</string>
     <string name="tool_internet_speed_desc">اختبر سرعة التنزيل والرفع لديك</string>
-    <string name="tools_section_media">الوسائط والتخزين</string>
-    <string name="tools_section_media_desc">تنظيف ذكي وواتساب وملفات وتطبيقات</string>
-    <string name="tools_section_general">أدوات ذكية</string>
-    <string name="tools_section_general_desc">أدوات المكررات والبطارية والشبكة</string>
+    <string name="tools_section_media_files">الوسائط والملفات</string>
+    <string name="tools_section_apps">التطبيقات</string>
+    <string name="tools_section_battery">البطارية</string>
+    <string name="tools_section_activity">النشاط</string>
+    <string name="tools_section_network">الشبكة</string>
+    <string name="tools_section_calendar">التقويم</string>
     <string name="photo_compressor">ضاغط الصور</string>
     <string name="screen_time_out">مهلة الشاشة</string>
     <string name="screen_time_out_desc">تنطفئ الشاشة تلقائياً بعد 15 ثانية</string>

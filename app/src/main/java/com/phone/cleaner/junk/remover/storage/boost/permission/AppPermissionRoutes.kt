@@ -1,5 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.permission
 
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 
 object AppPermissionRoutes {
@@ -33,8 +34,6 @@ object AppPermissionRoutes {
     private val usageAccessRoutes = setOf(
         NavRoute.AppCleanerScreenRoute.route,
         NavRoute.ProcessManagerScreenRoute.route,
-        NavRoute.AppUsageScreenRoute.route,
-        NavRoute.AppActivityDetailsScreenRoute.route,
     )
 
     private val modifySettingsRoutes = setOf(
@@ -70,6 +69,16 @@ object AppPermissionRoutes {
     fun hasInScreenPermissionUi(route: String?): Boolean = route in selfGatedTabRoutes
 
     fun permissionForRoute(route: String): AppPermission? {
+        // Both usage tools are the same list, so what they ask for is decided by the metric
+        // in the route: Notification stats leads with the tally it is built on, Screen time
+        // with the usage access everything else here needs.
+        if (route.startsWith("APP_ACTIVITY_DETAILS_SCREEN/")) {
+            return if (route.endsWith(AppUsageMetric.NOTIFICATIONS.name)) {
+                AppPermission.NotificationAccess
+            } else {
+                AppPermission.UsageAccess
+            }
+        }
         if (route in usageAccessRoutes ||
             route.startsWith("APP_USAGE_DETAIL_SCREEN")
         ) {

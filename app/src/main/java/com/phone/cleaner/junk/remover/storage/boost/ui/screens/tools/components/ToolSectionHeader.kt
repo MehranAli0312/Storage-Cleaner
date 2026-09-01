@@ -15,7 +15,6 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun ToolSectionHeader(
     @StringRes titleRes: Int,
-    @StringRes subtitleRes: Int,
     modifier: Modifier = Modifier,
 ) {
     Text(
@@ -27,15 +26,6 @@ fun ToolSectionHeader(
             fontWeight = FontWeight.Bold,
             fontSize = 18.sp,
             color = MaterialTheme.colorScheme.onBackground,
-        ),
-    )
-    Text(
-        text = stringResource(subtitleRes),
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(start = 4.dp, top = 2.dp, bottom = 10.dp),
-        style = MaterialTheme.typography.bodySmall.copy(
-            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
         ),
     )
 }

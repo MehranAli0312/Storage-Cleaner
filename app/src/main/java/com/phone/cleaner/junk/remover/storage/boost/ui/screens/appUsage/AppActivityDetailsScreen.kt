@@ -11,7 +11,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -32,22 +31,25 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageActivityBody
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageActivityShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageCountLabel
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageFilterChip
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageMessage
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.chipWidth
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.labelRes
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.toolTitleRes
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppActivityContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppActivityViewModel
 import org.koin.androidx.compose.koinViewModel
+import org.koin.core.parameter.parametersOf
 
 /**
- * Every app the device used on one day, ranked by screen time, notifications received or
- * times opened. The filter picks which of the three the whole screen is reading.
+ * Every app the device used on one day, ranked by [metric].
+ *
+ * This is the first screen of both usage tools — Screen time and Notification stats are the
+ * same list reading a different figure. The metric is fixed by whichever tool opened it, so
+ * there is no picker: the answer the user came for is the one already on screen.
  */
 @Composable
 fun AppActivityDetailsScreen(
     navController: NavHostController,
-    viewModel: AppActivityViewModel = koinViewModel(),
+    metric: AppUsageMetric,
+    viewModel: AppActivityViewModel = koinViewModel { parametersOf(metric) },
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -71,7 +73,7 @@ fun AppActivityDetailsScreen(
             .navigationBarsPadding(),
     ) {
         AppBar(
-            text = stringResource(R.string.app_usage_details_title),
+            text = stringResource(metric.toolTitleRes()),
             mContainerColor = Color.Transparent,
             navItem = {
                 Icon(
@@ -84,25 +86,14 @@ fun AppActivityDetailsScreen(
             menuItems = null,
         )
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            AppUsageFilterChip(
-                labelRes = state.metric.labelRes(),
-                width = state.metric.chipWidth(),
-                menuWidth = 190.dp,
-                options = AppUsageMetric.entries,
-                selected = state.metric,
-                optionLabel = { it.labelRes() },
-                onSelect = viewModel::selectMetric,
-            )
-
-            if (content is AppActivityContent.Ready) {
-                AppUsageCountLabel(count = content.report.appsRankedBy(state.metric).size)
+        if (content is AppActivityContent.Ready) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
+                horizontalArrangement = Arrangement.End,
+            ) {
+                AppUsageCountLabel(count = content.report.appsRankedBy(metric).size)
             }
         }
 
@@ -138,17 +129,18 @@ fun AppActivityDetailsScreen(
 
             is AppActivityContent.Ready -> AppUsageActivityBody(
                 day = state.day,
-                metric = state.metric,
+                metric = metric,
                 report = content.report,
                 week = content.week,
                 canMoveForward = state.canMoveForward,
-                onPreviousDay = viewModel::previousDay,
-                onNextDay = viewModel::nextDay,
+                onDaySelected = viewModel::selectDayInWeek,
+                onPreviousWeek = viewModel::previousWeek,
+                onNextWeek = viewModel::nextWeek,
                 onAppClick = { packageName ->
                     navController.navigate(
                         NavRoute.AppUsageDetailScreenRoute.createRoute(
                             packageName = packageName,
-                            metric = state.metric.name,
+                            metric = metric.name,
                         ),
                     )
                 },

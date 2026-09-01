@@ -10,6 +10,8 @@
     <string name="light_theme">Light</string>
     <string name="dark_theme">Dark</string>
     <string name="settings_appearance">Appearance</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_desc">Don\'t miss junk alerts — keep this on.</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_desc">Choose light or dark mode</string>
     <string name="splash_brand_smart">Smart</string>
@@ -168,10 +170,12 @@
     <string name="tool_battery_manager_desc">Monitor health and optimize battery usage</string>
     <string name="tool_internet_speed">Internet Speed Test</string>
     <string name="tool_internet_speed_desc">Test your download and upload speed</string>
-    <string name="tools_section_media">Media &amp; Storage</string>
-    <string name="tools_section_media_desc">AI clean, WhatsApp, files &amp; apps</string>
-    <string name="tools_section_general">Smart Utilities</string>
-    <string name="tools_section_general_desc">Duplicates, battery &amp; network tools</string>
+    <string name="tools_section_media_files">Media &amp; files</string>
+    <string name="tools_section_apps">Apps</string>
+    <string name="tools_section_battery">Battery</string>
+    <string name="tools_section_activity">Activity</string>
+    <string name="tools_section_network">Network</string>
+    <string name="tools_section_calendar">Calendar</string>
     <string name="photo_compressor">Photo Compressor</string>
     <string name="screen_time_out">Screen Time Out</string>
     <string name="screen_time_out_desc">Screen automatically sleeps after 15 seconds</string>
@@ -368,7 +372,6 @@
     <string name="error_billing_launch_failed">Could not open the purchase screen.</string>
     <string name="error_not_found">Not found</string>
 
-
     <!-- Process Manager -->
     <string name="process_manager">Hibernate Apps</string>
     <string name="tool_process_manager">Hibernate Apps</string>
@@ -422,21 +425,18 @@
     <string name="unable_to_open_app">Unable to open this app</string>
     <string name="value_unavailable">-</string>
 
-    <!-- Battery Usage -->
-    <string name="tool_battery_usage">Battery Usage</string>
-    <string name="tool_battery_usage_desc">See screen on time and which apps used the most battery</string>
-    <string name="battery_usage">Battery Usage</string>
-    <string name="battery_usage_screen_on_time">Screen on time</string>
-    <string name="battery_usage_no_apps">No app usage recorded for this day</string>
-    <string name="battery_usage_error">Usage data is unavailable on this device</string>
+    <!-- Battery Drain -->
+    <string name="tool_battery_usage_desc">Find the apps quietly draining your battery</string>
+    <string name="battery_usage">Battery Drain</string>
+    <string name="battery_drain_screen_on">Screen on</string>
+    <string name="battery_usage_no_apps">Nothing drained the battery on this day</string>
+    <string name="battery_usage_error">Drain data is unavailable on this device</string>
     <string name="battery_usage_unavailable">&#8212;</string>
     <string name="battery_usage_charging">Charging</string>
     <string name="battery_usage_until_full">%1$s until full</string>
     <string name="battery_usage_time_left">%1$s left</string>
     <string name="battery_usage_level">%1$d%%</string>
     <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_chart_percent">%1$d%%</string>
-    <string name="battery_usage_chart_hour">%1$d</string>
     <string name="battery_usage_date_format">EEE, dd MMM</string>
     <string name="usage_previous_day">Previous day</string>
     <string name="usage_next_day">Next day</string>
@@ -447,17 +447,39 @@
     <string name="battery_usage_duration_minutes">%1$d min</string>
     <string name="battery_usage_duration_less_than_minute">Less than 1 min</string>
 
+    <!-- Battery Drain: culprit sections -->
+    <string name="battery_drain_heavy">Heavy drain</string>
+    <string name="battery_drain_moderate">Moderate drain</string>
+    <string name="battery_drain_fine">Barely draining</string>
+    <string name="battery_drain_heavy_hint">Tap to hibernate</string>
+    <string name="battery_drain_other_hint">Tap for app settings</string>
+
+    <!-- Battery Drain: day ribbon -->
+    <string name="battery_drain_ribbon_title">How the day was spent</string>
+    <string name="battery_drain_standby">Standby</string>
+
+    <!-- Battery Drain: habits -->
+    <string name="battery_habits_title">Battery habits</string>
+    <string name="battery_habits_temperature">Battery temperature</string>
+    <string name="battery_habits_temperature_value">%1$s&#176;C</string>
+    <string name="battery_habits_overnight">Charging overnight. Unplugging once it is full keeps the battery healthier.</string>
+
     <!-- Calendar Cleaner -->
     <string name="tool_calendar_cleaner">Calendar Cleaner</string>
-    <string name="tool_calendar_cleaner_desc">Remove old or unwanted events from your calendar</string>
+    <string name="tool_calendar_cleaner_desc">Clear past, repeating, and untitled events</string>
     <string name="n_items">%1$d Items</string>
     <string name="delete">Delete</string>
     <string name="deselect_all">Deselect All</string>
     <string name="delete_dialog_calendar_message">The selected events will be removed from your calendar and cannot be restored.</string>
-    <string name="calendar_cleaner_empty">No calendar events found on this device.</string>
+    <string name="calendar_cleaner_empty">No past, repeating, or untitled events to clean.</string>
     <string name="calendar_permission_required">Allow calendar access so we can find the events on this device.</string>
     <string name="calendar_event_untitled">Untitled event</string>
-    <string name="calendar_month_format">MMMM yyyy</string>
+    <string name="calendar_category_untitled">Untitled events</string>
+    <string name="calendar_category_untitled_desc">Saved with no name to say what they were for</string>
+    <string name="calendar_category_repeating">Repeating events</string>
+    <string name="calendar_category_repeating_desc">Series that keep coming back every week or month</string>
+    <string name="calendar_category_past">Past events</string>
+    <string name="calendar_category_past_desc">Already happened and still on your calendar</string>
     <string name="calendar_event_date_time_format">MMM d,yyyy . h:mm a</string>
     <string name="calendar_event_date_format">MMM d,yyyy</string>
     <string name="calendar_repeat_daily">Repeat daily</string>
@@ -475,23 +497,23 @@
     <string name="calendar_day_sat">Sat</string>
 
     <!-- App Usage -->
-    <string name="tool_app_usage">App Usage</string>
-    <string name="tool_app_usage_desc">See screen time, unlocks and which apps you used</string>
+    <string name="tool_app_usage">Screen Time</string>
+    <string name="tool_app_usage_desc">See which apps hold the screen, and for how long</string>
+    <string name="tool_notification_stats">Notification Stats</string>
+    <string name="tool_notification_stats_desc">See which apps interrupt you the most</string>
+    <string name="app_usage_row_secondary">%1$s &#183; %2$s</string>
     <string name="app_usage_today">Today</string>
     <string name="app_usage_yesterday">Yesterday</string>
     <string name="app_usage_date_format">EEE, dd MMM</string>
     <string name="app_usage_weekday_format">EEE</string>
-    <string name="app_usage_details_title">Apps Details</string>
-    <string name="app_usage_view_details">View app activity details</string>
-    <string name="app_usage_unlocks">Unlocks</string>
-    <string name="app_usage_notifications">Notifications</string>
+    <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
+    <string name="app_usage_week_day_format">d MMM</string>
+    <string name="app_usage_this_week">This week</string>
     <string name="app_usage_all_apps">All apps (%1$d)</string>
-    <string name="app_usage_others">Others</string>
     <string name="app_usage_app_details">App details</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Usage data is unavailable on this device</string>
     <string name="app_usage_empty">No app usage recorded for this day</string>
-    <string name="app_usage_empty_today">No app usage recorded yet today</string>
     <string name="app_usage_metric_screen_time">Screen time</string>
     <string name="app_usage_metric_notifications">Notification received</string>
     <string name="app_usage_metric_times_opened">Times opened</string>
@@ -509,147 +531,23 @@
     <string name="app_usage_chart_count">%1$d</string>
     <string name="app_usage_chart_hour_label">%1$d</string>
 
-    <!-- Data Usage -->
-    <string name="tool_data_usage">Data Usage</string>
-    <string name="tool_data_usage_desc">See how much Wi-Fi and mobile data each app used</string>
-    <string name="data_usage_wifi">Wifi Data</string>
-    <string name="data_usage_mobile">Mobile Data</string>
+    <!-- Data eaters -->
+    <string name="tool_data_usage">Data Eaters</string>
+    <string name="tool_data_usage_desc">Find apps using the most mobile data</string>
+    <string name="data_usage_wifi">Wi-Fi</string>
+    <string name="data_usage_mobile">Mobile</string>
     <string name="data_usage_this_month">This Month</string>
     <string name="data_usage_last_month">Last Month</string>
-    <string name="data_usage_used">Used</string>
-    <string name="data_usage_info">Data usage is measured by your phone. This may be different from your service provider\u2019s measurements.</string>
     <string name="data_usage_empty">No data usage recorded for this period</string>
     <string name="data_usage_error">Could not read data usage</string>
-    <string name="data_usage_app_details">App details</string>
-
-    <!-- Device Info -->
-    <string name="tool_device_info">Device Info</string>
-    <string name="tool_device_info_desc">See hardware, battery, display and network details</string>
-    <string name="device_info_tab_device">Device Info</string>
-    <string name="device_info_tab_processor">Processor info</string>
-    <string name="device_info_tab_battery">Battery info</string>
-    <string name="device_info_tab_camera">Camera info</string>
-    <string name="device_info_tab_display">Display info</string>
-    <string name="device_info_tab_network">Network info</string>
-
-    <string name="device_info_unavailable">This information is not available on this device.</string>
-    <string name="device_info_supported">Supported</string>
-    <string name="device_info_not_supported">Not Supported</string>
-    <string name="device_info_yes">Yes</string>
-    <string name="device_info_no">No</string>
-    <string name="device_info_unknown">Unknown</string>
-
-    <string name="device_info_android_os">Android Os</string>
-    <string name="device_info_model_name">Model Name</string>
-    <string name="device_info_hardware">Hardware</string>
-    <string name="device_info_android_id">Android Id</string>
-    <string name="device_info_manufacturer">Manufacturer</string>
-    <string name="device_info_board">Board</string>
-    <string name="device_info_device_type">Device Type</string>
-    <string name="device_info_esim">eSIM</string>
-    <string name="device_info_network_type">Network Type</string>
-    <string name="device_info_phone_type_none">None</string>
-    <string name="device_info_phone_type_gsm">GSM</string>
-    <string name="device_info_phone_type_cdma">CDMA</string>
-    <string name="device_info_phone_type_sip">SIP</string>
-
-    <string name="device_info_cpu_abi">CPU ABI</string>
-    <string name="device_info_cpu_type">CPU Type</string>
-    <string name="device_info_cpu_architecture">CPU Architecture</string>
-    <string name="device_info_cores">Cores</string>
-    <string name="device_info_cpu_governor">CPU Governor</string>
-    <string name="device_info_max_frequency">Max Frequency</string>
-    <string name="device_info_min_frequency">Min Frequency</string>
-    <string name="device_info_current_frequency">Current Frequency</string>
-    <string name="device_info_cpu_type_64">64-bit</string>
-    <string name="device_info_cpu_type_32">32-bit</string>
-    <string name="device_info_utilization">Utilization</string>
-    <string name="device_info_speed">Speed</string>
-    <string name="device_info_usage">Usage</string>
-    <string name="device_info_frequency_mhz">%1$s MHz</string>
-    <string name="device_info_unit_mhz">MHz</string>
-    <string name="device_info_unit_ghz">GHz</string>
-    <string name="device_info_percent">%1$d%%</string>
-    <string name="device_info_processor_unavailable">This device does not let apps read its processor details.</string>
-
-    <string name="device_info_battery_level">Level</string>
-    <string name="device_info_battery_voltage">Battery Voltage</string>
-    <string name="device_info_battery_status">Battery Status</string>
-    <string name="device_info_battery_temp">Battery Temp</string>
-    <string name="device_info_battery_technology">Technology</string>
-    <string name="device_info_battery_current">Current</string>
-    <string name="device_info_voltage_mv">%1$dmV</string>
-    <string name="device_info_temperature_celsius">%1$s °C</string>
-    <string name="device_info_current_ma">%1$dmA</string>
-    <string name="device_info_battery_status_charging">Charging</string>
-    <string name="device_info_battery_status_discharging">Discharging</string>
-    <string name="device_info_battery_status_full">Full</string>
-    <string name="device_info_battery_status_not_charging">Not Charging</string>
-    <string name="device_info_battery_health_good">Good</string>
-    <string name="device_info_battery_health_overheat">Overheat</string>
-    <string name="device_info_battery_health_dead">Dead</string>
-    <string name="device_info_battery_health_over_voltage">Over Voltage</string>
-    <string name="device_info_battery_health_cold">Cold</string>
-    <string name="device_info_battery_health_failure">Failure</string>
-
-    <string name="device_info_camera_resolution">Resolution</string>
-    <string name="device_info_camera_sensor_size">Sensor Size</string>
-    <string name="device_info_camera_aperture">Aperture</string>
-    <string name="device_info_camera_focal_length">Focal Length(s)</string>
-    <string name="device_info_camera_capabilities">Capabilities</string>
-    <string name="device_info_camera_sensor_orientation">Sensor Orientation</string>
-    <string name="device_info_camera_flash">Flash Available</string>
-    <string name="device_info_camera_max_zoom">Max Digital Zoom</string>
-    <string name="device_info_resolution_pixels">%1$d x %2$d</string>
-    <string name="device_info_sensor_size_mm">%1$s x %2$s mm</string>
-    <string name="device_info_aperture_value">f/%1$s</string>
-    <string name="device_info_focal_length_mm">%1$s mm</string>
-    <string name="device_info_degrees">%1$d\u00B0</string>
-    <string name="device_info_zoom_value">x%1$s</string>
-    <string name="device_info_camera_unavailable">This device reports no camera.</string>
-
-    <string name="device_info_screen_resolution">Screen Resolution</string>
-    <string name="device_info_density">Density</string>
-    <string name="device_info_density_dpi">Density DPI</string>
-    <string name="device_info_x_dpi">X DPI</string>
-    <string name="device_info_screen_size">Screen Size</string>
-    <string name="device_info_refresh_rate">Refresh Rate</string>
-    <string name="device_info_hdr">HDR</string>
-    <string name="device_info_brightness">Brightness Level</string>
-    <string name="device_info_screen_timeout">Screen Timeout</string>
-    <string name="device_info_resolution_with_unit">%1$dx%2$d Pixels</string>
-    <string name="device_info_density_with_bucket">%1$d dpi (%2$s)</string>
-    <string name="device_info_dpi_value">%1$d dpi</string>
-    <string name="device_info_inches">%1$s inches</string>
-    <string name="device_info_hz">%1$s Hz</string>
-    <string name="device_info_seconds">%1$d sec</string>
-
-    <string name="device_info_connection_status">Connection Status</string>
-    <string name="device_info_data_type">Data Type</string>
-    <string name="device_info_ip_address">IP Address</string>
-    <string name="device_info_mac_address">MAC Address</string>
-    <string name="device_info_ssid">SSID</string>
-    <string name="device_info_link_speed">Link Speed</string>
-    <string name="device_info_connected">Connected</string>
-    <string name="device_info_disconnected">Disconnected</string>
-    <string name="device_info_transport_wifi">WiFi</string>
-    <string name="device_info_transport_cellular">Mobile</string>
-    <string name="device_info_transport_ethernet">Ethernet</string>
-    <string name="device_info_transport_vpn">VPN</string>
-    <string name="device_info_transport_other">Other</string>
-    <string name="device_info_link_speed_mbps">%1$d Mbps</string>
-    <string name="device_info_wifi_standard_legacy">Wi-Fi (legacy)</string>
-    <string name="device_info_wifi_standard_4">Wi-Fi 4</string>
-    <string name="device_info_wifi_standard_5">Wi-Fi 5</string>
-    <string name="device_info_wifi_standard_6">Wi-Fi 6</string>
-    <string name="device_info_wifi_standard_7">Wi-Fi 7</string>
-    <string name="device_info_wifi_standard_wigig">WiGig</string>
-    <string name="device_info_receive">Receive</string>
-    <string name="device_info_send">Send</string>
-
-    <string name="device_info_chart_now">Now</string>
-    <string name="device_info_chart_seconds">%1$ds</string>
-
+    <string name="data_usage_app_details">Limit</string>
+    <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
+    <string name="data_usage_filter_sheet_title">Show data for</string>
+    <string name="data_usage_hero_insight">%1$d apps used %2$s%% of it</string>
+    <string name="data_usage_heavy">Heavy</string>
+    <string name="data_usage_percent_of_total">%1$s%% of total</string>
+    <string name="data_usage_daily_breakdown">Daily breakdown</string>
+    <string name="data_usage_limit_in_settings">Limit data in settings</string>
 
     <!-- Fix My Phone -->
     <string name="fix_my_phone">Fix My Phone</string>
@@ -762,12 +660,11 @@
     <string name="fix_action_app_cleaner">Review your apps</string>
     <string name="fix_action_process_manager">Stop background apps</string>
     <string name="fix_action_battery_manager">Adjust battery settings</string>
-    <string name="fix_action_battery_usage">See what used the battery</string>
+    <string name="fix_action_battery_usage">See what drained the battery</string>
     <string name="fix_action_app_usage">See your screen time</string>
     <string name="fix_action_app_activity">See notification activity</string>
     <string name="fix_action_data_usage">See data usage by app</string>
     <string name="fix_action_speed_test">Run a speed test</string>
-    <string name="fix_action_device_info">Check device details</string>
     <string name="fix_action_app_settings">Open this app in settings</string>
     <string name="fix_action_app_data_settings">Limit this app data</string>
     <string name="fix_action_play_store">Check for an app update</string>
@@ -781,12 +678,11 @@
     <string name="fix_feature_app_cleaner">App Manager</string>
     <string name="fix_feature_process_manager">Running apps</string>
     <string name="fix_feature_battery_manager">Battery settings</string>
-    <string name="fix_feature_battery_usage">Battery usage</string>
+    <string name="fix_feature_battery_usage">Battery drain</string>
     <string name="fix_feature_app_usage">Screen time</string>
     <string name="fix_feature_app_activity">App activity</string>
     <string name="fix_feature_data_usage">Data usage</string>
     <string name="fix_feature_speed_test">Speed test</string>
-    <string name="fix_feature_device_info">Device info</string>
     <string name="fix_feature_android_settings">Android settings</string>
     <string name="fix_feature_play_store">Google Play</string>
 
@@ -802,4 +698,5 @@
     <string name="fix_value_minutes">%1$d min</string>
     <string name="fix_value_seconds">%1$d sec</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="app_notification">App Notifications</string>
 </resources>

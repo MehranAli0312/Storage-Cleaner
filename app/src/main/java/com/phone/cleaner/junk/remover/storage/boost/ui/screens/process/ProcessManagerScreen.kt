@@ -50,9 +50,15 @@ import com.example.common.showToast
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
+/**
+ * [preselectPackage] is the app Battery Drain sent the user here to deal with. It is ticked
+ * once, after the running list lands, and only if it is actually running: an app the system
+ * is not running has nothing to stop, and inventing a row for it would say otherwise.
+ */
 @Composable
 fun ProcessManagerScreen(
     navController: NavHostController,
+    preselectPackage: String? = null,
     vm: ProcessManagerViewModel = koinViewModel(),
 ) {
     val uiState by vm.uiState.collectAsStateWithLifecycle()
@@ -86,6 +92,18 @@ fun ProcessManagerScreen(
     LaunchedEffect(runningApps, uiState.isLoading) {
         val valid = runningApps.map { it.packageName }.toHashSet()
         selectedPackages.retainAll(valid)
+    }
+
+    // Applied once so the tick survives the user clearing it, and skipped silently when the
+    // app is not in the running list — the screen still opens, just with nothing selected.
+    var preselectApplied by remember(preselectPackage) { mutableStateOf(preselectPackage == null) }
+    LaunchedEffect(runningApps, uiState.isLoading, preselectApplied) {
+        val target = preselectPackage
+        if (preselectApplied || target == null || uiState.isLoading) return@LaunchedEffect
+        if (runningApps.any { it.packageName == target }) {
+            selectedPackages.add(target)
+        }
+        preselectApplied = true
     }
 
     val skipStartIntro by vm.skipStartIntro.collectAsStateWithLifecycle()

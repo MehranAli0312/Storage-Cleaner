@@ -1,11 +1,13 @@
-﻿package com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools
+package com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -23,6 +25,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolSectionHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuSections
+
+private const val TOOL_GRID_COLUMNS = 2
 
 @Composable
 fun ToolsScreen(
@@ -50,17 +54,23 @@ fun ToolsScreen(
             menuItems = {},
         )
 
-        LazyColumn(
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(TOOL_GRID_COLUMNS),
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             toolMenuSections.forEach { section ->
-                item(key = "section_header_${section.titleRes}") {
-                    ToolSectionHeader(
-                        titleRes = section.titleRes,
-                        subtitleRes = section.subtitleRes,
-                    )
+                item(
+                    key = "section_header_${section.titleRes}",
+                    // The heading names the row of tiles under it, so it takes the whole row
+                    // rather than sitting in a column beside one of them.
+                    span = { GridItemSpan(maxLineSpan) },
+                ) {
+                    ToolSectionHeader(titleRes = section.titleRes)
                 }
+
                 items(
                     items = section.items,
                     key = { item -> item.route },
@@ -74,11 +84,9 @@ fun ToolsScreen(
                                 }
                             }
                         },
-                        modifier = Modifier.padding(bottom = 8.dp),
                     )
                 }
             }
         }
     }
 }
-

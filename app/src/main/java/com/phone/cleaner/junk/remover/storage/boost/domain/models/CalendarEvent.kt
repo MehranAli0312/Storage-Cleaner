@@ -16,12 +16,3 @@ data class CalendarEvent(
     val accountName: String,
     val recurrence: EventRecurrence? = null,
 )
-
-/** Events that start in the same month, which is the card the design draws them in. */
-data class CalendarEventGroup(
-    /** Start of the month in device local time, used both as identity and as the header date. */
-    val monthStartMs: Long,
-    val events: List<CalendarEvent>,
-) {
-    val eventIds: Set<Long> get() = events.mapTo(mutableSetOf()) { it.id }
-}

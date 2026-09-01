@@ -12,6 +12,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
@@ -22,14 +24,20 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DayUsageReport
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DayUsageTotals
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.UsageDateSelector
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.chart.UsageTrendChart
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDay
+import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageWeekFactory
 
 /**
- * One day of activity: the headline, the week it sits in, the day stepper, and the apps
- * ranked by the metric in force.
+ * One day of activity: the headline, the week it sits in, and the apps ranked by the metric
+ * in force.
  *
- * The chrome stays put and only the list scrolls, so stepping through days moves the
- * numbers rather than the layout.
+ * The chart is the day picker — tapping a point selects that day, and the headline and the
+ * list below follow it. The stepper underneath moves a whole week, so the two controls change
+ * one thing each instead of both nudging the same day from different places.
+ *
+ * The chrome stays put and only the list scrolls, so changing the day moves the numbers
+ * rather than the layout.
  */
 @Composable
 internal fun AppUsageActivityBody(
@@ -38,12 +46,17 @@ internal fun AppUsageActivityBody(
     report: DayUsageReport,
     week: List<DayUsageTotals>,
     canMoveForward: Boolean,
-    onPreviousDay: () -> Unit,
-    onNextDay: () -> Unit,
+    onDaySelected: (Int) -> Unit,
+    onPreviousWeek: () -> Unit,
+    onNextWeek: () -> Unit,
     onAppClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val apps = report.appsRankedBy(metric)
+    val now = System.currentTimeMillis()
+    val selectedIndex = remember(week, day) {
+        week.indexOfFirst { it.dayStartMs == day.startMs }.takeIf { it >= 0 }
+    }
 
     Column(modifier = modifier.fillMaxSize()) {
         Spacer(Modifier.height(30.dp))
@@ -67,22 +80,46 @@ internal fun AppUsageActivityBody(
             textAlign = TextAlign.Center,
         )
 
+        // Unlocks belong to the device rather than to any app, so they sit under the screen
+        // time headline as context for it instead of asking for a card of their own. There
+        // is nothing equivalent to say about a day's notifications.
+        if (metric == AppUsageMetric.SCREEN_TIME) {
+            Spacer(Modifier.height(4.dp))
+
+            Text(
+                text = stringResource(
+                    R.string.app_usage_unlocks_total,
+                    report.totals.unlockCount,
+                ),
+                modifier = Modifier.fillMaxWidth(),
+                style = MaterialTheme.typography.labelMedium.copy(
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 12.sp,
+                ),
+                textAlign = TextAlign.Center,
+            )
+        }
+
         Spacer(Modifier.height(16.dp))
 
-        AppUsageBarChart(
+        UsageTrendChart(
             values = week.map { it.headlineValue(metric) },
-            metric = metric,
             slotLabels = week.map { weekdayText(it.dayStartMs) },
+            formatAxis = metric.chartAxisFormatter(LocalContext.current),
             modifier = Modifier.padding(horizontal = 16.dp),
+            selectedIndex = selectedIndex,
+            onSlotSelected = onDaySelected,
+            // A day that has not happened holds nothing, so it is not a day to land on.
+            isSlotSelectable = { index -> week.getOrNull(index)?.dayStartMs?.let { it <= now } == true },
         )
 
         Spacer(Modifier.height(26.dp))
 
         UsageDateSelector(
-            label = usageDayText(day),
+            label = weekRangeText(UsageWeekFactory.weekContaining(day)),
             canMoveForward = canMoveForward,
-            onPrevious = onPreviousDay,
-            onNext = onNextDay,
+            onPrevious = onPreviousWeek,
+            onNext = onNextWeek,
         )
 
         Spacer(Modifier.height(16.dp))

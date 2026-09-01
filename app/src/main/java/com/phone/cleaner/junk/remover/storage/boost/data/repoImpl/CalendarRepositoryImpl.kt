@@ -1,9 +1,8 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.repoImpl
 
 import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarEventDeleter
-import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarEventGrouper
 import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarEventScanner
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEventGroup
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CalendarRepository
 
 class CalendarRepositoryImpl(
@@ -11,10 +10,9 @@ class CalendarRepositoryImpl(
     private val calendarEventDeleter: CalendarEventDeleter,
 ) : CalendarRepository {
 
-    override suspend fun scanEvents(): List<CalendarEventGroup> =
-        CalendarEventGrouper.group(calendarEventScanner.scanEvents())
+    override suspend fun scanEvents(): List<CalendarEvent> = calendarEventScanner.scanEvents()
 
-    override suspend fun deleteEvents(eventIds: List<Long>): List<CalendarEventGroup> {
+    override suspend fun deleteEvents(eventIds: List<Long>): List<CalendarEvent> {
         calendarEventDeleter.deleteEvents(eventIds)
         return scanEvents()
     }

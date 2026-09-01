@@ -101,9 +101,7 @@ val repositoryModule = module {
 
     single<DeviceInfoRepository> {
         DeviceInfoRepositoryImpl(
-            deviceSpecsDataSource = get(),
             processorDataSource = get(),
-            cameraSpecsDataSource = get(),
             displaySpecsDataSource = get(),
             networkSpecsDataSource = get(),
             batteryReceiverManager = get(),

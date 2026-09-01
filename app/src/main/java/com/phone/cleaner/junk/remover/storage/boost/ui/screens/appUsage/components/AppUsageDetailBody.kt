@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -30,6 +31,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageBreakd
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageSeries
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.UsageDateSelector
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.chart.UsageTrendChart
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.HOURS_PER_DAY
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDay
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageWeekFactory
@@ -44,6 +46,10 @@ private const val HOURS_PER_HALF_DAY = 12
 /**
  * One app's figure for the selected day, and the shape of it across the week or across
  * the hours of that day.
+ *
+ * On the daily breakdown the chart doubles as the day picker and the stepper moves a week,
+ * so neither control changes what the other already shows. The hourly breakdown needs no
+ * picker — its slots are hours of the day the stepper is moving.
  */
 @Composable
 internal fun AppUsageDetailBody(
@@ -52,10 +58,17 @@ internal fun AppUsageDetailBody(
     metric: AppUsageMetric,
     breakdown: AppUsageBreakdown,
     canMoveForward: Boolean,
-    onPreviousDay: () -> Unit,
-    onNextDay: () -> Unit,
+    onDaySelected: (Int) -> Unit,
+    onPreviousSpan: () -> Unit,
+    onNextSpan: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val isDaily = breakdown == AppUsageBreakdown.DAILY
+    val week = remember(day, isDaily) {
+        if (isDaily) UsageWeekFactory.weekContaining(day) else null
+    }
+    val now = System.currentTimeMillis()
+    val selectedIndex = week?.days?.indexOfFirst { it.startMs == day.startMs }?.takeIf { it >= 0 }
     Column(
         modifier = modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -87,20 +100,28 @@ internal fun AppUsageDetailBody(
 
         Spacer(Modifier.height(20.dp))
 
-        AppUsageBarChart(
+        UsageTrendChart(
             values = series.slots.map { it.valueOf(metric) },
-            metric = metric,
             slotLabels = slotLabels(day = day, breakdown = breakdown, slots = series.slots.size),
+            formatAxis = metric.chartAxisFormatter(LocalContext.current),
             modifier = Modifier.padding(horizontal = 16.dp),
+            selectedIndex = selectedIndex,
+            onSlotSelected = if (isDaily) onDaySelected else null,
+            // A day that has not happened holds nothing, so it is not a day to land on.
+            isSlotSelectable = { index ->
+                week?.days?.getOrNull(index)?.let { it.startMs <= now } == true
+            },
         )
 
         Spacer(Modifier.height(30.dp))
 
         UsageDateSelector(
-            label = usageDayText(day),
+            // The label names the span the arrows move, which is the week on the daily
+            // breakdown and the day itself on the hourly one.
+            label = if (week != null) weekRangeText(week) else usageDayText(day),
             canMoveForward = canMoveForward,
-            onPrevious = onPreviousDay,
-            onNext = onNextDay,
+            onPrevious = onPreviousSpan,
+            onNext = onNextSpan,
         )
     }
 }

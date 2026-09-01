@@ -1,12 +1,12 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.repo
 
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEventGroup
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
 
 interface CalendarRepository {
 
-    /** Events on the device, grouped into the month cards the screen renders. */
-    suspend fun scanEvents(): List<CalendarEventGroup>
+    /** Every event on the device the user can act on, newest first. */
+    suspend fun scanEvents(): List<CalendarEvent>
 
     /** Deletes events from the calendar then returns a fresh scan. */
-    suspend fun deleteEvents(eventIds: List<Long>): List<CalendarEventGroup>
+    suspend fun deleteEvents(eventIds: List<Long>): List<CalendarEvent>
 }

@@ -441,7 +441,6 @@ class DiagnoseFixMyPhoneUseCase(
             percent = utilization,
             actions = listOf(
                 FixMyPhoneAction(FixMyPhoneActionTarget.PROCESS_MANAGER),
-                FixMyPhoneAction(FixMyPhoneActionTarget.DEVICE_INFO),
             ),
         )
     }
@@ -656,10 +655,16 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
+    /**
+     * Nothing could be read at all, which in practice means Usage Access was never granted:
+     * every other read either has its own fallback or reports a value. Granting it is the one
+     * thing that turns this finding into a real diagnosis, and an action is also what keeps
+     * the finding in the plan — one with none is dropped before the plan is built.
+     */
     private fun nothingMeasuredFinding(): FixMyPhoneFinding = FixMyPhoneFinding(
         id = FixMyPhoneFindingId.NOTHING_MEASURED,
         confidence = FixMyPhoneConfidence.INFO,
-        actions = listOf(FixMyPhoneAction(FixMyPhoneActionTarget.DEVICE_INFO)),
+        actions = listOf(FixMyPhoneAction(FixMyPhoneActionTarget.GRANT_USAGE_ACCESS)),
     )
 
     // endregion

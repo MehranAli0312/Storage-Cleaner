@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Zustand überwachen und Akkuverbrauch optimieren</string>
     <string name="tool_internet_speed">Internet-Geschwindigkeitstest</string>
     <string name="tool_internet_speed_desc">Testen Sie Ihre Download- und Upload-Geschwindigkeit</string>
-    <string name="tools_section_media">Medien &amp; Speicher</string>
-    <string name="tools_section_media_desc">KI-Bereinigung, WhatsApp, Dateien &amp; Apps</string>
-    <string name="tools_section_general">Intelligente Tools</string>
-    <string name="tools_section_general_desc">Duplikate, Akku &amp; Netzwerk-Tools</string>
+    <string name="tools_section_media_files">Medien &amp; Dateien</string>
+    <string name="tools_section_apps">Apps</string>
+    <string name="tools_section_battery">Akku</string>
+    <string name="tools_section_activity">Aktivität</string>
+    <string name="tools_section_network">Netzwerk</string>
+    <string name="tools_section_calendar">Kalender</string>
     <string name="photo_compressor">Foto-Komprimierung</string>
     <string name="screen_time_out">Bildschirm-Timeout</string>
     <string name="screen_time_out_desc">Der Bildschirm schaltet sich nach 15 Sekunden automatisch aus</string>

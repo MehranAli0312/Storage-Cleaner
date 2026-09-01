@@ -31,8 +31,9 @@ private const val ROW_COUNT = 6
 /**
  * Placeholder for the report while the platform is being queried.
  *
- * The blocks sit at the same offsets as [DataUsageChart] and [DataUsageAppRow] draw at, so
- * the real report replaces them in place instead of shifting the screen on arrival.
+ * The blocks sit at the same offsets as the hero, [DataUsageAppRow] and the collapsed
+ * breakdown header draw at, so the real report replaces them in place instead of shifting
+ * the screen on arrival.
  */
 @Composable
 internal fun DataUsageShimmer(modifier: Modifier = Modifier) {
@@ -46,85 +47,47 @@ internal fun DataUsageShimmer(modifier: Modifier = Modifier) {
     ) {
         item {
             Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp),
             ) {
-                Spacer(Modifier.height(30.dp))
+                Spacer(Modifier.height(12.dp))
 
-                // "Used" label and the total beneath it.
-                PlaceholderBlock(width = 46.dp, height = 13.dp)
-                Spacer(Modifier.height(6.dp))
-                PlaceholderBlock(width = 104.dp, height = 20.dp)
+                // The period total and the line of insight under it.
+                PlaceholderBlock(width = 130.dp, height = 26.dp)
+                Spacer(Modifier.height(8.dp))
+                PlaceholderBlock(width = 180.dp, height = 12.dp)
 
-                Spacer(Modifier.height(26.dp))
-
-                ChartPlaceholder(modifier = Modifier.padding(horizontal = 16.dp))
-
-                Spacer(Modifier.height(22.dp))
-
-                // Two lines of the note under the chart.
-                PlaceholderBlock(width = 220.dp, height = 11.dp)
-                Spacer(Modifier.height(6.dp))
-                PlaceholderBlock(width = 160.dp, height = 11.dp)
-
-                Spacer(Modifier.height(22.dp))
+                Spacer(Modifier.height(20.dp))
             }
         }
 
         items(ROW_COUNT) {
             AppRowPlaceholder(modifier = Modifier.padding(horizontal = 10.dp))
         }
-    }
-}
 
-/** The axis labels, plot area and day markers of [DataUsageChart], without the bars. */
-@Composable
-private fun ChartPlaceholder(modifier: Modifier = Modifier) {
-    Column(modifier = modifier.fillMaxWidth()) {
-        Row(modifier = Modifier.fillMaxWidth()) {
-            Column(
-                modifier = Modifier
-                    .width(ChartAxisLabelWidth)
-                    .height(ChartPlotHeight),
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.SpaceBetween,
-            ) {
-                repeat(3) { PlaceholderBlock(width = 26.dp, height = 10.dp) }
-            }
-
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .height(ChartPlotHeight)
-                    .padding(start = 6.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
-            ) {
-                repeat(3) {
-                    PlaceholderBlock(modifier = Modifier.fillMaxWidth(), height = 2.dp)
-                }
-            }
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = ChartAxisLabelWidth + 6.dp, top = 8.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            repeat(3) { PlaceholderBlock(width = 12.dp, height = 10.dp) }
+        item {
+            Spacer(Modifier.height(14.dp))
+            // The collapsed "Daily breakdown" header, which is all the real screen shows
+            // until the reader opens it.
+            PlaceholderBlock(
+                modifier = Modifier.padding(horizontal = 16.dp),
+                width = 120.dp,
+                height = 14.dp,
+            )
         }
     }
 }
 
-/** Icon, name, usage figure and share bar at the offsets [DataUsageAppRow] uses. */
+/** Icon, name, share line and the Limit action at the offsets [DataUsageAppRow] uses. */
 @Composable
 private fun AppRowPlaceholder(modifier: Modifier = Modifier) {
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 6.dp, vertical = 9.dp),
+            .padding(horizontal = 6.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Box(
             modifier = Modifier
@@ -135,21 +98,13 @@ private fun AppRowPlaceholder(modifier: Modifier = Modifier) {
 
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.Top,
-            ) {
-                PlaceholderBlock(width = 96.dp, height = 12.dp)
-                PlaceholderBlock(width = 44.dp, height = 10.dp)
-            }
-
-            PlaceholderBlock(modifier = Modifier.fillMaxWidth(), height = 4.dp)
+            PlaceholderBlock(width = 96.dp, height = 12.dp)
+            PlaceholderBlock(width = 130.dp, height = 10.dp)
         }
 
-        Spacer(Modifier.size(24.dp))
+        PlaceholderBlock(width = 34.dp, height = 12.dp)
     }
 }
 

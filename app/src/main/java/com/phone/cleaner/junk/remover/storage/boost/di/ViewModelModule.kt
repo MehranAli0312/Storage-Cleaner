@@ -5,12 +5,10 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AiCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppActivityViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageDetailViewModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryUsageViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CalendarCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DataUsageViewModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DeviceInfoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateAudioViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateFileViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllVideosViewModel
@@ -130,10 +128,13 @@ val viewModelModule = module {
         )
     }
     viewModel { AppsViewModel(getAppsUseCase = get()) }
-    viewModel { AppUsageViewModel(getAppUsageUseCase = get()) }
     viewModel { DataUsageViewModel(getDataUsageUseCase = get()) }
-    viewModel { DeviceInfoViewModel(getDeviceInfoUseCase = get()) }
-    viewModel { AppActivityViewModel(getAppUsageUseCase = get()) }
+    viewModel { parameters ->
+        AppActivityViewModel(
+            getAppUsageUseCase = get(),
+            metric = parameters.get(),
+        )
+    }
     viewModel { parameters ->
         AppUsageDetailViewModel(
             getAppUsageUseCase = get(),

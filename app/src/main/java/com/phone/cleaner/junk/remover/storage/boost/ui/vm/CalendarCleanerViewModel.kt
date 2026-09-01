@@ -2,7 +2,9 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEventGroup
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.toCalendarJunk
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteCalendarEventsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetCalendarEventsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.CalendarCleanerUiState
@@ -17,12 +19,14 @@ import kotlinx.coroutines.launch
 class CalendarCleanerViewModel(
     private val getCalendarEventsUseCase: GetCalendarEventsUseCase,
     private val deleteCalendarEventsUseCase: DeleteCalendarEventsUseCase,
+    private val nowProvider: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CalendarCleanerUiState())
     val uiState: StateFlow<CalendarCleanerUiState> = _uiState.asStateFlow()
 
     private var scanJob: Job? = null
+    private var hasScanned = false
 
     fun loadEvents() {
         scanJob?.cancel()
@@ -30,22 +34,31 @@ class CalendarCleanerViewModel(
         scanJob = viewModelScope.launch {
             getCalendarEventsUseCase()
                 .catch { _uiState.update { state -> state.copy(isLoading = false) } }
-                .collect { groups -> applyScan(groups) }
+                .collect { events -> applyScan(events) }
         }
     }
 
-    fun toggleGroupSelectAll(monthStartMs: Long) {
+    /**
+     * The category list shares this view model with the hub that scanned, so it asks for the
+     * scan it needs rather than starting a second one over the same calendar.
+     */
+    fun loadEventsIfNeeded() {
+        if (hasScanned || scanJob?.isActive == true) return
+        loadEvents()
+    }
+
+    /**
+     * Opens one category's list. Selection is dropped on the way in: a tick means "delete this
+     * event from the category I am looking at", and carrying it across would delete from a
+     * list the user never saw.
+     */
+    fun openCategory(category: CalendarJunkCategory) {
         _uiState.update { state ->
-            val group = state.groups.firstOrNull { it.monthStartMs == monthStartMs }
-                ?: return@update state
-            val ids = group.eventIds
-            state.copy(
-                selectedIds = if (state.isGroupSelected(group)) {
-                    state.selectedIds - ids
-                } else {
-                    state.selectedIds + ids
-                },
-            )
+            if (state.openCategory == category) {
+                state
+            } else {
+                state.copy(openCategory = category, selectedIds = emptySet())
+            }
         }
     }
 
@@ -61,6 +74,24 @@ class CalendarCleanerViewModel(
         }
     }
 
+    /** Select All covers the open category only, which is the whole list on screen. */
+    fun toggleSelectAllInOpenCategory() {
+        _uiState.update { state ->
+            val ids = state.openCategoryEvents.mapTo(mutableSetOf()) { it.id }
+            if (ids.isEmpty()) {
+                state
+            } else {
+                state.copy(
+                    selectedIds = if (state.isOpenCategoryFullySelected) {
+                        state.selectedIds - ids
+                    } else {
+                        state.selectedIds + ids
+                    },
+                )
+            }
+        }
+    }
+
     /**
      * Deletes the selected events from the device calendar.
      *
@@ -72,30 +103,32 @@ class CalendarCleanerViewModel(
     suspend fun deleteSelected(): Int {
         val ids = _uiState.value.selectedIds.toList()
         if (ids.isEmpty()) return 0
-        val groups = deleteCalendarEventsUseCase(ids)
-        applyScan(groups, clearSelection = true)
-        val remainingIds = groups.allEventIds()
+        val events = deleteCalendarEventsUseCase(ids)
+        applyScan(events, clearSelection = true)
+        val remainingIds = events.mapTo(mutableSetOf()) { it.id }
         return ids.count { it !in remainingIds }
     }
 
     private fun applyScan(
-        groups: List<CalendarEventGroup>,
+        events: List<CalendarEvent>,
         clearSelection: Boolean = false,
     ) {
+        // "Past" is decided against the moment of the scan, so a rescan re-reads the clock
+        // rather than reusing whatever now was when the screen opened.
+        val junk = events.toCalendarJunk(nowProvider())
+        hasScanned = true
+
         _uiState.update { state ->
             state.copy(
                 isLoading = false,
-                groups = groups,
+                junk = junk,
                 // A rescan can drop rows, so stale ticks must not survive it.
                 selectedIds = if (clearSelection) {
                     emptySet()
                 } else {
-                    state.selectedIds.intersect(groups.allEventIds())
+                    state.selectedIds.intersect(junk.allEventIds)
                 },
             )
         }
     }
 }
-
-private fun List<CalendarEventGroup>.allEventIds(): Set<Long> =
-    flatMapTo(mutableSetOf()) { it.eventIds }

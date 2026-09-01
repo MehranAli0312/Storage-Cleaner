@@ -27,9 +27,3 @@ data class NetworkSpecs(
     val ssid: String?,
     val linkSpeedMbps: Int?,
 )
-
-/** One second of traffic across every interface, from the platform's own counters. */
-data class NetworkThroughput(
-    val receivedBytesPerSecond: Long,
-    val sentBytesPerSecond: Long,
-)

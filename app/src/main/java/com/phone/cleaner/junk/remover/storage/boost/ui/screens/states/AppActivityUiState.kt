@@ -15,8 +15,8 @@ sealed interface AppActivityContent {
     data object UsageAccessRequired : AppActivityContent
 
     /**
-     * Only the notification metric is blocked. The other two stay available, so this
-     * replaces the list rather than the whole screen.
+     * The notification tally is not being kept. Only Notification stats reads it, so this
+     * is the first thing that tool asks for and never appears on Screen time.
      */
     data object NotificationAccessRequired : AppActivityContent
 
@@ -30,7 +30,8 @@ sealed interface AppActivityContent {
 
 data class AppActivityUiState(
     val day: UsageDay,
-    val metric: AppUsageMetric = AppUsageMetric.SCREEN_TIME,
+    /** Fixed by the tool that opened the screen; nothing on it can change the metric. */
+    val metric: AppUsageMetric,
     val canMoveForward: Boolean = false,
     val content: AppActivityContent = AppActivityContent.Loading,
 ) {

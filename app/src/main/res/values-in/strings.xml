@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Periksa status dan optimalkan penggunaan baterai</string>
     <string name="tool_internet_speed">Tes Kecepatan Internet</string>
     <string name="tool_internet_speed_desc">Ukur kecepatan unduh dan unggah Anda</string>
-    <string name="tools_section_media">Media &amp; Penyimpanan</string>
-    <string name="tools_section_media_desc">Pembersih AI, WhatsApp, file, dan aplikasi</string>
-    <string name="tools_section_general">Alat Cerdas</string>
-    <string name="tools_section_general_desc">Alat duplikat, baterai, dan jaringan</string>
+    <string name="tools_section_media_files">Media &amp; file</string>
+    <string name="tools_section_apps">Aplikasi</string>
+    <string name="tools_section_battery">Baterai</string>
+    <string name="tools_section_activity">Aktivitas</string>
+    <string name="tools_section_network">Jaringan</string>
+    <string name="tools_section_calendar">Kalender</string>
     <string name="photo_compressor">Kompresor Foto</string>
     <string name="screen_time_out">Waktu Layar Mati</string>
     <string name="screen_time_out_desc">Layar akan mati otomatis setelah 15 detik</string>

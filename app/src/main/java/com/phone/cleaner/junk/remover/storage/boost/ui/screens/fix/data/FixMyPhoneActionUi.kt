@@ -7,6 +7,7 @@ import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneAction
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneActionTarget
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
@@ -31,7 +32,6 @@ val FixMyPhoneActionTarget.labelRes: Int
         FixMyPhoneActionTarget.APP_ACTIVITY -> R.string.fix_action_app_activity
         FixMyPhoneActionTarget.DATA_USAGE -> R.string.fix_action_data_usage
         FixMyPhoneActionTarget.INTERNET_SPEED_TEST -> R.string.fix_action_speed_test
-        FixMyPhoneActionTarget.DEVICE_INFO -> R.string.fix_action_device_info
         FixMyPhoneActionTarget.APP_DETAILS_SETTINGS -> R.string.fix_action_app_settings
         FixMyPhoneActionTarget.APP_DATA_USAGE_SETTINGS -> R.string.fix_action_app_data_settings
         FixMyPhoneActionTarget.PLAY_STORE -> R.string.fix_action_play_store
@@ -61,7 +61,6 @@ val FixMyPhoneActionTarget.featureNameRes: Int
         FixMyPhoneActionTarget.APP_ACTIVITY -> R.string.fix_feature_app_activity
         FixMyPhoneActionTarget.DATA_USAGE -> R.string.fix_feature_data_usage
         FixMyPhoneActionTarget.INTERNET_SPEED_TEST -> R.string.fix_feature_speed_test
-        FixMyPhoneActionTarget.DEVICE_INFO -> R.string.fix_feature_device_info
         FixMyPhoneActionTarget.APP_DETAILS_SETTINGS,
         FixMyPhoneActionTarget.APP_DATA_USAGE_SETTINGS,
         FixMyPhoneActionTarget.WIFI_SETTINGS,
@@ -79,14 +78,17 @@ val FixMyPhoneActionTarget.navRoute: String?
         FixMyPhoneActionTarget.FILE_CLEANER -> NavRoute.FileCleanerScreenRoute.route
         FixMyPhoneActionTarget.COMPRESS_MEDIA -> NavRoute.CompressGraphRoute.route
         FixMyPhoneActionTarget.APP_CLEANER -> NavRoute.AppCleanerScreenRoute.route
-        FixMyPhoneActionTarget.PROCESS_MANAGER -> NavRoute.ProcessManagerScreenRoute.route
+        FixMyPhoneActionTarget.PROCESS_MANAGER -> NavRoute.ProcessManagerScreenRoute.createRoute()
         FixMyPhoneActionTarget.BATTERY_MANAGER -> NavRoute.BatteryManagerScreenRoute.route
         FixMyPhoneActionTarget.BATTERY_USAGE -> NavRoute.BatteryUsageScreenRoute.route
-        FixMyPhoneActionTarget.APP_USAGE -> NavRoute.AppUsageScreenRoute.route
-        FixMyPhoneActionTarget.APP_ACTIVITY -> NavRoute.AppActivityDetailsScreenRoute.route
+        FixMyPhoneActionTarget.APP_USAGE ->
+            NavRoute.AppActivityDetailsScreenRoute.createRoute(AppUsageMetric.SCREEN_TIME)
+
+        FixMyPhoneActionTarget.APP_ACTIVITY ->
+            NavRoute.AppActivityDetailsScreenRoute.createRoute(AppUsageMetric.NOTIFICATIONS)
+
         FixMyPhoneActionTarget.DATA_USAGE -> NavRoute.DataUsageScreenRoute.route
         FixMyPhoneActionTarget.INTERNET_SPEED_TEST -> NavRoute.InternetSpeedTestScreenRoute.route
-        FixMyPhoneActionTarget.DEVICE_INFO -> NavRoute.DeviceInfoScreenRoute.route
         else -> null
     }
 

@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">स्वास्थ्य पर नज़र रखें और बैटरी उपयोग बेहतर बनाएं</string>
     <string name="tool_internet_speed">इंटरनेट स्पीड टेस्ट</string>
     <string name="tool_internet_speed_desc">अपनी डाउनलोड और अपलोड स्पीड जांचें</string>
-    <string name="tools_section_media">मीडिया और स्टोरेज</string>
-    <string name="tools_section_media_desc">AI क्लीन, WhatsApp, फ़ाइलें और ऐप्स</string>
-    <string name="tools_section_general">स्मार्ट यूटिलिटीज़</string>
-    <string name="tools_section_general_desc">डुप्लिकेट, बैटरी और नेटवर्क टूल</string>
+    <string name="tools_section_media_files">मीडिया और फ़ाइलें</string>
+    <string name="tools_section_apps">ऐप्स</string>
+    <string name="tools_section_battery">बैटरी</string>
+    <string name="tools_section_activity">गतिविधि</string>
+    <string name="tools_section_network">नेटवर्क</string>
+    <string name="tools_section_calendar">कैलेंडर</string>
     <string name="photo_compressor">फ़ोटो कंप्रेसर</string>
     <string name="screen_time_out">स्क्रीन टाइमआउट</string>
     <string name="screen_time_out_desc">स्क्रीन 15 सेकंड बाद अपने आप बंद हो जाती है</string>

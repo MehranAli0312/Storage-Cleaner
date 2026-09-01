@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Overvåg tilstand, og optimer batteriforbruget</string>
     <string name="tool_internet_speed">Internethastighedstest</string>
     <string name="tool_internet_speed_desc">Test din download- og uploadhastighed</string>
-    <string name="tools_section_media">Medier &amp; lager</string>
-    <string name="tools_section_media_desc">AI-oprydning, WhatsApp, filer &amp; apps</string>
-    <string name="tools_section_general">Smarte værktøjer</string>
-    <string name="tools_section_general_desc">Dubletter, batteri &amp; netværksværktøjer</string>
+    <string name="tools_section_media_files">Medier &amp; filer</string>
+    <string name="tools_section_apps">Apps</string>
+    <string name="tools_section_battery">Batteri</string>
+    <string name="tools_section_activity">Aktivitet</string>
+    <string name="tools_section_network">Netværk</string>
+    <string name="tools_section_calendar">Kalender</string>
     <string name="photo_compressor">Billedkomprimering</string>
     <string name="screen_time_out">Skærmtimeout</string>
     <string name="screen_time_out_desc">Skærmen slukker automatisk efter 15 sekunder</string>

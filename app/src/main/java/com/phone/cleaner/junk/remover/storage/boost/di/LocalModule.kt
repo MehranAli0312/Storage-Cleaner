@@ -10,8 +10,6 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.BatteryUsageStatu
 import com.phone.cleaner.junk.remover.storage.boost.data.local.appUsage.AppUsageDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.dataUsage.NetworkUsageDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarEventDeleter
-import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.CameraSpecsDataSource
-import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.DeviceSpecsDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.DisplaySpecsDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.NetworkSpecsDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.ProcessorDataSource
@@ -73,11 +71,9 @@ val localModule = module {
 
     single { NetworkConnectivityChecker(androidContext()) }
 
-    // Device Info reads one subject per data source; the network one reuses the same
-    // connectivity checker the speed test screens read from.
-    single { DeviceSpecsDataSource(androidContext(), get()) }
+    // Hardware reads for Fix My Phone, one subject per data source; the network one reuses
+    // the same connectivity checker the speed test screens read from.
     single { ProcessorDataSource() }
-    single { CameraSpecsDataSource(androidContext()) }
     single { DisplaySpecsDataSource(androidContext()) }
     single { NetworkSpecsDataSource(androidContext(), get()) }
 

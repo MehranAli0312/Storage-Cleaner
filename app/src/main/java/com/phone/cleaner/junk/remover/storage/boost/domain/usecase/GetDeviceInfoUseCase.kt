@@ -1,36 +1,26 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.usecase
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.BatterySpecs
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.CameraSpecs
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.DeviceSpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DisplaySpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkSpecs
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkThroughput
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProcessorLoad
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProcessorSpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.StorageSpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.DeviceInfoRepository
 import kotlinx.coroutines.flow.Flow
 
 /**
- * The Device Info screen's single entry point to the hardware.
+ * What the app can read about the hardware it is running on.
  *
- * Each tab reads only what it shows, so opening the screen does not enumerate cameras or
- * start sampling the CPU until the tab that needs it is actually on screen.
+ * Only Fix My Phone's diagnosis reads any of this now, and it reads each figure once, so
+ * everything here is a single measurement rather than a screen's worth of live readings.
  */
 class GetDeviceInfoUseCase(
     private val repository: DeviceInfoRepository,
 ) {
 
-    suspend fun deviceSpecs(): DeviceSpecs = repository.getDeviceSpecs()
-
-    suspend fun processorSpecs(): ProcessorSpecs = repository.getProcessorSpecs()
-
     fun processorLoad(): Flow<ProcessorLoad> = repository.observeProcessorLoad()
 
     fun batterySpecs(): Flow<BatterySpecs> = repository.observeBatterySpecs()
-
-    suspend fun cameraSpecs(): List<CameraSpecs> = repository.getCameraSpecs()
 
     suspend fun displaySpecs(): DisplaySpecs = repository.getDisplaySpecs()
 
@@ -43,6 +33,4 @@ class GetDeviceInfoUseCase(
     suspend fun storageSpecs(): StorageSpecs = repository.getStorageSpecs()
 
     suspend fun networkSpecs(): NetworkSpecs = repository.getNetworkSpecs()
-
-    fun networkThroughput(): Flow<NetworkThroughput> = repository.observeNetworkThroughput()
 }

@@ -32,7 +32,6 @@ import androidx.core.graphics.drawable.toBitmap
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 
 private val AppCardShape = RoundedCornerShape(12.dp)
@@ -131,12 +130,12 @@ private fun ProcessManagerAppRow(
             )
         }
 
-        Icon(
+        /*Icon(
             painter = painterResource(R.drawable.ic_more_vert),
             contentDescription = stringResource(R.string.more_options),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.bounceClick(onClick = onMenuClick),
-        )
+        )*/
 
         AppCheckbox(
             checked = isSelected,

@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Kontrollera status och optimera batteriförbrukningen</string>
     <string name="tool_internet_speed">Internethastighetstest</string>
     <string name="tool_internet_speed_desc">Mät din ned- och uppladdningshastighet</string>
-    <string name="tools_section_media">Media &amp; lagring</string>
-    <string name="tools_section_media_desc">AI-rensare, WhatsApp, filer och appar</string>
-    <string name="tools_section_general">Smarta verktyg</string>
-    <string name="tools_section_general_desc">Verktyg för dubbletter, batteri och nätverk</string>
+    <string name="tools_section_media_files">Media &amp; filer</string>
+    <string name="tools_section_apps">Appar</string>
+    <string name="tools_section_battery">Batteri</string>
+    <string name="tools_section_activity">Aktivitet</string>
+    <string name="tools_section_network">Nätverk</string>
+    <string name="tools_section_calendar">Kalender</string>
     <string name="photo_compressor">Fotokomprimering</string>
     <string name="screen_time_out">Skärmsläckningstid</string>
     <string name="screen_time_out_desc">Skärmen stängs av automatiskt efter 15 sekunder</string>

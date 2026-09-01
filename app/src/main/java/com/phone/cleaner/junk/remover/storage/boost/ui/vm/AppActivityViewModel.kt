@@ -8,7 +8,9 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppUsageUs
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppActivityContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppActivityUiState
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDay
+import com.phone.cleaner.junk.remover.storage.boost.util.usage.DAYS_PER_WEEK
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDayFactory
+import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageWeekFactory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.ensureActive
@@ -19,63 +21,94 @@ import kotlinx.coroutines.launch
 import kotlin.coroutines.coroutineContext
 
 /**
- * The day-by-day breakdown behind the overview: one day at a time, ranked by whichever
- * metric the filter is on.
+ * One day of app activity at a time, ranked by [metric].
+ *
+ * The metric is fixed for the life of the view model: it comes from which tool opened the
+ * screen, so there is nothing to switch and nothing measured for a tool that is not open.
  */
 class AppActivityViewModel(
     private val getAppUsageUseCase: GetAppUsageUseCase,
+    private val metric: AppUsageMetric,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(initialState())
     val uiState = _uiState.asStateFlow()
 
-    /** Only the day and metric currently being loaded may publish a result. */
+    /** Only the day currently being loaded may publish a result. */
     private var loadJob: Job? = null
 
     init {
-        load(_uiState.value.day, _uiState.value.metric)
+        load(_uiState.value.day)
     }
 
-    fun selectMetric(metric: AppUsageMetric) {
-        if (metric == _uiState.value.metric) return
-        load(_uiState.value.day, metric)
+    /**
+     * Picks a day out of the week already on screen.
+     *
+     * The chart is the day picker, so this is where a tap on it lands. A day that has not
+     * happened is ignored rather than loaded: it holds nothing, and stepping onto it would
+     * empty the screen for no reason the user could see.
+     */
+    fun selectDayInWeek(index: Int) {
+        val state = _uiState.value
+        val day = UsageWeekFactory.weekContaining(state.day).days.getOrNull(index) ?: return
+        if (day.startMs == state.day.startMs) return
+        if (day.startMs > System.currentTimeMillis()) return
+
+        load(day)
     }
 
-    fun previousDay() {
-        load(UsageDayFactory.shifted(_uiState.value.day, dayOffset = -1), _uiState.value.metric)
+    /**
+     * Moves a whole week at a time, which is the span the chart draws.
+     *
+     * Stepping by a day would have moved the selection inside a chart that mostly stayed
+     * put; the two controls now change one thing each — the chart picks the day, this picks
+     * the week it comes from.
+     */
+    fun previousWeek() {
+        load(UsageDayFactory.shifted(_uiState.value.day, dayOffset = -DAYS_PER_WEEK))
     }
 
-    fun nextDay() {
+    fun nextWeek() {
         if (!_uiState.value.canMoveForward) return
-        load(UsageDayFactory.shifted(_uiState.value.day, dayOffset = 1), _uiState.value.metric)
+
+        val next = UsageDayFactory.shifted(_uiState.value.day, dayOffset = DAYS_PER_WEEK)
+        // A week forward can overshoot today; land on today rather than on an empty future.
+        val now = System.currentTimeMillis()
+        load(if (next.startMs > now) UsageDayFactory.dayContaining(now) else next)
     }
 
     fun refresh() {
-        load(_uiState.value.day, _uiState.value.metric)
+        load(_uiState.value.day)
     }
 
-    private fun load(day: UsageDay, metric: AppUsageMetric) {
-        // A day or metric change abandons the read in flight: a week of usage events is
-        // slow enough that a stale one could otherwise land after the new selection.
+    private fun load(day: UsageDay) {
+        // A day change abandons the read in flight: a week of usage events is slow enough
+        // that a stale one could otherwise land after the new selection.
         loadJob?.cancel()
 
         loadJob = viewModelScope.launch {
+            val now = System.currentTimeMillis()
+
             _uiState.value = AppActivityUiState(
                 day = day,
                 metric = metric,
-                canMoveForward = UsageDayFactory.canMoveForward(day, System.currentTimeMillis()),
+                // Week-level, because the stepper this drives moves a week: there is a later
+                // week only once the one on screen has ended.
+                canMoveForward = UsageWeekFactory.weekContaining(day).endMs <= now,
                 content = AppActivityContent.Loading,
             )
 
-            if (!getAppUsageUseCase.isUsageAccessGranted()) {
-                setContent(AppActivityContent.UsageAccessRequired)
-                return@launch
-            }
-
+            // Notification stats leads with its own permission: it is the one the user came
+            // here to grant, and naming Usage Access first would ask for the wrong thing.
             if (metric == AppUsageMetric.NOTIFICATIONS &&
                 !getAppUsageUseCase.isNotificationAccessGranted()
             ) {
                 setContent(AppActivityContent.NotificationAccessRequired)
+                return@launch
+            }
+
+            if (!getAppUsageUseCase.isUsageAccessGranted()) {
+                setContent(AppActivityContent.UsageAccessRequired)
                 return@launch
             }
 
@@ -111,6 +144,6 @@ class AppActivityViewModel(
 
     private fun initialState(): AppActivityUiState {
         val today = UsageDayFactory.dayContaining(System.currentTimeMillis())
-        return AppActivityUiState(day = today, canMoveForward = false)
+        return AppActivityUiState(day = today, metric = metric, canMoveForward = false)
     }
 }

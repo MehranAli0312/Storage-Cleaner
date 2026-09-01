@@ -20,7 +20,4 @@ data class DataUsageReport(
     val apps: List<AppDataUsage>,
 ) {
     val isEmpty: Boolean get() = totalBytes <= 0L && apps.isEmpty()
-
-    /** Largest single app total, the denominator each row's bar is drawn against. */
-    val peakAppBytes: Long get() = apps.maxOfOrNull { it.bytes } ?: 0L
 }

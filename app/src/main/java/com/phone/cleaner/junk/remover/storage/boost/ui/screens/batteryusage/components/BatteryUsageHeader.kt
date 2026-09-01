@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -18,8 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -29,20 +26,18 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.BatteryUsa
 private const val LOW_BATTERY_LEVEL = 20
 
 /**
- * Live battery level with its progress bar, plus the selected day's screen-on total.
- * The estimate label only appears when the platform actually reports one.
+ * The live battery reading, kept to one compact strip: level, its bar and the platform's own
+ * estimate. Deliberately not a hero — the apps below are what the screen is about, and the
+ * strip is only here so the reader knows what the drain is being spent from.
  */
 @Composable
 internal fun BatteryUsageHeader(
     battery: BatteryUsageStatus,
-    screenOnTimeMs: Long,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
@@ -57,37 +52,9 @@ internal fun BatteryUsageHeader(
             BatteryEstimateLabel(battery = battery)
         }
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(10.dp))
 
-        BatteryLevelBar(
-            level = battery.level,
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
-
-        Spacer(Modifier.height(28.dp))
-
-        Text(
-            text = stringResource(R.string.battery_usage_screen_on_time),
-            modifier = Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.labelLarge.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontWeight = FontWeight.Normal,
-                fontSize = 13.sp,
-            ),
-            textAlign = TextAlign.Center,
-        )
-
-        Spacer(Modifier.height(5.dp))
-
-        Text(
-            text = usageDurationText(screenOnTimeMs),
-            modifier = Modifier.fillMaxWidth(),
-            style = MaterialTheme.typography.titleSmall.copy(
-                fontSize = 20.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-            textAlign = TextAlign.Center,
-        )
+        BatteryLevelBar(level = battery.level)
     }
 }
 
@@ -136,7 +103,7 @@ private fun BatteryLevelBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(10.dp)
+            .height(8.dp)
             .clip(RoundedCornerShape(43.dp))
             .background(MaterialTheme.colorScheme.surfaceVariant),
     ) {

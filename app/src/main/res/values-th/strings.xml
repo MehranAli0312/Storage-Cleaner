@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">ตรวจสอบสถานะและปรับการใช้แบตเตอรี่ให้เหมาะสม</string>
     <string name="tool_internet_speed">ทดสอบความเร็วอินเทอร์เน็ต</string>
     <string name="tool_internet_speed_desc">วัดความเร็วดาวน์โหลดและอัปโหลดของคุณ</string>
-    <string name="tools_section_media">สื่อและพื้นที่เก็บข้อมูล</string>
-    <string name="tools_section_media_desc">ตัวล้าง AI, WhatsApp, ไฟล์ และแอป</string>
-    <string name="tools_section_general">เครื่องมืออัจฉริยะ</string>
-    <string name="tools_section_general_desc">เครื่องมือจัดการรายการซ้ำ แบตเตอรี่ และเครือข่าย</string>
+    <string name="tools_section_media_files">สื่อและไฟล์</string>
+    <string name="tools_section_apps">แอป</string>
+    <string name="tools_section_battery">แบตเตอรี่</string>
+    <string name="tools_section_activity">กิจกรรม</string>
+    <string name="tools_section_network">เครือข่าย</string>
+    <string name="tools_section_calendar">ปฏิทิน</string>
     <string name="photo_compressor">บีบอัดรูปภาพ</string>
     <string name="screen_time_out">เวลาปิดหน้าจอ</string>
     <string name="screen_time_out_desc">หน้าจอจะปิดโดยอัตโนมัติหลังจาก 15 วินาที</string>

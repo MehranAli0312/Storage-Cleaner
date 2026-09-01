@@ -22,7 +22,7 @@ sealed interface DataUsageContent {
 }
 
 data class DataUsageUiState(
-    val networkType: NetworkType = NetworkType.WIFI,
+    val networkType: NetworkType = NetworkType.MOBILE,
     val period: UsagePeriod = UsagePeriod.THIS_MONTH,
     val content: DataUsageContent = DataUsageContent.Loading,
 )

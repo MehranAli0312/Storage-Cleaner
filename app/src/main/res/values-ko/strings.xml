@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">상태를 확인하고 배터리 사용을 최적화하세요</string>
     <string name="tool_internet_speed">인터넷 속도 측정</string>
     <string name="tool_internet_speed_desc">다운로드 및 업로드 속도를 측정하세요</string>
-    <string name="tools_section_media">미디어 &amp; 저장공간</string>
-    <string name="tools_section_media_desc">AI 정리, WhatsApp, 파일, 앱</string>
-    <string name="tools_section_general">스마트 도구</string>
-    <string name="tools_section_general_desc">중복, 배터리, 네트워크 도구</string>
+    <string name="tools_section_media_files">미디어 &amp; 파일</string>
+    <string name="tools_section_apps">앱</string>
+    <string name="tools_section_battery">배터리</string>
+    <string name="tools_section_activity">활동</string>
+    <string name="tools_section_network">네트워크</string>
+    <string name="tools_section_calendar">캘린더</string>
     <string name="photo_compressor">사진 압축</string>
     <string name="screen_time_out">화면 자동 꺼짐</string>
     <string name="screen_time_out_desc">15초 후 화면이 자동으로 꺼집니다</string>

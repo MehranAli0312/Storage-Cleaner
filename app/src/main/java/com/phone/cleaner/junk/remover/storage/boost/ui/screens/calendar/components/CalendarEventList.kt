@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -27,85 +26,32 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEventGroup
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllChip
 
-/** The scrolling stack of month cards. */
+/**
+ * One category's events as a flat list, newest first.
+ *
+ * There are no month headings: the category is what these events have in common, and a second
+ * grouping on top of it only asks the user to scroll past headers to find the ticks.
+ */
 @Composable
-internal fun CalendarEventGroupList(
-    groups: List<CalendarEventGroup>,
+internal fun CalendarEventList(
+    events: List<CalendarEvent>,
     selectedIds: Set<Long>,
-    isGroupSelected: (CalendarEventGroup) -> Boolean,
-    onGroupSelectAll: (monthStartMs: Long) -> Unit,
     onEventSelectedChange: (eventId: Long, selected: Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 4.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        items(groups, key = { it.monthStartMs }) { group ->
-            CalendarMonthCard(
-                group = group,
-                selectedIds = selectedIds,
-                allSelected = isGroupSelected(group),
-                onGroupSelectAll = { onGroupSelectAll(group.monthStartMs) },
-                onEventSelectedChange = onEventSelectedChange,
-            )
-        }
-    }
-}
-
-/** One month of events: the month name with its own Select All, then the event rows. */
-@Composable
-private fun CalendarMonthCard(
-    group: CalendarEventGroup,
-    selectedIds: Set<Long>,
-    allSelected: Boolean,
-    onGroupSelectAll: () -> Unit,
-    onEventSelectedChange: (eventId: Long, selected: Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = rememberMonthLabel(group.monthStartMs),
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontSize = 13.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
-                ),
-                modifier = Modifier.weight(1f),
-            )
-            SelectAllChip(
-                onClick = onGroupSelectAll,
-                allSelected = allSelected,
-            )
-        }
-
-        group.events.forEachIndexed { index, event ->
+        items(events, key = { it.id }) { event ->
             CalendarEventRow(
                 event = event,
                 isSelected = event.id in selectedIds,
                 onSelectedChange = { selected -> onEventSelectedChange(event.id, selected) },
-                modifier = Modifier.padding(vertical = 8.dp, horizontal = 4.dp),
             )
-            if (index < group.events.lastIndex) {
-                HorizontalDivider(
-                    color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                    thickness = 0.5.dp,
-                )
-            }
         }
     }
 }
@@ -124,7 +70,11 @@ private fun CalendarEventRow(
     val recurrenceLabel = rememberRecurrenceLabel(event.recurrence)
 
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(horizontal = 12.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {

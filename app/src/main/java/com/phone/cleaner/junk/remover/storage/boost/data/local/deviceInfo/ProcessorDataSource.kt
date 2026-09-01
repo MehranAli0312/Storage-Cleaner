@@ -1,17 +1,15 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo
 
-import android.os.Build
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProcessorLoad
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProcessorSpecs
 import java.io.File
 
 /**
- * CPU facts and live load, read from the kernel's own interfaces.
+ * Live CPU load, read from the kernel's own interfaces.
  *
  * Both `cpufreq` and `/proc/stat` are readable on some devices and blocked by SELinux on
  * others, with no way to ask in advance. Every read is therefore attempted and allowed to
- * fail: a blocked file yields null, which the screen renders as unavailable rather than as
- * a zero that would look like a real measurement.
+ * fail: a blocked file yields null, which the caller reports as unmeasured rather than as
+ * a zero that would look like a real reading.
  *
  * Utilization is a delta between two `/proc/stat` samples, so [processorLoad] must be
  * called repeatedly — the first call has no previous sample and reports no utilization.
@@ -19,17 +17,6 @@ import java.io.File
 class ProcessorDataSource {
 
     private var previousCpuTimes: CpuTimes? = null
-
-    fun getProcessorSpecs(): ProcessorSpecs = ProcessorSpecs(
-        abis = Build.SUPPORTED_ABIS?.toList().orEmpty(),
-        is64Bit = Build.SUPPORTED_64_BIT_ABIS?.isNotEmpty() == true,
-        architecture = runCatching { System.getProperty("os.arch") }.getOrNull()
-            ?.takeIf { it.isNotBlank() },
-        coreCount = Runtime.getRuntime().availableProcessors(),
-        governor = readCpuFile("scaling_governor"),
-        maxFrequencyKHz = readCpuFrequency("cpuinfo_max_freq"),
-        minFrequencyKHz = readCpuFrequency("cpuinfo_min_freq"),
-    )
 
     /** One reading. Utilization needs a previous sample, so the first call omits it. */
     fun processorLoad(): ProcessorLoad = ProcessorLoad(

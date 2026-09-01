@@ -4,17 +4,19 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
@@ -32,21 +34,24 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeC
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.UsageDateSelector
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageAppList
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageChart
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageHeader
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryDrainRibbon
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageMessage
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageShimmer
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.batteryDrainSections
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.usageDayText
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.model.BatteryDrainSeverity
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.model.groupedByDrain
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.BatteryUsageContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryUsageViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.usage.HOURS_PER_DAY
 import org.koin.androidx.compose.koinViewModel
 
 /**
- * Battery Usage: live battery header, hourly screen-on chart, day picker and the per-app
- * foreground breakdown. Every branch of the content state renders below the chrome so the
- * header stays stable while a day reloads.
+ * Battery Drain: which apps drained the day, banded by how hard, with the live battery strip
+ * and the day picker above them and the day's ribbon and battery habits below.
+ *
+ * Everything below the app bar shares one scroll, and the strip and the picker are the first
+ * two rows of it, so they stay put while a day reloads underneath.
  */
 @Composable
 fun BatteryUsageScreen(
@@ -58,6 +63,7 @@ fun BatteryUsageScreen(
     val permissionManager = LocalAppPermissionManager.current
     val permissionState by permissionManager.uiState.collectAsStateWithLifecycle()
     val state by vm.uiState.collectAsStateWithLifecycle()
+    val content = state.content
     val usage = state.usage
 
     // Usage Access is granted outside the app, so the day is reloaded on every return.
@@ -70,6 +76,24 @@ fun BatteryUsageScreen(
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    val drainGroups = remember(usage) { usage?.apps.orEmpty().groupedByDrain() }
+
+    // Heavy drainers are the only ones worth stopping, so they lead into Hibernate Apps with
+    // the app pre-selected; the rest keep the plain hand-off to their own settings page.
+    fun openAppAction(packageName: String, severity: BatteryDrainSeverity) {
+        if (severity == BatteryDrainSeverity.Heavy) {
+            navController.navigate(NavRoute.ProcessManagerScreenRoute.createRoute(packageName))
+            return
+        }
+        runCatching {
+            context.startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                    data = Uri.fromParts("package", packageName, null)
+                },
+            )
+        }
     }
 
     Column(
@@ -90,69 +114,65 @@ fun BatteryUsageScreen(
             menuItems = {},
         )
 
-        Spacer(Modifier.height(16.dp))
+        LazyColumn(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+        ) {
+            if (content is BatteryUsageContent.Ready || content is BatteryUsageContent.Empty) {
+                item(key = "ribbon") {
+                    BatteryDrainRibbon(
+                        screenOnTimeMs = usage?.screenOnTimeMs ?: 0L,
+                        daySpanMs = state.daySpanMs,
+                    )
+                    Spacer(Modifier.height(18.dp))
+                }
+            }
 
-        BatteryUsageHeader(
-            battery = state.battery,
-            screenOnTimeMs = usage?.screenOnTimeMs ?: 0L,
-        )
+            item(key = "day-picker") {
+                UsageDateSelector(
+                    label = usageDayText(state.day),
+                    canMoveForward = state.canMoveForward,
+                    onPrevious = vm::selectPreviousDay,
+                    onNext = vm::selectNextDay,
+                )
+                Spacer(Modifier.height(18.dp))
+            }
 
-        Spacer(Modifier.height(22.dp))
+            when (content) {
+                BatteryUsageContent.Loading -> item(key = "loading") {
+                    BatteryUsageShimmer()
+                }
 
-        BatteryUsageChart(
-            hourlyScreenOn = usage?.hourlyScreenOn ?: List(HOURS_PER_DAY) { 0f },
-            modifier = Modifier.padding(horizontal = 10.dp),
-        )
+                BatteryUsageContent.PermissionRequired -> item(key = "permission") {
+                    PermissionNoticeCard(
+                        permission = AppPermission.UsageAccess,
+                        pulseTrigger = permissionState.pulseTrigger,
+                        onGoClick = {
+                            permissionManager.requestAttention(AppPermission.UsageAccess)
+                            permissionManager.openPermissionSettings(
+                                context,
+                                AppPermission.UsageAccess,
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
 
-        Spacer(Modifier.height(20.dp))
+                BatteryUsageContent.Empty -> item(key = "empty") {
+                    BatteryUsageMessage(messageRes = R.string.battery_usage_no_apps)
+                }
 
-        UsageDateSelector(
-            label = usageDayText(state.day),
-            canMoveForward = state.canMoveForward,
-            onPrevious = vm::selectPreviousDay,
-            onNext = vm::selectNextDay,
-        )
+                is BatteryUsageContent.Error -> item(key = "error") {
+                    BatteryUsageMessage(messageRes = content.messageRes)
+                }
 
-        Spacer(Modifier.height(20.dp))
-
-        when (val content = state.content) {
-            BatteryUsageContent.Loading -> BatteryUsageShimmer(
-                modifier = Modifier.weight(1f),
-            )
-
-            BatteryUsageContent.PermissionRequired -> PermissionNoticeCard(
-                permission = AppPermission.UsageAccess,
-                pulseTrigger = permissionState.pulseTrigger,
-                onGoClick = {
-                    permissionManager.requestAttention(AppPermission.UsageAccess)
-                    permissionManager.openPermissionSettings(context, AppPermission.UsageAccess)
-                },
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            BatteryUsageContent.Empty -> BatteryUsageMessage(
-                messageRes = R.string.battery_usage_no_apps,
-                modifier = Modifier.weight(1f),
-            )
-
-            is BatteryUsageContent.Error -> BatteryUsageMessage(
-                messageRes = content.messageRes,
-                modifier = Modifier.weight(1f),
-            )
-
-            is BatteryUsageContent.Ready -> BatteryUsageAppList(
-                apps = content.usage.apps,
-                onAppClick = { packageName ->
-                    runCatching {
-                        context.startActivity(
-                            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                                data = Uri.fromParts("package", packageName, null)
-                            },
-                        )
-                    }
-                },
-                modifier = Modifier.weight(1f),
-            )
+                is BatteryUsageContent.Ready -> batteryDrainSections(
+                    groups = drainGroups,
+                    onAppClick = { app, severity -> openAppAction(app.packageName, severity) },
+                )
+            }
         }
     }
 }

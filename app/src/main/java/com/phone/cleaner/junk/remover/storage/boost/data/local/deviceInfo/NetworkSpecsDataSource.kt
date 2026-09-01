@@ -2,14 +2,12 @@ package com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo
 
 import android.content.Context
 import android.net.ConnectivityManager
-import android.net.TrafficStats
 import android.net.wifi.ScanResult
 import android.net.wifi.WifiManager
 import android.os.Build
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkSpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkStatus
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkThroughput
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkTransport
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.WifiStandard
 import java.net.Inet4Address
@@ -46,25 +44,6 @@ class NetworkSpecsDataSource(
             ssid = wifiInfo?.ssid(),
             linkSpeedMbps = wifiInfo?.linkSpeed?.takeIf { it > 0 },
         )
-    }
-
-    /**
-     * Traffic counted across every interface since boot.
-     *
-     * The counters are cumulative, so a rate is the difference between two readings taken
-     * a known time apart; the caller owns that timing.
-     */
-    fun totalTrafficBytes(): TrafficCounters? {
-        val received = TrafficStats.getTotalRxBytes()
-        val sent = TrafficStats.getTotalTxBytes()
-
-        if (received == TrafficStats.UNSUPPORTED.toLong() ||
-            sent == TrafficStats.UNSUPPORTED.toLong()
-        ) {
-            return null
-        }
-
-        return TrafficCounters(receivedBytes = received, sentBytes = sent)
     }
 
     /**
@@ -139,26 +118,6 @@ class NetworkSpecsDataSource(
         .getOrNull()
         ?.removeSurrounding("\"")
         ?.takeIf { it.isNotBlank() && it != UNKNOWN_SSID }
-
-    data class TrafficCounters(val receivedBytes: Long, val sentBytes: Long) {
-
-        /** Bytes per second between this reading and an earlier one. */
-        fun rateSince(previous: TrafficCounters, elapsedMillis: Long): NetworkThroughput? {
-            if (elapsedMillis <= 0L) return null
-
-            val receivedDelta = (receivedBytes - previous.receivedBytes).coerceAtLeast(0L)
-            val sentDelta = (sentBytes - previous.sentBytes).coerceAtLeast(0L)
-
-            return NetworkThroughput(
-                receivedBytesPerSecond = receivedDelta * MILLIS_PER_SECOND / elapsedMillis,
-                sentBytesPerSecond = sentDelta * MILLIS_PER_SECOND / elapsedMillis,
-            )
-        }
-
-        private companion object {
-            const val MILLIS_PER_SECOND = 1_000L
-        }
-    }
 
     private companion object {
 

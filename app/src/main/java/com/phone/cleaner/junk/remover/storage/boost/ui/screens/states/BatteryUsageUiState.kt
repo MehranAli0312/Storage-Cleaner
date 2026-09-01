@@ -20,11 +20,17 @@ sealed interface BatteryEstimate {
     data class UntilEmpty(val remainingMs: Long) : BatteryEstimate
 }
 
-/** The live battery reading the Battery Usage header renders. */
+/**
+ * The live battery reading the Battery Drain header and habits card render.
+ *
+ * [temperatureCelsius] is null on devices whose battery intent carries no usable reading,
+ * so the habits card can say nothing rather than print a made-up degree.
+ */
 data class BatteryUsageStatus(
     val level: Int = 0,
     val isCharging: Boolean = false,
     val estimate: BatteryEstimate = BatteryEstimate.Unavailable,
+    val temperatureCelsius: Float? = null,
 )
 
 sealed interface BatteryUsageContent {
@@ -43,6 +49,12 @@ sealed interface BatteryUsageContent {
 data class BatteryUsageUiState(
     val day: UsageDay,
     val canMoveForward: Boolean = false,
+    /**
+     * How much of [day] has actually happened. The drain ribbon divides screen-on against
+     * this rather than against a flat 24 h, so today is not drawn as mostly standby purely
+     * because the evening has not happened yet.
+     */
+    val daySpanMs: Long = 0L,
     val content: BatteryUsageContent = BatteryUsageContent.Loading,
     val battery: BatteryUsageStatus = BatteryUsageStatus(),
 ) {

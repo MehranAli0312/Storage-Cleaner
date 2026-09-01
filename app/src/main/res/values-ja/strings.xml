@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">状態を監視してバッテリー使用を最適化</string>
     <string name="tool_internet_speed">インターネット速度テスト</string>
     <string name="tool_internet_speed_desc">ダウンロードとアップロードの速度を測定</string>
-    <string name="tools_section_media">メディアとストレージ</string>
-    <string name="tools_section_media_desc">AI クリーン、WhatsApp、ファイル、アプリ</string>
-    <string name="tools_section_general">スマートツール</string>
-    <string name="tools_section_general_desc">重複、バッテリー、ネットワークツール</string>
+    <string name="tools_section_media_files">メディアとファイル</string>
+    <string name="tools_section_apps">アプリ</string>
+    <string name="tools_section_battery">バッテリー</string>
+    <string name="tools_section_activity">アクティビティ</string>
+    <string name="tools_section_network">ネットワーク</string>
+    <string name="tools_section_calendar">カレンダー</string>
     <string name="photo_compressor">写真圧縮</string>
     <string name="screen_time_out">画面のタイムアウト</string>
     <string name="screen_time_out_desc">15 秒後に画面が自動的に消灯します</string>

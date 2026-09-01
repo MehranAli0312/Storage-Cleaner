@@ -11,13 +11,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** "August 2026" — the month card header. */
-@Composable
-internal fun rememberMonthLabel(monthStartMs: Long): String {
-    val pattern = stringResource(R.string.calendar_month_format)
-    return rememberFormatted(pattern, monthStartMs)
-}
-
 /**
  * "Aug 21,2026 . 8:00 AM" for a timed event, or just the date for an all-day one, which
  * has no meaningful clock time to show.

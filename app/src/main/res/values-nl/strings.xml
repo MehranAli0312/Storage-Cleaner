@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Bekijk de status en optimaliseer het batterijgebruik</string>
     <string name="tool_internet_speed">Internetsnelheidstest</string>
     <string name="tool_internet_speed_desc">Meet je download- en uploadsnelheid</string>
-    <string name="tools_section_media">Media &amp; opslag</string>
-    <string name="tools_section_media_desc">AI-cleaner, WhatsApp, bestanden en apps</string>
-    <string name="tools_section_general">Slimme tools</string>
-    <string name="tools_section_general_desc">Dubbele bestanden, batterij en netwerktools</string>
+    <string name="tools_section_media_files">Media &amp; bestanden</string>
+    <string name="tools_section_apps">Apps</string>
+    <string name="tools_section_battery">Batterij</string>
+    <string name="tools_section_activity">Activiteit</string>
+    <string name="tools_section_network">Netwerk</string>
+    <string name="tools_section_calendar">Agenda</string>
     <string name="photo_compressor">Fotocompressor</string>
     <string name="screen_time_out">Time-out scherm</string>
     <string name="screen_time_out_desc">Het scherm gaat na 15 seconden automatisch uit</string>

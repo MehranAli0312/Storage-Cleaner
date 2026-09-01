@@ -161,10 +161,12 @@
     <string name="tool_battery_manager_desc">Следите за состоянием и оптимизируйте расход заряда</string>
     <string name="tool_internet_speed">Тест скорости интернета</string>
     <string name="tool_internet_speed_desc">Проверьте скорость загрузки и отдачи</string>
-    <string name="tools_section_media">Медиа и память</string>
-    <string name="tools_section_media_desc">ИИ-очистка, WhatsApp, файлы и приложения</string>
-    <string name="tools_section_general">Умные утилиты</string>
-    <string name="tools_section_general_desc">Дубликаты, батарея и сетевые инструменты</string>
+    <string name="tools_section_media_files">Медиа и файлы</string>
+    <string name="tools_section_apps">Приложения</string>
+    <string name="tools_section_battery">Батарея</string>
+    <string name="tools_section_activity">Активность</string>
+    <string name="tools_section_network">Сеть</string>
+    <string name="tools_section_calendar">Календарь</string>
     <string name="photo_compressor">Сжатие фото</string>
     <string name="screen_time_out">Тайм-аут экрана</string>
     <string name="screen_time_out_desc">Экран автоматически гаснет через 15 секунд</string>

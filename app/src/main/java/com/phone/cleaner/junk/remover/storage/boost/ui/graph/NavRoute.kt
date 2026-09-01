@@ -1,5 +1,8 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.graph
 
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
+
 private object Routes {
 
     const val SPLASH_SCREEN = "SPLASH_SCREEN"
@@ -59,14 +62,15 @@ private object Routes {
     const val INTERNET_SPEED_TEST_SCREEN = "INTERNET_SPEED_TEST_SCREEN"
     const val BATTERY_USAGE_SCREEN = "BATTERY_USAGE_SCREEN"
     const val CALENDAR_CLEANER_SCREEN = "CALENDAR_CLEANER_SCREEN"
-    const val PROCESS_MANAGER_SCREEN = "PROCESS_MANAGER_SCREEN"
+    const val CALENDAR_CLEANER_CATEGORY_SCREEN = "CALENDAR_CLEANER_CATEGORY_SCREEN/{category}"
+    const val PROCESS_MANAGER_SCREEN_BASE = "PROCESS_MANAGER_SCREEN"
+    const val PROCESS_MANAGER_SCREEN = "$PROCESS_MANAGER_SCREEN_BASE?packageName={packageName}"
     const val PROCESS_MANAGER_START_SCREEN = "PROCESS_MANAGER_START_SCREEN"
     const val PROCESS_MANAGER_SUCCESS_SCREEN = "PROCESS_MANAGER_SUCCESS_SCREEN"
-    const val APP_USAGE_SCREEN = "APP_USAGE_SCREEN"
-    const val APP_ACTIVITY_DETAILS_SCREEN = "APP_ACTIVITY_DETAILS_SCREEN"
+    const val APP_ACTIVITY_DETAILS_SCREEN = "APP_ACTIVITY_DETAILS_SCREEN/{metric}"
     const val APP_USAGE_DETAIL_SCREEN = "APP_USAGE_DETAIL_SCREEN/{packageName}/{metric}"
     const val DATA_USAGE_SCREEN = "DATA_USAGE_SCREEN"
-    const val DEVICE_INFO_SCREEN = "DEVICE_INFO_SCREEN"
+    const val DATA_USAGE_APP_SCREEN = "DATA_USAGE_APP_SCREEN/{packageName}"
     const val FIX_MY_PHONE_SCREEN = "FIX_MY_PHONE_SCREEN"
     const val VIDEO_PLAYER_SCREEN = "VIDEO_PLAYER_SCREEN/{videoPath}"
 }
@@ -157,13 +161,44 @@ sealed class NavRoute(val route: String) {
     data object BatteryUsageScreenRoute : NavRoute(Routes.BATTERY_USAGE_SCREEN)
     data object CalendarCleanerScreenRoute : NavRoute(Routes.CALENDAR_CLEANER_SCREEN)
 
-    data object ProcessManagerScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SCREEN)
+    data object CalendarCleanerCategoryScreenRoute :
+        NavRoute(Routes.CALENDAR_CLEANER_CATEGORY_SCREEN) {
+        /** [category] travels as the enum name; the screen resolves it back on arrival. */
+        fun createRoute(category: CalendarJunkCategory) =
+            "CALENDAR_CLEANER_CATEGORY_SCREEN/${category.name}"
+
+        const val ARG_CATEGORY = "category"
+    }
+
+    data object ProcessManagerScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SCREEN) {
+        /**
+         * The package is optional: the screen is normally opened to manage everything that is
+         * running, and only Battery Drain arrives pointing at one app to pre-select. Omitting
+         * it navigates to the bare route, which the optional query argument still matches.
+         */
+        fun createRoute(packageName: String? = null): String =
+            if (packageName.isNullOrEmpty()) {
+                Routes.PROCESS_MANAGER_SCREEN_BASE
+            } else {
+                Routes.PROCESS_MANAGER_SCREEN_BASE +
+                    "?packageName=" + java.net.URLEncoder.encode(packageName, "UTF-8")
+            }
+
+        const val ARG_PACKAGE_NAME = "packageName"
+    }
     data object ProcessManagerStartScreenRoute : NavRoute(Routes.PROCESS_MANAGER_START_SCREEN)
     data object ProcessManagerSuccessScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SUCCESS_SCREEN)
 
-    data object AppUsageScreenRoute : NavRoute(Routes.APP_USAGE_SCREEN)
+    /**
+     * The ranked app list, locked to one metric. Screen time and Notification stats are the
+     * same screen reading a different figure, so they are one route with an argument rather
+     * than two screens that would have to be kept in step.
+     */
+    data object AppActivityDetailsScreenRoute : NavRoute(Routes.APP_ACTIVITY_DETAILS_SCREEN) {
+        fun createRoute(metric: AppUsageMetric) = "APP_ACTIVITY_DETAILS_SCREEN/${metric.name}"
 
-    data object AppActivityDetailsScreenRoute : NavRoute(Routes.APP_ACTIVITY_DETAILS_SCREEN)
+        const val ARG_METRIC = "metric"
+    }
 
     data object AppUsageDetailScreenRoute : NavRoute(Routes.APP_USAGE_DETAIL_SCREEN) {
         /**
@@ -179,7 +214,13 @@ sealed class NavRoute(val route: String) {
 
     data object DataUsageScreenRoute : NavRoute(Routes.DATA_USAGE_SCREEN)
 
-    data object DeviceInfoScreenRoute : NavRoute(Routes.DEVICE_INFO_SCREEN)
+    data object DataUsageAppScreenRoute : NavRoute(Routes.DATA_USAGE_APP_SCREEN) {
+        fun createRoute(packageName: String) =
+            "DATA_USAGE_APP_SCREEN/" + java.net.URLEncoder.encode(packageName, "UTF-8")
+
+        const val ARG_PACKAGE_NAME = "packageName"
+    }
+
 
     data object FixMyPhoneScreenRoute : NavRoute(Routes.FIX_MY_PHONE_SCREEN)
 
