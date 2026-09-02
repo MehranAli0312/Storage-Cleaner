@@ -7,6 +7,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
+import android.view.View
+import android.widget.RemoteViews
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -76,10 +78,16 @@ class CleanerNotificationPoster(
         CleanerNotificationChannels.ensureCreated(context)
 
         val notification = NotificationCompat.Builder(context, plan.channelId)
-            .setSmallIcon(R.drawable.ic_notifications)
+            .setSmallIcon(R.drawable.ic_notification_mark)
+            .setColor(ContextCompat.getColor(context, R.color.app_main))
+            // The title and text are still set even though the custom views draw their own.
+            // A screen reader reads these, and an OEM shade or a wearable that declines to
+            // inflate a custom layout falls back to them rather than to a blank card.
             .setContentTitle(plan.content.title)
             .setContentText(plan.content.body)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(plan.content.body))
+            .setCustomContentView(collapsedView(plan))
+            .setCustomBigContentView(expandedView(plan))
+            .setStyle(NotificationCompat.DecoratedCustomViewStyle())
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
             .setAutoCancel(true)
@@ -94,6 +102,40 @@ class CleanerNotificationPoster(
             PostOutcome.POSTED
         }.getOrDefault(PostOutcome.PERMISSION_DENIED)
     }
+
+    /**
+     * The one-line card, before the user pulls it open.
+     *
+     * `DecoratedCustomViewStyle` keeps the platform's own header above both of these — the
+     * app name, the time, the expand chevron — so the layout only has to supply the part
+     * that is actually the app's, and cannot get the chrome wrong on an OEM shade.
+     */
+    private fun collapsedView(plan: NotificationPlan) =
+        RemoteViews(context.packageName, R.layout.notification_cleaner).apply {
+            setTextViewText(R.id.notif_title, plan.content.title)
+            setTextViewText(R.id.notif_body, plan.content.body)
+        }
+
+    /** The pulled-open card: the same two lines, plus the meter and the button. */
+    private fun expandedView(plan: NotificationPlan) =
+        RemoteViews(context.packageName, R.layout.notification_cleaner_expanded).apply {
+            setTextViewText(R.id.notif_title, plan.content.title)
+            setTextViewText(R.id.notif_body, plan.content.body)
+            setTextViewText(R.id.notif_cta, plan.content.actionLabel)
+
+            val meter = plan.content.meterPercent
+            if (meter == null) {
+                setViewVisibility(R.id.notif_meter_row, View.GONE)
+            } else {
+                setViewVisibility(R.id.notif_meter_row, View.VISIBLE)
+                setProgressBar(R.id.notif_meter, METER_MAX, meter, false)
+                setTextViewText(R.id.notif_meter_label, plan.content.meterLabel.orEmpty())
+            }
+
+            // The button carries the same intent as the card itself rather than one of its
+            // own: two ways to reach the screen, one place that decides where it is.
+            setOnClickPendingIntent(R.id.notif_cta, contentIntent(plan))
+        }
 
     private fun contentIntent(plan: NotificationPlan): PendingIntent {
         val intent = Intent(context, MainActivity::class.java).apply {
@@ -134,5 +176,8 @@ class CleanerNotificationPoster(
 
         private const val REQUEST_CONTENT = 4202
         private const val REQUEST_DELETE = 4203
+
+        /** The meter is a percentage, so its scale is fixed rather than per-candidate. */
+        private const val METER_MAX = 100
     }
 }

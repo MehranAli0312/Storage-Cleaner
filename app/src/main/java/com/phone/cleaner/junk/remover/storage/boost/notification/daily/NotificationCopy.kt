@@ -8,6 +8,17 @@ import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 data class NotificationContent(
     val title: String,
     val body: String,
+    /** The verb on the button, matched to what the screen it opens actually does. */
+    val actionLabel: String,
+    /**
+     * The meter's fill and its label, or null for a reading a bar cannot express.
+     *
+     * A percentage has a full to be a fraction of; a gigabyte count and a photo tally do
+     * not, and a bar drawn for those would be a shape the user reads a meaning into that
+     * is not there. Those candidates get no meter rather than an invented one.
+     */
+    val meterPercent: Int? = null,
+    val meterLabel: String? = null,
 )
 
 /**
@@ -22,13 +33,24 @@ object NotificationCopy {
 
     fun forCandidate(context: Context, scored: ScoredCandidate): NotificationContent {
         val reading = scored.reading
+
+        // Every branch below differs only in its two lines; the button and the meter are
+        // the same derivation from the candidate each time, so they are filled in here
+        // rather than repeated ten times and eventually diverging in one of them.
+        fun text(title: String, body: String) = NotificationContent(
+            title = title,
+            body = body,
+            actionLabel = context.getString(scored.candidate.actionLabel()),
+            meterPercent = scored.candidate.meterPercent(reading),
+            meterLabel = scored.candidate.meterLabel(context, reading),
+        )
         return when (scored.candidate) {
-            NotificationCandidate.STORAGE -> NotificationContent(
+            NotificationCandidate.STORAGE -> text(
                 title = context.getString(R.string.notif_storage_title, reading.count),
                 body = context.getString(R.string.notif_storage_body),
             )
 
-            NotificationCandidate.JUNK -> NotificationContent(
+            NotificationCandidate.JUNK -> text(
                 title = context.getString(
                     R.string.notif_junk_title,
                     reading.bytes.formatStorageSize(),
@@ -36,7 +58,7 @@ object NotificationCopy {
                 body = context.getString(R.string.notif_junk_body),
             )
 
-            NotificationCandidate.DUPLICATE -> NotificationContent(
+            NotificationCandidate.DUPLICATE -> text(
                 title = context.resources.getQuantityString(
                     R.plurals.notif_duplicate_title,
                     reading.count,
@@ -45,7 +67,7 @@ object NotificationCopy {
                 body = context.getString(R.string.notif_duplicate_body),
             )
 
-            NotificationCandidate.WHATSAPP -> NotificationContent(
+            NotificationCandidate.WHATSAPP -> text(
                 title = context.getString(
                     R.string.notif_whatsapp_title,
                     reading.bytes.formatStorageSize(),
@@ -53,7 +75,7 @@ object NotificationCopy {
                 body = context.getString(R.string.notif_whatsapp_body),
             )
 
-            NotificationCandidate.UNUSED_APPS -> NotificationContent(
+            NotificationCandidate.UNUSED_APPS -> text(
                 title = context.resources.getQuantityString(
                     R.plurals.notif_unused_apps_title,
                     reading.count,
@@ -62,7 +84,7 @@ object NotificationCopy {
                 body = context.getString(R.string.notif_unused_apps_body),
             )
 
-            NotificationCandidate.BLOCKED -> NotificationContent(
+            NotificationCandidate.BLOCKED -> text(
                 title = context.resources.getQuantityString(
                     R.plurals.notif_blocked_title,
                     reading.count,
@@ -71,7 +93,7 @@ object NotificationCopy {
                 body = context.getString(R.string.notif_blocked_body),
             )
 
-            NotificationCandidate.SCREENSHOTS -> NotificationContent(
+            NotificationCandidate.SCREENSHOTS -> text(
                 title = context.resources.getQuantityString(
                     R.plurals.notif_screenshots_title,
                     reading.count,
@@ -80,7 +102,7 @@ object NotificationCopy {
                 body = context.getString(R.string.notif_screenshots_body),
             )
 
-            NotificationCandidate.COMPRESS -> NotificationContent(
+            NotificationCandidate.COMPRESS -> text(
                 title = context.getString(
                     R.string.notif_compress_title,
                     reading.bytes.formatStorageSize(),
@@ -88,12 +110,12 @@ object NotificationCopy {
                 body = context.getString(R.string.notif_compress_body),
             )
 
-            NotificationCandidate.RAM -> NotificationContent(
+            NotificationCandidate.RAM -> text(
                 title = context.getString(R.string.notif_ram_title, reading.count),
                 body = context.getString(R.string.notif_ram_body),
             )
 
-            NotificationCandidate.DATA -> NotificationContent(
+            NotificationCandidate.DATA -> text(
                 title = context.getString(R.string.notif_data_title, reading.count),
                 body = context.getString(R.string.notif_data_body),
             )
@@ -108,6 +130,7 @@ object NotificationCopy {
                 freedBytes.formatStorageSize(),
             ),
             body = context.getString(R.string.notif_first_week_day7_body),
+            actionLabel = context.getString(R.string.notif_action_view),
         )
 
     /**
@@ -133,5 +156,44 @@ object NotificationCopy {
         } else {
             context.getString(R.string.notif_weekly_report_body)
         },
+        actionLabel = context.getString(R.string.notif_action_view),
     )
 }
+
+/**
+ * The verb on the button, per candidate.
+ *
+ * Three labels rather than ten. "Clean now" over a data-usage screen would promise
+ * something that screen cannot do, and a button that lies about where it goes is worse
+ * than a generic one — but past that distinction, finer wording buys nothing a user
+ * notices and costs a translation in every locale.
+ */
+private fun NotificationCandidate.actionLabel(): Int = when (this) {
+    NotificationCandidate.RAM -> R.string.notif_action_boost
+    NotificationCandidate.DATA, NotificationCandidate.BLOCKED -> R.string.notif_action_view
+    else -> R.string.notif_action_clean
+}
+
+/**
+ * How full the meter sits, or null for a candidate that should not have one.
+ *
+ * Storage is the one that inverts: the reading is what is *free* and the bar shows what is
+ * *used*, because a bar that empties as the problem grows reads backwards.
+ */
+private fun NotificationCandidate.meterPercent(reading: SignalReading): Int? = when (this) {
+    NotificationCandidate.STORAGE -> (100 - reading.count).coerceIn(0, 100)
+    NotificationCandidate.RAM, NotificationCandidate.DATA -> reading.count.coerceIn(0, 100)
+    else -> null
+}
+
+/** The figure printed beside the meter, in the sense the user thinks in. */
+private fun NotificationCandidate.meterLabel(context: Context, reading: SignalReading): String? =
+    when (this) {
+        NotificationCandidate.STORAGE ->
+            context.getString(R.string.notif_meter_free, reading.count.coerceIn(0, 100))
+
+        NotificationCandidate.RAM, NotificationCandidate.DATA ->
+            context.getString(R.string.notif_meter_used, reading.count.coerceIn(0, 100))
+
+        else -> null
+    }

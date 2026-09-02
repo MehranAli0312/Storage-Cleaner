@@ -1,4 +1,9 @@
 <resources>
     <!-- Pre-splash window background in dark mode. Matches the Compose BackgroundDark. -->
     <color name="splash_background">#FF080B0F</color>
+
+    <!-- The shade is dark here: the track has to lift off a dark card rather than sit on a
+         light one, and the label needs the lighter end of the brand ramp to stay legible. -->
+    <color name="notif_meter_track">#FF2B303B</color>
+    <color name="notif_meter_label">#FF8FC0FF</color>
 </resources>

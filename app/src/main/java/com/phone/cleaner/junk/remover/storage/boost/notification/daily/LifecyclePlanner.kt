@@ -87,7 +87,7 @@ class LifecyclePlanner(
         return LifecycleSelection(
             plan = NotificationPlan(
                 candidateId = CANDIDATE_WEEKLY_REPORT,
-                route = NavRoute.AiCleanerScreenRoute.route,
+                route = ROUTE_WHAT_IS_NEXT,
                 channelId = CleanerNotificationChannels.WEEKLY_REPORT,
                 content = NotificationCopy.weeklyReport(context, freed, notifications),
                 reportedValue = freed.toString(),
@@ -180,7 +180,7 @@ class LifecyclePlanner(
         val plan = if (freed > 0L) {
             NotificationPlan(
                 candidateId = CANDIDATE_FIRST_WEEK,
-                route = NavRoute.AiCleanerScreenRoute.route,
+                route = ROUTE_WHAT_IS_NEXT,
                 channelId = CleanerNotificationChannels.WEEKLY_REPORT,
                 content = NotificationCopy.firstWeekSummary(context, freed),
                 reportedValue = freed.toString(),

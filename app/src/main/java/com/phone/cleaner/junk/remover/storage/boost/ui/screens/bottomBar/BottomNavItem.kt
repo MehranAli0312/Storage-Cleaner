@@ -44,4 +44,32 @@ sealed class BottomNavItem(
         iconFilled = R.drawable.bottom_tool_fill,
         route = NavRoute.ToolsScreenRoute.route
     )
+
+    companion object {
+
+        /**
+         * The bar, left to right.
+         *
+         * The tab switch animation reads its direction off this order, so the bar and the
+         * slide cannot disagree about which tab sits to the left of which — they are the
+         * same list rather than two lists that have to be kept in step.
+         */
+        val ordered: List<BottomNavItem> = listOf(
+            HomeItem,
+            AiSmartItem,
+            CompressItem,
+            ContactItem,
+            ToolItem,
+        )
+
+        /**
+         * Route to the tab it belongs to.
+         *
+         * Compress is a nested graph rather than a single screen, so what is listed here is
+         * the graph route; the screens inside it are matched through their parent hierarchy
+         * rather than by being enumerated one by one.
+         */
+        val tabIndices: Map<String, Int> =
+            ordered.withIndex().associate { (index, item) -> item.route to index }
+    }
 }

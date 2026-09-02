@@ -20,4 +20,9 @@
     <color name="widget_button_blue">@color/app_main</color>
     <color name="widget_text_primary">#FF212121</color>
     <color name="widget_text_secondary">#FF212121</color>
+
+    <!-- Notification body. Title and body text come from the compat notification text
+         appearances, which already follow the shade; these two are the parts the app owns. -->
+    <color name="notif_meter_track">#FFE3E8F2</color>
+    <color name="notif_meter_label">#FF0557B0</color>
 </resources>

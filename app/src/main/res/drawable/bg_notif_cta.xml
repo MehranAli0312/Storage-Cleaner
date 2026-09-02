@@ -1,0 +1,11 @@
+<!-- The call-to-action pill. The brand gradient is spelled out rather than pulled from a
+     colour resource because a notification is drawn by SystemUI, where a theme attribute
+     the app defines does not exist. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="24dp" />
+    <gradient
+        android:angle="0"
+        android:endColor="#FFC445FE"
+        android:startColor="#FF077EFC" />
+</shape>

@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.notification.daily
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
+import com.phone.cleaner.junk.remover.storage.boost.config.FeatureFlags
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 
 /**
@@ -35,7 +36,7 @@ enum class NotificationCandidate(
         direction = ThresholdDirection.BELOW,
         defaultThreshold = 15.0,
         defaultWeight = 1.2,
-        route = NavRoute.AiCleanerScreenRoute.route,
+        route = ROUTE_RECLAIM_SPACE,
     ),
     JUNK(
         id = "c_junk",
@@ -132,3 +133,30 @@ private val ROUTE_NOTIFICATION_STATS: String
 /** Process Manager opens to everything running, with no app pre-selected. */
 private val ROUTE_PROCESS_MANAGER: String
     get() = NavRoute.ProcessManagerScreenRoute.createRoute()
+
+/**
+ * Where a message lands when the screen it is really about is one the user cannot reach.
+ *
+ * AI Cleaner is finished and routed, but it is held back behind
+ * [FeatureFlags.isAiCleanerEnabled] and the tools menu filters it out for that reason. A
+ * notification navigates by route rather than through that menu, so the filter never sees
+ * it — which would leave the one screen the user cannot find anywhere in the app as the
+ * one a notification opens for them. These two make the same decision the menu already
+ * makes, and hand the messages back to AI Cleaner on the day the flag flips.
+ */
+internal val ROUTE_RECLAIM_SPACE: String
+    get() = if (FeatureFlags.isAiCleanerEnabled) {
+        NavRoute.AiCleanerScreenRoute.route
+    } else {
+        // The fastest space back, and the card Home already leads with.
+        NavRoute.JunkCleanerScreenRoute.route
+    }
+
+/** Where a report on what was freed sends the user next. */
+internal val ROUTE_WHAT_IS_NEXT: String
+    get() = if (FeatureFlags.isAiCleanerEnabled) {
+        NavRoute.AiCleanerScreenRoute.route
+    } else {
+        // The menu of everything still worth clearing, AI Cleaner already filtered out of it.
+        NavRoute.ToolsScreenRoute.route
+    }

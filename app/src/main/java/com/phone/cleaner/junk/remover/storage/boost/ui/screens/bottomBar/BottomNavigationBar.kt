@@ -36,13 +36,9 @@ fun BottomNavigationBar(
     navController: NavController,
     onBeforeNavigate: (BottomNavItem) -> Boolean = { true },
 ) {
-    val items = listOf(
-        BottomNavItem.HomeItem,
-        BottomNavItem.AiSmartItem,
-        BottomNavItem.CompressItem,
-        BottomNavItem.ContactItem,
-        BottomNavItem.ToolItem
-    )
+    // The same list the slide direction is read from, so a tab reordered here reorders the
+    // animation with it.
+    val items = BottomNavItem.ordered
     AnimatedVisibility(
         visible = true, enter = slideInVertically(
             initialOffsetY = { it },

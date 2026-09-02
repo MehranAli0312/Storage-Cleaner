@@ -712,7 +712,7 @@
 
     <!-- Daily notification copy. Every title carries a real, device-specific number. -->
     <string name="notif_storage_title">Only %1$d%% storage left</string>
-    <string name="notif_storage_body">See what is taking up the most room.</string>
+    <string name="notif_storage_body">Start with the junk — it clears the fastest.</string>
     <string name="notif_junk_title">%1$s of junk has built up</string>
     <string name="notif_junk_body">Cache and residual files since your last clean.</string>
     <plurals name="notif_duplicate_title">
@@ -748,9 +748,20 @@
     <string name="notif_first_week_day7_title">In your first week you freed %1$s</string>
     <string name="notif_first_week_day7_body">Here is what is worth cleaning next.</string>
     <string name="notif_weekly_report_title">This week you freed %1$s</string>
-    <string name="notif_weekly_report_body">See the full breakdown.</string>
+    <string name="notif_weekly_report_body">Pick what is worth clearing next.</string>
     <plurals name="notif_weekly_report_body_with_notifications">
         <item quantity="one">%1$d notification tracked this week, too.</item>
         <item quantity="other">%1$d notifications tracked this week, too.</item>
     </plurals>
+
+    <!-- The button on the expanded notification. Three labels rather than ten: the verb has
+         to match what the screen behind it actually does, and nothing finer than that is
+         worth the translation. -->
+    <string name="notif_action_clean">Clean now</string>
+    <string name="notif_action_boost">Boost now</string>
+    <string name="notif_action_view">View details</string>
+
+    <!-- The meter label, for the signals that are measured as a percentage. -->
+    <string name="notif_meter_free">%1$d%% free</string>
+    <string name="notif_meter_used">%1$d%% used</string>
 </resources>

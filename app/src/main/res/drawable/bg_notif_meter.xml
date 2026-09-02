@@ -1,0 +1,21 @@
+<!-- The severity meter's track and fill. Only percentage signals get one: a bar behind a
+     byte count would be a shape with no scale to read it against. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <shape android:shape="rectangle">
+            <corners android:radius="8dp" />
+            <solid android:color="@color/notif_meter_track" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape android:shape="rectangle">
+                <corners android:radius="8dp" />
+                <gradient
+                    android:angle="0"
+                    android:endColor="#FFC445FE"
+                    android:startColor="#FF077EFC" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

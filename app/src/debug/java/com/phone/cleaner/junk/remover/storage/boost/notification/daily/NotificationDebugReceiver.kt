@@ -47,6 +47,7 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
             try {
                 when (action) {
                     ACTION_SCAN -> scan()
+                    ACTION_SEED -> seed()
                     ACTION_PREPARE -> prepare(intent)
                     ACTION_RUN -> run()
                     ACTION_POST -> post(intent, app)
@@ -77,6 +78,40 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
 
         Log.i(TAG, "scan: done, ${merged.readings.size} readings")
         merged.readings.values.forEach { Log.i(TAG, "  $it") }
+    }
+
+    /**
+     * Writes a snapshot in which every candidate sits comfortably past its threshold.
+     *
+     * A test device is usually a clean device — 84% free, a handful of screenshots — so the
+     * planner has nothing honest to say and correctly stays quiet, which leaves no way to
+     * look at the notification itself. This fabricates the readings rather than lowering
+     * the thresholds, so the rules under test are still the shipped ones.
+     *
+     * Follow with `NOTIF_POST` for one candidate's UI, or `NOTIF_RUN` for the real decision
+     * taken on top of these readings.
+     */
+    private suspend fun seed() {
+        val nowMs = System.currentTimeMillis()
+        val settings = NotificationSettings.resolve()
+
+        val readings = NotificationCandidate.entries.map { candidate ->
+            val threshold = settings.threshold(candidate)
+            val value = when (candidate.direction) {
+                ThresholdDirection.ABOVE -> threshold * PAST_THRESHOLD_FACTOR
+                ThresholdDirection.BELOW -> threshold / PAST_THRESHOLD_FACTOR
+            }
+            when (candidate.signal.unit) {
+                SignalUnit.BYTES -> SignalReading.ofBytes(candidate.signal, value.toLong(), nowMs)
+                SignalUnit.COUNT -> SignalReading.ofCount(candidate.signal, value.toInt(), nowMs)
+                SignalUnit.PERCENT -> SignalReading.ofPercent(candidate.signal, value.toInt(), nowMs)
+            }
+        }
+
+        stateStore.recordSnapshot(SignalSnapshot.of(readings).toJson(), heavyScanAt = nowMs)
+
+        Log.i(TAG, "seed: ${readings.size} synthetic readings written")
+        readings.forEach { Log.i(TAG, "  $it") }
     }
 
     /**
@@ -185,6 +220,7 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
         const val TAG = "CleanerNotif"
 
         const val ACTION_SCAN = "NOTIF_SCAN"
+        const val ACTION_SEED = "NOTIF_SEED"
         const val ACTION_PREPARE = "NOTIF_PREPARE"
         const val ACTION_RUN = "NOTIF_RUN"
         const val ACTION_POST = "NOTIF_POST"
@@ -193,6 +229,9 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
 
         const val EXTRA_CANDIDATE = "candidate"
         const val EXTRA_FIRST_WEEK_STEP = "firstWeekStep"
+
+        /** How far past its threshold a seeded reading sits, either side of it. */
+        const val PAST_THRESHOLD_FACTOR = 3.0
 
         /** Past the 48-hour grace, and past day 7 if the sequence is being exercised. */
         const val AGED_INSTALL_DAYS = 10L
