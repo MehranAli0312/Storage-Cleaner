@@ -1,0 +1,123 @@
+---
+description: project rule file. Architecture, UI, Figma-to-Compose.
+alwaysApply: true
+---
+
+#Project Rules
+
+This is the **only** rule file. Write all code inside these rules and the existing repo patterns. Reuse first. Do not invent parallel architecture, navigation, DI, permission, or delete flows.
+
+**Reuse → Extend → Implement.** Never rebuild.
+
+---
+
+## Stack
+
+Kotlin · Jetpack Compose · Material 3 · MVVM + Clean Architecture · **Koin only** · Navigation Compose · Coroutines + Flow · **StateFlow** (not LiveData) · DataStore · Coil · Lottie · Shimmer · ML Kit · Firebase (Analytics, Crashlytics, Remote Config) · Glance · OkHttp if needed · minSdk 24 · compile/target 37 · Java 11
+
+
+---
+
+## Architecture
+
+```text
+UI → ViewModel → UseCase → Repository → DataSource
+```
+
+- **UI:** render state, user events, navigation. No Repository, DataSource, MediaStore, file IO, or business logic.
+- **ViewModel:** thin. State + UseCases. `viewModelScope`. Never `GlobalScope`.
+- **UseCase:** business rules and multi-step work.
+- **Repository:** data abstraction. No UI logic.
+- **DataSource:** MediaStore, file system, Android APIs.
+- Domain layer: no Android APIs (`Context`, `Uri`, `Cursor`, `Bitmap`, MediaStore types).
+- State: `private val _uiState = MutableStateFlow(...)` + `val uiState = _uiState.asStateFlow()`.
+- Prefer sealed UI states (`Loading` / `Content` / `Empty` / `Error`). No impossible boolean combos.
+- Cancel previous scan before starting a new one. No fake delays instead of real work.
+- One focused type per file. Do not add unused interfaces or one-impl wrappers.
+
+---
+
+## Screen files (mandatory)
+
+`*Screen.kt` is a thin entry only: collect state, navigate, wire callbacks. Tiny private helpers (&lt; ~15 lines) only if extracting hurts clarity.
+
+**Do not keep in `*Screen.kt`:** enums / sealed types, UI `data class`es, static lists, list / item / shimmer / empty / card composables.
+
+```text
+ui/screens/<feature>/
+├── <Feature>Screen.kt     # entry + orchestration
+├── components/            # list, item, shimmer, empty, bars, dialogs
+├── models/                # tabs, filters, presentation models
+└── data/                  # static configs only if not domain
+```
+
+Shared UI → `ui/common/`. Feature-only → feature `components/` / `models/`. Domain models stay in `domain/models`.
+
+Follow existing splits: `ui/screens/aicleaner/`, `ui/screens/whatsapp/components/`, `ui/screens/states/`.
+
+---
+
+## App flows (reuse these)
+
+**Nav:** Splash → Language (if needed) → Dashboard (Home / Tools / Settings). Use existing Navigation Compose graphs. No new nav system.
+
+**Permissions:** `AppPermissionManager` + `PermissionNoticeCard` + `runWithRoute` / `runWithPermissions`. If permission is missing: show the notice, **do not navigate**. Do not invent a per-feature permission screen.
+
+**Clean / delete:** `DeleteConfirmationDialog` → `navigateToCleanerProcessing` → `deletePathsAwait(paths)` → real delete → MediaStore refresh → `CleanerSuccess`. Success only after the real operation. Reuse `CleanerSession`. Same flow for AI / WhatsApp / Duplicate / Junk / other file cleaners.
+
+**Scans:** off main thread, cancellable, lifecycle-aware. No heavy work in Composables.
+
+---
+
+## Comments (mandatory)
+
+**This project is comment-free. Never add a comment to any file.**
+
+- No `//`, no `/* */`, no KDoc `/** */`, no XML `<!-- -->`, no TODO / FIXME / region markers, no commented-out code.
+- This applies to every file you create or edit: Kotlin, Gradle KTS, XML, manifest, resources, JSON.
+- Never re-add comments that were removed, and never explain code in a trailing comment.
+- Make the code self-explanatory instead: clear names, small focused functions, extracted composables, sealed states, named constants instead of magic values.
+- If something truly cannot be understood without prose, that is a signal to rename or split it, not to comment it.
+- Only exception: strings that merely look like comments (URLs such as `"https://..."`, `content://`, `market://`) stay as they are.
+
+---
+
+## UI and resources
+
+- Reuse theme colors, typography, and existing components (`FeatureCategoryCard`, `AiStorage`, `PermissionNoticeCard`, etc.) before creating new ones.
+- No hardcoded user-facing strings or URLs. Use `strings.xml` / plurals / content descriptions.
+- Match existing coding style. Smallest safe change. Do not rewrite unrelated files.
+- Register new VM / UseCase / Repo / DataSource in existing Koin modules only.
+
+---
+
+## Figma → Compose (MCP)
+
+When the user pastes a Figma URL or asks to match a Figma frame, this section is mandatory.
+
+Parse `https://www.figma.com/design/:fileKey/...?node-id=30-4778` → `fileKey` + `nodeId` `30:4778` (hyphen → colon). Do not guess a node id.
+
+### Always
+
+1. Inspect the **existing** screen, ViewModel, nav, state, and reusable components **before** any UI change.
+2. Pull design via Figma MCP: `get_design_context` first (primary). Use screenshot only to orient or verify. Download real icons/images via MCP assets.
+3. Treat MCP output as a **reference**. Adapt it to this repo: Compose + Material 3 + existing theme/components. Never paste React/Tailwind.
+4. If the named screen already exists: **update/refactor it**. Do not create a duplicate screen.
+5. Preserve behavior, ViewModel, and navigation unless the design is UI-only.
+6. Use **actual Figma assets** when MCP provides them. No placeholder icons, drawn SVGs, or “close enough” images.
+7. Match spacing, padding, size, type, color, corner radius, alignment, and layout as closely as possible.
+8. Map Figma colors/type to existing theme tokens when they match. Add a resource only when the design introduces a new token the theme does not have.
+9. After coding, compare the result to the Figma frame and these rules; fix mismatches.
+
+### Do not
+
+- New architecture, DI, or dependencies for a UI refresh
+- New screen when an existing one was named
+- Skip MCP and rebuild from memory/screenshot if MCP is available
+- Hardcode copy that belongs in `strings.xml`
+
+### How users will ask (follow the same intent)
+
+**Update existing screen:** inspect `BatteryManagerScreen` (or the named screen) first, then match the Figma node; keep logic/nav; reuse components; use MCP assets.
+
+**New UI from Figma:** implement the frame in this project’s architecture; reuse components; use MCP assets; no placeholders.
