@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Generic, format-agnostic strings used by the built-in native ad templates. -->
+    <string name="ads_attribution_label" translatable="false">Ad</string>
+    <string name="ads_slot_loading">Loading ad…</string>
+
+    <!--
+      Default AdMob application id, referenced by this module's manifest.
+
+      This is Google's sample id, so a project that has not configured anything yet still builds and
+      serves test ads. The consuming app MUST override it - either with a resValue per build type
+      (see app/build.gradle.kts) or a string resource of the same name. App resources take
+      precedence over library resources.
+    -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+</resources>

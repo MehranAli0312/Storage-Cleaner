@@ -39,7 +39,8 @@ import org.koin.dsl.module
 
 val localModule = module {
     single { androidContext().contentResolver }
-    single { PurchaseHelper(androidContext()) }
+    // The pro-status store comes from appAdsModule; billing is the only thing that resolves it.
+    single { PurchaseHelper(androidContext(), get()) }
     single { AllDocumentsSource() }
 
     single { AppDataStore(get()) }

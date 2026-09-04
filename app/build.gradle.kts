@@ -11,7 +11,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.phone.cleaner.junk.remover.storage.boost.test"
+        applicationId = "com.phone.cleaner.junk.remover.storage.boost"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -21,12 +21,36 @@ android {
     }
 
     buildTypes {
+        debug {
+            /*
+             * The AdMob application id. `:ads` points its manifest meta-data at
+             * @string/admob_app_id and AdsConfig reads the same resource, so this one value
+             * configures both and they cannot drift apart.
+             *
+             * Debug is pinned to Google's official test app id.
+             */
+            resValue("string", "admob_app_id", "ca-app-pub-3940256099942544~3347511713")
+        }
+
         release {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+
+            /*
+             * ============================ ACTION REQUIRED ============================
+             * Replace this placeholder with the AdMob application id for this app from the
+             * AdMob console. It is left obviously unfilled rather than defaulted to anything
+             * that would work, because a real-looking id here would ship silently.
+             *
+             * Until it is replaced the SDK simply fails to initialise in release and no ad is
+             * requested - which is also what the empty release ad units in ads/build.gradle.kts
+             * already guarantee. Both must be filled before ads can serve in release.
+             * =========================================================================
+             */
+            resValue("string", "admob_app_id", "ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY")
         }
     }
     compileOptions {
@@ -46,6 +70,7 @@ android {
 
 dependencies {
     api(project(":common"))
+    api(project(":ads"))
 
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
@@ -106,6 +131,9 @@ dependencies {
     implementation(libs.firebase.crashlytics)
     implementation(libs.firebase.analytics)
     implementation(libs.firebase.config)
+
+    // # Remote Config carries its ad settings as one JSON string; this parses it.
+    implementation(libs.gson)
 
 
     implementation(libs.compose.beforeafter)

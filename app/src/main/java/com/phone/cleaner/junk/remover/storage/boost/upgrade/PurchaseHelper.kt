@@ -14,6 +14,7 @@ import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
+import com.phone.cleaner.junk.remover.storage.boost.ads.ProStatusStore
 import com.phone.cleaner.junk.remover.storage.boost.topLevel.MyApp
 import com.phone.cleaner.junk.remover.storage.boost.upgrade.Constants.skuList
 import com.example.common.Constants.isProVersion
@@ -24,7 +25,10 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.regex.Pattern
 
-class PurchaseHelper(private val context: Context) {
+class PurchaseHelper(
+    private val context: Context,
+    private val proStatusStore: ProStatusStore,
+) {
 
     private var billingClient: BillingClient? = null
     private val productDetailsList = CopyOnWriteArrayList<ProductDetails>()
@@ -89,13 +93,23 @@ class PurchaseHelper(private val context: Context) {
                 } else {
                     _statusText.value = "Billing Client Connection Failure"
                     showLog("Billing setup failed: ${billingResult.debugMessage}")
+                    // No answer is coming. Close the question rather than leaving pro status
+                    // UNKNOWN, which would block every full-screen ad for the whole session.
+                    proStatusStore.resolveUnknownAsFree()
                 }
             }
 
             override fun onBillingServiceDisconnected() {
                 _statusText.value = "Billing Client Connection Lost"
+                // Deliberately does not resolve pro status. Auto-reconnection will re-run the
+                // purchase check, and a drop between connecting and the query returning is
+                // precisely the case where calling the user FREE would show a subscriber an ad.
+                // Leaving it UNKNOWN costs at most one skipped ad.
             }
-        }) ?: context.showToast(context.getString(R.string.error_billing_issue))
+        }) ?: run {
+            proStatusStore.resolveUnknownAsFree()
+            context.showToast(context.getString(R.string.error_billing_issue))
+        }
     }
 
     private fun queryAllProducts() {
@@ -199,6 +213,7 @@ class PurchaseHelper(private val context: Context) {
         MyApp.addPurchasedProduct(item)
         MyApp.setPurchased(true)
         isProVersion.postValue(true)
+        proStatusStore.resolve(isPro = true)
         acknowledgePurchase(item)
     }
 
@@ -285,13 +300,18 @@ class PurchaseHelper(private val context: Context) {
                 }
                 MyApp.setPurchased(true)
                 isProVersion.postValue(true)
+                proStatusStore.resolve(isPro = true)
                 callback(true)
             } else {
                 MyApp.setPurchased(false)
                 isProVersion.postValue(false)
+                proStatusStore.resolve(isPro = false)
                 callback(false)
             }
-        } ?: callback(false)
+        } ?: run {
+            proStatusStore.resolveUnknownAsFree()
+            callback(false)
+        }
     }
 
     fun checkPurchase() {
@@ -310,10 +330,12 @@ class PurchaseHelper(private val context: Context) {
                 }
                 MyApp.setPurchased(true)
                 isProVersion.postValue(true)
+                proStatusStore.resolve(isPro = true)
             } else {
                 MyApp.setPurchased(false)
                 isProVersion.postValue(false)
+                proStatusStore.resolve(isPro = false)
             }
-        }
+        } ?: proStatusStore.resolveUnknownAsFree()
     }
 }

@@ -8,18 +8,26 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import com.example.ads.AdsManager
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
 import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationStateStore
 import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationTapTracker
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.applyAppImmersiveSystemBars
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.MainScreen
 import com.phone.cleaner.junk.remover.storage.boost.widget.WidgetNavigation
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
 class MainActivity : AppCompatActivity() {
 
     private val notificationStateStore: NotificationStateStore by inject()
+    private val adsManager: AdsManager by inject()
+    private val appFirebaseRemote: AppFirebaseRemote by inject()
+    private val networkConnectivityChecker: NetworkConnectivityChecker by inject()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,7 +41,35 @@ class MainActivity : AppCompatActivity() {
         window.applyAppImmersiveSystemBars()
         handleLaunchIntent(intent)
 
+        startAdsForFirstActivity()
+
         goToNext()
+    }
+
+    /**
+     * The two ad prerequisites that need an Activity or a network, started the moment there is one.
+     *
+     * Neither blocks the UI: the splash is already composing while these run, and it waits on the
+     * Remote Config result with a ceiling rather than on either of these coroutines.
+     */
+    private fun startAdsForFirstActivity() {
+        // The UMP form, if this user is due one. Cached consent was already applied during
+        // Application#onCreate, so a returning user in a region that needs no form sees nothing.
+        lifecycleScope.launch {
+            runCatching { adsManager.requestConsent(this@MainActivity) }
+        }
+
+        // Remote Config itself is started from MyApp, a beat earlier than any Activity exists.
+        // A fetch that failed because the device was offline is worth one more try when it comes
+        // back. `drop(1)` skips the checker's replay of the state we already had at subscribe time.
+        lifecycleScope.launch {
+            runCatching {
+                networkConnectivityChecker.observeActiveInternet()
+                    .drop(1)
+                    .filter { isOnline -> isOnline }
+                    .collect { appFirebaseRemote.refreshIfFetchFailed() }
+            }
+        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

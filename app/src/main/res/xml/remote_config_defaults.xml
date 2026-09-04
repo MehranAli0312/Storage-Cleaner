@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bundled Remote Config defaults - the values a device that has never fetched runs on.
+
+  fullAd stays 0 (off) here and must stay 0. A first-ever session has no fetched config to trust,
+  so this file is what it reads, and shipping a 1 would mean a brand-new install shows an
+  interstitial before Firebase has ever been asked. Turning the placement on is a console change:
+  set cleaner_ads_config to {"splashScreen":{"fullAd":1}} there, and every device that has fetched
+  once keeps that value from then on, including offline.
+
+  Scale (com.example.ads.AdRemoteStyles.fullscreen): 0 off, 1 interstitial, 2 app open.
+-->
+<defaultsMap>
+    <entry>
+        <key>cleaner_ads_config</key>
+        <value>{"splashScreen":{"fullAd":0}}</value>
+    </entry>
+</defaultsMap>
