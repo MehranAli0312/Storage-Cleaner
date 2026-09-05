@@ -33,10 +33,15 @@ class AppPermissionManager(
     }
 
     fun runWithPermission(permission: AppPermission, onGranted: () -> Unit) {
-        if (AppPermissionChecker.isGranted(appContext, permission)) {
+        runWithPermissions(listOf(permission), onGranted)
+    }
+
+    fun runWithPermissions(permissions: List<AppPermission>, onGranted: () -> Unit) {
+        val missing = permissions.firstOrNull { !AppPermissionChecker.isGranted(appContext, it) }
+        if (missing == null) {
             onGranted()
         } else {
-            requestAttention(permission)
+            requestAttention(missing)
         }
     }
 
@@ -49,12 +54,7 @@ class AppPermissionManager(
     }
 
     fun runWithRoute(route: String, onGranted: () -> Unit) {
-        val permission = AppPermissionRoutes.permissionForRoute(route)
-        if (permission == null) {
-            onGranted()
-        } else {
-            runWithPermission(permission, onGranted)
-        }
+        runWithPermissions(AppPermissionRoutes.permissionsForRoute(route), onGranted)
     }
 
     /** Switch card + pulse when user taps a blocked action. */

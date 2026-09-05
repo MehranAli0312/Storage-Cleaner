@@ -23,9 +23,9 @@
               <option name="connection">
                 <ConnectionSetting>
                   <option name="appId" value="com.phone.cleaner.junk.remover.storage.boost.test" />
-                  <option name="mobileSdkAppId" value="1:812813935301:android:5bcf733e71fa8e07fc46ac" />
-                  <option name="projectId" value="ai-phone-cleaner-junk-remover" />
-                  <option name="projectNumber" value="812813935301" />
+                  <option name="mobileSdkAppId" value="1:258932724431:android:0cf94be562a7234d0f9dba" />
+                  <option name="projectId" value="cleanertest-90c39" />
+                  <option name="projectNumber" value="258932724431" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

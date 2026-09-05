@@ -39,7 +39,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.NotificationConsentViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ThemeViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.WhatsAppMediaVM
-import com.phone.cleaner.junk.remover.storage.boost.upgrade.UpgradeViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProViewModel
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
@@ -167,6 +167,6 @@ val viewModelModule = module {
     viewModel { InternetSpeedTestViewModel(get(), get()) }
     viewModel { PhotoCompressViewModel(getMediaFilesUseCase = get()) }
     viewModel { VideoCompressViewModel(getMediaFilesUseCase = get()) }
-    viewModel { UpgradeViewModel(purchaseHelper = get()) }
+    viewModel { ProViewModel(proPlanConfig = get(), billingManager = get(), proStatusStore = get()) }
 
 }

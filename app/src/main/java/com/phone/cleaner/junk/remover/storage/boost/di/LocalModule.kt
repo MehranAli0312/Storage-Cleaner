@@ -30,9 +30,11 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.VideoDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
 import com.phone.cleaner.junk.remover.storage.boost.data.local.whatsAppMedia.WhatsAppMediaDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.whatsAppMedia.WhatsAppMediaDataSourceImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.local.ProPlanConfig
 import com.phone.cleaner.junk.remover.storage.boost.data.receiver.BatteryReceiverManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionManager
-import com.phone.cleaner.junk.remover.storage.boost.upgrade.PurchaseHelper
+import com.phone.cleaner.junk.remover.storage.boost.upgrade.Constants
+import com.pdfutility.billing.BillingManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
@@ -40,7 +42,8 @@ import org.koin.dsl.module
 val localModule = module {
     single { androidContext().contentResolver }
     // The pro-status store comes from appAdsModule; billing is the only thing that resolves it.
-    single { PurchaseHelper(androidContext(), get()) }
+    single { ProPlanConfig() }
+    single { BillingManager(androidContext()).setSubscriptions(Constants.skuList) }
     single { AllDocumentsSource() }
 
     single { AppDataStore(get()) }

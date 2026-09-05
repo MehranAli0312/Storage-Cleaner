@@ -374,6 +374,39 @@
     <string name="error_billing_launch_failed">Could not open the purchase screen.</string>
     <string name="error_not_found">Not found</string>
 
+    <string name="pro_restore">Restore</string>
+    <string name="pro_upgrade_title">Upgrade to Pro</string>
+    <string name="pro_summary_free_trial">Get all Premium features free for %1$d days\nthen %2$s per week. Cancel Anytime</string>
+    <string name="pro_summary_weekly">Get all Premium features for %1$s per week.\nCancel Anytime</string>
+    <string name="pro_summary_yearly">Get all Premium features for %1$s annually.\nCancel Anytime</string>
+    <string name="pro_summary_generic">Get all Premium features. Cancel Anytime</string>
+    <string name="pro_whats_included">What’s Included</string>
+    <string name="pro_feature_unlimited_cleaning">Unlimited Storage Cleaning</string>
+    <string name="pro_feature_ads_free">Get Ads Free Experience</string>
+    <string name="pro_feature_compressor">Photo &amp; Video Compressor</string>
+    <string name="pro_enable_free_trial">Enable Free Trial</string>
+    <string name="pro_choose_plan">Choose Plan</string>
+    <string name="pro_from_today">From today</string>
+    <string name="pro_trial_until">To %1$s</string>
+    <string name="pro_trial_end_date_format">MMM d, yyyy</string>
+    <string name="pro_weekly_access">Weekly Access</string>
+    <string name="pro_one_week">1 Week</string>
+    <string name="pro_annual">Annual</string>
+    <string name="pro_one_year">1 Year</string>
+    <string name="pro_footer_free_trial">%1$d Days Free Trial, then %2$s/week</string>
+    <string name="pro_footer_weekly">Weekly Payment %1$s</string>
+    <string name="pro_footer_yearly">Annually Payment %1$s</string>
+    <string name="pro_try_for_free">Try for Free</string>
+    <string name="pro_continue">Continue</string>
+    <string name="pro_no_payment_now">No payment now!</string>
+    <string name="pro_auto_renewal_note">Subscription with auto-renewal. Cancel Anytime</string>
+    <string name="pro_purchase_success">Purchase successful</string>
+    <string name="pro_purchase_already_owned">You already own this plan</string>
+    <string name="pro_purchase_cancelled">Purchase cancelled</string>
+    <string name="pro_purchase_failed">Purchase failed. %1$s</string>
+    <string name="pro_price_loading">Loading price…</string>
+    <string name="pro_plan_unavailable">This plan is currently unavailable</string>
+
     <!-- Process Manager -->
     <string name="process_manager">Hibernate Apps</string>
     <string name="tool_process_manager">Hibernate Apps</string>

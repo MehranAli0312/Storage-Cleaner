@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.brandGradientBackground
@@ -44,6 +45,8 @@ fun AppButton(
     verticalPadding: Dp = 14.dp,
     iconSize: Dp = 20.dp,
     enabled: Boolean = true,
+    textStyle: TextStyle? = null,
+    trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(cornerRadius)
     val clickableModifier = if (enabled) {
@@ -89,7 +92,7 @@ fun AppButton(
 
         Text(
             text = text,
-            style = MaterialTheme.typography.labelLarge.copy(
+            style = (textStyle ?: MaterialTheme.typography.labelLarge).copy(
                 color = contentColor
             ),
         )
@@ -102,6 +105,11 @@ fun AppButton(
                 tint = contentColor,
                 size = iconSize,
             )
+        }
+
+        if (trailingContent != null) {
+            Spacer(modifier = Modifier.width(8.dp))
+            trailingContent()
         }
     }
 }

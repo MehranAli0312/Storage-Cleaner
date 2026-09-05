@@ -81,6 +81,15 @@ object AppPermissionRoutes {
 
     fun hasInScreenPermissionUi(route: String?): Boolean = route in selfGatedTabRoutes
 
+    fun permissionsForRoute(route: String): List<AppPermission> {
+        if (route.startsWith("APP_ACTIVITY_DETAILS_SCREEN/") &&
+            route.endsWith(AppUsageMetric.NOTIFICATIONS.name)
+        ) {
+            return listOf(AppPermission.NotificationAccess, AppPermission.UsageAccess)
+        }
+        return listOfNotNull(permissionForRoute(route))
+    }
+
     fun permissionForRoute(route: String): AppPermission? {
         // Both usage tools are the same list, so what they ask for is decided by the metric
         // in the route: Notification stats leads with the tally it is built on, Screen time

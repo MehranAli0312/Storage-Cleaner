@@ -11,7 +11,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.phone.cleaner.junk.remover.storage.boost"
+        applicationId = "com.phone.cleaner.junk.remover.storage.boost.test"
         minSdk = 24
         targetSdk = 37
         versionCode = 1
@@ -71,6 +71,7 @@ android {
 dependencies {
     api(project(":common"))
     api(project(":ads"))
+    api(project(":billing"))
 
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
@@ -146,9 +147,5 @@ dependencies {
     implementation(libs.androidx.media3.effect)
 
     implementation(libs.play.services.mlkit.image.labeling)
-
-//  # Billing
-    implementation(libs.billing.ktx)
-
 
 }

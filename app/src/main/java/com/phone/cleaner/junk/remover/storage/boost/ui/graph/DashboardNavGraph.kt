@@ -36,7 +36,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessMa
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerSuccessScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerStartScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.LocalizeScreen
-import com.phone.cleaner.junk.remover.storage.boost.upgrade.UpgradeScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.ProScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.SettingScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.success.SuccessScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.WAAudioSeeAllScreen
@@ -676,7 +676,7 @@ private fun addProScreen(
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.ProScreenRoute.route
     ) {
-        UpgradeScreen(navController = navController)
+        ProScreen(navController = navController)
     }
 }
 

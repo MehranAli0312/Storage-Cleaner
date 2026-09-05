@@ -32,3 +32,4 @@ rootProject.name = "Cleaner-Compose"
 include(":app")
 include(":common")
 include(":ads")
+include(":billing")

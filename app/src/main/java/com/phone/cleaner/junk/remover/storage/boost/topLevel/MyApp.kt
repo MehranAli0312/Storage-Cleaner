@@ -12,7 +12,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ads.ProStatusStore
 import com.phone.cleaner.junk.remover.storage.boost.ads.appAdsModule
 import com.phone.cleaner.junk.remover.storage.boost.ads.splashAdsLoads
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
-import com.phone.cleaner.junk.remover.storage.boost.upgrade.PurchaseHelper
 import com.phone.cleaner.junk.remover.storage.boost.di.localModule
 import com.phone.cleaner.junk.remover.storage.boost.di.notificationModule
 import com.phone.cleaner.junk.remover.storage.boost.di.repositoryModule
@@ -23,11 +22,15 @@ import com.example.common.Constants.isProVersion
 import com.google.firebase.Firebase
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.google.firebase.analytics.analytics
+import com.pdfutility.billing.BillingManager
+import com.pdfutility.billing.presentation.states.BillingState
+import com.pdfutility.billing.presentation.states.QueryResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.Koin
@@ -144,8 +147,29 @@ class MyApp : Application() {
             // Billing has to be asked at launch, not when the upgrade screen opens: until it
             // answers, pro status is UNKNOWN and no full-screen ad may be presented at all.
             applicationScope.launch {
-                runCatching { koin.get<PurchaseHelper>().billingSetup() }
-                    .onFailure { koin.get<ProStatusStore>().resolveUnknownAsFree() }
+                val proStatusStore = koin.get<ProStatusStore>()
+                runCatching {
+                    val billingManager = koin.get<BillingManager>()
+                    billingManager.startConnection()
+                    val connected = billingManager.connectionState.first {
+                        it == BillingState.CONNECTED || it == BillingState.CONNECT_FAILED
+                    } == BillingState.CONNECTED
+
+                    if (!connected) {
+                        proStatusStore.resolveUnknownAsFree()
+                        return@runCatching
+                    }
+
+                    when (val response = billingManager.queryPurchases()) {
+                        is QueryResponse.Success -> {
+                            val isPro = response.data.isNotEmpty()
+                            setPurchased(isPro)
+                            proStatusStore.resolve(isPro = isPro)
+                        }
+
+                        else -> proStatusStore.resolveUnknownAsFree()
+                    }
+                }.onFailure { proStatusStore.resolveUnknownAsFree() }
             }
         }
     }
