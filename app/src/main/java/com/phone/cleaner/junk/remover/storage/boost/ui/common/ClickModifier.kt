@@ -1,55 +1,53 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.common
 
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.awaitFirstDown
-import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.composed
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 
-enum class ButtonState { Pressed, Idle }
+private const val PRESSED_SCALE = 0.95f
 
-
-fun Modifier.click(onClick: () -> Unit = {}) = composed {
-    this.clickable(interactionSource = remember { MutableInteractionSource() },
+fun Modifier.click(enabled: Boolean = true, onClick: () -> Unit = {}) = composed {
+    this.clickable(
+        interactionSource = remember { MutableInteractionSource() },
         indication = null,
-        onClick = {
-            onClick()
-        })
-
+        enabled = enabled,
+        onClick = onClick,
+    )
 }
 
-fun Modifier.bounceClick(onClick: () -> Unit = {}) = composed {
-    var buttonState by remember { mutableStateOf(ButtonState.Idle) }
+fun Modifier.bounceClick(
+    enabled: Boolean = true,
+    pressedScale: Float = PRESSED_SCALE,
+    onClick: () -> Unit = {},
+) = composed {
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
-        if (buttonState == ButtonState.Pressed) 0.90f else 1f,
-        label = ""
+        targetValue = if (isPressed) pressedScale else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioNoBouncy,
+            stiffness = Spring.StiffnessMediumLow,
+        ),
+        label = "bounceScale",
     )
+
     this
         .graphicsLayer {
             scaleX = scale
             scaleY = scale
         }
-        .click {
-            onClick()
-        }
-        .pointerInput(buttonState) {
-            awaitPointerEventScope {
-                buttonState = if (buttonState == ButtonState.Pressed) {
-                    waitForUpOrCancellation()
-                    ButtonState.Idle
-                } else {
-                    awaitFirstDown(false)
-                    ButtonState.Pressed
-                }
-            }
-        }
+        .clickable(
+            interactionSource = interactionSource,
+            indication = null,
+            enabled = enabled,
+            onClick = onClick,
+        )
 }
-
