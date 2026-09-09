@@ -8,16 +8,12 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 
-/**
- * Material 3 roles (light / dark):
- * - [background] — screen content (#F1F4FD / #080B0F)
- * - [surface] — app bar & bottom bar chrome (#FDFDFD / #0F1216)
- * - [secondaryContainer] — generic cards on content background
- * - [onBackground] / [onSurface] — primary text
- * - [onSurfaceVariant] — secondary / muted text
- * Brand [primary] / [tertiary] stay constant across themes.
- */
+private const val FIXED_FONT_SCALE = 1f
+
 private val DarkColorPalette = darkColorScheme(
     primary = AppMainColor,
     onPrimary = White,
@@ -70,8 +66,14 @@ fun MyAppTheme(
     val colorScheme = if (darkTheme) DarkColorPalette else LightColorPalette
     val typography = if (darkTheme) TypographyDark else Typography
     val extendedColors = if (darkTheme) DarkExtendedColors else LightExtendedColors
+    val systemDensity = LocalDensity.current
+    val fixedFontScaleDensity = remember(systemDensity.density) {
+        Density(density = systemDensity.density, fontScale = FIXED_FONT_SCALE)
+    }
 
     CompositionLocalProvider(
+        LocalDensity provides fixedFontScaleDensity,
+
         LocalExtendedColors provides extendedColors,
         // Default content (Text/Icon without explicit color) = primary readable text
         LocalContentColor provides colorScheme.onBackground,
