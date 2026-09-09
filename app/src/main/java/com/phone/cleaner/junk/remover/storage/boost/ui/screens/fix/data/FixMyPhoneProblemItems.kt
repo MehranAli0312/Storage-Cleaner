@@ -70,7 +70,7 @@ val fixMyPhoneProblemItems: List<FixMyPhoneProblemItem> = listOf(
     ),
     FixMyPhoneProblemItem(
         problem = FixMyPhoneProblem.SOMETHING_ELSE,
-        icon = R.drawable.phone_cleaner,
+        icon = R.drawable.fix_phone,
         title = R.string.fix_problem_other,
         subtitle = R.string.fix_problem_other_desc,
     ),

@@ -66,7 +66,7 @@ private fun PhoneCleanerWidgetContent(junkSizeBytes: Long) {
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Image(
-                    provider = ImageProvider(R.drawable.phone_cleaner),
+                    provider = ImageProvider(R.drawable.fix_phone),
                     contentDescription = null,
                     modifier = GlanceModifier.size(48.dp),
                 )

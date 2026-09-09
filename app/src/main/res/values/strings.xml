@@ -532,8 +532,8 @@
     <string name="calendar_day_sat">Sat</string>
 
     <!-- App Usage -->
-    <string name="tool_app_usage">Screen Time</string>
-    <string name="tool_app_usage_desc">See which apps hold the screen, and for how long</string>
+    <string name="screen_time">Screen Time</string>
+    <string name="tool_screen_time_desc">See which apps hold the screen, and for how long</string>
     <string name="tool_notification_stats">Notification Stats</string>
     <string name="tool_notification_stats_desc">See which apps interrupt you the most</string>
     <string name="app_usage_row_secondary">%1$s &#183; %2$s</string>

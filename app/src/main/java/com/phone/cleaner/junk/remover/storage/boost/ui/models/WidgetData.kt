@@ -13,8 +13,8 @@ data class WidgetItem(
 
 val widgetItems = listOf(
     WidgetItem(
-        id = "phone_cleaner",
-        iconRes = R.drawable.phone_cleaner,
+        id = "fix_phone",
+        iconRes = R.drawable.fix_phone,
         titleRes = R.string.widget_phone_cleaner,
         descriptionRes = R.string.widget_phone_cleaner_desc,
         actionRes = R.string.clean,

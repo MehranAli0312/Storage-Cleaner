@@ -63,18 +63,10 @@ fun HomeFixMyPhoneCard(
                 modifier = Modifier.weight(1f),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(
-                    modifier = Modifier
-                        .background(White, CircleShape)
-                        .padding(7.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.phone_cleaner),
-                        contentDescription = null,
-                        modifier = Modifier.size(24.dp),
-                    )
-                }
+                Image(
+                    painter = painterResource(R.drawable.fix_phone),
+                    contentDescription = null
+                )
 
                 Spacer(modifier = Modifier.width(10.dp))
 

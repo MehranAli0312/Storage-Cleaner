@@ -37,7 +37,7 @@ internal fun AppUsageMetric.labelRes(): Int = when (this) {
 @StringRes
 internal fun AppUsageMetric.toolTitleRes(): Int = when (this) {
     AppUsageMetric.NOTIFICATIONS -> R.string.tool_notification_stats
-    AppUsageMetric.SCREEN_TIME, AppUsageMetric.TIMES_OPENED -> R.string.tool_app_usage
+    AppUsageMetric.SCREEN_TIME, AppUsageMetric.TIMES_OPENED -> R.string.screen_time
 }
 
 /**

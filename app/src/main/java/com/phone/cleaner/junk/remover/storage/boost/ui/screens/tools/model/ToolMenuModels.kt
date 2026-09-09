@@ -81,7 +81,7 @@ val toolMenuSections: List<ToolMenuSection> = listOf(
                 route = NavRoute.BatteryManagerScreenRoute.route,
             ),
             FeatureCardModel(
-                icon = R.drawable.battery_manager,
+                icon = R.drawable.battery_drain,
                 title = R.string.battery_usage,
                 subtitle = R.string.tool_battery_usage_desc,
                 route = NavRoute.BatteryUsageScreenRoute.route,
@@ -95,15 +95,15 @@ val toolMenuSections: List<ToolMenuSection> = listOf(
             // rather than one screen with a picker: the user already knows which of the two
             // questions they came to ask.
             FeatureCardModel(
-                icon = R.drawable.app_usage,
-                title = R.string.tool_app_usage,
-                subtitle = R.string.tool_app_usage_desc,
+                icon = R.drawable.screen_time,
+                title = R.string.screen_time,
+                subtitle = R.string.tool_screen_time_desc,
                 route = NavRoute.AppActivityDetailsScreenRoute.createRoute(
                     AppUsageMetric.SCREEN_TIME,
                 ),
             ),
             FeatureCardModel(
-                icon = R.drawable.app_usage,
+                icon = R.drawable.notification_stats,
                 title = R.string.tool_notification_stats,
                 subtitle = R.string.tool_notification_stats_desc,
                 route = NavRoute.AppActivityDetailsScreenRoute.createRoute(
