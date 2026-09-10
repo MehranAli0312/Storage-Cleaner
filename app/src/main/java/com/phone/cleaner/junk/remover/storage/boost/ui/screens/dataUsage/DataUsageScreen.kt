@@ -52,7 +52,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.compone
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.wholePercentText
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.DataUsageContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DataUsageViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.formatPreciseStorageSize
+import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.openAppDataUsageSettings
 import org.koin.androidx.compose.koinViewModel
 
@@ -201,7 +201,7 @@ private fun DataUsageReportContent(
                 UsageTrendChart(
                     values = report.dailyBytes,
                     slotLabels = dayOfMonthLabels(report.dailyBytes.size),
-                    formatAxis = { bytes -> bytes.formatPreciseStorageSize() },
+                    formatAxis = { bytes -> bytes.formatStorageSize() },
                     modifier = Modifier.padding(
                         start = 6.dp,
                         end = 6.dp,
@@ -244,7 +244,7 @@ private fun DataUsageHero(report: DataUsageReport) {
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         Text(
-            text = report.totalBytes.formatPreciseStorageSize(),
+            text = report.totalBytes.formatStorageSize(),
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = 26.sp,
                 color = MaterialTheme.colorScheme.onBackground,

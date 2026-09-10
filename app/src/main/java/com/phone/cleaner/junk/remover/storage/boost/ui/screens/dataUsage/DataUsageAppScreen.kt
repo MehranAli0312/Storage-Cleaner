@@ -51,7 +51,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.compone
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.sharePercentText
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.DataUsageContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DataUsageViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.formatPreciseStorageSize
+import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.openAppDataUsageSettings
 import org.koin.androidx.compose.koinViewModel
 
@@ -222,7 +222,7 @@ private fun DataUsageAppBody(
         Spacer(Modifier.height(8.dp))
 
         Text(
-            text = usage.bytes.formatPreciseStorageSize(),
+            text = usage.bytes.formatStorageSize(),
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = 30.sp,
                 color = MaterialTheme.colorScheme.onBackground,

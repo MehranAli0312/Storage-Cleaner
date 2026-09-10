@@ -4,7 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.util.formatPreciseStorageSize
+import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 
 /** How many apps count as the ones worth acting on, and so carry the "Heavy" badge. */
 internal const val HEAVY_APP_COUNT = 3
@@ -18,7 +18,7 @@ internal const val HEAVY_APP_COUNT = 3
  */
 @Composable
 internal fun dataUsageShareText(bytes: Long, totalBytes: Long): String {
-    val size = bytes.formatPreciseStorageSize()
+    val size = bytes.formatStorageSize()
     val share = sharePercentText(bytes = bytes, totalBytes = totalBytes) ?: return size
     return stringResource(R.string.data_usage_filter_label, size, share)
 }
