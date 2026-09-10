@@ -12,11 +12,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 
-/**
- * White/black base with soft brand glows:
- * top-right = tertiary (purple), bottom-left = primary (blue).
- * Alphas differ for light vs dark so the atmosphere matches each theme.
- */
 @Composable
 internal fun SplashAmbientBackground(modifier: Modifier = Modifier) {
     val colorScheme = MaterialTheme.colorScheme

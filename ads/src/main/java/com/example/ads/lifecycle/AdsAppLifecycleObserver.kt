@@ -14,14 +14,6 @@ import com.example.ads.internal.AdsRuntimeState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
-/**
- * Tracks foreground state for the ad gate and, optionally, shows an app open ad when the app
- * returns to the foreground.
- *
- * This replaces the ad-specific half of the app's own `AppObserver`. The app keeps whatever
- * lifecycle logic it needs for its own features; everything ad-related lives here so a new project
- * gets app open handling by registering one object.
- */
 class AdsAppLifecycleObserver internal constructor(
     private val adsManager: AdsManager,
     private val state: AdsRuntimeState,
@@ -30,19 +22,12 @@ class AdsAppLifecycleObserver internal constructor(
 
     private var currentActivity: Activity? = null
 
-    /**
-     * When set, the app open ad is shown on each foreground transition. Return false to skip - for
-     * example while a splash screen is still running, or when the app itself brought the user back.
-     */
     var appOpenEnabled: () -> Boolean = { false }
 
-    /** Placement used for the app open ad. */
     var appOpenPlacement: AdPlacement = AdPlacement.Default
 
-    /** Invoked after an app open attempt completes, whether or not an ad was shown. */
     var onAppOpenFinished: (AdResult) -> Unit = {}
 
-    /** Registers this observer for both process lifecycle and activity tracking. */
     fun register(application: Application) {
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
         application.registerActivityLifecycleCallbacks(this)
@@ -71,7 +56,6 @@ class AdsAppLifecycleObserver internal constructor(
     }
 
     override fun onActivityStarted(activity: Activity) {
-        // Never retarget while an ad owns the screen: the ad's own Activity would be captured.
         if (!state.fullScreenAdVisible.value) currentActivity = activity
     }
 

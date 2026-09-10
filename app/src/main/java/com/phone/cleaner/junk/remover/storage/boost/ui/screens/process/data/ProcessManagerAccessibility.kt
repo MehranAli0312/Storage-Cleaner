@@ -27,11 +27,6 @@ object ProcessManagerAccessibility {
         return false
     }
 
-    /**
-     * Opens our own service's accessibility page directly instead of dropping the user on the
-     * accessibility list, where they would have to dig through "Installed apps" to find us.
-     * The deep link is not honoured by every OEM, so the plain list stays as the fallback.
-     */
     fun openAccessibilitySettings(context: Context) {
         val component = ComponentName(context, ForceStopAccessibilityService::class.java)
             .flattenToString()
@@ -39,15 +34,12 @@ object ProcessManagerAccessibility {
 
         val intents = mutableListOf<Intent>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // Settings reads the target service off EXTRA_COMPONENT_NAME; without it the page
-            // falls back to the plain list, which is exactly what we are trying to skip.
             intents += Intent(ACTION_ACCESSIBILITY_DETAILS_SETTINGS).apply {
                 putExtra(Intent.EXTRA_COMPONENT_NAME, component)
                 putExtra(EXTRA_FRAGMENT_ARG_KEY, component)
                 putExtra(EXTRA_SHOW_FRAGMENT_ARGUMENTS, args)
             }
         }
-        // Older versions still scroll to and highlight the row when given the same args.
         intents += Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
             putExtra(EXTRA_FRAGMENT_ARG_KEY, component)
             putExtra(EXTRA_SHOW_FRAGMENT_ARGUMENTS, args)
@@ -56,17 +48,14 @@ object ProcessManagerAccessibility {
 
         intents.forEach { intent ->
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            // An action the OEM does not ship throws, and the next intent takes over.
             if (runCatching { context.startActivity(intent) }.isSuccess) return
         }
     }
 
-    /** Force stop is only tapped on the user's behalf while a stop run is active. */
     fun isAutomaticClickAllowed(): Boolean {
         return ProcessManagerSession.isFlowActive
     }
 
-    // Settings' own action and keys for pointing at a single row; not exposed through the SDK.
     private const val ACTION_ACCESSIBILITY_DETAILS_SETTINGS =
         "android.settings.ACCESSIBILITY_DETAILS_SETTINGS"
     private const val EXTRA_FRAGMENT_ARG_KEY = ":settings:fragment_args_key"

@@ -25,7 +25,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // The value is emitted into BuildConfig verbatim, so a String needs its own quotes.
             buildConfigField("String", "AD_UNIT_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
             buildConfigField("String", "AD_UNIT_NATIVE", "\"ca-app-pub-3940256099942544/2247696110\"")
             buildConfigField("String", "AD_UNIT_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
@@ -73,7 +72,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.process)
 
-    // Compose - the ad UI lives in this module.
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
@@ -81,19 +79,15 @@ dependencies {
     implementation(libs.androidx.material3)
     debugImplementation(libs.androidx.ui.tooling)
 
-    // Koin - the module ships its own DI module.
     implementation(platform(libs.koin.bom))
     implementation(libs.koin)
     implementation(libs.koin.android)
     api(libs.koin.androidx.compose)
 
-    // Shimmer placeholder while an ad slot is loading.
     implementation(libs.shimmer.compose)
 
-    // GMA Next-Gen SDK (replaces the legacy play-services-ads).
     api(libs.admob.ads.next.gen)
 
-    // UMP consent - unchanged by the Next-Gen migration.
     api(libs.user.messaging)
 
     testImplementation(libs.junit)

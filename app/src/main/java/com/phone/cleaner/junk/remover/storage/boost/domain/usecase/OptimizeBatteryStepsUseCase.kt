@@ -11,9 +11,6 @@ class OptimizeBatteryStepsUseCase(
     private val optimizeHelper: BatteryOptimizeHelper,
 ) {
 
-    /**
-     * Runs only [steps] in enum order: start → apply → complete/skip.
-     */
     suspend operator fun invoke(
         steps: Collection<BatteryOptimizeStep>,
         onStepStarted: (BatteryOptimizeStep) -> Unit,

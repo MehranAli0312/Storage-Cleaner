@@ -7,15 +7,6 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.coroutines.resume
 
-/**
- * Every number the notification system decides on, with its default in code and its live
- * value in Remote Config.
- *
- * Thresholds and weights move as a campaign is tuned, and a release per adjustment is too
- * slow to learn anything from; the defaults here are what a device uses before it has ever
- * fetched, and after that Remote Config wins. [MASTER_KILL] is the one that matters most:
- * it stops the whole system on every device without shipping anything.
- */
 object NotificationConfig {
 
     const val MASTER_KILL = "notif_master_kill"
@@ -43,25 +34,12 @@ object NotificationConfig {
     const val STORAGE_DROP_PERCENT = "notif_storage_drop_percent"
     const val STORAGE_DROP_BOOST = "notif_storage_drop_boost"
 
-    /** `notif_threshold_c_junk`, `notif_weight_c_junk`, and so on for every candidate. */
     fun thresholdKey(candidateId: String): String = "notif_threshold_$candidateId"
 
     fun weightKey(candidateId: String): String = "notif_weight_$candidateId"
 
-    /**
-     * The retire switch, one per candidate.
-     *
-     * A candidate whose uninstall delta goes positive has to leave the pool that day, and
-     * a release is too slow for that. Turning this off drops it from scoring entirely,
-     * however good its click-through looks.
-     */
     fun enabledKey(candidateId: String): String = "notif_enabled_$candidateId"
 
-    /**
-     * What a device uses until it has fetched, and the fallback for anything Remote Config
-     * does not carry. Candidate thresholds and weights come from the candidates themselves
-     * so the two lists cannot drift apart.
-     */
     val defaults: Map<String, Any> = buildMap {
         put(MASTER_KILL, false)
         put(SLOT_HOUR_DEFAULT, 20L)
@@ -95,12 +73,6 @@ object NotificationConfig {
     }
 }
 
-/**
- * One resolved reading of the config, taken at the start of a run.
- *
- * A run reads it once rather than asking Remote Config per lookup, so a fetch that lands
- * mid-run cannot leave one decision using a threshold and the next using another.
- */
 class NotificationSettings private constructor(
     private val remoteConfig: FirebaseRemoteConfig?,
 ) {
@@ -130,7 +102,6 @@ class NotificationSettings private constructor(
     val storageDropPercent: Int get() = long(NotificationConfig.STORAGE_DROP_PERCENT).toInt()
     val storageDropBoost: Double get() = double(NotificationConfig.STORAGE_DROP_BOOST)
 
-    /** The three silences the win-back ladder fires on, in order. */
     val winbackDays: List<Int>
         get() = listOf(
             long(NotificationConfig.WINBACK_DAYS_1).toInt(),
@@ -161,8 +132,6 @@ class NotificationSettings private constructor(
             else -> 0L
         }
         val remote = remoteConfig?.getLong(key) ?: return fallback
-        // A key Remote Config has never heard of reads as 0, which is never a sane hour,
-        // cap or day count — so an unknown key falls back rather than silently disabling.
         return if (remote == 0L) fallback else remote
     }
 
@@ -178,13 +147,6 @@ class NotificationSettings private constructor(
 
     companion object {
 
-        /**
-         * Fetches once, then reads.
-         *
-         * The fetch is given a short budget and its failure is not an error: a device with
-         * no network still has the last activated values, or the in-code defaults, and the
-         * run continues on those rather than skipping the day.
-         */
         suspend fun resolve(): NotificationSettings {
             val remoteConfig = runCatching {
                 Firebase.remoteConfig.also { it.setDefaultsAsync(NotificationConfig.defaults) }
@@ -199,7 +161,6 @@ class NotificationSettings private constructor(
             return NotificationSettings(remoteConfig)
         }
 
-        /** Long enough for a fetch on a slow link, short enough not to hold a worker open. */
         private const val FETCH_TIMEOUT_MS = 8_000L
     }
 }

@@ -5,15 +5,12 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.DataUsageRepor
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkType
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.UsagePeriod
 
-/** What the Data Usage screen has to show for the selected filters. */
 sealed interface DataUsageContent {
 
     data object Loading : DataUsageContent
 
-    /** The platform will not answer usage queries until Usage Access is granted. */
     data object PermissionRequired : DataUsageContent
 
-    /** Access is granted and the month genuinely has no traffic on this transport. */
     data object Empty : DataUsageContent
 
     data class Error(@StringRes val messageRes: Int) : DataUsageContent

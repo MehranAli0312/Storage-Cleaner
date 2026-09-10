@@ -16,10 +16,6 @@ import java.io.File
 
 internal object ProcessManagerAppActions {
 
-    /**
-     * [finishWhenLeft] makes App Info drop off the back stack once the user leaves it, so the
-     * stop flow never resurfaces a settings page it already handled.
-     */
     fun openSettings(
         context: Context,
         packageName: String,
@@ -32,7 +28,6 @@ internal object ProcessManagerAppActions {
         context.startActivity(intent)
     }
 
-    /** Same action as Proceed on the start screen: begin the run and open the first App Info page. */
     fun startForceStopRun(context: Context) {
         val first = ProcessManagerSession.start() ?: return
         openSettings(
@@ -81,7 +76,6 @@ internal object ProcessManagerAppActions {
         }
     }
 
-    /** The APK is copied into the cache so it can be handed out through the FileProvider. */
     suspend fun shareApk(context: Context, app: AppInfo) {
         val sharedUri = withContext(Dispatchers.IO) {
             runCatching {

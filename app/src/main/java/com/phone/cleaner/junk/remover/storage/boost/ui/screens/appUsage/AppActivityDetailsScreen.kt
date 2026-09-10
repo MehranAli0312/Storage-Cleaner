@@ -38,13 +38,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppActivityViewModel
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-/**
- * Every app the device used on one day, ranked by [metric].
- *
- * This is the first screen of both usage tools — Screen time and Notification stats are the
- * same list reading a different figure. The metric is fixed by whichever tool opened it, so
- * there is no picker: the answer the user came for is the one already on screen.
- */
 @Composable
 fun AppActivityDetailsScreen(
     navController: NavHostController,
@@ -57,7 +50,6 @@ fun AppActivityDetailsScreen(
     val permissionState by permissionManager.uiState.collectAsStateWithLifecycle()
     val content = state.content
 
-    // Both permissions are granted in Settings, so a grant only shows up on the way back.
     LifecycleResumeEffect(Unit) {
         if (content is AppActivityContent.UsageAccessRequired ||
             content is AppActivityContent.NotificationAccessRequired

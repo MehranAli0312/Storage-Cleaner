@@ -63,10 +63,6 @@ class JunkCleanerRepositoryImpl(
         repositoryScope.launch {
             _uiState.update { it.copy(isScanning = true) }
 
-            // This runs from `init`, i.e. the moment Koin builds the repository — before any
-            // storage permission has necessarily been granted. An escaping exception in a launched
-            // coroutine takes down the process, so a failed scan degrades to "nothing found" and
-            // clears the scanning flag instead. The next scanAll() picks up whatever is readable.
             val scanResult = runCatching {
                 withContext(Dispatchers.IO) {
                     coroutineScope {

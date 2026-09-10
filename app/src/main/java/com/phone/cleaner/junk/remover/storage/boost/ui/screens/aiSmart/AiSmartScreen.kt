@@ -40,13 +40,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SortByAiViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.states.SortByAiUiState
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * The AI tab: every smart album the on-device labeller has sorted, as a grid.
- *
- * The screen is not permission-gated at the route, the same way the Contacts tab is not: the tab
- * has to be reachable for the dashboard's own notice card to explain what is missing, so a
- * refused scan is shown here as a message rather than as a tab that will not open.
- */
 @Composable
 fun AiSmartScreen(
     navController: NavHostController,
@@ -58,8 +51,6 @@ fun AiSmartScreen(
     val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    // The scan is shared with whatever else reads it, so this only ever starts one that is not
-    // already running — and never before the grant that lets it read the library at all.
     LaunchedEffect(hasAllFilesAccess) {
         if (hasAllFilesAccess) viewModel.ensureScan(context)
     }
@@ -89,9 +80,6 @@ fun AiSmartScreen(
             menuItems = {},
         )
 
-        // Without the grant no scan was ever started, so the state sits at Idle and the grid
-        // would shimmer forever. The dashboard notice card above already says how to fix it;
-        // this only has to say why there is nothing here.
         val state = uiState
         when {
             !hasAllFilesAccess || state is SortByAiUiState.PermissionRequired -> MediaEmptyHint(
@@ -133,8 +121,6 @@ private fun ColumnScope.CategoryGrid(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        // Albums appear as the labeller works through the library, so the grid says how far
-        // along it is rather than letting a half-sorted set read as the finished answer.
         if (state.isPartial && state.totalCount > 0) {
             item(span = { GridItemSpan(maxLineSpan) }, key = "scan_progress") {
                 Text(

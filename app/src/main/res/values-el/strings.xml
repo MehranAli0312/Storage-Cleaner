@@ -37,13 +37,11 @@
     <string name="audio">Ήχος</string>
     <string name="video">Βίντεο</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">Αρχεία APK</string>
     <string name="large_files">Μεγάλα αρχεία</string>
     <string name="memory_used">Χρησιμοποιημένη μνήμη</string>
     <string name="no_media_found">Δεν βρέθηκαν %1$s</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Πίσω</string>
     <string name="images">Εικόνες</string>
     <string name="files">Αρχεία</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Διαγραφή (%1$d δ)</string>
     <string name="deletion_success_freed">Ελευθερώθηκε χώρος</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Καθαριστής τηλεφώνου</string>
     <string name="widget_phone_cleaner_desc">Ισχυρό widget για γρήγορη απελευθέρωση χώρου</string>
     <string name="widget_clean_size">Καθαρισμός %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Έξοδος</string>
     <string name="settings_exit_desc">Πατήστε για έξοδο</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Διπλότυπες φωτογραφίες</string>
     <string name="similar_photos">Παρόμοιες φωτογραφίες</string>
     <string name="image_categories">Έξυπνες κατηγορίες</string>
@@ -152,7 +148,6 @@
     <string name="go">Μετάβαση</string>
     <string name="allow">Να επιτρέπεται</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Αφαίρεση διπλότυπων</string>
     <string name="tool_remove_duplicate_desc">Βρείτε διπλότυπες φωτογραφίες, βίντεο και αρχεία</string>
     <string name="tool_battery_manager">Διαχείριση μπαταρίας</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Δόνηση</string>
     <string name="vibration_desc">Απενεργοποιήστε τη δόνηση για μεγαλύτερη διάρκεια μπαταρίας</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Η βελτιστοποίηση ολοκληρώθηκε</string>
     <string name="battery_successful_desc">Οι επιλεγμένες ρυθμίσεις μπαταρίας εφαρμόστηκαν</string>
     <string name="battery_information">Πληροφορίες μπαταρίας</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Αν σας αρέσει η εφαρμογή μας,\nαφήστε μια αξιολόγηση "</string>
     <string name="done">Τέλος</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Χωρίς σύνδεση δικτύου</string>
     <string name="no_network_connection_subtitle">Ενεργοποιήστε το Wi-Fi ή τα δεδομένα κινητής για να μετρήσετε την ταχύτητα λήψης και αποστολής.</string>
     <string name="later">Αργότερα</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Αποτυχία αποθήκευσης συμπιεσμένων βίντεο</string>
     <string name="home_junk_scanning_hint">Έλεγχος για προσωρινή μνήμη, προσωρινά αρχεία και υπολείμματα…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Ελευθερώστε χώρο</string>
     <string name="upgrade_subtitle">Διαγράψτε ό,τι δεν χρειάζεστε</string>
     <string name="upgrade_photos">Φωτογραφίες</string>
@@ -354,15 +346,12 @@
     <string name="phone">Τηλέφωνο</string>
     <string name="no_data">Χωρίς δεδομένα</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Πρόβλημα χρέωσης. Δοκιμάστε ξανά.</string>
     <string name="error_sku_not_valid">Αυτό το προϊόν δεν είναι διαθέσιμο.</string>
     <string name="error_already_purchased">Έχει ήδη αγοραστεί!</string>
     <string name="error_billing_launch_failed">Δεν ήταν δυνατό το άνοιγμα της οθόνης αγοράς.</string>
     <string name="error_not_found">Δεν βρέθηκε</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Αδρανοποίηση εφαρμογών</string>
     <string name="tool_process_manager">Αδρανοποίηση εφαρμογών</string>
     <string name="tool_process_manager_desc">Σταματήστε τις ενεργές εφαρμογές για να ελευθερώσετε μνήμη και να αυξήσετε την ταχύτητα</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">Σταμάτησαν %1$d εφαρμογές</string>
     <string name="force_stop_accessibility_description">Επιτρέπει στην Αδρανοποίηση εφαρμογών να πατά «Αναγκαστική διακοπή» στις ρυθμίσεις εφαρμογών κατά την αυτόματη λειτουργία.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Ιδιότητες</string>
     <string name="property_type">Τύπος</string>
     <string name="property_version">Έκδοση</string>

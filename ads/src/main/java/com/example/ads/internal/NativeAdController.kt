@@ -13,15 +13,6 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
 import kotlinx.coroutines.suspendCancellableCoroutine
 
-/**
- * Serves native ads.
- *
- * Uses the Next-Gen preloader so a warm ad is usually available instantly, falling back to a direct
- * load when the buffer is empty. Every poll hands out a *distinct* `NativeAd`, so two slots on the
- * same screen never share one ad - the bug the old single global `Native` instance had.
- *
- * Ownership passes to the caller: the composable that receives the ad destroys it on dispose.
- */
 internal class NativeAdController(
     private val gate: AdGate,
     private val config: com.example.ads.AdsConfig,
@@ -43,7 +34,6 @@ internal class NativeAdController(
         return loadDirect(adUnitId, placement)
     }
 
-    /** Warms the buffer for a placement without handing out an ad. */
     fun preload(placement: AdPlacement) {
         val adUnitId = gate.resolveRequestableUnit(AdFormat.NATIVE, placement) ?: return
         startPreloadingIfNeeded(adUnitId)
@@ -76,7 +66,6 @@ internal class NativeAdController(
                 }
             }
 
-            // Callbacks may arrive on a background thread; nothing here touches views.
             NativeAdLoader.load(
                 AdRequests.native(adUnitId),
                 object : NativeAdLoaderCallback {

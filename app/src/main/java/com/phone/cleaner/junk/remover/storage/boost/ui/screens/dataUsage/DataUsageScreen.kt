@@ -56,13 +56,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.openAppDataUsageSettings
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * Which apps ate the period's data, ranked heaviest first.
- *
- * The list is the screen: the month's total is one line above it and the day-by-day shape is
- * collapsed underneath, because "which app should I throttle" is the question this tool is
- * opened with and a chart answers a different one.
- */
 @Composable
 fun DataUsageScreen(
     navController: NavHostController,
@@ -75,7 +68,6 @@ fun DataUsageScreen(
 
     var showFilterSheet by remember { mutableStateOf(false) }
 
-    // Usage Access is granted in Settings, so the result only shows up on the way back.
     LifecycleResumeEffect(Unit) {
         if (state.content is DataUsageContent.PermissionRequired) viewModel.refresh()
         onPauseOrDispose { }
@@ -164,7 +156,6 @@ private fun DataUsageReportContent(
     onLimitClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // Survives a filter change so the section does not silently re-collapse under the user.
     var breakdownExpanded by rememberSaveable { mutableStateOf(false) }
 
     LazyColumn(
@@ -180,8 +171,6 @@ private fun DataUsageReportContent(
             DataUsageAppRow(
                 usage = usage,
                 totalBytes = report.totalBytes,
-                // Ranked heaviest first, so the badge is simply the head of the list — and
-                // only where there is real traffic behind it.
                 isHeavy = index < HEAVY_APP_COUNT && usage.bytes > 0L,
                 showDivider = index < report.apps.lastIndex,
                 onClick = { onAppClick(usage.app.packageName) },
@@ -214,12 +203,6 @@ private fun DataUsageReportContent(
     }
 }
 
-/**
- * First, middle and last day of the month, as the design marks them.
- *
- * The chart spaces its labels evenly across the plot, so the days in between are blanks
- * rather than missing entries — naming all thirty-one is unreadable at this width.
- */
 private fun dayOfMonthLabels(days: Int): List<String> {
     if (days <= 0) return emptyList()
 
@@ -232,7 +215,6 @@ private fun dayOfMonthLabels(days: Int): List<String> {
     }
 }
 
-/** The period's total, and how much of it the listed apps actually account for. */
 @Composable
 private fun DataUsageHero(report: DataUsageReport) {
     val appBytes = remember(report.apps) { report.apps.sumOf { it.bytes } }

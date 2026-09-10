@@ -49,14 +49,6 @@ fun OnboardScreen(
     val isLastPage = currentPage == pages.lastIndex
     val isAdPage = pages.getOrNull(currentPage) == OnboardPageType.Ad
 
-    /**
-     * Onboarding hands straight over to Home.
-     *
-     * The notification permission is deliberately *not* asked for here. Onboarding runs once
-     * and only for a first install, so an ask placed here never reaches anyone who already
-     * had the app — and on a build where onboarding is skipped it never reaches anyone at
-     * all. The dashboard asks instead, which every user passes through.
-     */
     fun finishOnboarding() {
         splashViewModel.writeSplashStatus()
         goToHome(navController)
@@ -130,4 +122,3 @@ fun OnboardScreen(
         }
     }
 }
-

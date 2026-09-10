@@ -26,7 +26,6 @@ class NetworkConnectivityChecker(
         isCurrentlyConnected()
     }
 
-    /** Current status, for a one-shot check such as re-validating just before a test runs. */
     fun currentStatus(): NetworkStatus {
         val manager = connectivityManager
         val network = manager.activeNetwork
@@ -79,7 +78,6 @@ class NetworkConnectivityChecker(
 
     private fun NetworkCapabilities?.toStatus(): NetworkStatus {
         if (this == null) {
-            // Nothing is connected: airplane mode explains it when it is on.
             return NetworkStatus.Unavailable(
                 if (isAirplaneModeOn()) NetworkIssue.AIRPLANE_MODE else NetworkIssue.NO_NETWORK,
             )
@@ -93,8 +91,6 @@ class NetworkConnectivityChecker(
             return NetworkStatus.Unavailable(NetworkIssue.CAPTIVE_PORTAL)
         }
 
-        // Validated means the system actually reached the internet through this network,
-        // which is the difference between "Wi-Fi connected" and "Wi-Fi that works".
         if (!hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
             return NetworkStatus.Unavailable(NetworkIssue.NO_INTERNET)
         }

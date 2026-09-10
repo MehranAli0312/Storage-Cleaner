@@ -5,11 +5,6 @@ import android.media.AudioManager
 import android.provider.Settings
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.BatteryOptimizeStep
 
-/**
- * Applies each battery-saving action.
- * Returns true when the step was applied (or partially applied), false when it could not run
- * (typically missing [Settings.System.canWrite]).
- */
 class BatteryOptimizeHelper(
     private val context: Context,
 ) {

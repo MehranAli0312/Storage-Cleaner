@@ -12,9 +12,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * "Original 51.43 GB" / "Compressed 8.4 MB" pair shown under a compression preview.
- */
 @Composable
 internal fun CompressSizeSummary(
     label: String,

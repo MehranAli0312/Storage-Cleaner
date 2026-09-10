@@ -37,13 +37,11 @@
     <string name="audio">Аудио</string>
     <string name="video">Видео</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">Файлы APK</string>
     <string name="large_files">Большие файлы</string>
     <string name="memory_used">Использовано памяти</string>
     <string name="no_media_found">%1$s не найдено</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Назад</string>
     <string name="images">Изображения</string>
     <string name="files">Файлы</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Удалить (%1$d с)</string>
     <string name="deletion_success_freed">Освобождено</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Очистка телефона</string>
     <string name="widget_phone_cleaner_desc">Мощный виджет для быстрого освобождения места</string>
     <string name="widget_clean_size">Очистить %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Выход</string>
     <string name="settings_exit_desc">Нажмите, чтобы выйти</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Дубликаты фото</string>
     <string name="similar_photos">Похожие фото</string>
     <string name="image_categories">Умные категории</string>
@@ -152,7 +148,6 @@
     <string name="go">Перейти</string>
     <string name="allow">Разрешить</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Удалить дубликаты</string>
     <string name="tool_remove_duplicate_desc">Найдите дубликаты фото, видео и файлов</string>
     <string name="tool_battery_manager">Менеджер батареи</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Вибрация</string>
     <string name="vibration_desc">Отключите вибрацию, чтобы продлить работу батареи</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Оптимизация завершена</string>
     <string name="battery_successful_desc">Выбранные настройки батареи применены</string>
     <string name="battery_information">Сведения о батарее</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Если вам нравится наше приложение,\nпожалуйста, оцените нас "</string>
     <string name="done">Готово</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Нет подключения к сети</string>
     <string name="no_network_connection_subtitle">Включите Wi-Fi или мобильные данные, чтобы измерить скорость загрузки и отдачи.</string>
     <string name="later">Позже</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Не удалось сохранить сжатое видео</string>
     <string name="home_junk_scanning_hint">Проверка кеша, временных файлов и остатков…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Очистите память</string>
     <string name="upgrade_subtitle">Избавьтесь от ненужного</string>
     <string name="upgrade_photos">Фото</string>
@@ -354,15 +346,12 @@
     <string name="phone">Телефон</string>
     <string name="no_data">Нет данных</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Проблема с оплатой. Повторите попытку.</string>
     <string name="error_sku_not_valid">Этот товар недоступен.</string>
     <string name="error_already_purchased">Уже куплено!</string>
     <string name="error_billing_launch_failed">Не удалось открыть экран покупки.</string>
     <string name="error_not_found">Не найдено</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Гибернация приложений</string>
     <string name="tool_process_manager">Гибернация приложений</string>
     <string name="tool_process_manager_desc">Останавливайте работающие приложения, чтобы освободить память и ускорить телефон</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">Остановлено приложений: %1$d</string>
     <string name="force_stop_accessibility_description">Позволяет гибернации приложений нажимать «Остановить» в настройках приложений в автоматическом режиме.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Свойства</string>
     <string name="property_type">Тип</string>
     <string name="property_version">Версия</string>

@@ -37,13 +37,11 @@
     <string name="audio">オーディオ</string>
     <string name="video">動画</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">APK ファイル</string>
     <string name="large_files">大きなファイル</string>
     <string name="memory_used">使用中の容量</string>
     <string name="no_media_found">%1$s が見つかりません</string>
 
-    <!-- WA Cleaner -->
     <string name="back">戻る</string>
     <string name="images">画像</string>
     <string name="files">ファイル</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">削除 (%1$d 秒)</string>
     <string name="deletion_success_freed">解放した容量</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">フォンクリーナー</string>
     <string name="widget_phone_cleaner_desc">空き容量をすばやく増やせる強力なウィジェット</string>
     <string name="widget_clean_size">%1$s を削除</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">終了</string>
     <string name="settings_exit_desc">タップして終了</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">重複した写真</string>
     <string name="similar_photos">類似した写真</string>
     <string name="image_categories">スマートカテゴリ</string>
@@ -152,7 +148,6 @@
     <string name="go">移動</string>
     <string name="allow">許可</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">重複を削除</string>
     <string name="tool_remove_duplicate_desc">重複した写真・動画・ファイルを検出</string>
     <string name="tool_battery_manager">バッテリー管理</string>
@@ -175,7 +170,6 @@
     <string name="vibration">バイブレーション</string>
     <string name="vibration_desc">バイブをオフにしてバッテリーを長持ちさせる</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">最適化が完了しました</string>
     <string name="battery_successful_desc">選択したバッテリー設定を適用しました</string>
     <string name="battery_information">バッテリー情報</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"アプリをお気に入りいただけましたら、\nぜひ評価をお願いします "</string>
     <string name="done">完了</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">ネットワーク接続がありません</string>
     <string name="no_network_connection_subtitle">Wi-Fi またはモバイルデータをオンにして、ダウンロードとアップロードの速度を測定してください。</string>
     <string name="later">あとで</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">圧縮した動画を保存できませんでした</string>
     <string name="home_junk_scanning_hint">キャッシュ、一時ファイル、残存データを確認中…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">ストレージを整理</string>
     <string name="upgrade_subtitle">不要なものを削除しましょう</string>
     <string name="upgrade_photos">写真</string>
@@ -354,15 +346,12 @@
     <string name="phone">スマートフォン</string>
     <string name="no_data">データなし</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">お支払いに問題が発生しました。もう一度お試しください。</string>
     <string name="error_sku_not_valid">この商品は利用できません。</string>
     <string name="error_already_purchased">すでに購入済みです！</string>
     <string name="error_billing_launch_failed">購入画面を開けませんでした。</string>
     <string name="error_not_found">見つかりません</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">アプリを休止</string>
     <string name="tool_process_manager">アプリを休止</string>
     <string name="tool_process_manager_desc">実行中のアプリを停止してメモリを解放し、動作を高速化します</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">%1$d 個のアプリを停止しました</string>
     <string name="force_stop_accessibility_description">自動モード中に、アプリを休止がアプリ設定の「強制停止」をタップできるようにします。</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">プロパティ</string>
     <string name="property_type">種類</string>
     <string name="property_version">バージョン</string>

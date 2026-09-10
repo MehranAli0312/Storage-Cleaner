@@ -23,8 +23,6 @@ fun CompressDashboardContent(
     val context = LocalContext.current
     val permissionUiState by LocalAppPermissionManager.current.uiState
         .collectAsStateWithLifecycle()
-    // Re-keys the load when storage access flips, so the empty placeholder state is replaced by
-    // real media as soon as the user comes back from the permission screen.
     val storageGranted = permissionUiState.isGranted(AppPermission.AllFilesAccess)
 
     when (contentModel.kind) {

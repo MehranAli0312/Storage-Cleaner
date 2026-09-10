@@ -27,10 +27,6 @@ object AppPermissionChecker {
         return permissions.all { isGranted(context, it) }
     }
 
-    /**
-     * After the user denies contacts permission twice (or selects "Don't ask again"),
-     * the system dialog no longer appears — open app settings instead.
-     */
     fun shouldRequestContactsRuntime(
         activity: Activity,
         hasAttemptedRequest: Boolean,
@@ -44,7 +40,6 @@ object AppPermissionChecker {
         ),
     )
 
-    /** Calendar is the same one-dialog-then-settings story that contacts is. */
     fun shouldRequestCalendarRuntime(
         activity: Activity,
         hasAttemptedRequest: Boolean,
@@ -55,14 +50,6 @@ object AppPermissionChecker {
         permissions = CalendarPermissionHelper.readWritePermissions.toList(),
     )
 
-    /**
-     * Whether the system will still raise a dialog, or whether the only way left is
-     * settings.
-     *
-     * The rationale flag is the platform's own answer to "would asking again do anything",
-     * and it only becomes meaningful once the app has asked at least once — before that a
-     * false reading would send a first-time user to settings for no reason.
-     */
     private fun shouldRequestRuntime(
         activity: Activity,
         hasAttemptedRequest: Boolean,
@@ -77,12 +64,6 @@ object AppPermissionChecker {
         }
     }
 
-    /**
-     * Whether this app is in the platform's list of enabled notification listeners.
-     *
-     * Notification access is not a manifest permission the user can be prompted for — it is
-     * a per-app toggle in Settings, and this is the only way to ask about it.
-     */
     private fun isNotificationAccessGranted(context: Context): Boolean = runCatching {
         context.packageName in NotificationManagerCompat.getEnabledListenerPackages(context)
     }.getOrDefault(false)

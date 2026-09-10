@@ -22,25 +22,6 @@ import com.example.ads.internal.NativeAdController
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import org.koin.compose.koinInject
 
-/**
- * The single public entry point for native ads.
- *
- * There is deliberately no `AdsSmallNative` / `AdsMediumNative` / `AdsCustomNative`: the caller
- * says which *design* it wants and this module picks the template, binds the assets, registers the
- * ad and cleans it up.
- *
- * ```
- * AdsNative(placement = AdPlacement.Result, design = NativeAdDesign.MEDIUM)
- * ```
- *
- * Omit [design] to let the app's `AdSlotStyleProvider` - and therefore Remote Config - decide.
- * Resolution order is: the explicit [design] argument, then the configured design, then nothing. A
- * placement configured for a banner renders nothing here rather than silently substituting a
- * native ad.
- *
- * Each slot owns its own `NativeAd` and destroys it on dispose, so two slots on one screen never
- * share an ad and nothing outlives the composition.
- */
 @Composable
 fun AdsNative(
     placement: AdPlacement,
@@ -60,9 +41,6 @@ fun AdsNative(
     val resolvedDesign = adsManager.styleFor(placement).nativeDesignOr(design) ?: return
 
     var nativeAd by remember(placement, resolvedDesign) { mutableStateOf<NativeAd?>(null) }
-    // Guards the suspend load below: two LaunchedEffect entries can both observe nativeAd == null
-    // before the first one's controller.load() resolves, so the null-check alone is not enough to
-    // stop a second concurrent request - this flag is set synchronously, before suspending.
     var loadRequested by remember(placement, resolvedDesign) { mutableStateOf(false) }
     val currentAd by rememberUpdatedState(nativeAd)
 
@@ -94,4 +72,3 @@ fun AdsNative(
         )
     }
 }
-

@@ -38,13 +38,6 @@ class BatteryReceiverManager(
         }
     }
 
-    /**
-     * The same broadcast, read for the fuller set of values the Device Info screen shows.
-     *
-     * Kept alongside [observeBattery] so battery intent parsing stays in one place; the
-     * two differ only in which of the extras they carry forward. Current draw is not in
-     * the broadcast at all — it is a fuel-gauge property, and many devices decline it.
-     */
     fun observeSpecs(): Flow<BatterySpecs> =
         callbackFlow {
 
@@ -72,7 +65,6 @@ class BatteryReceiverManager(
             voltageMv = getIntExtra(BatteryManager.EXTRA_VOLTAGE, 0).takeIf { it > 0 },
             status = chargeStatus(getIntExtra(BatteryManager.EXTRA_STATUS, -1)),
             health = batteryHealth(getIntExtra(BatteryManager.EXTRA_HEALTH, -1)),
-            // Reported in tenths of a degree; -1 is the platform's "no reading".
             temperatureCelsius = getIntExtra(BatteryManager.EXTRA_TEMPERATURE, -1)
                 .takeIf { it > 0 }
                 ?.let { it / 10f },
@@ -82,12 +74,6 @@ class BatteryReceiverManager(
         )
     }
 
-    /**
-     * Instantaneous current from the fuel gauge, in microamperes.
-     *
-     * Devices without the gauge return [Int.MIN_VALUE], which is not a measurement — zero
-     * is, so the two cannot be collapsed.
-     */
     private fun currentNowMicroAmps(): Int? {
         val batteryManager = context.getSystemService(Context.BATTERY_SERVICE)
             as? BatteryManager ?: return null

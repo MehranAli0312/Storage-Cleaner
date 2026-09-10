@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Brand (matches ui.theme.AppMainColor / AppSecondaryColor) -->
     <color name="app_main">#FF077EFC</color>
     <color name="app_secondary">#FFC445FE</color>
     <color name="app_main_dark">#FF0557B0</color>
@@ -14,15 +13,12 @@
     <color name="white">#FFFFFFFF</color>
     <color name="gray">#747474</color>
     <color name="background_dark">#FF121417</color>
-    <!-- Pre-splash window background; overridden in values-night. Matches the Compose Background. -->
     <color name="splash_background">#FFF1F4FD</color>
     <color name="widget_card_background">#FFFFFFFF</color>
     <color name="widget_button_blue">@color/app_main</color>
     <color name="widget_text_primary">#FF212121</color>
     <color name="widget_text_secondary">#FF212121</color>
 
-    <!-- Notification body. Title and body text come from the compat notification text
-         appearances, which already follow the shade; these two are the parts the app owns. -->
     <color name="notif_meter_track">#FFE3E8F2</color>
     <color name="notif_meter_label">#FF0557B0</color>
 </resources>

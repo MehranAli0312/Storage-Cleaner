@@ -37,10 +37,8 @@ class PhotoGroupScanRepositoryImpl(
         val keepBestShots = MutableStateFlow(false)
         var job: Job? = null
 
-        /** Media library version the cached result was produced from. */
         var scannedVersion: Long? = null
 
-        /** Version the in-flight scan is running against. */
         var scanningVersion: Long? = null
     }
 
@@ -63,14 +61,11 @@ class PhotoGroupScanRepositoryImpl(
             return
         }
 
-        // Version is captured up front, so a change landing mid-scan leaves the result stale and
-        // the next visit rescans rather than trusting a snapshot that missed it.
         val currentVersion = mediaLibraryVersionTracker.version
         val isStale = session.scannedVersion != currentVersion
         val isScanUpToDate = session.job?.isActive == true && session.scanningVersion == currentVersion
 
         if (!force) {
-            // A cached result or an in-flight scan for this exact library version is enough.
             if (!isStale && session.state.value is DuplicateMediaUiState.Content) return
             if (isScanUpToDate) return
         }
@@ -83,7 +78,6 @@ class PhotoGroupScanRepositoryImpl(
             if (showLoading) {
                 session.state.value = DuplicateMediaUiState.Loading
             }
-            // Paths from the previous scan may no longer exist, so start the selection over.
             session.selectedPaths.value = emptySet()
 
             runCatching { loadGroups(kind) }
@@ -137,8 +131,6 @@ class PhotoGroupScanRepositoryImpl(
 
         scope.launch {
             val result = withContext(Dispatchers.IO) {
-                // Trashed rows arrive as content URIs, not readable file paths, so the
-                // resolver is what actually removes them.
                 FileDeleter.deleteFiles(paths, contentResolver)
             }
             val deleted = result.deletedPaths.toHashSet()

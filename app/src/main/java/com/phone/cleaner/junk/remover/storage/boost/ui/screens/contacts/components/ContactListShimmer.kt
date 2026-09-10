@@ -26,17 +26,12 @@ import com.valentinilk.shimmer.Shimmer
 import com.valentinilk.shimmer.ShimmerBounds
 import com.valentinilk.shimmer.shimmer
 
-/**
- * Placeholder that mirrors the contact row layout, shown while the first results are still
- * being scanned so the screen never opens on a blank frame.
- */
 @Composable
 fun ContactListShimmer(
     modifier: Modifier = Modifier,
     groupCount: Int = 4,
     rowsPerGroup: Int = 3,
 ) {
-    // Window bounds keep one highlight travelling across every placeholder in the list.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
 
     LazyColumn(

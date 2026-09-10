@@ -34,7 +34,6 @@ class ContactsHubViewModel(
             return
         }
 
-        // Skip only when we already have content; allow reload after PermissionRequired / Error.
         if (!force && hasLoadedOnce && _uiState.value is ContactsHubUiState.Content) {
             return
         }

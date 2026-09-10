@@ -23,10 +23,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/**
- * The only [AdsManager] implementation. Holds no Activity, no view and no ad - it delegates to the
- * controllers and owns nothing that could outlive a screen.
- */
 internal class DefaultAdsManager(
     private val scope: CoroutineScope,
     private val state: AdsRuntimeState,
@@ -53,21 +49,12 @@ internal class DefaultAdsManager(
 
     private val initializationStarted = MutableStateFlow(false)
 
-    /**
-     * Bumped whenever placement configuration may have changed. Every [keepWarm] subscription
-     * watches it, so one call re-evaluates them all without any of them holding a config reference.
-     */
     private val warmUpGeneration = MutableStateFlow(0)
 
     override fun initialize() {
         if (initializationStarted.value) return
         initializationStarted.value = true
         scope.launch {
-            // Checked first, and independently of SDK initialisation, because it is a local read of
-            // the previous session's UMP answer. On every launch after the first this opens the
-            // gate immediately instead of waiting for requestConsent() to finish its network round
-            // trip in the first Activity - which is what used to delay the first ad request.
-            // On Main because that is the thread UMP is documented to be used from.
             val cachedConsentAllowsAds = withContext(Dispatchers.Main) {
                 consentManager.canRequestAds()
             }
@@ -97,9 +84,8 @@ internal class DefaultAdsManager(
         scope.launch {
             formats.forEach { format ->
                 when (format) {
-                    // The gate resolves the unit and enforces pro/consent/network in both cases.
                     AdFormat.NATIVE -> nativeAds.preload(placement)
-                    AdFormat.BANNER -> Unit // Banners are loaded by the composable that shows them.
+                    AdFormat.BANNER -> Unit
                     else -> fullScreenAds.startPreloading(format, placement)
                 }
             }
@@ -108,13 +94,11 @@ internal class DefaultAdsManager(
 
     override fun preloadFor(placements: List<AdPlacement>) {
         placements.forEach { placement ->
-            // A placement is either full-screen or inline, never both, so the first match wins.
             val fullScreenFormat = fullscreenStyleFor(placement).format
             when {
                 fullScreenFormat != null -> preload(fullScreenFormat, placement = placement)
                 styleFor(placement) is AdSlotStyle.Native ->
                     preload(AdFormat.NATIVE, placement = placement)
-                // Banners are loaded by the composable that shows them; nothing to warm up.
                 else -> Unit
             }
         }
@@ -123,8 +107,6 @@ internal class DefaultAdsManager(
     override fun keepWarm(placements: List<AdPlacement>) {
         if (placements.isEmpty()) return
         scope.launch {
-            // Re-evaluates on two independent signals: the gate opening (SDK + consent) and a
-            // configuration change. Neither the caller nor any screen waits on this coroutine.
             combine(isReady, warmUpGeneration) { ready, _ -> ready }
                 .collect { ready -> if (ready) preloadFor(placements) }
         }
@@ -132,8 +114,6 @@ internal class DefaultAdsManager(
     }
 
     override fun revalidateWarmUp() {
-        // update, not `value += 1`: Remote Config callbacks and lifecycle callbacks can both land
-        // here, and a lost increment would silently skip a re-evaluation.
         warmUpGeneration.update { it + 1 }
     }
 

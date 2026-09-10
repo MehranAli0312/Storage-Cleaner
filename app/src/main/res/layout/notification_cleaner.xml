@@ -1,12 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    The collapsed notification: the app icon, the measured headline, one line of context.
 
-    The colours are not set here. `TextAppearance.Compat.Notification.*` resolves against
-    the shade's own theme rather than the app's, which is the only way a custom layout
-    follows a device between light and dark — a hardcoded #212121 would be invisible on a
-    dark shade, and the app has no say in which one the user is looking at.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"

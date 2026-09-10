@@ -39,7 +39,6 @@ data class ContactMenuSectionDefinition(
     val items: List<ContactMenuItemDefinition>,
 )
 
-/** Static menu structure — counts come from [ContactHubCounts] via ViewModel. */
 val contactMenuSectionDefinitions: List<ContactMenuSectionDefinition> = listOf(
     ContactMenuSectionDefinition(
         titleRes = R.string.contact_section_duplicates,

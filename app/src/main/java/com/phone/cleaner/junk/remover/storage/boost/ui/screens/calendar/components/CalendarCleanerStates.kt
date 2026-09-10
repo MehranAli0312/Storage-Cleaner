@@ -33,7 +33,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
 import com.valentinilk.shimmer.shimmer
 
-/** Month cards drawn empty while the calendar is being read, so the list swaps in place. */
 @Composable
 internal fun CalendarCleanerShimmer(
     modifier: Modifier = Modifier,
@@ -91,7 +90,6 @@ internal fun CalendarCleanerShimmer(
     }
 }
 
-/** Shown when the device calendar holds nothing to clean. */
 @Composable
 internal fun CalendarCleanerEmptyHint(
     @StringRes messageRes: Int,
@@ -112,10 +110,6 @@ internal fun CalendarCleanerEmptyHint(
     }
 }
 
-/**
- * Calendar access is a runtime permission, so the screen asks for it in place rather than
- * showing an empty list the user cannot explain.
- */
 @Composable
 internal fun CalendarPermissionRequiredHint(
     onAllowClick: () -> Unit,

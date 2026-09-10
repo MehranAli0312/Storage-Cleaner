@@ -37,11 +37,6 @@ class InstalledAppsScanner(
         queryLauncherApps(includeSystemApps = true)
     }
 
-    /**
-     * Every package the device can report on — launcher entries plus the background-only
-     * packages usage stats knows about. Process Manager needs the wider set because a
-     * service with no launcher icon can still be holding memory.
-     */
     suspend fun getAllApps(): List<AppInfo> = withContext(Dispatchers.IO) {
         val packageManager = context.packageManager
         val lastUsedByPackage = UsageAccessHelper.getLastUsedTimeByPackage(context)
@@ -49,8 +44,6 @@ class InstalledAppsScanner(
             context = context,
             lookbackHours = RECENT_ACTIVITY_WINDOW_HOURS,
         )
-        // Without Usage Access there is no way to tell activity apart, so every app is
-        // reported as active instead of silently emptying the list.
         val hasActivityData = recentlyActivePackages.isNotEmpty()
         val currentPackage = context.packageName
         val packageNames = queryLauncherPackageNames() +
@@ -175,7 +168,6 @@ class InstalledAppsScanner(
         )
     }
 
-    /** Persistent system packages and active device admins cannot be force stopped. */
     private fun canForceStop(packageName: String, appInfo: ApplicationInfo): Boolean {
         if (appInfo.flags and ApplicationInfo.FLAG_PERSISTENT != 0) return false
         val dpm = context.getSystemService(DevicePolicyManager::class.java) ?: return true

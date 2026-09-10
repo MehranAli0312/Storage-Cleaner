@@ -19,12 +19,6 @@ object AppPermissionLauncher {
         }
     }
 
-    /**
-     * The notification-listener list in Settings.
-     *
-     * There is no per-app variant of this screen that every OEM honours, so the user lands
-     * on the list and finds the app there.
-     */
     private fun createNotificationAccessIntent(): Intent {
         return Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

@@ -40,13 +40,11 @@
     <string name="audio">Audios</string>
     <string name="video">Videos</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">APK Files</string>
     <string name="large_files">Large Files</string>
     <string name="memory_used">Memory Used</string>
     <string name="no_media_found">No %1$s found</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Back</string>
     <string name="images">Images</string>
     <string name="files">Files</string>
@@ -93,7 +91,6 @@
     <string name="delete_dialog_confirm_countdown">Delete (%1$ds)</string>
     <string name="deletion_success_freed">Freed up</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Phone Cleaner</string>
     <string name="widget_phone_cleaner_desc">Powerful widget to quickly free up space</string>
     <string name="widget_clean_size">Clean %1$s</string>
@@ -112,7 +109,6 @@
     <string name="settings_exit">Exit</string>
     <string name="settings_exit_desc">Tap to exit</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Duplicate Photos</string>
     <string name="similar_photos">Similar Photos</string>
     <string name="image_categories">Smart Categories</string>
@@ -165,7 +161,6 @@
     <string name="go">Go</string>
     <string name="allow">Allow</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Remove Duplicate</string>
     <string name="tool_remove_duplicate_desc">Find duplicate photos, videos &amp; files</string>
     <string name="tool_battery_manager">Battery Manager</string>
@@ -188,7 +183,6 @@
     <string name="vibration">Vibration</string>
     <string name="vibration_desc">Switch off vibration to extend battery life</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Optimization complete</string>
     <string name="battery_successful_desc">Selected battery settings have been applied</string>
     <string name="battery_information">Battery Information</string>
@@ -237,7 +231,6 @@
     <string name="rate_us_description">"If you Enjoy using our app,\nPlease rate us "</string>
     <string name="done">Done</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">No Network Connection</string>
     <string name="no_network_connection_subtitle">Turn on Wi-Fi or mobile data to measure your download and upload speeds.</string>
     <string name="later">Later</string>
@@ -328,7 +321,6 @@
     <string name="save_videos_failed">Could not save compressed video</string>
     <string name="home_junk_scanning_hint">Checking cache, temp files, and leftovers…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Clean Your Storage</string>
     <string name="upgrade_subtitle">Get rid of what you don\'t need</string>
     <string name="upgrade_photos">Photos</string>
@@ -367,7 +359,6 @@
     <string name="phone">Phone</string>
     <string name="no_data">No Data</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Billing issue. Please try again.</string>
     <string name="error_sku_not_valid">This product is not available.</string>
     <string name="error_already_purchased">Already purchased!</string>
@@ -407,7 +398,6 @@
     <string name="pro_price_loading">Loading price…</string>
     <string name="pro_plan_unavailable">This plan is currently unavailable</string>
 
-    <!-- Process Manager -->
     <string name="process_manager">Hibernate Apps</string>
     <string name="tool_process_manager">Hibernate Apps</string>
     <string name="tool_process_manager_desc">Put running apps to rest to free memory and boost speed</string>
@@ -442,7 +432,6 @@
     <string name="process_manager_success_message">Stopped %1$d Apps</string>
     <string name="force_stop_accessibility_description">Allows Hibernate Apps to tap Force Stop in app settings during automatic stop.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Properties</string>
     <string name="property_type">Type</string>
     <string name="property_version">Version</string>
@@ -460,7 +449,6 @@
     <string name="unable_to_open_app">Unable to open this app</string>
     <string name="value_unavailable">-</string>
 
-    <!-- Battery Drain -->
     <string name="tool_battery_usage_desc">Find the apps quietly draining your battery</string>
     <string name="battery_usage">Battery Drain</string>
     <string name="battery_drain_screen_on">Screen on</string>
@@ -482,24 +470,20 @@
     <string name="battery_usage_duration_minutes">%1$d min</string>
     <string name="battery_usage_duration_less_than_minute">Less than 1 min</string>
 
-    <!-- Battery Drain: culprit sections -->
     <string name="battery_drain_heavy">Heavy drain</string>
     <string name="battery_drain_moderate">Moderate drain</string>
     <string name="battery_drain_fine">Barely draining</string>
     <string name="battery_drain_heavy_hint">Tap to hibernate</string>
     <string name="battery_drain_other_hint">Tap for app settings</string>
 
-    <!-- Battery Drain: day ribbon -->
     <string name="battery_drain_ribbon_title">How the day was spent</string>
     <string name="battery_drain_standby">Standby</string>
 
-    <!-- Battery Drain: habits -->
     <string name="battery_habits_title">Battery habits</string>
     <string name="battery_habits_temperature">Battery temperature</string>
     <string name="battery_habits_temperature_value">%1$s&#176;C</string>
     <string name="battery_habits_overnight">Charging overnight. Unplugging once it is full keeps the battery healthier.</string>
 
-    <!-- Calendar Cleaner -->
     <string name="tool_calendar_cleaner">Calendar Cleaner</string>
     <string name="tool_calendar_cleaner_desc">Clear past, repeating, and untitled events</string>
     <string name="n_items">%1$d Items</string>
@@ -531,7 +515,6 @@
     <string name="calendar_day_fri">Fri</string>
     <string name="calendar_day_sat">Sat</string>
 
-    <!-- App Usage -->
     <string name="screen_time">Screen Time</string>
     <string name="tool_screen_time_desc">See which apps hold the screen, and for how long</string>
     <string name="tool_notification_stats">Notification Stats</string>
@@ -566,7 +549,6 @@
     <string name="app_usage_chart_count">%1$d</string>
     <string name="app_usage_chart_hour_label">%1$d</string>
 
-    <!-- Data eaters -->
     <string name="tool_data_usage">Data Eaters</string>
     <string name="tool_data_usage_desc">Find apps using the most mobile data</string>
     <string name="data_usage_wifi">Wi-Fi</string>
@@ -584,7 +566,6 @@
     <string name="data_usage_daily_breakdown">Daily breakdown</string>
     <string name="data_usage_limit_in_settings">Limit data in settings</string>
 
-    <!-- Fix My Phone -->
     <string name="fix_my_phone">Fix My Phone</string>
     <string name="fix_my_phone_home_desc">Tell us what feels wrong and we will check what your device can actually prove</string>
     <string name="fix_my_phone_home_cta">Start a check</string>
@@ -735,7 +716,6 @@
     <string name="fix_value_count">%1$d</string>
     <string name="app_notification">App Notifications</string>
 
-    <!-- Daily notification: channels the user can mute one at a time. -->
     <string name="notif_channel_storage">Storage &amp; Cleaning</string>
     <string name="notif_channel_storage_desc">One alert a day, only when there is something real to clean.</string>
     <string name="notif_channel_weekly">Weekly Report</string>
@@ -743,7 +723,6 @@
     <string name="notif_channel_tips">Tips &amp; Features</string>
     <string name="notif_channel_tips_desc">Occasional pointers to a feature you have not opened yet.</string>
 
-    <!-- Daily notification copy. Every title carries a real, device-specific number. -->
     <string name="notif_storage_title">Only %1$d%% storage left</string>
     <string name="notif_storage_body">Start with the junk — it clears the fastest.</string>
     <string name="notif_junk_title">%1$s of junk has built up</string>
@@ -777,7 +756,6 @@
     <string name="notif_data_title">You have used %1$d%% of last month\'s data</string>
     <string name="notif_data_body">And this month is not over yet.</string>
 
-    <!-- First week, weekly report and win-back. -->
     <string name="notif_first_week_day7_title">In your first week you freed %1$s</string>
     <string name="notif_first_week_day7_body">Here is what is worth cleaning next.</string>
     <string name="notif_weekly_report_title">This week you freed %1$s</string>
@@ -787,14 +765,10 @@
         <item quantity="other">%1$d notifications tracked this week, too.</item>
     </plurals>
 
-    <!-- The button on the expanded notification. Three labels rather than ten: the verb has
-         to match what the screen behind it actually does, and nothing finer than that is
-         worth the translation. -->
     <string name="notif_action_clean">Clean now</string>
     <string name="notif_action_boost">Boost now</string>
     <string name="notif_action_view">View details</string>
 
-    <!-- The meter label, for the signals that are measured as a percentage. -->
     <string name="notif_meter_free">%1$d%% free</string>
     <string name="notif_meter_used">%1$d%% used</string>
 </resources>

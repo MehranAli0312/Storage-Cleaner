@@ -34,10 +34,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.topRound
 
-/**
- * Asks for the accessibility service before the stop run can start, and spells out the taps the
- * system screen still needs — the toggle lives behind a page we cannot fill in for the user.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ProcessManagerAccessibilitySheet(
@@ -65,7 +61,6 @@ internal fun ProcessManagerAccessibilitySheet(
                 .padding(bottom = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // Placeholder art until the final illustration lands.
             Image(
                 painter = painterResource(R.drawable.permission_generic),
                 contentDescription = null,
@@ -153,7 +148,6 @@ private fun ProcessManagerAccessibilityStep(
         }
 
         Text(
-            // The step keeps its key words bold, so the labels match what Settings shows.
             text = AnnotatedString.fromHtml(text),
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontSize = 14.sp,

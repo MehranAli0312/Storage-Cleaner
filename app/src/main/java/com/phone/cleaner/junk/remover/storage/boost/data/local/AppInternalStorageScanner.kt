@@ -5,10 +5,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkFile
 import com.example.common.showLog
 import java.io.File
 
-/**
- * Sirf apni app ka internal SDK/debug data scan karta hai —
- * code_cache (Studio debug) aur files (Crashlytics, Firebase).
- */
 class AppInternalStorageScanner(private val context: Context) {
 
     fun scanAppInternalStorage(): List<JunkFile> {

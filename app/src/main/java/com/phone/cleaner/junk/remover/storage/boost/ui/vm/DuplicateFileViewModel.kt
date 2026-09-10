@@ -35,7 +35,6 @@ class DuplicateFileViewModel(
 
     private var scanJob: Job? = null
 
-    /** Media library version the cached result was produced from. */
     private var scannedVersion: Long? = null
 
     fun loadDuplicates(context: Context, force: Boolean = false) {
@@ -44,7 +43,6 @@ class DuplicateFileViewModel(
             return
         }
 
-        // Cached results are only good until files are added or removed.
         val currentVersion = mediaLibraryVersionTracker.version
         val isStale = scannedVersion != currentVersion
         if (!force && !isStale && _uiState.value is DuplicateDocumentUiState.Content) return
@@ -89,9 +87,6 @@ class DuplicateFileViewModel(
         if (enabled) selectDuplicatesKeepingBest(groups) else _selectedPaths.value = emptySet()
     }
 
-    /**
-     * For each duplicate group keep the "best" copy (largest file) and mark the rest for deletion.
-     */
     private fun selectDuplicatesKeepingBest(groups: List<DuplicateDocumentGroup>) {
         _selectedPaths.value = groups.flatMap { group ->
             val best = group.files.maxByOrNull { it.sizeInBytes } ?: return@flatMap emptyList()

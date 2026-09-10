@@ -37,13 +37,11 @@
     <string name="audio">Audios</string>
     <string name="video">Vidéos</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">Fichiers APK</string>
     <string name="large_files">Fichiers volumineux</string>
     <string name="memory_used">Mémoire utilisée</string>
     <string name="no_media_found">Aucun élément « %1$s » trouvé</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Retour</string>
     <string name="images">Images</string>
     <string name="files">Fichiers</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Supprimer (%1$d s)</string>
     <string name="deletion_success_freed">Libéré</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Nettoyeur de téléphone</string>
     <string name="widget_phone_cleaner_desc">Un widget puissant pour libérer rapidement de l\'espace</string>
     <string name="widget_clean_size">Nettoyer %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Quitter</string>
     <string name="settings_exit_desc">Appuyez pour quitter</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Photos en double</string>
     <string name="similar_photos">Photos similaires</string>
     <string name="image_categories">Catégories intelligentes</string>
@@ -152,7 +148,6 @@
     <string name="go">Aller</string>
     <string name="allow">Autoriser</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Supprimer les doublons</string>
     <string name="tool_remove_duplicate_desc">Trouvez les photos, vidéos et fichiers en double</string>
     <string name="tool_battery_manager">Gestionnaire de batterie</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Vibration</string>
     <string name="vibration_desc">Désactivez la vibration pour prolonger la batterie</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Optimisation terminée</string>
     <string name="battery_successful_desc">Les paramètres de batterie sélectionnés ont été appliqués</string>
     <string name="battery_information">Informations sur la batterie</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Si vous aimez notre application,\nmerci de nous noter "</string>
     <string name="done">Terminé</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Aucune connexion réseau</string>
     <string name="no_network_connection_subtitle">Activez le Wi-Fi ou les données mobiles pour mesurer vos débits.</string>
     <string name="later">Plus tard</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Impossible d\'enregistrer la vidéo compressée</string>
     <string name="home_junk_scanning_hint">Vérification du cache, des fichiers temporaires et des résidus…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Nettoyez votre stockage</string>
     <string name="upgrade_subtitle">Débarrassez-vous de l\'inutile</string>
     <string name="upgrade_photos">Photos</string>
@@ -354,15 +346,12 @@
     <string name="phone">Téléphone</string>
     <string name="no_data">Aucune donnée</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Problème de facturation. Veuillez réessayer.</string>
     <string name="error_sku_not_valid">Ce produit n\'est pas disponible.</string>
     <string name="error_already_purchased">Déjà acheté !</string>
     <string name="error_billing_launch_failed">Impossible d\'ouvrir l\'écran d\'achat.</string>
     <string name="error_not_found">Introuvable</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Mise en veille</string>
     <string name="tool_process_manager">Mise en veille</string>
     <string name="tool_process_manager_desc">Arrêtez les applications actives pour libérer de la mémoire et gagner en rapidité</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">%1$d applications arrêtées</string>
     <string name="force_stop_accessibility_description">Permet à Mise en veille d\'appuyer sur Forcer l\'arrêt dans les paramètres des applications en mode automatique.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Propriétés</string>
     <string name="property_type">Type</string>
     <string name="property_version">Version</string>

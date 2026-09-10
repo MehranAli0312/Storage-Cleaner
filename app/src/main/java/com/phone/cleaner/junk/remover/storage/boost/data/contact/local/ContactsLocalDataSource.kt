@@ -36,14 +36,6 @@ class ContactsLocalDataSource(
 
     fun hasWritePermission(): Boolean = ContactPermissionHelper.hasWriteContacts(appContext)
 
-    /**
-     * Notifies [onChange] whenever the contacts provider changes (edits from the system app,
-     * a sync adapter, our own deletes), so cached snapshots never go stale.
-     *
-     * The provider rejects observers outright while READ_CONTACTS is missing, so registration is
-     * skipped until the permission is there. Callers retry on every read, which means the observer
-     * attaches on the first load after the user grants access. Returns whether it is now attached.
-     */
     fun registerContactChangeObserver(onChange: () -> Unit): Boolean {
         if (observerRegistered.get()) return true
         if (!hasReadPermission()) return false
@@ -59,16 +51,10 @@ class ContactsLocalDataSource(
                 observer,
             )
         }.onFailure {
-            // Permission can be revoked between the check and the call, and some OEM providers
-            // (Samsung's, for one) reject the observer anyway. Stay unregistered and retry later.
             observerRegistered.set(false)
         }.isSuccess
     }
 
-    /**
-     * Contacts reads all funnel through here so a revoked permission degrades to "no rows"
-     * instead of taking down the caller with a [SecurityException].
-     */
     private fun safeQuery(
         uri: Uri,
         projection: Array<String>,
@@ -81,10 +67,6 @@ class ContactsLocalDataSource(
         null
     }
 
-    /**
-     * Emits contacts in batches as the cursor reads, so the UI can render progressively
-     * without paying a flow emission (and a downstream rebuild) per single row.
-     */
     fun streamContactBatches(batchSize: Int = CONTACT_BATCH_SIZE): Flow<List<ContactRecord>> = flow {
         if (!hasReadPermission()) return@flow
 
@@ -210,9 +192,6 @@ class ContactsLocalDataSource(
         return loaded?.takeIf { it.isNotBlank() }
     }
 
-    /**
-     * Reads phones attached to one aggregate contact (works when bulk Phone URI misses rows).
-     */
     private fun loadFirstPhoneForContact(contactId: Long): String? {
         val contactUri = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId)
         val dataUri = Uri.withAppendedPath(
@@ -236,11 +215,6 @@ class ContactsLocalDataSource(
         return null
     }
 
-    /**
-     * One pass over [ContactsContract.CommonDataKinds.Phone] — it is already a view over the
-     * phone rows of the Data table, so a second Data scan would only repeat the same work.
-     * Contacts the bulk pass misses fall back to [loadFirstPhoneForContact] (cached per scan).
-     */
     private fun loadPrimaryPhones(): Map<Long, String> {
         val map = mutableMapOf<Long, String>()
         mergePhonesFromPhoneContentUri(map)

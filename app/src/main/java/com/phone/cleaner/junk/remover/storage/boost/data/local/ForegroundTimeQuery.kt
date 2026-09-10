@@ -2,13 +2,6 @@ package com.phone.cleaner.junk.remover.storage.boost.data.local
 
 import android.app.usage.UsageStatsManager
 
-/**
- * Per-package foreground time for a window, straight from the platform's aggregation.
- *
- * `queryAndAggregateUsageStats` already sums per package and is what the system's own
- * screen-time figures are built on. The interval-based `queryUsageStats` is the older API
- * kept as a fallback for devices where the aggregate call returns nothing.
- */
 object ForegroundTimeQuery {
 
     fun totalsByPackage(

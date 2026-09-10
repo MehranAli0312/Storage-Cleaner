@@ -16,15 +16,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.UUID
 
-/**
- * Everything the daily notification system remembers between runs.
- *
- * It is a store of its own rather than more keys on `AppDataStore` because none of it is a
- * user setting: these are the counters the planner writes on every run, and keeping them
- * apart means clearing the notification state never risks the theme or the language. The
- * one thing that *is* a setting — the master switch — stays on `AppDataStore`, which is
- * where the Settings screen already reads from.
- */
 class NotificationStateStore(private val context: Context) {
 
     private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
@@ -57,7 +48,6 @@ class NotificationStateStore(private val context: Context) {
         val SEEN_ROUTES = stringSetPreferencesKey("notif_seen_routes")
     }
 
-    /** One read of everything a planner run needs, so a run never re-reads the file per key. */
     suspend fun read(): NotificationState {
         val preferences = context.applicationContext.dataStore.data.first()
         return NotificationState(
@@ -86,13 +76,6 @@ class NotificationStateStore(private val context: Context) {
         )
     }
 
-    /**
-     * Remembers that the user has been to a feature screen.
-     *
-     * The day-3 message is meant to introduce something the user has *not* found on their
-     * own, so "have they opened it" has to be a real answer rather than a guess from what
-     * the app has already sent them.
-     */
     suspend fun recordRouteVisited(route: String) {
         if (route.isEmpty()) return
         context.applicationContext.dataStore.edit { preferences ->
@@ -101,13 +84,6 @@ class NotificationStateStore(private val context: Context) {
         }
     }
 
-    /**
-     * The seed the deterministic jitter is drawn from.
-     *
-     * A random id generated once and kept: it gives every install its own offset without
-     * reading any device identifier, and because it never changes the offset does not move
-     * from one day to the next.
-     */
     suspend fun installationId(): String {
         val existing = context.applicationContext.dataStore.data.first()[Keys.INSTALLATION_ID]
         if (!existing.isNullOrEmpty()) return existing
@@ -117,7 +93,6 @@ class NotificationStateStore(private val context: Context) {
         return generated
     }
 
-    /** Stamps the install time the first time anything asks; later calls leave it alone. */
     suspend fun ensureInstalledAt(nowMs: Long): Long {
         val existing = context.applicationContext.dataStore.data.first()[Keys.INSTALLED_AT] ?: 0L
         if (existing > 0L) return existing
@@ -137,7 +112,6 @@ class NotificationStateStore(private val context: Context) {
         }
     }
 
-    /** One write for everything a posted notification changes. */
     suspend fun recordSent(
         candidateId: String,
         nowMs: Long,
@@ -157,12 +131,6 @@ class NotificationStateStore(private val context: Context) {
         }
     }
 
-    /**
-     * A tap clears the ignore ladder outright.
-     *
-     * Backoff is a response to silence, and one tap says the silence is over, so the
-     * counter resets rather than decrements.
-     */
     suspend fun recordTap() {
         context.applicationContext.dataStore.edit { preferences ->
             preferences[Keys.CONSECUTIVE_IGNORES] = 0
@@ -171,7 +139,6 @@ class NotificationStateStore(private val context: Context) {
         }
     }
 
-    /** Counts the notification that went out last run and was never tapped. */
     suspend fun recordIgnore(ignores: Int, backoffUntil: Long) {
         context.applicationContext.dataStore.edit { preferences ->
             preferences[Keys.CONSECUTIVE_IGNORES] = ignores
@@ -205,7 +172,6 @@ class NotificationStateStore(private val context: Context) {
         }
     }
 
-    /** The earlier reading the storage-drop boost measures the current one against. */
     suspend fun recordFreeBytesSample(freeBytes: Long, atMs: Long) {
         context.applicationContext.dataStore.edit { preferences ->
             preferences[Keys.FREE_BYTES_EARLIER] = freeBytes
@@ -213,20 +179,6 @@ class NotificationStateStore(private val context: Context) {
         }
     }
 
-    /**
-     * Puts the state where a planner run can actually reach a decision, for manual testing.
-     *
-     * The rules that protect the install — 48 hours of silence, one notification a day, a
-     * six-day cooldown per candidate, the ignore ladder — also mean a fresh build cannot be
-     * made to post anything for two days. This winds those counters back so the pipeline
-     * can be exercised in a minute instead.
-     *
-     * The signal snapshot and the heavy-scan timestamp are deliberately left alone: they
-     * are expensive to rebuild, and keeping them lets a scan be run once and then reused
-     * across as many decision runs as the tester wants.
-     *
-     * Only the debug build has anything wired to call this.
-     */
     @VisibleForTesting
     suspend fun prepareForTesting(installedAtMs: Long, firstWeekStep: Int) {
         context.applicationContext.dataStore.edit { preferences ->
@@ -244,7 +196,6 @@ class NotificationStateStore(private val context: Context) {
         }
     }
 
-    /** Adds what a clean actually freed; the weekly report reads the delta since Sunday. */
     suspend fun addFreedBytes(bytes: Long) {
         if (bytes <= 0L) return
         context.applicationContext.dataStore.edit { preferences ->
@@ -293,22 +244,18 @@ class NotificationStateStore(private val context: Context) {
 
     companion object {
 
-        /** No usage-derived hour has been computed yet, so the default slot still applies. */
         const val NO_PERSONAL_SLOT = -1
 
-        /** Long enough for the reward ratio (last 10) and the two-per-week cadence check. */
         private const val RECENT_SEND_HISTORY = 10
     }
 }
 
-/** One notification that went out, kept only as long as a rule still reads it. */
 data class RecentSend(
     val candidateId: String,
     val atMs: Long,
     val isReward: Boolean,
 )
 
-/** Everything read in one go at the start of a planner run. */
 data class NotificationState(
     val lastSentAt: Long,
     val lastCandidate: String,

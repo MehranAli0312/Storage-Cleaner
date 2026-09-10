@@ -33,7 +33,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCa
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 
-/** What each category is called and what it is, so the hub never has to classify anything. */
 @get:StringRes
 internal val CalendarJunkCategory.titleRes: Int
     get() = when (this) {
@@ -50,12 +49,6 @@ private val CalendarJunkCategory.descriptionRes: Int
         CalendarJunkCategory.PAST -> R.string.calendar_category_past_desc
     }
 
-/**
- * The hub: one card per category that actually holds something.
- *
- * A category with nothing in it is left out rather than shown as a zero, because a card the
- * user can tap into an empty list is a dead end the count already ruled out.
- */
 @Composable
 internal fun CalendarCategoryCards(
     junk: CalendarJunk,

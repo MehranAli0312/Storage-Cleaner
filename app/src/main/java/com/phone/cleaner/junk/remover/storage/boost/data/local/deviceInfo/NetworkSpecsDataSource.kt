@@ -14,17 +14,6 @@ import java.net.Inet4Address
 import java.net.NetworkInterface
 import java.util.Collections
 
-/**
- * Describes the link the device is actually using.
- *
- * Connectivity itself comes from [NetworkConnectivityChecker], the same source the speed
- * test screens read, so the two can never disagree about whether the device is online.
- * This adds the details that only matter here: address, link speed and Wi-Fi identity.
- *
- * SSID and MAC are withheld from ordinary apps on recent releases — the platform answers
- * with `<unknown ssid>` and a fixed placeholder MAC rather than an error. Both are
- * recognised here and reported as unavailable instead of being shown as if they were real.
- */
 class NetworkSpecsDataSource(
     private val context: Context,
     private val connectivityChecker: NetworkConnectivityChecker,
@@ -46,12 +35,6 @@ class NetworkSpecsDataSource(
         )
     }
 
-    /**
-     * The IPv4 address of the network the app would use.
-     *
-     * Read through `LinkProperties` — the address of the *active* link — rather than by
-     * walking every interface, which would also turn up loopback and idle radios.
-     */
     private fun ipAddress(): String? {
         val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE)
             as? ConnectivityManager ?: return null
@@ -67,12 +50,6 @@ class NetworkSpecsDataSource(
         }.getOrNull()
     }
 
-    /**
-     * The hardware address of an interface that is up and not loopback.
-     *
-     * From Android 6 apps are handed [ANONYMISED_MAC] instead of the real one; that value
-     * is treated as no answer rather than shown.
-     */
     private fun macAddress(): String? = runCatching {
         val interfaces = NetworkInterface.getNetworkInterfaces() ?: return@runCatching null
 
@@ -84,12 +61,6 @@ class NetworkSpecsDataSource(
             .firstOrNull { it != ANONYMISED_MAC }
     }.getOrNull()
 
-    /**
-     * The Wi-Fi generation of the link.
-     *
-     * Android only started reporting this at API 30, and even then a driver may answer
-     * "unknown"; both cases are null rather than a guess at the oldest standard.
-     */
     private fun wifiStandard(wifiInfo: android.net.wifi.WifiInfo): WifiStandard? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
 
@@ -113,7 +84,6 @@ class NetworkSpecsDataSource(
         wifiManager?.connectionInfo
     }.getOrNull()
 
-    /** Strips the quoting the platform adds, and rejects its "unknown" placeholder. */
     private fun android.net.wifi.WifiInfo.ssid(): String? = runCatching { ssid }
         .getOrNull()
         ?.removeSurrounding("\"")
@@ -121,10 +91,8 @@ class NetworkSpecsDataSource(
 
     private companion object {
 
-        /** What `WifiManager` reports when the caller may not see the real network name. */
         const val UNKNOWN_SSID = "<unknown ssid>"
 
-        /** The fixed address every app is given in place of the real hardware one. */
         const val ANONYMISED_MAC = "02:00:00:00:00:00"
     }
 }

@@ -36,13 +36,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 private val ChipBackground = Color(0x1A0075FD)
 private val ChipTextColor = Color(0xFF222B45)
 
-/**
- * The tinted chip that opens a filter menu.
- *
- * With [enabled] false it still renders, because on a single app's screen the metric is
- * inherited from the list the user tapped through and is shown as a reminder of what the
- * numbers mean, not as something to change there.
- */
 @Composable
 internal fun <T> AppUsageFilterChip(
     @StringRes labelRes: Int,

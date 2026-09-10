@@ -37,13 +37,11 @@
     <string name="audio">Âm thanh</string>
     <string name="video">Video</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">Tệp APK</string>
     <string name="large_files">Tệp lớn</string>
     <string name="memory_used">Bộ nhớ đã dùng</string>
     <string name="no_media_found">Không tìm thấy %1$s</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Quay lại</string>
     <string name="images">Hình ảnh</string>
     <string name="files">Tệp</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Xóa (%1$d giây)</string>
     <string name="deletion_success_freed">Dung lượng đã giải phóng</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Dọn dẹp điện thoại</string>
     <string name="widget_phone_cleaner_desc">Tiện ích mạnh mẽ giúp giải phóng bộ nhớ nhanh chóng</string>
     <string name="widget_clean_size">Dọn %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Thoát</string>
     <string name="settings_exit_desc">Nhấn để thoát</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Ảnh trùng lặp</string>
     <string name="similar_photos">Ảnh tương tự</string>
     <string name="image_categories">Danh mục thông minh</string>
@@ -152,7 +148,6 @@
     <string name="go">Đi tới</string>
     <string name="allow">Cho phép</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Xóa trùng lặp</string>
     <string name="tool_remove_duplicate_desc">Tìm ảnh, video và tệp trùng lặp</string>
     <string name="tool_battery_manager">Quản lý pin</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Rung</string>
     <string name="vibration_desc">Tắt rung để kéo dài thời lượng pin</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Đã tối ưu xong</string>
     <string name="battery_successful_desc">Các cài đặt pin bạn chọn đã được áp dụng</string>
     <string name="battery_information">Thông tin pin</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Nếu bạn thích ứng dụng của chúng tôi,\nhãy để lại đánh giá "</string>
     <string name="done">Xong</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Không có kết nối mạng</string>
     <string name="no_network_connection_subtitle">Hãy bật Wi-Fi hoặc dữ liệu di động để đo tốc độ tải xuống và tải lên.</string>
     <string name="later">Để sau</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Không lưu được video đã nén</string>
     <string name="home_junk_scanning_hint">Đang kiểm tra bộ nhớ đệm, tệp tạm và dữ liệu còn sót…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Giải phóng bộ nhớ</string>
     <string name="upgrade_subtitle">Xóa những gì bạn không cần</string>
     <string name="upgrade_photos">Ảnh</string>
@@ -354,15 +346,12 @@
     <string name="phone">Điện thoại</string>
     <string name="no_data">Không có dữ liệu</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Có sự cố thanh toán. Vui lòng thử lại.</string>
     <string name="error_sku_not_valid">Sản phẩm này không khả dụng.</string>
     <string name="error_already_purchased">Đã mua rồi!</string>
     <string name="error_billing_launch_failed">Không thể mở màn hình mua hàng.</string>
     <string name="error_not_found">Không tìm thấy</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Ngủ đông ứng dụng</string>
     <string name="tool_process_manager">Ngủ đông ứng dụng</string>
     <string name="tool_process_manager_desc">Dừng các ứng dụng đang chạy để giải phóng bộ nhớ và tăng tốc máy</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">Đã dừng %1$d ứng dụng</string>
     <string name="force_stop_accessibility_description">Cho phép Ngủ đông ứng dụng nhấn “Buộc dừng” trong cài đặt ứng dụng khi ở chế độ tự động.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Thuộc tính</string>
     <string name="property_type">Loại</string>
     <string name="property_version">Phiên bản</string>

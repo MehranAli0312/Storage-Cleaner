@@ -38,10 +38,8 @@ import com.pdfutility.billing.BillingManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
-
 val localModule = module {
     single { androidContext().contentResolver }
-    // The pro-status store comes from appAdsModule; billing is the only thing that resolves it.
     single { ProPlanConfig() }
     single { BillingManager(androidContext()).setSubscriptions(Constants.skuList) }
     single { AllDocumentsSource() }
@@ -75,8 +73,6 @@ val localModule = module {
 
     single { NetworkConnectivityChecker(androidContext()) }
 
-    // Hardware reads for Fix My Phone, one subject per data source; the network one reuses
-    // the same connectivity checker the speed test screens read from.
     single { ProcessorDataSource() }
     single { DisplaySpecsDataSource(androidContext()) }
     single { NetworkSpecsDataSource(androidContext(), get()) }

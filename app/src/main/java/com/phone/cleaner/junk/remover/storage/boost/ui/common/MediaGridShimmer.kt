@@ -14,7 +14,6 @@ import com.valentinilk.shimmer.shimmer
 
 @Composable
 fun MediaGridShimmer(modifier: Modifier = Modifier) {
-    // Window bounds keep one highlight travelling across every tile in the grid.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),

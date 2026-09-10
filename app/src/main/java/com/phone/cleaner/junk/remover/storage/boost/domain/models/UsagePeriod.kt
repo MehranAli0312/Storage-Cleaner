@@ -2,19 +2,11 @@ package com.phone.cleaner.junk.remover.storage.boost.domain.models
 
 import java.util.Calendar
 
-/** Calendar month a data-usage report covers. */
 enum class UsagePeriod {
     THIS_MONTH,
     LAST_MONTH,
 }
 
-/**
- * The window a period resolves to, plus the day boundaries inside it.
- *
- * [dayStarts] always spans the whole calendar month, so the chart draws every day of the
- * month even when the later ones have not happened yet — those simply read zero rather
- * than shortening the axis.
- */
 data class UsageRange(
     val startMs: Long,
     val endMs: Long,
@@ -46,7 +38,6 @@ object UsageRangeFactory {
 
         return UsageRange(
             startMs = monthStart,
-            // The current month has not finished, so it is measured only up to now.
             endMs = if (period == UsagePeriod.THIS_MONTH) nowMs else nextMonthStart - 1,
             dayStarts = dayStarts,
         )

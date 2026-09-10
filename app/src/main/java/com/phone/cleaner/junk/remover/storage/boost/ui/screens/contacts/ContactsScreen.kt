@@ -69,7 +69,6 @@ fun ContactsScreen(
         permissionManager.refresh()
     }
 
-    // Observe grant map (Settings return / dialog). Checker avoids empty-map PermissionRequired flash.
     LaunchedEffect(permissionUiState.grantedPermissions[AppPermission.ReadContacts]) {
         if (AppPermissionChecker.isGranted(context, AppPermission.ReadContacts)) {
             contactsPermissionAttempted = false

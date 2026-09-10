@@ -31,22 +31,11 @@ class GetMediaFilesUseCase(
         return repository.getAudiosFromStorage()
     }
 
-    /**
-     * Fetches all images from storage (same source as [getImages]) and returns only the ones
-     * that have exact duplicates, grouped together.
-     *
-     * Detection: group by file size first (cheap), then confirm true duplicates within each
-     * size-group using a full content hash. Only groups with more than one file are returned.
-     */
     suspend fun getDuplicateImages(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
         val allImages = repository.getImagesFromStorage().toList()
         findDuplicateGroups(allImages)
     }
 
-    /**
-     * Visually similar images (recompressed, resized, etc.) using pHash + Hamming distance
-     * with LSH band bucketing for speed. Exact duplicates may also appear here.
-     */
     suspend fun getSimilarImages(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
         val allImages = repository.getImagesFromStorage().toList()
         val context = coroutineContext
@@ -55,24 +44,17 @@ class GetMediaFilesUseCase(
         }
     }
 
-    /**
-     * Fetches all videos from storage (same source as [getVideos]) and returns only the ones
-     * that have exact duplicates, grouped together. Same detection strategy as images:
-     * group by size first (cheap), then confirm with a full content hash.
-     */
     suspend fun getDuplicateVideos(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
         val allVideos = repository.getVideosFromStorage().toList()
         findDuplicateGroups(allVideos)
     }
 
-    /** All videos from storage, largest file size first. */
     suspend fun getAllVideosSorted(): List<MediaFile> = withContext(Dispatchers.IO) {
         repository.getVideosFromStorage()
             .toList()
             .sortedByDescending { it.sizeInBytes }
     }
 
-    /** Screenshot images detected by folder path and file name heuristics. */
     suspend fun getScreenshotPhotos(): List<MediaFile> = withContext(Dispatchers.IO) {
         repository.getImagesFromStorage()
             .toList()
@@ -80,16 +62,10 @@ class GetMediaFilesUseCase(
             .sortedByDescending { it.dateModified }
     }
 
-    /** Images in recycle bin / trash folders and MediaStore trashed items. */
     suspend fun getTrashPhotos(): List<MediaFile> = withContext(Dispatchers.IO) {
         repository.getTrashedImagesFromStorage().toList()
     }
 
-    /**
-     * Fetches all audios from storage (same source as [getAudios]) and returns only the ones
-     * that have exact duplicates, grouped together. Same detection strategy as images/videos:
-     * group by size first (cheap), then confirm with a full content hash.
-     */
     suspend fun getDuplicateAudios(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
         val allAudios = repository.getAudiosFromStorage().toList()
         findDuplicateGroups(allAudios)

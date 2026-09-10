@@ -16,11 +16,6 @@ class GetAppsUseCase(
         return repository.getSystemApps()
     }
 
-    /**
-     * Process Manager only lists apps that are actually running: force stopped apps are
-     * dropped, and [AppInfo.isRecentlyActive] filters out the ones whose stopped flag was
-     * already cleared by a background restart.
-     */
     suspend fun getProcessManagerApps(): ProcessManagerApps {
         val runningApps = repository.getAllApps()
             .filter { !it.isForceStopped && it.isRecentlyActive }

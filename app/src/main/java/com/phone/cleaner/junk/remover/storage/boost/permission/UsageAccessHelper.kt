@@ -29,20 +29,13 @@ object UsageAccessHelper {
         return mode == AppOpsManager.MODE_ALLOWED
     }
 
-    /** packageName -> lastTimeUsed (ms). Empty when Usage Access is not granted. */
     fun getLastUsedTimeByPackage(context: Context, lookbackDays: Long = 365L): Map<String, Long> {
         return getUsageStatsByPackage(context, lookbackDays)
     }
 
-    /** Every package usage stats knows about, including ones with no launcher entry. */
     fun getVisiblePackageNames(context: Context, lookbackDays: Long = 365L): Set<String> =
         getUsageStatsByPackage(context, lookbackDays).keys
 
-    /**
-     * Packages that produced any usage event within [lookbackHours].
-     * Empty when Usage Access is not granted, which callers must treat as "unknown"
-     * rather than "nothing is active".
-     */
     fun getRecentlyActivePackages(context: Context, lookbackHours: Long = 24L): Set<String> {
         if (!isGranted(context)) return emptySet()
 

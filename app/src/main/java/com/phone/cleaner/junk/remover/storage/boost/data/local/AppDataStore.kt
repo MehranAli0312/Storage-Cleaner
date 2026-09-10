@@ -65,18 +65,10 @@ class AppDataStore(private val context: Context) {
         }
     }
 
-    /**
-     * The user's own consent to daily notifications, on until they turn it off.
-     *
-     * It defaults to on because the switch in Settings shows on for a fresh install; once
-     * the user moves it, this is what remembers the position across launches, and every
-     * post is gated on it.
-     */
     fun getNotificationsEnabled() = context.applicationContext.dataStore.data.map { preferences ->
         preferences[AppPreferencesKeys.NOTIFICATIONS_ENABLED] ?: true
     }
 
-    /** One read for callers outside composition — the worker, the scheduler, the poster. */
     suspend fun isNotificationsEnabled(): Boolean = getNotificationsEnabled().first()
 
     suspend fun setNotificationsEnabled(enabled: Boolean) {
@@ -85,12 +77,6 @@ class AppDataStore(private val context: Context) {
         }
     }
 
-    /**
-     * Whether the Android 13+ system dialog has been shown.
-     *
-     * The platform only lets an app raise it once; asking again silently does nothing, so
-     * everything after the first refusal has to route the user to system settings instead.
-     */
     fun getNotificationPermissionAsked() =
         context.applicationContext.dataStore.data.map { preferences ->
             preferences[AppPreferencesKeys.NOTIFICATION_PERMISSION_ASKED] ?: false

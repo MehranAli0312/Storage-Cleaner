@@ -59,7 +59,6 @@ open class DuplicateContactsViewModel(
 
         scanJob?.cancel()
         scanJob = viewModelScope.launch {
-            // Keep whatever is already on screen while rescanning so the list does not blink empty.
             _uiState.value = DuplicateContactsUiState.Content(
                 groups = content?.groups.orEmpty(),
                 isScanning = true,

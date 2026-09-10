@@ -7,13 +7,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicInteger
 
-/**
- * Replaces the global mutable vars the old module kept in `Constants`
- * (`OTHER_AD_ON_DISPLAY`, `appIsForeground`, `clickCount`, `isInterstitialShowed`).
- *
- * One instance, owned by Koin, mutated only through these methods. Every field is safe to touch
- * from a background thread because the Next-Gen SDK may deliver callbacks off the main thread.
- */
 internal class AdsRuntimeState {
 
     private val _sdkInitialized = MutableStateFlow(false)
@@ -28,7 +21,6 @@ internal class AdsRuntimeState {
     private val _fullScreenAdVisible = MutableStateFlow(false)
     val fullScreenAdVisible: StateFlow<Boolean> = _fullScreenAdVisible.asStateFlow()
 
-    /** Guards full-screen mutual exclusion. Acquired before an ad is polled, released on dismiss. */
     private val fullScreenLock = AtomicBoolean(false)
     private val interstitialAttempts = AtomicInteger(0)
 
@@ -47,7 +39,6 @@ internal class AdsRuntimeState {
         _foreground.value = value
     }
 
-    /** @return true when this caller now owns the screen and must call [releaseFullScreen]. */
     fun tryAcquireFullScreen(): Boolean = fullScreenLock.compareAndSet(false, true)
 
     fun markFullScreenVisible() {
@@ -67,7 +58,6 @@ internal class AdsRuntimeState {
         return SystemClock.elapsedRealtime() - lastFullScreenShownAt >= minIntervalMs
     }
 
-    /** Counts an interstitial request and reports whether this one passes the frequency cap. */
     fun passesInterstitialFrequency(frequency: Int): Boolean {
         if (frequency <= 1) return true
         return (interstitialAttempts.getAndIncrement() % frequency) == 0

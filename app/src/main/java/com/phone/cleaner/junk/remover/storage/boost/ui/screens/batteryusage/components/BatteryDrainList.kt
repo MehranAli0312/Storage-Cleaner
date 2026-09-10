@@ -41,13 +41,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.mode
 private const val ICON_BITMAP_SIZE = 128
 private val CardShape = RoundedCornerShape(16.dp)
 
-/**
- * The day's culprits, banded by how hard each app leaned on the battery.
- *
- * Emitted into the caller's list rather than scrolling on its own, so the header, the day
- * picker, the ribbon and the habits card all belong to one scroll instead of a list boxed
- * inside a page.
- */
 internal fun LazyListScope.batteryDrainSections(
     groups: List<BatteryDrainGroup>,
     onAppClick: (AppUsageInfo, BatteryDrainSeverity) -> Unit,
@@ -173,7 +166,6 @@ private fun BatteryDrainAppRow(
     }
 }
 
-/** The share of the day's foreground time, tinted by the band the row sits in. */
 @Composable
 private fun DrainBadge(
     percent: Float,
@@ -195,7 +187,6 @@ private fun DrainBadge(
     )
 }
 
-/** Red for what is worth acting on, brand blue for the middle band, muted for the rest. */
 @Composable
 internal fun BatteryDrainSeverity.accentColor(): Color = when (this) {
     BatteryDrainSeverity.Heavy -> MaterialTheme.colorScheme.error

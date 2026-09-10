@@ -11,10 +11,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/**
- * "Aug 21,2026 . 8:00 AM" for a timed event, or just the date for an all-day one, which
- * has no meaningful clock time to show.
- */
 @Composable
 internal fun rememberEventDateLabel(startMs: Long, isAllDay: Boolean): String {
     val pattern = stringResource(
@@ -24,7 +20,6 @@ internal fun rememberEventDateLabel(startMs: Long, isAllDay: Boolean): String {
     return rememberFormatted(pattern, startMs)
 }
 
-/** "Repeat weekly. Fri", or null for a one-off event, which shows no chip at all. */
 @Composable
 internal fun rememberRecurrenceLabel(recurrence: EventRecurrence?): String? {
     if (recurrence == null) return null

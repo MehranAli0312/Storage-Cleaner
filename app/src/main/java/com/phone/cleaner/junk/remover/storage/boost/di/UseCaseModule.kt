@@ -37,7 +37,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ThemeUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.WhatsAppMediaUseCase
 import org.koin.dsl.module
 
-
 val useCaseModule = module {
     factory { AllDocumentsUseCase(get()) }
     factory { SplashStatusUseCase(get()) }
@@ -69,7 +68,6 @@ val useCaseModule = module {
 
     factory { CheckInternetConnectivityUseCase(get()) }
 
-    // Fix My Phone owns no scanner of its own: it composes the readings these already expose.
     factory {
         DiagnoseFixMyPhoneUseCase(
             getDeviceInfoUseCase = get(),

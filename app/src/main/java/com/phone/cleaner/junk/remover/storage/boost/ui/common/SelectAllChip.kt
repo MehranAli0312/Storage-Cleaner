@@ -13,7 +13,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.phone.cleaner.junk.remover.storage.boost.R
 
-/** Compact Select All / Deselect All pill used inside grouped cards. */
 @Composable
 fun SelectAllChip(
     onClick: () -> Unit,

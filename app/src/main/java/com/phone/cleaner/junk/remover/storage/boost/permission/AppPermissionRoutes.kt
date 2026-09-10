@@ -31,12 +31,6 @@ object AppPermissionRoutes {
         NavRoute.VideoCompressSuccessScreenRoute.route,
     )
 
-    /**
-     * Process Manager is listed by the route it is *navigated* to, not by the pattern the
-     * nav graph registers. Those are two different strings — the graph carries the optional
-     * `?packageName={packageName}` argument and a plain open does not — and matching on the
-     * pattern silently gated nothing at all.
-     */
     private val usageAccessRoutes = setOf(
         NavRoute.AppCleanerScreenRoute.route,
         NavRoute.ProcessManagerScreenRoute.createRoute(),
@@ -53,11 +47,6 @@ object AppPermissionRoutes {
         NavRoute.CalendarCleanerScreenRoute.route,
     )
 
-    /**
-     * Contact hub ([NavRoute.ContactsScreenRoute]) is intentionally omitted:
-     * the hub screen self-gates with an in-screen permission UI.
-     * Sub-feature routes still use the dashboard [PermissionNoticeCard].
-     */
     private val contactsRoutes = setOf(
         NavRoute.ContactDuplicateNamesScreenRoute.route,
         NavRoute.ContactDuplicateNumbersScreenRoute.route,
@@ -70,11 +59,6 @@ object AppPermissionRoutes {
         NavRoute.ContactBackupDetailScreenRoute.route,
     )
 
-    /**
-     * Bottom tabs that ask for their own permission inside the screen. Showing the dashboard
-     * [PermissionNoticeCard] on top of that would put two different asks on one screen — the tab's
-     * own (contacts) and the tab-default All Files card — so the card stays hidden here.
-     */
     private val selfGatedTabRoutes = setOf(
         NavRoute.ContactsScreenRoute.route,
     )
@@ -91,9 +75,6 @@ object AppPermissionRoutes {
     }
 
     fun permissionForRoute(route: String): AppPermission? {
-        // Both usage tools are the same list, so what they ask for is decided by the metric
-        // in the route: Notification stats leads with the tally it is built on, Screen time
-        // with the usage access everything else here needs.
         if (route.startsWith("APP_ACTIVITY_DETAILS_SCREEN/")) {
             return if (route.endsWith(AppUsageMetric.NOTIFICATIONS.name)) {
                 AppPermission.NotificationAccess
@@ -104,8 +85,6 @@ object AppPermissionRoutes {
         if (route in usageAccessRoutes ||
             route.startsWith("APP_USAGE_DETAIL_SCREEN") ||
             route.startsWith("DATA_USAGE_APP_SCREEN/") ||
-            // The base route reaches Process Manager with nothing pre-selected; Battery
-            // Drain reaches it carrying the app to select, and both read the same stats.
             route.startsWith(PROCESS_MANAGER_PREFIX)
         ) {
             return AppPermission.UsageAccess

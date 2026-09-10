@@ -57,16 +57,6 @@ import org.koin.androidx.compose.koinViewModel
 
 private const val ICON_BITMAP_SIZE = 128
 
-/**
- * One app's slice of the period the list was showing.
- *
- * The view model comes from the list's back stack entry, so this reads the report that was
- * already loaded under the filters the user was looking at — no second month-long query, and
- * no chance of quoting a share against a period they never selected.
- *
- * There is no per-app daily chart: the report's daily figures are the device's, not this
- * app's, and drawing them here would label someone else's traffic as this app's.
- */
 @Composable
 fun DataUsageAppScreen(
     navController: NavHostController,
@@ -120,8 +110,6 @@ fun DataUsageAppScreen(
             menuItems = null,
         )
 
-        // The filters are the list's and are not editable here, so the chip is a label of
-        // what these figures cover rather than a control.
         DataUsageFilterChip(
             networkType = state.networkType,
             period = state.period,

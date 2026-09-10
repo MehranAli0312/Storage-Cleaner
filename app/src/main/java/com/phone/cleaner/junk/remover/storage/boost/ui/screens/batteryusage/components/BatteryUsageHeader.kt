@@ -25,11 +25,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.BatteryUsa
 
 private const val LOW_BATTERY_LEVEL = 20
 
-/**
- * The live battery reading, kept to one compact strip: level, its bar and the platform's own
- * estimate. Deliberately not a hero — the apps below are what the screen is about, and the
- * strip is only here so the reader knows what the drain is being spent from.
- */
 @Composable
 internal fun BatteryUsageHeader(
     battery: BatteryUsageStatus,
@@ -71,8 +66,6 @@ private fun BatteryEstimateLabel(battery: BatteryUsageStatus) {
             estimateDurationText(estimate.remainingMs),
         )
 
-        // Devices that report no usable estimate fall back to the plain charging state,
-        // and to nothing at all while discharging, rather than to an invented number.
         BatteryEstimate.Unavailable ->
             if (battery.isCharging) stringResource(R.string.battery_usage_charging) else null
     }

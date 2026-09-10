@@ -10,10 +10,6 @@ import org.junit.Test
 import org.koin.core.annotation.KoinExperimentalAPI
 import org.koin.test.verify.verify
 
-/**
- * Verifies the module's dependency graph resolves. Constructor injection means a missing or
- * misordered binding is otherwise only discovered at runtime, on a user's device.
- */
 class AdsModuleTest {
 
     @OptIn(KoinExperimentalAPI::class)
@@ -21,12 +17,8 @@ class AdsModuleTest {
     fun `ads module graph resolves given the app-supplied bindings`() {
         adsModule.verify(
             extraTypes = listOf(
-                // Supplied by androidContext() at runtime.
                 Context::class,
                 Application::class,
-                // The three bindings a consuming app provides - see AdsManager's docs.
-                // AdUnitProvider is NOT one of them: the module binds its own build-config-backed
-                // implementation, so no app or server value can choose an ad unit.
                 AdsConfig::class,
                 ProStatusProvider::class,
                 AdSlotStyleProvider::class,
@@ -34,13 +26,6 @@ class AdsModuleTest {
         )
     }
 
-    // The Remote Config number -> style mapping lives in AdRemoteStylesTest.
-
-    /**
-     * The unit tests run against the debug variant, so this asserts the debug half of the
-     * build-config contract directly: every format resolves to a Google test unit, and no
-     * production publisher id can leak into a developer build.
-     */
     @Test
     fun `the debug build configuration supplies only Google test units`() {
         val provider = BuildConfigAdUnitProvider()

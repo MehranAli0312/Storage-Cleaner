@@ -34,17 +34,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.UsagePeriod
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.topRound
 
-/**
- * What the screen is currently reporting on, as one line: "This Month · Mobile".
- *
- * The two filters are a single control rather than two dropdowns because they are read as
- * one sentence — a month on a transport — and because a screen about which apps eat data
- * should open on that list, not on two pickers.
- *
- * With [onClick] null it is the same line without the affordance: one app's screen inherits
- * the list's filters and cannot change them, so a chip that looked tappable there would be
- * offering something it does not do.
- */
 @Composable
 internal fun DataUsageFilterChip(
     networkType: NetworkType,
@@ -89,7 +78,6 @@ internal fun DataUsageFilterChip(
     }
 }
 
-/** Both filters in one sheet, since the chip that opens it reads as one selection. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun DataUsageFilterSheet(
@@ -192,10 +180,6 @@ private fun FilterOptionRow(
     }
 }
 
-/**
- * The header of the collapsed daily chart. It sits under the list because the month's shape
- * is context for the ranking, not the answer the screen opens with.
- */
 @Composable
 internal fun DataUsageBreakdownHeader(
     expanded: Boolean,
@@ -240,4 +224,3 @@ private fun UsagePeriod.labelRes(): Int = when (this) {
     UsagePeriod.THIS_MONTH -> R.string.data_usage_this_month
     UsagePeriod.LAST_MONTH -> R.string.data_usage_last_month
 }
-

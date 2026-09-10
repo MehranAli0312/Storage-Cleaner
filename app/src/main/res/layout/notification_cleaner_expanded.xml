@@ -1,16 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-    The expanded notification.
 
-    Three rows, and the middle one is conditional. The meter is shown only for a signal
-    measured as a percentage — free storage, RAM, data — because those are the readings a
-    bar can be read against. A gigabyte count has no full to be a fraction of, so for those
-    candidates the row is hidden rather than filled with a number chosen to look right.
-
-    Text colours come from the compat notification appearances so the layout follows the
-    shade between light and dark; the two colours the app does own are theme-swapped in
-    values-night.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"

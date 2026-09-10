@@ -11,16 +11,6 @@ class CalendarEventScanner(
     private val context: Context,
 ) {
 
-    /**
-     * Every event the user put on the device themselves, newest first.
-     *
-     * This reads the event table rather than the instance table on purpose: a repeating
-     * event is one row the user can delete, not the hundreds of occurrences it expands to.
-     *
-     * Subscribed feeds — public holidays, "Birthdays", other special-day calendars — are
-     * left out: those calendars are read-only, so their rows are not the user's to clean,
-     * and a cleaner listing "Eid al-Fitr" next to the user's own reminders reads as noise.
-     */
     suspend fun scanEvents(): List<CalendarEvent> = withContext(Dispatchers.IO) {
         val events = mutableListOf<CalendarEvent>()
 
@@ -28,9 +18,6 @@ class CalendarEventScanner(
             context.contentResolver.query(
                 CalendarContract.Events.CONTENT_URI,
                 PROJECTION,
-                // Rows the provider has already tombstoned are not the user's to delete
-                // again, and a calendar the user cannot write to (holiday and birthday
-                // feeds report CAL_ACCESS_READ) never holds a manually added event.
                 "${CalendarContract.Events.DELETED} = 0 AND " +
                     "${CalendarContract.Events.CALENDAR_ACCESS_LEVEL} >= " +
                     "${CalendarContract.Calendars.CAL_ACCESS_CONTRIBUTOR}",
@@ -48,13 +35,8 @@ class CalendarEventScanner(
                     cursor.getColumnIndexOrThrow(CalendarContract.Events.OWNER_ACCOUNT)
 
                 while (cursor.moveToNext()) {
-                    // An event with no start cannot be placed in a month card, so it is
-                    // dropped rather than parked under an arbitrary date.
                     if (cursor.isNull(startIndex)) continue
 
-                    // Some sync layers mark Google's holiday and birthday feeds writable,
-                    // so their generated owner address is checked as well as the access
-                    // level before a row is treated as the user's own.
                     val owner = cursor.getString(ownerIndex).orEmpty()
                     if (owner.endsWith(FEED_OWNER_SUFFIX)) continue
 
@@ -87,7 +69,6 @@ class CalendarEventScanner(
             CalendarContract.Events.OWNER_ACCOUNT,
         )
 
-        /** Google's generated feed calendars — holidays, birthdays — all end with this. */
         const val FEED_OWNER_SUFFIX = "group.v.calendar.google.com"
     }
 }

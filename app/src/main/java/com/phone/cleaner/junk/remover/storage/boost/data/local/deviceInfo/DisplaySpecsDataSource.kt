@@ -10,13 +10,6 @@ import android.view.WindowManager
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DisplaySpecs
 import kotlin.math.sqrt
 
-/**
- * The panel's own numbers, not the app window's.
- *
- * `WindowMetrics` reports the full display bounds from API 30, which is what a spec sheet
- * means by resolution; below that the display's real metrics give the same answer. Reading
- * the app's own metrics instead would shrink with split screen or a cutout.
- */
 class DisplaySpecsDataSource(
     private val context: Context,
 ) {
@@ -41,12 +34,6 @@ class DisplaySpecsDataSource(
         )
     }
 
-    /**
-     * The display's full pixel size.
-     *
-     * From API 30 the maximum window metrics cover the whole display including system bars,
-     * which is the panel resolution. `getRealMetrics` is the equivalent below that.
-     */
     private fun displayBounds(): Pair<Int, Int>? {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
 
@@ -69,17 +56,9 @@ class DisplaySpecsDataSource(
                 .onSuccess { return metrics }
         }
 
-        // Falls back to the configuration's metrics, which are still the device's density
-        // even when the real ones cannot be read.
         return context.resources.displayMetrics
     }
 
-    /**
-     * Whether the panel can show HDR content.
-     *
-     * The platform only started answering this at API 26; below that the display genuinely
-     * does not say, which is not the same as saying no.
-     */
     private fun hdrSupported(display: Display?): Boolean? {
         if (display == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return null
         return runCatching { display.isHdr }.getOrNull()
@@ -91,7 +70,6 @@ class DisplaySpecsDataSource(
         displayManager?.getDisplay(Display.DEFAULT_DISPLAY)
     }.getOrNull()
 
-    /** Physical diagonal, from the pixel count and the panel's own dpi in each axis. */
     private fun diagonalInches(metrics: DisplayMetrics): Float? {
         if (metrics.xdpi <= 0f || metrics.ydpi <= 0f) return null
 
@@ -102,7 +80,6 @@ class DisplaySpecsDataSource(
         return diagonal.takeIf { it.isFinite() && it > 0f }
     }
 
-    /** Brightness as a share of the platform maximum, which is fixed at 255. */
     private fun brightnessPercent(): Int? = runCatching {
         val brightness = Settings.System.getInt(
             context.contentResolver,
@@ -118,7 +95,6 @@ class DisplaySpecsDataSource(
         ).toLong()
     }.getOrNull()?.takeIf { it > 0L }
 
-    /** The bucket the platform resolves resources against, for the density it reports. */
     private fun densityBucket(densityDpi: Int): String? = when {
         densityDpi <= DisplayMetrics.DENSITY_LOW -> "LDPI"
         densityDpi <= DisplayMetrics.DENSITY_MEDIUM -> "MDPI"
@@ -131,7 +107,6 @@ class DisplaySpecsDataSource(
 
     private companion object {
 
-        /** `Settings.System.SCREEN_BRIGHTNESS` is defined over 0..255 on every release. */
         const val MAX_BRIGHTNESS = 255f
     }
 }

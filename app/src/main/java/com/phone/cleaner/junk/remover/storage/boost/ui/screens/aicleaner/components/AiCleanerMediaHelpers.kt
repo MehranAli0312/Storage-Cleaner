@@ -98,7 +98,6 @@ internal fun AiLargeFileThumbnail(
 
 @Composable
 internal fun AiShimmerThumbnailRow() {
-    // Window bounds keep one highlight travelling across every tile in the row.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(5) {

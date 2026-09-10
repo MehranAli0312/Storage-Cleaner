@@ -36,16 +36,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 
 private const val ICON_BITMAP_SIZE = 128
 
-/**
- * One app's traffic for the period: what it ate, and what share of the device total that is.
- *
- * The share is measured against the device total rather than against the heaviest app. A bar
- * scaled to the top app makes every list look the same — the leader always full, the rest
- * relative to it — while the real question is how much of the month's data one app took.
- *
- * Tapping the row opens this app's own screen; [onLimitClick] is the shortcut straight to
- * Settings for someone who already knows which app they came to throttle.
- */
 @Composable
 internal fun DataUsageAppRow(
     usage: AppDataUsage,
@@ -155,7 +145,6 @@ internal fun DataUsageAppRow(
     }
 }
 
-/** Marks the handful of apps actually worth acting on, so the label stays meaningful. */
 @Composable
 private fun HeavyBadge() {
     Text(

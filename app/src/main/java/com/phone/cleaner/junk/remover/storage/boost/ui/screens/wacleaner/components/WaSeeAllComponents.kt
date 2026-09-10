@@ -155,7 +155,6 @@ internal fun WaMediaGridItem(
 
 @Composable
 internal fun WaGridShimmer(modifier: Modifier = Modifier) {
-    // Window bounds keep one highlight travelling across every tile in the grid.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),

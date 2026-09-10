@@ -41,30 +41,8 @@ private val LineStroke = 2.dp
 private val PointRadius = 4.dp
 private val PointRingRadius = 7.dp
 
-/** Wide enough for the longest figure a caller writes, and the box the callout is nudged in. */
 private val CalloutWidth = 72.dp
 
-/**
- * A run of equal slots drawn as one continuous line — a week of days, a day of hours, a
- * month of days.
- *
- * Deliberately not bars: bars turn every series into the same picket fence, and they need a
- * labelled axis and grid lines behind them to be readable at all. A line carries the shape on
- * its own, so the plot keeps only what the shape cannot say — the slot names underneath, and
- * the one value worth pointing at.
- *
- * The chart knows nothing about what it is drawing. [values] are whatever the caller
- * measured, and [formatAxis] is the caller's own way of writing one of them down, so the same
- * plot serves durations, counts and byte totals without a branch in here.
- *
- * With [selectedIndex] the chart becomes the caller's date picker: that slot is the one
- * called out, and [onSlotSelected] fires when another is tapped. Without it the chart calls
- * out its own peak instead — a series nobody is choosing from still has one point worth
- * naming.
- *
- * A run with nothing measured draws its baseline and stops: there is no line to interpolate
- * through zeros, and inventing one would show activity that never happened.
- */
 @Composable
 fun UsageTrendChart(
     values: List<Long>,
@@ -90,9 +68,6 @@ fun UsageTrendChart(
 
     val peak = remember(values) { values.maxOrNull() ?: 0L }
 
-    // A chosen slot is always the one called out, even at zero: the caller is asking about
-    // that slot, and quietly pointing somewhere else would answer a different question.
-    // Without a choice the busiest slot is the only one worth naming.
     val highlightIndex = when {
         selectedIndex != null -> selectedIndex.takeIf { it in values.indices }
         peak <= 0L -> null
@@ -102,9 +77,6 @@ fun UsageTrendChart(
     var plotWidthPx by remember { mutableIntStateOf(0) }
     val calloutWidthPx = with(LocalDensity.current) { CalloutWidth.roundToPx() }
 
-    // The gesture detector is keyed on the slot count alone, so it survives every other
-    // recomposition; the callbacks are read through these rather than captured, which keeps
-    // a fresh lambda from tearing the detector down and rebuilding it on each frame.
     val currentOnSlotSelected by rememberUpdatedState(onSlotSelected)
     val currentIsSlotSelectable by rememberUpdatedState(isSlotSelectable)
     val slotCount = values.size
@@ -172,8 +144,6 @@ fun UsageTrendChart(
                 )
             }
 
-            // Nothing measured means no line to draw — but a chosen slot still gets its
-            // marker, so the reader can see which one they are on.
             if (peak > 0L) {
                 val linePath = smoothPathThrough(points)
 
@@ -197,8 +167,6 @@ fun UsageTrendChart(
             if (highlightIndex != null && (peak > 0L || selectedIndex != null)) {
                 val point = points[highlightIndex]
 
-                // A vertical guide ties the marker to its label under the plot, which is
-                // what makes the chart readable as a picker rather than a graph.
                 if (selectedIndex != null) {
                     drawLine(
                         color = lineColor.copy(alpha = 0.25f),
@@ -226,8 +194,6 @@ fun UsageTrendChart(
                         Text(
                             text = label,
                             modifier = Modifier.fillMaxWidth(),
-                            // The chosen slot names itself in the line's own colour, so the
-                            // marker above and the label below read as one selection.
                             style = if (index == selectedIndex) {
                                 labelStyle.copy(
                                     color = lineColor,
@@ -245,12 +211,6 @@ fun UsageTrendChart(
     }
 }
 
-/**
- * The highlighted value, sitting over its own point rather than on a fixed axis.
- *
- * It is nudged back inside the plot at either end, so a peak that lands on the first or last
- * slot is not half cut off by the edge it happens to fall on.
- */
 @Composable
 private fun HighlightCallout(
     text: String,
@@ -288,27 +248,12 @@ private fun HighlightCallout(
     }
 }
 
-/**
- * Which slot a tap at [x] lands on.
- *
- * Points sit at the ends of the plot rather than in the middle of columns, so the catchment
- * is half a step either side — a tap on the very first or last point has only half a slot to
- * hit otherwise.
- */
 private fun slotAt(x: Float, width: Float, slotCount: Int): Int {
     if (slotCount <= 1 || width <= 0f) return 0
     val step = width / (slotCount - 1)
     return (x / step).roundToInt().coerceIn(0, slotCount - 1)
 }
 
-/**
- * A quadratic curve through every point, each segment bending toward the midpoint between
- * its neighbours.
- *
- * Midpoint smoothing rather than a spline through the raw points on purpose: a spline can
- * overshoot below the baseline between two low readings and draw usage that was never
- * measured.
- */
 private fun smoothPathThrough(points: List<Offset>): Path = Path().apply {
     if (points.isEmpty()) return@apply
 

@@ -27,7 +27,6 @@ internal fun OnboardBottomAction(
             cornerRadius = 14.dp,
         )
     } else {
-        // Keep bottom spacing so dots don't jump when ad page hides the button.
         Spacer(modifier = Modifier.height(48.dp))
     }
 }

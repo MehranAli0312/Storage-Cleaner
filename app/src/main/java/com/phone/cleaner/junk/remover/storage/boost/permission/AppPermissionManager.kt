@@ -13,7 +13,6 @@ data class AppPermissionUiState(
 ) {
     fun isGranted(permission: AppPermission): Boolean = grantedPermissions[permission] == true
 
-    /** Card shows only for the permission the user last tried to use (or tab default). */
     val showNotice: Boolean get() = !isGranted(activePermission)
 }
 
@@ -57,16 +56,10 @@ class AppPermissionManager(
         runWithPermissions(AppPermissionRoutes.permissionsForRoute(route), onGranted)
     }
 
-    /** Switch card + pulse when user taps a blocked action. */
     fun requestAttention(permission: AppPermission) {
         setActivePermission(permission, pulse = true)
     }
 
-    /**
-     * Reset card to All Files when landing on a bottom tab.
-     * If All Files is missing the card shows that; otherwise the card stays hidden
-     * until the user taps a feature that needs another permission.
-     */
     fun syncNoticeForTab() {
         setActivePermission(AppPermission.AllFilesAccess, pulse = false)
     }

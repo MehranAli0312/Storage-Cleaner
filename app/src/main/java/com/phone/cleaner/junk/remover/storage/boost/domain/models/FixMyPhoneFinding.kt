@@ -1,12 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.models
 
-/**
- * Everything a diagnosis is allowed to report.
- *
- * The list is closed on purpose: each entry is a sentence the app can stand behind, tied to a
- * rule that either measured something or admits it could not. There is no free-text finding,
- * so nothing can reach the screen that was not written down here first.
- */
 enum class FixMyPhoneFindingId {
     LOW_STORAGE,
     STORAGE_FILLING_UP,
@@ -33,14 +26,6 @@ enum class FixMyPhoneFindingId {
     NOTHING_MEASURED,
 }
 
-/**
- * One thing the diagnosis found, with the number it was found from.
- *
- * The measured values travel as separate optional fields rather than a formatted string: the
- * rule that raises a finding knows which of them it measured, the UI knows how to phrase that
- * finding, and neither has to agree on a sentence. A field left null was not measured, so the
- * screen shows the finding without a figure instead of inventing one.
- */
 data class FixMyPhoneFinding(
     val id: FixMyPhoneFindingId,
     val confidence: FixMyPhoneConfidence,

@@ -13,10 +13,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
 import com.valentinilk.shimmer.shimmer
 
-/** Placeholder for the findings and plan while the device is being read. */
 @Composable
 fun FixMyPhoneShimmer(modifier: Modifier = Modifier) {
-    // Window bounds keep one highlight travelling across every card in the list.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
 
     Column(

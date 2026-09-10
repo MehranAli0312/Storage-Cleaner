@@ -32,7 +32,6 @@ fun MainScreen(
         val isLanguageLoaded = languageChangeViewModel.isLanguageLoaded
 
         if (isLanguageLoaded) {
-            // Apply language synchronously before composing the navigation graph
             androidx.compose.runtime.remember(currentLanguageCode) {
                 if (currentLanguageCode.isNotBlank()) {
                     languageChangeViewModel.applyLanguage(context, currentLanguageCode)
@@ -47,7 +46,6 @@ fun MainScreen(
                 )
             }
         } else {
-            // Placeholder background to match Splash Screen gradient while loading settings
             Box(
                 modifier = Modifier
                     .fillMaxSize()

@@ -24,16 +24,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 
-/** Shared with the loading skeleton so the band does not change height once it loads. */
 internal val RibbonHeight = 10.dp
 
-/**
- * One band for the selected day: the share of it the screen was on against the standby that
- * made up the rest. [daySpanMs] is only the part of the day that has actually happened, so
- * today is not drawn as mostly standby purely because the evening has not arrived.
- *
- * A day with nothing measured leaves the band empty instead of inventing a shape.
- */
 @Composable
 internal fun BatteryDrainRibbon(
     screenOnTimeMs: Long,

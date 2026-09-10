@@ -32,7 +32,6 @@ class ProcessManagerViewModel(
     private var loadJob: Job? = null
     private var hasLoaded = false
 
-    /** Scans once per screen session; returning from the stop flow must not rescan. */
     fun loadApps() {
         if (hasLoaded || loadJob?.isActive == true) return
 
@@ -47,8 +46,6 @@ class ProcessManagerViewModel(
             }
             hasLoaded = true
             _uiState.update {
-                // Vital apps are dropped rather than listed: the system will not stop them,
-                // so a row for one is a row the user can do nothing with.
                 it.copy(
                     apps = apps.installedApps + apps.systemApps,
                     isLoading = false,
@@ -63,7 +60,6 @@ class ProcessManagerViewModel(
         }
     }
 
-    /** Drops apps stopped by the running flow without triggering another package scan. */
     fun removeStoppedApps(packageNames: Set<String>) {
         if (packageNames.isEmpty()) return
         _uiState.update { state ->

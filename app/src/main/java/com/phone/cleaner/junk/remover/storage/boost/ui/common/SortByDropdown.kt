@@ -36,7 +36,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.AppManagerSortOption
 import com.phone.cleaner.junk.remover.storage.boost.util.CleanerSortOption
 import com.phone.cleaner.junk.remover.storage.boost.util.DocumentTypeFilterOption
 
-/** 20%-opacity brand wash used behind the sort / filter chips. */
 private val FilterChipGradient = Brush.horizontalGradient(
     colors = listOf(AppMainColor.copy(alpha = 0.2f), AppSecondaryColor.copy(alpha = 0.2f)),
 )
@@ -228,7 +227,6 @@ fun AppManagerSortDropdownRow(
         )
     }
 }
-
 
 @Composable
 fun FilterByTypeDropdown(

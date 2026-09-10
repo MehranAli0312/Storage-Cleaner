@@ -4,10 +4,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
-/**
- * App-specific colors that don't map cleanly to Material 3 ColorScheme roles.
- * Access via [AppTheme.extendedColors] so new screens stay theme-aware.
- */
 @Immutable
 data class ExtendedColors(
     val mutedBackground: Color,

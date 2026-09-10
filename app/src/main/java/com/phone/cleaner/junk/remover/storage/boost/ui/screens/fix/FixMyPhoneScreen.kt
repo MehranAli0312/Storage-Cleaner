@@ -44,14 +44,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.FixMyPhone
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.FixMyPhoneViewModel
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * The one screen behind Fix My Phone: pick a problem, see what the device says about it, and
- * work through the plan.
- *
- * The screen itself asks for no permission — each step inherits the gate its own destination
- * already declares — and it starts nothing until the user has named the problem, so opening it
- * costs a list of nine cards and nothing else.
- */
 @Composable
 fun FixMyPhoneScreen(
     navController: NavHostController,
@@ -61,14 +53,10 @@ fun FixMyPhoneScreen(
     val permissionManager = LocalAppPermissionManager.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    // A step sends the user away and the answer only arrives when they come back, so the
-    // re-read is hung off resume rather than off the tap that started it.
     OnResumeEffect { viewModel.verifyAfterReturn() }
 
     val hasDiagnosis = uiState !is FixMyPhoneUiState.SelectingProblem
 
-    // Back out of a diagnosis to the problem list first: the readings behind it are the only
-    // "before" there is, and leaving the screen is what throws them away.
     BackHandler(enabled = hasDiagnosis) { viewModel.backToProblems() }
 
     val onAction: (FixMyPhoneAction) -> Unit = { action ->

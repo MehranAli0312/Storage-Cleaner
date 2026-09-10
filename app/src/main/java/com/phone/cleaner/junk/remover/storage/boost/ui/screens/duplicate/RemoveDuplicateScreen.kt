@@ -38,7 +38,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateDocumen
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 import org.koin.androidx.compose.koinViewModel
 
-/** One duplicate category tile: its label, its card state, and where tapping it goes. */
 private data class DuplicateFeature(
     val key: String,
     val title: String,
@@ -64,8 +63,6 @@ fun RemoveDuplicateScreen(
     val duplicateAudioUiState by duplicateAudioViewModel.uiState.collectAsStateWithLifecycle()
     val duplicateFileUiState by duplicateFileViewModel.uiState.collectAsStateWithLifecycle()
 
-    // Re-checked on every resume: each call is a no-op unless the media library changed since the
-    // last scan, so returning from the gallery with new photos refreshes the counts.
     OnResumeEffect {
         if (hasAllFilesAccess) {
             duplicatePhotoViewModel.loadGroups(context)

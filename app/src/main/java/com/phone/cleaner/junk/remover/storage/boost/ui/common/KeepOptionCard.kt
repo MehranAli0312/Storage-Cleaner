@@ -19,10 +19,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-/**
- * Shared “keep option” toggle card (Keep Best Shots, Keep one per group, etc.).
- * Pass [title] / optional [description] from the caller so copy stays dynamic.
- */
 @Composable
 fun KeepOptionCard(
     title: String,

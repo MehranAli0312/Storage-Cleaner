@@ -27,17 +27,9 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.BatteryUsageStatus
 import java.util.Calendar
 
-/** Hours the phone is normally left plugged in and forgotten. */
 private const val OVERNIGHT_START_HOUR = 23
 private const val OVERNIGHT_END_HOUR = 7
 
-/**
- * The two habits this screen can honestly report from the battery intent it already reads:
- * how warm the battery is running, and whether it is being charged through the night.
- *
- * Nothing here counts charge cycles or charging sessions — Android exposes no reliable cycle
- * API, and a made-up count would read as fact.
- */
 @Composable
 internal fun BatteryHabitsCard(
     battery: BatteryUsageStatus,
@@ -51,8 +43,6 @@ internal fun BatteryHabitsCard(
         )
     } ?: stringResource(R.string.battery_usage_unavailable)
 
-    // Recomputed whenever the battery broadcast lands, which is often enough for an
-    // hour-of-day window and avoids a clock this screen would otherwise have to own.
     val isOvernightCharging = remember(battery) {
         battery.isCharging && isOvernightHour(Calendar.getInstance().get(Calendar.HOUR_OF_DAY))
     }
@@ -130,6 +120,5 @@ internal fun BatteryHabitsCard(
     }
 }
 
-/** The window wraps past midnight, so it is two ranges rather than one. */
 private fun isOvernightHour(hour: Int): Boolean =
     hour >= OVERNIGHT_START_HOUR || hour <= OVERNIGHT_END_HOUR

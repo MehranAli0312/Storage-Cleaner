@@ -10,7 +10,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Rows of the properties sheet's action card, in display order. */
 internal enum class ProcessManagerPropertyAction(
     @param:DrawableRes @get:DrawableRes val iconRes: Int,
     @param:StringRes @get:StringRes val titleRes: Int,
@@ -33,7 +32,6 @@ internal fun AppInfo.formattedVersionName(unavailable: String): String {
     return versionName.ifBlank { unavailable }
 }
 
-/** Human-readable size paired with the exact byte count, as the sheet shows both. */
 internal fun AppInfo.formattedSizeParts(): Pair<String, String> {
     val bytes = sizeKb.toLong().coerceAtLeast(0L) * 1024L
     return bytes.formatStorageSize() to formatRawBytes(bytes)

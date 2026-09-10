@@ -10,14 +10,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.formatUsageDuration
 import java.util.concurrent.TimeUnit
 
-/**
- * How each finding is put into words.
- *
- * The rules produce an id and the numbers behind it; the phrasing lives here, so a rule can
- * never accidentally state more than it measured. Wording follows the confidence: a
- * [FixMyPhoneConfidence.HIGH] finding says what is wrong, a [FixMyPhoneConfidence.POSSIBLE]
- * one says what it could be, and an [FixMyPhoneConfidence.INFO] one says what we cannot know.
- */
 @Composable
 fun FixMyPhoneFinding.titleText(): String = when (id) {
     FixMyPhoneFindingId.LOW_STORAGE -> stringResource(R.string.fix_finding_low_storage)
@@ -51,7 +43,6 @@ fun FixMyPhoneFinding.titleText(): String = when (id) {
     FixMyPhoneFindingId.NOTHING_MEASURED -> stringResource(R.string.fix_finding_nothing)
 }
 
-/** The answer to "why am I seeing this?" — what was read, and how far it can be trusted. */
 @Composable
 fun FixMyPhoneFinding.whyText(): String = when (id) {
     FixMyPhoneFindingId.LOW_STORAGE -> stringResource(R.string.fix_why_low_storage)
@@ -81,12 +72,6 @@ fun FixMyPhoneFinding.whyText(): String = when (id) {
     FixMyPhoneFindingId.NOTHING_MEASURED -> stringResource(R.string.fix_why_nothing)
 }
 
-/**
- * The measurement itself, shown beside the finding.
- *
- * Null whenever the rule fired without a figure to show — an explanation or a missing
- * permission — so the card simply carries no number rather than a dash pretending to be one.
- */
 @Composable
 fun FixMyPhoneFinding.detailText(): String? = when (id) {
     FixMyPhoneFindingId.LOW_STORAGE,
@@ -158,7 +143,6 @@ fun FixMyPhoneFinding.detailText(): String? = when (id) {
     else -> null
 }
 
-/** Label for how far the finding goes beyond what was measured. */
 @Composable
 fun FixMyPhoneConfidence.label(): String = when (this) {
     FixMyPhoneConfidence.HIGH -> stringResource(R.string.fix_confidence_high)
@@ -166,6 +150,5 @@ fun FixMyPhoneConfidence.label(): String = when (this) {
     FixMyPhoneConfidence.INFO -> stringResource(R.string.fix_confidence_info)
 }
 
-/** Falls back to the package when the launcher label could not be resolved. */
 private fun FixMyPhoneFinding.appName(): String =
     app?.appName?.takeIf { it.isNotBlank() } ?: app?.packageName.orEmpty()

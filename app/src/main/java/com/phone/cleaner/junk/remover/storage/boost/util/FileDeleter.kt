@@ -23,21 +23,6 @@ object FileDeleter {
 
     private const val CONTENT_SCHEME_PREFIX = "content://"
 
-    /**
-     * Deletes one or more files by path. Accepts any list size — single item or bulk.
-     *
-     * Scans that read MediaStore rather than the filesystem hand back a `content://` URI in place
-     * of a path — items already in the system recycle bin have no readable file to point at. Those
-     * can only be removed through the resolver, so pass [contentResolver] wherever such a path can
-     * turn up; without it they are reported as failures rather than silently counted as deleted.
-     *
-     * @param paths List of absolute file paths (or MediaStore content URIs) to delete.
-     * @param contentResolver Resolver used for `content://` entries. Optional: a caller that only
-     *                        ever deals in real file paths can leave it out.
-     * @param onEachDeleted Optional per-file callback invoked on the IO thread immediately
-     *                      after each successful deletion (useful for progress updates).
-     * @return [DeleteResult] with separated lists of what was deleted vs. what failed.
-     */
     suspend fun deleteFiles(
         paths: List<String>,
         contentResolver: ContentResolver? = null,
@@ -80,7 +65,6 @@ object FileDeleter {
         false
     }
 
-    /** Read before the delete, so the freed total still counts rows that no longer exist after. */
     private fun ContentResolver.sizeOf(uri: Uri): Long = try {
         query(uri, arrayOf(MediaStore.MediaColumns.SIZE), null, null, null)?.use { cursor ->
             if (cursor.moveToFirst()) cursor.getLong(0) else 0L

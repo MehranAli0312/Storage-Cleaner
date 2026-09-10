@@ -7,10 +7,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Reward-state audit for [AdPresentation]: every presentation must start clean, a reward may only
- * be reported when the SDK genuinely confirms it, and the result is emitted exactly once.
- */
 class AdPresentationTest {
 
     @Test

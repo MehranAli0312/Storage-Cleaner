@@ -7,19 +7,6 @@ import androidx.work.WorkerParameters
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-/**
- * One evening's decision, and the enqueue of the next one.
- *
- * The self-reschedule at the end is the whole reason this is a one-time request rather than
- * a periodic one: a periodic request cannot be pinned to a time of day, and every run
- * recomputing its own successor is what keeps the slot where the user expects it while
- * still letting the personal-timing rules move it.
- *
- * The reschedule is in a `finally`, so a run that fails to reach the storage volume or
- * throws inside a collector still leaves tomorrow's run scheduled. A chain that drops a
- * link is a system that silently stops, which is the failure mode hardest to notice in
- * production.
- */
 class NotificationPlannerWorker(
     context: Context,
     parameters: WorkerParameters,
@@ -35,8 +22,6 @@ class NotificationPlannerWorker(
         try {
             run()
         } catch (_: Exception) {
-            // Reported through the suppression logs rather than by retrying: a failed run
-            // is one evening, and a retry would land at an hour nobody chose.
         } finally {
             if (shouldReschedule) {
                 runCatching { scheduler.schedulePlanner(ExistingWorkPolicy.REPLACE) }
@@ -48,8 +33,6 @@ class NotificationPlannerWorker(
     private suspend fun run() {
         val gate = poster.canPost()
         if (gate != PostOutcome.POSTED) {
-            // Consent withdrawn or the permission revoked since this was scheduled: stop
-            // the chain here instead of waking up daily to be refused.
             scheduler.cancel()
             return
         }
@@ -58,17 +41,12 @@ class NotificationPlannerWorker(
         val settings = NotificationSettings.resolve()
         stateStore.ensureInstalledAt(nowMs)
 
-        // A notification posted last run that was never tapped counts as ignored now,
-        // before this run decides anything — the ladder has to reflect it tonight.
         val state = settleOutstandingIgnore(stateStore.read(), settings, nowMs)
 
         if (isContextTrigger() && !isStoragePressed(state, settings, nowMs)) return
 
         val run = planner.plan(state, settings, nowMs)
 
-        // Advances are recorded only once the run has actually done what it decided to.
-        // Writing them first would let a post the platform refuses still consume a rung of
-        // the win-back ladder or a week's report.
         when (val decision = run.decision) {
             is PlannerDecision.Suppress -> {
                 applyLifecycleAdvance(run.lifecycle)
@@ -83,14 +61,6 @@ class NotificationPlannerWorker(
         }
     }
 
-    /**
-     * Whether the device is short enough on space to justify a run the clock did not ask
-     * for.
-     *
-     * The charging trigger only earns its interruption when there is something to say about
-     * the moment the phone was plugged in; without the pressure check it would just be a
-     * second chance at the same daily message.
-     */
     private fun isStoragePressed(
         state: NotificationState,
         settings: NotificationSettings,
@@ -101,7 +71,6 @@ class NotificationPlannerWorker(
         return freePercent < settings.contextTriggerFreePercent
     }
 
-    /** Returns whether the notification actually reached the shade. */
     private suspend fun post(
         plan: NotificationPlan,
         state: NotificationState,
@@ -125,13 +94,6 @@ class NotificationPlannerWorker(
         return true
     }
 
-    /**
-     * Turns last run's unanswered notification into a step on the ignore ladder.
-     *
-     * Counted here rather than at post time because "ignored" is only knowable once the
-     * chance to tap has passed, and the next scheduled run is the first moment that is
-     * true.
-     */
     private suspend fun settleOutstandingIgnore(
         state: NotificationState,
         settings: NotificationSettings,
@@ -148,7 +110,6 @@ class NotificationPlannerWorker(
         )
     }
 
-    /** Records every stage that moved on, whether or not it had anything to send. */
     private suspend fun applyLifecycleAdvance(selections: List<LifecycleSelection>) {
         selections.forEach { selection ->
             selection.firstWeekStep?.let { stateStore.recordFirstWeekStep(it) }
@@ -161,10 +122,6 @@ class NotificationPlannerWorker(
         }
     }
 
-    /**
-     * Nothing crossed a threshold is a different fact from a rule choosing silence, so the
-     * two are logged as different events.
-     */
     private fun report(reason: SuppressionReason) {
         if (reason == SuppressionReason.NO_SIGNAL) {
             NotificationAnalytics.skipped()
@@ -181,10 +138,8 @@ class NotificationPlannerWorker(
         const val INPUT_RESCHEDULE = "reschedule"
         const val INPUT_CONTEXT_TRIGGER = "context_trigger"
 
-        /** A run the clock did not schedule reports no hour rather than a made-up one. */
         private const val UNKNOWN_SLOT_HOUR = -1
 
-        /** The pressure check will not act on a storage reading older than this. */
         private const val FRESH_PRESSURE_DAYS = 1
     }
 }

@@ -29,25 +29,6 @@ import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import org.koin.compose.koinInject
 
-/**
- * A banner ad slot.
- *
- * The screen states *where* the ad goes and nothing else - sizing, loading, the SDK view, the
- * loading placeholder and destruction all happen here.
- *
- * ```
- * AdsBanner(placement = AdPlacement.Home)
- * ```
- *
- * Omit [style] to let the app's `AdSlotStyleProvider` - and therefore Remote Config - choose the
- * banner style for this placement. Resolution order is: the explicit [style] argument, then the
- * configured style, then hidden. A placement configured for a native ad renders nothing here rather
- * than silently substituting a banner.
- *
- * Loading is keyed on the request, not on recomposition, so recomposing never triggers a duplicate
- * load. The `AdView` is created in the `AndroidView` factory and destroyed in `onRelease`, so it
- * cannot outlive the slot or hold on to an Activity.
- */
 @Composable
 fun AdsBanner(
     placement: AdPlacement,
@@ -84,13 +65,12 @@ fun AdsBanner(
         }
 
         when {
-            failed -> Unit // Collapse the slot rather than leaving an empty gap.
+            failed -> Unit
 
             currentRequest != null -> Box(
                 modifier = Modifier.fillMaxWidth().height(slotHeight),
                 contentAlignment = Alignment.Center,
             ) {
-                // A new request means a new AdView; key() guarantees the old one is released.
                 key(currentRequest) {
                     AndroidView(
                         modifier = Modifier.fillMaxWidth(),

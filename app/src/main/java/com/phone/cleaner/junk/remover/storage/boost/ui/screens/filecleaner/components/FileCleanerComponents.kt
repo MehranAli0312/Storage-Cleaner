@@ -122,7 +122,6 @@ internal fun FileCleanerListItem(
 
 @Composable
 internal fun FileCleanerListShimmer(modifier: Modifier = Modifier) {
-    // Window bounds keep one highlight travelling across every placeholder in the list.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyColumn(
         modifier = modifier.fillMaxWidth(),

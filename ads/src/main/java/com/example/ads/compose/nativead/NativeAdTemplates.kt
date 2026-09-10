@@ -29,15 +29,6 @@ import androidx.core.graphics.drawable.toBitmap
 import com.example.ads.R
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 
-/**
- * The built-in native designs.
- *
- * These are ordinary composables that theme themselves from [MaterialTheme], so a native ad picks
- * up the host app's colours and typography with no configuration. Adding a design means adding a
- * composable here and one line in [NativeAdTemplateRegistry] - no public API changes anywhere.
- */
-
-/** Compact single row: icon, headline, advertiser, CTA. No media. */
 @Composable
 internal fun SmallNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifier) {
     NativeAdSurface(modifier) {
@@ -83,7 +74,6 @@ internal fun SmallNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
     }
 }
 
-/** Icon, headline, body and CTA above a short media strip. */
 @Composable
 internal fun MediumNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifier) {
     NativeAdSurface(modifier) {
@@ -142,7 +132,6 @@ internal fun MediumNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modif
     }
 }
 
-/** Media-led template: large media, then icon, headline, body and a full-width CTA. */
 @Composable
 internal fun LargeNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifier) {
     NativeAdSurface(modifier) {
@@ -201,8 +190,6 @@ internal fun LargeNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
         }
     }
 }
-
-// region shared pieces
 
 @Composable
 private fun NativeAdSurface(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
@@ -270,14 +257,9 @@ private fun NativeAdCta(nativeAd: NativeAd, fillWidth: Boolean = false) {
     }
 }
 
-// endregion
-
 private const val SURFACE_ALPHA = 0.4f
 private const val MEDIA_ASPECT_RATIO = 1.78f
 private val CtaWidth = 96.dp
 
-
-
-/** True when the ad actually carries a media asset worth reserving space for. */
 private fun NativeAd.hasMedia(): Boolean =
     mediaContent.hasVideoContent || mediaContent.mainImage != null

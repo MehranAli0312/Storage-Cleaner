@@ -22,12 +22,10 @@ class AudioDataSource {
     private fun performQueryWithFallbacks(contentResolver: ContentResolver): Cursor? {
         val candidateUris = buildList {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                // Priority 1: VOLUME_EXTERNAL (Internal + SD Cards)
                 try {
                     add(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL))
                 } catch (e: Exception) {
                 }
-                // Priority 2: VOLUME_EXTERNAL_PRIMARY (Internal only)
                 try {
                     add(MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY))
                 } catch (e: Exception) {

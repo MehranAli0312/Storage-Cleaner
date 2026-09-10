@@ -37,13 +37,11 @@
     <string name="audio">Ses</string>
     <string name="video">Video</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">APK Dosyaları</string>
     <string name="large_files">Büyük Dosyalar</string>
     <string name="memory_used">Kullanılan Bellek</string>
     <string name="no_media_found">%1$s bulunamadı</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Geri</string>
     <string name="images">Görseller</string>
     <string name="files">Dosyalar</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Sil (%1$d sn)</string>
     <string name="deletion_success_freed">Kazanılan Alan</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Telefon Temizleyici</string>
     <string name="widget_phone_cleaner_desc">Depolama alanını hızla boşaltan güçlü widget</string>
     <string name="widget_clean_size">%1$s temizle</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Çıkış</string>
     <string name="settings_exit_desc">Çıkmak için dokunun</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Yinelenen Fotoğraflar</string>
     <string name="similar_photos">Benzer Fotoğraflar</string>
     <string name="image_categories">Akıllı Kategoriler</string>
@@ -152,7 +148,6 @@
     <string name="go">Git</string>
     <string name="allow">İzin Ver</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Yinelenenleri Kaldır</string>
     <string name="tool_remove_duplicate_desc">Yinelenen fotoğraf, video ve dosyaları bulun</string>
     <string name="tool_battery_manager">Pil Yöneticisi</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Titreşim</string>
     <string name="vibration_desc">Pil ömrünü uzatmak için titreşimi kapatın</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Optimizasyon Tamamlandı</string>
     <string name="battery_successful_desc">Seçtiğiniz pil ayarları uygulandı</string>
     <string name="battery_information">Pil Bilgileri</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Uygulamamızı beğendiyseniz,\nlütfen bir değerlendirme bırakın "</string>
     <string name="done">Bitti</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Ağ Bağlantısı Yok</string>
     <string name="no_network_connection_subtitle">İndirme ve yükleme hızınızı ölçmek için Wi-Fi\'yi veya mobil veriyi açın.</string>
     <string name="later">Daha Sonra</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Sıkıştırılmış videolar kaydedilemedi</string>
     <string name="home_junk_scanning_hint">Önbellek, geçici dosyalar ve artıklar denetleniyor…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Depolama Alanı Aç</string>
     <string name="upgrade_subtitle">İhtiyacınız olmayanları silin</string>
     <string name="upgrade_photos">Fotoğraflar</string>
@@ -354,15 +346,12 @@
     <string name="phone">Telefon</string>
     <string name="no_data">Veri yok</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Ödeme sorunu. Lütfen tekrar deneyin.</string>
     <string name="error_sku_not_valid">Bu ürün kullanılamıyor.</string>
     <string name="error_already_purchased">Zaten satın alındı!</string>
     <string name="error_billing_launch_failed">Satın alma ekranı açılamadı.</string>
     <string name="error_not_found">Bulunamadı</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Uygulamaları durdur</string>
     <string name="tool_process_manager">Uygulamaları durdur</string>
     <string name="tool_process_manager_desc">Bellek açmak ve hızlanmak için çalışan uygulamaları durdurun</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">%1$d uygulama durduruldu</string>
     <string name="force_stop_accessibility_description">Uygulamaları durdur özelliğinin otomatik modda uygulama ayarlarında Zorla durdur\'a dokunmasına izin verir.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Özellikler</string>
     <string name="property_type">Tür</string>
     <string name="property_version">Sürüm</string>

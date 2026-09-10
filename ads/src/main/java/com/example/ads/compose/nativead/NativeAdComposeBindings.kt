@@ -1,11 +1,3 @@
-/*
- * Adapted from the official Google Mobile Ads Next-Gen sample "NativeComposeUtility.kt"
- * (github.com/googleads/gma-next-gen-sdk-android-examples), Copyright 2026 Google LLC,
- * licensed under the Apache License, Version 2.0.
- *
- * These are the SDK-facing plumbing for rendering a native ad in Compose. They stay internal to
- * this module: feature code never touches NativeAdView, MediaView or asset registration.
- */
 package com.example.ads.compose.nativead
 
 import android.view.ViewGroup
@@ -30,17 +22,8 @@ internal val LocalNativeAd = staticCompositionLocalOf<NativeAd?> { null }
 
 internal val LocalNativeAdView = staticCompositionLocalOf<NativeAdView?> { null }
 
-/**
- * Lets the [MediaView] created deep in the template hand itself back to the [NativeAdContainer]
- * that must pass it to `registerNativeAd`.
- */
 internal val LocalMediaViewRegister = staticCompositionLocalOf<(MediaView?) -> Unit> { {} }
 
-/**
- * Wraps a [NativeAdView] so a Compose template can be rendered inside it and its asset views
- * registered with the SDK. Registration is what makes clicks, impressions and the AdChoices overlay
- * work, so every template must be hosted by this container.
- */
 @Composable
 internal fun NativeAdContainer(
     nativeAd: NativeAd,
@@ -90,16 +73,12 @@ internal fun NativeAdContainer(
 
     DisposableEffect(currentNativeAd, currentNativeAdView, currentMediaView) {
         currentNativeAdView?.register(currentNativeAd, currentMediaView)
-        // The SDK unregisters automatically when the NativeAdView leaves the window. Destroying the
-        // NativeAd itself is the caller's job and happens in AdsNative.
         onDispose { }
     }
 }
 
 private fun NativeAdView.register(nativeAd: NativeAd, mediaView: MediaView?) {
     if (mediaView != null) {
-        // Registering after a layout pass, so the media view is measured. Registering while it is
-        // still 0x0 makes the SDK's native validator reject the impression.
         mediaView.post { registerNativeAd(nativeAd, mediaView) }
     } else {
         registerNativeAd(nativeAd, null)

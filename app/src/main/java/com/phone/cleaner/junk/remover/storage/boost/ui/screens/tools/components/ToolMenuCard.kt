@@ -26,16 +26,6 @@ import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.FeatureCardModel
 
-/**
- * One tool as a grid tile: its icon, and what it is called.
- *
- * No description and no chevron. Two of these sit side by side, and at that width a sentence
- * of explanation is a line of ellipsis — the section heading above already says what kind of
- * thing the tile is, and the name says the rest.
- *
- * A minimum height rather than a fixed one, so a two-line name grows the tile instead of
- * being clipped, and its neighbour in the row matches it.
- */
 @Composable
 fun ToolMenuCard(
     item: FeatureCardModel,

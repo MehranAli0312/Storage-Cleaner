@@ -64,8 +64,6 @@ fun ToolsScreen(
             toolMenuSections.forEach { section ->
                 item(
                     key = "section_header_${section.titleRes}",
-                    // The heading names the row of tiles under it, so it takes the whole row
-                    // rather than sitting in a column beside one of them.
                     span = { GridItemSpan(maxLineSpan) },
                 ) {
                     ToolSectionHeader(titleRes = section.titleRes)

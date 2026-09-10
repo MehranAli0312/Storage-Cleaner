@@ -31,31 +31,25 @@ class AiCleanerViewModel(
     private val largeFilesUseCase: LargeFilesUseCase,
 ) : ViewModel() {
 
-    // ── Images ────────────────────────────────────────────────────────────────
     private var loadImagesJob: Job? = null
     private val _imagesState = MutableStateFlow<MediaLoadingState>(MediaLoadingState.Idle)
     val imagesState: StateFlow<MediaLoadingState> = _imagesState.asStateFlow()
     val allImagesCache = mutableListOf<MediaFile>()
 
-    // ── Videos ────────────────────────────────────────────────────────────────
     private var loadVideosJob: Job? = null
     private val _videosState = MutableStateFlow<MediaLoadingState>(MediaLoadingState.Idle)
     val videosState: StateFlow<MediaLoadingState> = _videosState.asStateFlow()
     val allVideosCache = mutableListOf<MediaFile>()
 
-    // ── APK files ─────────────────────────────────────────────────────────────
     private val _apkFiles = MutableStateFlow<List<AppInfo>>(emptyList())
     val apkFiles: StateFlow<List<AppInfo>> = _apkFiles.asStateFlow()
     private val _apkLoading = MutableStateFlow(false)
     val apkLoading: StateFlow<Boolean> = _apkLoading.asStateFlow()
 
-    // ── Large files ───────────────────────────────────────────────────────────
     private var loadLargeFilesJob: Job? = null
     private val _largeFilesState = MutableStateFlow<LargeFilesLoadingState>(LargeFilesLoadingState.Idle)
     val largeFilesState: StateFlow<LargeFilesLoadingState> = _largeFilesState.asStateFlow()
     val allLargeFilesCache = mutableListOf<LargeFileEntity>()
-
-    // ── Load functions ────────────────────────────────────────────────────────
 
     fun loadImages(context: Context) {
         if (!isStoragePermissionGranted(context)) {
@@ -162,11 +156,6 @@ class AiCleanerViewModel(
         }
     }
 
-    /**
-     * Deletes the given file paths (single item or bulk list).
-     * Removes successfully deleted entries from all in-memory caches and re-emits updated states.
-     * [onResult] is called on the main thread after deletion completes.
-     */
     fun deleteFiles(
         paths: List<String>,
         onResult: (DeleteResult) -> Unit = {},

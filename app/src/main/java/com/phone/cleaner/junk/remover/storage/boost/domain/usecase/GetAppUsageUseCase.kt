@@ -19,7 +19,6 @@ class GetAppUsageUseCase(
 
     suspend fun dayReport(day: UsageDay): DayUsageReport = repository.getDayReport(day)
 
-    /** The Sunday-to-Saturday totals the weekly chart is drawn from. */
     suspend fun weekTotals(day: UsageDay): List<DayUsageTotals> =
         repository.getWeekTotals(weekFor(day))
 

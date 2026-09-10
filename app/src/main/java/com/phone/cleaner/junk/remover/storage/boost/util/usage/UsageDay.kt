@@ -3,12 +3,10 @@ package com.phone.cleaner.junk.remover.storage.boost.util.usage
 import java.util.Calendar
 import java.util.TimeZone
 
-/** A calendar day as a half-open `[startMs, endMs)` range in the device time zone. */
 data class UsageDay(
     val startMs: Long,
     val endMs: Long,
 ) {
-    /** Usage can only be queried up to [nowMs]; future hours of today have no data yet. */
     fun queryEndMs(nowMs: Long): Long = minOf(endMs, nowMs)
 }
 
@@ -34,7 +32,6 @@ object UsageDayFactory {
         return dayContaining(calendar.timeInMillis, timeZone)
     }
 
-    /** Future days hold no data, so forward navigation stops at the day containing [nowMs]. */
     fun canMoveForward(
         day: UsageDay,
         nowMs: Long,

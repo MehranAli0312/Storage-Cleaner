@@ -15,10 +15,6 @@ import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.coroutineContext
 
-/**
- * Reads per-app foreground time and screen sessions straight from `UsageStatsManager`.
- * Nothing is estimated here: when the platform has no data the corresponding field stays empty.
- */
 class BatteryUsageDataSource(
     private val context: Context,
 ) {
@@ -73,10 +69,6 @@ class BatteryUsageDataSource(
         }
     }
 
-    /**
-     * Screen on/off events are only reported from API 28. Older devices fall back to
-     * activity resume/pause events, which mark the same "something was on screen" spans.
-     */
     @Suppress("DEPRECATION")
     private fun queryScreenMarkers(
         usageStatsManager: UsageStatsManager,
@@ -109,10 +101,8 @@ class BatteryUsageDataSource(
     }.getOrDefault(emptyList())
 
     private companion object {
-        /** `UsageEvents.Event.SCREEN_INTERACTIVE`, inlined to stay usable below API 28. */
         const val SCREEN_INTERACTIVE = 15
 
-        /** `UsageEvents.Event.SCREEN_NON_INTERACTIVE`, inlined to stay usable below API 28. */
         const val SCREEN_NON_INTERACTIVE = 16
     }
 }

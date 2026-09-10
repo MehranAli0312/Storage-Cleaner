@@ -29,21 +29,12 @@ import com.valentinilk.shimmer.Shimmer
 import com.valentinilk.shimmer.ShimmerBounds
 import com.valentinilk.shimmer.shimmer
 
-/**
- * How many rows each placeholder band gets.
- *
- * Two bands rather than all three: a day usually has a middle band and a long tail, and
- * often nothing heavy at all, so two is the shape most loads settle into. The point is to
- * say "a banded list is coming", not to guess the counts.
- */
 private val SHIMMER_SECTION_ROWS = listOf(3, 4)
 
 private val CardShape = RoundedCornerShape(16.dp)
 
-/** Matches the loaded row's fixed height, so the list does not resize once it loads. */
 private val RowHeight = 60.dp
 
-/** Shared empty / error placeholder for the Battery Drain screen. */
 @Composable
 internal fun BatteryUsageMessage(
     @StringRes messageRes: Int,
@@ -66,13 +57,6 @@ internal fun BatteryUsageMessage(
     }
 }
 
-/**
- * Stands in for the ribbon while the day is being read.
- *
- * The loaded screen only draws the ribbon once there is a day to draw, so without this the
- * day picker starts at the top and is pushed down the moment the read finishes. Same title
- * line, same band height, same two legends — the row below it does not move.
- */
 @Composable
 internal fun BatteryDrainRibbonShimmer(modifier: Modifier = Modifier) {
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
@@ -136,18 +120,6 @@ private fun RibbonLegendShimmer(shimmer: Shimmer) {
     }
 }
 
-/**
- * The culprits list, banded exactly as [batteryDrainSections] bands it.
- *
- * A single flat card of rows would have been simpler, but the real screen is a sequence of
- * labelled bands — a heading, a card of rows, a gap — and a skeleton that omits the headings
- * reflows the moment the data lands. Every measurement here is taken from the loaded row:
- * the 60dp height, the 42dp icon, the two text lines, the badge on the end, and the hairline
- * divider between rows.
- *
- * A plain [Column] rather than its own list: it is emitted into the screen's single scroll
- * alongside the ribbon and the day picker.
- */
 @Composable
 internal fun BatteryUsageShimmer(modifier: Modifier = Modifier) {
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
@@ -182,7 +154,6 @@ internal fun BatteryUsageShimmer(modifier: Modifier = Modifier) {
     }
 }
 
-/** The dot, the band name and the hint beside it, at the header's own padding. */
 @Composable
 private fun BatteryDrainSectionHeaderShimmer(shimmer: Shimmer) {
     Row(
@@ -218,7 +189,6 @@ private fun BatteryDrainSectionHeaderShimmer(shimmer: Shimmer) {
     }
 }
 
-/** Icon, name over screen time, and the percentage badge — the loaded row's four parts. */
 @Composable
 private fun BatteryDrainAppRowShimmer(shimmer: Shimmer) {
     Row(

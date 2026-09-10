@@ -9,12 +9,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * Initialises the GMA Next-Gen SDK.
- *
- * Next-Gen makes initialisation mandatory before any ad load, and requires it to run off the main
- * thread or it can ANR. Both requirements are handled here so no caller has to think about them.
- */
 internal class SdkInitializer(
     private val context: Context,
     private val config: AdsConfig,
@@ -27,7 +21,6 @@ internal class SdkInitializer(
     @Volatile
     private var started = false
 
-    /** Idempotent. Suspends until the SDK reports adapter initialisation complete. */
     suspend fun initialize() {
         val shouldStart = synchronized(this) {
             if (started) false else { started = true; true }

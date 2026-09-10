@@ -60,7 +60,6 @@ fun WASeeAllScreen(
         runCatching { WhatsAppMediaType.valueOf(mediaTypeArg) }.getOrDefault(WhatsAppMediaType.IMAGE)
     }
 
-    // Only trigger load if state is still Idle (not yet started by WACleanerScreen)
     LaunchedEffect(mediaType) {
         when (mediaType) {
             WhatsAppMediaType.IMAGE ->
@@ -87,10 +86,8 @@ fun WASeeAllScreen(
     var selectedTab by remember { mutableIntStateOf(0) }
     val currentItems = if (selectedTab == 0) receivedItems else sentItems
 
-    // Snapshot-aware set so Compose tracks mutations without copying the whole set
     val selectedPaths = remember { SnapshotStateSet<String>() }
 
-    // Clear selections that no longer exist in the current tab's items
     LaunchedEffect(currentItems) {
         val validPaths = currentItems.map { it.path }.toHashSet()
         selectedPaths.retainAll(validPaths)

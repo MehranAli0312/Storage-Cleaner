@@ -23,11 +23,6 @@ class ContactsRepositoryImpl(
 ) : ContactsRepository {
 
     private companion object {
-        /**
-         * Progressive results are pushed at most this often. Emitting per batch would make the
-         * list re-diff dozens of times per second on a large address book, which is what makes
-         * the screen feel stuck right after navigating into it.
-         */
         const val MIN_EMIT_INTERVAL_MS = 150L
     }
 
@@ -36,17 +31,9 @@ class ContactsRepositoryImpl(
     @Volatile
     private var cachedContacts: List<ContactRecord>? = null
 
-    /** Our own deletes patch the cache in place; anything else drops it. */
     @Volatile
     private var ignoreNextProviderChange = false
 
-    /**
-     * Attaching the observer needs READ_CONTACTS: registering it from `init` threw a
-     * SecurityException while the permission was still missing, which took down Koin's graph
-     * construction and crashed the Contacts screen before its permission card could render.
-     * Every read path calls this instead, so the observer attaches on the first load after the
-     * user grants access and stays a no-op until then.
-     */
     private fun ensureObserverRegistered() {
         localDataSource.registerContactChangeObserver {
             if (ignoreNextProviderChange) {
@@ -62,11 +49,6 @@ class ContactsRepositoryImpl(
         return withContext(Dispatchers.Default) { ContactHubStatsCalculator.calculate(contacts) }
     }
 
-    /**
-     * Streams progressive results on a background dispatcher. Grouping and sorting used to run
-     * in the collector's context (the main thread), so every partial result blocked the frame
-     * that was drawing the screen transition.
-     */
     override fun queryFeatureFlow(
         filter: ContactFeatureFilter,
         forceRefresh: Boolean,
@@ -126,8 +108,6 @@ class ContactsRepositoryImpl(
     }
 
     private suspend fun loadContacts(forceRefresh: Boolean): List<ContactRecord> {
-        // Never cache an empty result produced by a missing permission, or the screen would keep
-        // serving that stale blank once the user comes back from the system dialog.
         if (!localDataSource.hasReadPermission()) return emptyList()
         ensureObserverRegistered()
 

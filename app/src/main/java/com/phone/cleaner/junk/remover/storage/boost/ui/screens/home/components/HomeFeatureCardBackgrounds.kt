@@ -27,8 +27,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.PlaceHolder
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureEmptyType
 import java.io.File
 
-
-/** Placeholder art for a media kind, used for both the loading and empty states. */
 internal fun getPlaceHolder(type: HomeFeatureEmptyType): Int = type.placeholderRes
 
 @Composable

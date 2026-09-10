@@ -101,8 +101,6 @@ fun DashboardScreen(
         permissionManager.refresh()
     }
 
-    // The dialog only reports the runtime grant; the switch also depends on the app-info
-    // toggle, so the platform is re-read rather than the result being trusted on its own.
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) {
@@ -113,18 +111,6 @@ fun DashboardScreen(
         permissionManager.refresh()
     }
 
-    /**
-     * The one-time notification ask, on the first arrival at Home.
-     *
-     * Here rather than in onboarding because this is the screen every user reaches: someone
-     * updating an existing install never sees onboarding again, and a build that skips it
-     * never shows it at all. `LaunchedEffect(Unit)` is scoped to the dashboard rather than
-     * to the Home tab, so switching tabs and coming back does not ask again, and the stored
-     * "already asked" flag makes it once per install rather than once per launch.
-     *
-     * Below Android 13, and once the question has been answered either way, nothing is
-     * raised and this costs one flag read.
-     */
     LaunchedEffect(Unit) {
         if (notificationViewModel.startupPermissionStep() ==
             NotificationPermissionStep.SYSTEM_DIALOG
@@ -151,8 +137,6 @@ fun DashboardScreen(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 permissionManager.refresh()
-                // Notifications can also be turned back on from system settings; picking
-                // that up here is what starts the scheduled work without a restart.
                 notificationViewModel.refreshPermission()
             }
         }
@@ -186,9 +170,6 @@ fun DashboardScreen(
         if (currentRoute in bottomBarRoutes) {
             permissionManager.syncNoticeForTab()
         }
-        // The first-week sequence introduces a feature the user has not found on their own,
-        // so it needs to know which ones they have. Recorded here rather than per screen so
-        // a feature added later is covered without anyone remembering to add a call.
         currentRoute?.let { route ->
             runCatching { notificationStateStore.recordRouteVisited(route) }
         }
@@ -286,9 +267,6 @@ fun DashboardScreen(
                                 permissionManager.openPermissionSettings(context)
                             }
 
-                            // Calendar is a runtime permission like contacts: the dialog
-                            // first, and system settings only once the platform has stopped
-                            // raising it.
                             AppPermission.CalendarAccess -> {
                                 if (activity != null &&
                                     AppPermissionChecker.shouldRequestCalendarRuntime(
@@ -324,9 +302,6 @@ fun DashboardScreen(
                     BottomNavigationBar(
                         navController = navController,
                         onBeforeNavigate = { item ->
-                            // A bottom tab always opens. Swallowing the tap made the tab look
-                            // broken; instead the screen renders its empty state and the notice
-                            // card below points at the permission that would fill it.
                             val permission = AppPermissionRoutes.permissionForRoute(item.route)
                             if (permission != null &&
                                 !AppPermissionChecker.isGranted(context, permission)
@@ -341,4 +316,3 @@ fun DashboardScreen(
         }
     }
 }
-

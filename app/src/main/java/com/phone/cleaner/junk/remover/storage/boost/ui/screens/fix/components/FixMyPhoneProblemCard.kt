@@ -27,7 +27,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.data.FixMyPhoneProblemItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 
-/** One complaint on the picker, shaped like the tool cards the user already recognises. */
 @Composable
 fun FixMyPhoneProblemCard(
     item: FixMyPhoneProblemItem,

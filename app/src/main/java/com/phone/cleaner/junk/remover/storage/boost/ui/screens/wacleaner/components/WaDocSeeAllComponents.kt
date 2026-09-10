@@ -124,7 +124,6 @@ internal fun WaDocListItem(
 
 @Composable
 internal fun WaDocListShimmer(modifier: Modifier = Modifier) {
-    // Window bounds keep one highlight travelling across every placeholder in the list.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyColumn(
         modifier = modifier.fillMaxWidth(),

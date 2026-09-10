@@ -37,13 +37,11 @@
     <string name="audio">Ljud</string>
     <string name="video">Video</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">APK-filer</string>
     <string name="large_files">Stora filer</string>
     <string name="memory_used">Använt minne</string>
     <string name="no_media_found">Inga %1$s hittades</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Tillbaka</string>
     <string name="images">Bilder</string>
     <string name="files">Filer</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Ta bort (%1$d s)</string>
     <string name="deletion_success_freed">Frigjort utrymme</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Telefonrensare</string>
     <string name="widget_phone_cleaner_desc">Kraftfull widget för att snabbt frigöra lagring</string>
     <string name="widget_clean_size">Rensa %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Avsluta</string>
     <string name="settings_exit_desc">Tryck för att avsluta</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Dubbletter av foton</string>
     <string name="similar_photos">Liknande foton</string>
     <string name="image_categories">Smarta kategorier</string>
@@ -152,7 +148,6 @@
     <string name="go">Gå</string>
     <string name="allow">Tillåt</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Ta bort dubbletter</string>
     <string name="tool_remove_duplicate_desc">Hitta dubbletter av foton, videor och filer</string>
     <string name="tool_battery_manager">Batterihanterare</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Vibration</string>
     <string name="vibration_desc">Stäng av vibrationer för längre batteritid</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Optimeringen klar</string>
     <string name="battery_successful_desc">Dina valda batteriinställningar har tillämpats</string>
     <string name="battery_information">Batteriinformation</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Om du gillar vår app,\nlämna gärna ett omdöme "</string>
     <string name="done">Klart</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Ingen nätverksanslutning</string>
     <string name="no_network_connection_subtitle">Slå på Wi-Fi eller mobildata för att mäta din ned- och uppladdningshastighet.</string>
     <string name="later">Senare</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Det gick inte att spara komprimerade videor</string>
     <string name="home_junk_scanning_hint">Söker efter cache, tillfälliga filer och rester…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Frigör lagring</string>
     <string name="upgrade_subtitle">Ta bort det du inte behöver</string>
     <string name="upgrade_photos">Foton</string>
@@ -354,15 +346,12 @@
     <string name="phone">Telefon</string>
     <string name="no_data">Inga data</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Problem med betalningen. Försök igen.</string>
     <string name="error_sku_not_valid">Den här produkten är inte tillgänglig.</string>
     <string name="error_already_purchased">Redan köpt!</string>
     <string name="error_billing_launch_failed">Det gick inte att öppna köpskärmen.</string>
     <string name="error_not_found">Hittades inte</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Försätt appar i vila</string>
     <string name="tool_process_manager">Försätt appar i vila</string>
     <string name="tool_process_manager_desc">Stoppa appar som körs för att frigöra minne och öka hastigheten</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">%1$d appar stoppade</string>
     <string name="force_stop_accessibility_description">Låter Försätt appar i vila trycka på Tvinga att avsluta i appinställningarna i automatiskt läge.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Egenskaper</string>
     <string name="property_type">Typ</string>
     <string name="property_version">Version</string>

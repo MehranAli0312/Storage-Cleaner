@@ -37,13 +37,11 @@
     <string name="audio">เสียง</string>
     <string name="video">วิดีโอ</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">ไฟล์ APK</string>
     <string name="large_files">ไฟล์ขนาดใหญ่</string>
     <string name="memory_used">หน่วยความจำที่ใช้</string>
     <string name="no_media_found">ไม่พบ%1$s</string>
 
-    <!-- WA Cleaner -->
     <string name="back">ย้อนกลับ</string>
     <string name="images">รูปภาพ</string>
     <string name="files">ไฟล์</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">ลบ (%1$d วิ)</string>
     <string name="deletion_success_freed">พื้นที่ที่คืนมา</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">ตัวล้างโทรศัพท์</string>
     <string name="widget_phone_cleaner_desc">วิดเจ็ตทรงพลังสำหรับคืนพื้นที่อย่างรวดเร็ว</string>
     <string name="widget_clean_size">ล้าง %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">ออก</string>
     <string name="settings_exit_desc">แตะเพื่อออก</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">รูปภาพซ้ำ</string>
     <string name="similar_photos">รูปภาพที่คล้ายกัน</string>
     <string name="image_categories">หมวดหมู่อัจฉริยะ</string>
@@ -152,7 +148,6 @@
     <string name="go">ไป</string>
     <string name="allow">อนุญาต</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">ลบรายการซ้ำ</string>
     <string name="tool_remove_duplicate_desc">ค้นหารูปภาพ วิดีโอ และไฟล์ที่ซ้ำ</string>
     <string name="tool_battery_manager">จัดการแบตเตอรี่</string>
@@ -175,7 +170,6 @@
     <string name="vibration">การสั่น</string>
     <string name="vibration_desc">ปิดการสั่นเพื่อยืดอายุแบตเตอรี่</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">ปรับแต่งเสร็จสมบูรณ์</string>
     <string name="battery_successful_desc">ใช้การตั้งค่าแบตเตอรี่ที่คุณเลือกแล้ว</string>
     <string name="battery_information">ข้อมูลแบตเตอรี่</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"หากคุณชอบแอปของเรา\nโปรดให้คะแนน "</string>
     <string name="done">เสร็จสิ้น</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">ไม่มีการเชื่อมต่อเครือข่าย</string>
     <string name="no_network_connection_subtitle">เปิด Wi-Fi หรืออินเทอร์เน็ตมือถือเพื่อวัดความเร็วดาวน์โหลดและอัปโหลด</string>
     <string name="later">ภายหลัง</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">บันทึกวิดีโอที่บีบอัดไม่สำเร็จ</string>
     <string name="home_junk_scanning_hint">กำลังตรวจหาแคช ไฟล์ชั่วคราว และข้อมูลตกค้าง…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">คืนพื้นที่จัดเก็บ</string>
     <string name="upgrade_subtitle">ลบสิ่งที่คุณไม่ต้องการ</string>
     <string name="upgrade_photos">รูปภาพ</string>
@@ -354,15 +346,12 @@
     <string name="phone">โทรศัพท์</string>
     <string name="no_data">ไม่มีข้อมูล</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">เกิดปัญหาการเรียกเก็บเงิน โปรดลองอีกครั้ง</string>
     <string name="error_sku_not_valid">ผลิตภัณฑ์นี้ไม่พร้อมใช้งาน</string>
     <string name="error_already_purchased">ซื้อไปแล้ว!</string>
     <string name="error_billing_launch_failed">ไม่สามารถเปิดหน้าจอการซื้อได้</string>
     <string name="error_not_found">ไม่พบ</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">พักแอป</string>
     <string name="tool_process_manager">พักแอป</string>
     <string name="tool_process_manager_desc">หยุดแอปที่กำลังทำงานเพื่อเพิ่มหน่วยความจำและความเร็ว</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">หยุดแล้ว %1$d แอป</string>
     <string name="force_stop_accessibility_description">อนุญาตให้พักแอปแตะ “บังคับหยุด” ในการตั้งค่าแอประหว่างโหมดอัตโนมัติ</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">คุณสมบัติ</string>
     <string name="property_type">ประเภท</string>
     <string name="property_version">เวอร์ชัน</string>

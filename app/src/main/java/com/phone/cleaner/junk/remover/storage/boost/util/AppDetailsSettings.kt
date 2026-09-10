@@ -6,7 +6,6 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 
-/** Opens the system App info screen for [packageName]; no-op when the device has no such screen. */
 fun Context.openAppDetailsSettings(packageName: String) {
     val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
         data = Uri.fromParts("package", packageName, null)
@@ -15,6 +14,5 @@ fun Context.openAppDetailsSettings(packageName: String) {
     try {
         startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        // Some devices hide the app details screen; nothing else to fall back to.
     }
 }

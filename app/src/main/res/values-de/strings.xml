@@ -37,13 +37,11 @@
     <string name="audio">Audios</string>
     <string name="video">Videos</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">APK-Dateien</string>
     <string name="large_files">Große Dateien</string>
     <string name="memory_used">Belegter Speicher</string>
     <string name="no_media_found">Keine %1$s gefunden</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Zurück</string>
     <string name="images">Bilder</string>
     <string name="files">Dateien</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Löschen (%1$d s)</string>
     <string name="deletion_success_freed">Freigegeben</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Phone Cleaner</string>
     <string name="widget_phone_cleaner_desc">Leistungsstarkes Widget zum schnellen Freigeben von Speicher</string>
     <string name="widget_clean_size">%1$s bereinigen</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Beenden</string>
     <string name="settings_exit_desc">Zum Beenden tippen</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Doppelte Fotos</string>
     <string name="similar_photos">Ähnliche Fotos</string>
     <string name="image_categories">Intelligente Kategorien</string>
@@ -152,7 +148,6 @@
     <string name="go">Los</string>
     <string name="allow">Zulassen</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Duplikate entfernen</string>
     <string name="tool_remove_duplicate_desc">Doppelte Fotos, Videos &amp; Dateien finden</string>
     <string name="tool_battery_manager">Akku-Manager</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Vibration</string>
     <string name="vibration_desc">Vibration ausschalten, um die Akkulaufzeit zu verlängern</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Optimierung abgeschlossen</string>
     <string name="battery_successful_desc">Die ausgewählten Akkueinstellungen wurden angewendet</string>
     <string name="battery_information">Akku-Informationen</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Wenn Ihnen unsere App gefällt,\nbewerten Sie uns bitte "</string>
     <string name="done">Fertig</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Keine Netzwerkverbindung</string>
     <string name="no_network_connection_subtitle">Aktivieren Sie WLAN oder mobile Daten, um Ihre Download- und Upload-Geschwindigkeit zu messen.</string>
     <string name="later">Später</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Komprimiertes Video konnte nicht gespeichert werden</string>
     <string name="home_junk_scanning_hint">Cache, temporäre Dateien und Reste werden geprüft…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Speicher bereinigen</string>
     <string name="upgrade_subtitle">Entfernen Sie, was Sie nicht brauchen</string>
     <string name="upgrade_photos">Fotos</string>
@@ -354,15 +346,12 @@
     <string name="phone">Telefon</string>
     <string name="no_data">Keine Daten</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Problem bei der Zahlung. Bitte erneut versuchen.</string>
     <string name="error_sku_not_valid">Dieses Produkt ist nicht verfügbar.</string>
     <string name="error_already_purchased">Bereits gekauft!</string>
     <string name="error_billing_launch_failed">Der Kaufbildschirm konnte nicht geöffnet werden.</string>
     <string name="error_not_found">Nicht gefunden</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Apps ruhen lassen</string>
     <string name="tool_process_manager">Apps ruhen lassen</string>
     <string name="tool_process_manager_desc">Laufende Apps beenden, um Speicher freizugeben und das Tempo zu erhöhen</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">%1$d Apps beendet</string>
     <string name="force_stop_accessibility_description">Erlaubt Apps ruhen lassen, im Automatikmodus in den App-Einstellungen auf „Beenden erzwingen“ zu tippen.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Eigenschaften</string>
     <string name="property_type">Typ</string>
     <string name="property_version">Version</string>

@@ -9,7 +9,6 @@ import com.google.android.libraries.ads.mobile.sdk.common.VideoOptions
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdRequest
 
-/** Builds the SDK request objects. Kept in one file so request policy is not scattered. */
 internal object AdRequests {
 
     private const val COLLAPSIBLE_KEY = "collapsible"

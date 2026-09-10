@@ -37,13 +37,11 @@
     <string name="audio">오디오</string>
     <string name="video">동영상</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">APK 파일</string>
     <string name="large_files">대용량 파일</string>
     <string name="memory_used">사용 중인 용량</string>
     <string name="no_media_found">%1$s을(를) 찾을 수 없습니다</string>
 
-    <!-- WA Cleaner -->
     <string name="back">뒤로</string>
     <string name="images">이미지</string>
     <string name="files">파일</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">삭제 (%1$d초)</string>
     <string name="deletion_success_freed">확보한 용량</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">폰 클리너</string>
     <string name="widget_phone_cleaner_desc">저장공간을 빠르게 확보하는 강력한 위젯</string>
     <string name="widget_clean_size">%1$s 정리</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">종료</string>
     <string name="settings_exit_desc">탭하여 종료</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">중복 사진</string>
     <string name="similar_photos">비슷한 사진</string>
     <string name="image_categories">스마트 카테고리</string>
@@ -152,7 +148,6 @@
     <string name="go">이동</string>
     <string name="allow">허용</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">중복 삭제</string>
     <string name="tool_remove_duplicate_desc">중복된 사진, 동영상, 파일 찾기</string>
     <string name="tool_battery_manager">배터리 관리</string>
@@ -175,7 +170,6 @@
     <string name="vibration">진동</string>
     <string name="vibration_desc">진동을 꺼서 배터리 수명을 늘리세요</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">최적화 완료</string>
     <string name="battery_successful_desc">선택한 배터리 설정이 적용되었습니다</string>
     <string name="battery_information">배터리 정보</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"저희 앱이 마음에 드신다면,\n평가를 남겨 주세요 "</string>
     <string name="done">완료</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">네트워크 연결 없음</string>
     <string name="no_network_connection_subtitle">다운로드 및 업로드 속도를 측정하려면 Wi-Fi 또는 모바일 데이터를 켜세요.</string>
     <string name="later">나중에</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">압축한 동영상을 저장하지 못했습니다</string>
     <string name="home_junk_scanning_hint">캐시, 임시 파일, 잔여 데이터를 확인하는 중…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">저장공간 정리</string>
     <string name="upgrade_subtitle">필요 없는 것들을 지우세요</string>
     <string name="upgrade_photos">사진</string>
@@ -354,15 +346,12 @@
     <string name="phone">휴대폰</string>
     <string name="no_data">데이터 없음</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">결제에 문제가 발생했습니다. 다시 시도해 주세요.</string>
     <string name="error_sku_not_valid">이 상품은 이용할 수 없습니다.</string>
     <string name="error_already_purchased">이미 구매하셨습니다!</string>
     <string name="error_billing_launch_failed">구매 화면을 열 수 없습니다.</string>
     <string name="error_not_found">찾을 수 없음</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">앱 최대 절전</string>
     <string name="tool_process_manager">앱 최대 절전</string>
     <string name="tool_process_manager_desc">실행 중인 앱을 중지해 메모리를 확보하고 속도를 높이세요</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">앱 %1$d개를 중지했습니다</string>
     <string name="force_stop_accessibility_description">자동 모드에서 앱 최대 절전이 앱 설정의 \'강제 중지\'를 탭할 수 있도록 허용합니다.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">속성</string>
     <string name="property_type">유형</string>
     <string name="property_version">버전</string>

@@ -14,7 +14,6 @@ data class AppInfo(
     val readableDate: String = "",
     val dateModifiedRaw: Long = 0L,
     val isSystemApp: Boolean = false,
-    /** False for persistent/device-admin packages the system refuses to force stop. */
     val canForceStop: Boolean = true,
     val versionName: String = "",
     val versionCode: Long = 0L,

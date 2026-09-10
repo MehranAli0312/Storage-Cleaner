@@ -36,8 +36,6 @@ fun BottomNavigationBar(
     navController: NavController,
     onBeforeNavigate: (BottomNavItem) -> Boolean = { true },
 ) {
-    // The same list the slide direction is read from, so a tab reordered here reorders the
-    // animation with it.
     val items = BottomNavItem.ordered
     AnimatedVisibility(
         visible = true, enter = slideInVertically(
@@ -67,7 +65,6 @@ fun BottomNavigationBar(
                             .bounceClick {
                                 if (!onBeforeNavigate(item)) return@bounceClick
                                 navController.navigate(item.route) {
-                                    // Pop up to the start destination of the current navigation graph
                                     popUpTo(navController.graph.id) {
                                         saveState = true
                                     }
@@ -99,8 +96,6 @@ fun BottomNavigationBar(
                                     MaterialTheme.colorScheme.onSurfaceVariant
                                 },
                             ),
-                            // Five tabs share the width now, so a long label shortens
-                            // rather than wrapping onto a second line and clipping.
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )

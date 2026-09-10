@@ -29,24 +29,6 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
-/**
- * Screen time, times opened and unlocks read from `UsageStatsManager`, joined with the
- * notification tally the app's own listener keeps.
- *
- * Two different platform calls answer two different questions, and the split is deliberate:
- *
- * - **How long** an app was on screen comes from [ForegroundTimeQuery], the same
- *   aggregation the system's own screen-time figures are built on. It is the number the
- *   totals and the app list report.
- * - **When** it was on screen comes from the raw event stream, the only source with
- *   timestamps fine enough to split a day into hours. Sessions rebuilt from events can
- *   fall a little short of the aggregate — an app already in front when the window opened
- *   has no resume event inside it — so they shape the hourly chart rather than supply the
- *   headline.
- *
- * Nothing here is estimated. A day the platform has no events for reports zero, and a day
- * before notification access was granted reports no notifications rather than none posted.
- */
 class AppUsageDataSource(
     private val context: Context,
     private val notificationCountStore: NotificationCountStore,
@@ -58,7 +40,6 @@ class AppUsageDataSource(
 
     fun isUsageAccessGranted(): Boolean = UsageAccessHelper.isGranted(context)
 
-    /** One day of measurements: the device totals, and the apps behind them. */
     suspend fun loadDayReport(day: UsageDay): DayUsageReport = withContext(Dispatchers.IO) {
         val manager = requireManager()
         val endMs = day.queryEndMs(nowProvider())
@@ -97,12 +78,7 @@ class AppUsageDataSource(
             totals = DayUsageTotals(
                 dayStartMs = day.startMs,
                 measure = UsageMeasure(
-                    // Screen-on time belongs to the device rather than to the sum of its
-                    // apps: the two differ whenever something was on screen that reports
-                    // no foreground time of its own.
                     screenTimeMs = ScreenSessionCalculator.totalDurationMs(events.screenSessions),
-                    // Counted from the listed apps so the headline and the list below it
-                    // can never disagree about the same day.
                     notificationCount = apps.sumOf { it.measure.notificationCount },
                     timesOpened = apps.sumOf { it.measure.timesOpened },
                 ),
@@ -112,7 +88,6 @@ class AppUsageDataSource(
         )
     }
 
-    /** Device totals for each of the seven days of [week], for the weekly charts. */
     suspend fun loadWeekTotals(week: UsageWeek): List<DayUsageTotals> =
         withContext(Dispatchers.IO) {
             val manager = requireManager()
@@ -121,8 +96,6 @@ class AppUsageDataSource(
                 return@withContext week.days.map { DayUsageTotals(it.startMs) }
             }
 
-            // One pass over the whole week rather than seven: screen sessions and unlocks
-            // come from the same event stream, and splitting it by day afterwards is free.
             val events = queryEvents(manager, week.startMs, endMs)
 
             week.days.map { day ->
@@ -151,11 +124,6 @@ class AppUsageDataSource(
             }
         }
 
-    /**
-     * One app across the seven days of the week [day] falls in, or the twenty-four hours
-     * of [day] itself. [AppUsageSeries.app] always carries the totals for [day] itself,
-     * which is what the headline above the chart reports.
-     */
     suspend fun loadAppSeries(
         packageName: String,
         day: UsageDay,
@@ -266,12 +234,6 @@ class AppUsageDataSource(
     private fun requireManager(): UsageStatsManager =
         usageStatsManager ?: error("UsageStatsManager is unavailable on this device")
 
-    /**
-     * Everything one pass over the event stream yields.
-     *
-     * Screen on/off events are only reported from API 28. Older devices fall back to
-     * activity resume/pause events, which mark the same "something was on screen" spans.
-     */
     @Suppress("DEPRECATION")
     private fun queryEvents(
         manager: UsageStatsManager,
@@ -325,9 +287,6 @@ class AppUsageDataSource(
                 rangeStartMs = startMs,
                 rangeEndMs = endMs,
             ),
-            // Dismissing the keyguard is the event that actually means the user unlocked
-            // this phone. Devices that never report it fall back to the screen coming on,
-            // which is the closest thing they do report.
             unlockTimestamps = keyguardHidden.ifEmpty { screenOn },
             opens = opens,
             appSessions = AppSessionCalculator.toSessions(appMarkers, startMs, endMs),
@@ -340,13 +299,6 @@ class AppUsageDataSource(
         endMs: Long,
     ): Long = AppSessionCalculator.durationWithin(sessions, startMs, endMs)
 
-    /**
-     * The label and icon to show for a package, or null for one the user cannot open.
-     *
-     * Usage stats are full of packages with no launcher entry — the system UI, the
-     * launcher itself, background services — and a list of the user's own apps is no place
-     * for things they have never seen or opened.
-     */
     private fun resolve(packageName: String): AppIdentity? = runCatching {
         val packageManager = context.packageManager
         if (packageManager.getLaunchIntentForPackage(packageName) == null) {
@@ -379,16 +331,12 @@ class AppUsageDataSource(
 
     private companion object {
 
-        /** `UsageEvents.Event.SCREEN_INTERACTIVE`, inlined to stay usable below API 28. */
         const val SCREEN_INTERACTIVE = 15
 
-        /** `UsageEvents.Event.SCREEN_NON_INTERACTIVE`, inlined to stay usable below API 28. */
         const val SCREEN_NON_INTERACTIVE = 16
 
-        /** `UsageEvents.Event.KEYGUARD_HIDDEN`, inlined to stay usable below API 28. */
         const val KEYGUARD_HIDDEN = 18
 
-        /** `UsageEvents.Event.ACTIVITY_STOPPED`, inlined to stay usable below API 29. */
         const val ACTIVITY_STOPPED = 23
     }
 }

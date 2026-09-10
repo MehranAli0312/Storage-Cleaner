@@ -41,14 +41,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.Proc
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProcessManagerViewModel
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * Explains what the stop run is about to do, once. Proceed hands the whole selection over to the
- * accessibility service — which walks App Info for every app without coming back in between — and
- * steps out of the way: the list screen behind it waits for the run and opens the result.
- *
- * Users who tick "don't show this again" never reach this destination; the list screen starts the
- * run itself from then on.
- */
 @Composable
 fun ProcessManagerStartScreen(
     navController: NavHostController,
@@ -136,7 +128,6 @@ fun ProcessManagerStartScreen(
             onClick = {
                 if (dontShowAgain) vm.setSkipStartIntro()
                 ProcessManagerAppActions.startForceStopRun(context)
-                // The run lives in Settings from here on; the list screen opens the result.
                 navController.popBackStack()
             },
             modifier = Modifier

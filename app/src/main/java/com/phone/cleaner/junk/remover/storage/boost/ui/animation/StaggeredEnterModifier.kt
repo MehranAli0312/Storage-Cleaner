@@ -16,10 +16,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 
-/**
- * Fade + slide-up entrance with per-item stagger delay.
- * Use on LazyVerticalGrid items: `.staggeredEnter(index = index)`.
- */
 fun Modifier.staggeredEnter(
     index: Int,
     staggerDelayMillis: Int = AppAnimation.STAGGER_DELAY_MS,

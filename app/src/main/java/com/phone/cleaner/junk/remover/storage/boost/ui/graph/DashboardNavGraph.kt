@@ -237,7 +237,6 @@ private fun addSettingScreen(
     }
 }
 
-
 private fun addBatteryInfoScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -352,7 +351,6 @@ private fun addAiLargeFilesSeeAllScreen(
         AiLargeFilesSeeAllScreen(navController = navController)
     }
 }
-
 
 private fun addFileCleanerScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
@@ -534,8 +532,6 @@ private fun addCalendarCleanerScreen(
             ?.getString(NavRoute.CalendarCleanerCategoryScreenRoute.ARG_CATEGORY)
             ?.let { name -> CalendarJunkCategory.entries.firstOrNull { it.name == name } }
 
-        // An unknown category name is nobody's list, so the screen is skipped rather than
-        // opened onto an arbitrary one.
         if (category != null) {
             CalendarCategoryScreen(navController = navController, category = category)
         } else {
@@ -547,7 +543,6 @@ private fun addCalendarCleanerScreen(
 private fun addAppUsageScreens(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
-    // One list for both usage tools; the metric is what tells them apart.
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.AppActivityDetailsScreenRoute.route,
         arguments = listOf(
@@ -640,7 +635,6 @@ private fun addProcessManagerScreens(
     ) { backStackEntry ->
         ProcessManagerScreen(
             navController = navController,
-            // Only Battery Drain passes one; every other entry point opens the full list.
             preselectPackage = backStackEntry.arguments
                 ?.getString(NavRoute.ProcessManagerScreenRoute.ARG_PACKAGE_NAME),
         )
@@ -722,7 +716,6 @@ private fun addVideoPlayerScreen(
         )
     }
 }
-
 
 val bottomBarRoutes =
     setOf(

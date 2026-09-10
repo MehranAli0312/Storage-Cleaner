@@ -3,15 +3,6 @@ package com.phone.cleaner.junk.remover.storage.boost.notification.daily
 import android.content.Context
 import java.util.concurrent.TimeUnit
 
-/**
- * One run's outcome, with everything the caller has to write down afterwards.
- *
- * [lifecycle] is a list, not the single stage that won, because more than one can move in
- * a run: a stage that had nothing to send has still advanced and must be recorded, or the
- * sequence repeats the same step tomorrow. What it deliberately excludes is a stage that
- * produced a message another stage outranked — recording that one would consume a week's
- * report, or a rung of the win-back ladder, on a notification that never went out.
- */
 data class PlannedRun(
     val decision: PlannerDecision,
     val snapshot: SignalSnapshot,
@@ -19,16 +10,6 @@ data class PlannedRun(
     val daysSinceInstall: Int,
 )
 
-/**
- * The decision, start to finish: what the device looks like tonight, whether the app has
- * earned the right to say anything about it, and if so which single thing it says.
- *
- * The order of the gates is the order of their authority. The kill switch answers to no
- * rule; the quiet window answers to nothing below it, lifecycle sequences included; then
- * come the fatigue rules; and only what survives all of that gets scored. Everything that
- * blocks is named, because a device that has gone quiet has to be explainable from the logs
- * rather than by guessing.
- */
 class NotificationPlanner(
     private val context: Context,
     private val stateStore: NotificationStateStore,
@@ -66,8 +47,6 @@ class NotificationPlanner(
         )
 
         val advanced = stages.filterNotNull()
-        // Stages that moved on without a message are recorded whatever else happens; the
-        // first stage that does have one ends the search and is recorded alongside them.
         val silentAdvances = advanced.filter { it.plan == null }
         val speaking = advanced.firstOrNull { it.plan != null }
 
@@ -108,13 +87,6 @@ class NotificationPlanner(
         )
     }
 
-    /**
-     * Fresh cheap readings over whatever the last heavy scan left behind, with anything
-     * too old dropped.
-     *
-     * The merged result is written back so the next run starts from it, and so the heavy
-     * half survives a run that could not reach the storage volume.
-     */
     private suspend fun refreshSnapshot(
         state: NotificationState,
         settings: NotificationSettings,
@@ -127,13 +99,6 @@ class NotificationPlanner(
         return merged
     }
 
-    /**
-     * Weight multipliers for tonight: the reward correction, and the storage-drop boost.
-     *
-     * A device that lost a fifth of its free space in a day has a different problem from
-     * one that has been sitting at the same level for a month, and the score alone cannot
-     * tell them apart — it only sees the level.
-     */
     private suspend fun boosts(
         state: NotificationState,
         snapshot: SignalSnapshot,
@@ -149,13 +114,6 @@ class NotificationPlanner(
         }
     }
 
-    /**
-     * Compares free space against the reading taken a day or so ago, and refreshes that
-     * reference point once it is old enough to be worth replacing.
-     *
-     * A sample younger than the window is not yet a comparison, and one much older is not a
-     * daily drop any more — both are ignored rather than stretched to fit.
-     */
     private suspend fun storageDropBoost(
         state: NotificationState,
         snapshot: SignalSnapshot,
@@ -198,10 +156,8 @@ class NotificationPlanner(
 
     private companion object {
 
-        /** Below this the two readings are the same day, not a day apart. */
         val MIN_SAMPLE_AGE_MS: Long = TimeUnit.HOURS.toMillis(12)
 
-        /** Past this the older reading no longer describes a 24-hour drop. */
         val MAX_SAMPLE_AGE_MS: Long = TimeUnit.HOURS.toMillis(48)
     }
 }

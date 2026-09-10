@@ -11,10 +11,6 @@ data class ToolMenuSection(
     val items: List<FeatureCardModel>,
 )
 
-/**
- * AI Cleaner is built and routed but kept out of the menu for now, so it stays in the list
- * and is filtered rather than deleted — the day it ships, the filter is the only line to go.
- */
 private val mediaToolItems = listOf(
     FeatureCardModel(
         icon = R.drawable.ai_cleaner_feature,
@@ -44,11 +40,6 @@ private val mediaToolItems = listOf(
     it.route != NavRoute.AiCleanerScreenRoute.route
 }
 
-/**
- * The menu, grouped by what the user is trying to deal with rather than by how the tools are
- * built. Someone whose phone feels slow looks under Apps; someone watching their bill looks
- * under Network — neither has to know which of these happen to read the same usage stats.
- */
 val toolMenuSections: List<ToolMenuSection> = listOf(
     ToolMenuSection(
         titleRes = R.string.tools_section_media_files,
@@ -91,9 +82,6 @@ val toolMenuSections: List<ToolMenuSection> = listOf(
     ToolMenuSection(
         titleRes = R.string.tools_section_activity,
         items = listOf(
-            // The same ranked list twice, locked to a different figure each time. Two cards
-            // rather than one screen with a picker: the user already knows which of the two
-            // questions they came to ask.
             FeatureCardModel(
                 icon = R.drawable.screen_time,
                 title = R.string.screen_time,

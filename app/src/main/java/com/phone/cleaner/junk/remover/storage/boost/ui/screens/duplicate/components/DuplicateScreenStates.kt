@@ -29,14 +29,6 @@ import com.valentinilk.shimmer.Shimmer
 import com.valentinilk.shimmer.ShimmerBounds
 import com.valentinilk.shimmer.shimmer
 
-/**
- * Loading placeholder for the duplicate screens.
- *
- * Mirrors the real content: the "keep best" option card, then grouped rows where the first row of
- * each group is full width and the rest are indented, so the layout does not jump when results
- * arrive. Every duplicate kind (photo, video, audio, file) uses the same row shape, so one skeleton
- * covers them all.
- */
 @Composable
 internal fun DuplicateLoadingState(
     modifier: Modifier = Modifier,
@@ -44,7 +36,6 @@ internal fun DuplicateLoadingState(
     groupCount: Int = 4,
     filesPerGroup: Int = 2,
 ) {
-    // Window bounds keep one highlight travelling across every placeholder in the list.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
 
     LazyColumn(
@@ -82,7 +73,6 @@ private fun DuplicateRowSkeleton(isChild: Boolean, shimmer: Shimmer) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isChild) {
-            // Matches the branch icon slot on child rows.
             Spacer(modifier = Modifier.width(28.dp))
         }
 

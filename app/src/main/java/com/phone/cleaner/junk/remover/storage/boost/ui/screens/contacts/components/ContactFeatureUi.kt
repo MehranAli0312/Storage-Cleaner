@@ -25,8 +25,6 @@ fun ContactPermissionLoadEffect(
     val permissionManager = LocalAppPermissionManager.current
     val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
 
-    // Not a forced reload: the repository keeps one shared contact snapshot, so re-entering a
-    // contact screen reuses it instead of rescanning the provider behind the navigation animation.
     LaunchedEffect(permissionUiState.grantedPermissions) {
         onLoad(false)
     }

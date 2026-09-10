@@ -4,13 +4,6 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * The pro-status safety contract.
- *
- * `AdGate.tryAcquireFullScreen` refuses to present unless [ProStatus.isEligibleForAds] is true, so
- * these three lines are what stand between a paying user and an ad on cold start. If someone ever
- * "simplifies" UNKNOWN to mean free, this fails.
- */
 class ProStatusTest {
 
     @Test
@@ -33,7 +26,6 @@ class ProStatusTest {
 
     @Test
     fun `every status is either eligible or explicitly blocked, never undefined`() {
-        // Guards against a future state being added without deciding what it means for ads.
         ProStatus.entries.forEach { status ->
             val eligible = status.isEligibleForAds
             assertTrue(

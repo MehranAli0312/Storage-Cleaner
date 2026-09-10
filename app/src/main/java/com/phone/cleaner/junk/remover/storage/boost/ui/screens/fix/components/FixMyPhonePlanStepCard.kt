@@ -38,14 +38,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.data.labelRes
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.data.titleText
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 
-/**
- * One numbered step: what was found, what to do about it, and where that will take the user.
- *
- * The destination is named on the card rather than left as a surprise — a step that quietly
- * jumps into another feature is exactly what this flow exists to spare the user. Any further
- * ways to tackle the same finding sit underneath as alternatives, so the numbered line stays
- * one thing to do rather than a second menu.
- */
 @Composable
 fun FixMyPhonePlanStepCard(
     step: FixMyPhonePlanStep,

@@ -38,20 +38,11 @@ class CalendarCleanerViewModel(
         }
     }
 
-    /**
-     * The category list shares this view model with the hub that scanned, so it asks for the
-     * scan it needs rather than starting a second one over the same calendar.
-     */
     fun loadEventsIfNeeded() {
         if (hasScanned || scanJob?.isActive == true) return
         loadEvents()
     }
 
-    /**
-     * Opens one category's list. Selection is dropped on the way in: a tick means "delete this
-     * event from the category I am looking at", and carrying it across would delete from a
-     * list the user never saw.
-     */
     fun openCategory(category: CalendarJunkCategory) {
         _uiState.update { state ->
             if (state.openCategory == category) {
@@ -74,7 +65,6 @@ class CalendarCleanerViewModel(
         }
     }
 
-    /** Select All covers the open category only, which is the whole list on screen. */
     fun toggleSelectAllInOpenCategory() {
         _uiState.update { state ->
             val ids = state.openCategoryEvents.mapTo(mutableSetOf()) { it.id }
@@ -92,14 +82,6 @@ class CalendarCleanerViewModel(
         }
     }
 
-    /**
-     * Deletes the selected events from the device calendar.
-     *
-     * Calendar rows occupy no measurable storage, so this reports how many events actually
-     * left the calendar instead of bytes freed, and the success screen says so. The count
-     * comes from the rescan rather than from what was asked for, because a provider can
-     * refuse a row and the screen must not claim more than it removed.
-     */
     suspend fun deleteSelected(): Int {
         val ids = _uiState.value.selectedIds.toList()
         if (ids.isEmpty()) return 0
@@ -113,8 +95,6 @@ class CalendarCleanerViewModel(
         events: List<CalendarEvent>,
         clearSelection: Boolean = false,
     ) {
-        // "Past" is decided against the moment of the scan, so a rescan re-reads the clock
-        // rather than reusing whatever now was when the screen opened.
         val junk = events.toCalendarJunk(nowProvider())
         hasScanned = true
 
@@ -122,7 +102,6 @@ class CalendarCleanerViewModel(
             state.copy(
                 isLoading = false,
                 junk = junk,
-                // A rescan can drop rows, so stale ticks must not survive it.
                 selectedIds = if (clearSelection) {
                     emptySet()
                 } else {

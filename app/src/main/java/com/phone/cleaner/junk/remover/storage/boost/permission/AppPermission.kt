@@ -4,10 +4,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import com.phone.cleaner.junk.remover.storage.boost.R
 
-/**
- * App-wide permission definitions. Add new entries here when future permissions
- * (e.g. modify system settings) are required.
- */
 sealed class AppPermission(
     @param:StringRes @get:StringRes val noticeTitleRes: Int,
     @param:StringRes @get:StringRes val noticeMessageRes: Int,

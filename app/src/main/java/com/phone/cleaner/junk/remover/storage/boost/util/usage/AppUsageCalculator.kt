@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.util.usage
 
-/** One package's measured foreground time and its share of the day's total. */
 data class RankedUsage(
     val packageName: String,
     val foregroundTimeMs: Long,
@@ -9,10 +8,6 @@ data class RankedUsage(
 
 object AppUsageCalculator {
 
-    /**
-     * Ranks packages by measured foreground time, highest first.
-     * Packages without foreground time are dropped rather than shown as 0%.
-     */
     fun rank(foregroundTimeByPackage: Map<String, Long>): List<RankedUsage> {
         val used = foregroundTimeByPackage.filterValues { it > 0L }
         val totalMs = used.values.sum()

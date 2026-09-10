@@ -25,7 +25,6 @@ class BatteryUsageViewModel(
     private val _uiState = MutableStateFlow(initialState())
     val uiState = _uiState.asStateFlow()
 
-    /** Only the day currently being loaded may publish results. */
     private var loadJob: Job? = null
 
     init {

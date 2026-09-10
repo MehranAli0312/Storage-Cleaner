@@ -13,10 +13,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.phone.cleaner.junk.remover.storage.boost.R
 
-/**
- * Shared app-bar Select All / Unselect All control.
- * Shows a checkbox plus label that toggles with [allSelected].
- */
 @Composable
 fun SelectAllAction(
     allSelected: Boolean,

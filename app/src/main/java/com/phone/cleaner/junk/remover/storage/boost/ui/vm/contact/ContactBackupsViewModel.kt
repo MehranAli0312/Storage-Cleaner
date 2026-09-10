@@ -46,10 +46,6 @@ class ContactBackupsViewModel(
         }
     }
 
-    /**
-     * Deletes one saved backup. The list is re-read from the store afterwards so the row and the
-     * "N Backups" header can never drift apart from what is actually on disk.
-     */
     fun deleteBackup(backupId: String, onDeleted: () -> Unit = {}) {
         val current = _uiState.value as? ContactBackupsUiState.Content ?: return
         if (current.deletingBackupId != null) return

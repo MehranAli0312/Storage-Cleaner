@@ -31,12 +31,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.White
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.brandGradientBackground
 
-/**
- * Home entry point for Fix My Phone, sitting with the other flagship cards.
- *
- * It carries no state of its own and starts no scan: the whole point of the feature is that
- * the user names the problem first, so the card only has to make that invitation.
- */
 @Composable
 fun HomeFixMyPhoneCard(
     @SuppressLint("ModifierParameter") modifier: Modifier = Modifier,

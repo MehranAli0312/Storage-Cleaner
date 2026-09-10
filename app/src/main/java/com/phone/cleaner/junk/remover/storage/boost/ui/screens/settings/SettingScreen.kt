@@ -87,21 +87,14 @@ fun SettingScreen(
         activity?.finishAffinity()
     }
 
-    // The switch shows consent AND system permission together, because either one alone
-    // would let it sit on while nothing can actually be posted. Turning it on records the
-    // consent and then asks for whatever is still missing.
     val notificationsEnabled by notificationViewModel.enabled.collectAsStateWithLifecycle()
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
     ) {
-        // The result is ignored in favour of re-reading the platform: the dialog reports
-        // only the runtime grant, while the switch also depends on the app-info toggle.
         notificationViewModel.refreshPermission()
     }
 
-    // Re-read on every return to the screen: the permission can also be changed from system
-    // settings while the app is in the background, and the switch has to follow it back.
     val lifecycleOwner = LocalLifecycleOwner.current
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -192,8 +185,6 @@ fun SettingScreen(
                                     )
                                 }
 
-                                // The switch stays off until the user comes back having
-                                // granted it; the resume observer is what turns it on.
                                 NotificationPermissionStep.APP_SETTINGS ->
                                     NotificationPermissionRequest
                                         .openAppNotificationSettings(context)
@@ -264,4 +255,3 @@ fun SettingScreen(
         }
     }
 }
-

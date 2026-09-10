@@ -37,13 +37,11 @@
     <string name="audio">Audio</string>
     <string name="video">Video</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">APK-bestanden</string>
     <string name="large_files">Grote bestanden</string>
     <string name="memory_used">Gebruikt geheugen</string>
     <string name="no_media_found">Geen %1$s gevonden</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Terug</string>
     <string name="images">Afbeeldingen</string>
     <string name="files">Bestanden</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Verwijderen (%1$d s)</string>
     <string name="deletion_success_freed">Vrijgemaakte ruimte</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Telefoon Cleaner</string>
     <string name="widget_phone_cleaner_desc">Krachtige widget om snel opslag vrij te maken</string>
     <string name="widget_clean_size">%1$s opruimen</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Afsluiten</string>
     <string name="settings_exit_desc">Tik om af te sluiten</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Dubbele foto\'s</string>
     <string name="similar_photos">Vergelijkbare foto\'s</string>
     <string name="image_categories">Slimme categorieën</string>
@@ -152,7 +148,6 @@
     <string name="go">Ga</string>
     <string name="allow">Toestaan</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Dubbele verwijderen</string>
     <string name="tool_remove_duplicate_desc">Vind dubbele foto\'s, video\'s en bestanden</string>
     <string name="tool_battery_manager">Batterijbeheer</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Trillen</string>
     <string name="vibration_desc">Zet trillen uit voor een langere batterijduur</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Optimalisatie voltooid</string>
     <string name="battery_successful_desc">Je geselecteerde batterij-instellingen zijn toegepast</string>
     <string name="battery_information">Batterijgegevens</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Als je onze app leuk vindt,\nlaat dan een beoordeling achter "</string>
     <string name="done">Klaar</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Geen netwerkverbinding</string>
     <string name="no_network_connection_subtitle">Schakel wifi of mobiele data in om je download- en uploadsnelheid te meten.</string>
     <string name="later">Later</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Gecomprimeerde video\'s opslaan mislukt</string>
     <string name="home_junk_scanning_hint">Controleren op cache, tijdelijke bestanden en restanten…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Maak opslag vrij</string>
     <string name="upgrade_subtitle">Verwijder wat je niet nodig hebt</string>
     <string name="upgrade_photos">Foto\'s</string>
@@ -354,15 +346,12 @@
     <string name="phone">Telefoon</string>
     <string name="no_data">Geen gegevens</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Probleem met de betaling. Probeer het opnieuw.</string>
     <string name="error_sku_not_valid">Dit product is niet beschikbaar.</string>
     <string name="error_already_purchased">Al gekocht!</string>
     <string name="error_billing_launch_failed">Kan het aankoopscherm niet openen.</string>
     <string name="error_not_found">Niet gevonden</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Apps sluimeren</string>
     <string name="tool_process_manager">Apps sluimeren</string>
     <string name="tool_process_manager_desc">Stop actieve apps om geheugen vrij te maken en je toestel te versnellen</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">%1$d apps gestopt</string>
     <string name="force_stop_accessibility_description">Laat Apps sluimeren in de automatische modus op Gedwongen stoppen tikken in de app-instellingen.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Eigenschappen</string>
     <string name="property_type">Type</string>
     <string name="property_version">Versie</string>

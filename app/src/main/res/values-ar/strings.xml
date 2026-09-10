@@ -37,13 +37,11 @@
     <string name="audio">ملفات صوتية</string>
     <string name="video">فيديوهات</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">ملفات APK</string>
     <string name="large_files">ملفات كبيرة</string>
     <string name="memory_used">الذاكرة المستخدمة</string>
     <string name="no_media_found">لم يتم العثور على %1$s</string>
 
-    <!-- WA Cleaner -->
     <string name="back">رجوع</string>
     <string name="images">الصور</string>
     <string name="files">الملفات</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">حذف (%1$dث)</string>
     <string name="deletion_success_freed">تم تحرير</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">منظف الهاتف</string>
     <string name="widget_phone_cleaner_desc">أداة قوية لتحرير المساحة بسرعة</string>
     <string name="widget_clean_size">تنظيف %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">خروج</string>
     <string name="settings_exit_desc">اضغط للخروج</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">الصور المكررة</string>
     <string name="similar_photos">الصور المتشابهة</string>
     <string name="image_categories">فئات ذكية</string>
@@ -152,7 +148,6 @@
     <string name="go">انتقال</string>
     <string name="allow">السماح</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">إزالة المكرر</string>
     <string name="tool_remove_duplicate_desc">اعثر على الصور والفيديوهات والملفات المكررة</string>
     <string name="tool_battery_manager">مدير البطارية</string>
@@ -175,7 +170,6 @@
     <string name="vibration">الاهتزاز</string>
     <string name="vibration_desc">أوقف الاهتزاز لإطالة عمر البطارية</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">اكتمل التحسين</string>
     <string name="battery_successful_desc">تم تطبيق إعدادات البطارية المحددة</string>
     <string name="battery_information">معلومات البطارية</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"إذا أعجبك استخدام تطبيقنا،\nيرجى تقييمنا "</string>
     <string name="done">تم</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">لا يوجد اتصال بالشبكة</string>
     <string name="no_network_connection_subtitle">فعّل Wi-Fi أو بيانات الجوال لقياس سرعة التنزيل والرفع.</string>
     <string name="later">لاحقاً</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">تعذّر حفظ الفيديو المضغوط</string>
     <string name="home_junk_scanning_hint">جارٍ فحص الذاكرة المؤقتة والملفات المؤقتة والبقايا…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">نظّف مساحتك</string>
     <string name="upgrade_subtitle">تخلّص مما لا تحتاج إليه</string>
     <string name="upgrade_photos">الصور</string>
@@ -354,15 +346,12 @@
     <string name="phone">الهاتف</string>
     <string name="no_data">لا توجد بيانات</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">حدثت مشكلة في الدفع. يرجى المحاولة مرة أخرى.</string>
     <string name="error_sku_not_valid">هذا المنتج غير متوفر.</string>
     <string name="error_already_purchased">تم الشراء بالفعل!</string>
     <string name="error_billing_launch_failed">تعذّر فتح شاشة الشراء.</string>
     <string name="error_not_found">غير موجود</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">إسبات التطبيقات</string>
     <string name="tool_process_manager">إسبات التطبيقات</string>
     <string name="tool_process_manager_desc">أوقف التطبيقات النشطة لتحرير الذاكرة وزيادة السرعة</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">تم إيقاف %1$d من التطبيقات</string>
     <string name="force_stop_accessibility_description">يسمح لإسبات التطبيقات بالضغط على «فرض الإيقاف» في إعدادات التطبيقات أثناء الوضع التلقائي.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">الخصائص</string>
     <string name="property_type">النوع</string>
     <string name="property_version">الإصدار</string>

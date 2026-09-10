@@ -13,20 +13,6 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.util.concurrent.TimeUnit
 
-/**
- * An adb handle on the daily notification system, for the debug build only.
- *
- * The rules that make this system worth shipping — two days of silence after install, one
- * notification a day, a six-day cooldown per candidate, a weekly scan that waits for a
- * charger — also mean a fresh build will not post anything for two days no matter what is
- * on the device. That is correct behaviour and the wrong thing to weaken in production, so
- * the handle lives in `src/debug` instead: it ships in no release build, and the rules it
- * winds back are wound back explicitly rather than quietly relaxed for everyone.
- *
- * Every action reports to logcat under [TAG], including the reason a run decided to stay
- * quiet — which is the thing worth watching, since silence is the expected outcome most
- * evenings.
- */
 class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
 
     private val appDataStore: AppDataStore by inject()
@@ -63,7 +49,6 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
         }
     }
 
-    /** Runs the weekly volume walk now, without waiting for a charger. */
     private suspend fun scan() {
         if (!heavyCollector.canScan()) {
             Log.w(TAG, "scan: no storage access — grant All Files Access first")
@@ -80,17 +65,6 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
         merged.readings.values.forEach { Log.i(TAG, "  $it") }
     }
 
-    /**
-     * Writes a snapshot in which every candidate sits comfortably past its threshold.
-     *
-     * A test device is usually a clean device — 84% free, a handful of screenshots — so the
-     * planner has nothing honest to say and correctly stays quiet, which leaves no way to
-     * look at the notification itself. This fabricates the readings rather than lowering
-     * the thresholds, so the rules under test are still the shipped ones.
-     *
-     * Follow with `NOTIF_POST` for one candidate's UI, or `NOTIF_RUN` for the real decision
-     * taken on top of these readings.
-     */
     private suspend fun seed() {
         val nowMs = System.currentTimeMillis()
         val settings = NotificationSettings.resolve()
@@ -114,12 +88,6 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
         readings.forEach { Log.i(TAG, "  $it") }
     }
 
-    /**
-     * Winds the fatigue counters back so the next run can reach a decision.
-     *
-     * `--ei firstWeekStep 0` runs the first-week sequence instead; the default skips it and
-     * exercises the regular scoring pool.
-     */
     private suspend fun prepare(intent: Intent) {
         val firstWeekStep = intent.getIntExtra(EXTRA_FIRST_WEEK_STEP, FIRST_WEEK_DONE)
         val installedAt = System.currentTimeMillis() - TimeUnit.DAYS.toMillis(AGED_INSTALL_DAYS)
@@ -128,12 +96,6 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
         Log.i(TAG, "prepare: install aged $AGED_INSTALL_DAYS days, firstWeekStep=$firstWeekStep")
     }
 
-    /**
-     * The real decision, start to finish, right now.
-     *
-     * This is the action worth using most: it runs the same code the scheduled worker runs,
-     * so a suppression here is a suppression that would happen in production.
-     */
     private suspend fun run() {
         val gate = poster.canPost()
         if (gate != PostOutcome.POSTED) {
@@ -158,14 +120,6 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
         }
     }
 
-    /**
-     * Posts one candidate directly, skipping every rule.
-     *
-     * For checking the parts that have nothing to do with the decision — the channel, the
-     * copy, the deep link, the tap and dismiss events. It still refuses to invent a number:
-     * without a reading for that candidate there is nothing honest to put in the title, and
-     * it says so instead.
-     */
     private suspend fun post(intent: Intent, context: Context) {
         val settings = NotificationSettings.resolve()
         val snapshot = SignalSnapshot.fromJson(stateStore.read().snapshotJson)
@@ -230,13 +184,10 @@ class NotificationDebugReceiver : BroadcastReceiver(), KoinComponent {
         const val EXTRA_CANDIDATE = "candidate"
         const val EXTRA_FIRST_WEEK_STEP = "firstWeekStep"
 
-        /** How far past its threshold a seeded reading sits, either side of it. */
         const val PAST_THRESHOLD_FACTOR = 3.0
 
-        /** Past the 48-hour grace, and past day 7 if the sequence is being exercised. */
         const val AGED_INSTALL_DAYS = 10L
 
-        /** The first-week sequence already finished, so the regular pool decides. */
         const val FIRST_WEEK_DONE = 3
     }
 }

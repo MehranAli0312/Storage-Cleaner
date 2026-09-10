@@ -29,18 +29,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.TimeUnit
 
-/**
- * Turns a plain-language complaint into what the device can actually be asked about it.
- *
- * Everything here is rule-based and deterministic: one pass of readings, then a fixed set of
- * comparisons against them. No scan is started, nothing leaves the device, and no rule may
- * name a cause the readings do not support — a proxy stays [FixMyPhoneConfidence.POSSIBLE],
- * and a measurement Android will not give up at all becomes [FixMyPhoneConfidence.INFO]
- * rather than a guess.
- *
- * Every reading is borrowed from the use case that already owns it, and every recommended
- * action opens a feature the app already ships. This adds a diagnosis, not a tool.
- */
 class DiagnoseFixMyPhoneUseCase(
     private val getDeviceInfoUseCase: GetDeviceInfoUseCase,
     private val getAppUsageUseCase: GetAppUsageUseCase,
@@ -61,17 +49,9 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    /**
-     * Re-reads only the metrics an action could have moved, for the after half of a
-     * before/after comparison. Nothing else is touched, so returning from a clean does not
-     * pay for a battery or usage read it will never show.
-     */
     suspend fun measure(metrics: Set<FixMyPhoneMetric>): FixMyPhoneSnapshot =
         snapshot(metrics.flatMapTo(mutableSetOf()) { readsFor(it) })
 
-    // region Readings
-
-    /** One subject of the device, read only when a rule for the chosen problem needs it. */
     private enum class DeviceRead {
         STORAGE,
         BATTERY,
@@ -139,13 +119,6 @@ class DiagnoseFixMyPhoneUseCase(
         FixMyPhoneMetric.RUNNING_APPS -> setOf(DeviceRead.RUNNING_APPS)
     }
 
-    /**
-     * Reads every requested subject at once.
-     *
-     * The subjects are independent and some are slow — the CPU needs two samples a second
-     * apart before it can report utilization at all — so they run together and a diagnosis
-     * costs roughly its slowest read rather than the sum of them.
-     */
     private suspend fun snapshot(reads: Set<DeviceRead>): FixMyPhoneSnapshot = coroutineScope {
         val hasUsageAccess = getAppUsageUseCase.isUsageAccessGranted()
         val hasNotificationAccess = getAppUsageUseCase.isNotificationAccessGranted()
@@ -155,15 +128,10 @@ class DiagnoseFixMyPhoneUseCase(
         val network = read(reads, DeviceRead.NETWORK) { getDeviceInfoUseCase.networkSpecs() }
         val internet = read(reads, DeviceRead.NETWORK) { checkInternetConnectivityUseCase() }
 
-        // The battery broadcast is sticky, so a reading arrives as soon as the receiver is
-        // registered. The timeout is only there so a device that never answers cannot hold
-        // the whole diagnosis open.
         val battery = read(reads, DeviceRead.BATTERY) {
             withTimeoutOrNull(BATTERY_TIMEOUT_MS) { getDeviceInfoUseCase.batterySpecs().first() }
         }
 
-        // The first load reading carries no utilization — that needs a delta against the one
-        // before it — so the second is the first that can say anything.
         val processorLoad = read(reads, DeviceRead.CPU_LOAD) {
             withTimeoutOrNull(CPU_SAMPLE_TIMEOUT_MS) {
                 getDeviceInfoUseCase.processorLoad().drop(1).first()
@@ -174,8 +142,6 @@ class DiagnoseFixMyPhoneUseCase(
             getAppsUseCase.getProcessManagerApps().installedApps.size
         }
 
-        // Last-used timestamps come from the usage stats, so without that grant every app
-        // looks equally untouched and the count would be meaningless rather than zero.
         val unusedApps = read(reads, DeviceRead.INSTALLED_APPS) {
             if (!hasUsageAccess) return@read null
             val cutoff = System.currentTimeMillis() - UNUSED_APP_AGE_MILLIS
@@ -236,13 +202,6 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    /**
-     * Runs one reading if it was asked for, and reports a failure as "not measured".
-     *
-     * A device that refuses a value must not take the rest of the diagnosis down with it —
-     * every rule already treats null as no evidence, which is the honest reading of a
-     * platform that declined to answer.
-     */
     private fun <T> CoroutineScope.read(
         reads: Set<DeviceRead>,
         subject: DeviceRead,
@@ -257,10 +216,6 @@ class DiagnoseFixMyPhoneUseCase(
             null
         }
     }
-
-    // endregion
-
-    // region Rules
 
     private fun findingsFor(
         problem: FixMyPhoneProblem,
@@ -297,15 +252,11 @@ class DiagnoseFixMyPhoneUseCase(
                 mobileTransportFinding(snapshot),
             )
 
-            // Android hands an ordinary app no crash record for another app, so there is
-            // nothing here to measure — only somewhere useful to send the user.
             FixMyPhoneProblem.APP_KEEPS_CRASHING -> listOfNotNull(
                 crashesFinding(),
                 storageFinding(snapshot),
             )
 
-            // Launch time is not exposed either. Storage, background apps and CPU load are
-            // all that can be offered, and only as proxies.
             FixMyPhoneProblem.APPS_OPEN_SLOWLY -> listOfNotNull(
                 launchTimeFinding(),
                 storageFinding(snapshot),
@@ -338,10 +289,6 @@ class DiagnoseFixMyPhoneUseCase(
         return findings.ifEmpty { listOf(nothingMeasuredFinding()) }
     }
 
-    /**
-     * The numbered plan: the findings that have something to do about them, most confident
-     * first, each contributing its primary action.
-     */
     private fun planOf(findings: List<FixMyPhoneFinding>): List<FixMyPhonePlanStep> = findings
         .mapNotNull { finding -> finding.actions.firstOrNull()?.let { finding to it } }
         .mapIndexed { index, (finding, action) ->
@@ -397,7 +344,6 @@ class DiagnoseFixMyPhoneUseCase(
             )
         }
 
-        // Warm while charging is ordinary, so it is reported as context, never as a cause.
         if (celsius != null && celsius >= WARM_CELSIUS && snapshot.isCharging) {
             return FixMyPhoneFinding(
                 id = FixMyPhoneFindingId.WARM_WHILE_CHARGING,
@@ -421,12 +367,6 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    /**
-     * Utilization, when the kernel will report it.
-     *
-     * `/proc/stat` is closed to ordinary apps on most recent devices, so a null here is the
-     * common case rather than a fault — and it is said plainly instead of skipped.
-     */
     private fun processorLoadFinding(snapshot: FixMyPhoneSnapshot): FixMyPhoneFinding? {
         val utilization = snapshot.cpuUtilizationPercent ?: return FixMyPhoneFinding(
             id = FixMyPhoneFindingId.CPU_LOAD_UNAVAILABLE,
@@ -469,12 +409,6 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    /**
-     * The app that held the screen longest today.
-     *
-     * Screen time is not battery use, so this is offered as somewhere to look rather than as
-     * the thing draining the battery.
-     */
     private fun screenTimeAppFinding(snapshot: FixMyPhoneSnapshot): FixMyPhoneFinding? {
         val app = snapshot.topScreenTimeApp ?: return null
         val screenTimeMs = snapshot.topScreenTimeMs ?: return null
@@ -517,10 +451,6 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    /**
-     * A weak Wi-Fi link. This is the rate negotiated with the router, not the speed of the
-     * connection behind it, so it caps what is possible without proving what is happening.
-     */
     private fun wifiLinkFinding(snapshot: FixMyPhoneSnapshot): FixMyPhoneFinding? {
         if (snapshot.networkTransport != NetworkTransport.WIFI) return null
         val linkSpeed = snapshot.linkSpeedMbps ?: return null
@@ -547,10 +477,6 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    /**
-     * This month's mobile total. Whether it is "too much" depends on a plan the app knows
-     * nothing about, so the number is reported and left at that.
-     */
     private fun mobileDataTotalFinding(snapshot: FixMyPhoneSnapshot): FixMyPhoneFinding? {
         val totalBytes = snapshot.mobileDataTotalBytes ?: return null
         if (totalBytes <= 0L) return null
@@ -619,7 +545,6 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    /** Nothing is measured for a crash; the user is sent where a crashing app is dealt with. */
     private fun crashesFinding(): FixMyPhoneFinding = FixMyPhoneFinding(
         id = FixMyPhoneFindingId.CRASHES_NOT_MEASURABLE,
         confidence = FixMyPhoneConfidence.INFO,
@@ -641,10 +566,6 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    /**
-     * Notification counts only start existing once the listener is enabled, so before that
-     * there is no history to look back at — which is not the same as a quiet day.
-     */
     private fun notificationAccessFinding(snapshot: FixMyPhoneSnapshot): FixMyPhoneFinding? {
         if (snapshot.hasNotificationAccess) return null
 
@@ -655,28 +576,18 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    /**
-     * Nothing could be read at all, which in practice means Usage Access was never granted:
-     * every other read either has its own fallback or reports a value. Granting it is the one
-     * thing that turns this finding into a real diagnosis, and an action is also what keeps
-     * the finding in the plan — one with none is dropped before the plan is built.
-     */
     private fun nothingMeasuredFinding(): FixMyPhoneFinding = FixMyPhoneFinding(
         id = FixMyPhoneFindingId.NOTHING_MEASURED,
         confidence = FixMyPhoneConfidence.INFO,
         actions = listOf(FixMyPhoneAction(FixMyPhoneActionTarget.GRANT_USAGE_ACCESS)),
     )
 
-    // endregion
-
     private companion object {
 
-        /** Under a gigabyte free is where Android itself starts warning; so does this. */
         const val LOW_STORAGE_BYTES = 1024L * 1024L * 1024L
         const val LOW_STORAGE_PERCENT = 10
         const val TIGHT_STORAGE_PERCENT = 20
 
-        /** The same threshold the Battery screen already treats as a high temperature. */
         const val HOT_CELSIUS = 40f
         const val WARM_CELSIUS = 37f
 
@@ -695,7 +606,6 @@ class DiagnoseFixMyPhoneUseCase(
 
         const val BATTERY_TIMEOUT_MS = 2_000L
 
-        /** Two samples a second apart, plus room for a device that paces itself. */
         const val CPU_SAMPLE_TIMEOUT_MS = 3_000L
     }
 }

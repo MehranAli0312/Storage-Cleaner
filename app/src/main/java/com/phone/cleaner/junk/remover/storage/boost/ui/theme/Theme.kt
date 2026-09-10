@@ -75,7 +75,6 @@ fun MyAppTheme(
         LocalDensity provides fixedFontScaleDensity,
 
         LocalExtendedColors provides extendedColors,
-        // Default content (Text/Icon without explicit color) = primary readable text
         LocalContentColor provides colorScheme.onBackground,
     ) {
         MaterialTheme(
@@ -87,7 +86,6 @@ fun MyAppTheme(
     }
 }
 
-/** Convenience accessors — prefer these over importing Color.kt tokens in screens. */
 object AppTheme {
     val extendedColors: ExtendedColors
         @Composable

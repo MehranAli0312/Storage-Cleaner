@@ -41,8 +41,6 @@ internal fun ProcessManagerEmptyHint(modifier: Modifier = Modifier) {
 
 @Composable
 internal fun ProcessManagerListShimmer(modifier: Modifier = Modifier) {
-    // Window bounds so every row's placeholders share one sweep across the screen; with View
-    // bounds each small block would run its own highlight and the rows would look out of step.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
 
     LazyColumn(
@@ -52,7 +50,6 @@ internal fun ProcessManagerListShimmer(modifier: Modifier = Modifier) {
         userScrollEnabled = false,
     ) {
         items(10) {
-            // The card itself stays static — only its contents shimmer.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

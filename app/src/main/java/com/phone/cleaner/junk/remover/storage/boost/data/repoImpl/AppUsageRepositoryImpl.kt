@@ -12,15 +12,6 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChec
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDay
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageWeek
 
-/**
- * Everything App Usage reports comes from one data source; this only decides what the
- * screens are allowed to ask for.
- *
- * The two permissions are kept apart on purpose. Usage Access gates the whole feature —
- * without it the platform throws rather than returning zero. Notification access gates
- * one metric of three, so the other two stay usable while it is missing instead of the
- * screen refusing to show anything.
- */
 class AppUsageRepositoryImpl(
     private val context: Context,
     private val appUsageDataSource: AppUsageDataSource,

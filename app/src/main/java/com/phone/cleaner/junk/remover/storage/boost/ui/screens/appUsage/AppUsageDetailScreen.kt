@@ -39,13 +39,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageDetailViewMode
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
-/**
- * One app, read through the metric the list was ranked on.
- *
- * The metric chip is shown but not openable: it names what the figures mean, and changing
- * it here would answer a different question than the one the user tapped through with.
- * The daily/hourly chip is this screen's own, and only exists here.
- */
 @Composable
 fun AppUsageDetailScreen(
     navController: NavHostController,

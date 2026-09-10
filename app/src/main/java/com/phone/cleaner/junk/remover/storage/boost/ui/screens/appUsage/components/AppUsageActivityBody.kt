@@ -28,17 +28,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.chart.UsageTrendCh
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDay
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageWeekFactory
 
-/**
- * One day of activity: the headline, the week it sits in, and the apps ranked by the metric
- * in force.
- *
- * The chart is the day picker — tapping a point selects that day, and the headline and the
- * list below follow it. The stepper underneath moves a whole week, so the two controls change
- * one thing each instead of both nudging the same day from different places.
- *
- * The chrome stays put and only the list scrolls, so changing the day moves the numbers
- * rather than the layout.
- */
 @Composable
 internal fun AppUsageActivityBody(
     day: UsageDay,
@@ -80,9 +69,6 @@ internal fun AppUsageActivityBody(
             textAlign = TextAlign.Center,
         )
 
-        // Unlocks belong to the device rather than to any app, so they sit under the screen
-        // time headline as context for it instead of asking for a card of their own. There
-        // is nothing equivalent to say about a day's notifications.
         if (metric == AppUsageMetric.SCREEN_TIME) {
             Spacer(Modifier.height(4.dp))
 
@@ -109,7 +95,6 @@ internal fun AppUsageActivityBody(
             modifier = Modifier.padding(horizontal = 16.dp),
             selectedIndex = selectedIndex,
             onSlotSelected = onDaySelected,
-            // A day that has not happened holds nothing, so it is not a day to land on.
             isSlotSelectable = { index -> week.getOrNull(index)?.dayStartMs?.let { it <= now } == true },
         )
 
@@ -150,7 +135,6 @@ internal fun AppUsageActivityBody(
     }
 }
 
-/** "All apps (166)", the count beside the metric filter. */
 @Composable
 internal fun AppUsageCountLabel(
     count: Int,

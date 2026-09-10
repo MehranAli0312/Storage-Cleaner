@@ -1,12 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.util.usage
 
-/**
- * Duration broken into the parts the UI renders, so formatting stays in string resources
- * and the rounding rules stay testable.
- */
 sealed interface UsageDurationLabel {
 
-    /** No measured time at all — the UI shows an "unavailable" placeholder. */
     data object None : UsageDurationLabel
 
     data object LessThanAMinute : UsageDurationLabel

@@ -5,11 +5,9 @@
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
 
-    <!-- Calendar Cleaner reads the device events and deletes the ones the user picks. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <!-- Device Info's Network tab reads the Wi-Fi link speed; normal, never prompted for. -->
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
@@ -28,7 +26,6 @@
 
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
-    <!-- The daily cleaning alert. Runtime-prompted from Android 13; granted by install below. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <uses-permission
@@ -40,7 +37,6 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
-        <!-- Process Manager's properties sheet opens Play Store / web listings. -->
         <intent>
             <action android:name="android.intent.action.VIEW" />
             <data android:scheme="market" />
@@ -52,7 +48,6 @@
     </queries>
 
     <uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
-
 
     <application
         android:name=".topLevel.MyApp"
@@ -91,13 +86,10 @@
                 android:resource="@xml/phone_cleaner_widget_info" />
         </receiver>
 
-        <!-- Daily notification: a swipe-away is measured, not just a tap. -->
         <receiver
             android:name=".notification.daily.NotificationDismissReceiver"
             android:exported="false" />
 
-        <!-- Daily notification: going on charge is the one good moment the clock cannot know
-             about. Every rule still applies to the run it asks for, the daily cap included. -->
         <receiver
             android:name=".notification.daily.ChargingTriggerReceiver"
             android:exported="false">
@@ -110,7 +102,6 @@
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="ica" />
 
-        <!-- Process Manager shares an app's APK from the cache directory. -->
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -121,8 +112,6 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <!-- Process Manager Automatic Mode: taps Force stop in the system App Info screen.
-             The system binds this only while the user has enabled it in Accessibility. -->
         <service
             android:name=".accessibility.ForceStopAccessibilityService"
             android:exported="true"
@@ -135,8 +124,6 @@
                 android:name="android.accessibilityservice"
                 android:resource="@xml/force_stop_accessibility_service" />
         </service>
-        <!-- App Usage: tallies notifications so the feature can report how many each app posted.
-             The system binds this only while the user has granted notification access. -->
         <service
             android:name=".notification.AppUsageNotificationListenerService"
             android:exported="true"

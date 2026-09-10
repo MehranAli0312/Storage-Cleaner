@@ -130,13 +130,6 @@ private fun ProcessManagerAppRow(
             )
         }
 
-        /*Icon(
-            painter = painterResource(R.drawable.ic_more_vert),
-            contentDescription = stringResource(R.string.more_options),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.bounceClick(onClick = onMenuClick),
-        )*/
-
         AppCheckbox(
             checked = isSelected,
             onCheckedChange = onToggle,

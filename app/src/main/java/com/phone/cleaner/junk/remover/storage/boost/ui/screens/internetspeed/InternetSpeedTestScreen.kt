@@ -68,8 +68,6 @@ fun InternetSpeedTestScreen(
         }
     }
 
-    // Pop only after ModalBottomSheet is removed from composition.
-    // Popping while the sheet Dialog is tearing down leaves ToolsScreen blank.
     LaunchedEffect(state.showNoInternetSheet, pendingNavigateBack) {
         if (!state.showNoInternetSheet && pendingNavigateBack) {
             pendingNavigateBack = false

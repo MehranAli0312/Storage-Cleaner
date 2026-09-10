@@ -16,13 +16,6 @@ class AllDocumentsUseCase(private val repository: AllDocumentRepository) {
 
     suspend operator fun invoke(context: Context) = repository.getAllDocuments(context)
 
-    /**
-     * Fetches all documents from storage (same source as [invoke]) and returns only the ones
-     * that have exact duplicates, grouped together.
-     *
-     * Detection: group by file size first (cheap), then confirm true duplicates within each
-     * size-group using a full content hash. Only groups with more than one file are returned.
-     */
     suspend fun getDuplicateDocuments(context: Context): List<DuplicateDocumentGroup> =
         withContext(Dispatchers.IO) {
             val allDocuments = repository.getAllDocuments(context).toList().filterNotNull()

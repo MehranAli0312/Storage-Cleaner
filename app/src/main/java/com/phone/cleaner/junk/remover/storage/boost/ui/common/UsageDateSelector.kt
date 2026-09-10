@@ -17,15 +17,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 
-/**
- * The day stepper every screen that reports one day at a time shares.
- *
- * It takes an already-formatted [label] rather than a date, so each feature keeps its own
- * wording and format resource while the control itself stays in one place.
- *
- * Stepping forward is disabled past the current day: a day that has not happened holds no
- * measurements, and a greyed arrow says that more plainly than an empty chart would.
- */
 @Composable
 fun UsageDateSelector(
     label: String,

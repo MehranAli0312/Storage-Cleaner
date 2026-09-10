@@ -9,20 +9,6 @@ import com.example.ads.AdSlotStyle
 import com.example.ads.AdsManager
 import org.koin.compose.koinInject
 
-/**
- * A placement-driven ad slot: the screen says *where*, the module decides *what*.
- *
- * ```
- * AdsSlot(placement = AdPlacement.Home)
- * ```
- *
- * The style comes from the app's `AdSlotStyleProvider`, which is where Remote Config plugs in. A
- * placement can therefore switch between a collapsible banner and a large native ad at runtime with
- * no screen change at all. Pass [style] to override the resolved value for a specific call site.
- *
- * This is the composable most screens should use; [AdsBanner] and [AdsNative] are there for when a
- * screen genuinely needs to pin one format.
- */
 @Composable
 fun AdsSlot(
     placement: AdPlacement,

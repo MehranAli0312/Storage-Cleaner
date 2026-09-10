@@ -29,8 +29,6 @@ fun AppBarMixTitle(
     modifier: Modifier = Modifier,
     mContainerColor: Color = MaterialTheme.colorScheme.surface,
     mTitleColor: Color = MaterialTheme.colorScheme.onSurface,
-    // Muted secondary text from the scheme rather than a fixed blue: the subtitle now rides
-    // along on five screens, and a hardcoded dark value is unreadable on the dark background.
     mSubTitleColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     navItem: (@Composable () -> Unit)? = null,
     menuItems: (@Composable () -> Unit)? = null

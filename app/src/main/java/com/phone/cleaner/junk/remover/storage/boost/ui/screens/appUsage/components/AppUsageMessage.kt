@@ -13,7 +13,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 
-/** What the screen says when there is nothing to chart or list. */
 @Composable
 internal fun AppUsageMessage(
     @StringRes messageRes: Int,

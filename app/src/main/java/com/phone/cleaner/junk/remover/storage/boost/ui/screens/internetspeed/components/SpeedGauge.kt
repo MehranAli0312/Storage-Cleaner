@@ -38,7 +38,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.internetspeed.dat
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Number of slices the progress arc is drawn in; enough that the taper reads as smooth. */
 private const val ARC_SEGMENTS = 220
 
 @Composable
@@ -56,7 +55,6 @@ fun SpeedGauge(
     val labelTextSizePx = with(density) { 13.sp.toPx() }
     val labelArgb = speedGaugeLabelColor.toArgb()
 
-    // Hoisted: allocating a Paint per label on every frame would churn the draw pass.
     val labelPaint = remember(labelArgb, labelTextSizePx) {
         android.graphics.Paint().apply {
             color = labelArgb
@@ -97,7 +95,6 @@ fun SpeedGauge(
                 baselineShift = labelTextSizePx / 3f,
             )
 
-            // Soft inner ring the needle sweeps inside.
             val ringRadius = labelRadius - 22.dp.toPx()
             drawCircle(
                 color = speedGaugeInnerRing,
@@ -118,11 +115,6 @@ fun SpeedGauge(
     }
 }
 
-/**
- * Progress arc that starts as a hairline at the tail and thickens towards the head, matching the
- * comet-like sweep in the design. Compose has no variable-width stroke, so the arc is walked in
- * short segments whose width, radius and colour are interpolated.
- */
 private fun DrawScope.drawTaperedArc(
     center: Offset,
     outerRadius: Float,
@@ -142,7 +134,6 @@ private fun DrawScope.drawTaperedArc(
         val radius = tailRadius + (outerRadius - tailRadius) * fraction
         val color = lerp(speedGaugeArcTail, speedGaugeArcHead, fraction)
 
-        // Segments overlap by a hair so no seams show between them.
         val startAngle = SPEED_GAUGE_START_ANGLE + index * segmentDegrees
         drawArc(
             color = color,
@@ -155,7 +146,6 @@ private fun DrawScope.drawTaperedArc(
         )
     }
 
-    // Rounded cap on the leading end.
     val headAngle = Math.toRadians((SPEED_GAUGE_START_ANGLE + sweptDegrees).toDouble())
     drawCircle(
         color = speedGaugeArcHead,
@@ -185,7 +175,6 @@ private fun DrawScope.drawGaugeLabels(
     }
 }
 
-/** Tapered pointer: wide at the hub, sharp at the tip. */
 private fun DrawScope.drawNeedle(
     center: Offset,
     length: Float,
@@ -195,7 +184,6 @@ private fun DrawScope.drawNeedle(
     val radians = Math.toRadians(angleDegrees.toDouble())
     val dirX = cos(radians).toFloat()
     val dirY = sin(radians).toFloat()
-    // Perpendicular to the needle, used to spread the base.
     val normalX = -dirY
     val normalY = dirX
 
@@ -220,7 +208,6 @@ private fun DrawScope.drawNeedle(
     )
 }
 
-/** Hub with the soft halo the design shows behind the pivot. */
 private fun DrawScope.drawHub(center: Offset, radius: Float) {
     drawCircle(
         brush = Brush.radialGradient(

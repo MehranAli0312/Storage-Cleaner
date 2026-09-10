@@ -11,7 +11,6 @@ import androidx.core.graphics.scale
 
 object PerceptualImageHash {
 
-    /** Max Hamming distance for two pHashes to be treated as visually similar. */
     const val SIMILAR_HAMMING_THRESHOLD = 12
 
     private const val DCT_SIZE = 32
@@ -21,9 +20,6 @@ object PerceptualImageHash {
     fun hammingDistance(first: Long, second: Long): Int =
         java.lang.Long.bitCount(first xor second)
 
-    /**
-     * 64-bit perceptual hash (pHash): 32×32 grayscale → DCT → 8×8 low frequencies → median bits.
-     */
     fun File.perceptualHash(): Long? {
         if (!isFile || !exists()) return null
 

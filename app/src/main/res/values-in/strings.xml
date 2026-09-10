@@ -37,13 +37,11 @@
     <string name="audio">Audio</string>
     <string name="video">Video</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">File APK</string>
     <string name="large_files">File Besar</string>
     <string name="memory_used">Memori Terpakai</string>
     <string name="no_media_found">%1$s tidak ditemukan</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Kembali</string>
     <string name="images">Gambar</string>
     <string name="files">File</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Hapus (%1$d dtk)</string>
     <string name="deletion_success_freed">Ruang Dibebaskan</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Pembersih Ponsel</string>
     <string name="widget_phone_cleaner_desc">Widget ampuh untuk cepat membebaskan penyimpanan</string>
     <string name="widget_clean_size">Bersihkan %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Keluar</string>
     <string name="settings_exit_desc">Ketuk untuk keluar</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Foto Duplikat</string>
     <string name="similar_photos">Foto Serupa</string>
     <string name="image_categories">Kategori Cerdas</string>
@@ -152,7 +148,6 @@
     <string name="go">Buka</string>
     <string name="allow">Izinkan</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Hapus Duplikat</string>
     <string name="tool_remove_duplicate_desc">Temukan foto, video, dan file duplikat</string>
     <string name="tool_battery_manager">Pengelola Baterai</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Getaran</string>
     <string name="vibration_desc">Matikan getaran agar baterai lebih awet</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Optimalisasi Selesai</string>
     <string name="battery_successful_desc">Setelan baterai yang Anda pilih telah diterapkan</string>
     <string name="battery_information">Informasi Baterai</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Jika Anda menyukai aplikasi kami,\nmohon beri penilaian "</string>
     <string name="done">Selesai</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Tidak Ada Koneksi Jaringan</string>
     <string name="no_network_connection_subtitle">Aktifkan Wi-Fi atau data seluler untuk mengukur kecepatan unduh dan unggah.</string>
     <string name="later">Nanti</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Gagal menyimpan video terkompres</string>
     <string name="home_junk_scanning_hint">Memeriksa cache, file sementara, dan sisa data…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Bebaskan Penyimpanan</string>
     <string name="upgrade_subtitle">Hapus yang tidak Anda butuhkan</string>
     <string name="upgrade_photos">Foto</string>
@@ -354,15 +346,12 @@
     <string name="phone">Ponsel</string>
     <string name="no_data">Tidak ada data</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Terjadi masalah penagihan. Silakan coba lagi.</string>
     <string name="error_sku_not_valid">Produk ini tidak tersedia.</string>
     <string name="error_already_purchased">Sudah dibeli!</string>
     <string name="error_billing_launch_failed">Tidak dapat membuka layar pembelian.</string>
     <string name="error_not_found">Tidak ditemukan</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Istirahatkan aplikasi</string>
     <string name="tool_process_manager">Istirahatkan aplikasi</string>
     <string name="tool_process_manager_desc">Hentikan aplikasi yang berjalan untuk membebaskan memori dan mempercepat ponsel</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">%1$d aplikasi dihentikan</string>
     <string name="force_stop_accessibility_description">Mengizinkan Istirahatkan aplikasi mengetuk Paksa berhenti di setelan aplikasi selama mode otomatis.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Properti</string>
     <string name="property_type">Jenis</string>
     <string name="property_version">Versi</string>

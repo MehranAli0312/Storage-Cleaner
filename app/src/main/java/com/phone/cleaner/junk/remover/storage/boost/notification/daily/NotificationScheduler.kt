@@ -12,19 +12,6 @@ import androidx.work.WorkManager
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AppDataStore
 import java.util.concurrent.TimeUnit
 
-/**
- * Owns the background work the notification system runs on.
- *
- * Two things are scheduled, and they are deliberately different shapes. The planner is a
- * chain of one-time requests that re-enqueue themselves, because a periodic request cannot
- * hold a time of day — its window drifts, and "every evening around eight" turns into
- * "somewhere in a fifteen-minute-or-worse band that moves". The heavy scan is periodic,
- * because it genuinely does not care when it runs, only that the device is charging, idle
- * and on Wi-Fi when it does.
- *
- * There are no exact alarms anywhere in this, and there must not be: Play grants those to
- * alarm clocks and calendars, and a cleaner app asking for one is a policy rejection.
- */
 class NotificationScheduler(
     private val context: Context,
     private val appDataStore: AppDataStore,
@@ -33,13 +20,6 @@ class NotificationScheduler(
     private val poster: CleanerNotificationPoster,
 ) {
 
-    /**
-     * Brings the scheduled work in line with what the user has consented to.
-     *
-     * Called on every app start and whenever the switch moves. Consent off, or the system
-     * permission revoked, cancels the work rather than leaving it running to be blocked at
-     * the last moment — a device that will not be posting should not be waking up either.
-     */
     suspend fun sync() {
         if (poster.canPost() != PostOutcome.POSTED) {
             cancel()
@@ -47,13 +27,10 @@ class NotificationScheduler(
         }
         CleanerNotificationChannels.ensureCreated(context)
         stateStore.ensureInstalledAt(System.currentTimeMillis())
-        // KEEP, not REPLACE: an app start should not move a slot that is already waiting,
-        // and opening the app several times a day would otherwise keep pushing it back.
         schedulePlanner(ExistingWorkPolicy.KEEP)
         scheduleHeavyScan()
     }
 
-    /** The switch moving to on: start from a slot computed now rather than an old one. */
     suspend fun onEnabled() {
         CleanerNotificationChannels.ensureCreated(context)
         stateStore.ensureInstalledAt(System.currentTimeMillis())
@@ -61,7 +38,6 @@ class NotificationScheduler(
         scheduleHeavyScan()
     }
 
-    /** The next planner run, computed from the slot rules and enqueued as a single request. */
     suspend fun schedulePlanner(policy: ExistingWorkPolicy) {
         val nowMs = System.currentTimeMillis()
         val settings = NotificationSettings.resolve()
@@ -92,14 +68,6 @@ class NotificationScheduler(
         NotificationAnalytics.scheduled(slot.hour)
     }
 
-    /**
-     * The weekly volume walk, held back until the device can afford it.
-     *
-     * All three constraints matter: charging keeps it off the battery, idle keeps it out of
-     * the user's way and away from the OEM task killers that punish background CPU, and
-     * unmetered keeps it from touching a data plan. A device that never meets all three
-     * simply keeps the readings it has, and the staleness rule stops those being quoted.
-     */
     private fun scheduleHeavyScan() {
         val constraints = Constraints.Builder()
             .setRequiresCharging(true)
@@ -119,13 +87,6 @@ class NotificationScheduler(
         )
     }
 
-    /**
-     * A run that the charging trigger asked for rather than the clock.
-     *
-     * It carries the same constraints the trigger describes and is enqueued under its own
-     * name, so it can never replace the scheduled plan; the daily cap is what stops it
-     * turning into a second notification.
-     */
     fun scheduleContextTriggeredRun() {
         val constraints = Constraints.Builder()
             .setRequiresCharging(true)
@@ -154,13 +115,6 @@ class NotificationScheduler(
         }
     }
 
-    /**
-     * The usage-derived hour, recomputed once a week.
-     *
-     * Recomputing on every run would make the slot chase short-term changes in behaviour;
-     * a week is long enough for the answer to mean something and short enough to follow a
-     * genuine change in routine.
-     */
     private suspend fun personalSlotHour(
         state: NotificationState,
         settings: NotificationSettings,
@@ -178,7 +132,6 @@ class NotificationScheduler(
         return computed
     }
 
-    /** Kept for callers that only need to know whether the user has consented. */
     suspend fun isEnabled(): Boolean = appDataStore.isNotificationsEnabled()
 
     companion object {

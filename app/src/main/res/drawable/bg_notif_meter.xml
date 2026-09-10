@@ -1,5 +1,3 @@
-<!-- The severity meter's track and fill. Only percentage signals get one: a bar behind a
-     byte count would be a shape with no scale to read it against. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">

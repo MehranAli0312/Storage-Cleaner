@@ -37,7 +37,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 private val IconBackground = Color(0x140075FD)
 private const val ICON_BITMAP_SIZE = 128
 
-/** One app in the activity list, reading whichever figure [metric] is on. */
 @Composable
 internal fun AppUsageAppRow(
     app: AppUsageEntry,

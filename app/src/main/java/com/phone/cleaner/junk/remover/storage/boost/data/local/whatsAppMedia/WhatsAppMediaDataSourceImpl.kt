@@ -167,7 +167,6 @@ class WhatsAppMediaDataSourceImpl(
                 }
                 cursor?.close()
             } catch (e: IllegalArgumentException) {
-                // URI not available, try next
                 showLog("WhatsAppMediaDataSourceImpl: performQueryWithFallbacks: URI $candidateUri not available, trying next. Reason: ${e.message}")
             } catch (e: Exception) {
                 showLog("WhatsAppMediaDataSourceImpl: performQueryWithFallbacks: Unexpected query error for $candidateUri: ${e.message}")
@@ -179,7 +178,6 @@ class WhatsAppMediaDataSourceImpl(
     private fun getCandidateUris(mediaType: WhatsAppMediaType): List<Uri> {
         return buildList {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                // Priority 1: VOLUME_EXTERNAL (Internal + SD Cards)
                 try {
                     when (mediaType) {
                         WhatsAppMediaType.IMAGE -> add(
@@ -200,7 +198,6 @@ class WhatsAppMediaDataSourceImpl(
                     showLog("WhatsAppMediaDataSourceImpl: getCandidateUris: Priority 1: URI not available, trying next. Reason: ${e.message}")
                 }
 
-                // Priority 2: VOLUME_EXTERNAL_PRIMARY (Internal only)
                 try {
                     when (mediaType) {
                         WhatsAppMediaType.IMAGE -> add(
@@ -221,7 +218,6 @@ class WhatsAppMediaDataSourceImpl(
                     showLog("WhatsAppMediaDataSourceImpl: getCandidateUris: Priority 2: URI not available, trying next. Reason: ${e.message}")
                 }
             } else {
-                // Fallback for older Android versions
                 when (mediaType) {
                     WhatsAppMediaType.IMAGE -> add(
                         MediaStore.Images.Media.getContentUri("external")

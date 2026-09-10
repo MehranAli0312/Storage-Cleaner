@@ -42,13 +42,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CalendarCleanerViewMod
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * One category's events, with the ticks and the delete action.
- *
- * The view model is taken from the hub's back stack entry so the list renders the scan the hub
- * already ran; [CalendarCleanerViewModel.loadEventsIfNeeded] only covers the case where that
- * entry is gone and there is no scan to share.
- */
 @Composable
 fun CalendarCategoryScreen(
     navController: NavHostController,
@@ -117,7 +110,6 @@ fun CalendarCategoryScreen(
             )
         }
 
-        // The design only draws the delete action once something is ticked.
         AnimatedVisibility(
             visible = uiState.selectedCount > 0,
             enter = slideInVertically(initialOffsetY = { it }),
@@ -140,12 +132,10 @@ fun CalendarCategoryScreen(
         onConfirm = {
             showConfirmDialog = false
             scope.launch {
-                // Events free no storage, so success reports what was removed, not bytes.
                 val deletedCount = viewModel.deleteSelected()
                 navController.navigateToSuccess(
                     deletedCount = deletedCount,
                     freedBytes = 0L,
-                    // Back to the hub, which rescans and shows the counts that are left.
                     callerRoute = NavRoute.CalendarCleanerScreenRoute.route,
                 )
             }

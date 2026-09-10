@@ -30,14 +30,12 @@ class WhatsAppMediaVM(
     val receivedImagesCache = mutableListOf<WhatsAppMediaEntity>()
     val sentImagesCache = mutableListOf<WhatsAppMediaEntity>()
 
-
     private var loadingAudiosJob: Job? = null
     private val _audiosState =
         MutableStateFlow<WhatsAppMediaLoadingState>(WhatsAppMediaLoadingState.Idle)
     val audiosState: StateFlow<WhatsAppMediaLoadingState> = _audiosState
     val receivedAudiosCache = mutableListOf<WhatsAppMediaEntity>()
     val sentAudiosCache = mutableListOf<WhatsAppMediaEntity>()
-
 
     private var loadingVideosJob: Job? = null
     private val _videosState =
@@ -46,14 +44,12 @@ class WhatsAppMediaVM(
     val receivedVideosCache = mutableListOf<WhatsAppMediaEntity>()
     val sentVideosCache = mutableListOf<WhatsAppMediaEntity>()
 
-
     private var loadingDocumentsJob: Job? = null
     private val _documentsState =
         MutableStateFlow<WhatsAppMediaLoadingState>(WhatsAppMediaLoadingState.Idle)
     val documentsState: StateFlow<WhatsAppMediaLoadingState> = _documentsState
     val receivedDocumentsCache = mutableListOf<WhatsAppMediaEntity>()
     val sentDocumentsCache = mutableListOf<WhatsAppMediaEntity>()
-
 
     fun imageStateUpdate(
         clearCache: Boolean = true,
@@ -136,7 +132,6 @@ class WhatsAppMediaVM(
         }
     }
 
-
     fun audioStateUpdate(
         clearCache: Boolean = true,
         newState: WhatsAppMediaLoadingState = WhatsAppMediaLoadingState.Loading
@@ -217,7 +212,6 @@ class WhatsAppMediaVM(
                 }
         }
     }
-
 
     fun videoStateUpdate(
         clearCache: Boolean = true,
@@ -300,7 +294,6 @@ class WhatsAppMediaVM(
         }
     }
 
-
     fun documentStateUpdate(
         clearCache: Boolean = true,
         newState: WhatsAppMediaLoadingState = WhatsAppMediaLoadingState.Loading
@@ -382,11 +375,6 @@ class WhatsAppMediaVM(
         }
     }
 
-    /**
-     * Deletes the given file paths (single item or bulk list) from WhatsApp media storage.
-     * Removes successfully deleted entries from all in-memory caches and re-emits updated states.
-     * [onResult] is called on the main thread after deletion completes.
-     */
     fun deleteFiles(
         paths: List<String>,
         onResult: (DeleteResult) -> Unit = {},

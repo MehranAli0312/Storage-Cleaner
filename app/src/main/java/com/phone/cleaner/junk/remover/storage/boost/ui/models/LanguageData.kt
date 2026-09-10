@@ -84,7 +84,6 @@ val allLanguageItems = listOf(
     )
 )
 
-/** System language if supported, otherwise English. */
 fun resolveDefaultLanguageCode(locale: Locale = Locale.getDefault()): String {
     val languageCode = locale.language.lowercase(Locale.ROOT)
     return allLanguageItems.find { it.code.equals(languageCode, ignoreCase = true) }?.code

@@ -22,26 +22,8 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-/** Qualifier for the module's own coroutine scope, so it never collides with an app scope. */
 internal val AdsScopeQualifier = named("ads-scope")
 
-/**
- * Everything this module needs, wired by constructor injection. No service locator, no global
- * mutable ad objects, and nothing that holds an Activity.
- *
- * A consuming app supplies three bindings of its own - see the module README block in
- * [com.example.ads.AdsManager]:
- * ```
- * single { AdsConfig(admobAppId = ..., isDebugBuild = BuildConfig.DEBUG) }
- * single<ProStatusProvider> { MyProStatusProvider() }
- * single<AdSlotStyleProvider> { MyAdSlotStyleProvider() }
- * ```
- * then `modules(adsModule, myAdsBindings)`.
- *
- * [AdUnitProvider] is deliberately *not* one of them: ad unit ids come from this module's own
- * `buildConfigField`s (see `ads/build.gradle.kts`) so that no app-side or server-side value can
- * change which unit a format requests with.
- */
 val adsModule = module {
 
     single(AdsScopeQualifier) { CoroutineScope(SupervisorJob() + Dispatchers.Default) }
@@ -50,7 +32,6 @@ val adsModule = module {
     single { AdsRuntimeState() }
     single { NetworkChecker(androidContext()) }
 
-    // Ad unit ids come from this module's build configuration, never from the app or a server.
     single<AdUnitProvider> { BuildConfigAdUnitProvider() }
 
     single { AdGate(get(), get(), get(), get(), get(), get()) }

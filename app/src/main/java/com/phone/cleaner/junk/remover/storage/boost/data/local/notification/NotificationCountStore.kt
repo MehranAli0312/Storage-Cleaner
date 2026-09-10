@@ -17,18 +17,6 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
 
-/**
- * How many notifications each app has posted, by day and hour.
- *
- * The platform will not tell an ordinary app how many notifications another app posted —
- * `UsageStatsManager` withholds notification events from anything that is not the system —
- * so the only honest source is the listener this app already runs. The tally therefore
- * starts on the day notification access is granted and grows from there; nothing before
- * that is back-filled or estimated, and a day with no record reads as no record rather
- * than as zero notifications.
- *
- * Only counts are kept, never any notification content.
- */
 class NotificationCountStore(
     private val context: Context,
 ) {
@@ -37,24 +25,16 @@ class NotificationCountStore(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val file: File by lazy { File(context.filesDir, FILE_NAME) }
 
-    /** dayStartMs -> packageName -> one count per hour of that day. */
     private val counts = mutableMapOf<Long, MutableMap<String, MutableList<Int>>>()
 
     private var isLoaded = false
 
-    /** Coalesces the bursts of writes a busy notification shade would otherwise cause. */
     private var writeJob: Job? = null
 
-    /**
-     * Reads the file into memory once. Callers may invoke this freely: after the first
-     * read the in-memory tally is the source of truth, and re-reading would risk dropping
-     * a count that has not been flushed yet.
-     */
     suspend fun load() {
         mutex.withLock { ensureLoaded() }
     }
 
-    /** Records one notification posted by [packageName] at [atMs]. */
     suspend fun record(packageName: String, atMs: Long) {
         if (packageName.isBlank() || atMs <= 0L) return
 
@@ -74,18 +54,11 @@ class NotificationCountStore(
         }
     }
 
-    /**
-     * One count per hour for every app that posted on [dayStartMs].
-     *
-     * An app that posted nothing is absent rather than present with zeros, so callers can
-     * tell "posted nothing" apart from "was never seen".
-     */
     suspend fun hourlyCounts(dayStartMs: Long): Map<String, List<Int>> = mutex.withLock {
         ensureLoaded()
         counts[dayStartMs].orEmpty().mapValues { (_, hourly) -> hourly.toList() }
     }
 
-    /** Total posted by each app on [dayStartMs]. */
     suspend fun totals(dayStartMs: Long): Map<String, Int> =
         hourlyCounts(dayStartMs).mapValues { (_, hourly) -> hourly.sum() }
 
@@ -99,13 +72,6 @@ class NotificationCountStore(
         isLoaded = true
     }
 
-    /**
-     * Drops days the screens can no longer reach.
-     *
-     * The whole tally is rewritten on every flush, so its size is what makes the writes
-     * cheap or expensive; [RETENTION_DAYS] is the window the day picker realistically
-     * walks back through.
-     */
     private fun pruneOldDays() {
         if (counts.size <= RETENTION_DAYS) return
         counts.keys
@@ -114,12 +80,6 @@ class NotificationCountStore(
             .forEach { dayStartMs -> counts.remove(dayStartMs) }
     }
 
-    /**
-     * A burst of notifications costs one write rather than one per notification.
-     *
-     * The tally is read again after the delay, so the file is written from what has
-     * accumulated by then instead of from what was there when the write was scheduled.
-     */
     private fun scheduleWrite() {
         if (writeJob?.isActive == true) return
 
@@ -145,11 +105,6 @@ class NotificationCountStore(
         }.getOrDefault(emptyList())
     }
 
-    /**
-     * Writes through a temporary file. The listener service can be killed at any moment,
-     * and replacing the file only once it is fully written means an interrupted write
-     * loses the newest counts rather than every count.
-     */
     private suspend fun writeFile(days: List<StoredDay>) {
         withContext(Dispatchers.IO) {
             runCatching {
@@ -180,7 +135,6 @@ class NotificationCountStore(
             StoredDay(dayStartMs = dayStartMs, packages = packages.mapValues { it.value.toList() })
         }
 
-    /** Guards against a hand-edited or truncated file producing a short-hour day. */
     private fun List<Int>.padToDay(): MutableList<Int> =
         MutableList(HOURS_PER_DAY) { hour -> getOrElse(hour) { 0 } }
 
@@ -193,7 +147,6 @@ class NotificationCountStore(
 
         const val FILE_NAME = "notification_counts.json"
 
-        /** How far back the day picker can still show a measured figure. */
         const val RETENTION_DAYS = 30
 
         const val WRITE_DELAY_MS = 3_000L

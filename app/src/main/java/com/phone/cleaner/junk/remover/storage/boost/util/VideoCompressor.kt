@@ -25,13 +25,6 @@ import java.io.FileOutputStream
 import kotlin.coroutines.resume
 import kotlin.math.sqrt
 
-/**
- * Re-encodes video with a lower target bitrate and reduced resolution.
- *
- * Previously, [Transformer] often **transmuxed** (copied streams without re-encoding) when the
- * input was already H.264, so output size matched the original. Effects + explicit encoder
- * settings force a transcode.
- */
 @UnstableApi
 object VideoCompressor {
 
@@ -61,8 +54,7 @@ object VideoCompressor {
 
         val mediaItem = MediaItem.fromUri(Uri.fromFile(source))
         val effects = Effects(
-            /* audioProcessors= */ emptyList(),
-            /* videoEffects= */
+            emptyList(),
             listOf(
                 ScaleAndRotateTransformation.Builder()
                     .setScale(scale, scale)

@@ -4,9 +4,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.Contact
 
 object ContactIncompleteRules {
 
-    /**
-     * Matches typical cleaner apps: no display name, or display is only a phone with no structured name.
-     */
     fun hasMissingName(contact: ContactRecord): Boolean {
         val name = contact.displayName.trim()
         if (name.isEmpty()) return true

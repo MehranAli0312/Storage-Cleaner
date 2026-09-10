@@ -9,13 +9,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateDocumentUiState
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 
-/**
- * Single place that decides what a feature card shows, for every media kind:
- *  - still scanning  → the kind's placeholder art with a progress ring
- *  - nothing found   → the same placeholder art, no ring
- *  - has results     → the first file's thumbnail for photo/video, or the kind's icon for
- *                      audio/files, which have no useful thumbnail
- */
 fun homeFeatureCardState(
     type: HomeFeatureEmptyType,
     isLoading: Boolean,

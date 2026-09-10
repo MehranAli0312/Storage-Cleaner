@@ -24,17 +24,6 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/**
- * Every full-screen format, behind one API.
- *
- * Built on the Next-Gen preloader architecture: the SDK keeps a warm buffer per ad unit and handles
- * reloading, retries and expiry. That removes the manual preload flags, odd/even counters and null
- * juggling the old module carried.
- *
- * Presentation is serialised through the full-screen lock in [AdsRuntimeState], so two formats can
- * never cover each other. That is the Play disruptive-ads risk the old global OTHER_AD_ON_DISPLAY
- * flag guarded against, now enforced atomically instead of by convention.
- */
 internal class FullScreenAdController(
     private val config: AdsConfig,
     private val gate: AdGate,
@@ -43,8 +32,6 @@ internal class FullScreenAdController(
 ) {
 
     private val preloadingUnits = ConcurrentHashMap.newKeySet<String>()
-
-    // region preloading
 
     fun startPreloading(format: AdFormat, placement: AdPlacement) {
         val adUnitId = gate.resolveRequestableUnit(format, placement) ?: return
@@ -95,13 +82,6 @@ internal class FullScreenAdController(
         preloadingUnits.clear()
     }
 
-    // endregion
-
-    /**
-     * Gate, then acquire the screen, then obtain an ad, present it and await dismissal.
-     *
-     * The full-screen lock is always released, including on every failure path.
-     */
     suspend fun show(
         activity: Activity,
         format: AdFormat,
@@ -130,7 +110,6 @@ internal class FullScreenAdController(
         }
     }
 
-    /** Prefers a preloaded ad; falls back to a direct load so a cold start still serves an ad. */
     private suspend fun obtainAd(format: AdFormat, adUnitId: String): Any? {
         pollPreloaded(format, adUnitId)?.let { return it }
 
@@ -162,13 +141,6 @@ internal class FullScreenAdController(
         }
     }.getOrNull()
 
-    /**
-     * Attaches an event callback, shows the ad on the main thread and suspends until dismissal.
-     *
-     * Reward state lives in a [Presentation] created per presentation, so a reward earned earlier
-     * can never leak into a later call. That was a real bug in the old module, where isGranted was
-     * a field set to true once and never reset.
-     */
     private suspend fun present(
         ad: Any,
         activity: Activity,

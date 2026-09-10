@@ -3,38 +3,19 @@ package com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProcessorLoad
 import java.io.File
 
-/**
- * Live CPU load, read from the kernel's own interfaces.
- *
- * Both `cpufreq` and `/proc/stat` are readable on some devices and blocked by SELinux on
- * others, with no way to ask in advance. Every read is therefore attempted and allowed to
- * fail: a blocked file yields null, which the caller reports as unmeasured rather than as
- * a zero that would look like a real reading.
- *
- * Utilization is a delta between two `/proc/stat` samples, so [processorLoad] must be
- * called repeatedly — the first call has no previous sample and reports no utilization.
- */
 class ProcessorDataSource {
 
     private var previousCpuTimes: CpuTimes? = null
 
-    /** One reading. Utilization needs a previous sample, so the first call omits it. */
     fun processorLoad(): ProcessorLoad = ProcessorLoad(
         utilizationPercent = utilizationPercent(),
         currentFrequencyKHz = readCpuFrequency("scaling_cur_freq"),
     )
 
-    /** Drops the previous sample so a re-entered screen does not average over the gap. */
     fun resetLoadSampling() {
         previousCpuTimes = null
     }
 
-    /**
-     * Share of CPU time that was not idle between this sample and the last.
-     *
-     * A single `/proc/stat` line is cumulative since boot, so one reading on its own says
-     * nothing about the present — only the difference between two does.
-     */
     private fun utilizationPercent(): Int? {
         val current = readCpuTimes() ?: return null
         val previous = previousCpuTimes
@@ -50,12 +31,6 @@ class ProcessorDataSource {
         return ((busy * 100.0) / totalDelta).toInt().coerceIn(0, 100)
     }
 
-    /**
-     * The aggregate `cpu` line of `/proc/stat`, in jiffies.
-     *
-     * Fields after the first are user, nice, system, idle, iowait, irq, softirq, steal;
-     * idle and iowait are both time the CPU was not doing work.
-     */
     private fun readCpuTimes(): CpuTimes? = runCatching {
         val line = File(PROC_STAT).useLines { lines ->
             lines.firstOrNull { it.startsWith("cpu ") }
@@ -90,7 +65,6 @@ class ProcessorDataSource {
 
         const val PROC_STAT = "/proc/stat"
 
-        /** cpu0 stands in for the package: every core shares the governor and the range. */
         const val CPU_FREQ_DIR = "/sys/devices/system/cpu/cpu0/cpufreq"
 
         val WHITESPACE = Regex("\\s+")

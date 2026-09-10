@@ -3,11 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application>
-        <!-- adb handle on the daily notification system. Debug builds only: this source set
-             is not part of a release build, so the receiver does not exist in one.
 
-             Exported because `adb shell am broadcast` arrives from the shell uid, which is a
-             different process; that is also why it must never be merged into release. -->
         <receiver
             android:name=".notification.daily.NotificationDebugReceiver"
             android:exported="true"

@@ -39,10 +39,8 @@ fun ProcessManagerSuccessScreen(
     navController: NavHostController,
 ) {
     val permissionManager = LocalAppPermissionManager.current
-    // Snapshotted once — the session is mutable global state a later run would overwrite.
     val stoppedCount = remember { ProcessManagerSession.stoppedCount }
 
-    // The result has landed, so the finished run must not send the list screen here again.
     LaunchedEffect(Unit) { ProcessManagerSession.clear() }
 
     BackHandler {

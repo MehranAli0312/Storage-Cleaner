@@ -7,6 +7,5 @@ import androidx.compose.ui.Modifier
 
 @Composable
 internal fun OnboardAdPage() {
-    // Reserved for full-screen native ad; intentionally empty for now.
     Box(modifier = Modifier.fillMaxSize())
 }

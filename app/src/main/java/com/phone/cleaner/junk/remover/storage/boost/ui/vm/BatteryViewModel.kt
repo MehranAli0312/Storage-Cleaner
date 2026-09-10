@@ -63,7 +63,6 @@ class BatteryViewModel(
         }
     }
 
-    /** Call once when BatteryInfoScreen is shown. */
     fun startOptimizationIfNeeded() {
         if (hasStartedOptimization) return
 

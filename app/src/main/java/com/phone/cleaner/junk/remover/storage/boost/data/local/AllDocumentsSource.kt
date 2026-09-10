@@ -24,11 +24,6 @@ import java.io.File
 
 class AllDocumentsSource {
 
-    /**
-     * MediaStore rejects the query with a [SecurityException] while storage access is missing.
-     * Degrading to "no rows" keeps the documents screen on its empty/permission state instead of
-     * taking the app down, and the scan re-runs once the user grants access.
-     */
     private fun Context.safeQuery(
         uri: android.net.Uri,
         projection: Array<String>,
@@ -63,7 +58,6 @@ class AllDocumentsSource {
         val placeholders = documentMimeTypes.joinToString(",") { "?" }
         val mimeSelection = "${MediaStore.Files.FileColumns.MIME_TYPE} IN ($placeholders)"
         val selection = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
-            // OOXML files are often indexed as zip/null MIME on Android 8/9.
             "($mimeSelection OR ${MediaStore.Files.FileColumns.MIME_TYPE} IS NULL OR " +
                     "${MediaStore.Files.FileColumns.MIME_TYPE} IN ('application/zip', 'application/octet-stream', 'application/x-zip', 'application/x-zip-compressed'))"
         } else {

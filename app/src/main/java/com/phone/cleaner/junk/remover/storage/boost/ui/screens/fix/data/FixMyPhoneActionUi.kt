@@ -17,7 +17,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.Proc
 import com.phone.cleaner.junk.remover.storage.boost.util.openAppDataUsageSettings
 import com.phone.cleaner.junk.remover.storage.boost.util.openAppDetailsSettings
 
-/** What the button says: the thing to do, phrased as an instruction. */
 @get:StringRes
 val FixMyPhoneActionTarget.labelRes: Int
     get() = when (this) {
@@ -40,13 +39,6 @@ val FixMyPhoneActionTarget.labelRes: Int
         FixMyPhoneActionTarget.GRANT_NOTIFICATION_ACCESS -> R.string.fix_action_grant_notifications
     }
 
-/**
- * Where the action lands, said the way a person would.
- *
- * A plan step names its destination so the trip is never a surprise, but it names it in
- * ordinary words — "Free up space", not "Junk Cleaner" — because the point of Fix My Phone is
- * that the user never had to learn which tool does what.
- */
 @get:StringRes
 val FixMyPhoneActionTarget.featureNameRes: Int
     get() = when (this) {
@@ -71,7 +63,6 @@ val FixMyPhoneActionTarget.featureNameRes: Int
         FixMyPhoneActionTarget.PLAY_STORE -> R.string.fix_feature_play_store
     }
 
-/** The in-app destination, or null for the targets that leave the app entirely. */
 val FixMyPhoneActionTarget.navRoute: String?
     get() = when (this) {
         FixMyPhoneActionTarget.JUNK_CLEANER -> NavRoute.JunkCleanerScreenRoute.route
@@ -92,14 +83,6 @@ val FixMyPhoneActionTarget.navRoute: String?
         else -> null
     }
 
-/**
- * Opens what an action points at, and reports back only once it actually went somewhere.
- *
- * In-app destinations go through the permission manager keyed on the route they are heading
- * for, so a step inherits exactly the gate its target screen already declares — Fix My Phone
- * asks for nothing of its own. When that gate turns the step back, [onOpened] is not called,
- * and nothing is queued up to be verified for a trip that never happened.
- */
 fun runFixMyPhoneAction(
     action: FixMyPhoneAction,
     context: Context,
@@ -129,8 +112,6 @@ fun runFixMyPhoneAction(
 
         FixMyPhoneActionTarget.WIFI_SETTINGS -> context.openWifiSettings()
 
-        // The grants have no in-app screen to gate: the toggle only exists in Settings, so
-        // the action is to put the user in front of it.
         FixMyPhoneActionTarget.GRANT_USAGE_ACCESS ->
             permissionManager.openPermissionSettings(context, AppPermission.UsageAccess)
 
@@ -150,7 +131,6 @@ private fun Context.openWifiSettings() {
     try {
         startActivity(intent)
     } catch (_: ActivityNotFoundException) {
-        // A build with no Wi-Fi settings screen still has the top-level settings app.
         runCatching {
             startActivity(
                 Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),

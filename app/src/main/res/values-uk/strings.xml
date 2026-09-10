@@ -37,13 +37,11 @@
     <string name="audio">Аудіо</string>
     <string name="video">Відео</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">Файли APK</string>
     <string name="large_files">Великі файли</string>
     <string name="memory_used">Використана пам\'ять</string>
     <string name="no_media_found">%1$s не знайдено</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Назад</string>
     <string name="images">Зображення</string>
     <string name="files">Файли</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Видалити (%1$d с)</string>
     <string name="deletion_success_freed">Звільнено місця</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Очищення телефона</string>
     <string name="widget_phone_cleaner_desc">Потужний віджет для швидкого звільнення пам\'яті</string>
     <string name="widget_clean_size">Очистити %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Вихід</string>
     <string name="settings_exit_desc">Торкніться, щоб вийти</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Дублікати фото</string>
     <string name="similar_photos">Схожі фото</string>
     <string name="image_categories">Розумні категорії</string>
@@ -152,7 +148,6 @@
     <string name="go">Перейти</string>
     <string name="allow">Дозволити</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Видалити дублікати</string>
     <string name="tool_remove_duplicate_desc">Знаходьте дубльовані фото, відео та файли</string>
     <string name="tool_battery_manager">Менеджер батареї</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Вібрація</string>
     <string name="vibration_desc">Вимкніть вібрацію, щоб подовжити роботу батареї</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Оптимізацію завершено</string>
     <string name="battery_successful_desc">Вибрані налаштування батареї застосовано</string>
     <string name="battery_information">Інформація про батарею</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Якщо вам подобається наш додаток,\nзалиште, будь ласка, оцінку "</string>
     <string name="done">Готово</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Немає підключення до мережі</string>
     <string name="no_network_connection_subtitle">Увімкніть Wi-Fi або мобільний інтернет, щоб виміряти швидкість завантаження та передавання.</string>
     <string name="later">Пізніше</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Не вдалося зберегти стиснуті відео</string>
     <string name="home_junk_scanning_hint">Перевірка кешу, тимчасових файлів і залишків…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Звільніть пам\'ять</string>
     <string name="upgrade_subtitle">Видаліть те, що вам не потрібно</string>
     <string name="upgrade_photos">Фото</string>
@@ -354,15 +346,12 @@
     <string name="phone">Телефон</string>
     <string name="no_data">Немає даних</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Проблема з оплатою. Спробуйте ще раз.</string>
     <string name="error_sku_not_valid">Цей продукт недоступний.</string>
     <string name="error_already_purchased">Уже придбано!</string>
     <string name="error_billing_launch_failed">Не вдалося відкрити екран покупки.</string>
     <string name="error_not_found">Не знайдено</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Призупинити застосунки</string>
     <string name="tool_process_manager">Призупинити застосунки</string>
     <string name="tool_process_manager_desc">Зупиняйте активні застосунки, щоб звільнити пам\'ять і пришвидшити телефон</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">Зупинено застосунків: %1$d</string>
     <string name="force_stop_accessibility_description">Дозволяє функції «Призупинити застосунки» натискати «Примусово зупинити» в налаштуваннях застосунків в автоматичному режимі.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Властивості</string>
     <string name="property_type">Тип</string>
     <string name="property_version">Версія</string>

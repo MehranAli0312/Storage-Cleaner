@@ -30,7 +30,6 @@ class AllDocumentViewModel(
     val documentsState: StateFlow<AllDocumentsExtractionState> = _documentsState
     val allDocumentsCache = mutableListOf<AllDocumentEntity>()
 
-
     fun isPermissionGranted(activity: Context): Boolean {
         return StoragePermissionCompat.hasStorageAccess(activity)
     }
@@ -56,11 +55,6 @@ class AllDocumentViewModel(
         }
     }
 
-    /**
-     * Deletes the given file paths (single item or bulk list) from document storage.
-     * Removes successfully deleted entries from the in-memory cache and re-emits the updated state.
-     * [onResult] is called on the main thread after deletion completes.
-     */
     fun deleteFiles(
         paths: List<String>,
         onResult: (DeleteResult) -> Unit = {},
@@ -116,7 +110,6 @@ class AllDocumentViewModel(
         loadingJobDocuments = viewModelScope.launch {
             var lastUpdateTimestamp = 0L
 
-            // Optimization: Create the set on background thread to avoid ANR if cache is already huge
             val existingPaths = withContext(Dispatchers.Default) {
                 allDocumentsCache.map { it.path }.toMutableSet()
             }
@@ -151,7 +144,6 @@ class AllDocumentViewModel(
                     allDocumentsCache.add(document)
 
                     val currentTime = System.currentTimeMillis()
-                    // Throttle updates to every 200ms to keep the UI smooth
                     if (currentTime - lastUpdateTimestamp > 200) {
                         _documentsState.value =
                             AllDocumentsExtractionState.Success(allDocumentsCache.toList())

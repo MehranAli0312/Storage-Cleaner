@@ -19,7 +19,6 @@ class LanguageViewModel(private val languageUseCase: LanguageUseCase) : ViewMode
         getLanguageCode()
     }
 
-    // Change the language and save to DataStore
     fun changeLanguage(languageCode: String) {
         currentLanguageCode = languageCode
 
@@ -28,10 +27,7 @@ class LanguageViewModel(private val languageUseCase: LanguageUseCase) : ViewMode
         }
     }
 
-    // Apply the language configuration to the app
     fun applyLanguage(context: Context, languageCode: String) {
-        // forLanguageTag handles region tags such as "zh-CN"; Locale(String) would treat the
-        // whole tag as a language code and fail to match values-zh-rCN.
         val locale = Locale.forLanguageTag(languageCode)
         Locale.setDefault(locale)
 

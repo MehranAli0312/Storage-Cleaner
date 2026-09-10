@@ -11,7 +11,6 @@ data class BatteryUiState(
     val temperature: Float = 0f,
     val voltageMv: Int = 0,
     val capacity: Int = 0,
-    /** Instantaneous current in mA; 0 if unavailable. Negative usually means discharging. */
     val currentMa: Int = 0,
     val selectedSteps: Set<BatteryOptimizeStep> = BatteryOptimizeStep.ordered.toSet(),
     val optimizeSteps: List<BatteryOptimizeStepUi> = BatteryOptimizeStep.ordered.map {

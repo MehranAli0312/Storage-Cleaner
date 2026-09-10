@@ -7,23 +7,12 @@ import com.example.ads.BannerStyle
 import com.google.android.libraries.ads.mobile.sdk.banner.AdSize
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRequest
 
-/**
- * Builds banner requests. It deliberately owns no view and no Activity: the composable that renders
- * the ad creates its own `AdView` and destroys it on dispose, so there is no shared banner instance
- * and no leaked Activity - both of which the old global `Banner` object had.
- *
- * Returning `null` means the gate said no (pro user, no consent, offline, or no ad unit).
- */
 internal class BannerAdController(
     private val context: Context,
     private val gate: AdGate,
     private val log: AdsLog,
 ) {
 
-    /**
-     * @param widthDp the measured width of the slot. Sizing is always adaptive - the old module
-     *   hard-coded [AdSize.BANNER] and never called its own adaptive helper, which cost fill.
-     */
     fun buildRequest(
         placement: AdPlacement,
         style: BannerStyle,

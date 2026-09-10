@@ -12,14 +12,13 @@ fun Context.getAppLink() = "https://play.google.com/store/apps/details?id=${this
 fun Context.shareApp() = "${resources.getString(R.string.app_name)}: ${getAppLink()}"
 val SmartCleaningButtonHalfHeight = 24.dp
 
-
 const val PRIVACY_POLICY = "https://sites.google.com/view/smart-phone-cleaner-booster/home"
 const val TERMS_OF_USE = "https://appserstechapps.blogspot.com/p/privacy-policy-1.html"
 
 fun Context.contact() {
     try {
         val emailIntent = Intent(Intent.ACTION_SENDTO).apply {
-            data = Uri.parse("mailto:") // Only email apps should handle this
+            data = Uri.parse("mailto:")
             putExtra(
                 Intent.EXTRA_EMAIL, arrayOf("slife0667@gmail.com")
             )

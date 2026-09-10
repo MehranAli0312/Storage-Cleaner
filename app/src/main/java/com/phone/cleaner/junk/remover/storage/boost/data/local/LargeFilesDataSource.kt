@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import java.io.File
 
-private const val LARGE_FILE_MIN_BYTES = 20L * 1024L * 1024L // 20 MB
+private const val LARGE_FILE_MIN_BYTES = 20L * 1024L * 1024L
 
 class LargeFilesDataSource {
 

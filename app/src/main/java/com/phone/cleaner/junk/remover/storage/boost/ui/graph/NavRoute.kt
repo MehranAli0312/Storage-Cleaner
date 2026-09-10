@@ -120,7 +120,6 @@ sealed class NavRoute(val route: String) {
             "DELETION_SUCCESS_SCREEN/$deletedCount/$freedBytes/$callerRoute"
     }
 
-
     data object BatteryInfoScreenRoute : NavRoute(Routes.BATTERY_INFO_SCREEN)
     data object JunkCleanerScreenRoute : NavRoute(Routes.JUNK_CLEANER_SCREEN)
     data object WACleanerScreenRoute : NavRoute(Routes.WA_CLEANER_SCREEN)
@@ -163,7 +162,6 @@ sealed class NavRoute(val route: String) {
 
     data object CalendarCleanerCategoryScreenRoute :
         NavRoute(Routes.CALENDAR_CLEANER_CATEGORY_SCREEN) {
-        /** [category] travels as the enum name; the screen resolves it back on arrival. */
         fun createRoute(category: CalendarJunkCategory) =
             "CALENDAR_CLEANER_CATEGORY_SCREEN/${category.name}"
 
@@ -171,11 +169,6 @@ sealed class NavRoute(val route: String) {
     }
 
     data object ProcessManagerScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SCREEN) {
-        /**
-         * The package is optional: the screen is normally opened to manage everything that is
-         * running, and only Battery Drain arrives pointing at one app to pre-select. Omitting
-         * it navigates to the bare route, which the optional query argument still matches.
-         */
         fun createRoute(packageName: String? = null): String =
             if (packageName.isNullOrEmpty()) {
                 Routes.PROCESS_MANAGER_SCREEN_BASE
@@ -189,11 +182,6 @@ sealed class NavRoute(val route: String) {
     data object ProcessManagerStartScreenRoute : NavRoute(Routes.PROCESS_MANAGER_START_SCREEN)
     data object ProcessManagerSuccessScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SUCCESS_SCREEN)
 
-    /**
-     * The ranked app list, locked to one metric. Screen time and Notification stats are the
-     * same screen reading a different figure, so they are one route with an argument rather
-     * than two screens that would have to be kept in step.
-     */
     data object AppActivityDetailsScreenRoute : NavRoute(Routes.APP_ACTIVITY_DETAILS_SCREEN) {
         fun createRoute(metric: AppUsageMetric) = "APP_ACTIVITY_DETAILS_SCREEN/${metric.name}"
 
@@ -201,10 +189,6 @@ sealed class NavRoute(val route: String) {
     }
 
     data object AppUsageDetailScreenRoute : NavRoute(Routes.APP_USAGE_DETAIL_SCREEN) {
-        /**
-         * The metric travels with the package because this screen reports whichever figure
-         * the list was ranked on, not one of its own choosing.
-         */
         fun createRoute(packageName: String, metric: String) =
             "APP_USAGE_DETAIL_SCREEN/" + java.net.URLEncoder.encode(packageName, "UTF-8") + "/" + metric
 
@@ -220,7 +204,6 @@ sealed class NavRoute(val route: String) {
 
         const val ARG_PACKAGE_NAME = "packageName"
     }
-
 
     data object FixMyPhoneScreenRoute : NavRoute(Routes.FIX_MY_PHONE_SCREEN)
 

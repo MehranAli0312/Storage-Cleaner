@@ -54,8 +54,6 @@ internal fun CompressDashboardContentBody(
     val afterLabel = totalBytes.estimatedAfterCompression().formatStorageSize()
     val savingsLabel = totalBytes.estimatedCompressionSavings().formatStorageSize()
     val previewPath = items.firstOrNull()?.path
-    // Nothing to preview yet (no storage permission, or genuinely no media) — fall back to the
-    // placeholder that matches what this card is about.
     val placeholder = when (contentModel.kind) {
         CompressDashboardKind.Videos -> R.drawable.place_video
         CompressDashboardKind.Photos -> R.drawable.place_image

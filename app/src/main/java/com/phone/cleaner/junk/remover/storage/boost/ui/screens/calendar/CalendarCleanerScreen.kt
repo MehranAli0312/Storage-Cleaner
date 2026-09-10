@@ -39,13 +39,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.componen
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CalendarCleanerViewModel
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * The Calendar Cleaner hub: one card per kind of clutter the scan found, each opening its own
- * list. Nothing is deleted from here — the counts are the whole point of the screen.
- *
- * Calendar access is a runtime permission the tool card does not gate on, so the screen asks
- * for it itself and only scans once it has been granted.
- */
 @Composable
 fun CalendarCleanerScreen(
     navController: NavHostController,
@@ -65,7 +58,6 @@ fun CalendarCleanerScreen(
         hasCalendarAccess = CalendarPermissionHelper.hasReadWriteCalendar(context)
     }
 
-    // Access can be granted from system settings, so it is re-checked on every return.
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {

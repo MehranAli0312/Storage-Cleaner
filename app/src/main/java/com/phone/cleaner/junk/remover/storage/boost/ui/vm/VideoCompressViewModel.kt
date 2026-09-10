@@ -39,7 +39,6 @@ class VideoCompressViewModel(
 
     private val videosCache = mutableListOf<MediaFile>()
 
-    /** True while the last load bailed out because storage access was missing. */
     private var settledWithoutPermission = false
 
     private val _videosState = MutableStateFlow<MediaLoadingState>(MediaLoadingState.Idle)
@@ -63,8 +62,6 @@ class VideoCompressViewModel(
             _videosState.value = MediaLoadingState.Complete(emptyList(), true)
             return
         }
-        // The empty result above is a Complete state, so the guard below would treat it as a
-        // finished load and never rescan once the user grants access. Reset back to Idle first.
         if (settledWithoutPermission) {
             settledWithoutPermission = false
             _videosState.value = MediaLoadingState.Idle

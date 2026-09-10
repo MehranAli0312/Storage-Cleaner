@@ -172,7 +172,6 @@ internal fun AiLargeFilesListItem(
 
 @Composable
 internal fun AiLargeFilesListShimmer(modifier: Modifier = Modifier) {
-    // Window bounds keep one highlight travelling across every placeholder in the list.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyColumn(
         modifier = modifier.fillMaxWidth(),

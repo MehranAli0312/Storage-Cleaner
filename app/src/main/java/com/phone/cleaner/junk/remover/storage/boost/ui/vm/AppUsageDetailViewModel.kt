@@ -21,13 +21,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.coroutines.coroutineContext
 
-/**
- * One app, measured by the metric the list was ranked on.
- *
- * The metric arrives from the screen the user tapped through and is not changed here: this
- * screen answers "what does that figure look like for this app", so switching it would
- * quietly answer a different question than the one that was asked.
- */
 class AppUsageDetailViewModel(
     private val getAppUsageUseCase: GetAppUsageUseCase,
     packageName: String,
@@ -48,12 +41,6 @@ class AppUsageDetailViewModel(
         load(_uiState.value.day, breakdown)
     }
 
-    /**
-     * Picks a day out of the week the daily chart draws.
-     *
-     * Only the daily breakdown has days to pick: the hourly one is already inside a single
-     * day, and its slots are hours the screen has no separate view of.
-     */
     fun selectDayInWeek(index: Int) {
         val state = _uiState.value
         if (state.breakdown != AppUsageBreakdown.DAILY) return
@@ -65,10 +52,6 @@ class AppUsageDetailViewModel(
         load(day = day, breakdown = state.breakdown)
     }
 
-    /**
-     * Steps by whatever the chart is showing: a week when it draws days, a day when it draws
-     * that day's hours. The stepper never moves the same span the chart already covers.
-     */
     fun previousSpan() {
         val state = _uiState.value
         load(
@@ -82,7 +65,6 @@ class AppUsageDetailViewModel(
         if (!state.canMoveForward) return
 
         val next = UsageDayFactory.shifted(state.day, dayOffset = state.breakdown.spanDays())
-        // A week forward can overshoot today; land on today rather than on an empty future.
         val now = System.currentTimeMillis()
         load(
             day = if (next.startMs > now) UsageDayFactory.dayContaining(now) else next,
@@ -102,8 +84,6 @@ class AppUsageDetailViewModel(
                 state.copy(
                     day = day,
                     breakdown = breakdown,
-                    // Matched to what the stepper moves, so a forward arrow is only live
-                    // when there is another span of that size to move onto.
                     canMoveForward = when (breakdown) {
                         AppUsageBreakdown.DAILY ->
                             UsageWeekFactory.weekContaining(day).endMs <=
@@ -152,8 +132,6 @@ class AppUsageDetailViewModel(
             coroutineContext.ensureActive()
             _uiState.update { current ->
                 current.copy(
-                    // Keeping the last known label stops the title bar falling back to the
-                    // package name whenever a day with no measurement is opened.
                     appName = (content as? AppUsageDetailContent.Ready)
                         ?.series?.app?.appName
                         ?.takeIf { it.isNotBlank() }
@@ -179,7 +157,6 @@ class AppUsageDetailViewModel(
     )
 }
 
-/** How far one step of the date selector moves, given what the chart already covers. */
 private fun AppUsageBreakdown.spanDays(): Int = when (this) {
     AppUsageBreakdown.DAILY -> DAYS_PER_WEEK
     AppUsageBreakdown.HOURLY -> 1

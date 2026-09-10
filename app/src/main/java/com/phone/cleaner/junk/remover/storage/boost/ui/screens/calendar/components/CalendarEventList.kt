@@ -28,12 +28,6 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
 
-/**
- * One category's events as a flat list, newest first.
- *
- * There are no month headings: the category is what these events have in common, and a second
- * grouping on top of it only asks the user to scroll past headers to find the ticks.
- */
 @Composable
 internal fun CalendarEventList(
     events: List<CalendarEvent>,
@@ -56,10 +50,6 @@ internal fun CalendarEventList(
     }
 }
 
-/**
- * One event: tick, then title over its start time and the calendar it belongs to, with a
- * repeat chip on the right for events that recur.
- */
 @Composable
 private fun CalendarEventRow(
     event: CalendarEvent,

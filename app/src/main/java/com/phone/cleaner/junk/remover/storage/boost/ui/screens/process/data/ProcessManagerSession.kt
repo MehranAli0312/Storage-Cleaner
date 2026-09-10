@@ -6,13 +6,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
-/**
- * Shared state for one stop run.
- *
- * The accessibility service walks the whole selection while our app sits in the background, so the
- * queue and its progress live here rather than in a ViewModel: the service drives it and the start
- * screen only observes [state].
- */
 object ProcessManagerSession {
 
     private val _state = MutableStateFlow(ProcessStopState())
@@ -31,7 +24,6 @@ object ProcessManagerSession {
     @Volatile
     private var stoppedPackages: Set<String> = emptySet()
 
-    /** Hands the selection over to the start screen; the run itself begins with [start]. */
     @Synchronized
     fun prepare(apps: List<AppInfo>) {
         isFlowActive = false
@@ -40,7 +32,6 @@ object ProcessManagerSession {
         _state.value = ProcessStopState(apps = apps)
     }
 
-    /** Marks the run as active and returns the app whose App Info page has to be opened first. */
     @Synchronized
     fun start(): AppInfo? {
         val first = _state.value.apps.firstOrNull() ?: return null
@@ -56,10 +47,6 @@ object ProcessManagerSession {
         return first
     }
 
-    /**
-     * Records the outcome of the current app and returns the next one to open, or null once the
-     * whole selection has been handled.
-     */
     @Synchronized
     fun completeCurrent(stopped: Boolean): AppInfo? {
         if (!isFlowActive) return null
@@ -88,7 +75,6 @@ object ProcessManagerSession {
         currentTargetPackage = ""
     }
 
-    /** Returns the packages stopped since the last call and forgets them. */
     @Synchronized
     fun consumeStoppedPackages(): Set<String> {
         val stopped = stoppedPackages

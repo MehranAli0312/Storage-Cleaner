@@ -28,13 +28,6 @@ import com.valentinilk.shimmer.shimmer
 private val PlaceholderColor = Color(0xFFDDDDDD)
 private const val ROW_COUNT = 6
 
-/**
- * Placeholder for the report while the platform is being queried.
- *
- * The blocks sit at the same offsets as the hero, [DataUsageAppRow] and the collapsed
- * breakdown header draw at, so the real report replaces them in place instead of shifting
- * the screen on arrival.
- */
 @Composable
 internal fun DataUsageShimmer(modifier: Modifier = Modifier) {
     val shimmer = rememberShimmer(shimmerBounds = ShimmerBounds.View)
@@ -53,7 +46,6 @@ internal fun DataUsageShimmer(modifier: Modifier = Modifier) {
             ) {
                 Spacer(Modifier.height(12.dp))
 
-                // The period total and the line of insight under it.
                 PlaceholderBlock(width = 130.dp, height = 26.dp)
                 Spacer(Modifier.height(8.dp))
                 PlaceholderBlock(width = 180.dp, height = 12.dp)
@@ -68,8 +60,6 @@ internal fun DataUsageShimmer(modifier: Modifier = Modifier) {
 
         item {
             Spacer(Modifier.height(14.dp))
-            // The collapsed "Daily breakdown" header, which is all the real screen shows
-            // until the reader opens it.
             PlaceholderBlock(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 width = 120.dp,
@@ -79,7 +69,6 @@ internal fun DataUsageShimmer(modifier: Modifier = Modifier) {
     }
 }
 
-/** Icon, name, share line and the Limit action at the offsets [DataUsageAppRow] uses. */
 @Composable
 private fun AppRowPlaceholder(modifier: Modifier = Modifier) {
     Row(

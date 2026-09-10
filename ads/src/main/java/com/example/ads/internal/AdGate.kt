@@ -7,11 +7,6 @@ import com.example.ads.AdsConfig
 import com.example.ads.ProStatus
 import com.example.ads.ProStatusProvider
 
-/**
- * One policy check for the whole module. The old code repeated
- * `isNetworkAvailable() && !isProVersion() && appIsForeground && !OTHER_AD_ON_DISPLAY`
- * in fourteen places; every ad request now goes through here instead.
- */
 internal class AdGate(
     private val config: AdsConfig,
     private val state: AdsRuntimeState,
@@ -23,10 +18,6 @@ internal class AdGate(
 
     fun isPro(): Boolean = proStatus.proStatus().value == ProStatus.PRO
 
-    /**
-     * May we request (load) an ad of this format at all? Also resolves the ad unit id, since a
-     * missing unit is itself a reason not to request.
-     */
     fun resolveRequestableUnit(format: AdFormat, placement: AdPlacement): String? {
         if (isPro()) {
             log.d("$format blocked: pro user")
@@ -48,20 +39,6 @@ internal class AdGate(
         return unitId
     }
 
-    /**
-     * Extra conditions that only apply to full-screen formats: pro status must be *known*, the app
-     * must be foregrounded, no other full-screen ad may be on screen, and the minimum interval must
-     * have elapsed.
-     *
-     * The pro check is stricter here than in [resolveRequestableUnit] on purpose. Preparing an ad
-     * while billing is still connecting costs nothing and is thrown away if the user turns out to
-     * be pro; *showing* one is irreversible, so presentation waits for a real answer. It never waits
-     * long - the app-side provider resolves [ProStatus.UNKNOWN] on every billing outcome, failures
-     * included - and nothing blocks on it: an unresolved status just means this presentation is
-     * skipped and the caller continues.
-     *
-     * The caller owns the full-screen lock on success and must call [AdsRuntimeState.releaseFullScreen].
-     */
     fun tryAcquireFullScreen(format: AdFormat): Boolean {
         val status = proStatus.proStatus().value
         if (!status.isEligibleForAds) {

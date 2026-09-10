@@ -5,13 +5,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneDiag
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneMetric
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneProblem
 
-/**
- * One metric read before a fix and again after coming back from it.
- *
- * Both figures are real readings of the same measurement. There is no entry here for anything
- * the device could not be asked twice, which is what keeps the verify section from ever
- * claiming an improvement it did not see.
- */
 @Keep
 data class FixMyPhoneVerification(
     val metric: FixMyPhoneMetric,
@@ -20,7 +13,6 @@ data class FixMyPhoneVerification(
 ) {
     val changed: Boolean get() = before != after
 
-    /** Positive when the reading moved the way the fix intended. */
     val improved: Boolean
         get() = when (metric) {
             FixMyPhoneMetric.FREE_STORAGE -> after > before
@@ -39,11 +31,6 @@ sealed interface FixMyPhoneUiState {
     @Keep
     data class Diagnosing(val problem: FixMyPhoneProblem) : FixMyPhoneUiState
 
-    /**
-     * [verifications] stays empty until the user has actually come back from a step, and
-     * [checkedAfterFix] is what separates "nothing to report yet" from "we looked and the
-     * numbers did not move" — the second is worth saying, the first is not.
-     */
     @Keep
     data class Ready(
         val diagnosis: FixMyPhoneDiagnosis,

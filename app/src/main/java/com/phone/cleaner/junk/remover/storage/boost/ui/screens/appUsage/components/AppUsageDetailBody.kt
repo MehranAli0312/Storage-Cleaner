@@ -38,19 +38,10 @@ import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageWeekFactory
 
 private const val ICON_BITMAP_SIZE = 128
 
-/** Hours the design puts a label under; the rest of the day is left unlabelled. */
 private const val HOUR_LABEL_STEP = 4
 
 private const val HOURS_PER_HALF_DAY = 12
 
-/**
- * One app's figure for the selected day, and the shape of it across the week or across
- * the hours of that day.
- *
- * On the daily breakdown the chart doubles as the day picker and the stepper moves a week,
- * so neither control changes what the other already shows. The hourly breakdown needs no
- * picker — its slots are hours of the day the stepper is moving.
- */
 @Composable
 internal fun AppUsageDetailBody(
     series: AppUsageSeries,
@@ -107,7 +98,6 @@ internal fun AppUsageDetailBody(
             modifier = Modifier.padding(horizontal = 16.dp),
             selectedIndex = selectedIndex,
             onSlotSelected = if (isDaily) onDaySelected else null,
-            // A day that has not happened holds nothing, so it is not a day to land on.
             isSlotSelectable = { index ->
                 week?.days?.getOrNull(index)?.let { it.startMs <= now } == true
             },
@@ -116,8 +106,6 @@ internal fun AppUsageDetailBody(
         Spacer(Modifier.height(30.dp))
 
         UsageDateSelector(
-            // The label names the span the arrows move, which is the week on the daily
-            // breakdown and the day itself on the hourly one.
             label = if (week != null) weekRangeText(week) else usageDayText(day),
             canMoveForward = canMoveForward,
             onPrevious = onPreviousSpan,
@@ -126,12 +114,6 @@ internal fun AppUsageDetailBody(
     }
 }
 
-/**
- * "Sun" … "Sat" for a week, or a clock hour every four hours for a day.
- *
- * A label under all twenty-four hours would be unreadable at this width, so only every
- * fourth slot is named and the rest are left blank.
- */
 @Composable
 private fun slotLabels(
     day: UsageDay,

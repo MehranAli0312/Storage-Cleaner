@@ -47,13 +47,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.BatteryUsa
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryUsageViewModel
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * Battery Drain: which apps drained the day, banded by how hard, with the live battery strip
- * and the day picker above them and the day's ribbon and battery habits below.
- *
- * Everything below the app bar shares one scroll, and the strip and the picker are the first
- * two rows of it, so they stay put while a day reloads underneath.
- */
 @Composable
 fun BatteryUsageScreen(
     navController: NavHostController,
@@ -67,7 +60,6 @@ fun BatteryUsageScreen(
     val content = state.content
     val usage = state.usage
 
-    // Usage Access is granted outside the app, so the day is reloaded on every return.
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
@@ -81,8 +73,6 @@ fun BatteryUsageScreen(
 
     val drainGroups = remember(usage) { usage?.apps.orEmpty().groupedByDrain() }
 
-    // Heavy drainers are the only ones worth stopping, so they lead into Hibernate Apps with
-    // the app pre-selected; the rest keep the plain hand-off to their own settings page.
     fun openAppAction(packageName: String, severity: BatteryDrainSeverity) {
         if (severity == BatteryDrainSeverity.Heavy) {
             navController.navigate(NavRoute.ProcessManagerScreenRoute.createRoute(packageName))
@@ -121,9 +111,6 @@ fun BatteryUsageScreen(
                 .weight(1f),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
         ) {
-            // The ribbon belongs to states that have a day to describe, plus the load that
-            // is about to have one: its placeholder holds the space so the day picker below
-            // does not jump down the moment the read finishes.
             val showsRibbon = content is BatteryUsageContent.Ready ||
                 content is BatteryUsageContent.Empty ||
                 content is BatteryUsageContent.Loading

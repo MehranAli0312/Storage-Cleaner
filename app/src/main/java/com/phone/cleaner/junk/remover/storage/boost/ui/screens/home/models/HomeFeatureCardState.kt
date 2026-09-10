@@ -19,13 +19,6 @@ sealed interface HomeFeatureCardState {
     ) : HomeFeatureCardState
 }
 
-/**
- * The media kind a feature card represents. Each kind carries its own art so callers never have to
- * pass icons by hand:
- *  - [placeholderRes] is shown while scanning and when the section turns out to be empty.
- *  - [readyIconRes] is shown once data exists but the kind has no meaningful thumbnail
- *    (audio and files); photo and video use the first real file's thumbnail instead.
- */
 enum class HomeFeatureEmptyType(
     @param:DrawableRes val placeholderRes: Int,
     @param:DrawableRes val readyIconRes: Int? = null,
@@ -36,6 +29,5 @@ enum class HomeFeatureEmptyType(
     File(placeholderRes = R.drawable.place_file, readyIconRes = R.drawable.ic_files_sample),
     ;
 
-    /** Photo and video show the actual file; the other kinds show [readyIconRes]. */
     val usesThumbnail: Boolean get() = readyIconRes == null
 }

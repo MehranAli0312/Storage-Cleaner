@@ -5,15 +5,6 @@ import com.google.firebase.Firebase
 import com.google.firebase.analytics.analytics
 import java.util.concurrent.TimeUnit
 
-/**
- * The seven events this system is measured on.
- *
- * The ones that matter are not the flattering ones. A notification that goes out is easy to
- * count; what has to be answerable in production is why the ones that did not go out did
- * not, and whether a tap led to anything. `days_since_install` rides along on every shown
- * event so a candidate's effect can be read against how long the user has had the app,
- * rather than as one undifferentiated rate.
- */
 object NotificationAnalytics {
 
     private const val EVENT_SCHEDULED = "notif_scheduled"
@@ -55,11 +46,6 @@ object NotificationAnalytics {
         log(EVENT_DISMISSED) { putString(PARAM_CANDIDATE, candidateId) }
     }
 
-    /**
-     * Nothing crossed a threshold — reported apart from the fatigue rules because it means
-     * something different. Suppression is the system choosing to stay quiet about a real
-     * problem; a skip means there was no problem to report.
-     */
     fun skipped() {
         log(EVENT_SKIPPED) { putString(PARAM_REASON, SuppressionReason.NO_SIGNAL.value) }
     }
@@ -68,12 +54,6 @@ object NotificationAnalytics {
         log(EVENT_SUPPRESSED) { putString(PARAM_REASON, reason.value) }
     }
 
-    /**
-     * A clean that finished within a day of a tap.
-     *
-     * This is the only event that says the notification was worth sending, which is why it
-     * is attributed to the candidate rather than logged as a bare clean.
-     */
     fun ledToClean(candidateId: String, freedBytes: Long) {
         log(EVENT_LED_TO_CLEAN) {
             putString(PARAM_CANDIDATE, candidateId)
@@ -81,13 +61,8 @@ object NotificationAnalytics {
         }
     }
 
-    /** How long after a tap a clean still counts as having come from the notification. */
     val ATTRIBUTION_WINDOW_MS: Long = TimeUnit.DAYS.toMillis(1)
 
-    /**
-     * Analytics must never be the thing that fails a run. A device without Play Services,
-     * or one where Firebase never initialised, logs nothing and continues.
-     */
     private inline fun log(event: String, params: Bundle.() -> Unit) {
         runCatching { Firebase.analytics.logEvent(event, Bundle().apply(params)) }
     }

@@ -72,7 +72,6 @@ internal fun SettingItem(
                 modifier = Modifier.size(24.dp),
             )
         } else {
-            // Keeps the text column aligned with the rows that do show a chevron.
             Spacer(Modifier.size(24.dp))
         }
     }

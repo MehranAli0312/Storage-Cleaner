@@ -28,25 +28,12 @@ internal fun AppUsageMetric.labelRes(): Int = when (this) {
     AppUsageMetric.TIMES_OPENED -> R.string.app_usage_metric_times_opened
 }
 
-/**
- * The name of the tool this metric is the whole point of — the app bar title on the list.
- *
- * Times opened has no tool of its own: it is secondary text on a Screen time row, so it
- * falls back to the Screen time title rather than naming a screen that does not exist.
- */
 @StringRes
 internal fun AppUsageMetric.toolTitleRes(): Int = when (this) {
     AppUsageMetric.NOTIFICATIONS -> R.string.tool_notification_stats
     AppUsageMetric.SCREEN_TIME, AppUsageMetric.TIMES_OPENED -> R.string.screen_time
 }
 
-/**
- * How one slot of [UsageTrendChart] is written down: "2h" / "45m" for a duration, the plain
- * figure for a count.
- *
- * Not a composable, because the chart takes a plain lambda — it draws whatever it is handed
- * and leaves the wording to whoever measured it.
- */
 internal fun AppUsageMetric.chartAxisFormatter(context: Context): (Long) -> String = when (this) {
     AppUsageMetric.SCREEN_TIME -> { value ->
         if (value >= HOUR_MS) {
@@ -67,7 +54,6 @@ internal fun AppUsageBreakdown.labelRes(): Int = when (this) {
     AppUsageBreakdown.HOURLY -> R.string.app_usage_breakdown_hourly
 }
 
-/** "3 hrs, 10 mins" / "18 mins" / "Less than 1 min" / "—". */
 @Composable
 internal fun usageDurationText(durationMs: Long): String =
     when (val label = durationMs.toUsageDurationLabel()) {
@@ -83,12 +69,6 @@ internal fun usageDurationText(durationMs: Long): String =
             stringResource(R.string.app_usage_duration_hours, label.hours, label.minutes)
     }
 
-/**
- * The big number above the chart: "3 hrs, 10 mins" / "75 Notifications" / "4 Unlocks".
- *
- * [value] is whatever [com.phone.cleaner.junk.remover.storage.boost.domain.models.DayUsageTotals.headlineValue]
- * returned for the metric, so times opened arrives here as the device unlock count.
- */
 @Composable
 internal fun metricHeadlineText(metric: AppUsageMetric, value: Long): String = when (metric) {
     AppUsageMetric.SCREEN_TIME -> usageDurationText(value)
@@ -99,13 +79,6 @@ internal fun metricHeadlineText(metric: AppUsageMetric, value: Long): String = w
         stringResource(R.string.app_usage_unlocks_total, value.toInt())
 }
 
-/**
- * One app's line under its name: "1 hrs, 27 mins · Opened 8 times" / "14 notifications".
- *
- * Times opened rides along on the Screen time row because it is the number that explains
- * the duration — an hour across forty pick-ups is a different habit from an hour in one
- * sitting. It is never ranked on, so it never gets a line of its own.
- */
 @Composable
 internal fun metricRowText(metric: AppUsageMetric, measure: UsageMeasure): String = when (metric) {
     AppUsageMetric.SCREEN_TIME -> {
@@ -128,17 +101,10 @@ internal fun metricRowText(metric: AppUsageMetric, measure: UsageMeasure): Strin
         stringResource(R.string.app_usage_opened_count, measure.timesOpened)
 }
 
-/** "Wed, 29 Jul". */
 @Composable
 internal fun usageDayText(day: UsageDay): String =
     formatDay(day.startMs, stringResource(R.string.app_usage_date_format))
 
-/**
- * "Today" / "Yesterday" / "Wed, 29 Jul".
- *
- * The two most recent days get their everyday names because that is how the design labels
- * the figure the user is most likely to be looking at.
- */
 @Composable
 internal fun relativeDayText(day: UsageDay): String {
     val today = UsageDayFactory.dayContaining(System.currentTimeMillis())
@@ -151,18 +117,10 @@ internal fun relativeDayText(day: UsageDay): String {
     }
 }
 
-/** "Sun" … "Sat", for the labels under a weekly chart. */
 @Composable
 internal fun weekdayText(dayStartMs: Long): String =
     formatDay(dayStartMs, stringResource(R.string.app_usage_weekday_format))
 
-/**
- * "This week", or "12 May – 18 May" for any earlier one.
- *
- * The week the user is in gets its everyday name for the same reason a day does: it is the
- * one they are most likely to be looking at, and naming it saves them reading two dates to
- * work out that it is simply now.
- */
 @Composable
 internal fun weekRangeText(week: UsageWeek): String {
     val today = UsageDayFactory.dayContaining(System.currentTimeMillis())
@@ -184,24 +142,12 @@ private fun formatDay(timeMs: Long, pattern: String): String {
     return SimpleDateFormat(pattern, locale).format(Date(timeMs))
 }
 
-/**
- * Width the metric chip needs for its own label.
- *
- * The three labels differ enough in length that one width would either clip "Notification
- * received" or leave "Screen time" swimming in empty chip.
- */
 internal fun AppUsageMetric.chipWidth(): Dp = when (this) {
     AppUsageMetric.SCREEN_TIME -> 118.dp
     AppUsageMetric.NOTIFICATIONS -> 168.dp
     AppUsageMetric.TIMES_OPENED -> 132.dp
 }
 
-/**
- * The headline on a single app's screen.
- *
- * It reads the app's own figure rather than the device's, so times opened says how often
- * this app was opened instead of how often the phone was unlocked.
- */
 @Composable
 internal fun appHeadlineText(metric: AppUsageMetric, measure: UsageMeasure): String =
     when (metric) {

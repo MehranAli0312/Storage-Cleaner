@@ -37,13 +37,11 @@
     <string name="audio">Audios</string>
     <string name="video">Vídeos</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">Archivos APK</string>
     <string name="large_files">Archivos grandes</string>
     <string name="memory_used">Memoria usada</string>
     <string name="no_media_found">No se encontraron %1$s</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Atrás</string>
     <string name="images">Imágenes</string>
     <string name="files">Archivos</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Eliminar (%1$d s)</string>
     <string name="deletion_success_freed">Liberado</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Limpiador de teléfono</string>
     <string name="widget_phone_cleaner_desc">Widget potente para liberar espacio rápidamente</string>
     <string name="widget_clean_size">Limpiar %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Salir</string>
     <string name="settings_exit_desc">Toca para salir</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Fotos duplicadas</string>
     <string name="similar_photos">Fotos similares</string>
     <string name="image_categories">Categorías inteligentes</string>
@@ -152,7 +148,6 @@
     <string name="go">Ir</string>
     <string name="allow">Permitir</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Eliminar duplicados</string>
     <string name="tool_remove_duplicate_desc">Encuentra fotos, vídeos y archivos duplicados</string>
     <string name="tool_battery_manager">Gestor de batería</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Vibración</string>
     <string name="vibration_desc">Desactiva la vibración para alargar la batería</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Optimización completada</string>
     <string name="battery_successful_desc">Se han aplicado los ajustes de batería seleccionados</string>
     <string name="battery_information">Información de la batería</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Si te gusta usar nuestra app,\nvalóranos por favor "</string>
     <string name="done">Listo</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Sin conexión de red</string>
     <string name="no_network_connection_subtitle">Activa el Wi-Fi o los datos móviles para medir tu velocidad de descarga y subida.</string>
     <string name="later">Más tarde</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">No se pudo guardar el vídeo comprimido</string>
     <string name="home_junk_scanning_hint">Comprobando caché, archivos temporales y residuos…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Limpia tu almacenamiento</string>
     <string name="upgrade_subtitle">Deshazte de lo que no necesitas</string>
     <string name="upgrade_photos">Fotos</string>
@@ -354,15 +346,12 @@
     <string name="phone">Teléfono</string>
     <string name="no_data">Sin datos</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Problema con el pago. Inténtalo de nuevo.</string>
     <string name="error_sku_not_valid">Este producto no está disponible.</string>
     <string name="error_already_purchased">¡Ya lo has comprado!</string>
     <string name="error_billing_launch_failed">No se pudo abrir la pantalla de compra.</string>
     <string name="error_not_found">No encontrado</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Hibernar apps</string>
     <string name="tool_process_manager">Hibernar apps</string>
     <string name="tool_process_manager_desc">Detén las apps en ejecución para liberar memoria y ganar velocidad</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">%1$d aplicaciones detenidas</string>
     <string name="force_stop_accessibility_description">Permite que Hibernar apps pulse Forzar detención en los ajustes de las apps durante el modo automático.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Propiedades</string>
     <string name="property_type">Tipo</string>
     <string name="property_version">Versión</string>

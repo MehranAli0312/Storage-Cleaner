@@ -36,10 +36,6 @@ fun Long.toReadableSize(): String {
     )
 }
 
-/**
- * Full-content MD5 hash of the file, used to confirm two same-size files are truly identical.
- * Returns null if the file can't be read.
- */
 fun File.contentHash(bufferSize: Int = 8 * 1024): String? {
     if (!isFile || !exists()) return null
     return try {
@@ -222,7 +218,7 @@ fun String.mimeTypeToDocumentType(): DocumentType? = when {
     contains("ms-excel") || contains("spreadsheetml") -> DocumentType.EXCEL
     contains("ms-powerpoint") || contains("presentationml") -> DocumentType.POWERPOINT
     contains("text/plain") || contains("text/xml") || contains("application/xml") -> DocumentType.TEXT
-    contains("html") || contains("xhtml") /*|| contains("multipart/x-mixed-replace")*/ -> DocumentType.HTML
+    contains("html") || contains("xhtml") -> DocumentType.HTML
     else -> null
 }
 fun String.extensionToDocumentType(): DocumentType? {
@@ -240,31 +236,22 @@ fun String.extensionToDocumentType(): DocumentType? {
 }
 
 fun getDocumentMimeTypes() = arrayOf(
-    // PDF
     "application/pdf",
 
-    // Word
     "application/msword",
     "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 
-    // Excel
     "application/vnd.ms-excel",
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 
-    // PowerPoint
     "application/vnd.ms-powerpoint",
     "application/vnd.openxmlformats-officedocument.presentationml.presentation",
 
-    // Text & XML
     "text/plain",
     "text/xml",
     "application/xml",
 
-    // HTML
     "text/html",
     "application/xhtml+xml",
     "application/html",
-//    "multipart/x-mixed-replace"
 )
-
-

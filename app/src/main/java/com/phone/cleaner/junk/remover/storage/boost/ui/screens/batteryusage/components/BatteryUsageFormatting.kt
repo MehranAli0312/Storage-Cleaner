@@ -10,7 +10,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.usage.toUsageDurationLa
 import java.text.SimpleDateFormat
 import java.util.Date
 
-/** "1 h 22 min" / "18 min" / "Less than 1 min" / "—". */
 @Composable
 internal fun usageDurationText(durationMs: Long): String =
     when (val label = durationMs.toUsageDurationLabel()) {
@@ -26,13 +25,6 @@ internal fun usageDurationText(durationMs: Long): String =
             stringResource(R.string.battery_usage_duration_hours, label.hours, label.minutes)
     }
 
-/**
- * "1 h 22 min" / "18 min" / "Less than 1 min".
- *
- * Unlike [usageDurationText] there is no unavailable case: the platform only hands out an
- * estimate it can actually measure, so a zero-length one means the remaining time is under
- * the reporting granularity.
- */
 @Composable
 internal fun estimateDurationText(remainingMs: Long): String =
     when (val label = remainingMs.toUsageDurationLabel()) {
@@ -46,7 +38,6 @@ internal fun estimateDurationText(remainingMs: Long): String =
             stringResource(R.string.battery_usage_duration_hours, label.hours, label.minutes)
     }
 
-/** "2 h 55 min on screen" / "18 min on screen" / "Less than 1 min on screen". */
 @Composable
 internal fun appScreenTimeText(foregroundTimeMs: Long): String =
     when (val label = foregroundTimeMs.toUsageDurationLabel()) {

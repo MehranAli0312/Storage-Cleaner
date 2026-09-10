@@ -13,13 +13,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.valentinilk.shimmer.shimmer
 
-/**
- * Loading placeholder for an ad slot.
- *
- * Replaces the hand-rolled `ShimmerFrameLayout` plus `Handler.postDelayed(1000)` the old module
- * used: the placeholder is simply what the slot composes while its ad state is null, so there is no
- * timer to race with.
- */
 @Composable
 internal fun AdSlotPlaceholder(height: Dp, modifier: Modifier = Modifier) {
     Box(
@@ -31,4 +24,3 @@ internal fun AdSlotPlaceholder(height: Dp, modifier: Modifier = Modifier) {
             .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)),
     )
 }
-

@@ -24,7 +24,6 @@ class DataUsageViewModel(
     private val _uiState = MutableStateFlow(DataUsageUiState())
     val uiState = _uiState.asStateFlow()
 
-    /** Only the filter combination currently being loaded may publish a result. */
     private var loadJob: Job? = null
 
     init {
@@ -41,14 +40,11 @@ class DataUsageViewModel(
         load(_uiState.value.networkType, period)
     }
 
-    /** Re-reads after the user has returned from granting Usage Access. */
     fun refresh() {
         load(_uiState.value.networkType, _uiState.value.period)
     }
 
     private fun load(networkType: NetworkType, period: UsagePeriod) {
-        // A filter change abandons the read in flight: a month's worth of per-day queries
-        // is slow enough that a stale one could otherwise land after the new selection.
         loadJob?.cancel()
 
         loadJob = viewModelScope.launch {
@@ -71,7 +67,6 @@ class DataUsageViewModel(
                     },
                     onFailure = { throwable ->
                         if (throwable is CancellationException) throw throwable
-                        // Access can be revoked between the check above and the query.
                         if (throwable is SecurityException) DataUsageContent.PermissionRequired
                         else DataUsageContent.Error(R.string.data_usage_error)
                     },

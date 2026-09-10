@@ -9,7 +9,6 @@ interface BatteryUsageRepository {
 
     fun isUsageAccessGranted(): Boolean
 
-    /** Throws when the platform does not expose usage statistics on this device. */
     suspend fun getDailyUsage(day: UsageDay): DailyUsage
 
     fun observeBatteryStatus(): Flow<BatteryUsageStatus>

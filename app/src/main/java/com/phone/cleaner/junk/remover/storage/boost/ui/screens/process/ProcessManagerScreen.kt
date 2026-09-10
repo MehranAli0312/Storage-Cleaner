@@ -50,11 +50,6 @@ import com.example.common.showToast
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 
-/**
- * [preselectPackage] is the app Battery Drain sent the user here to deal with. It is ticked
- * once, after the running list lands, and only if it is actually running: an app the system
- * is not running has nothing to stop, and inventing a row for it would say otherwise.
- */
 @Composable
 fun ProcessManagerScreen(
     navController: NavHostController,
@@ -76,7 +71,6 @@ fun ProcessManagerScreen(
 
     val runningApps = uiState.apps
 
-    // Toast text is resolved here so the callback below stays outside the composition.
     val selectAppsToast = stringResource(R.string.select_apps_to_stop)
 
     LaunchedEffect(Unit) { permissionManager.refresh() }
@@ -94,8 +88,6 @@ fun ProcessManagerScreen(
         selectedPackages.retainAll(valid)
     }
 
-    // Applied once so the tick survives the user clearing it, and skipped silently when the
-    // app is not in the running list — the screen still opens, just with nothing selected.
     var preselectApplied by remember(preselectPackage) { mutableStateOf(preselectPackage == null) }
     LaunchedEffect(runningApps, uiState.isLoading, preselectApplied) {
         val target = preselectPackage
@@ -110,8 +102,6 @@ fun ProcessManagerScreen(
     val selectedCount = selectedPackages.size
     val allSelected = runningApps.isNotEmpty() && selectedCount == runningApps.size
 
-    // The run itself lives in the session, so this screen owns the hand-off to the result screen
-    // no matter whether the intro was shown or skipped.
     val stopState by ProcessManagerSession.state.collectAsStateWithLifecycle()
     LaunchedEffect(stopState.isFinished) {
         if (stopState.isFinished) {
@@ -124,7 +114,6 @@ fun ProcessManagerScreen(
         if (selectedApps.isEmpty()) return
         ProcessManagerSession.prepare(selectedApps)
         if (skipStartIntro) {
-            // The user asked not to see the intro again: go straight into App Info.
             ProcessManagerAppActions.startForceStopRun(context)
         } else {
             navController.navigate(NavRoute.ProcessManagerStartScreenRoute.route)
@@ -135,9 +124,7 @@ fun ProcessManagerScreen(
         val observer = LifecycleEventObserver { _, event ->
             if (event != Lifecycle.Event.ON_RESUME) return@LifecycleEventObserver
             permissionManager.refresh()
-            // Apps the stop run already handled are dropped without rescanning packages.
             vm.removeStoppedApps(ProcessManagerSession.consumeStoppedPackages())
-            // The user was sent to accessibility settings from Stop; pick that flow back up.
             if (pendingStopRequest &&
                 ProcessManagerAccessibility.isForceStopServiceEnabled(context)
             ) {
@@ -218,7 +205,6 @@ fun ProcessManagerScreen(
                         context.showToast(selectAppsToast)
                         return@AppButton
                     }
-                    // Stopping always runs automatically, so accessibility is required upfront.
                     if (!ProcessManagerAccessibility.isForceStopServiceEnabled(context)) {
                         showAccessibilitySheet = true
                         return@AppButton
@@ -236,7 +222,6 @@ fun ProcessManagerScreen(
         visible = showAccessibilitySheet,
         onDismiss = { showAccessibilitySheet = false },
         onOpenSettings = {
-            // Kept open behind Settings so a denied permission still explains itself on return.
             pendingStopRequest = true
             ProcessManagerAccessibility.openAccessibilitySettings(context)
         },

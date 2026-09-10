@@ -37,13 +37,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.data.titleTex
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.data.whyText
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Red
 
-/**
- * What was found, and how far that goes.
- *
- * The confidence chip is the first thing on the card because it changes how everything under
- * it should be read, and the explanation behind "why am I seeing this?" is one tap away rather
- * than buried — a claim about someone's phone should always be able to show its working.
- */
 @Composable
 fun FixMyPhoneFindingCard(
     finding: FixMyPhoneFinding,
@@ -115,12 +108,6 @@ fun FixMyPhoneFindingCard(
     }
 }
 
-/**
- * The confidence, colour-coded.
- *
- * Only a measured cause gets the alarming colour; a proxy is tinted with the brand accent and
- * an explanation stays neutral, so the palette itself never overstates the finding.
- */
 @Composable
 private fun ConfidenceChip(confidence: FixMyPhoneConfidence) {
     val tint: Color = when (confidence) {

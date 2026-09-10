@@ -42,7 +42,6 @@ import java.io.File
 private val ThumbShape = RoundedCornerShape(12.dp)
 private val ThumbSize = 96.dp
 
-/** Same placeholder art the home screen uses for each media kind. */
 internal fun placeholderResFor(mediaType: WhatsAppMediaType): Int = when (mediaType) {
     WhatsAppMediaType.IMAGE -> R.drawable.place_image
     WhatsAppMediaType.VIDEO -> R.drawable.place_video
@@ -138,7 +137,6 @@ internal fun MediaThumbnail(
         }
 
         WhatsAppMediaType.DOCUMENT -> {
-            // Files are shown as a plain white card around the file-type icon, not a thumbnail.
             Box(
                 modifier = Modifier
                     .clip(ThumbShape)
@@ -156,10 +154,6 @@ internal fun MediaThumbnail(
     }
 }
 
-/**
- * Loading row. Mirrors the home screen media tiles: the placeholder art for that media kind on a
- * card, with a small progress ring in the corner.
- */
 @Composable
 internal fun ShimmerThumbnailRow(mediaType: WhatsAppMediaType) {
     val placeholderRes = placeholderResFor(mediaType)
@@ -176,7 +170,6 @@ internal fun ShimmerThumbnailRow(mediaType: WhatsAppMediaType) {
     }
 }
 
-/** "No Data" card shown when a section has nothing, per media kind. */
 @Composable
 internal fun EmptyMediaHint(type: String) {
     Row(

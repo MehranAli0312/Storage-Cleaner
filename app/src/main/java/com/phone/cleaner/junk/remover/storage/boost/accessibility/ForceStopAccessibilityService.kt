@@ -13,16 +13,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.Proc
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerAppActions
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerSession
 
-/**
- * Drives the App Info screen for Process Manager: taps Force stop, confirms the system dialog and
- * then opens App Info for the next app of the run without leaving Settings. Our app is only brought
- * back to the front once the whole selection is done.
- *
- * The work runs on a poll rather than purely on accessibility events: some skins (Samsung's among
- * them) settle App Info without emitting another event, so a listener that only reacts to events
- * can sit on a ready page and never press anything. Each tick re-reads the current windows, and the
- * package's own stopped flag — not the click — is what decides whether an app counts as stopped.
- */
 class ForceStopAccessibilityService : AccessibilityService() {
 
     private val handler = Handler(Looper.getMainLooper())
@@ -48,7 +38,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
         if (targetPackage != activePackage) {
             beginTarget(targetPackage)
         } else if (!finishing) {
-            // A fresh event means the page moved on; look at it right away.
             scheduleTick(TICK_INTERVAL_MS)
         }
     }
@@ -88,7 +77,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
         }
         if (finishing || !ProcessManagerAccessibility.isAutomaticClickAllowed()) return
 
-        // The package's own flag is the only reliable proof, on any skin.
         if (ProcessManagerAppActions.isForceStopped(this, activePackage)) {
             finishCurrent(stopped = true)
             return
@@ -100,8 +88,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
         }
 
         val roots = readableRoots()
-        // The confirmation only matters once we asked for it; before that the same labels on the
-        // page itself would be clicked as if they were a dialog.
         if (forceStopClicks > 0 && now - lastClickAtMs >= CONFIRM_GAP_MS) {
             val confirm = roots.firstNotNullOfOrNull { findConfirmButton(it) }
             if (confirm != null && performClick(confirm)) {
@@ -125,7 +111,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
                     return
                 }
             } else if (sawEnabledForceStop || forceStopClicks > 0) {
-                // A greyed-out Force stop button means the app is already stopped.
                 finishCurrent(stopped = true)
                 return
             }
@@ -134,7 +119,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
         scheduleTick(TICK_INTERVAL_MS)
     }
 
-    /** Books the current app as handled and hands Settings straight over to the next one. */
     private fun finishCurrent(stopped: Boolean) {
         if (finishing) return
         finishing = true
@@ -156,7 +140,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
         }, STEP_DELAY_MS)
     }
 
-    /** Replaces the App Info page we are done with, so Settings never stacks up behind us. */
     private fun openAppInfo(packageName: String) {
         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
             data = Uri.fromParts("package", packageName, null)
@@ -191,11 +174,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
         finishing = false
     }
 
-    /**
-     * The focused window first: a confirmation dialog is its own window, and reading the page
-     * behind it would tap a Force stop button the dialog is already asking about. Other windows
-     * are only consulted when nothing is focused.
-     */
     private fun readableRoots(): List<AccessibilityNodeInfo> {
         val active = rootInActiveWindow
         if (active != null && active.packageName != packageName) return listOf(active)
@@ -211,7 +189,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
             val match = root.findAccessibilityNodeInfosByViewId(viewId).orEmpty().firstOrNull()
             if (match != null) return match
         }
-        // Prefer a real button: the same label also shows up as a dialog title on some skins.
         val matches = FORCE_STOP_TEXTS.flatMap { text ->
             root.findAccessibilityNodeInfosByText(text).orEmpty()
         }
@@ -233,7 +210,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
         return node.className?.contains("Button", ignoreCase = true) == true
     }
 
-    /** Enabled somewhere along the chain that would actually receive the tap. */
     private fun isUsable(node: AccessibilityNodeInfo): Boolean {
         if (!node.isEnabled) return false
         var current: AccessibilityNodeInfo? = node
@@ -244,7 +220,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
         return false
     }
 
-    /** The label itself is rarely clickable; walk up until a clickable ancestor is found. */
     private fun performClick(node: AccessibilityNodeInfo?): Boolean {
         var current = node
         while (current != null) {
@@ -274,8 +249,6 @@ class ForceStopAccessibilityService : AccessibilityService() {
             "com.samsung.android.settings:id/force_stop_button",
         )
 
-        // findAccessibilityNodeInfosByText matches case-insensitively, so one spelling is enough
-        // per wording; the variants cover skins that word the action differently.
         val FORCE_STOP_TEXTS = listOf(
             "Force stop",
             "Force close",

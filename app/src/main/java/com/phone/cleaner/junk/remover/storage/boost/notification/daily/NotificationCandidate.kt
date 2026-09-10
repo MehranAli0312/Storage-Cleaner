@@ -4,23 +4,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.config.FeatureFlags
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 
-/**
- * Which side of the threshold counts as worth saying something about.
- *
- * Most signals are problems that grow — junk, duplicates, WhatsApp media — and cross their
- * threshold from below. Free storage is the opposite: it is a problem as it *falls*, so its
- * score has to rise as the reading drops.
- */
 enum class ThresholdDirection { ABOVE, BELOW }
 
-/**
- * One thing the app might say tonight, and the measurement that earns it the right to.
- *
- * Every candidate names the screen it opens, because a notification that lands on the
- * dashboard makes the user do the finding again; and every candidate is scored from a real
- * reading, because a message without a device-specific number is the kind of noise this app
- * exists to remove.
- */
 enum class NotificationCandidate(
     val id: String,
     val signal: SignalType,
@@ -71,10 +56,6 @@ enum class NotificationCandidate(
         route = NavRoute.AppCleanerScreenRoute.route,
     ),
 
-    /**
-     * The one candidate that reports something the app already did rather than something
-     * left to do. It lands on the notification tally the App Usage feature already keeps.
-     */
     BLOCKED(
         id = "c_blocked",
         signal = SignalType.BLOCKED_NOTIFICATIONS_WEEK,
@@ -126,37 +107,22 @@ enum class NotificationCandidate(
 
 private const val BYTES_PER_MB = 1024.0 * 1024.0
 
-/** The App Usage list already ranked by notifications posted — no screen of its own. */
 private val ROUTE_NOTIFICATION_STATS: String
     get() = NavRoute.AppActivityDetailsScreenRoute.createRoute(AppUsageMetric.NOTIFICATIONS)
 
-/** Process Manager opens to everything running, with no app pre-selected. */
 private val ROUTE_PROCESS_MANAGER: String
     get() = NavRoute.ProcessManagerScreenRoute.createRoute()
 
-/**
- * Where a message lands when the screen it is really about is one the user cannot reach.
- *
- * AI Cleaner is finished and routed, but it is held back behind
- * [FeatureFlags.isAiCleanerEnabled] and the tools menu filters it out for that reason. A
- * notification navigates by route rather than through that menu, so the filter never sees
- * it — which would leave the one screen the user cannot find anywhere in the app as the
- * one a notification opens for them. These two make the same decision the menu already
- * makes, and hand the messages back to AI Cleaner on the day the flag flips.
- */
 internal val ROUTE_RECLAIM_SPACE: String
     get() = if (FeatureFlags.isAiCleanerEnabled) {
         NavRoute.AiCleanerScreenRoute.route
     } else {
-        // The fastest space back, and the card Home already leads with.
         NavRoute.JunkCleanerScreenRoute.route
     }
 
-/** Where a report on what was freed sends the user next. */
 internal val ROUTE_WHAT_IS_NEXT: String
     get() = if (FeatureFlags.isAiCleanerEnabled) {
         NavRoute.AiCleanerScreenRoute.route
     } else {
-        // The menu of everything still worth clearing, AI Cleaner already filtered out of it.
         NavRoute.ToolsScreenRoute.route
     }

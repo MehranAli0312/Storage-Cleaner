@@ -4,16 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
 
-/**
- * Pins the Remote Config number -> style contract.
- *
- * These integers are set in a Firebase console that this repository cannot see, so an accidental
- * renumbering here would not fail to compile - it would quietly serve the wrong ad format, or none
- * at all, on every device. That makes this the single most load-bearing test in the module.
- */
 class AdRemoteStylesTest {
-
-    // region slot scale (mixed banner/native placements: the screen `top` and `bottom` slots)
 
     @Test
     fun `slot scale maps every value the console can currently be set to`() {
@@ -26,10 +17,6 @@ class AdRemoteStylesTest {
         assertEquals(AdSlotStyle.Native(NativeAdDesign.LARGE), AdRemoteStyles.slot(6))
         assertEquals(AdSlotStyle.Banner(BannerStyle.INLINE), AdRemoteStyles.slot(7))
     }
-
-    // endregion
-
-    // region banner-only scale
 
     @Test
     fun `banner scale maps off and every banner style`() {
@@ -48,10 +35,6 @@ class AdRemoteStylesTest {
         }
     }
 
-    // endregion
-
-    // region native-only scale
-
     @Test
     fun `native scale maps off and every shipped design`() {
         assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.native(0))
@@ -67,10 +50,6 @@ class AdRemoteStylesTest {
             assert(style !is AdSlotStyle.Banner) { "native($id) resolved to $style" }
         }
     }
-
-    // endregion
-
-    // region full-screen scales
 
     @Test
     fun `fullscreen scale maps off, interstitial and app open`() {
@@ -117,10 +96,6 @@ class AdRemoteStylesTest {
         assert(FullscreenAdStyle.Interstitial.isVisible)
     }
 
-    // endregion
-
-    // region safe fallbacks
-
     @Test
     fun `an unrecognised value never shows an ad on any scale`() {
         val unknown = listOf(-1, 99, 1_000, Int.MIN_VALUE, Int.MAX_VALUE)
@@ -138,13 +113,9 @@ class AdRemoteStylesTest {
         }
     }
 
-    // endregion
-
-    // region resolution priority: explicit caller argument -> Remote Config -> hidden
-
     @Test
     fun `an explicit banner style overrides the configured one`() {
-        val configured = AdRemoteStyles.slot(1) // Banner(ADAPTIVE)
+        val configured = AdRemoteStyles.slot(1)
 
         assertEquals(
             BannerStyle.COLLAPSIBLE_BOTTOM,
@@ -159,7 +130,7 @@ class AdRemoteStylesTest {
 
     @Test
     fun `an explicit native design overrides the configured one`() {
-        val configured = AdRemoteStyles.native(1) // Native(SMALL)
+        val configured = AdRemoteStyles.native(1)
 
         assertEquals(NativeAdDesign.LARGE, configured.nativeDesignOr(NativeAdDesign.LARGE))
     }
@@ -186,5 +157,4 @@ class AdRemoteStylesTest {
             bannerPlacement.nativeDesignOr(null))
     }
 
-    // endregion
 }

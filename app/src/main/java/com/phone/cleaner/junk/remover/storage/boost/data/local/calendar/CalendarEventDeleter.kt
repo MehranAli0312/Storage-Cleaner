@@ -11,12 +11,6 @@ class CalendarEventDeleter(
     private val context: Context,
 ) {
 
-    /**
-     * Removes events from the device calendar by id. Deleting a repeating event removes the
-     * whole series, which is what the list row stands for.
-     *
-     * @return number of events the provider actually removed
-     */
     suspend fun deleteEvents(eventIds: List<Long>): Int = withContext(Dispatchers.IO) {
         if (eventIds.isEmpty()) return@withContext 0
 

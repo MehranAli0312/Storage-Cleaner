@@ -19,16 +19,6 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 
-/**
- * Reads the device through the platform, one data source per subject.
- *
- * Every read runs off the main thread: the CPU and display reads touch the file system, and
- * that does not belong on the frame loop.
- *
- * Battery is not read here at all — [BatteryReceiverManager] already owns the battery
- * broadcast for the Battery Manager feature, and this reuses it rather than registering a
- * second receiver for the same intent.
- */
 class DeviceInfoRepositoryImpl(
     private val processorDataSource: ProcessorDataSource,
     private val displaySpecsDataSource: DisplaySpecsDataSource,
@@ -37,8 +27,6 @@ class DeviceInfoRepositoryImpl(
 ) : DeviceInfoRepository {
 
     override fun observeProcessorLoad(): Flow<ProcessorLoad> = flow {
-        // A fresh subscription starts a fresh series, so utilization is never averaged
-        // across the gap since the last one.
         processorDataSource.resetLoadSampling()
 
         while (true) {
@@ -58,16 +46,6 @@ class DeviceInfoRepositoryImpl(
         networkSpecsDataSource.getNetworkSpecs()
     }
 
-    /**
-     * The data volume, straight from the filesystem.
-     *
-     * [Environment.getDataDirectory] is the partition that both app data and the emulated
-     * external storage sit on, so this is the number that moves when the cleaners delete
-     * something. Available blocks rather than free ones: the difference is the reserve the
-     * filesystem keeps for itself, which no app is allowed to use.
-     *
-     * A volume the platform will not describe reports zero rather than a guess.
-     */
     override suspend fun getStorageSpecs(): StorageSpecs = withContext(Dispatchers.IO) {
         runCatching {
             val stats = StatFs(Environment.getDataDirectory().path)
@@ -80,7 +58,6 @@ class DeviceInfoRepositoryImpl(
 
     private companion object {
 
-        /** One sample a second, which is the granularity utilization is derived over. */
         const val SAMPLE_INTERVAL_MS = 1_000L
     }
 }

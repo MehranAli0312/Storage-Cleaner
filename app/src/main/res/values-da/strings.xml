@@ -37,13 +37,11 @@
     <string name="audio">Lydfiler</string>
     <string name="video">Videoer</string>
 
-    <!-- Ai Cleaner -->
     <string name="apk_files">APK-filer</string>
     <string name="large_files">Store filer</string>
     <string name="memory_used">Brugt lager</string>
     <string name="no_media_found">Ingen %1$s fundet</string>
 
-    <!-- WA Cleaner -->
     <string name="back">Tilbage</string>
     <string name="images">Billeder</string>
     <string name="files">Filer</string>
@@ -90,7 +88,6 @@
     <string name="delete_dialog_confirm_countdown">Slet (%1$d s)</string>
     <string name="deletion_success_freed">Frigjort</string>
 
-    <!-- Settings Screen -->
     <string name="widget_phone_cleaner">Phone Cleaner</string>
     <string name="widget_phone_cleaner_desc">Effektiv widget til hurtigt at frigøre plads</string>
     <string name="widget_clean_size">Ryd op %1$s</string>
@@ -109,7 +106,6 @@
     <string name="settings_exit">Afslut</string>
     <string name="settings_exit_desc">Tryk for at afslutte</string>
 
-    <!-- Remove Duplicate Screen -->
     <string name="dup_photos">Dublerede billeder</string>
     <string name="similar_photos">Lignende billeder</string>
     <string name="image_categories">Smarte kategorier</string>
@@ -152,7 +148,6 @@
     <string name="go">Gå til</string>
     <string name="allow">Tillad</string>
 
-    <!-- Tools Screen -->
     <string name="tool_remove_duplicate">Fjern dubletter</string>
     <string name="tool_remove_duplicate_desc">Find dublerede billeder, videoer &amp; filer</string>
     <string name="tool_battery_manager">Batterihåndtering</string>
@@ -175,7 +170,6 @@
     <string name="vibration">Vibration</string>
     <string name="vibration_desc">Slå vibration fra for at forlænge batteriets levetid</string>
 
-    <!-- Battery Info Screen -->
     <string name="battery_successful">Optimering fuldført</string>
     <string name="battery_successful_desc">De valgte batteriindstillinger er anvendt</string>
     <string name="battery_information">Batterioplysninger</string>
@@ -224,7 +218,6 @@
     <string name="rate_us_description">"Hvis du kan lide vores app,\nså bedøm os venligst "</string>
     <string name="done">Færdig</string>
 
-    <!-- Internet Speed Test -->
     <string name="no_network_connection">Ingen netværksforbindelse</string>
     <string name="no_network_connection_subtitle">Slå Wi-Fi eller mobildata til for at måle din download- og uploadhastighed.</string>
     <string name="later">Senere</string>
@@ -315,7 +308,6 @@
     <string name="save_videos_failed">Den komprimerede video kunne ikke gemmes</string>
     <string name="home_junk_scanning_hint">Kontrollerer cache, midlertidige filer og rester…</string>
 
-    <!-- Upgrade / Pro -->
     <string name="upgrade_title">Ryd op i dit lager</string>
     <string name="upgrade_subtitle">Slip af med det, du ikke har brug for</string>
     <string name="upgrade_photos">Billeder</string>
@@ -354,15 +346,12 @@
     <string name="phone">Telefon</string>
     <string name="no_data">Ingen data</string>
 
-    <!-- Billing / generic messages -->
     <string name="error_billing_issue">Problem med betalingen. Prøv igen.</string>
     <string name="error_sku_not_valid">Dette produkt er ikke tilgængeligt.</string>
     <string name="error_already_purchased">Allerede købt!</string>
     <string name="error_billing_launch_failed">Købsskærmen kunne ikke åbnes.</string>
     <string name="error_not_found">Ikke fundet</string>
 
-
-    <!-- Process Manager -->
     <string name="process_manager">Sæt apps i dvale</string>
     <string name="tool_process_manager">Sæt apps i dvale</string>
     <string name="tool_process_manager_desc">Stop kørende apps for at frigøre hukommelse og øge hastigheden</string>
@@ -388,7 +377,6 @@
     <string name="process_manager_success_message">%1$d apps stoppet</string>
     <string name="force_stop_accessibility_description">Tillader Sæt apps i dvale at trykke på Gennemtving stop i appindstillingerne i automatisk tilstand.</string>
 
-    <!-- Process Manager: app properties sheet -->
     <string name="properties">Egenskaber</string>
     <string name="property_type">Type</string>
     <string name="property_version">Version</string>

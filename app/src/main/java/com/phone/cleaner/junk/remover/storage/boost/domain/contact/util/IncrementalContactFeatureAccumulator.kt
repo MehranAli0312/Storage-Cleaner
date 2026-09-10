@@ -6,14 +6,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.Contact
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.DuplicateContactGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.isDuplicate
 
-/**
- * Builds feature results incrementally as contacts arrive (streaming UI).
- *
- * Sort keys are computed once per contact and rows are placed with a binary search, so adding
- * a contact costs O(log n) comparisons instead of an O(n) scan with a fresh `lowercase()`
- * allocation per comparison. [snapshot] caches its result and only rebuilds when new contacts
- * arrived, which keeps progressive emissions cheap on large address books.
- */
 class IncrementalContactFeatureAccumulator(
     private val filter: ContactFeatureFilter,
 ) {
@@ -69,7 +61,6 @@ class IncrementalContactFeatureAccumulator(
         return groups
     }
 
-    /** Keeps [list] ordered by display name without re-lowercasing on every comparison. */
     private fun insertSorted(list: MutableList<Keyed>, contact: ContactRecord) {
         val entry = Keyed(contact, contact.displayName.lowercase())
         var low = 0

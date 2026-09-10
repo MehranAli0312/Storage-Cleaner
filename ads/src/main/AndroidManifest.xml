@@ -1,19 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!--
-      The GMA Next-Gen SDK contributes INTERNET, ACCESS_NETWORK_STATE, AD_ID and its AdActivity
-      through its own manifest, so they are not repeated here.
-    -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application>
-        <!--
-          The AdMob application id. The consuming app must define @string/admob_app_id.
-          Next-Gen also takes the id through InitializationConfig, but the meta-data is still
-          required by the SDK at startup.
-        -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_app_id" />

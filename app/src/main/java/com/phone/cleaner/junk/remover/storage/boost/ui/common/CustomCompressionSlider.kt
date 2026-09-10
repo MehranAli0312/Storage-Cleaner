@@ -111,7 +111,6 @@ fun CustomCompressionSlider(
                     thumbX
                 }
 
-                // inactive track
                 drawLine(
                     color = trackInactive,
                     start = Offset(thumbRadius, centerY),
@@ -120,7 +119,6 @@ fun CustomCompressionSlider(
                     cap = StrokeCap.Round
                 )
 
-                // active track
                 drawLine(
                     brush = trackActive,
                     start = Offset(thumbRadius, centerY),
@@ -129,7 +127,6 @@ fun CustomCompressionSlider(
                     cap = StrokeCap.Round
                 )
 
-                // tick marks
                 snapValues.forEach {
                     if (it < value) {
                         drawCircle(
@@ -140,7 +137,6 @@ fun CustomCompressionSlider(
                     }
                 }
 
-                // thumb
                 drawCircle(
                     color = Color.White,
                     radius = 10.dp.toPx(),

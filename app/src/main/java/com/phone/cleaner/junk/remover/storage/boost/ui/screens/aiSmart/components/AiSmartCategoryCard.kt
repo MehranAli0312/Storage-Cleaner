@@ -32,12 +32,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import java.io.File
 
-/**
- * One album in the grid: its cover photo, what it is, and how much of the phone it takes up.
- *
- * The label sits on a gradient rather than a flat scrim so it stays readable over a bright cover
- * without dimming the whole photo, which is the only thing telling two albums apart at a glance.
- */
 @Composable
 internal fun AiSmartCategoryCard(
     category: SortByAiCategory,

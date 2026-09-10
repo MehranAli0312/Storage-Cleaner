@@ -53,7 +53,6 @@ fun ContactBackupsScreen(
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    // Holds the backup awaiting confirmation; null means no dialog is showing.
     var backupPendingDelete by remember { mutableStateOf<ContactBackupSummary?>(null) }
 
     Column(
@@ -157,7 +156,6 @@ fun ContactBackupsScreen(
         visible = pendingDelete != null,
         title = stringResource(R.string.contact_delete_backup_title),
         message = stringResource(R.string.contact_delete_backup_message),
-        // Deleting a saved backup does not touch the phone's contacts, so no countdown guard.
         countdownSeconds = 0,
         onDismiss = { backupPendingDelete = null },
         onConfirm = {

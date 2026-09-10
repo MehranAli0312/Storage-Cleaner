@@ -25,10 +25,6 @@ import com.valentinilk.shimmer.shimmer
 private val PlaceholderColor = Color(0xFFDDDDDD)
 private const val ROW_COUNT = 6
 
-/**
- * Placeholder for a whole day of activity: the headline, the chart, the day stepper and
- * the rows, at the offsets the real ones occupy.
- */
 @Composable
 internal fun AppUsageActivityShimmer(
     modifier: Modifier = Modifier,
@@ -59,8 +55,6 @@ internal fun AppUsageActivityShimmer(
         Spacer(Modifier.height(26.dp))
         PlaceholderBlock(width = 150.dp, height = 20.dp)
 
-        // A single app's screen has no list under its chart, so standing rows in there
-        // would promise content that never arrives.
         if (showRows) {
             Spacer(Modifier.height(20.dp))
             AppUsageRowsShimmer(modifier = Modifier.fillMaxWidth())
@@ -68,7 +62,6 @@ internal fun AppUsageActivityShimmer(
     }
 }
 
-/** Placeholder for the app list on its own, when the chrome above it is already drawn. */
 @Composable
 internal fun AppUsageListShimmer(modifier: Modifier = Modifier) {
     val shimmer = rememberShimmer(shimmerBounds = ShimmerBounds.View)

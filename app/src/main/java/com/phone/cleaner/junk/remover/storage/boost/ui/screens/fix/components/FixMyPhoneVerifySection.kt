@@ -29,13 +29,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.valentinilk.shimmer.shimmer
 import java.util.concurrent.TimeUnit
 
-/**
- * What actually changed, measured rather than assumed.
- *
- * Only the metrics that could be read a second time appear here, and a metric that did not
- * move is shown as unchanged instead of being quietly dropped. When nothing moved at all the
- * section says the device cannot confirm a change — never that the problem is fixed.
- */
 @Composable
 fun FixMyPhoneVerifySection(
     verifications: List<FixMyPhoneVerification>,
@@ -148,12 +141,6 @@ private fun FixMyPhoneMetric.labelRes(): Int = when (this) {
     FixMyPhoneMetric.RUNNING_APPS -> R.string.fix_metric_running_apps
 }
 
-/**
- * Each metric printed in its own unit.
- *
- * A screen timeout under a minute is shown in seconds rather than as a rounded-down zero,
- * which would read as the screen never staying on at all.
- */
 @Composable
 private fun FixMyPhoneMetric.format(value: Long): String = when (this) {
     FixMyPhoneMetric.FREE_STORAGE -> value.formatStorageSize()

@@ -14,10 +14,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
 import com.valentinilk.shimmer.shimmer
 
-/** Placeholder albums, laid out on the same two-column grid the real ones land on. */
 @Composable
 internal fun AiSmartGridShimmer(modifier: Modifier = Modifier) {
-    // Window bounds keep one highlight travelling across the whole grid.
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
 
     LazyVerticalGrid(
@@ -40,5 +38,4 @@ internal fun AiSmartGridShimmer(modifier: Modifier = Modifier) {
     }
 }
 
-/** Two columns: wide enough for the album name to survive, narrow enough to show the cover. */
 internal const val AI_SMART_GRID_SPANS = 2

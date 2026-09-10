@@ -5,7 +5,6 @@ import androidx.annotation.StringRes
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneProblem
 
-/** One entry on the problem picker: what the user would say, not what the app would call it. */
 data class FixMyPhoneProblemItem(
     val problem: FixMyPhoneProblem,
     @param:DrawableRes @get:DrawableRes val icon: Int,
@@ -13,12 +12,6 @@ data class FixMyPhoneProblemItem(
     @param:StringRes @get:StringRes val subtitle: Int,
 )
 
-/**
- * The picker, in the order the complaints are most often made.
- *
- * "Something else" stays last on purpose: it is the catch-all, and a broad sweep of the
- * device is a worse answer than a named problem whenever one of them fits.
- */
 val fixMyPhoneProblemItems: List<FixMyPhoneProblemItem> = listOf(
     FixMyPhoneProblemItem(
         problem = FixMyPhoneProblem.FEELS_SLOW,
@@ -76,6 +69,5 @@ val fixMyPhoneProblemItems: List<FixMyPhoneProblemItem> = listOf(
     ),
 )
 
-/** The picker entry for [problem], used to title the result screen with the user's own words. */
 fun problemItemOf(problem: FixMyPhoneProblem): FixMyPhoneProblemItem =
     fixMyPhoneProblemItems.first { it.problem == problem }

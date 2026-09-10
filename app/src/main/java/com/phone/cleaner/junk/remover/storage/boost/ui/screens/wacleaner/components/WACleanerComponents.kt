@@ -137,7 +137,6 @@ internal fun StorageIndicatorCard(
     }
 }
 
-/** Flat track with a white fill showing how much of the device WhatsApp takes up. */
 @Composable
 private fun WaStorageProgressBar(
     fraction: Float,

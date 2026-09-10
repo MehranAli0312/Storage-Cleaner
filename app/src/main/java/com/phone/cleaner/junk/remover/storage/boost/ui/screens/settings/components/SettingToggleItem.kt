@@ -29,16 +29,6 @@ import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
-/**
- * A settings row whose whole point is the switch on the end.
- *
- * The icon sits in a tinted tile rather than bare on the card, which is what separates a
- * setting the user turns on and off from the rows that merely open somewhere else — those
- * carry a chevron and no container.
- *
- * The row itself toggles as well as the switch: the switch is a small target, and everything
- * on the row is describing the one thing it controls.
- */
 @Composable
 internal fun SettingToggleItem(
     @DrawableRes iconRes: Int,
