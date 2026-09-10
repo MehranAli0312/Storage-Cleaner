@@ -113,8 +113,6 @@
     <string name="dup_photos">الصور المكررة</string>
     <string name="similar_photos">الصور المتشابهة</string>
     <string name="image_categories">فئات ذكية</string>
-    <string name="home_section_categories">ألبومات ذكية</string>
-    <string name="home_section_categories_desc">صور مرتبة بالذكاء الاصطناعي حسب المشهد والأشخاص والمزيد</string>
     <string name="home_section_photos">تنظيف الصور</string>
     <string name="home_section_photos_desc">المكررة والمتشابهة ولقطات الشاشة</string>
     <string name="home_section_videos">مدير الفيديو</string>

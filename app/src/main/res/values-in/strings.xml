@@ -113,8 +113,6 @@
     <string name="dup_photos">Foto Duplikat</string>
     <string name="similar_photos">Foto Serupa</string>
     <string name="image_categories">Kategori Cerdas</string>
-    <string name="home_section_categories">Album Cerdas</string>
-    <string name="home_section_categories_desc">Foto yang dikelompokkan AI berdasarkan suasana, orang, dan lainnya</string>
     <string name="home_section_photos">Bersihkan Foto</string>
     <string name="home_section_photos_desc">Foto duplikat, foto serupa, dan tangkapan layar</string>
     <string name="home_section_videos">Kelola Video</string>

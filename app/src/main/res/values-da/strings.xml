@@ -113,8 +113,6 @@
     <string name="dup_photos">Dublerede billeder</string>
     <string name="similar_photos">Lignende billeder</string>
     <string name="image_categories">Smarte kategorier</string>
-    <string name="home_section_categories">Smarte album</string>
-    <string name="home_section_categories_desc">Billeder sorteret af AI efter motiv, personer og mere</string>
     <string name="home_section_photos">Billedoprydning</string>
     <string name="home_section_photos_desc">Dubletter, lignende billeder og skærmbilleder</string>
     <string name="home_section_videos">Videohåndtering</string>

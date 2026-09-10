@@ -1,32 +1,48 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Crashlytics stack traces stay readable while class names are still obfuscated.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# Generic signatures and annotations are read at runtime by Gson and the Compose tooling.
+-keepattributes Signature,InnerClasses,EnclosingMethod,Exceptions
+-keepattributes *Annotation*,RuntimeVisibleAnnotations,RuntimeVisibleParameterAnnotations,AnnotationDefault
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# @Parcelize models travel through nav args; R8 full mode drops CREATOR without this.
+-keepclassmembers class * implements android.os.Parcelable {
+    public static final ** CREATOR;
+}
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Enum constant names are persisted (SignalSnapshot JSON) and passed as nav route args,
+# then read back with valueOf / entries.firstOrNull { it.name == name }.
+-keepclassmembers enum * {
+    public static **[] values();
+    public static ** valueOf(java.lang.String);
+}
+-keepclassmembers enum com.phone.cleaner.junk.remover.storage.boost.** { *; }
 
--keep class com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFilesEntity
--keep class com.phone.cleaner.junk.remover.storage.boost.domain.models.PhoneApps
--keep class com.phone.cleaner.junk.remover.storage.boost.domain.models.ResidualFile
--keep class com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaEntity
--keep class com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaFolder
+-keep class com.phone.cleaner.junk.remover.storage.boost.domain.models.** { *; }
+-keep class com.phone.cleaner.junk.remover.storage.boost.util.states.** { *; }
 
--keep class com.phone.cleaner.junk.remover.storage.boost.util.states.MediaLoadingState { *; }
--keep class com.phone.cleaner.junk.remover.storage.boost.util.states.MediaLoadingState* { *; }
--keep class com.phone.cleaner.junk.remover.storage.boost.util.states.WhatsAppMediaLoadingState { *; }
--keep class com.phone.cleaner.junk.remover.storage.boost.util.states.WhatsAppMediaLoadingState* { *; }
+# Gson builds the Remote Config models without running their constructors, so the field
+# names have to survive.
+-keep class com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AdsRemoteConfig { *; }
+-keep class com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.SplashAdConfig { *; }
+-keepclassmembers,allowobfuscation class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class * extends com.google.gson.reflect.TypeToken
+-dontwarn sun.misc.**
+
+# WorkManager instantiates the notification workers by class name.
+-keep class * extends androidx.work.ListenableWorker {
+    public <init>(android.content.Context, androidx.work.WorkerParameters);
+}
+
+# The Glance widget and its receiver are constructed by the framework, not by app code.
+-keep class com.phone.cleaner.junk.remover.storage.boost.widget.** { *; }
+
+# Optional TLS providers OkHttp links against but this app never ships.
+-dontwarn org.conscrypt.**
+-dontwarn org.bouncycastle.**
+-dontwarn org.openjsse.**
+-dontwarn javax.annotation.**

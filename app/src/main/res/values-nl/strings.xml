@@ -113,8 +113,6 @@
     <string name="dup_photos">Dubbele foto\'s</string>
     <string name="similar_photos">Vergelijkbare foto\'s</string>
     <string name="image_categories">Slimme categorieën</string>
-    <string name="home_section_categories">Slimme albums</string>
-    <string name="home_section_categories_desc">Foto\'s door AI gesorteerd op scène, mensen en meer</string>
     <string name="home_section_photos">Foto\'s opruimen</string>
     <string name="home_section_photos_desc">Dubbele en vergelijkbare foto\'s en screenshots</string>
     <string name="home_section_videos">Video\'s beheren</string>

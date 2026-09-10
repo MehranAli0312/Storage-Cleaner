@@ -113,8 +113,6 @@
     <string name="dup_photos">重複した写真</string>
     <string name="similar_photos">類似した写真</string>
     <string name="image_categories">スマートカテゴリ</string>
-    <string name="home_section_categories">スマートアルバム</string>
-    <string name="home_section_categories_desc">シーンや人物などで AI が自動整理した写真</string>
     <string name="home_section_photos">写真の整理</string>
     <string name="home_section_photos_desc">重複、類似写真、スクリーンショット</string>
     <string name="home_section_videos">動画マネージャー</string>

@@ -113,8 +113,6 @@
     <string name="dup_photos">Дубликаты фото</string>
     <string name="similar_photos">Похожие фото</string>
     <string name="image_categories">Умные категории</string>
-    <string name="home_section_categories">Умные альбомы</string>
-    <string name="home_section_categories_desc">Фото, отсортированные ИИ по сюжету, людям и другому</string>
     <string name="home_section_photos">Очистка фото</string>
     <string name="home_section_photos_desc">Дубликаты, похожие снимки и скриншоты</string>
     <string name="home_section_videos">Менеджер видео</string>

@@ -113,8 +113,6 @@
     <string name="dup_photos">Ảnh trùng lặp</string>
     <string name="similar_photos">Ảnh tương tự</string>
     <string name="image_categories">Danh mục thông minh</string>
-    <string name="home_section_categories">Album thông minh</string>
-    <string name="home_section_categories_desc">Ảnh được AI sắp xếp theo bối cảnh, con người và hơn thế nữa</string>
     <string name="home_section_photos">Dọn dẹp ảnh</string>
     <string name="home_section_photos_desc">Ảnh trùng lặp, ảnh tương tự và ảnh chụp màn hình</string>
     <string name="home_section_videos">Quản lý video</string>

@@ -113,8 +113,6 @@
     <string name="dup_photos">Dubbletter av foton</string>
     <string name="similar_photos">Liknande foton</string>
     <string name="image_categories">Smarta kategorier</string>
-    <string name="home_section_categories">Smarta album</string>
-    <string name="home_section_categories_desc">Foton sorterade av AI efter miljö, personer med mera</string>
     <string name="home_section_photos">Rensa foton</string>
     <string name="home_section_photos_desc">Dubbletter, liknande foton och skärmbilder</string>
     <string name="home_section_videos">Hantera videor</string>

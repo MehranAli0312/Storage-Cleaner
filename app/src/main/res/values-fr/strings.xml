@@ -113,8 +113,6 @@
     <string name="dup_photos">Photos en double</string>
     <string name="similar_photos">Photos similaires</string>
     <string name="image_categories">Catégories intelligentes</string>
-    <string name="home_section_categories">Albums intelligents</string>
-    <string name="home_section_categories_desc">Photos triées par l\'IA selon la scène, les personnes et plus</string>
     <string name="home_section_photos">Nettoyage des photos</string>
     <string name="home_section_photos_desc">Doublons, photos similaires et captures d\'écran</string>
     <string name="home_section_videos">Gestionnaire de vidéos</string>

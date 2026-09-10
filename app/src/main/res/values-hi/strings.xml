@@ -113,8 +113,6 @@
     <string name="dup_photos">डुप्लिकेट तस्वीरें</string>
     <string name="similar_photos">मिलती-जुलती तस्वीरें</string>
     <string name="image_categories">स्मार्ट श्रेणियां</string>
-    <string name="home_section_categories">स्मार्ट एल्बम</string>
-    <string name="home_section_categories_desc">दृश्य, लोगों आदि के अनुसार AI द्वारा क्रमबद्ध तस्वीरें</string>
     <string name="home_section_photos">फ़ोटो क्लीनअप</string>
     <string name="home_section_photos_desc">डुप्लिकेट, मिलती-जुलती तस्वीरें और स्क्रीनशॉट</string>
     <string name="home_section_videos">वीडियो मैनेजर</string>

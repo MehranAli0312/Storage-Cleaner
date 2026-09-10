@@ -113,8 +113,6 @@
     <string name="dup_photos">중복 사진</string>
     <string name="similar_photos">비슷한 사진</string>
     <string name="image_categories">스마트 카테고리</string>
-    <string name="home_section_categories">스마트 앨범</string>
-    <string name="home_section_categories_desc">장면, 인물 등으로 AI가 정리한 사진</string>
     <string name="home_section_photos">사진 정리</string>
     <string name="home_section_photos_desc">중복, 비슷한 사진 및 스크린샷</string>
     <string name="home_section_videos">동영상 관리</string>

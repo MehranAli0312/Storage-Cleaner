@@ -113,8 +113,6 @@
     <string name="dup_photos">Duplikaty zdjęć</string>
     <string name="similar_photos">Podobne zdjęcia</string>
     <string name="image_categories">Inteligentne kategorie</string>
-    <string name="home_section_categories">Inteligentne albumy</string>
-    <string name="home_section_categories_desc">Zdjęcia posortowane przez AI według scen, osób i nie tylko</string>
     <string name="home_section_photos">Porządkowanie zdjęć</string>
     <string name="home_section_photos_desc">Duplikaty, podobne zdjęcia i zrzuty ekranu</string>
     <string name="home_section_videos">Zarządzanie wideo</string>

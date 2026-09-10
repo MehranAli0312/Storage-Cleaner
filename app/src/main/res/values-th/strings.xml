@@ -113,8 +113,6 @@
     <string name="dup_photos">รูปภาพซ้ำ</string>
     <string name="similar_photos">รูปภาพที่คล้ายกัน</string>
     <string name="image_categories">หมวดหมู่อัจฉริยะ</string>
-    <string name="home_section_categories">อัลบั้มอัจฉริยะ</string>
-    <string name="home_section_categories_desc">รูปภาพที่ AI จัดเรียงตามฉาก บุคคล และอื่น ๆ</string>
     <string name="home_section_photos">จัดระเบียบรูปภาพ</string>
     <string name="home_section_photos_desc">รูปภาพซ้ำ รูปภาพที่คล้ายกัน และภาพหน้าจอ</string>
     <string name="home_section_videos">จัดการวิดีโอ</string>

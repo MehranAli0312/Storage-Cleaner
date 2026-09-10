@@ -113,8 +113,6 @@
     <string name="dup_photos">Yinelenen Fotoğraflar</string>
     <string name="similar_photos">Benzer Fotoğraflar</string>
     <string name="image_categories">Akıllı Kategoriler</string>
-    <string name="home_section_categories">Akıllı Albümler</string>
-    <string name="home_section_categories_desc">Yapay zekânın sahne, kişi ve daha fazlasına göre sıraladığı fotoğraflar</string>
     <string name="home_section_photos">Fotoğrafları Temizle</string>
     <string name="home_section_photos_desc">Yinelenen ve benzer fotoğraflar ile ekran görüntüleri</string>
     <string name="home_section_videos">Videoları Yönet</string>

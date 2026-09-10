@@ -113,8 +113,6 @@
     <string name="dup_photos">Дублікати фото</string>
     <string name="similar_photos">Схожі фото</string>
     <string name="image_categories">Розумні категорії</string>
-    <string name="home_section_categories">Розумні альбоми</string>
-    <string name="home_section_categories_desc">Фото, відсортовані ШІ за сценами, людьми тощо</string>
     <string name="home_section_photos">Очищення фото</string>
     <string name="home_section_photos_desc">Дублікати, схожі фото та знімки екрана</string>
     <string name="home_section_videos">Керування відео</string>

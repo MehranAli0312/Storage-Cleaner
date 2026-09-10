@@ -113,8 +113,6 @@
     <string name="dup_photos">Διπλότυπες φωτογραφίες</string>
     <string name="similar_photos">Παρόμοιες φωτογραφίες</string>
     <string name="image_categories">Έξυπνες κατηγορίες</string>
-    <string name="home_section_categories">Έξυπνα άλμπουμ</string>
-    <string name="home_section_categories_desc">Φωτογραφίες ταξινομημένες με AI κατά σκηνή, άτομα και άλλα</string>
     <string name="home_section_photos">Καθαρισμός φωτογραφιών</string>
     <string name="home_section_photos_desc">Διπλότυπες, παρόμοιες φωτογραφίες και στιγμιότυπα</string>
     <string name="home_section_videos">Διαχείριση βίντεο</string>

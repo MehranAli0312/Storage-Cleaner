@@ -113,8 +113,6 @@
     <string name="dup_photos">重复照片</string>
     <string name="similar_photos">相似照片</string>
     <string name="image_categories">智能分类</string>
-    <string name="home_section_categories">智能相册</string>
-    <string name="home_section_categories_desc">AI 按场景、人物等自动整理照片</string>
     <string name="home_section_photos">照片清理</string>
     <string name="home_section_photos_desc">重复、相似照片和截图</string>
     <string name="home_section_videos">视频管理</string>
