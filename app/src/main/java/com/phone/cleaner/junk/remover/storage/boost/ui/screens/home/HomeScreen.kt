@@ -15,6 +15,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -48,7 +49,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarPhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.TrashPhotosViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -88,45 +88,33 @@ fun HomeScreen(
         }
     }
 
-    val similarGroups = (similarUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val similarCardState = duplicateGroupCardState(similarUiState, similarGroups)
-
-    val duplicateGroups = (duplicateUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val duplicatePhotoCardState = duplicateGroupCardState(
-        uiState = duplicateUiState,
-        groups = duplicateGroups,
-        emptyType = HomeFeatureEmptyType.Photo,
-    )
-
-    val screenshotFiles = (screenshotUiState as? DuplicateMediaUiState.Content)
-        ?.groups
-        ?.flatMap { it.files }
-        .orEmpty()
-    val screenshotCardState = duplicateMediaFilesCardState(screenshotUiState, screenshotFiles)
-
-    val trashFiles = (trashUiState as? DuplicateMediaUiState.Content)
-        ?.groups
-        ?.flatMap { it.files }
-        .orEmpty()
-    val trashCardState = duplicateMediaFilesCardState(trashUiState, trashFiles)
-
-    val allVideoFiles = (allVideosUiState as? DuplicateMediaUiState.Content)
-        ?.groups
-        ?.flatMap { it.files }
-        .orEmpty()
-    val allVideosCardState = duplicateMediaFilesCardState(
-        uiState = allVideosUiState,
-        files = allVideoFiles,
-        emptyType = HomeFeatureEmptyType.Video,
-    )
-
-    val duplicateVideoGroups =
-        (duplicateVideoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val duplicateVideoCardState = duplicateGroupCardState(
-        uiState = duplicateVideoUiState,
-        groups = duplicateVideoGroups,
-        emptyType = HomeFeatureEmptyType.Video,
-    )
+    val similarCardState = remember(similarUiState) {
+        duplicateGroupCardState(uiState = similarUiState)
+    }
+    val duplicatePhotoCardState = remember(duplicateUiState) {
+        duplicateGroupCardState(
+            uiState = duplicateUiState,
+            emptyType = HomeFeatureEmptyType.Photo,
+        )
+    }
+    val screenshotCardState = remember(screenshotUiState) {
+        duplicateMediaFilesCardState(uiState = screenshotUiState)
+    }
+    val trashCardState = remember(trashUiState) {
+        duplicateMediaFilesCardState(uiState = trashUiState)
+    }
+    val allVideosCardState = remember(allVideosUiState) {
+        duplicateMediaFilesCardState(
+            uiState = allVideosUiState,
+            emptyType = HomeFeatureEmptyType.Video,
+        )
+    }
+    val duplicateVideoCardState = remember(duplicateVideoUiState) {
+        duplicateGroupCardState(
+            uiState = duplicateVideoUiState,
+            emptyType = HomeFeatureEmptyType.Video,
+        )
+    }
 
     Column(
         modifier = Modifier

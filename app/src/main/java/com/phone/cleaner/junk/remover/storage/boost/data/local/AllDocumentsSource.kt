@@ -6,7 +6,6 @@ import android.os.Build
 import android.provider.MediaStore
 import androidx.core.database.getStringOrNull
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AllDocumentEntity
-import com.phone.cleaner.junk.remover.storage.boost.util.DocumentType
 import com.phone.cleaner.junk.remover.storage.boost.util.getDocumentExtensions
 import com.phone.cleaner.junk.remover.storage.boost.util.getDocumentMimeTypes
 import com.phone.cleaner.junk.remover.storage.boost.util.resolveDocumentType

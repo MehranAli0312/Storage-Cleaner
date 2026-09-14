@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,7 +21,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -37,7 +35,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.PlaceHolder
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.click
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.CompressDashboardKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.ContentModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.util.estimatedAfterCompression
 import com.phone.cleaner.junk.remover.storage.boost.util.estimatedCompressionSavings
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize

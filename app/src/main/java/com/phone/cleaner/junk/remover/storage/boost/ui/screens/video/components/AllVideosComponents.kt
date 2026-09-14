@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,7 +35,6 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import java.io.File
 
@@ -46,7 +46,8 @@ internal fun AllVideosList(
     onToggle: (String) -> Unit,
     onPlay: (String) -> Unit,
 ) {
-    val totalSize = videos.sumOf { it.sizeInBytes }
+    val totalSize = remember(videos) { videos.sumOf { it.sizeInBytes } }
+    val rows = remember(videos) { videos.chunked(3) }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -67,7 +68,6 @@ internal fun AllVideosList(
             )
         }
 
-        val rows = videos.chunked(3)
         items(rows.size, key = { "row_$it" }) { rowIndex ->
             AllVideosRow(
                 files = rows[rowIndex],

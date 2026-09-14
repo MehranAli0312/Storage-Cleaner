@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="deletion_success_deleted_items">
+        <item quantity="one">Elemento eliminato</item>
+        <item quantity="many">Elementi eliminati</item>
+        <item quantity="other">Elementi eliminati</item>
+    </plurals>
+    <plurals name="contact_backup_count_header">
+        <item quantity="one">%1$d backup</item>
+        <item quantity="many">%1$d backup</item>
+        <item quantity="other">%1$d backup</item>
+    </plurals>
+</resources>

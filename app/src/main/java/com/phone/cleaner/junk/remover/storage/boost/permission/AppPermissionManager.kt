@@ -31,10 +31,6 @@ class AppPermissionManager(
         }
     }
 
-    fun runWithPermission(permission: AppPermission, onGranted: () -> Unit) {
-        runWithPermissions(listOf(permission), onGranted)
-    }
-
     fun runWithPermissions(permissions: List<AppPermission>, onGranted: () -> Unit) {
         val missing = permissions.firstOrNull { !AppPermissionChecker.isGranted(appContext, it) }
         if (missing == null) {
@@ -42,14 +38,6 @@ class AppPermissionManager(
         } else {
             requestAttention(missing)
         }
-    }
-
-    fun runWithAllFilesAccess(onGranted: () -> Unit) {
-        runWithPermission(AppPermission.AllFilesAccess, onGranted)
-    }
-
-    fun runWithUsageAccess(onGranted: () -> Unit) {
-        runWithPermission(AppPermission.UsageAccess, onGranted)
     }
 
     fun runWithRoute(route: String, onGranted: () -> Unit) {

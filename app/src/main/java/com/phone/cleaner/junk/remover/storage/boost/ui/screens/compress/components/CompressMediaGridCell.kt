@@ -26,7 +26,6 @@ import coil.request.ImageRequest
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.click
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.util.estimatedCompressionSavings
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import java.io.File

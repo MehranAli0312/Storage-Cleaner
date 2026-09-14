@@ -58,15 +58,21 @@ fun AllVideosScreen(
     val uiState by vm.uiState.collectAsStateWithLifecycle()
     val selectedPaths by vm.selectedPaths.collectAsStateWithLifecycle()
 
-    val videos = (uiState as? DuplicateMediaUiState.Content)
-        ?.groups
-        ?.flatMap { it.files }
-        .orEmpty()
+    val videos = remember(uiState) {
+        (uiState as? DuplicateMediaUiState.Content)
+            ?.groups
+            ?.flatMap { it.files }
+            .orEmpty()
+    }
     val selectedCount = selectedPaths.size
-    val totalSelectedBytes = videos
-        .filter { it.path in selectedPaths }
-        .sumOf { it.sizeInBytes }
-    val allSelected = videos.isNotEmpty() && videos.all { it.path in selectedPaths }
+    val totalSelectedBytes = remember(videos, selectedPaths) {
+        videos
+            .filter { it.path in selectedPaths }
+            .sumOf { it.sizeInBytes }
+    }
+    val allSelected = remember(videos, selectedPaths) {
+        videos.isNotEmpty() && videos.all { it.path in selectedPaths }
+    }
 
     val title = if (selectedCount > 0) {
         stringResource(R.string.n_selected, selectedCount)

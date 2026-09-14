@@ -23,6 +23,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryInfoScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryManagerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.BatteryUsageScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBarHost
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCategoryScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCleanerScreen
@@ -138,8 +139,10 @@ private fun addHomeScreen(
 ) {
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.HomeScreenRoute.route,
-    ) {
-        HomeScreen(navController = navController)
+    ) { backStackEntry ->
+        InScreenBottomBarHost(destination = backStackEntry.destination) {
+            HomeScreen(navController = navController)
+        }
     }
 }
 
@@ -148,8 +151,10 @@ private fun addContactsScreen(
 ) {
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.ContactsScreenRoute.route,
-    ) {
-        ContactsScreen(navController = navController)
+    ) { backStackEntry ->
+        InScreenBottomBarHost(destination = backStackEntry.destination) {
+            ContactsScreen(navController = navController)
+        }
     }
 }
 
@@ -214,8 +219,10 @@ private fun addToolsScreen(
 ) {
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.ToolsScreenRoute.route,
-    ) {
-        ToolsScreen(navController = navController)
+    ) { backStackEntry ->
+        InScreenBottomBarHost(destination = backStackEntry.destination) {
+            ToolsScreen(navController = navController)
+        }
     }
 }
 
@@ -224,8 +231,10 @@ private fun addAiSmartScreen(
 ) {
     navGraphBuilder.addScreenWithTransitions(
         route = NavRoute.AiSmartScreenRoute.route,
-    ) {
-        AiSmartScreen(navController = navController)
+    ) { backStackEntry ->
+        InScreenBottomBarHost(destination = backStackEntry.destination) {
+            AiSmartScreen(navController = navController)
+        }
     }
 }
 

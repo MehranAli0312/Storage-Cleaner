@@ -37,7 +37,6 @@ import androidx.core.graphics.drawable.toBitmap
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.shimmerBlockColor
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.ShimmerBlock
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer

@@ -41,7 +41,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.LargeFileEntit
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.data.largeFileIconRes
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.shimmerBlockColor
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.ShimmerBlock
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer

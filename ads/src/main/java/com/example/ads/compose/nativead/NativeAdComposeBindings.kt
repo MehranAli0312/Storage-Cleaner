@@ -154,19 +154,6 @@ internal fun NativeAdAdvertiserView(modifier: Modifier = Modifier, content: @Com
 }
 
 @Composable
-internal fun NativeAdStarRatingView(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
-    val nativeAdView = LocalNativeAdView.current ?: return
-    AndroidView(
-        factory = { context -> ComposeView(context) },
-        modifier = modifier,
-        update = { view ->
-            nativeAdView.starRatingView = view
-            view.setContent(content)
-        },
-    )
-}
-
-@Composable
 internal fun NativeAdMediaView(
     modifier: Modifier = Modifier,
     scaleType: ImageView.ScaleType? = ImageView.ScaleType.CENTER_CROP,

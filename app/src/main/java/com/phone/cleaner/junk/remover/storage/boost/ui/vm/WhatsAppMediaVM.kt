@@ -51,17 +51,6 @@ class WhatsAppMediaVM(
     val receivedDocumentsCache = mutableListOf<WhatsAppMediaEntity>()
     val sentDocumentsCache = mutableListOf<WhatsAppMediaEntity>()
 
-    fun imageStateUpdate(
-        clearCache: Boolean = true,
-        newState: WhatsAppMediaLoadingState = WhatsAppMediaLoadingState.Loading
-    ) {
-        if (clearCache) {
-            receivedImagesCache.clear()
-            sentImagesCache.clear()
-        }
-        _imagesState.value = newState
-    }
-
     fun cancelImagesLoading() {
         loadingImagesJob?.cancel()
         loadingImagesJob = null
@@ -130,17 +119,6 @@ class WhatsAppMediaVM(
                     }
                 }
         }
-    }
-
-    fun audioStateUpdate(
-        clearCache: Boolean = true,
-        newState: WhatsAppMediaLoadingState = WhatsAppMediaLoadingState.Loading
-    ) {
-        if (clearCache) {
-            receivedAudiosCache.clear()
-            sentAudiosCache.clear()
-        }
-        _audiosState.value = newState
     }
 
     fun cancelAudiosLoading() {
@@ -213,17 +191,6 @@ class WhatsAppMediaVM(
         }
     }
 
-    fun videoStateUpdate(
-        clearCache: Boolean = true,
-        newState: WhatsAppMediaLoadingState = WhatsAppMediaLoadingState.Loading
-    ) {
-        if (clearCache) {
-            receivedVideosCache.clear()
-            sentVideosCache.clear()
-        }
-        _videosState.value = newState
-    }
-
     fun cancelVideosLoading() {
         loadingVideosJob?.cancel()
         loadingVideosJob = null
@@ -292,17 +259,6 @@ class WhatsAppMediaVM(
                     }
                 }
         }
-    }
-
-    fun documentStateUpdate(
-        clearCache: Boolean = true,
-        newState: WhatsAppMediaLoadingState = WhatsAppMediaLoadingState.Loading
-    ) {
-        if (clearCache) {
-            receivedDocumentsCache.clear()
-            sentDocumentsCache.clear()
-        }
-        _documentsState.value = newState
     }
 
     fun cancelDocumentsLoading() {

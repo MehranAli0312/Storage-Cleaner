@@ -26,19 +26,6 @@ internal fun usageDurationText(durationMs: Long): String =
     }
 
 @Composable
-internal fun estimateDurationText(remainingMs: Long): String =
-    when (val label = remainingMs.toUsageDurationLabel()) {
-        UsageDurationLabel.None, UsageDurationLabel.LessThanAMinute ->
-            stringResource(R.string.battery_usage_duration_less_than_minute)
-
-        is UsageDurationLabel.Minutes ->
-            stringResource(R.string.battery_usage_duration_minutes, label.minutes)
-
-        is UsageDurationLabel.HoursMinutes ->
-            stringResource(R.string.battery_usage_duration_hours, label.hours, label.minutes)
-    }
-
-@Composable
 internal fun appScreenTimeText(foregroundTimeMs: Long): String =
     when (val label = foregroundTimeMs.toUsageDurationLabel()) {
         UsageDurationLabel.None, UsageDurationLabel.LessThanAMinute ->

@@ -20,7 +20,6 @@ import androidx.media3.ui.PlayerView
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.unit.dp
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import java.io.File
 
 private const val SEEK_INCREMENT_MS = 5_000L

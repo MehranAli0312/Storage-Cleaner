@@ -66,14 +66,14 @@ fun AppButton(
 
     Row(
         modifier = modifier
-            .clip(shape)
-            .then(backgroundModifier)
             .shadow(
                 elevation = 8.dp,
                 shape = shape,
                 clip = false,
                 spotColor = containerColor,
             )
+            .clip(shape)
+            .then(backgroundModifier)
             .alpha(if (enabled) 1f else 0.5f)
             .then(clickableModifier)
             .defaultMinSize(minHeight = 48.dp)

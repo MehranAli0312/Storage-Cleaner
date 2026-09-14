@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -32,7 +31,6 @@ import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaEntity
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.shimmerBlockColor
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.ShimmerBlock
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer

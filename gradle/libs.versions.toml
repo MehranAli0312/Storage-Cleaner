@@ -10,8 +10,6 @@ lifecycleRuntimeKtx = "2.11.0"
 lifecycleProcess = "2.11.0"
 activityCompose = "1.13.0"
 composeBom = "2026.06.00"
-constraintCompose = "1.1.1"
-lottieVersion = "6.7.1"
 media3Version = "1.10.1"
 navVersion = "2.9.8"
 lottie = "6.7.1"
@@ -19,33 +17,22 @@ datastore = "1.2.1"
 koin = "4.2.2"
 coil = "2.7.0"
 playServicesMlkitImageLabeling = "16.0.8"
-retrofit = "3.0.0"
 gson = "2.14.0"
 okhttp = "5.4.0"
-sdpAndroid = "1.1.1"
 shimmer = "1.4.0"
-sspAndroid = "1.1.1"
-toastic = "1.0.1"
-permission = "0.37.3"
 firebase = "34.15.0"
 crashlytic = "3.0.7"
-easyAppUpdate = "beta-1.0"
 
-constraintlayout = "2.2.1"
-facebookShimmer = "0.5.0"
 appcompat = "1.7.1"
 material = "1.14.0"
 
 consent = "4.0.0"
-ads = "25.4.0"
 adsNextGen = "1.4.0"
 gms = "4.5.0"
 billing = "9.1.0"
 activityKtx = "1.13.0"
 glance = "1.1.1"
 work = "2.10.1"
-
-composeBeforeafter = "1.3.0"
 
 
 [libraries]
@@ -65,68 +52,36 @@ androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-man
 androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
 androidx-foundation = { group = "androidx.compose.foundation", name = "foundation" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
-androidx-constraintlayout-compose = { group = "androidx.constraintlayout", name = "constraintlayout-compose", version.ref = "constraintCompose" }
 
-#AndroidWithXML
-androidx-constraintlayout = { group = "androidx.constraintlayout", name = "constraintlayout", version.ref = "constraintlayout" }
-facebook-shimmer = { group = "com.facebook.shimmer", name = "shimmer", version.ref = "facebookShimmer" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
-lottie = { module = "com.airbnb.android:lottie", version.ref = "lottieVersion" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 play-services-mlkit-image-labeling = { module = "com.google.android.gms:play-services-mlkit-image-labeling", version.ref = "playServicesMlkitImageLabeling" }
-ssp-android = { module = "com.intuit.ssp:ssp-android", version.ref = "sspAndroid" }
 
-
-#compose navigation
 androidx-navigation = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navVersion" }
 
-# lottie
 androidx-lottie = { group = "com.airbnb.android", name = "lottie-compose", version.ref = "lottie" }
 
-# data store
 androidx-datastore = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
 androidx-datastore-core = { group = "androidx.datastore", name = "datastore-preferences-core", version.ref = "datastore" }
 
-# Retrofit for netowrk call
-sdp-android = { module = "com.intuit.sdp:sdp-android", version.ref = "sdpAndroid" }
-squareup-retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
-squareup-retrofit-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit" }
 gson = { group = "com.google.code.gson", name = "gson", version.ref = "gson" }
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
-okhttp-interceptor = { group = "com.squareup.okhttp3", name = "logging-interceptor", version.ref = "okhttp" }
 
-
-# Coil Load Image
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
 coil-video = { group = "io.coil-kt", name = "coil-video", version.ref = "coil" }
 
-# Shimmer
 shimmer-compose = { group = "com.valentinilk.shimmer", name = "compose-shimmer", version.ref = "shimmer" }
-toast = { group = "com.github.yagmurerdogan", name = "Toastic", version.ref = "toastic" }
 
-# Permission
-permission = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "permission" }
-
-# firebase
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebase" }
 firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
 firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
 firebase-config = { group = "com.google.firebase", name = "firebase-config" }
 
-# InAppUpdate
-easy-app-update = { module = "com.github.muhammad-ahmed-lib:easy-app-update", version.ref = "easyAppUpdate" }
-
-# Admob
 user-messaging = { group = "com.google.android.ump", name = "user-messaging-platform", version.ref = "consent" }
-admob-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "ads" }
 admob-ads-next-gen = { group = "com.google.android.libraries.ads.mobile.sdk", name = "ads-mobile-sdk", version.ref = "adsNextGen" }
 
-# billing
-billing = { group = "com.android.billingclient", name = "billing", version.ref = "billing" }
 billing-ktx = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "billing" }
 
-
-# Koin DI
 koin-bom = { group = "io.insert-koin", name = "koin-bom", version.ref = "koin" }
 koin = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" }
 koin-android = { group = "io.insert-koin", name = "koin-android", version.ref = "koin" }
@@ -137,9 +92,6 @@ glance-appwidget = { group = "androidx.glance", name = "glance-appwidget", versi
 glance-material3 = { group = "androidx.glance", name = "glance-material3", version.ref = "glance" }
 work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }
 
-compose-beforeafter = { module = "com.github.SmartToolFactory:Compose-BeforeAfter", version.ref = "composeBeforeafter" }
-
-# Media3
 androidx-media3-exoplayer = { group = "androidx.media3", name = "media3-exoplayer", version.ref = "media3Version" }
 androidx-media3-ui = { group = "androidx.media3", name = "media3-ui", version.ref = "media3Version" }
 androidx-media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "media3Version" }
@@ -150,9 +102,7 @@ androidx-media3-effect = { group = "androidx.media3", name = "media3-effect", ve
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
-jetbrains-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-parcelize = { id = "org.jetbrains.kotlin.plugin.parcelize", version.ref = "parcelizeVersion" }
 gms-services = { id = "com.google.gms.google-services", version.ref = "gms" }
 crashlytic = { id = "com.google.firebase.crashlytics", version.ref = "crashlytic" }
-

@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,6 +39,19 @@ internal fun AiSmartCategoryCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
+    val coverRequest = remember(category.coverPath) {
+        category.coverPath?.let { path ->
+            ImageRequest.Builder(context)
+                .data(File(path))
+                .crossfade(true)
+                .build()
+        }
+    }
+    val sizeLabel = remember(category.files) {
+        category.totalSizeInBytes.formatStorageSize()
+    }
+
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -47,12 +61,9 @@ internal fun AiSmartCategoryCard(
             .background(MaterialTheme.colorScheme.secondaryContainer),
         contentAlignment = Alignment.Center,
     ) {
-        if (category.coverPath != null) {
+        if (coverRequest != null) {
             AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(File(category.coverPath))
-                    .crossfade(true)
-                    .build(),
+                model = coverRequest,
                 contentDescription = category.title,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop,
@@ -95,7 +106,7 @@ internal fun AiSmartCategoryCard(
                 text = stringResource(
                     R.string.category_photo_count,
                     category.count,
-                    category.totalSizeInBytes.formatStorageSize(),
+                    sizeLabel,
                 ),
                 style = MaterialTheme.typography.labelSmall.copy(
                     color = Color.White.copy(alpha = 0.9f),

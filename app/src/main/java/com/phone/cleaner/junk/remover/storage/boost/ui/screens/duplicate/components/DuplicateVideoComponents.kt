@@ -2,7 +2,6 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.compon
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -55,7 +54,6 @@ internal fun DuplicateVideoList(
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item(key = "keep_best_shots") {
             KeepOptionCard(
@@ -65,47 +63,29 @@ internal fun DuplicateVideoList(
             )
         }
 
-        itemsIndexed(
-            items = groups,
-            key = { index, group ->
-                "group_${index}_${group.files.firstOrNull()?.path.orEmpty()}"
-            },
-        ) { _, group ->
-            DuplicateVideoGroupCard(
-                group = group,
-                selectedPaths = selectedPaths,
-                onToggle = onToggle,
-                onPlay = onPlay,
-            )
-        }
-    }
-}
-
-@Composable
-internal fun DuplicateVideoGroupCard(
-    group: DuplicateGroup,
-    selectedPaths: Set<String>,
-    onToggle: (String) -> Unit,
-    onPlay: (String) -> Unit,
-) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        group.files.forEachIndexed { index, file ->
-            DuplicateVideoListItem(
-                file = file,
-                isSelected = file.path in selectedPaths,
-                isChild = index > 0,
-                onToggle = { onToggle(file.path) },
-                onPlay = { onPlay(file.path) },
-            )
+        groups.forEachIndexed { groupIndex, group ->
+            itemsIndexed(
+                items = group.files,
+                key = { _, file -> "group_${groupIndex}_${file.path}" },
+            ) { rowIndex, file ->
+                DuplicateVideoListItem(
+                    modifier = Modifier.padding(
+                        top = duplicateRowTopSpacing(groupIndex, rowIndex, hasLeadingItem = true),
+                    ),
+                    file = file,
+                    isSelected = file.path in selectedPaths,
+                    isChild = rowIndex > 0,
+                    onToggle = { onToggle(file.path) },
+                    onPlay = { onPlay(file.path) },
+                )
+            }
         }
     }
 }
 
 @Composable
 internal fun DuplicateVideoListItem(
+    modifier: Modifier = Modifier,
     file: MediaFile,
     isSelected: Boolean,
     isChild: Boolean,
@@ -113,7 +93,7 @@ internal fun DuplicateVideoListItem(
     onPlay: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isChild) {

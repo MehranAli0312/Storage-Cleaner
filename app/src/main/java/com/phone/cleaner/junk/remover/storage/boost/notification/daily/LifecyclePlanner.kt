@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.notification.daily
 
 import android.content.Context
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 

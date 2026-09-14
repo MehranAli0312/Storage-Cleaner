@@ -18,7 +18,4 @@ data class BatteryOptimizeStepUi(
 ) {
     val isVisible: Boolean
         get() = status != BatteryOptimizeStepStatus.HIDDEN
-
-    val isCompleted: Boolean
-        get() = status == BatteryOptimizeStepStatus.COMPLETED
 }

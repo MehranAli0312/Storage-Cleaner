@@ -7,30 +7,22 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.BottomAppBar
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
@@ -43,15 +35,16 @@ import com.phone.cleaner.junk.remover.storage.boost.notification.daily.Notificat
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionRoutes
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
-import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.DashboardNavGraph
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.bottomBarRoutes
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.BottomNavigationBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.BottomNavItem
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.DashboardBottomBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.LocalInScreenBottomBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomSheet.ExitPopUp
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.GrayGeneric
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.NotificationConsentViewModel
 import com.phone.cleaner.junk.remover.storage.boost.widget.WidgetNavigation
 import org.koin.compose.koinInject
@@ -205,12 +198,101 @@ fun DashboardScreen(
         }
     }
 
-    val shouldShowBottomBar = currentRoute in bottomBarRoutes
-    val shouldShowPermissionNotice = shouldShowBottomBar &&
-        permissionUiState.showNotice &&
-        !AppPermissionRoutes.hasInScreenPermissionUi(currentRoute)
+    val visibleEntries by navController.visibleEntries.collectAsState()
+    val visibleRoutes = visibleEntries.map { it.destination.route }
+    val isBottomBarRouteVisible = visibleRoutes.any { it in bottomBarRoutes }
+    val shouldShowBottomBar = isBottomBarRouteVisible && visibleRoutes.all { it in bottomBarRoutes }
 
-    CompositionLocalProvider(LocalAppPermissionManager provides permissionManager) {
+    val onPermissionGoClick: () -> Unit = {
+        if (navController.acceptNavigationClick()) {
+            when (permissionUiState.activePermission) {
+                AppPermission.AllFilesAccess -> {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        permissionManager.openPermissionSettings(context)
+                    } else {
+                        legacyStorageLauncher.launch(
+                            arrayOf(
+                                Manifest.permission.READ_EXTERNAL_STORAGE,
+                                Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                            ),
+                        )
+                    }
+                }
+
+                AppPermission.ModifySystemSettings -> {
+                    permissionManager.openPermissionSettings(context)
+                }
+
+                AppPermission.ReadContacts -> {
+                    if (activity != null &&
+                        AppPermissionChecker.shouldRequestContactsRuntime(
+                            activity = activity,
+                            hasAttemptedRequest = contactsPermissionAttempted.value,
+                        )
+                    ) {
+                        contactsPermissionLauncher.launch(
+                            ContactPermissionHelper.readWritePermissions,
+                        )
+                    } else {
+                        permissionManager.openPermissionSettings(context)
+                    }
+                }
+
+                AppPermission.UsageAccess -> {
+                    permissionManager.openPermissionSettings(context)
+                }
+
+                AppPermission.NotificationAccess -> {
+                    permissionManager.openPermissionSettings(context)
+                }
+
+                AppPermission.CalendarAccess -> {
+                    if (activity != null &&
+                        AppPermissionChecker.shouldRequestCalendarRuntime(
+                            activity = activity,
+                            hasAttemptedRequest = calendarPermissionAttempted.value,
+                        )
+                    ) {
+                        calendarPermissionLauncher.launch(
+                            CalendarPermissionHelper.readWritePermissions,
+                        )
+                    } else {
+                        permissionManager.openPermissionSettings(context)
+                    }
+                }
+            }
+        }
+    }
+
+    val onBeforeBottomNavigate: (BottomNavItem) -> Boolean = { item ->
+        val permission = AppPermissionRoutes.permissionForRoute(item.route)
+        if (permission != null &&
+            !AppPermissionChecker.isGranted(context, permission)
+        ) {
+            permissionManager.requestAttention(permission)
+        }
+        true
+    }
+
+    val bottomBar: @Composable (NavDestination?) -> Unit = { destination ->
+        DashboardBottomBar(
+            navController = navController,
+            destination = destination,
+            permissionUiState = permissionUiState,
+            onPermissionGoClick = onPermissionGoClick,
+            onBeforeNavigate = onBeforeBottomNavigate,
+        )
+    }
+
+    val inScreenBottomBar = InScreenBottomBar(
+        isVisible = isBottomBarRouteVisible && !shouldShowBottomBar,
+        content = bottomBar,
+    )
+
+    CompositionLocalProvider(
+        LocalAppPermissionManager provides permissionManager,
+        LocalInScreenBottomBar provides inScreenBottomBar,
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -221,100 +303,8 @@ fun DashboardScreen(
                 )
             }
 
-            if (shouldShowPermissionNotice) {
-                Spacer(Modifier.height(10.dp))
-                PermissionNoticeCard(
-                    permission = permissionUiState.activePermission,
-                    pulseTrigger = permissionUiState.pulseTrigger,
-                    onGoClick = {
-                        if (navController.acceptNavigationClick()) {
-                            when (permissionUiState.activePermission) {
-                                AppPermission.AllFilesAccess -> {
-                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                                        permissionManager.openPermissionSettings(context)
-                                    } else {
-                                        legacyStorageLauncher.launch(
-                                            arrayOf(
-                                                Manifest.permission.READ_EXTERNAL_STORAGE,
-                                                Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                                            ),
-                                        )
-                                    }
-                                }
-
-                                AppPermission.ModifySystemSettings -> {
-                                    permissionManager.openPermissionSettings(context)
-                                }
-
-                                AppPermission.ReadContacts -> {
-                                    if (activity != null &&
-                                        AppPermissionChecker.shouldRequestContactsRuntime(
-                                            activity = activity,
-                                            hasAttemptedRequest = contactsPermissionAttempted.value,
-                                        )
-                                    ) {
-                                        contactsPermissionLauncher.launch(
-                                            ContactPermissionHelper.readWritePermissions,
-                                        )
-                                    } else {
-                                        permissionManager.openPermissionSettings(context)
-                                    }
-                                }
-
-                                AppPermission.UsageAccess -> {
-                                    permissionManager.openPermissionSettings(context)
-                                }
-
-                                AppPermission.NotificationAccess -> {
-                                    permissionManager.openPermissionSettings(context)
-                                }
-
-                                AppPermission.CalendarAccess -> {
-                                    if (activity != null &&
-                                        AppPermissionChecker.shouldRequestCalendarRuntime(
-                                            activity = activity,
-                                            hasAttemptedRequest = calendarPermissionAttempted.value,
-                                        )
-                                    ) {
-                                        calendarPermissionLauncher.launch(
-                                            CalendarPermissionHelper.readWritePermissions,
-                                        )
-                                    } else {
-                                        permissionManager.openPermissionSettings(context)
-                                    }
-                                }
-                            }
-                        }
-                    },
-                )
-            }
             if (shouldShowBottomBar) {
-                BottomAppBar(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 10.dp, horizontal = 12.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .shadow(
-                            elevation = 15.dp,
-                            shape = RoundedCornerShape(10.dp),
-                            clip = false,
-                            spotColor = GrayGeneric,
-                        ),
-                    containerColor = MaterialTheme.colorScheme.surface
-                ) {
-                    BottomNavigationBar(
-                        navController = navController,
-                        onBeforeNavigate = { item ->
-                            val permission = AppPermissionRoutes.permissionForRoute(item.route)
-                            if (permission != null &&
-                                !AppPermissionChecker.isGranted(context, permission)
-                            ) {
-                                permissionManager.requestAttention(permission)
-                            }
-                            true
-                        },
-                    )
-                }
+                bottomBar(currentBackStackEntry?.destination)
             }
         }
     }

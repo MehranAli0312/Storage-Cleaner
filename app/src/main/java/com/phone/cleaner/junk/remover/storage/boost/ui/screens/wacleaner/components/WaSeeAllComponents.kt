@@ -36,8 +36,6 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaEntity
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.shimmerBlockColor
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.ShimmerBlock

@@ -54,11 +54,16 @@ internal fun PhotoGroupScreenContent(
     onClearSelection: () -> Unit = {},
     onDelete: (onDone: () -> Unit) -> Unit,
 ) {
-    val groups = (uiState as? DuplicateMediaUiState.Content)?.groups.orEmpty()
-    val allFiles = groups.flatMap { it.files }
+    val allFiles = remember(uiState) {
+        (uiState as? DuplicateMediaUiState.Content)?.groups.orEmpty().flatMap { it.files }
+    }
     val selectedCount = selectedPaths.size
-    val totalSelectedBytes = allFiles.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
-    val allSelected = allFiles.isNotEmpty() && allFiles.all { it.path in selectedPaths }
+    val totalSelectedBytes = remember(allFiles, selectedPaths) {
+        allFiles.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
+    }
+    val allSelected = remember(allFiles, selectedPaths) {
+        allFiles.isNotEmpty() && allFiles.all { it.path in selectedPaths }
+    }
 
     val title = if (selectedCount > 0) {
         stringResource(R.string.n_selected, selectedCount)

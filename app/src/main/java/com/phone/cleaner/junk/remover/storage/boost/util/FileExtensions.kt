@@ -6,7 +6,6 @@ import android.os.Build
 import android.os.Environment
 import android.webkit.MimeTypeMap
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaFolder
-import com.example.common.showLog
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import java.io.File

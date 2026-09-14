@@ -23,10 +23,6 @@ object AppPermissionChecker {
         }
     }
 
-    fun allGranted(context: Context, permissions: List<AppPermission>): Boolean {
-        return permissions.all { isGranted(context, it) }
-    }
-
     fun shouldRequestContactsRuntime(
         activity: Activity,
         hasAttemptedRequest: Boolean,

@@ -16,7 +16,6 @@ data class DeleteResult(
 ) {
     val deletedCount: Int get() = deletedPaths.size
     val failedCount: Int get() = failedPaths.size
-    val hasFailures: Boolean get() = failedPaths.isNotEmpty()
 }
 
 object FileDeleter {

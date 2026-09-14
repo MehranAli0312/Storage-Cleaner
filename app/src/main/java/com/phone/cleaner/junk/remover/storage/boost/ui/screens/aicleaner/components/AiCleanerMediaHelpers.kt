@@ -28,8 +28,6 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.LargeFileEntity
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.data.largeFileIconRes
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.shimmerBlockColor
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.ShimmerBlock
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds

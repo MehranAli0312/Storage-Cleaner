@@ -5,6 +5,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.navigation
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.addScreenWithTransitions
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBarHost
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.PhotoCompressPreviewScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.PhotoCompressScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.PhotoCompressSuccessScreen
@@ -32,11 +33,13 @@ fun addPhotoCompressGraph(
             }
             val vm: PhotoCompressViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
             val videoVm: VideoCompressViewModel = koinViewModel(viewModelStoreOwner = parentEntry)
-            CompressDashboardScreen(
-                navController = navController,
-                photoVm = vm,
-                videoVm = videoVm,
-            )
+            InScreenBottomBarHost(destination = entry.destination) {
+                CompressDashboardScreen(
+                    navController = navController,
+                    photoVm = vm,
+                    videoVm = videoVm,
+                )
+            }
         }
         addScreenWithTransitions(
             route = NavRoute.PhotoCompressScreenRoute.route,

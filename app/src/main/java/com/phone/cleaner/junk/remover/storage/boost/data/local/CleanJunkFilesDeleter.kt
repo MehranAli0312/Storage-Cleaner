@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.local
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanJunkResult
-import com.example.common.showLog
 import java.io.File
 
 class CleanJunkFilesDeleter {

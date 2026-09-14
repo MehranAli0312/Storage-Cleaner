@@ -63,17 +63,6 @@ internal fun AppUsageActivityShimmer(
 }
 
 @Composable
-internal fun AppUsageListShimmer(modifier: Modifier = Modifier) {
-    val shimmer = rememberShimmer(shimmerBounds = ShimmerBounds.View)
-
-    AppUsageRowsShimmer(
-        modifier = modifier
-            .fillMaxWidth()
-            .shimmer(shimmer),
-    )
-}
-
-@Composable
 private fun AppUsageRowsShimmer(modifier: Modifier = Modifier) {
     Column(modifier = modifier.padding(horizontal = 16.dp)) {
         repeat(ROW_COUNT) {

@@ -5,7 +5,6 @@ import android.os.Environment
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkFile
 import com.phone.cleaner.junk.remover.storage.boost.util.tempFileExtensions
 import com.phone.cleaner.junk.remover.storage.boost.util.tempFolderNames
-import com.example.common.showLog
 import java.io.File
 
 class TempFilesScanner(private val context: Context) {

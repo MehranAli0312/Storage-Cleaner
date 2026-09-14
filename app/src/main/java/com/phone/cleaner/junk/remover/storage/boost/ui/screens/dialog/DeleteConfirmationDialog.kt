@@ -2,7 +2,6 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -32,10 +31,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.LottieView
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomSheet.ExitDialogButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.BrandGradient
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.brandGradientBackground
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 

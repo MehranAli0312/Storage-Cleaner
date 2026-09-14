@@ -16,8 +16,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDayFactory
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDurationLabel
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageWeek
 import com.phone.cleaner.junk.remover.storage.boost.util.usage.toUsageDurationLabel
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import java.text.SimpleDateFormat
 import java.util.Date
 
@@ -140,12 +138,6 @@ internal fun weekRangeText(week: UsageWeek): String {
 private fun formatDay(timeMs: Long, pattern: String): String {
     val locale = LocalConfiguration.current.locales[0]
     return SimpleDateFormat(pattern, locale).format(Date(timeMs))
-}
-
-internal fun AppUsageMetric.chipWidth(): Dp = when (this) {
-    AppUsageMetric.SCREEN_TIME -> 118.dp
-    AppUsageMetric.NOTIFICATIONS -> 168.dp
-    AppUsageMetric.TIMES_OPENED -> 132.dp
 }
 
 @Composable

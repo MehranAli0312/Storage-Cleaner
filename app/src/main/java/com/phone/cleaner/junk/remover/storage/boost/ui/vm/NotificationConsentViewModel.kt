@@ -10,7 +10,6 @@ import com.phone.cleaner.junk.remover.storage.boost.notification.daily.Notificat
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
@@ -29,8 +28,6 @@ class NotificationConsentViewModel(
     )
 
     private val _systemPermissionGranted = MutableStateFlow(poster.hasSystemPermission())
-
-    val systemPermissionGranted: StateFlow<Boolean> = _systemPermissionGranted.asStateFlow()
 
     val enabled: StateFlow<Boolean> =
         combine(consent, _systemPermissionGranted) { hasConsent, hasPermission ->

@@ -8,6 +8,4 @@ data class ContactRecord(
     val primaryEmail: String?,
     val photoUri: String?,
     val hasStructuredGivenOrFamily: Boolean = false,
-) {
-    val selectionKey: String get() = id.toString()
-}
+)

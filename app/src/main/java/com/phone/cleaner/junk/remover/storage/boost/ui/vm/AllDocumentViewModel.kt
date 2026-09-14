@@ -7,7 +7,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.AllDocumentEnt
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AllDocumentsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
 import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
-import com.phone.cleaner.junk.remover.storage.boost.util.refreshMediaStore
 import com.phone.cleaner.junk.remover.storage.boost.util.states.AllDocumentsExtractionState
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import kotlinx.coroutines.Dispatchers
@@ -34,27 +33,6 @@ class AllDocumentViewModel(
         return StoragePermissionCompat.hasStorageAccess(activity)
     }
 
-    fun refreshMedia(
-        myContext: Context,
-        callback: () -> Unit
-    ) {
-        viewModelScope.launch {
-            documentsStateUpdate()
-            getAllDocuments(myContext)
-            callback.invoke()
-        }
-    }
-
-    fun refreshMediaByPath(myContext: Context, path: String, callback: () -> Unit) {
-        viewModelScope.launch {
-            refreshMediaStore(myContext, path) {
-                documentsStateUpdate()
-                getAllDocuments(myContext)
-                callback.invoke()
-            }
-        }
-    }
-
     fun deleteFiles(
         paths: List<String>,
         onResult: (DeleteResult) -> Unit = {},
@@ -79,16 +57,6 @@ class AllDocumentViewModel(
     fun cancelDocumentsLoading() {
         loadingJobDocuments?.cancel()
         loadingJobDocuments = null
-    }
-
-    fun documentsStateUpdate(
-        clearCache: Boolean = true,
-        newState: AllDocumentsExtractionState = AllDocumentsExtractionState.Loading
-    ) {
-        if (clearCache) {
-            allDocumentsCache.clear()
-        }
-        _documentsState.value = newState
     }
 
     fun getAllDocuments(context: Context) {

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="deletion_success_deleted_items">
+        <item quantity="one">Видалений елемент</item>
+        <item quantity="few">Видалені елементи</item>
+        <item quantity="many">Видалених елементів</item>
+        <item quantity="other">Видалені елементи</item>
+    </plurals>
+    <plurals name="contact_backup_count_header">
+        <item quantity="one">%1$d резервна копія</item>
+        <item quantity="few">%1$d резервні копії</item>
+        <item quantity="many">%1$d резервних копій</item>
+        <item quantity="other">%1$d резервної копії</item>
+    </plurals>
+</resources>

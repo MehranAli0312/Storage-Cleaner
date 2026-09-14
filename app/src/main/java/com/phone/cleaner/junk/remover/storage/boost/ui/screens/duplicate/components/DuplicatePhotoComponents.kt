@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -55,7 +54,6 @@ internal fun DuplicatePhotoContent(
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         if (showKeepBestShots) {
             item(key = "keep_best_shots") {
@@ -67,47 +65,29 @@ internal fun DuplicatePhotoContent(
             }
         }
 
-        itemsIndexed(
-            items = groups,
-            key = { index, group ->
-                "group_${index}_${group.files.firstOrNull()?.path.orEmpty()}"
-            },
-        ) { _, group ->
-            DuplicatePhotoGroupCard(
-                group = group,
-                selectedPaths = selectedPaths,
-                onToggle = onToggle,
-                onPreview = onPreview,
-            )
-        }
-    }
-}
-
-@Composable
-internal fun DuplicatePhotoGroupCard(
-    group: DuplicateGroup,
-    selectedPaths: Set<String>,
-    onToggle: (String) -> Unit,
-    onPreview: (String) -> Unit,
-) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        group.files.forEachIndexed { index, file ->
-            DuplicatePhotoListItem(
-                file = file,
-                isSelected = file.path in selectedPaths,
-                isChild = index > 0,
-                onToggle = { onToggle(file.path) },
-                onPreview = { onPreview(file.path) },
-            )
+        groups.forEachIndexed { groupIndex, group ->
+            itemsIndexed(
+                items = group.files,
+                key = { _, file -> "group_${groupIndex}_${file.path}" },
+            ) { rowIndex, file ->
+                DuplicatePhotoListItem(
+                    modifier = Modifier.padding(
+                        top = duplicateRowTopSpacing(groupIndex, rowIndex, showKeepBestShots),
+                    ),
+                    file = file,
+                    isSelected = file.path in selectedPaths,
+                    isChild = rowIndex > 0,
+                    onToggle = { onToggle(file.path) },
+                    onPreview = { onPreview(file.path) },
+                )
+            }
         }
     }
 }
 
 @Composable
 internal fun DuplicatePhotoListItem(
+    modifier: Modifier = Modifier,
     file: MediaFile,
     isSelected: Boolean,
     isChild: Boolean,
@@ -115,7 +95,7 @@ internal fun DuplicatePhotoListItem(
     onPreview: () -> Unit,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (isChild) {

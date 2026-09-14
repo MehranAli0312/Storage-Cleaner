@@ -9,7 +9,6 @@ import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.animateLottieCompositionAsState
 import com.airbnb.lottie.compose.rememberLottieComposition
-import com.phone.cleaner.junk.remover.storage.boost.R
 
 @Composable
 fun LottieView(

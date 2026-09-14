@@ -86,7 +86,6 @@ class NotificationSettings private constructor(
     val candidateCooldownDays: Int get() = long(NotificationConfig.CANDIDATE_COOLDOWN_DAYS).toInt()
     val graceHours: Int get() = long(NotificationConfig.GRACE_HOURS).toInt()
     val heavyStalenessDays: Int get() = long(NotificationConfig.HEAVY_STALENESS_DAYS).toInt()
-    val heavyScanIntervalDays: Long get() = long(NotificationConfig.HEAVY_SCAN_INTERVAL_DAYS)
     val scoreCap: Double get() = double(NotificationConfig.SCORE_CAP)
     val ignoresToSlow: Int get() = long(NotificationConfig.IGNORES_TO_SLOW).toInt()
     val ignoresToPause: Int get() = long(NotificationConfig.IGNORES_TO_PAUSE).toInt()

@@ -2,7 +2,6 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,20 +13,17 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -78,22 +74,11 @@ fun ContactsScreen(
         viewModel.loadHub(context)
     }
 
-    fun navigateBackToHome() {
-        navController.navigate(NavRoute.HomeScreenRoute.route) {
-            popUpTo(navController.graph.id) {
-                saveState = true
-            }
-            launchSingleTop = true
-            restoreState = true
-        }
-    }
-
     fun onAllowAccessClick() {
         if (navController.acceptNavigationClick()) {
-            val hostActivity = activity
-            if (hostActivity != null &&
+            if (activity != null &&
                 AppPermissionChecker.shouldRequestContactsRuntime(
-                    activity = hostActivity,
+                    activity = activity,
                     hasAttemptedRequest = contactsPermissionAttempted,
                 )
             ) {

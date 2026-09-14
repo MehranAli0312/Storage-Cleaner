@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="deletion_success_deleted_items">
+        <item quantity="other">削除した項目</item>
+    </plurals>
+    <plurals name="contact_backup_count_header">
+        <item quantity="other">%1$d 件のバックアップ</item>
+    </plurals>
+</resources>

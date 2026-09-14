@@ -215,9 +215,3 @@ fun goToHome(navController: NavHostController) {
         launchSingleTop = true
     }
 }
-
-fun goToOnboard(navController: NavHostController) {
-    navController.navigate(NavRoute.OnboardScreenRoute.route) {
-        popUpTo(NavRoute.LanguageScreenRoute.route) { inclusive = true }
-    }
-}

@@ -35,7 +35,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.BoxCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.PlaceHolder
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.data.docIconRes
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
 import java.io.File
 

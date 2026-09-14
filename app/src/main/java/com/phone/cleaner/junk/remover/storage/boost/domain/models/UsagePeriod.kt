@@ -11,9 +11,7 @@ data class UsageRange(
     val startMs: Long,
     val endMs: Long,
     val dayStarts: List<Long>,
-) {
-    val dayCount: Int get() = dayStarts.size
-}
+)
 
 object UsageRangeFactory {
 

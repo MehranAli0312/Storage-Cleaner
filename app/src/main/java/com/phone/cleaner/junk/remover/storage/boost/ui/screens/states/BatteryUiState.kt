@@ -31,9 +31,6 @@ data class BatteryUiState(
     val currentLabel: String
         get() = if (currentMa != 0) "${kotlin.math.abs(currentMa)} mA" else "—"
 
-    val levelLabel: String
-        get() = if (level in 0..100) "$level%" else "—"
-
     val visibleOptimizeSteps: List<BatteryOptimizeStepUi>
         get() = optimizeSteps.filter { it.isVisible }
 

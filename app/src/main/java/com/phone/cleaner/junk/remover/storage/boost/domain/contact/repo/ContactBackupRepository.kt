@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo
 
-import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.BackedUpContact
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.ContactBackupDetail
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.ContactBackupRestoreResult
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.ContactBackupSummary

@@ -16,7 +16,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -26,8 +25,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
+import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hierarchy
-import androidx.navigation.compose.currentBackStackEntryAsState
 import com.phone.cleaner.junk.remover.storage.boost.ui.animation.AppAnimation
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
@@ -35,6 +34,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationCli
 @Composable
 fun BottomNavigationBar(
     navController: NavController,
+    selectedDestination: NavDestination?,
     onBeforeNavigate: (BottomNavItem) -> Boolean = { true },
 ) {
     val items = BottomNavItem.ordered
@@ -51,11 +51,9 @@ fun BottomNavigationBar(
                 modifier = Modifier.fillMaxSize(),
                 containerColor = Color.Transparent
             ) {
-                val navBackStackEntry by navController.currentBackStackEntryAsState()
-                val currentDestination = navBackStackEntry?.destination
                 items.forEach { item ->
                     val selected =
-                        currentDestination?.hierarchy?.any { it.route == item.route } == true
+                        selectedDestination?.hierarchy?.any { it.route == item.route } == true
 
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,

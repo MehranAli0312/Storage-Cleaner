@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="deletion_success_deleted_items">
+        <item quantity="one">รายการที่ลบ</item>
+        <item quantity="other">รายการที่ลบ</item>
+    </plurals>
+    <plurals name="contact_backup_count_header">
+        <item quantity="one">ข้อมูลสำรอง %1$d รายการ</item>
+        <item quantity="other">ข้อมูลสำรอง %1$d รายการ</item>
+    </plurals>
+</resources>

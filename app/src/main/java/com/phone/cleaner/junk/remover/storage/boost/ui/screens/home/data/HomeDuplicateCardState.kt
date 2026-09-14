@@ -2,7 +2,6 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateDocumentGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateGroup
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureEmptyType
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
@@ -27,7 +26,7 @@ fun homeFeatureCardState(
 
 fun duplicateGroupCardState(
     uiState: DuplicateMediaUiState,
-    groups: List<DuplicateGroup>,
+    groups: List<DuplicateGroup> = uiState.contentGroups(),
     emptyType: HomeFeatureEmptyType = HomeFeatureEmptyType.Photo,
 ): HomeFeatureCardState {
     val firstFile = groups.firstOrNull()?.files?.firstOrNull()
@@ -42,18 +41,21 @@ fun duplicateGroupCardState(
 
 fun duplicateMediaFilesCardState(
     uiState: DuplicateMediaUiState,
-    files: List<MediaFile>,
     emptyType: HomeFeatureEmptyType = HomeFeatureEmptyType.Photo,
 ): HomeFeatureCardState {
-    val firstFile = files.firstOrNull()
+    val groups = uiState.contentGroups()
+    val firstFile = groups.firstNotNullOfOrNull { it.files.firstOrNull() }
     return homeFeatureCardState(
         type = emptyType,
         isLoading = uiState is DuplicateMediaUiState.Loading || uiState is DuplicateMediaUiState.Idle,
-        totalSizeBytes = files.sumOf { it.sizeInBytes },
+        totalSizeBytes = groups.sumOf { it.totalSizeInBytes },
         firstFilePath = firstFile?.path,
         hasContent = uiState is DuplicateMediaUiState.Content && firstFile != null,
     )
 }
+
+private fun DuplicateMediaUiState.contentGroups(): List<DuplicateGroup> =
+    (this as? DuplicateMediaUiState.Content)?.groups.orEmpty()
 
 fun duplicateDocumentCardState(
     uiState: DuplicateDocumentUiState,

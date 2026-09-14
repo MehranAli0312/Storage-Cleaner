@@ -13,10 +13,6 @@ object SpecialMediaFilters {
         "mp4", "mkv", "avi", "mov", "3gp", "webm", "flv", "wmv", "mpeg", "mpg", "m4v"
     )
 
-    fun isImageFile(file: File): Boolean {
-        return file.extension.lowercase() in imageExtensions
-    }
-
     fun isVideoFile(file: File): Boolean {
         return file.extension.lowercase() in videoExtensions
     }

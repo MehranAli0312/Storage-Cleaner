@@ -56,8 +56,12 @@ fun ImageCategoryListScreen(
     val selectedPaths by viewModel.selectedPaths.collectAsStateWithLifecycle()
     val allFiles = category?.files.orEmpty()
     val selectedCount = selectedPaths.size
-    val totalSelectedBytes = allFiles.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
-    val allSelected = allFiles.isNotEmpty() && allFiles.all { it.path in selectedPaths }
+    val totalSelectedBytes = remember(allFiles, selectedPaths) {
+        allFiles.filter { it.path in selectedPaths }.sumOf { it.sizeInBytes }
+    }
+    val allSelected = remember(allFiles, selectedPaths) {
+        allFiles.isNotEmpty() && allFiles.all { it.path in selectedPaths }
+    }
 
     var showDeleteDialog by remember { mutableStateOf(false) }
 

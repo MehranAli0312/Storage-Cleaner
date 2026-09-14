@@ -25,8 +25,4 @@ object ContactPermissionHelper {
             Manifest.permission.WRITE_CONTACTS,
         ) == PackageManager.PERMISSION_GRANTED
     }
-
-    fun hasReadWriteContacts(context: Context): Boolean {
-        return hasReadContacts(context) && hasWriteContacts(context)
-    }
 }

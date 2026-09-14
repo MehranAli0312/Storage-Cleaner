@@ -1,6 +1,4 @@
 <resources>
-    <color name="splash_background">#FF080B0F</color>
-
     <color name="notif_meter_track">#FF2B303B</color>
     <color name="notif_meter_label">#FF8FC0FF</color>
 </resources>
