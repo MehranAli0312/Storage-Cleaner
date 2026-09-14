@@ -243,6 +243,7 @@
     <string name="save_size">Tiết kiệm %1$s</string>
     <string name="save_photos_failed">Không lưu được ảnh. Vui lòng thử lại.</string>
     <string name="video_player">Trình phát video</string>
+    <string name="image_viewer">Trình xem ảnh</string>
     <string name="contacts">Danh bạ</string>
     <string name="contact_section_duplicates">Trùng lặp</string>
     <string name="contact_section_incomplete">Chưa đầy đủ</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">Bắt đầu nén</string>
     <string name="great_save">Tuyệt! Bạn có thể tiết kiệm %1$s</string>
     <string name="compression_complete">Đã nén xong!</string>
+    <string name="compressing_video">Đang nén video…</string>
+    <string name="compressing_video_hint">Vui lòng giữ ứng dụng mở cho đến khi hoàn tất</string>
+    <string name="compression_ready_hint">Video đã nén của bạn đã sẵn sàng</string>
     <string name="save_now">Tiết kiệm %1$s ngay</string>
     <string name="compress_success_hint">Giữ bản mới và xóa bản gốc để giải phóng bộ nhớ.</string>
     <string name="keep_both">Giữ cả hai</string>

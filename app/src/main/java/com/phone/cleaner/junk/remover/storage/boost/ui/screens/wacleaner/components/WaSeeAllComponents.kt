@@ -54,6 +54,7 @@ internal fun WaMediaGrid(
     mediaType: WhatsAppMediaType,
     onToggle: (String) -> Unit,
     onPlay: (String) -> Unit,
+    onPreview: (String) -> Unit,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(3),
@@ -69,6 +70,7 @@ internal fun WaMediaGrid(
                 isSelected = entity.path in selectedPaths,
                 onToggle = { onToggle(entity.path) },
                 onPlay = { onPlay(entity.path) },
+                onPreview = { onPreview(entity.path) },
             )
         }
     }
@@ -81,10 +83,12 @@ internal fun WaMediaGridItem(
     isSelected: Boolean,
     onToggle: () -> Unit,
     onPlay: () -> Unit,
+    onPreview: () -> Unit,
 ) {
     val thumbShape = RoundedCornerShape(8.dp)
+    val onOpen = if (mediaType == WhatsAppMediaType.VIDEO) onPlay else onPreview
 
-    Column(modifier = Modifier.clickable(onClick = onToggle)) {
+    Column(modifier = Modifier.clickable(onClick = onOpen)) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()

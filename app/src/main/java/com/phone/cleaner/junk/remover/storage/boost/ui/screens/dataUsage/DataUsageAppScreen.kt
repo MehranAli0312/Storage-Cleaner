@@ -47,6 +47,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageFilterChip
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.sharePercentText
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.DataUsageContent
@@ -104,7 +106,7 @@ fun DataUsageAppScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = null,
@@ -121,8 +123,10 @@ fun DataUsageAppScreen(
                 permission = AppPermission.UsageAccess,
                 pulseTrigger = permissionState.pulseTrigger,
                 onGoClick = {
-                    permissionManager.requestAttention(AppPermission.UsageAccess)
-                    permissionManager.openPermissionSettings(context)
+                    if (navController.acceptNavigationClick()) {
+                        permissionManager.requestAttention(AppPermission.UsageAccess)
+                        permissionManager.openPermissionSettings(context)
+                    }
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -142,7 +146,11 @@ fun DataUsageAppScreen(
             else -> DataUsageAppBody(
                 usage = usage,
                 totalBytes = (content as? DataUsageContent.Ready)?.report?.totalBytes ?: 0L,
-                onLimitClick = { context.openAppDataUsageSettings(packageName) },
+                onLimitClick = {
+                    if (navController.acceptNavigationClick()) {
+                        context.openAppDataUsageSettings(packageName)
+                    }
+                },
                 modifier = Modifier.weight(1f),
             )
         }

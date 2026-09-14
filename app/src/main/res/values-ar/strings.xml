@@ -243,6 +243,7 @@
     <string name="save_size">توفير %1$s</string>
     <string name="save_photos_failed">تعذّر حفظ الصور. يرجى المحاولة مرة أخرى.</string>
     <string name="video_player">مشغل الفيديو</string>
+    <string name="image_viewer">عارض الصور</string>
     <string name="contacts">جهات الاتصال</string>
     <string name="contact_section_duplicates">المكررة</string>
     <string name="contact_section_incomplete">غير المكتملة</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">ابدأ الضغط</string>
     <string name="great_save">رائع! يمكنك توفير %1$s</string>
     <string name="compression_complete">اكتمل الضغط!</string>
+    <string name="compressing_video">جارٍ ضغط الفيديو…</string>
+    <string name="compressing_video_hint">يرجى إبقاء التطبيق مفتوحًا حتى الانتهاء</string>
+    <string name="compression_ready_hint">الفيديو المضغوط جاهز</string>
     <string name="save_now">وفّر %1$s الآن</string>
     <string name="compress_success_hint">احتفظ بالنسخة الجديدة واحذف الأصلية لتحرير مساحة.</string>
     <string name="keep_both">الاحتفاظ بالاثنين</string>

@@ -40,6 +40,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactMenuCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactPermissionRequiredContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactSectionHeader
@@ -87,16 +89,18 @@ fun ContactsScreen(
     }
 
     fun onAllowAccessClick() {
-        val hostActivity = activity
-        if (hostActivity != null &&
-            AppPermissionChecker.shouldRequestContactsRuntime(
-                activity = hostActivity,
-                hasAttemptedRequest = contactsPermissionAttempted,
-            )
-        ) {
-            contactsPermissionLauncher.launch(ContactPermissionHelper.readWritePermissions)
-        } else {
-            permissionManager.openPermissionSettings(context, AppPermission.ReadContacts)
+        if (navController.acceptNavigationClick()) {
+            val hostActivity = activity
+            if (hostActivity != null &&
+                AppPermissionChecker.shouldRequestContactsRuntime(
+                    activity = hostActivity,
+                    hasAttemptedRequest = contactsPermissionAttempted,
+                )
+            ) {
+                contactsPermissionLauncher.launch(ContactPermissionHelper.readWritePermissions)
+            } else {
+                permissionManager.openPermissionSettings(context, AppPermission.ReadContacts)
+            }
         }
     }
 
@@ -113,7 +117,7 @@ fun ContactsScreen(
                     contentDescription = stringResource(R.string.item_settings),
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.bounceClick {
-                        navController.navigate(NavRoute.SettingScreenRoute.route)
+                        navController.navigateOnClick(NavRoute.SettingScreenRoute.route)
                     },
                 )
             },
@@ -159,8 +163,10 @@ fun ContactsScreen(
                                     item = item,
                                     isCountLoading = state.isRefreshing,
                                     onClick = {
-                                        permissionManager.runWithRoute(item.route) {
-                                            navController.navigate(item.route)
+                                        if (navController.acceptNavigationClick()) {
+                                            permissionManager.runWithRoute(item.route) {
+                                                navController.navigate(item.route)
+                                            }
                                         }
                                     },
                                     modifier = Modifier.padding(bottom = 8.dp),

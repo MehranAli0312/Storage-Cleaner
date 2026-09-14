@@ -33,6 +33,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatteryCompletePhase
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatteryOptimizingPhase
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryViewModel
@@ -72,7 +74,7 @@ fun BatteryInfoScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = null,
@@ -106,10 +108,12 @@ fun BatteryInfoScreen(
             Column {
                 AnimatedButton(
                     onClick = {
-                        navController.popBackStack(
-                            route = NavRoute.BatteryManagerScreenRoute.route,
-                            inclusive = true,
-                        )
+                        if (navController.acceptNavigationClick()) {
+                            navController.popBackStack(
+                                route = NavRoute.BatteryManagerScreenRoute.route,
+                                inclusive = true,
+                            )
+                        }
                     },
                 ) {
                     Text(

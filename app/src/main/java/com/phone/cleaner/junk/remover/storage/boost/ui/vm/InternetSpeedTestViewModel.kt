@@ -118,6 +118,7 @@ class InternetSpeedTestViewModel(
     }
 
     fun onTryAgainClicked() {
+        if (_uiState.value.isRunning) return
         hasStartedTest = false
         _uiState.value = InternetSpeedTestUiState(
             phase = SpeedTestPhase.IDLE,

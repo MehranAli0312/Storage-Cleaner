@@ -243,6 +243,7 @@
     <string name="save_size">节省 %1$s</string>
     <string name="save_photos_failed">保存照片失败，请重试。</string>
     <string name="video_player">视频播放器</string>
+    <string name="image_viewer">图片查看器</string>
     <string name="contacts">联系人</string>
     <string name="contact_section_duplicates">重复项</string>
     <string name="contact_section_incomplete">不完整</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">开始压缩</string>
     <string name="great_save">太好了！可节省 %1$s</string>
     <string name="compression_complete">压缩完成！</string>
+    <string name="compressing_video">正在压缩视频…</string>
+    <string name="compressing_video_hint">请保持应用打开直到完成</string>
+    <string name="compression_ready_hint">压缩后的视频已准备就绪</string>
     <string name="save_now">立即节省 %1$s</string>
     <string name="compress_success_hint">保留新版本并删除原文件以释放空间。</string>
     <string name="keep_both">两者都保留</string>

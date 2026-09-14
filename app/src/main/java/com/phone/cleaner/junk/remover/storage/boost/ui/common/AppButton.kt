@@ -49,8 +49,9 @@ fun AppButton(
     trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(cornerRadius)
+    val throttledOnClick = rememberThrottledClick(onClick)
     val clickableModifier = if (enabled) {
-        Modifier.bounceClick(onClick = onClick)
+        Modifier.bounceClick(onClick = throttledOnClick)
     } else {
         Modifier
     }

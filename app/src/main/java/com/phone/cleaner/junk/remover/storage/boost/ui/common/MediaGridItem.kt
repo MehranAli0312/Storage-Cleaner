@@ -44,8 +44,8 @@ fun MediaGrid(
     selectedPaths: Set<String>,
     onToggle: (String) -> Unit,
     onPlay: (String) -> Unit = {},
+    onPreview: (String) -> Unit = {},
     showCheckbox: Boolean = true,
-    onItemClick: ((String) -> Unit)? = null,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(cell),
@@ -61,8 +61,7 @@ fun MediaGrid(
                 isSelected = file.path in selectedPaths,
                 showCheckbox = showCheckbox,
                 onToggle = { onToggle(file.path) },
-                onPlay = { onPlay(file.path) },
-                onItemClick = onItemClick?.let { click -> { click(file.path) } },
+                onOpen = { if (isVideo) onPlay(file.path) else onPreview(file.path) },
             )
         }
     }
@@ -75,11 +74,9 @@ private fun MediaGridItem(
     isSelected: Boolean,
     showCheckbox: Boolean,
     onToggle: () -> Unit,
-    onPlay: () -> Unit,
-    onItemClick: (() -> Unit)?,
+    onOpen: () -> Unit,
 ) {
-    val onThumbnailClick = onItemClick ?: onToggle
-    Column(modifier = Modifier.clickable(onClick = onThumbnailClick)) {
+    Column(modifier = Modifier.clickable(onClick = onOpen)) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -102,10 +99,7 @@ private fun MediaGridItem(
                     contentDescription = null,
                     modifier = Modifier
                         .align(Alignment.Center)
-                        .bounceClick {
-                            if (onItemClick != null) onItemClick()
-                            else onPlay()
-                        },
+                        .bounceClick(onClick = onOpen),
                 )
             }
         }

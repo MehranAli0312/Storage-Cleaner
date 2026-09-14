@@ -33,6 +33,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateFileList
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateLoadingState
@@ -84,7 +85,7 @@ fun DuplicateFileScreen(
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
-                        .bounceClick { navController.popBackStack() },
+                        .bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = if (allFiles.isNotEmpty()) {

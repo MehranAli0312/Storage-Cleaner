@@ -37,7 +37,9 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.WaEmptySeeAllHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.WaGridShimmer
@@ -127,7 +129,7 @@ fun WASeeAllScreen(
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
                         modifier = Modifier.bounceClick {
-                            navController.popBackStack()
+                            navController.popBackStackOnClick()
                         }
                     )
                 }
@@ -209,8 +211,11 @@ fun WASeeAllScreen(
                     )
                 },
                 onPlay = { path ->
-                    navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                }
+                    navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                },
+                onPreview = { path ->
+                    navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(path))
+                },
             )
         }
 

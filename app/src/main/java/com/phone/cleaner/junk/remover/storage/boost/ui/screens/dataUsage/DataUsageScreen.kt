@@ -42,6 +42,9 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeC
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageAppRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageBreakdownHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.chart.UsageTrendChart
@@ -86,7 +89,7 @@ fun DataUsageScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = null,
@@ -108,8 +111,10 @@ fun DataUsageScreen(
                 permission = AppPermission.UsageAccess,
                 pulseTrigger = permissionState.pulseTrigger,
                 onGoClick = {
-                    permissionManager.requestAttention(AppPermission.UsageAccess)
-                    permissionManager.openPermissionSettings(context)
+                    if (navController.acceptNavigationClick()) {
+                        permissionManager.requestAttention(AppPermission.UsageAccess)
+                        permissionManager.openPermissionSettings(context)
+                    }
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -127,12 +132,14 @@ fun DataUsageScreen(
             is DataUsageContent.Ready -> DataUsageReportContent(
                 report = content.report,
                 onAppClick = { packageName ->
-                    navController.navigate(
+                    navController.navigateOnClick(
                         NavRoute.DataUsageAppScreenRoute.createRoute(packageName),
                     )
                 },
                 onLimitClick = { packageName ->
-                    context.openAppDataUsageSettings(packageName)
+                    if (navController.acceptNavigationClick()) {
+                        context.openAppDataUsageSettings(packageName)
+                    }
                 },
                 modifier = Modifier.weight(1f),
             )

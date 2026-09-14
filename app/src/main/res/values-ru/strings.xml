@@ -243,6 +243,7 @@
     <string name="save_size">Экономия %1$s</string>
     <string name="save_photos_failed">Не удалось сохранить фото. Повторите попытку.</string>
     <string name="video_player">Видеоплеер</string>
+    <string name="image_viewer">Просмотр изображений</string>
     <string name="contacts">Контакты</string>
     <string name="contact_section_duplicates">Дубликаты</string>
     <string name="contact_section_incomplete">Неполные</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">Начать сжатие</string>
     <string name="great_save">Отлично! Вы можете сэкономить %1$s</string>
     <string name="compression_complete">Сжатие завершено!</string>
+    <string name="compressing_video">Сжатие видео…</string>
+    <string name="compressing_video_hint">Не закрывайте приложение до завершения</string>
+    <string name="compression_ready_hint">Сжатое видео готово</string>
     <string name="save_now">Сэкономьте %1$s сейчас</string>
     <string name="compress_success_hint">Оставьте новую версию и удалите оригинал, чтобы освободить место.</string>
     <string name="keep_both">Оставить оба</string>

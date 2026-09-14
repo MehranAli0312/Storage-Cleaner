@@ -46,6 +46,8 @@ import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.allLanguageItems
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.resolveDefaultLanguageCode
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToHome
@@ -133,7 +135,7 @@ fun LocalizeScreen(
                     {
                         Icon(
                             modifier = Modifier.bounceClick {
-                                navController.popBackStack()
+                                navController.popBackStackOnClick()
                             },
                             painter = painterResource(id = R.drawable.ic_back),
                             contentDescription = null,
@@ -145,7 +147,9 @@ fun LocalizeScreen(
                     Row(
                         modifier = Modifier
                             .bounceClick {
-                                applyAndNavigate()
+                                if (navController.acceptNavigationClick()) {
+                                    applyAndNavigate()
+                                }
                             }
                             .clip(RoundedCornerShape(50))
                             .background(brush = BrandGradient.brush, shape = RoundedCornerShape(50))

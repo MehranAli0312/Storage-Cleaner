@@ -34,6 +34,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.FileCleanerFilterR
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.components.FileCleanerEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.components.FileCleanerList
@@ -123,7 +124,7 @@ fun FileCleanerScreen(
                         painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.bounceClick { navController.popBackStack() },
+                        modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                     )
                 }
             },

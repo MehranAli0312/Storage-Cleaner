@@ -60,6 +60,7 @@ fun AnimatedButton(
     )
 
     val shape = RoundedCornerShape(cornerRadius)
+    val throttledOnClick = rememberThrottledClick(onClick)
 
     CompositionLocalProvider(
         LocalShimmerTheme provides creditCardTheme
@@ -78,7 +79,7 @@ fun AnimatedButton(
                 .alpha(if (enabled) 1f else 0.5f)
                 .then(
                     if (enabled) {
-                        Modifier.bounceClick(onClick = onClick)
+                        Modifier.bounceClick(onClick = throttledOnClick)
                     } else {
                         Modifier
                     },

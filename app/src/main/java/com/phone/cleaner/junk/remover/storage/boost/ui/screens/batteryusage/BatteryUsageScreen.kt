@@ -35,6 +35,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.UsageDateSelector
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryDrainRibbon
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryDrainRibbonShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageMessage
@@ -74,16 +76,18 @@ fun BatteryUsageScreen(
     val drainGroups = remember(usage) { usage?.apps.orEmpty().groupedByDrain() }
 
     fun openAppAction(packageName: String, severity: BatteryDrainSeverity) {
-        if (severity == BatteryDrainSeverity.Heavy) {
-            navController.navigate(NavRoute.ProcessManagerScreenRoute.createRoute(packageName))
-            return
-        }
-        runCatching {
-            context.startActivity(
-                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                    data = Uri.fromParts("package", packageName, null)
-                },
-            )
+        if (navController.acceptNavigationClick()) {
+            if (severity == BatteryDrainSeverity.Heavy) {
+                navController.navigate(NavRoute.ProcessManagerScreenRoute.createRoute(packageName))
+                return
+            }
+            runCatching {
+                context.startActivity(
+                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                        data = Uri.fromParts("package", packageName, null)
+                    },
+                )
+            }
         }
     }
 
@@ -99,7 +103,7 @@ fun BatteryUsageScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = {},
@@ -149,11 +153,13 @@ fun BatteryUsageScreen(
                         permission = AppPermission.UsageAccess,
                         pulseTrigger = permissionState.pulseTrigger,
                         onGoClick = {
-                            permissionManager.requestAttention(AppPermission.UsageAccess)
-                            permissionManager.openPermissionSettings(
-                                context,
-                                AppPermission.UsageAccess,
-                            )
+                            if (navController.acceptNavigationClick()) {
+                                permissionManager.requestAttention(AppPermission.UsageAccess)
+                                permissionManager.openPermissionSettings(
+                                    context,
+                                    AppPermission.UsageAccess,
+                                )
+                            }
                         },
                         modifier = Modifier.fillMaxWidth(),
                     )

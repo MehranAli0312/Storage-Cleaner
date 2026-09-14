@@ -35,6 +35,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.UsageAccessRequiredHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerAccessibilitySheet
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerAppList
@@ -149,7 +151,7 @@ fun ProcessManagerScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = if (hasUsageAccess && runningApps.isNotEmpty()) {
@@ -174,7 +176,9 @@ fun ProcessManagerScreen(
             !hasUsageAccess -> UsageAccessRequiredHint(
                 modifier = Modifier.weight(1f),
                 onAllowClick = {
-                    permissionManager.openPermissionSettings(context, AppPermission.UsageAccess)
+                    if (navController.acceptNavigationClick()) {
+                        permissionManager.openPermissionSettings(context, AppPermission.UsageAccess)
+                    }
                 },
             )
 
@@ -209,7 +213,7 @@ fun ProcessManagerScreen(
                         showAccessibilitySheet = true
                         return@AppButton
                     }
-                    beginStopRun()
+                    if (navController.acceptNavigationClick()) beginStopRun()
                 },
                 modifier = Modifier
                     .fillMaxWidth()
@@ -222,8 +226,10 @@ fun ProcessManagerScreen(
         visible = showAccessibilitySheet,
         onDismiss = { showAccessibilitySheet = false },
         onOpenSettings = {
-            pendingStopRequest = true
-            ProcessManagerAccessibility.openAccessibilitySettings(context)
+            if (navController.acceptNavigationClick()) {
+                pendingStopRequest = true
+                ProcessManagerAccessibility.openAccessibilitySettings(context)
+            }
         },
     )
 
@@ -232,21 +238,23 @@ fun ProcessManagerScreen(
         onDismiss = { propertiesApp = null },
         onAction = { action ->
             val app = propertiesApp ?: return@ProcessManagerPropertiesSheet
-            when (action) {
-                ProcessManagerPropertyAction.Settings ->
-                    ProcessManagerAppActions.openSettings(context, app.packageName)
+            if (navController.acceptNavigationClick()) {
+                when (action) {
+                    ProcessManagerPropertyAction.Settings ->
+                        ProcessManagerAppActions.openSettings(context, app.packageName)
 
-                ProcessManagerPropertyAction.Uninstall ->
-                    ProcessManagerAppActions.uninstall(context, app.packageName)
+                    ProcessManagerPropertyAction.Uninstall ->
+                        ProcessManagerAppActions.uninstall(context, app.packageName)
 
-                ProcessManagerPropertyAction.ShareApk ->
-                    scope.launch { ProcessManagerAppActions.shareApk(context, app) }
+                    ProcessManagerPropertyAction.ShareApk ->
+                        scope.launch { ProcessManagerAppActions.shareApk(context, app) }
 
-                ProcessManagerPropertyAction.GooglePlay ->
-                    ProcessManagerAppActions.openPlayStore(context, app.packageName)
+                    ProcessManagerPropertyAction.GooglePlay ->
+                        ProcessManagerAppActions.openPlayStore(context, app.packageName)
 
-                ProcessManagerPropertyAction.Open ->
-                    ProcessManagerAppActions.launchApp(context, app.packageName)
+                    ProcessManagerPropertyAction.Open ->
+                        ProcessManagerAppActions.launchApp(context, app.packageName)
+                }
             }
         },
     )

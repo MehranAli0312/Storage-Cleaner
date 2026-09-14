@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -50,6 +51,7 @@ fun DeleteConfirmationDialog(
     if (!visible) return
 
     var remainingSeconds by remember(visible) { mutableIntStateOf(countdownSeconds) }
+    var isConfirmed by remember(visible) { mutableStateOf(false) }
     val isDeleteEnabled = remainingSeconds == 0
 
     LaunchedEffect(true) {
@@ -131,7 +133,12 @@ fun DeleteConfirmationDialog(
                             brush = BrandGradient.brush,
                             shape = RoundedCornerShape(40.dp),
                         ),
-                    onClick = onConfirm,
+                    onClick = {
+                        if (isDeleteEnabled && !isConfirmed) {
+                            isConfirmed = true
+                            onConfirm()
+                        }
+                    },
                 )
             }
         }

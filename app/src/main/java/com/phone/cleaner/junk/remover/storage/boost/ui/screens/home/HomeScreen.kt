@@ -32,6 +32,8 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissio
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.HomeFixMyPhoneCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeFeatures
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeJunkCard
@@ -157,7 +159,7 @@ fun HomeScreen(
                     contentDescription = stringResource(R.string.item_settings),
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.bounceClick {
-                        navController.navigate(NavRoute.SettingScreenRoute.route)
+                        navController.navigateOnClick(NavRoute.SettingScreenRoute.route)
                     },
                 )
             },
@@ -174,8 +176,10 @@ fun HomeScreen(
                 totalSizeBytes = uiState.totalSelectedSizeBytes,
                 isScanning = uiState.isScanning,
             ) {
-                permissionManager.runWithRoute(NavRoute.JunkCleanerScreenRoute.route) {
-                    navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
+                if (navController.acceptNavigationClick()) {
+                    permissionManager.runWithRoute(NavRoute.JunkCleanerScreenRoute.route) {
+                        navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
+                    }
                 }
             }
 
@@ -183,7 +187,7 @@ fun HomeScreen(
 
             HomeFixMyPhoneCard(
                 onClick = {
-                    navController.navigate(NavRoute.FixMyPhoneScreenRoute.route)
+                    navController.navigateOnClick(NavRoute.FixMyPhoneScreenRoute.route)
                 },
             )
 
@@ -199,8 +203,10 @@ fun HomeScreen(
                         title = stringResource(R.string.similar_photos),
                         cardState = similarCardState,
                         onClick = {
-                            permissionManager.runWithRoute(NavRoute.SimilarPhotoScreenRoute.route) {
-                                navController.navigate(NavRoute.SimilarPhotoScreenRoute.route)
+                            if (navController.acceptNavigationClick()) {
+                                permissionManager.runWithRoute(NavRoute.SimilarPhotoScreenRoute.route) {
+                                    navController.navigate(NavRoute.SimilarPhotoScreenRoute.route)
+                                }
                             }
                         },
                     )
@@ -210,8 +216,10 @@ fun HomeScreen(
                         title = stringResource(R.string.dup_photos),
                         cardState = duplicatePhotoCardState,
                         onClick = {
-                            permissionManager.runWithRoute(NavRoute.DuplicatePhotoScreenRoute.route) {
-                                navController.navigate(NavRoute.DuplicatePhotoScreenRoute.route)
+                            if (navController.acceptNavigationClick()) {
+                                permissionManager.runWithRoute(NavRoute.DuplicatePhotoScreenRoute.route) {
+                                    navController.navigate(NavRoute.DuplicatePhotoScreenRoute.route)
+                                }
                             }
                         },
                     )
@@ -225,8 +233,10 @@ fun HomeScreen(
                         title = stringResource(R.string.screenshot),
                         cardState = screenshotCardState,
                         onClick = {
-                            permissionManager.runWithRoute(NavRoute.ScreenshotPhotosScreenRoute.route) {
-                                navController.navigate(NavRoute.ScreenshotPhotosScreenRoute.route)
+                            if (navController.acceptNavigationClick()) {
+                                permissionManager.runWithRoute(NavRoute.ScreenshotPhotosScreenRoute.route) {
+                                    navController.navigate(NavRoute.ScreenshotPhotosScreenRoute.route)
+                                }
                             }
                         },
                     )
@@ -236,8 +246,10 @@ fun HomeScreen(
                         title = stringResource(R.string.trash_photos),
                         cardState = trashCardState,
                         onClick = {
-                            permissionManager.runWithRoute(NavRoute.TrashPhotosScreenRoute.route) {
-                                navController.navigate(NavRoute.TrashPhotosScreenRoute.route)
+                            if (navController.acceptNavigationClick()) {
+                                permissionManager.runWithRoute(NavRoute.TrashPhotosScreenRoute.route) {
+                                    navController.navigate(NavRoute.TrashPhotosScreenRoute.route)
+                                }
                             }
                         },
                     )
@@ -256,8 +268,10 @@ fun HomeScreen(
                         title = stringResource(R.string.all_videos),
                         cardState = allVideosCardState,
                         onClick = {
-                            permissionManager.runWithRoute(NavRoute.AllVideosScreenRoute.route) {
-                                navController.navigate(NavRoute.AllVideosScreenRoute.route)
+                            if (navController.acceptNavigationClick()) {
+                                permissionManager.runWithRoute(NavRoute.AllVideosScreenRoute.route) {
+                                    navController.navigate(NavRoute.AllVideosScreenRoute.route)
+                                }
                             }
                         },
                     )
@@ -267,8 +281,10 @@ fun HomeScreen(
                         title = stringResource(R.string.dup_videos),
                         cardState = duplicateVideoCardState,
                         onClick = {
-                            permissionManager.runWithRoute(NavRoute.DuplicateVideoScreenRoute.route) {
-                                navController.navigate(NavRoute.DuplicateVideoScreenRoute.route)
+                            if (navController.acceptNavigationClick()) {
+                                permissionManager.runWithRoute(NavRoute.DuplicateVideoScreenRoute.route) {
+                                    navController.navigate(NavRoute.DuplicateVideoScreenRoute.route)
+                                }
                             }
                         },
                     )

@@ -108,6 +108,9 @@ object AppPermissionRoutes {
         if (route.startsWith("VIDEO_PLAYER_SCREEN/")) {
             return AppPermission.AllFilesAccess
         }
+        if (route.startsWith("IMAGE_VIEWER_SCREEN/")) {
+            return AppPermission.AllFilesAccess
+        }
         if (route.startsWith("CONTACT_BACKUP_DETAIL_SCREEN/")) {
             return AppPermission.ReadContacts
         }

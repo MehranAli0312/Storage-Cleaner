@@ -32,6 +32,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactFeatureMessageState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactListShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactPermissionLoadEffect
@@ -91,7 +92,7 @@ fun DuplicateContactsScreen(
                         painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.bounceClick { navController.popBackStack() },
+                        modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                     )
                 }
             },

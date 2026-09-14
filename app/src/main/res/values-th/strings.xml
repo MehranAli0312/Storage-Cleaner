@@ -243,6 +243,7 @@
     <string name="save_size">ประหยัด %1$s</string>
     <string name="save_photos_failed">บันทึกรูปภาพไม่สำเร็จ โปรดลองอีกครั้ง</string>
     <string name="video_player">โปรแกรมเล่นวิดีโอ</string>
+    <string name="image_viewer">ตัวดูรูปภาพ</string>
     <string name="contacts">รายชื่อติดต่อ</string>
     <string name="contact_section_duplicates">รายการซ้ำ</string>
     <string name="contact_section_incomplete">ไม่สมบูรณ์</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">เริ่มบีบอัด</string>
     <string name="great_save">เยี่ยม! คุณประหยัดได้ %1$s</string>
     <string name="compression_complete">บีบอัดเสร็จสมบูรณ์!</string>
+    <string name="compressing_video">กำลังบีบอัดวิดีโอ…</string>
+    <string name="compressing_video_hint">โปรดเปิดแอปไว้จนกว่าจะเสร็จ</string>
+    <string name="compression_ready_hint">วิดีโอที่บีบอัดพร้อมแล้ว</string>
     <string name="save_now">ประหยัด %1$s ตอนนี้</string>
     <string name="compress_success_hint">เก็บเวอร์ชันใหม่และลบต้นฉบับเพื่อคืนพื้นที่จัดเก็บ</string>
     <string name="keep_both">เก็บทั้งสองไฟล์</string>

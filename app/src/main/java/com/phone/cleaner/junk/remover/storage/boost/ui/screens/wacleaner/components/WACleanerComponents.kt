@@ -167,6 +167,7 @@ internal fun MediaSection(
     isLoading: Boolean,
     onSeeAll: () -> Unit,
     onPlay: (String) -> Unit,
+    onPreview: (String) -> Unit = {},
 ) {
     val totalSize = remember(items) { items.sumOf { it.sizeInBytes }.formatStorageSize() }
 
@@ -214,7 +215,7 @@ internal fun MediaSection(
         when {
             isLoading -> ShimmerThumbnailRow(mediaType = mediaType)
             items.isEmpty() -> EmptyMediaHint(title)
-            else -> ThumbnailRow(items = items, onPlay = onPlay)
+            else -> ThumbnailRow(items = items, onPlay = onPlay, onPreview = onPreview)
         }
     }
 }

@@ -41,6 +41,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppManagerSortDropdownRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.ApkEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.ApkList
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.ApkListShimmer
@@ -130,7 +132,7 @@ fun AppCleanerScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = { },
@@ -139,7 +141,11 @@ fun AppCleanerScreen(
         when {
             !hasUsageAccess -> UsageAccessRequiredHint(
                 modifier = Modifier.weight(1f),
-                onAllowClick = { permissionManager.openPermissionSettings(context) },
+                onAllowClick = {
+                    if (navController.acceptNavigationClick()) {
+                        permissionManager.openPermissionSettings(context)
+                    }
+                },
             )
 
             isLoading -> ApkListShimmer(modifier = Modifier.weight(1f))
@@ -166,11 +172,13 @@ fun AppCleanerScreen(
         ) {
             AnimatedButton(
                 onClick = {
-                    val pkg = sortedApps.find { it.path == selectedPath }?.packageName.orEmpty()
-                    if (pkg.isNotEmpty()) {
-                        uninstallLauncher.launch(
-                            Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkg, null))
-                        )
+                    if (navController.acceptNavigationClick()) {
+                        val pkg = sortedApps.find { it.path == selectedPath }?.packageName.orEmpty()
+                        if (pkg.isNotEmpty()) {
+                            uninstallLauncher.launch(
+                                Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkg, null))
+                            )
+                        }
                     }
                 },
             ) {

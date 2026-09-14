@@ -20,6 +20,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressSuccessContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.VideoCompressPreviewPlayer
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
@@ -113,8 +114,10 @@ fun VideoCompressSuccessScreen(
         onKeepBoth = { vm.saveCompressed(context, deleteOriginal = false) },
         onDeleteOriginal = { vm.saveCompressed(context, deleteOriginal = true) },
         back = {
-            navigateToCompressDashboard()
-            vm.clearSelection()
+            if (navController.acceptNavigationClick()) {
+                navigateToCompressDashboard()
+                vm.clearSelection()
+            }
         }
     )
 }

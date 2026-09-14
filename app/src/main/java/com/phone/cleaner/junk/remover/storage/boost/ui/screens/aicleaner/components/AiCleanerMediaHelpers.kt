@@ -40,6 +40,7 @@ import java.io.File
 internal fun AiLargeFileThumbnail(
     file: LargeFileEntity,
     onPlay: (String) -> Unit,
+    onPreview: (String) -> Unit,
 ) {
     val shape = RoundedCornerShape(10.dp)
     val modifier = Modifier
@@ -55,7 +56,9 @@ internal fun AiLargeFileThumbnail(
                     .build(),
                 contentDescription = file.name,
                 contentScale = ContentScale.Crop,
-                modifier = modifier.background(MaterialTheme.colorScheme.secondaryContainer, shape),
+                modifier = modifier
+                    .background(MaterialTheme.colorScheme.secondaryContainer, shape)
+                    .bounceClick { onPreview(file.path) },
                 error = painterResource(R.drawable.ic_files),
             )
         }

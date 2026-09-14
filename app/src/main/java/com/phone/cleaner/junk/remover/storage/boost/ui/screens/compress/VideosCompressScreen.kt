@@ -20,6 +20,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaGridShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressMediaItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.states.MediaLoadingState
@@ -65,8 +66,10 @@ fun VideosCompressScreen(
                 cell = 2,
                 items = allItems,
                 onItemClick = { video ->
-                    vm.selectVideo(video)
-                    navController.navigate(NavRoute.VideoCompressPreviewScreenRoute.route)
+                    if (navController.acceptNavigationClick()) {
+                        vm.selectVideo(video)
+                        navController.navigate(NavRoute.VideoCompressPreviewScreenRoute.route)
+                    }
                 },
             )
         }

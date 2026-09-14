@@ -20,6 +20,7 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressDashboardContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoCompressViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
@@ -62,7 +63,9 @@ fun CompressDashboardScreen(
                 ),
                 videoVm = videoVm,
                 onClick = {
-                    navController.navigate(NavRoute.VideosCompressScreenRoute.route)
+                    if (navController.acceptNavigationClick()) {
+                        navController.navigate(NavRoute.VideosCompressScreenRoute.route)
+                    }
                 },
             )
 
@@ -73,7 +76,9 @@ fun CompressDashboardScreen(
                 ),
                 photoVm = photoVm,
                 onClick = {
-                    navController.navigate(NavRoute.PhotoCompressScreenRoute.route)
+                    if (navController.acceptNavigationClick()) {
+                        navController.navigate(NavRoute.PhotoCompressScreenRoute.route)
+                    }
                 },
             )
         }

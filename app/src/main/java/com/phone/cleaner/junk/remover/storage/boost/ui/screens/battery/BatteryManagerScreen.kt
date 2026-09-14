@@ -34,6 +34,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatteryOptimizeSelectableRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatteryStatusHero
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryViewModel
@@ -59,7 +61,7 @@ fun BatteryManagerScreen(
                     tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .size(32.dp)
-                        .bounceClick { navController.popBackStack() },
+                        .bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = {
@@ -126,8 +128,10 @@ fun BatteryManagerScreen(
                 enabled = state.hasSelectedSteps,
                 onClick = {
                     if (!state.hasSelectedSteps) return@AnimatedButton
-                    viewModel.prepareForOptimization()
-                    navController.navigate(NavRoute.BatteryInfoScreenRoute.route)
+                    if (navController.acceptNavigationClick()) {
+                        viewModel.prepareForOptimization()
+                        navController.navigate(NavRoute.BatteryInfoScreenRoute.route)
+                    }
                 },
             ) {
                 Text(

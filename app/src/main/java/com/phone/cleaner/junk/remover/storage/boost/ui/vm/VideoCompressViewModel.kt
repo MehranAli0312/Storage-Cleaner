@@ -7,6 +7,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.util.VideoCompressor
+import com.phone.cleaner.junk.remover.storage.boost.util.states.COMPRESS_PROGRESS_COMPLETE
 import com.phone.cleaner.junk.remover.storage.boost.util.states.CompressedVideo
 import com.phone.cleaner.junk.remover.storage.boost.util.states.MediaLoadingState
 import com.phone.cleaner.junk.remover.storage.boost.util.states.VideoCompressUiState
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -122,12 +124,13 @@ class VideoCompressViewModel(
 
         compressJob?.cancel()
         compressJob = viewModelScope.launch {
-            _uiState.value = VideoCompressUiState.Compressing
+            _uiState.value = VideoCompressUiState.Compressing()
             val result = withContext(Dispatchers.Main) {
                 VideoCompressor.compressVideo(
                     context = context,
                     sourcePath = original.path,
                     compressionLevel = _compressionLevel.value,
+                    onProgress = ::updateCompressProgress,
                 )
             }?.let { file ->
                 CompressedVideo(
@@ -139,6 +142,17 @@ class VideoCompressViewModel(
             _uiState.value = when (result) {
                 null -> VideoCompressUiState.Error("Compression failed")
                 else -> VideoCompressUiState.Ready(result)
+            }
+        }
+    }
+
+    private fun updateCompressProgress(progress: Int) {
+        _uiState.update { current ->
+            if (current is VideoCompressUiState.Compressing) {
+                val capped = progress.coerceIn(0, COMPRESS_PROGRESS_COMPLETE - 1)
+                VideoCompressUiState.Compressing(maxOf(current.progress, capped))
+            } else {
+                current
             }
         }
     }

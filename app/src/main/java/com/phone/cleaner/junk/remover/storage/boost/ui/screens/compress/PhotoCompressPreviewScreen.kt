@@ -36,6 +36,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.CustomCompressionS
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressSizeSummary
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.HighlightedSummary
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.PhotoCompressPreviewImage
@@ -91,7 +92,7 @@ fun PhotoCompressPreviewScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = { },

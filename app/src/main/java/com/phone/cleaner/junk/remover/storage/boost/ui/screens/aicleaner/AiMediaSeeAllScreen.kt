@@ -33,7 +33,9 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaGridShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.data.mediaItems
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AiCleanerViewModel
@@ -103,7 +105,7 @@ fun AiMediaSeeAllScreen(
                         painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.bounceClick { navController.popBackStack() },
+                        modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                     )
                 }
             },
@@ -138,8 +140,11 @@ fun AiMediaSeeAllScreen(
                     else selectedPaths.add(path)
                 },
                 onPlay = { path ->
-                    navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                }
+                    navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                },
+                onPreview = { path ->
+                    navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(path))
+                },
             )
         }
 

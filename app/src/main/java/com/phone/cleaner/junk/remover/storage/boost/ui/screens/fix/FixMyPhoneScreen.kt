@@ -32,6 +32,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.OnResumeEffect
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.click
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.FixMyPhoneFindingCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.FixMyPhonePlanStepCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.FixMyPhoneProblemCard
@@ -60,13 +61,15 @@ fun FixMyPhoneScreen(
     BackHandler(enabled = hasDiagnosis) { viewModel.backToProblems() }
 
     val onAction: (FixMyPhoneAction) -> Unit = { action ->
-        runFixMyPhoneAction(
-            action = action,
-            context = context,
-            navController = navController,
-            permissionManager = permissionManager,
-            onOpened = viewModel::onActionOpened,
-        )
+        if (navController.acceptNavigationClick()) {
+            runFixMyPhoneAction(
+                action = action,
+                context = context,
+                navController = navController,
+                permissionManager = permissionManager,
+                onOpened = viewModel::onActionOpened,
+            )
+        }
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -78,10 +81,12 @@ fun FixMyPhoneScreen(
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.bounceClick {
-                        if (hasDiagnosis) {
-                            viewModel.backToProblems()
-                        } else {
-                            navController.popBackStack()
+                        if (navController.acceptNavigationClick()) {
+                            if (hasDiagnosis) {
+                                viewModel.backToProblems()
+                            } else {
+                                navController.popBackStack()
+                            }
                         }
                     },
                 )

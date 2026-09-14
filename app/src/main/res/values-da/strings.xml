@@ -243,6 +243,7 @@
     <string name="save_size">Spar %1$s</string>
     <string name="save_photos_failed">Billederne kunne ikke gemmes. Prøv igen.</string>
     <string name="video_player">Videoafspiller</string>
+    <string name="image_viewer">Billedviser</string>
     <string name="contacts">Kontakter</string>
     <string name="contact_section_duplicates">Dubletter</string>
     <string name="contact_section_incomplete">Ufuldstændige</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">Start komprimering</string>
     <string name="great_save">Fedt! Du kan spare %1$s</string>
     <string name="compression_complete">Komprimering fuldført!</string>
+    <string name="compressing_video">Komprimerer video…</string>
+    <string name="compressing_video_hint">Hold appen åben, indtil den er færdig</string>
+    <string name="compression_ready_hint">Din komprimerede video er klar</string>
     <string name="save_now">Spar %1$s nu</string>
     <string name="compress_success_hint">Behold den nye version, og slet originalen for at frigøre plads.</string>
     <string name="keep_both">Behold begge</string>

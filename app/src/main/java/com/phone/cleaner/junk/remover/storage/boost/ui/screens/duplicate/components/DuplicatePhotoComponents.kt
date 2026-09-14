@@ -50,6 +50,7 @@ internal fun DuplicatePhotoContent(
     showKeepBestShots: Boolean,
     onKeepBestShotsChange: (Boolean) -> Unit,
     onToggle: (String) -> Unit,
+    onPreview: (String) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -76,6 +77,7 @@ internal fun DuplicatePhotoContent(
                 group = group,
                 selectedPaths = selectedPaths,
                 onToggle = onToggle,
+                onPreview = onPreview,
             )
         }
     }
@@ -86,6 +88,7 @@ internal fun DuplicatePhotoGroupCard(
     group: DuplicateGroup,
     selectedPaths: Set<String>,
     onToggle: (String) -> Unit,
+    onPreview: (String) -> Unit,
 ) {
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -97,6 +100,7 @@ internal fun DuplicatePhotoGroupCard(
                 isSelected = file.path in selectedPaths,
                 isChild = index > 0,
                 onToggle = { onToggle(file.path) },
+                onPreview = { onPreview(file.path) },
             )
         }
     }
@@ -108,6 +112,7 @@ internal fun DuplicatePhotoListItem(
     isSelected: Boolean,
     isChild: Boolean,
     onToggle: () -> Unit,
+    onPreview: () -> Unit,
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -129,7 +134,7 @@ internal fun DuplicatePhotoListItem(
                 .weight(1f)
                 .clip(RoundedCornerShape(14.dp))
                 .background(MaterialTheme.colorScheme.secondaryContainer)
-                .bounceClick(onClick = onToggle)
+                .bounceClick(onClick = onPreview)
                 .padding(horizontal = 12.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

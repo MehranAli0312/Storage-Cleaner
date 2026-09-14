@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProBottomCta
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProIncludedFeatures
@@ -70,7 +71,7 @@ fun ProScreen(
                     )
                 }
             },
-            onClose = { navController.popBackStack() },
+            onClose = { navController.popBackStackOnClick() },
         )
 
         Column(

@@ -47,6 +47,7 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeC
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.DashboardNavGraph
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.bottomBarRoutes
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.BottomNavigationBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomSheet.ExitPopUp
@@ -226,59 +227,61 @@ fun DashboardScreen(
                     permission = permissionUiState.activePermission,
                     pulseTrigger = permissionUiState.pulseTrigger,
                     onGoClick = {
-                        when (permissionUiState.activePermission) {
-                            AppPermission.AllFilesAccess -> {
-                                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                                    permissionManager.openPermissionSettings(context)
-                                } else {
-                                    legacyStorageLauncher.launch(
-                                        arrayOf(
-                                            Manifest.permission.READ_EXTERNAL_STORAGE,
-                                            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                                        ),
-                                    )
+                        if (navController.acceptNavigationClick()) {
+                            when (permissionUiState.activePermission) {
+                                AppPermission.AllFilesAccess -> {
+                                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                                        permissionManager.openPermissionSettings(context)
+                                    } else {
+                                        legacyStorageLauncher.launch(
+                                            arrayOf(
+                                                Manifest.permission.READ_EXTERNAL_STORAGE,
+                                                Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                                            ),
+                                        )
+                                    }
                                 }
-                            }
 
-                            AppPermission.ModifySystemSettings -> {
-                                permissionManager.openPermissionSettings(context)
-                            }
-
-                            AppPermission.ReadContacts -> {
-                                if (activity != null &&
-                                    AppPermissionChecker.shouldRequestContactsRuntime(
-                                        activity = activity,
-                                        hasAttemptedRequest = contactsPermissionAttempted.value,
-                                    )
-                                ) {
-                                    contactsPermissionLauncher.launch(
-                                        ContactPermissionHelper.readWritePermissions,
-                                    )
-                                } else {
+                                AppPermission.ModifySystemSettings -> {
                                     permissionManager.openPermissionSettings(context)
                                 }
-                            }
 
-                            AppPermission.UsageAccess -> {
-                                permissionManager.openPermissionSettings(context)
-                            }
+                                AppPermission.ReadContacts -> {
+                                    if (activity != null &&
+                                        AppPermissionChecker.shouldRequestContactsRuntime(
+                                            activity = activity,
+                                            hasAttemptedRequest = contactsPermissionAttempted.value,
+                                        )
+                                    ) {
+                                        contactsPermissionLauncher.launch(
+                                            ContactPermissionHelper.readWritePermissions,
+                                        )
+                                    } else {
+                                        permissionManager.openPermissionSettings(context)
+                                    }
+                                }
 
-                            AppPermission.NotificationAccess -> {
-                                permissionManager.openPermissionSettings(context)
-                            }
-
-                            AppPermission.CalendarAccess -> {
-                                if (activity != null &&
-                                    AppPermissionChecker.shouldRequestCalendarRuntime(
-                                        activity = activity,
-                                        hasAttemptedRequest = calendarPermissionAttempted.value,
-                                    )
-                                ) {
-                                    calendarPermissionLauncher.launch(
-                                        CalendarPermissionHelper.readWritePermissions,
-                                    )
-                                } else {
+                                AppPermission.UsageAccess -> {
                                     permissionManager.openPermissionSettings(context)
+                                }
+
+                                AppPermission.NotificationAccess -> {
+                                    permissionManager.openPermissionSettings(context)
+                                }
+
+                                AppPermission.CalendarAccess -> {
+                                    if (activity != null &&
+                                        AppPermissionChecker.shouldRequestCalendarRuntime(
+                                            activity = activity,
+                                            hasAttemptedRequest = calendarPermissionAttempted.value,
+                                        )
+                                    ) {
+                                        calendarPermissionLauncher.launch(
+                                            CalendarPermissionHelper.readWritePermissions,
+                                        )
+                                    } else {
+                                        permissionManager.openPermissionSettings(context)
+                                    }
                                 }
                             }
                         }
@@ -289,7 +292,7 @@ fun DashboardScreen(
                 BottomAppBar(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(20.dp)
+                        .padding(vertical = 10.dp, horizontal = 12.dp)
                         .clip(RoundedCornerShape(10.dp))
                         .shadow(
                             elevation = 15.dp,

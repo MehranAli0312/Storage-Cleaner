@@ -62,6 +62,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.RemoveD
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.ScreenshotPhotosScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.SimilarPhotoScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.TrashPhotosScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.image.ImageViewerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.ToolsScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.AllVideosScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.VideoPlayerScreen
@@ -127,6 +128,7 @@ fun DashboardNavGraph(
 
         addDeletionSuccessScreen(navController, this)
         addVideoPlayerScreen(navController, this)
+        addImageViewerScreen(navController, this)
 
     }
 }
@@ -712,7 +714,23 @@ private fun addVideoPlayerScreen(
         val videoPath = backStackEntry.arguments?.getString("videoPath") ?: ""
         VideoPlayerScreen(
             videoPath = java.net.URLDecoder.decode(videoPath, "UTF-8"),
-            onBack = { navController.popBackStack() }
+            onBack = { navController.popBackStackOnClick() }
+        )
+    }
+}
+
+private fun addImageViewerScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ImageViewerScreenRoute.route,
+        arguments = listOf(navArgument("imagePath") { type = NavType.StringType }),
+    ) { backStackEntry ->
+        val imagePath = backStackEntry.arguments?.getString("imagePath") ?: ""
+        ImageViewerScreen(
+            imagePath = java.net.URLDecoder.decode(imagePath, "UTF-8"),
+            onBack = { navController.popBackStackOnClick() }
         )
     }
 }

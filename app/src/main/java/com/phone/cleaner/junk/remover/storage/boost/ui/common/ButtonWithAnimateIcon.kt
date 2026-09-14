@@ -67,7 +67,7 @@ fun AppButtonJunk(
                     Modifier.background(MaterialTheme.colorScheme.primary.copy(alpha = 0.5f))
                 },
             )
-            .clickable(enabled = enabled, onClick = onClick)
+            .clickable(enabled = enabled, onClick = rememberThrottledClick(onClick))
             .padding(horizontal = horizontalPadding, vertical = verticalPadding)
     ) {
 

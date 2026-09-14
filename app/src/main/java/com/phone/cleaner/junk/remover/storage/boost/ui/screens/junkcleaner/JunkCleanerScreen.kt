@@ -34,6 +34,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.CleanableListItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.JunkCategoryHeaderRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkStorageIndicator
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
@@ -58,7 +60,7 @@ fun JunkCleanerScreen(
                     painter = painterResource(id = R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = {},
@@ -143,7 +145,7 @@ fun JunkCleanerScreen(
             AnimatedButton(
                 enabled = isCleanEnabled,
                 onClick = {
-                    navController.navigate(NavRoute.CleanerProcessingScreenRoute.route)
+                    navController.navigateOnClick(NavRoute.CleanerProcessingScreenRoute.route)
                 },
             ) {
                 Text(

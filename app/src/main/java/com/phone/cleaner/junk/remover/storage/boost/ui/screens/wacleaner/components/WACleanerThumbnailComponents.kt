@@ -53,10 +53,11 @@ internal fun placeholderResFor(mediaType: WhatsAppMediaType): Int = when (mediaT
 internal fun ThumbnailRow(
     items: List<WhatsAppMediaEntity>,
     onPlay: (String) -> Unit,
+    onPreview: (String) -> Unit,
 ) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(15.dp)) {
         items(items = items.take(20), key = { it.path }) { entity ->
-            MediaThumbnail(entity = entity, onPlay = onPlay)
+            MediaThumbnail(entity = entity, onPlay = onPlay, onPreview = onPreview)
         }
     }
 }
@@ -65,6 +66,7 @@ internal fun ThumbnailRow(
 internal fun MediaThumbnail(
     entity: WhatsAppMediaEntity,
     onPlay: (String) -> Unit,
+    onPreview: (String) -> Unit,
 ) {
     val thumbSize = Modifier
         .size(ThumbSize)
@@ -79,10 +81,12 @@ internal fun MediaThumbnail(
                     .build(),
                 contentDescription = entity.name,
                 contentScale = ContentScale.Crop,
-                modifier = thumbSize.background(
-                    MaterialTheme.colorScheme.secondaryContainer,
-                    ThumbShape
-                ),
+                modifier = thumbSize
+                    .background(
+                        MaterialTheme.colorScheme.secondaryContainer,
+                        ThumbShape
+                    )
+                    .bounceClick { onPreview(entity.path) },
                 error = painterResource(R.drawable.place_image),
             )
         }

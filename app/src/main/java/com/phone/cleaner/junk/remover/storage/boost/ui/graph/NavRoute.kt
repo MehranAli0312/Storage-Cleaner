@@ -73,6 +73,7 @@ private object Routes {
     const val DATA_USAGE_APP_SCREEN = "DATA_USAGE_APP_SCREEN/{packageName}"
     const val FIX_MY_PHONE_SCREEN = "FIX_MY_PHONE_SCREEN"
     const val VIDEO_PLAYER_SCREEN = "VIDEO_PLAYER_SCREEN/{videoPath}"
+    const val IMAGE_VIEWER_SCREEN = "IMAGE_VIEWER_SCREEN/{imagePath}"
 }
 
 sealed class NavRoute(val route: String) {
@@ -210,5 +211,10 @@ sealed class NavRoute(val route: String) {
     data object VideoPlayerScreenRoute : NavRoute(Routes.VIDEO_PLAYER_SCREEN) {
         fun createRoute(videoPath: String) =
             "VIDEO_PLAYER_SCREEN/${java.net.URLEncoder.encode(videoPath, "UTF-8")}"
+    }
+
+    data object ImageViewerScreenRoute : NavRoute(Routes.IMAGE_VIEWER_SCREEN) {
+        fun createRoute(imagePath: String) =
+            "IMAGE_VIEWER_SCREEN/${java.net.URLEncoder.encode(imagePath, "UTF-8")}"
     }
 }

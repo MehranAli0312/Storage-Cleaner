@@ -6,5 +6,4 @@ object AppAnimation {
     const val SPRING_DAMPING_RATIO = 0.4f
 
     const val TRANSITION_ANIMATION_DURATION = 400
-    const val TRANSITION_ANIMATION_DURATION_ = 600
 }

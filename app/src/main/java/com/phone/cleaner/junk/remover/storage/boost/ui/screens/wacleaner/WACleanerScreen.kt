@@ -26,6 +26,8 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.MediaSection
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.StorageIndicatorCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.data.allItems
@@ -85,7 +87,7 @@ fun WACleanerScreen(
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.bounceClick {
-                        navController.popBackStack()
+                        navController.popBackStackOnClick()
                     }
                 )
             },
@@ -119,12 +121,15 @@ fun WACleanerScreen(
                         items = imageItems,
                         isLoading = imagesState.isLoading(),
                         onSeeAll = {
-                            navController.navigate(
+                            navController.navigateOnClick(
                                 NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.IMAGE.name)
                             )
                         },
                         onPlay = { path ->
-                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                        },
+                        onPreview = { path ->
+                            navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(path))
                         }
                     )
                 }
@@ -135,12 +140,12 @@ fun WACleanerScreen(
                         items = videoItems,
                         isLoading = videosState.isLoading(),
                         onSeeAll = {
-                            navController.navigate(
+                            navController.navigateOnClick(
                                 NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.VIDEO.name)
                             )
                         },
                         onPlay = { path ->
-                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
                         }
                     )
                 }
@@ -151,10 +156,10 @@ fun WACleanerScreen(
                         items = audioItems,
                         isLoading = audiosState.isLoading(),
                         onSeeAll = {
-                            navController.navigate(NavRoute.WAAudioSeeAllScreenRoute.route)
+                            navController.navigateOnClick(NavRoute.WAAudioSeeAllScreenRoute.route)
                         },
                         onPlay = { path ->
-                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
                         }
                     )
                 }
@@ -165,10 +170,10 @@ fun WACleanerScreen(
                         items = documentItems,
                         isLoading = documentsState.isLoading(),
                         onSeeAll = {
-                            navController.navigate(NavRoute.WADocSeeAllScreenRoute.route)
+                            navController.navigateOnClick(NavRoute.WADocSeeAllScreenRoute.route)
                         },
                         onPlay = { path ->
-                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
                         }
                     )
                 }

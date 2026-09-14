@@ -243,6 +243,7 @@
     <string name="save_size">%1$s 節約</string>
     <string name="save_photos_failed">写真を保存できませんでした。もう一度お試しください。</string>
     <string name="video_player">動画プレーヤー</string>
+    <string name="image_viewer">画像ビューア</string>
     <string name="contacts">連絡先</string>
     <string name="contact_section_duplicates">重複</string>
     <string name="contact_section_incomplete">情報が不完全</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">圧縮を開始</string>
     <string name="great_save">%1$s を節約できます</string>
     <string name="compression_complete">圧縮が完了しました！</string>
+    <string name="compressing_video">動画を圧縮しています…</string>
+    <string name="compressing_video_hint">完了するまでアプリを開いたままにしてください</string>
+    <string name="compression_ready_hint">圧縮した動画の準備ができました</string>
     <string name="save_now">今すぐ %1$s 節約</string>
     <string name="compress_success_hint">新しいバージョンを残し、オリジナルを削除すると容量を空けられます。</string>
     <string name="keep_both">両方を残す</string>

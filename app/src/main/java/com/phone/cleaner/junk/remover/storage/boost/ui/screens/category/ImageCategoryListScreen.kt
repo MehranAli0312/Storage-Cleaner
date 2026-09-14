@@ -33,7 +33,9 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaGrid
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SortByAiViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
@@ -84,7 +86,7 @@ fun ImageCategoryListScreen(
                         painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.bounceClick { navController.popBackStack() },
+                        modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                     )
                 }
             },
@@ -123,6 +125,9 @@ fun ImageCategoryListScreen(
                 isVideo = false,
                 selectedPaths = selectedPaths,
                 onToggle = viewModel::toggleSelection,
+                onPreview = { path ->
+                    navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(path))
+                },
                 showCheckbox = true,
             )
         }

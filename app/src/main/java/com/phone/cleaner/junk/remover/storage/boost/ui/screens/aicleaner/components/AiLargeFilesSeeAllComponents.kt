@@ -56,6 +56,7 @@ internal fun AiLargeFilesList(
     selectedPaths: SnapshotStateSet<String>,
     onToggle: (String) -> Unit,
     onPlay: (String) -> Unit,
+    onPreview: (String) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
@@ -67,6 +68,7 @@ internal fun AiLargeFilesList(
                 isSelected = file.path in selectedPaths,
                 onToggle = { onToggle(file.path) },
                 onPlay = { onPlay(file.path) },
+                onPreview = { onPreview(file.path) },
             )
             HorizontalDivider(
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.1f),
@@ -82,14 +84,20 @@ internal fun AiLargeFilesListItem(
     isSelected: Boolean,
     onToggle: () -> Unit,
     onPlay: () -> Unit,
+    onPreview: () -> Unit,
 ) {
     val isImage = file.mimeType?.startsWith("image/") == true
     val isVideo = file.mimeType?.startsWith("video/") == true
+    val onRowClick = when {
+        isImage -> onPreview
+        isVideo -> onPlay
+        else -> onToggle
+    }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onToggle)
+            .clickable(onClick = onRowClick)
             .padding(horizontal = 6.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

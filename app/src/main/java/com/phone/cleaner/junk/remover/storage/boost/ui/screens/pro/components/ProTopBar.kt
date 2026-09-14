@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberThrottledClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
 @Composable
@@ -43,7 +44,7 @@ internal fun ProTopBar(
                 lineHeight = 16.sp,
                 color = MaterialTheme.colorScheme.onPrimary,
             ),
-            modifier = Modifier.bounceClick(onClick = onRestore),
+            modifier = Modifier.bounceClick(onClick = rememberThrottledClick(onRestore)),
         )
 
         Box(

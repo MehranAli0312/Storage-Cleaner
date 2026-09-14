@@ -30,7 +30,9 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.components.AiLargeFilesEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.components.AiLargeFilesList
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.components.AiLargeFilesListShimmer
@@ -93,7 +95,7 @@ fun AiLargeFilesSeeAllScreen(
                         painter = painterResource(R.drawable.ic_back),
                         contentDescription = stringResource(R.string.back),
                         tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.bounceClick { navController.popBackStack() },
+                        modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                     )
                 }
             },
@@ -127,7 +129,10 @@ fun AiLargeFilesSeeAllScreen(
                     else selectedPaths.add(path)
                 },
                 onPlay = { path ->
-                    navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                    navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                },
+                onPreview = { path ->
+                    navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(path))
                 },
             )
         }

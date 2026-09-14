@@ -33,6 +33,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aiSmart.components.AI_SMART_GRID_SPANS
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aiSmart.components.AiSmartCategoryCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aiSmart.components.AiSmartGridShimmer
@@ -56,10 +58,12 @@ fun AiSmartScreen(
     }
 
     val openCategory: (SortByAiCategory) -> Unit = { category ->
-        permissionManager.runWithRoute(NavRoute.ImageCategoryListScreenRoute.createRoute(category.id)) {
-            navController.navigate(
-                NavRoute.ImageCategoryListScreenRoute.createRoute(category.id),
-            )
+        if (navController.acceptNavigationClick()) {
+            permissionManager.runWithRoute(NavRoute.ImageCategoryListScreenRoute.createRoute(category.id)) {
+                navController.navigate(
+                    NavRoute.ImageCategoryListScreenRoute.createRoute(category.id),
+                )
+            }
         }
     }
 
@@ -73,7 +77,7 @@ fun AiSmartScreen(
                     contentDescription = stringResource(R.string.item_settings),
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.bounceClick {
-                        navController.navigate(NavRoute.SettingScreenRoute.route)
+                        navController.navigateOnClick(NavRoute.SettingScreenRoute.route)
                     },
                 )
             },

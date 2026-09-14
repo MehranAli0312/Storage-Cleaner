@@ -31,6 +31,9 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.ContactBackupSummary
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.backup.components.ContactBackupActionButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.backup.components.ContactBackupListCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactFeatureMessageState
@@ -67,7 +70,7 @@ fun ContactBackupsScreen(
                     tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .size(32.dp)
-                        .bounceClick { navController.popBackStack() },
+                        .bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = null,
@@ -119,7 +122,7 @@ fun ContactBackupsScreen(
                                     backup = backup,
                                     isDeleting = state.deletingBackupId == backup.id,
                                     onClick = {
-                                        navController.navigate(
+                                        navController.navigateOnClick(
                                             NavRoute.ContactBackupDetailScreenRoute.createRoute(
                                                 backup.id
                                             ),
@@ -138,10 +141,12 @@ fun ContactBackupsScreen(
                     enabled = !state.isCreating,
                     loading = state.isCreating,
                     onClick = {
-                        viewModel.createBackup(context) { backupId ->
-                            navController.navigate(
-                                NavRoute.ContactBackupDetailScreenRoute.createRoute(backupId),
-                            )
+                        if (navController.acceptNavigationClick()) {
+                            viewModel.createBackup(context) { backupId ->
+                                navController.navigate(
+                                    NavRoute.ContactBackupDetailScreenRoute.createRoute(backupId),
+                                )
+                            }
                         }
                     },
                 )

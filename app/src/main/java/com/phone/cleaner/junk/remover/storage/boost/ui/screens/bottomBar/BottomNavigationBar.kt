@@ -30,6 +30,7 @@ import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.phone.cleaner.junk.remover.storage.boost.ui.animation.AppAnimation
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 
 @Composable
 fun BottomNavigationBar(
@@ -63,13 +64,15 @@ fun BottomNavigationBar(
                             .weight(1f)
                             .heightIn(56.dp)
                             .bounceClick {
-                                if (!onBeforeNavigate(item)) return@bounceClick
-                                navController.navigate(item.route) {
-                                    popUpTo(navController.graph.id) {
-                                        saveState = true
+                                if (navController.acceptNavigationClick()) {
+                                    if (!onBeforeNavigate(item)) return@bounceClick
+                                    navController.navigate(item.route) {
+                                        popUpTo(navController.graph.id) {
+                                            saveState = true
+                                        }
+                                        launchSingleTop = true
+                                        restoreState = true
                                     }
-                                    launchSingleTop = true
-                                    restoreState = true
                                 }
                             }) {
 

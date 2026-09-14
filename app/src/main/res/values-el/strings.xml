@@ -243,6 +243,7 @@
     <string name="save_size">Εξοικονόμηση %1$s</string>
     <string name="save_photos_failed">Αποτυχία αποθήκευσης φωτογραφιών. Δοκιμάστε ξανά.</string>
     <string name="video_player">Πρόγραμμα αναπαραγωγής βίντεο</string>
+    <string name="image_viewer">Προβολή εικόνων</string>
     <string name="contacts">Επαφές</string>
     <string name="contact_section_duplicates">Διπλότυπα</string>
     <string name="contact_section_incomplete">Ελλιπή</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">Έναρξη συμπίεσης</string>
     <string name="great_save">Τέλεια! Μπορείτε να εξοικονομήσετε %1$s</string>
     <string name="compression_complete">Η συμπίεση ολοκληρώθηκε!</string>
+    <string name="compressing_video">Συμπίεση βίντεο…</string>
+    <string name="compressing_video_hint">Κρατήστε την εφαρμογή ανοιχτή μέχρι να ολοκληρωθεί</string>
+    <string name="compression_ready_hint">Το συμπιεσμένο βίντεο είναι έτοιμο</string>
     <string name="save_now">Εξοικονομήστε %1$s τώρα</string>
     <string name="compress_success_hint">Κρατήστε τη νέα έκδοση και διαγράψτε το πρωτότυπο για να ελευθερώσετε χώρο.</string>
     <string name="keep_both">Διατήρηση και των δύο</string>

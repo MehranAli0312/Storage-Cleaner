@@ -20,6 +20,7 @@ import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 
 @Composable
 fun ContactFeaturePlaceholderScreen(
@@ -36,7 +37,7 @@ fun ContactFeaturePlaceholderScreen(
                     tint = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier
                         .size(32.dp)
-                        .bounceClick { navController.popBackStack() },
+                        .bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = null,

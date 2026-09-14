@@ -32,7 +32,9 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateLoadingState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateMessageState
@@ -84,7 +86,7 @@ fun AllVideosScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = if (videos.isNotEmpty()) {
@@ -133,7 +135,7 @@ fun AllVideosScreen(
                         selectedPaths = selectedPaths,
                         onToggle = vm::toggleSelection,
                         onPlay = { path ->
-                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
                         },
                     )
                 }

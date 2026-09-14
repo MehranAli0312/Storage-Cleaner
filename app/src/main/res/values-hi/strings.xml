@@ -243,6 +243,7 @@
     <string name="save_size">%1$s बचाएं</string>
     <string name="save_photos_failed">तस्वीरें सेव नहीं हो सकीं। कृपया फिर से प्रयास करें।</string>
     <string name="video_player">वीडियो प्लेयर</string>
+    <string name="image_viewer">इमेज व्यूअर</string>
     <string name="contacts">संपर्क</string>
     <string name="contact_section_duplicates">डुप्लिकेट</string>
     <string name="contact_section_incomplete">अधूरे</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">कंप्रेस शुरू करें</string>
     <string name="great_save">बढ़िया! आप %1$s बचा सकते हैं</string>
     <string name="compression_complete">कंप्रेशन पूरा हुआ!</string>
+    <string name="compressing_video">वीडियो कंप्रेस हो रहा है…</string>
+    <string name="compressing_video_hint">पूरा होने तक ऐप खुला रखें</string>
+    <string name="compression_ready_hint">आपका कंप्रेस्ड वीडियो तैयार है</string>
     <string name="save_now">अभी %1$s बचाएं</string>
     <string name="compress_success_hint">जगह खाली करने के लिए नया वर्शन रखें और मूल हटा दें।</string>
     <string name="keep_both">दोनों रखें</string>

@@ -215,7 +215,10 @@ internal fun AiMediaSection(
 }
 
 @Composable
-internal fun AiImageThumbnailRow(items: List<MediaFile>) {
+internal fun AiImageThumbnailRow(
+    items: List<MediaFile>,
+    onPreview: (String) -> Unit,
+) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(items = items.take(20), key = { it.path }) { file ->
             AsyncImage(
@@ -231,7 +234,8 @@ internal fun AiImageThumbnailRow(items: List<MediaFile>) {
                     .background(
                         MaterialTheme.colorScheme.secondaryContainer,
                         RoundedCornerShape(10.dp)
-                    ),
+                    )
+                    .bounceClick { onPreview(file.path) },
                 error = painterResource(R.drawable.ic_files),
             )
         }
@@ -313,11 +317,12 @@ internal fun AiApkThumbnailRow(items: List<AppInfo>) {
 @Composable
 internal fun AiLargeFileThumbnailRow(
     items: List<LargeFileEntity>,
-    onPlay: (String) -> Unit
+    onPlay: (String) -> Unit,
+    onPreview: (String) -> Unit,
 ) {
     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         items(items = items.take(20), key = { it.path }) { file ->
-            AiLargeFileThumbnail(file = file, onPlay = onPlay)
+            AiLargeFileThumbnail(file = file, onPlay = onPlay, onPreview = onPreview)
         }
     }
 }

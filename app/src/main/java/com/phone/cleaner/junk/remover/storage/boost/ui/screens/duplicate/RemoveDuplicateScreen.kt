@@ -25,6 +25,8 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissio
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeFeatures
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.duplicateDocumentCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.duplicateGroupCardState
@@ -122,7 +124,7 @@ fun RemoveDuplicateScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = null,
@@ -144,8 +146,10 @@ fun RemoveDuplicateScreen(
                     title = feature.title,
                     cardState = feature.cardState,
                     onClick = {
-                        permissionManager.runWithRoute(feature.route) {
-                            navController.navigate(feature.route)
+                        if (navController.acceptNavigationClick()) {
+                            permissionManager.runWithRoute(feature.route) {
+                                navController.navigate(feature.route)
+                            }
                         }
                     },
                 )

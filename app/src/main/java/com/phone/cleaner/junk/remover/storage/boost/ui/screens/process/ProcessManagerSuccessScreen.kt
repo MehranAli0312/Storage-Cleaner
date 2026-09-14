@@ -28,6 +28,7 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissio
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.LottieView
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateClearingBackStack
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateFromHomeClearingBackStack
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.successItems
@@ -58,7 +59,9 @@ fun ProcessManagerSuccessScreen(
                 .padding(top = 30.dp, start = 20.dp)
                 .size(26.dp)
                 .bounceClick {
-                    navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)
+                    if (navController.acceptNavigationClick()) {
+                        navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)
+                    }
                 },
         )
 
@@ -94,8 +97,10 @@ fun ProcessManagerSuccessScreen(
                 contentType = { "cleaner_card" },
             ) { item ->
                 CleanerCard(item = item) {
-                    permissionManager.runWithRoute(item.route) {
-                        navController.navigateFromHomeClearingBackStack(item.route)
+                    if (navController.acceptNavigationClick()) {
+                        permissionManager.runWithRoute(item.route) {
+                            navController.navigateFromHomeClearingBackStack(item.route)
+                        }
                     }
                 }
             }

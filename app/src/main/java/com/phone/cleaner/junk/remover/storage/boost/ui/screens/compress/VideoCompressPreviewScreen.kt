@@ -1,8 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -10,17 +8,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -36,16 +34,18 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.CustomCompressionS
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressSizeSummary
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.HighlightedSummary
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.VideoCompressPreviewPlayer
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.VideoCompressProgressDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.compressionSavingsRatio
 import com.phone.cleaner.junk.remover.storage.boost.util.estimatedAfterCompression
 import com.phone.cleaner.junk.remover.storage.boost.util.estimatedCompressionSavings
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.states.VideoCompressUiState
+import com.phone.cleaner.junk.remover.storage.boost.util.states.compressProgressPercent
 import com.example.common.showToast
 
 @Composable
@@ -66,13 +66,19 @@ fun VideoCompressPreviewScreen(
     val compressedLabel = videoBytes.estimatedAfterCompression(savingsRatio).formatStorageSize()
     val isBusy = uiState is VideoCompressUiState.Compressing ||
             uiState is VideoCompressUiState.Saving
+    val compressProgress = uiState.compressProgressPercent()
+    var isOpeningSuccess by remember { mutableStateOf(false) }
 
-    LaunchedEffect(uiState) {
-        if (uiState is VideoCompressUiState.Ready) {
-            navController.navigate(NavRoute.VideoCompressSuccessScreenRoute.route) {
-                popUpTo(NavRoute.VideoCompressPreviewScreenRoute.route) { inclusive = true }
-            }
-        }
+    if (compressProgress != null && !isOpeningSuccess) {
+        VideoCompressProgressDialog(
+            progress = compressProgress,
+            onCompleted = {
+                isOpeningSuccess = true
+                navController.navigate(NavRoute.VideoCompressSuccessScreenRoute.route) {
+                    popUpTo(NavRoute.VideoCompressPreviewScreenRoute.route) { inclusive = true }
+                }
+            },
+        )
     }
 
     LaunchedEffect(Unit) {
@@ -92,7 +98,7 @@ fun VideoCompressPreviewScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = { },
@@ -117,28 +123,12 @@ fun VideoCompressPreviewScreen(
                         .padding(horizontal = 20.dp),
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
-                    Box(
+                    VideoCompressPreviewPlayer(
+                        path = video.path,
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth(),
-                    ) {
-                        VideoCompressPreviewPlayer(
-                            path = video.path,
-                            modifier = Modifier.fillMaxSize(),
-                        )
-
-                        if (isBusy) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(Color.Black.copy(alpha = 0.25f)),
-                                contentAlignment = Alignment.Center,
-                            ) {
-                                CircularProgressIndicator(color = AppMainColor)
-                            }
-                        }
-                    }
+                    )
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),

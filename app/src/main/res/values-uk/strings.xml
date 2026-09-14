@@ -243,6 +243,7 @@
     <string name="save_size">Заощадити %1$s</string>
     <string name="save_photos_failed">Не вдалося зберегти фото. Спробуйте ще раз.</string>
     <string name="video_player">Відеоплеєр</string>
+    <string name="image_viewer">Перегляд зображень</string>
     <string name="contacts">Контакти</string>
     <string name="contact_section_duplicates">Дублікати</string>
     <string name="contact_section_incomplete">Неповні</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">Почати стиснення</string>
     <string name="great_save">Чудово! Ви можете заощадити %1$s</string>
     <string name="compression_complete">Стиснення завершено!</string>
+    <string name="compressing_video">Стиснення відео…</string>
+    <string name="compressing_video_hint">Не закривайте застосунок до завершення</string>
+    <string name="compression_ready_hint">Стиснене відео готове</string>
     <string name="save_now">Заощадити %1$s зараз</string>
     <string name="compress_success_hint">Залиште нову версію та видаліть оригінал, щоб звільнити місце.</string>
     <string name="keep_both">Залишити обидва</string>

@@ -25,6 +25,8 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.components.AiApkThumbnailRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.components.AiImageThumbnailRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.components.AiLargeFileThumbnailRow
@@ -88,7 +90,7 @@ fun AiCleanerScreen(
                     painter = painterResource(id = R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = {},
@@ -118,12 +120,14 @@ fun AiCleanerScreen(
                         totalBytes = imageItems.sumOf { it.sizeInBytes },
                         isLoading = imagesState.isLoading(),
                         onSeeAll = {
-                            navController.navigate(
+                            navController.navigateOnClick(
                                 NavRoute.AiMediaSeeAllScreenRoute.createRoute("IMAGE")
                             )
                         },
                     ) {
-                        AiImageThumbnailRow(items = imageItems)
+                        AiImageThumbnailRow(items = imageItems) { path ->
+                            navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(path))
+                        }
                     }
                 }
                 item { AiSectionDivider() }
@@ -134,13 +138,13 @@ fun AiCleanerScreen(
                         totalBytes = videoItems.sumOf { it.sizeInBytes },
                         isLoading = videosState.isLoading(),
                         onSeeAll = {
-                            navController.navigate(
+                            navController.navigateOnClick(
                                 NavRoute.AiMediaSeeAllScreenRoute.createRoute("VIDEO")
                             )
                         },
                     ) {
                         AiVideoThumbnailRow(items = videoItems) { path ->
-                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
                         }
                     }
                 }
@@ -152,7 +156,7 @@ fun AiCleanerScreen(
                         totalBytes = apkFiles.sumOf { it.sizeKb.toLong() * 1024L },
                         isLoading = apkLoading,
                         onSeeAll = {
-                            navController.navigate(NavRoute.AiApkSeeAllScreenRoute.route)
+                            navController.navigateOnClick(NavRoute.AiApkSeeAllScreenRoute.route)
                         },
                     ) {
                         AiApkThumbnailRow(items = apkFiles)
@@ -166,12 +170,18 @@ fun AiCleanerScreen(
                         totalBytes = largeFileItems.sumOf { it.sizeInBytes },
                         isLoading = largeFilesState.isLoading(),
                         onSeeAll = {
-                            navController.navigate(NavRoute.AiLargeFilesSeeAllScreenRoute.route)
+                            navController.navigateOnClick(NavRoute.AiLargeFilesSeeAllScreenRoute.route)
                         },
                     ) {
-                        AiLargeFileThumbnailRow(items = largeFileItems) { path ->
-                            navController.navigate(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                        }
+                        AiLargeFileThumbnailRow(
+                            items = largeFileItems,
+                            onPlay = { path ->
+                                navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
+                            },
+                            onPreview = { path ->
+                                navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(path))
+                            },
+                        )
                     }
                 }
             }

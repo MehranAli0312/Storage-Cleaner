@@ -32,6 +32,8 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.Calendar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarCategoryCards
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarCleanerEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarCleanerShimmer
@@ -90,7 +92,7 @@ fun CalendarCleanerScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = {},
@@ -110,9 +112,11 @@ fun CalendarCleanerScreen(
         when {
             !hasCalendarAccess -> CalendarPermissionRequiredHint(
                 onAllowClick = {
-                    calendarPermissionLauncher.launch(
-                        CalendarPermissionHelper.readWritePermissions,
-                    )
+                    if (navController.acceptNavigationClick()) {
+                        calendarPermissionLauncher.launch(
+                            CalendarPermissionHelper.readWritePermissions,
+                        )
+                    }
                 },
                 modifier = Modifier.weight(1f),
             )
@@ -127,10 +131,12 @@ fun CalendarCleanerScreen(
             else -> CalendarCategoryCards(
                 junk = uiState.junk,
                 onCategoryClick = { category ->
-                    viewModel.openCategory(category)
-                    navController.navigate(
-                        NavRoute.CalendarCleanerCategoryScreenRoute.createRoute(category),
-                    )
+                    if (navController.acceptNavigationClick()) {
+                        viewModel.openCategory(category)
+                        navController.navigate(
+                            NavRoute.CalendarCleanerCategoryScreenRoute.createRoute(category),
+                        )
+                    }
                 },
                 modifier = Modifier.weight(1f),
             )

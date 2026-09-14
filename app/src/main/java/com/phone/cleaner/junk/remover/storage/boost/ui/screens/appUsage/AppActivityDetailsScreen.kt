@@ -28,6 +28,9 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeC
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageActivityBody
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageActivityShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageCountLabel
@@ -72,7 +75,7 @@ fun AppActivityDetailsScreen(
                     painter = painterResource(R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStack() },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = null,
@@ -98,8 +101,10 @@ fun AppActivityDetailsScreen(
                 permission = AppPermission.UsageAccess,
                 pulseTrigger = permissionState.pulseTrigger,
                 onGoClick = {
-                    permissionManager.requestAttention(AppPermission.UsageAccess)
-                    permissionManager.openPermissionSettings(context)
+                    if (navController.acceptNavigationClick()) {
+                        permissionManager.requestAttention(AppPermission.UsageAccess)
+                        permissionManager.openPermissionSettings(context)
+                    }
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -108,8 +113,10 @@ fun AppActivityDetailsScreen(
                 permission = AppPermission.NotificationAccess,
                 pulseTrigger = permissionState.pulseTrigger,
                 onGoClick = {
-                    permissionManager.requestAttention(AppPermission.NotificationAccess)
-                    permissionManager.openPermissionSettings(context)
+                    if (navController.acceptNavigationClick()) {
+                        permissionManager.requestAttention(AppPermission.NotificationAccess)
+                        permissionManager.openPermissionSettings(context)
+                    }
                 },
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -129,7 +136,7 @@ fun AppActivityDetailsScreen(
                 onPreviousWeek = viewModel::previousWeek,
                 onNextWeek = viewModel::nextWeek,
                 onAppClick = { packageName ->
-                    navController.navigate(
+                    navController.navigateOnClick(
                         NavRoute.AppUsageDetailScreenRoute.createRoute(
                             packageName = packageName,
                             metric = metric.name,

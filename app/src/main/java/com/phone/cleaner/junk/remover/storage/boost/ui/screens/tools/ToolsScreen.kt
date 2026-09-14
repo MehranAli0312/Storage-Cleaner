@@ -22,6 +22,8 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissio
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolSectionHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuSections
@@ -47,7 +49,7 @@ fun ToolsScreen(
                     contentDescription = stringResource(R.string.item_settings),
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.bounceClick {
-                        navController.navigate(NavRoute.SettingScreenRoute.route)
+                        navController.navigateOnClick(NavRoute.SettingScreenRoute.route)
                     },
                 )
             },
@@ -76,7 +78,7 @@ fun ToolsScreen(
                     ToolMenuCard(
                         item = item,
                         onClick = {
-                            if (item.route.isNotEmpty()) {
+                            if (item.route.isNotEmpty() && navController.acceptNavigationClick()) {
                                 permissionManager.runWithRoute(item.route) {
                                     navController.navigate(item.route)
                                 }

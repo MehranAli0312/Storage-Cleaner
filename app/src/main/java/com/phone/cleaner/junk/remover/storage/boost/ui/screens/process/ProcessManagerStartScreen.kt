@@ -36,6 +36,8 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerAppActions
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerSession
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProcessManagerViewModel
@@ -68,7 +70,7 @@ fun ProcessManagerStartScreen(
             modifier = Modifier
                 .padding(top = 16.dp)
                 .size(24.dp)
-                .bounceClick { navController.popBackStack() },
+                .bounceClick { navController.popBackStackOnClick() },
         )
 
         Spacer(modifier = Modifier.height(40.dp))
@@ -126,9 +128,11 @@ fun ProcessManagerStartScreen(
         AppButton(
             text = stringResource(R.string.proceed),
             onClick = {
-                if (dontShowAgain) vm.setSkipStartIntro()
-                ProcessManagerAppActions.startForceStopRun(context)
-                navController.popBackStack()
+                if (navController.acceptNavigationClick()) {
+                    if (dontShowAgain) vm.setSkipStartIntro()
+                    ProcessManagerAppActions.startForceStopRun(context)
+                    navController.popBackStack()
+                }
             },
             modifier = Modifier
                 .fillMaxWidth()

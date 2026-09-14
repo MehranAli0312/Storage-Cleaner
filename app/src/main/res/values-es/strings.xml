@@ -243,6 +243,7 @@
     <string name="save_size">Ahorra %1$s</string>
     <string name="save_photos_failed">No se pudieron guardar las fotos. Inténtalo de nuevo.</string>
     <string name="video_player">Reproductor de vídeo</string>
+    <string name="image_viewer">Visor de imágenes</string>
     <string name="contacts">Contactos</string>
     <string name="contact_section_duplicates">Duplicados</string>
     <string name="contact_section_incomplete">Incompletos</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">Iniciar compresión</string>
     <string name="great_save">¡Genial! Puedes ahorrar %1$s</string>
     <string name="compression_complete">¡Compresión completada!</string>
+    <string name="compressing_video">Comprimiendo vídeo…</string>
+    <string name="compressing_video_hint">Mantén la app abierta hasta que termine</string>
+    <string name="compression_ready_hint">Tu vídeo comprimido está listo</string>
     <string name="save_now">Ahorra %1$s ahora</string>
     <string name="compress_success_hint">Conserva la nueva versión y elimina la original para liberar espacio.</string>
     <string name="keep_both">Conservar ambas</string>

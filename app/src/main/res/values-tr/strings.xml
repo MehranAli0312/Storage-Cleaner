@@ -243,6 +243,7 @@
     <string name="save_size">%1$s kazan</string>
     <string name="save_photos_failed">Fotoğraflar kaydedilemedi. Lütfen tekrar deneyin.</string>
     <string name="video_player">Video Oynatıcı</string>
+    <string name="image_viewer">Resim Görüntüleyici</string>
     <string name="contacts">Kişiler</string>
     <string name="contact_section_duplicates">Yinelenenler</string>
     <string name="contact_section_incomplete">Eksik</string>
@@ -300,6 +301,9 @@
     <string name="start_compress">Sıkıştırmayı Başlat</string>
     <string name="great_save">Harika! %1$s kazanabilirsiniz</string>
     <string name="compression_complete">Sıkıştırma tamamlandı!</string>
+    <string name="compressing_video">Video sıkıştırılıyor…</string>
+    <string name="compressing_video_hint">İşlem bitene kadar uygulamayı açık tutun</string>
+    <string name="compression_ready_hint">Sıkıştırılmış videonuz hazır</string>
     <string name="save_now">Şimdi %1$s Kazan</string>
     <string name="compress_success_hint">Alan açmak için yeni sürümü saklayın ve orijinali silin.</string>
     <string name="keep_both">İkisini de sakla</string>
