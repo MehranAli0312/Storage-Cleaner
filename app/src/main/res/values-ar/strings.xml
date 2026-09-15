@@ -418,7 +418,6 @@
     <string name="n_items">%1$d عنصر</string>
     <string name="delete">حذف</string>
     <string name="delete_dialog_calendar_message">ستُزال الأحداث المحددة من تقويمك ولا يمكن استعادتها.</string>
-    <string name="calendar_cleaner_empty">لا توجد أحداث ماضية أو متكررة أو بلا عنوان للتنظيف.</string>
     <string name="calendar_permission_required">اسمح بالوصول إلى التقويم لنجد الأحداث على هذا الجهاز.</string>
     <string name="calendar_event_untitled">حدث بلا عنوان</string>
     <string name="calendar_category_untitled">أحداث بلا عنوان</string>

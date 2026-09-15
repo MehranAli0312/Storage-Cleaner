@@ -4,14 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,29 +25,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
 
 @Composable
-internal fun CalendarEventList(
-    events: List<CalendarEvent>,
-    selectedIds: Set<Long>,
-    onEventSelectedChange: (eventId: Long, selected: Boolean) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    LazyColumn(
-        modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        items(events, key = { it.id }) { event ->
-            CalendarEventRow(
-                event = event,
-                isSelected = event.id in selectedIds,
-                onSelectedChange = { selected -> onEventSelectedChange(event.id, selected) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun CalendarEventRow(
+internal fun CalendarEventRow(
     event: CalendarEvent,
     isSelected: Boolean,
     onSelectedChange: (Boolean) -> Unit,
@@ -62,20 +36,15 @@ private fun CalendarEventRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.secondaryContainer)
-            .padding(horizontal = 12.dp, vertical = 12.dp),
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.background)
+            .padding(10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        AppCheckbox(
-            checked = isSelected,
-            onCheckedChange = { onSelectedChange(!isSelected) },
-        )
-
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             Text(
                 text = event.title.ifBlank { stringResource(R.string.calendar_event_untitled) },
@@ -111,6 +80,11 @@ private fun CalendarEventRow(
         if (recurrenceLabel != null) {
             RecurrenceChip(label = recurrenceLabel)
         }
+
+        AppCheckbox(
+            checked = isSelected,
+            onCheckedChange = { onSelectedChange(!isSelected) },
+        )
     }
 }
 

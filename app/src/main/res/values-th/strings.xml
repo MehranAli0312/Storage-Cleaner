@@ -418,7 +418,6 @@
     <string name="n_items">%1$d รายการ</string>
     <string name="delete">ลบ</string>
     <string name="delete_dialog_calendar_message">อีเวนต์ที่เลือกจะถูกลบจากปฏิทินและกู้คืนไม่ได้</string>
-    <string name="calendar_cleaner_empty">ไม่มีอีเวนต์ที่ผ่านมา ซ้ำ หรือไม่มีชื่อให้ทำความสะอาด</string>
     <string name="calendar_permission_required">อนุญาตเข้าถึงปฏิทินเพื่อค้นหาอีเวนต์บนอุปกรณ์นี้</string>
     <string name="calendar_event_untitled">อีเวนต์ไม่มีชื่อ</string>
     <string name="calendar_category_untitled">อีเวนต์ไม่มีชื่อ</string>

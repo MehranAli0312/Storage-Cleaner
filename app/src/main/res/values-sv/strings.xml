@@ -418,7 +418,6 @@
     <string name="n_items">%1$d objekt</string>
     <string name="delete">Ta bort</string>
     <string name="delete_dialog_calendar_message">De valda händelserna tas bort från kalendern och kan inte återställas.</string>
-    <string name="calendar_cleaner_empty">Inga gamla, återkommande eller namnlösa händelser att rensa.</string>
     <string name="calendar_permission_required">Ge åtkomst till kalendern så att vi kan hitta händelserna på enheten.</string>
     <string name="calendar_event_untitled">Namnlös händelse</string>
     <string name="calendar_category_untitled">Namnlösa händelser</string>

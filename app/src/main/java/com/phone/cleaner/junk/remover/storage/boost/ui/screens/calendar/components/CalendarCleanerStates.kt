@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -87,26 +86,6 @@ internal fun CalendarCleanerShimmer(
                 }
             }
         }
-    }
-}
-
-@Composable
-internal fun CalendarCleanerEmptyHint(
-    @StringRes messageRes: Int,
-    modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = stringResource(messageRes),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 32.dp),
-        )
     }
 }
 

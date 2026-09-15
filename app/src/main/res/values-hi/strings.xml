@@ -418,7 +418,6 @@
     <string name="n_items">%1$d आइटम</string>
     <string name="delete">हटाएँ</string>
     <string name="delete_dialog_calendar_message">चुने गए इवेंट आपके कैलेंडर से हट जाएँगे और वापस नहीं आएँगे.</string>
-    <string name="calendar_cleaner_empty">साफ़ करने के लिए कोई पिछला, दोहराया या बिना शीर्षक वाला इवेंट नहीं.</string>
     <string name="calendar_permission_required">इस डिवाइस पर इवेंट खोजने के लिए कैलेंडर ऐक्सेस दें.</string>
     <string name="calendar_event_untitled">बिना शीर्षक इवेंट</string>
     <string name="calendar_category_untitled">बिना शीर्षक इवेंट</string>

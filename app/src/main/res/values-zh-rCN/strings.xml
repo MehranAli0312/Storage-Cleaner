@@ -418,7 +418,6 @@
     <string name="n_items">%1$d 项</string>
     <string name="delete">删除</string>
     <string name="delete_dialog_calendar_message">所选日程将从日历中移除且无法恢复。</string>
-    <string name="calendar_cleaner_empty">没有可清理的过期、重复或无标题日程。</string>
     <string name="calendar_permission_required">允许日历访问，以便查找此设备上的日程。</string>
     <string name="calendar_event_untitled">无标题日程</string>
     <string name="calendar_category_untitled">无标题日程</string>

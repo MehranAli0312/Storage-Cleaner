@@ -418,7 +418,6 @@
     <string name="n_items">%1$d στοιχεία</string>
     <string name="delete">Διαγραφή</string>
     <string name="delete_dialog_calendar_message">Τα επιλεγμένα συμβάντα θα αφαιρεθούν από το ημερολόγιο και δεν μπορούν να επαναφερθούν.</string>
-    <string name="calendar_cleaner_empty">Δεν υπάρχουν παρελθόντα, επαναλαμβανόμενα ή χωρίς τίτλο συμβάντα προς καθαρισμό.</string>
     <string name="calendar_permission_required">Επιτρέψτε πρόσβαση στο ημερολόγιο για να βρούμε τα συμβάντα σε αυτή τη συσκευή.</string>
     <string name="calendar_event_untitled">Συμβάν χωρίς τίτλο</string>
     <string name="calendar_category_untitled">Συμβάντα χωρίς τίτλο</string>

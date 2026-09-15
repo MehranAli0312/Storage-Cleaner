@@ -418,7 +418,6 @@
     <string name="n_items">%1$d öğe</string>
     <string name="delete">Sil</string>
     <string name="delete_dialog_calendar_message">Seçilen etkinlikler takvimden kaldırılır ve geri getirilemez.</string>
-    <string name="calendar_cleaner_empty">Temizlenecek geçmiş, yinelenen veya başlıksız etkinlik yok.</string>
     <string name="calendar_permission_required">Bu cihazdaki etkinlikleri bulmak için takvim erişimine izin verin.</string>
     <string name="calendar_event_untitled">Başlıksız etkinlik</string>
     <string name="calendar_category_untitled">Başlıksız etkinlikler</string>

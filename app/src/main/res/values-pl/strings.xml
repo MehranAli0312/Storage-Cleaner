@@ -418,7 +418,6 @@
     <string name="n_items">Elementy: %1$d</string>
     <string name="delete">Usuń</string>
     <string name="delete_dialog_calendar_message">Wybrane wydarzenia zostaną usunięte z kalendarza i nie będzie można ich przywrócić.</string>
-    <string name="calendar_cleaner_empty">Brak minionych, cyklicznych lub bez tytułu wydarzeń do wyczyszczenia.</string>
     <string name="calendar_permission_required">Zezwól na dostęp do kalendarza, abyśmy mogli znaleźć wydarzenia na tym urządzeniu.</string>
     <string name="calendar_event_untitled">Wydarzenie bez tytułu</string>
     <string name="calendar_category_untitled">Wydarzenia bez tytułu</string>

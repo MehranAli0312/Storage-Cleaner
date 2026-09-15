@@ -91,11 +91,7 @@ object AppPermissionRoutes {
         }
         if (route in modifySettingsRoutes) return AppPermission.ModifySystemSettings
         if (route in contactsRoutes) return AppPermission.ReadContacts
-        if (route in calendarRoutes ||
-            route.startsWith("CALENDAR_CLEANER_CATEGORY_SCREEN/")
-        ) {
-            return AppPermission.CalendarAccess
-        }
+        if (route in calendarRoutes) return AppPermission.CalendarAccess
         if (route in allFilesAccessRoutes) return AppPermission.AllFilesAccess
         if (route.startsWith("WA_SEE_ALL_SCREEN/") ||
             route.startsWith("AI_MEDIA_SEE_ALL_SCREEN/")

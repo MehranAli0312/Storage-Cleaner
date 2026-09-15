@@ -16,6 +16,10 @@ class GetAppsUseCase(
         return repository.getSystemApps()
     }
 
+    suspend fun isAppInstalled(packageName: String): Boolean {
+        return repository.isAppInstalled(packageName)
+    }
+
     suspend fun getProcessManagerApps(): ProcessManagerApps {
         val runningApps = repository.getAllApps()
             .filter { !it.isForceStopped && it.isRecentlyActive }

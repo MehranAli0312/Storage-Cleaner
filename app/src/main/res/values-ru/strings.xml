@@ -418,7 +418,6 @@
     <string name="n_items">Элементов: %1$d</string>
     <string name="delete">Удалить</string>
     <string name="delete_dialog_calendar_message">Выбранные события будут удалены из календаря и их нельзя будет восстановить.</string>
-    <string name="calendar_cleaner_empty">Нет прошедших, повторяющихся или безымянных событий для очистки.</string>
     <string name="calendar_permission_required">Разрешите доступ к календарю, чтобы мы нашли события на этом устройстве.</string>
     <string name="calendar_event_untitled">Событие без названия</string>
     <string name="calendar_category_untitled">События без названия</string>

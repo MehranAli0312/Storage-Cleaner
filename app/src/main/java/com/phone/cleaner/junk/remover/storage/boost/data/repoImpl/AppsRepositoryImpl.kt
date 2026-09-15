@@ -19,4 +19,8 @@ class AppsRepositoryImpl(
     override suspend fun getAllApps(): List<AppInfo> {
         return installedAppsScanner.getAllApps()
     }
+
+    override suspend fun isAppInstalled(packageName: String): Boolean {
+        return installedAppsScanner.isAppInstalled(packageName)
+    }
 }

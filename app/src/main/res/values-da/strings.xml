@@ -418,7 +418,6 @@
     <string name="n_items">%1$d elementer</string>
     <string name="delete">Slet</string>
     <string name="delete_dialog_calendar_message">De valgte begivenheder fjernes fra din kalender og kan ikke gendannes.</string>
-    <string name="calendar_cleaner_empty">Ingen tidligere, gentagne eller unavngivne begivenheder at rydde op i.</string>
     <string name="calendar_permission_required">Giv adgang til kalenderen, så vi kan finde begivenhederne på denne enhed.</string>
     <string name="calendar_event_untitled">Unavngiven begivenhed</string>
     <string name="calendar_category_untitled">Unavngivne begivenheder</string>

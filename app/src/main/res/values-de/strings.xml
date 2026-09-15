@@ -418,7 +418,6 @@
     <string name="n_items">%1$d Elemente</string>
     <string name="delete">Löschen</string>
     <string name="delete_dialog_calendar_message">Die ausgewählten Termine werden aus Ihrem Kalender entfernt und können nicht wiederhergestellt werden.</string>
-    <string name="calendar_cleaner_empty">Keine vergangenen, wiederkehrenden oder unbenannten Termine zum Bereinigen.</string>
     <string name="calendar_permission_required">Erlauben Sie den Kalenderzugriff, damit wir die Termine auf diesem Gerät finden können.</string>
     <string name="calendar_event_untitled">Unbenannter Termin</string>
     <string name="calendar_category_untitled">Unbenannte Termine</string>

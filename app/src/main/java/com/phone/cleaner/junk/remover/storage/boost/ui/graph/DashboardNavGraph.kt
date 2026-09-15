@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.graph
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -24,8 +23,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryIn
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryManagerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.BatteryUsageScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBarHost
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCategoryScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.CleanerProcessingScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.FileCleanerScreen
@@ -529,25 +526,6 @@ private fun addCalendarCleanerScreen(
         route = NavRoute.CalendarCleanerScreenRoute.route
     ) {
         CalendarCleanerScreen(navController = navController)
-    }
-
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.CalendarCleanerCategoryScreenRoute.route,
-        arguments = listOf(
-            navArgument(NavRoute.CalendarCleanerCategoryScreenRoute.ARG_CATEGORY) {
-                type = NavType.StringType
-            },
-        ),
-    ) { backStackEntry ->
-        val category = backStackEntry.arguments
-            ?.getString(NavRoute.CalendarCleanerCategoryScreenRoute.ARG_CATEGORY)
-            ?.let { name -> CalendarJunkCategory.entries.firstOrNull { it.name == name } }
-
-        if (category != null) {
-            CalendarCategoryScreen(navController = navController, category = category)
-        } else {
-            LaunchedEffect(Unit) { navController.popBackStack() }
-        }
     }
 }
 

@@ -26,7 +26,6 @@ class CalendarCleanerViewModel(
     val uiState: StateFlow<CalendarCleanerUiState> = _uiState.asStateFlow()
 
     private var scanJob: Job? = null
-    private var hasScanned = false
 
     fun loadEvents() {
         scanJob?.cancel()
@@ -38,18 +37,15 @@ class CalendarCleanerViewModel(
         }
     }
 
-    fun loadEventsIfNeeded() {
-        if (hasScanned || scanJob?.isActive == true) return
-        loadEvents()
-    }
-
-    fun openCategory(category: CalendarJunkCategory) {
+    fun toggleCategoryExpand(category: CalendarJunkCategory) {
         _uiState.update { state ->
-            if (state.openCategory == category) {
-                state
-            } else {
-                state.copy(openCategory = category, selectedIds = emptySet())
-            }
+            state.copy(
+                collapsedCategories = if (category in state.collapsedCategories) {
+                    state.collapsedCategories - category
+                } else {
+                    state.collapsedCategories + category
+                },
+            )
         }
     }
 
@@ -65,14 +61,14 @@ class CalendarCleanerViewModel(
         }
     }
 
-    fun toggleSelectAllInOpenCategory() {
+    fun toggleCategorySelectAll(category: CalendarJunkCategory) {
         _uiState.update { state ->
-            val ids = state.openCategoryEvents.mapTo(mutableSetOf()) { it.id }
+            val ids = state.junk.events(category).mapTo(mutableSetOf()) { it.id }
             if (ids.isEmpty()) {
                 state
             } else {
                 state.copy(
-                    selectedIds = if (state.isOpenCategoryFullySelected) {
+                    selectedIds = if (state.isCategoryFullySelected(category)) {
                         state.selectedIds - ids
                     } else {
                         state.selectedIds + ids
@@ -96,7 +92,6 @@ class CalendarCleanerViewModel(
         clearSelection: Boolean = false,
     ) {
         val junk = events.toCalendarJunk(nowProvider())
-        hasScanned = true
 
         _uiState.update { state ->
             state.copy(

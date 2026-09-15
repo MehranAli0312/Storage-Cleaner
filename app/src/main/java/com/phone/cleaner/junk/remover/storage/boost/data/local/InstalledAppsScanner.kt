@@ -37,6 +37,10 @@ class InstalledAppsScanner(
         queryLauncherApps(includeSystemApps = true)
     }
 
+    suspend fun isAppInstalled(packageName: String): Boolean = withContext(Dispatchers.IO) {
+        runCatching { context.packageManager.getPackageInfo(packageName, 0) }.isSuccess
+    }
+
     suspend fun getAllApps(): List<AppInfo> = withContext(Dispatchers.IO) {
         val packageManager = context.packageManager
         val lastUsedByPackage = UsageAccessHelper.getLastUsedTimeByPackage(context)

@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppsUiState
 import com.example.common.showLog
@@ -28,6 +29,16 @@ class AppsViewModel(
                     installedApps = apps,
                     isLoading = false
                 )
+            }
+        }
+    }
+
+    fun onUninstallFinished(app: AppInfo, onUninstalled: () -> Unit) {
+        viewModelScope.launch {
+            if (getAppsUseCase.isAppInstalled(app.packageName)) {
+                loadUserInstalledApps()
+            } else {
+                onUninstalled()
             }
         }
     }

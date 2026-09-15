@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.graph
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
 
 private object Routes {
 
@@ -62,7 +61,6 @@ private object Routes {
     const val INTERNET_SPEED_TEST_SCREEN = "INTERNET_SPEED_TEST_SCREEN"
     const val BATTERY_USAGE_SCREEN = "BATTERY_USAGE_SCREEN"
     const val CALENDAR_CLEANER_SCREEN = "CALENDAR_CLEANER_SCREEN"
-    const val CALENDAR_CLEANER_CATEGORY_SCREEN = "CALENDAR_CLEANER_CATEGORY_SCREEN/{category}"
     const val PROCESS_MANAGER_SCREEN_BASE = "PROCESS_MANAGER_SCREEN"
     const val PROCESS_MANAGER_SCREEN = "$PROCESS_MANAGER_SCREEN_BASE?packageName={packageName}"
     const val PROCESS_MANAGER_START_SCREEN = "PROCESS_MANAGER_START_SCREEN"
@@ -160,14 +158,6 @@ sealed class NavRoute(val route: String) {
 
     data object BatteryUsageScreenRoute : NavRoute(Routes.BATTERY_USAGE_SCREEN)
     data object CalendarCleanerScreenRoute : NavRoute(Routes.CALENDAR_CLEANER_SCREEN)
-
-    data object CalendarCleanerCategoryScreenRoute :
-        NavRoute(Routes.CALENDAR_CLEANER_CATEGORY_SCREEN) {
-        fun createRoute(category: CalendarJunkCategory) =
-            "CALENDAR_CLEANER_CATEGORY_SCREEN/${category.name}"
-
-        const val ARG_CATEGORY = "category"
-    }
 
     data object ProcessManagerScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SCREEN) {
         fun createRoute(packageName: String? = null): String =

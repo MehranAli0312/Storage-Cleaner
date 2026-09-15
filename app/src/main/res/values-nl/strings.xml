@@ -418,7 +418,6 @@
     <string name="n_items">%1$d items</string>
     <string name="delete">Verwijderen</string>
     <string name="delete_dialog_calendar_message">De geselecteerde afspraken worden uit je agenda verwijderd en kunnen niet worden hersteld.</string>
-    <string name="calendar_cleaner_empty">Geen oude, terugkerende of naamloze afspraken om op te ruimen.</string>
     <string name="calendar_permission_required">Geef toegang tot je agenda zodat we de afspraken op dit apparaat kunnen vinden.</string>
     <string name="calendar_event_untitled">Naamloze afspraak</string>
     <string name="calendar_category_untitled">Naamloze afspraken</string>

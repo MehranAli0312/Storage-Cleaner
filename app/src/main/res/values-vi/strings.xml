@@ -418,7 +418,6 @@
     <string name="n_items">%1$d mục</string>
     <string name="delete">Xóa</string>
     <string name="delete_dialog_calendar_message">Sự kiện đã chọn sẽ bị xóa khỏi lịch và không thể khôi phục.</string>
-    <string name="calendar_cleaner_empty">Không có sự kiện cũ, lặp lại hoặc không tiêu đề để dọn.</string>
     <string name="calendar_permission_required">Cho phép truy cập lịch để chúng tôi tìm sự kiện trên thiết bị này.</string>
     <string name="calendar_event_untitled">Sự kiện không tiêu đề</string>
     <string name="calendar_category_untitled">Sự kiện không tiêu đề</string>

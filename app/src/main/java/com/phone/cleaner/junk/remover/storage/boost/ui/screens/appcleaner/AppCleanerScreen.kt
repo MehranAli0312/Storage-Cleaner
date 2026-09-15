@@ -41,7 +41,10 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppManagerSortDropdownRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.ApkEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.ApkList
@@ -114,11 +117,25 @@ fun AppCleanerScreen(
         }
     }
 
+    var pendingUninstallApp by remember { mutableStateOf<AppInfo?>(null) }
+
     val uninstallLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) {
-        vm.loadUserInstalledApps()
+        val uninstallingApp = pendingUninstallApp
+        pendingUninstallApp = null
         selectedPath = null
+        if (uninstallingApp == null) {
+            vm.loadUserInstalledApps()
+        } else {
+            vm.onUninstallFinished(uninstallingApp) {
+                navController.navigateToSuccess(
+                    deletedCount = 1,
+                    freedBytes = uninstallingApp.sizeKb.toLong() * 1024L,
+                    callerRoute = NavRoute.AppCleanerScreenRoute.route,
+                )
+            }
+        }
     }
 
     Column(
@@ -173,10 +190,14 @@ fun AppCleanerScreen(
             AnimatedButton(
                 onClick = {
                     if (navController.acceptNavigationClick()) {
-                        val pkg = sortedApps.find { it.path == selectedPath }?.packageName.orEmpty()
-                        if (pkg.isNotEmpty()) {
+                        val app = sortedApps.find { it.path == selectedPath }
+                        if (app != null && app.packageName.isNotEmpty()) {
+                            pendingUninstallApp = app
                             uninstallLauncher.launch(
-                                Intent(Intent.ACTION_DELETE, Uri.fromParts("package", pkg, null))
+                                Intent(
+                                    Intent.ACTION_DELETE,
+                                    Uri.fromParts("package", app.packageName, null),
+                                )
                             )
                         }
                     }

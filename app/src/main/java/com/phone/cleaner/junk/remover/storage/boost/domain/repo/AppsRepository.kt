@@ -9,4 +9,6 @@ interface AppsRepository {
     suspend fun getSystemApps(): List<AppInfo>
 
     suspend fun getAllApps(): List<AppInfo>
+
+    suspend fun isAppInstalled(packageName: String): Boolean
 }

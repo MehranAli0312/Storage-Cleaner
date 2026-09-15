@@ -418,7 +418,6 @@
     <string name="n_items">%1$d Item</string>
     <string name="delete">Hapus</string>
     <string name="delete_dialog_calendar_message">Acara yang dipilih akan dihapus dari kalender Anda dan tidak dapat dipulihkan.</string>
-    <string name="calendar_cleaner_empty">Tidak ada acara lampau, berulang, atau tanpa judul untuk dibersihkan.</string>
     <string name="calendar_permission_required">Izinkan akses kalender agar kami dapat menemukan acara di perangkat ini.</string>
     <string name="calendar_event_untitled">Acara tanpa judul</string>
     <string name="calendar_category_untitled">Acara tanpa judul</string>
