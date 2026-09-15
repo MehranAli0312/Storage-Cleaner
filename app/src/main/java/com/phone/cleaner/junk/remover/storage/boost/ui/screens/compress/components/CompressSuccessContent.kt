@@ -129,10 +129,14 @@ private fun CompressSuccessActions(
     onDeleteOriginal: () -> Unit,
 ) {
     if (isSaving) {
-        CircularProgressIndicator(
-            color = AppMainColor,
-            modifier = Modifier.padding(vertical = 24.dp),
-        )
+        Box(modifier = Modifier.fillMaxWidth()) {
+            CircularProgressIndicator(
+                color = AppMainColor,
+                modifier = Modifier
+                    .padding(vertical = 24.dp)
+                    .align(Alignment.Center),
+            )
+        }
         return
     }
 

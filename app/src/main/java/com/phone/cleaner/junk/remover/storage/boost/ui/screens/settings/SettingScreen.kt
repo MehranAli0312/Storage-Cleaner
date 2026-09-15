@@ -160,8 +160,6 @@ fun SettingScreen(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
 
-            SettingSectionLabel(text = stringResource(R.string.settings_appearance))
-
             SettingGroupCard {
                 ThemeModeSelector(
                     isDarkTheme = isDarkTheme,

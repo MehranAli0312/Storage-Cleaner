@@ -48,7 +48,7 @@ internal fun SettingToggleItem(
         Box(
             modifier = Modifier
                 .size(42.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(20.dp))
                 .background(AppMainColor.copy(alpha = 0.10f)),
             contentAlignment = Alignment.Center,
         ) {

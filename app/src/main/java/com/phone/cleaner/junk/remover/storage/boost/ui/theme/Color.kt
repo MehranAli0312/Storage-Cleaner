@@ -36,7 +36,7 @@ val SurfaceBarDark = Color(0xFF0F1216)
 
 val BackgroundDark = Color(0xFF080B0F)
 
-val CardBackgroundDark = Color(0xFF0F1216)
+val CardBackgroundDark = Color(0xFF181E23)
 val StrokeColorDark = Color(0xFF35383F)
 val TextColorDark = Color(0xFFFFFFFF)
 val CardBorderDark = Color(0xFF36383F)

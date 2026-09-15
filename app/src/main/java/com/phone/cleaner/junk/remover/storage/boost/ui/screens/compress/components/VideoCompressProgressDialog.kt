@@ -78,7 +78,7 @@ fun VideoCompressProgressDialog(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             LottieView(
-                animationRes = if (isComplete) R.raw.cleaner_success else R.raw.cleaner_processing,
+                animationRes = if (isComplete) R.raw.cleaner_success else R.raw.compress,
                 modifier = Modifier.size(80.dp),
             )
 
