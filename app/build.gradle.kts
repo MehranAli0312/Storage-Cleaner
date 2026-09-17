@@ -14,15 +14,14 @@ android {
         applicationId = "com.phone.cleaner.junk.remover.storage.boost"
         minSdk = 24
         targetSdk = 37
-        versionCode = 2
-        versionName = "1.0.2"
+        versionCode = 3
+        versionName = "1.0.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         debug {
-            resValue("string", "admob_app_id", "ca-app-pub-3940256099942544~3347511713")
         }
 
         release {
@@ -33,7 +32,6 @@ android {
                 "proguard-rules.pro"
             )
 
-            resValue("string", "admob_app_id", "ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY")
         }
     }
     compileOptions {

@@ -8,10 +8,8 @@ import com.example.ads.AdsConfig
 import com.example.ads.FullscreenAdStyle
 import com.example.ads.ProStatusProvider
 import com.phone.cleaner.junk.remover.storage.boost.BuildConfig
-import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AdsRemoteConfigStore
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
-import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
 val appAdsModule = module {
@@ -23,7 +21,6 @@ val appAdsModule = module {
 
     single {
         AdsConfig(
-            admobAppId = androidContext().getString(R.string.admob_app_id),
             isDebugBuild = BuildConfig.DEBUG,
             preloadBufferSize = 2,
             interstitialFrequency = 1,

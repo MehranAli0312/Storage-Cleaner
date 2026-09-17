@@ -2,6 +2,7 @@ package com.example.ads.internal
 
 import android.content.Context
 import com.example.ads.AdsConfig
+import com.example.ads.R
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import com.google.android.libraries.ads.mobile.sdk.common.RequestConfiguration
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
@@ -35,7 +36,7 @@ internal class SdkInitializer(
 
                     MobileAds.initialize(
                         context,
-                        InitializationConfig.Builder(config.admobAppId)
+                        InitializationConfig.Builder(context.getString(R.string.admob_app_id))
                             .setRequestConfiguration(requestConfiguration)
                             .build(),
                     ) {

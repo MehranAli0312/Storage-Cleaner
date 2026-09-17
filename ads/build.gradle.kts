@@ -25,12 +25,37 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "AD_UNIT_BANNER", "\"ca-app-pub-3940256099942544/9214589741\"")
-            buildConfigField("String", "AD_UNIT_NATIVE", "\"ca-app-pub-3940256099942544/2247696110\"")
-            buildConfigField("String", "AD_UNIT_INTERSTITIAL", "\"ca-app-pub-3940256099942544/1033173712\"")
-            buildConfigField("String", "AD_UNIT_REWARDED", "\"ca-app-pub-3940256099942544/5224354917\"")
-            buildConfigField("String", "AD_UNIT_REWARDED_INTERSTITIAL", "\"ca-app-pub-3940256099942544/5354046379\"")
-            buildConfigField("String", "AD_UNIT_APP_OPEN", "\"ca-app-pub-3940256099942544/9257395921\"")
+            resValue("string", "admob_app_id", "ca-app-pub-3940256099942544~3347511713")
+            buildConfigField(
+                "String",
+                "AD_UNIT_BANNER",
+                "\"ca-app-pub-3940256099942544/9214589741\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_NATIVE",
+                "\"ca-app-pub-3940256099942544/2247696110\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_INTERSTITIAL",
+                "\"ca-app-pub-3940256099942544/1033173712\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_REWARDED",
+                "\"ca-app-pub-3940256099942544/5224354917\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_REWARDED_INTERSTITIAL",
+                "\"ca-app-pub-3940256099942544/5354046379\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_APP_OPEN",
+                "\"ca-app-pub-3940256099942544/9257395921\""
+            )
         }
 
         release {
@@ -39,12 +64,37 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            buildConfigField("String", "AD_UNIT_BANNER", "\"\"")
-            buildConfigField("String", "AD_UNIT_NATIVE", "\"\"")
-            buildConfigField("String", "AD_UNIT_INTERSTITIAL", "\"\"")
-            buildConfigField("String", "AD_UNIT_REWARDED", "\"\"")
-            buildConfigField("String", "AD_UNIT_REWARDED_INTERSTITIAL", "\"\"")
-            buildConfigField("String", "AD_UNIT_APP_OPEN", "\"\"")
+            resValue("string", "admob_app_id", "ca-app-pub-6854526007331629~5911058336")
+            buildConfigField(
+                "String",
+                "AD_UNIT_BANNER",
+                "\"ca-app-pub-6854526007331629/6649424934\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_NATIVE",
+                "\"ca-app-pub-6854526007331629/1045744460\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_INTERSTITIAL",
+                "\"ca-app-pub-6854526007331629/1269105741\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_REWARDED",
+                "\"ca-app-pub-3940256099942544/5224354917\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_REWARDED_INTERSTITIAL",
+                "\"ca-app-pub-3940256099942544/5354046379\""
+            )
+            buildConfigField(
+                "String",
+                "AD_UNIT_APP_OPEN",
+                "\"ca-app-pub-6854526007331629/9742492136\""
+            )
         }
     }
 

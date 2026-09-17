@@ -1,7 +1,6 @@
 package com.example.ads
 
 data class AdsConfig(
-    val admobAppId: String,
     val isDebugBuild: Boolean,
     val testDeviceIds: List<String> = emptyList(),
     val preloadBufferSize: Int = 2,
