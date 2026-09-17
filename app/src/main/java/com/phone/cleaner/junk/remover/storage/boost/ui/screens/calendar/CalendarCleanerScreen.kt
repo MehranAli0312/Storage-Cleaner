@@ -35,9 +35,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarPermissionHelper
+import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
+import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChecker
+import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
@@ -56,6 +60,8 @@ fun CalendarCleanerScreen(
     viewModel: CalendarCleanerViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
+    val activity = getActivity()
+    val permissionManager = LocalAppPermissionManager.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -65,9 +71,12 @@ fun CalendarCleanerScreen(
         mutableStateOf(CalendarPermissionHelper.hasReadWriteCalendar(context))
     }
 
+    var calendarPermissionAttempted by rememberSaveable { mutableStateOf(false) }
+
     val calendarPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
     ) {
+        calendarPermissionAttempted = true
         hasCalendarAccess = CalendarPermissionHelper.hasReadWriteCalendar(context)
     }
 
@@ -113,9 +122,21 @@ fun CalendarCleanerScreen(
             !hasCalendarAccess -> CalendarPermissionRequiredHint(
                 onAllowClick = {
                     if (navController.acceptNavigationClick()) {
-                        calendarPermissionLauncher.launch(
-                            CalendarPermissionHelper.readWritePermissions,
-                        )
+                        if (activity != null &&
+                            AppPermissionChecker.shouldRequestCalendarRuntime(
+                                activity = activity,
+                                hasAttemptedRequest = calendarPermissionAttempted,
+                            )
+                        ) {
+                            calendarPermissionLauncher.launch(
+                                CalendarPermissionHelper.readWritePermissions,
+                            )
+                        } else {
+                            permissionManager.openPermissionSettings(
+                                context,
+                                AppPermission.CalendarAccess,
+                            )
+                        }
                     }
                 },
                 modifier = Modifier.weight(1f),

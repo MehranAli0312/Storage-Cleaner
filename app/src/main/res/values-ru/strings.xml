@@ -707,4 +707,16 @@
 
     <string name="notif_meter_free">%1$d%% свободно</string>
     <string name="notif_meter_used">%1$d%% занято</string>
+
+    <string name="permission_guide_ok">ОК</string>
+    <string name="permission_guide_find_app">Найдите %1$s и включите.</string>
+    <string name="permission_guide_find_app_in_list">Найдите %1$s в списке и включите.</string>
+    <string name="permission_guide_turn_on_notifications">Включите уведомления для %1$s.</string>
+    <string name="permission_guide_open_installed_apps">Нажмите «Установленные приложения» / «Скачанные приложения».</string>
+    <string name="permission_guide_select_service">Выберите %1$s и включите «Использовать %1$s».</string>
+    <string name="permission_guide_turn_on_service">Включите «Использовать %1$s».</string>
+    <string name="permission_guide_use_app">Использовать %1$s</string>
+    <string name="permission_guide_app_details">Нажмите «Разрешения» &gt; «%1$s» &gt; «Разрешить».</string>
+    <string name="permission_guide_storage">Хранилище</string>
+    <string name="permission_guide_calendar">Календарь</string>
 </resources>

@@ -717,4 +717,16 @@
 
     <string name="notif_meter_free">%1$d%% متاح</string>
     <string name="notif_meter_used">%1$d%% مستخدم</string>
+
+    <string name="permission_guide_ok">حسنًا</string>
+    <string name="permission_guide_find_app">ابحث عن %1$s وقم بتفعيله.</string>
+    <string name="permission_guide_find_app_in_list">ابحث عن %1$s في القائمة وقم بتفعيله.</string>
+    <string name="permission_guide_turn_on_notifications">فعّل الإشعارات لتطبيق %1$s.</string>
+    <string name="permission_guide_open_installed_apps">انقر على التطبيقات المثبتة / التطبيقات التي تم تنزيلها.</string>
+    <string name="permission_guide_select_service">اختر %1$s وفعّل استخدام %1$s.</string>
+    <string name="permission_guide_turn_on_service">فعّل استخدام %1$s.</string>
+    <string name="permission_guide_use_app">استخدام %1$s</string>
+    <string name="permission_guide_app_details">انقر على الأذونات &gt; %1$s &gt; السماح.</string>
+    <string name="permission_guide_storage">مساحة التخزين</string>
+    <string name="permission_guide_calendar">التقويم</string>
 </resources>

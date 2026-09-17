@@ -697,4 +697,16 @@
 
     <string name="notif_meter_free">剩余 %1$d%%</string>
     <string name="notif_meter_used">已用 %1$d%%</string>
+
+    <string name="permission_guide_ok">确定</string>
+    <string name="permission_guide_find_app">找到 %1$s 并开启。</string>
+    <string name="permission_guide_find_app_in_list">在列表中找到 %1$s 并开启。</string>
+    <string name="permission_guide_turn_on_notifications">开启 %1$s 的通知。</string>
+    <string name="permission_guide_open_installed_apps">点按“已安装的应用”/“已下载的应用”。</string>
+    <string name="permission_guide_select_service">选择 %1$s 并开启“使用 %1$s”。</string>
+    <string name="permission_guide_turn_on_service">开启“使用 %1$s”。</string>
+    <string name="permission_guide_use_app">使用 %1$s</string>
+    <string name="permission_guide_app_details">点按“权限”&gt;“%1$s”&gt;“允许”。</string>
+    <string name="permission_guide_storage">存储</string>
+    <string name="permission_guide_calendar">日历</string>
 </resources>

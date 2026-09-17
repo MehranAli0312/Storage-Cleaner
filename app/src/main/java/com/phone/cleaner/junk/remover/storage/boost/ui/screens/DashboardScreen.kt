@@ -35,6 +35,7 @@ import com.phone.cleaner.junk.remover.storage.boost.notification.daily.Notificat
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionRoutes
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
+import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.DashboardNavGraph
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
@@ -75,9 +76,14 @@ fun DashboardScreen(
         mutableStateOf(false)
     }
 
+    val legacyStoragePermissionAttempted = rememberSaveable {
+        mutableStateOf(false)
+    }
+
     val legacyStorageLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
     ) {
+        legacyStoragePermissionAttempted.value = true
         permissionManager.refresh()
     }
 
@@ -111,6 +117,12 @@ fun DashboardScreen(
         ) {
             notificationViewModel.markPermissionAsked()
             notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
+
+    LaunchedEffect(permissionUiState.grantedPermissions[AppPermission.AllFilesAccess]) {
+        if (permissionUiState.isGranted(AppPermission.AllFilesAccess)) {
+            legacyStoragePermissionAttempted.value = false
         }
     }
 
@@ -207,15 +219,16 @@ fun DashboardScreen(
         if (navController.acceptNavigationClick()) {
             when (permissionUiState.activePermission) {
                 AppPermission.AllFilesAccess -> {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                        permissionManager.openPermissionSettings(context)
-                    } else {
-                        legacyStorageLauncher.launch(
-                            arrayOf(
-                                Manifest.permission.READ_EXTERNAL_STORAGE,
-                                Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                            ),
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R &&
+                        activity != null &&
+                        AppPermissionChecker.shouldRequestLegacyStorageRuntime(
+                            activity = activity,
+                            hasAttemptedRequest = legacyStoragePermissionAttempted.value,
                         )
+                    ) {
+                        legacyStorageLauncher.launch(StoragePermissionCompat.legacyStoragePermissions)
+                    } else {
+                        permissionManager.openPermissionSettings(context)
                     }
                 }
 

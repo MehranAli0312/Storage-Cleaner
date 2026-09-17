@@ -697,4 +697,16 @@
 
     <string name="notif_meter_free">%1$d%% खाली</string>
     <string name="notif_meter_used">%1$d%% इस्तेमाल</string>
+
+    <string name="permission_guide_ok">ठीक है</string>
+    <string name="permission_guide_find_app">%1$s ढूंढें और इसे चालू करें।</string>
+    <string name="permission_guide_find_app_in_list">सूची में %1$s ढूंढें और इसे चालू करें।</string>
+    <string name="permission_guide_turn_on_notifications">%1$s के लिए सूचनाएं चालू करें।</string>
+    <string name="permission_guide_open_installed_apps">इंस्टॉल किए गए ऐप्स / डाउनलोड किए गए ऐप्स पर टैप करें।</string>
+    <string name="permission_guide_select_service">%1$s चुनें और %1$s का इस्तेमाल करें चालू करें।</string>
+    <string name="permission_guide_turn_on_service">%1$s का इस्तेमाल करें चालू करें।</string>
+    <string name="permission_guide_use_app">%1$s का इस्तेमाल करें</string>
+    <string name="permission_guide_app_details">अनुमतियां &gt; %1$s &gt; अनुमति दें पर टैप करें।</string>
+    <string name="permission_guide_storage">स्टोरेज</string>
+    <string name="permission_guide_calendar">कैलेंडर</string>
 </resources>

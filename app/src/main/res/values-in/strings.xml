@@ -692,4 +692,16 @@
 
     <string name="notif_meter_free">%1$d%% kosong</string>
     <string name="notif_meter_used">%1$d%% terpakai</string>
+
+    <string name="permission_guide_ok">Oke</string>
+    <string name="permission_guide_find_app">Cari %1$s lalu aktifkan.</string>
+    <string name="permission_guide_find_app_in_list">Cari %1$s di daftar lalu aktifkan.</string>
+    <string name="permission_guide_turn_on_notifications">Aktifkan notifikasi untuk %1$s.</string>
+    <string name="permission_guide_open_installed_apps">Ketuk Aplikasi terinstal / Aplikasi yang didownload.</string>
+    <string name="permission_guide_select_service">Pilih %1$s lalu aktifkan Gunakan %1$s.</string>
+    <string name="permission_guide_turn_on_service">Aktifkan Gunakan %1$s.</string>
+    <string name="permission_guide_use_app">Gunakan %1$s</string>
+    <string name="permission_guide_app_details">Ketuk Izin &gt; %1$s &gt; Izinkan.</string>
+    <string name="permission_guide_storage">Penyimpanan</string>
+    <string name="permission_guide_calendar">Kalender</string>
 </resources>

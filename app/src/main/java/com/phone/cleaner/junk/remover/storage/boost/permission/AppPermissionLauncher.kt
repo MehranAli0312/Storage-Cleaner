@@ -8,14 +8,26 @@ import android.provider.Settings
 
 object AppPermissionLauncher {
 
-    fun createSettingsIntent(context: Context, permission: AppPermission): Intent? {
+    fun createSettingsRequest(context: Context, permission: AppPermission): PermissionSettingsRequest {
         return when (permission) {
-            AppPermission.AllFilesAccess -> createAllFilesAccessIntent(context)
-            AppPermission.ModifySystemSettings -> createModifySettingsIntent(context)
-            AppPermission.ReadContacts -> createAppDetailsSettingsIntent(context)
-            AppPermission.UsageAccess -> createUsageAccessIntent(context)
-            AppPermission.NotificationAccess -> createNotificationAccessIntent()
-            AppPermission.CalendarAccess -> createAppDetailsSettingsIntent(context)
+            AppPermission.AllFilesAccess -> createStorageRequest(context)
+            AppPermission.ModifySystemSettings -> PermissionSettingsRequest(
+                intent = createModifySettingsIntent(context),
+                guide = PermissionGuide.ModifySystemSettings,
+            )
+            AppPermission.ReadContacts -> PermissionSettingsRequest(
+                intent = createAppDetailsSettingsIntent(context),
+                guide = PermissionGuide.ContactsAppDetails,
+            )
+            AppPermission.UsageAccess -> createUsageAccessRequest(context)
+            AppPermission.NotificationAccess -> PermissionSettingsRequest(
+                intent = createNotificationAccessIntent(),
+                guide = PermissionGuide.NotificationAccess,
+            )
+            AppPermission.CalendarAccess -> PermissionSettingsRequest(
+                intent = createAppDetailsSettingsIntent(context),
+                guide = PermissionGuide.CalendarAppDetails,
+            )
         }
     }
 
@@ -25,19 +37,20 @@ object AppPermissionLauncher {
         }
     }
 
-    private fun createUsageAccessIntent(context: Context): Intent {
+    private fun createUsageAccessRequest(context: Context): PermissionSettingsRequest {
         val directIntent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
             data = Uri.fromParts("package", context.packageName, null)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
 
         if (directIntent.resolveActivity(context.packageManager) != null) {
-            return directIntent
+            return PermissionSettingsRequest(directIntent, PermissionGuide.UsageAccessDirect)
         }
 
-        return Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
+        val listIntent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
+        return PermissionSettingsRequest(listIntent, PermissionGuide.UsageAccessList)
     }
 
     private fun createAppDetailsSettingsIntent(context: Context): Intent {
@@ -47,13 +60,19 @@ object AppPermissionLauncher {
         }
     }
 
-    private fun createAllFilesAccessIntent(context: Context): Intent? {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return null
+    private fun createStorageRequest(context: Context): PermissionSettingsRequest {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
+            return PermissionSettingsRequest(
+                intent = createAppDetailsSettingsIntent(context),
+                guide = PermissionGuide.LegacyStorageAppDetails,
+            )
+        }
 
-        return Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
+        val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION).apply {
             data = Uri.parse("package:${context.packageName}")
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
+        return PermissionSettingsRequest(intent, PermissionGuide.AllFilesAccess)
     }
 
     private fun createModifySettingsIntent(context: Context): Intent {

@@ -697,4 +697,16 @@
 
     <string name="notif_meter_free">%1$d%% ledigt</string>
     <string name="notif_meter_used">%1$d%% använt</string>
+
+    <string name="permission_guide_ok">OK</string>
+    <string name="permission_guide_find_app">Hitta %1$s och aktivera.</string>
+    <string name="permission_guide_find_app_in_list">Hitta %1$s i listan och aktivera.</string>
+    <string name="permission_guide_turn_on_notifications">Aktivera aviseringar för %1$s.</string>
+    <string name="permission_guide_open_installed_apps">Tryck på Installerade appar / Nedladdade appar.</string>
+    <string name="permission_guide_select_service">Välj %1$s och aktivera Använd %1$s.</string>
+    <string name="permission_guide_turn_on_service">Aktivera Använd %1$s.</string>
+    <string name="permission_guide_use_app">Använd %1$s</string>
+    <string name="permission_guide_app_details">Tryck på Behörigheter &gt; %1$s &gt; Tillåt.</string>
+    <string name="permission_guide_storage">Lagring</string>
+    <string name="permission_guide_calendar">Kalender</string>
 </resources>

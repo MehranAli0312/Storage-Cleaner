@@ -8,6 +8,9 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.TextUtils
 import com.phone.cleaner.junk.remover.storage.boost.accessibility.ForceStopAccessibilityService
+import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionGuide
+import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionSettingsLauncher
+import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionSettingsRequest
 
 object ProcessManagerAccessibility {
 
@@ -32,24 +35,30 @@ object ProcessManagerAccessibility {
             .flattenToString()
         val args = Bundle().apply { putString(EXTRA_FRAGMENT_ARG_KEY, component) }
 
-        val intents = mutableListOf<Intent>()
+        val requests = mutableListOf<PermissionSettingsRequest>()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            intents += Intent(ACTION_ACCESSIBILITY_DETAILS_SETTINGS).apply {
-                putExtra(Intent.EXTRA_COMPONENT_NAME, component)
+            requests += PermissionSettingsRequest(
+                intent = Intent(ACTION_ACCESSIBILITY_DETAILS_SETTINGS).apply {
+                    putExtra(Intent.EXTRA_COMPONENT_NAME, component)
+                    putExtra(EXTRA_FRAGMENT_ARG_KEY, component)
+                    putExtra(EXTRA_SHOW_FRAGMENT_ARGUMENTS, args)
+                },
+                guide = PermissionGuide.AccessibilityServiceDetails,
+            )
+        }
+        requests += PermissionSettingsRequest(
+            intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
                 putExtra(EXTRA_FRAGMENT_ARG_KEY, component)
                 putExtra(EXTRA_SHOW_FRAGMENT_ARGUMENTS, args)
-            }
-        }
-        intents += Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).apply {
-            putExtra(EXTRA_FRAGMENT_ARG_KEY, component)
-            putExtra(EXTRA_SHOW_FRAGMENT_ARGUMENTS, args)
-        }
-        intents += Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+            },
+            guide = PermissionGuide.AccessibilityServiceList,
+        )
+        requests += PermissionSettingsRequest(
+            intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS),
+            guide = PermissionGuide.AccessibilityServiceList,
+        )
 
-        intents.forEach { intent ->
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            if (runCatching { context.startActivity(intent) }.isSuccess) return
-        }
+        PermissionSettingsLauncher.open(context, requests)
     }
 
     fun isAutomaticClickAllowed(): Boolean {

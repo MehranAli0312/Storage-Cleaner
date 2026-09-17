@@ -697,4 +697,16 @@
 
     <string name="notif_meter_free">%1$d%% vrij</string>
     <string name="notif_meter_used">%1$d%% gebruikt</string>
+
+    <string name="permission_guide_ok">OK</string>
+    <string name="permission_guide_find_app">Zoek %1$s en zet het aan.</string>
+    <string name="permission_guide_find_app_in_list">Zoek %1$s in de lijst en zet het aan.</string>
+    <string name="permission_guide_turn_on_notifications">Zet meldingen aan voor %1$s.</string>
+    <string name="permission_guide_open_installed_apps">Tik op Geïnstalleerde apps / Gedownloade apps.</string>
+    <string name="permission_guide_select_service">Selecteer %1$s en zet %1$s gebruiken aan.</string>
+    <string name="permission_guide_turn_on_service">Zet %1$s gebruiken aan.</string>
+    <string name="permission_guide_use_app">%1$s gebruiken</string>
+    <string name="permission_guide_app_details">Tik op Rechten &gt; %1$s &gt; Toestaan.</string>
+    <string name="permission_guide_storage">Opslag</string>
+    <string name="permission_guide_calendar">Agenda</string>
 </resources>

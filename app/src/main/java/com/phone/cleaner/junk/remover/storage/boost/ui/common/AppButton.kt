@@ -40,7 +40,7 @@ fun AppButton(
     useGradient: Boolean = true,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
-    cornerRadius: Dp = 40.dp,
+    cornerRadius: Dp = 50.dp,
     horizontalPadding: Dp = 24.dp,
     verticalPadding: Dp = 14.dp,
     iconSize: Dp = 20.dp,

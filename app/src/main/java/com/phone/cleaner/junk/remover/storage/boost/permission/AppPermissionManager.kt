@@ -56,9 +56,10 @@ class AppPermissionManager(
         context: Context,
         permission: AppPermission = _uiState.value.activePermission,
     ) {
-        AppPermissionLauncher.createSettingsIntent(context, permission)?.let { intent ->
-            context.startActivity(intent)
-        }
+        PermissionSettingsLauncher.open(
+            context = context,
+            requests = listOf(AppPermissionLauncher.createSettingsRequest(context, permission)),
+        )
     }
 
     private fun setActivePermission(permission: AppPermission, pulse: Boolean) {

@@ -46,6 +46,16 @@ object AppPermissionChecker {
         permissions = CalendarPermissionHelper.readWritePermissions.toList(),
     )
 
+    fun shouldRequestLegacyStorageRuntime(
+        activity: Activity,
+        hasAttemptedRequest: Boolean,
+    ): Boolean = shouldRequestRuntime(
+        activity = activity,
+        hasAttemptedRequest = hasAttemptedRequest,
+        isGranted = isAllFilesAccessGranted(activity),
+        permissions = StoragePermissionCompat.legacyStoragePermissions.toList(),
+    )
+
     private fun shouldRequestRuntime(
         activity: Activity,
         hasAttemptedRequest: Boolean,

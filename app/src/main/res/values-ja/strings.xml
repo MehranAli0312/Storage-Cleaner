@@ -692,4 +692,16 @@
 
     <string name="notif_meter_free">空き %1$d%%</string>
     <string name="notif_meter_used">使用 %1$d%%</string>
+
+    <string name="permission_guide_ok">OK</string>
+    <string name="permission_guide_find_app">%1$s を探してオンにしてください。</string>
+    <string name="permission_guide_find_app_in_list">リストから %1$s を探してオンにしてください。</string>
+    <string name="permission_guide_turn_on_notifications">%1$s の通知をオンにしてください。</string>
+    <string name="permission_guide_open_installed_apps">[インストール済みアプリ] / [ダウンロードしたアプリ] をタップしてください。</string>
+    <string name="permission_guide_select_service">%1$s を選択し、[%1$s を使用] をオンにしてください。</string>
+    <string name="permission_guide_turn_on_service">[%1$s を使用] をオンにしてください。</string>
+    <string name="permission_guide_use_app">%1$s を使用</string>
+    <string name="permission_guide_app_details">[権限] &gt; [%1$s] &gt; [許可] をタップしてください。</string>
+    <string name="permission_guide_storage">ストレージ</string>
+    <string name="permission_guide_calendar">カレンダー</string>
 </resources>

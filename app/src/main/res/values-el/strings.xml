@@ -697,4 +697,16 @@
 
     <string name="notif_meter_free">%1$d%% ελεύθερα</string>
     <string name="notif_meter_used">%1$d%% σε χρήση</string>
+
+    <string name="permission_guide_ok">OK</string>
+    <string name="permission_guide_find_app">Βρείτε το %1$s και ενεργοποιήστε το.</string>
+    <string name="permission_guide_find_app_in_list">Βρείτε το %1$s στη λίστα και ενεργοποιήστε το.</string>
+    <string name="permission_guide_turn_on_notifications">Ενεργοποιήστε τις ειδοποιήσεις για το %1$s.</string>
+    <string name="permission_guide_open_installed_apps">Πατήστε Εγκατεστημένες εφαρμογές / Ληφθείσες εφαρμογές.</string>
+    <string name="permission_guide_select_service">Επιλέξτε το %1$s και ενεργοποιήστε τη Χρήση %1$s.</string>
+    <string name="permission_guide_turn_on_service">Ενεργοποιήστε τη Χρήση %1$s.</string>
+    <string name="permission_guide_use_app">Χρήση %1$s</string>
+    <string name="permission_guide_app_details">Πατήστε Άδειες &gt; %1$s &gt; Να επιτρέπεται.</string>
+    <string name="permission_guide_storage">Αποθηκευτικός χώρος</string>
+    <string name="permission_guide_calendar">Ημερολόγιο</string>
 </resources>

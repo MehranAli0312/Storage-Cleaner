@@ -697,4 +697,17 @@
 
     <string name="notif_meter_free">%1$d%% free</string>
     <string name="notif_meter_used">%1$d%% used</string>
+
+    <string name="permission_guide_ok">OK</string>
+    <string name="permission_guide_find_app">Find %1$s and turn it on.</string>
+    <string name="permission_guide_find_app_in_list">Find %1$s in the list and turn it on.</string>
+    <string name="permission_guide_turn_on_notifications">Turn on notifications for %1$s.</string>
+    <string name="permission_guide_open_installed_apps">Tap Installed apps / Downloaded apps.</string>
+    <string name="permission_guide_select_service">Select %1$s and turn on Use %1$s.</string>
+    <string name="permission_guide_turn_on_service">Turn on Use %1$s.</string>
+    <string name="permission_guide_use_app">Use %1$s</string>
+    <string name="permission_guide_app_details">Tap Permissions &gt; %1$s &gt; Allow.</string>
+    <string name="permission_guide_step" translatable="false">%1$d. %2$s</string>
+    <string name="permission_guide_storage">Storage</string>
+    <string name="permission_guide_calendar">Calendar</string>
 </resources>

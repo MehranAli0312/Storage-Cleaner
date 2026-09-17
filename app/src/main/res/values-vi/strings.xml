@@ -697,4 +697,16 @@
 
     <string name="notif_meter_free">%1$d%% trống</string>
     <string name="notif_meter_used">%1$d%% đã dùng</string>
+
+    <string name="permission_guide_ok">OK</string>
+    <string name="permission_guide_find_app">Tìm %1$s và bật lên.</string>
+    <string name="permission_guide_find_app_in_list">Tìm %1$s trong danh sách và bật lên.</string>
+    <string name="permission_guide_turn_on_notifications">Bật thông báo cho %1$s.</string>
+    <string name="permission_guide_open_installed_apps">Nhấn Ứng dụng đã cài đặt / Ứng dụng đã tải xuống.</string>
+    <string name="permission_guide_select_service">Chọn %1$s và bật Sử dụng %1$s.</string>
+    <string name="permission_guide_turn_on_service">Bật Sử dụng %1$s.</string>
+    <string name="permission_guide_use_app">Sử dụng %1$s</string>
+    <string name="permission_guide_app_details">Nhấn Quyền &gt; %1$s &gt; Cho phép.</string>
+    <string name="permission_guide_storage">Bộ nhớ</string>
+    <string name="permission_guide_calendar">Lịch</string>
 </resources>

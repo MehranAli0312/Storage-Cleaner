@@ -697,4 +697,16 @@
 
     <string name="notif_meter_free">ว่าง %1$d%%</string>
     <string name="notif_meter_used">ใช้แล้ว %1$d%%</string>
+
+    <string name="permission_guide_ok">ตกลง</string>
+    <string name="permission_guide_find_app">ค้นหา %1$s แล้วเปิดใช้งาน</string>
+    <string name="permission_guide_find_app_in_list">ค้นหา %1$s ในรายการแล้วเปิดใช้งาน</string>
+    <string name="permission_guide_turn_on_notifications">เปิดการแจ้งเตือนสำหรับ %1$s</string>
+    <string name="permission_guide_open_installed_apps">แตะ แอปที่ติดตั้ง / แอปที่ดาวน์โหลด</string>
+    <string name="permission_guide_select_service">เลือก %1$s แล้วเปิด ใช้ %1$s</string>
+    <string name="permission_guide_turn_on_service">เปิด ใช้ %1$s</string>
+    <string name="permission_guide_use_app">ใช้ %1$s</string>
+    <string name="permission_guide_app_details">แตะ สิทธิ์ &gt; %1$s &gt; อนุญาต</string>
+    <string name="permission_guide_storage">พื้นที่เก็บข้อมูล</string>
+    <string name="permission_guide_calendar">ปฏิทิน</string>
 </resources>
