@@ -3,7 +3,6 @@ package com.phone.cleaner.junk.remover.storage.boost.data.local.calendar
 import android.content.ContentUris
 import android.content.Context
 import android.provider.CalendarContract
-import com.example.common.showLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -23,11 +22,8 @@ class CalendarEventDeleter(
                 )
                 val rows = context.contentResolver.delete(uri, null, null)
                 if (rows > 0) deletedCount++
-            }.onFailure { error ->
-                showLog("CalendarEventDeleter: failed id=$eventId -> ${error.message}")
             }
         }
-        showLog("CalendarEventDeleter: requested=${eventIds.size} deleted=$deletedCount")
         deletedCount
     }
 }

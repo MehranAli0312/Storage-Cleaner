@@ -1,14 +1,12 @@
 package com.pdfutility.billing.domain
 
 import android.app.Activity
-import android.util.Log
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.Purchase
 import com.pdfutility.billing.data.repository.BillingRepository
 import com.pdfutility.billing.presentation.states.BillingState
 import com.pdfutility.billing.presentation.states.QueryResponse
-import com.pdfutility.billing.utilities.constants.Constants.TAG
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -137,8 +135,6 @@ internal class UseCasePurchase(private val repository: BillingRepository) {
 
         val offerToken = productDetails.subscriptionOfferDetails?.find { it.basePlanId == planId }?.offerToken
 
-        Log.d(TAG, "BillingService: updateSubs: Offer Token: $offerToken")
-
         if (offerToken == null) {
             repository.currentState = BillingState.CONSOLE_PRODUCTS_SUB_NOT_EXIST
             return@withContext QueryResponse.Error("Product Details are not found")
@@ -185,7 +181,6 @@ internal class UseCasePurchase(private val repository: BillingRepository) {
                 val message = billingResult.debugMessage.ifBlank {
                     BillingState.BILLING_FLOW_EXCEPTION.message
                 }
-                Log.e(TAG, "launchPurchaseFlow failed: ${billingResult.responseCode} - $message")
                 QueryResponse.Error(message)
             }
         }
@@ -203,7 +198,6 @@ internal class UseCasePurchase(private val repository: BillingRepository) {
     private suspend fun checkForAcknowledgedPurchases(purchases: List<Purchase>) {
         repository.currentState = BillingState.ACKNOWLEDGE_PURCHASE
         val unAcknowledgeList = purchases.filter { it.isAcknowledged.not() }
-        Log.i(TAG, "BillingService: checkForAcknowledgedPurchases: ${unAcknowledgeList.size} purchase(s) needs to be acknowledge")
 
         if (unAcknowledgeList.isNotEmpty()) {
             repository.currentState = BillingState.ACKNOWLEDGE_PURCHASE
@@ -216,7 +210,6 @@ internal class UseCasePurchase(private val repository: BillingRepository) {
 
     private suspend fun checkForConsumablePurchases(purchases: List<Purchase>, consumableIds: List<String>) {
         val consumablePurchases = purchases.filter { purchase -> purchase.products.any(consumableIds::contains) }
-        Log.i(TAG, "BillingService: checkForConsumablePurchases: ${consumablePurchases.size} purchase(s) needs to be consumed")
 
         if (consumablePurchases.isNotEmpty()) {
             repository.currentState = BillingState.CONSUME_PURCHASE

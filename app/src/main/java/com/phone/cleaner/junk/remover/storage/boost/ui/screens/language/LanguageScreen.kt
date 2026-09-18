@@ -30,13 +30,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -55,17 +55,19 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.componen
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.BrandGradient
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.LanguageViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SplashViewModel
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 @Composable
 fun LocalizeScreen(
     navController: NavHostController,
     isFirstSession: Boolean = false,
-    languageViewModel: LanguageViewModel = koinViewModel(),
+    languageViewModel: LanguageViewModel = koinInject(),
     splashViewModel: SplashViewModel = koinViewModel(),
 ) {
-    val context = LocalContext.current
     val listState = rememberLazyListState()
+    val coroutineScope = rememberCoroutineScope()
 
     var selectedLanguage by rememberSaveable {
         mutableStateOf(
@@ -95,7 +97,7 @@ fun LocalizeScreen(
             val systemLanguageCode = resolveDefaultLanguageCode()
             selectedLanguage = systemLanguageCode
             languageViewModel.changeLanguage(systemLanguageCode)
-            languageViewModel.applyLanguage(context, systemLanguageCode)
+            languageViewModel.applyLanguage(systemLanguageCode)
             systemLanguageCode
         } else if (languageViewModel.currentLanguageCode.isNotBlank()) {
             selectedLanguage = languageViewModel.currentLanguageCode
@@ -111,12 +113,18 @@ fun LocalizeScreen(
     }
 
     val applyAndNavigate: () -> Unit = {
-        languageViewModel.changeLanguage(selectedLanguage)
-        languageViewModel.applyLanguage(context, selectedLanguage)
         if (isFirstSession) {
-            splashViewModel.writeSplashStatus()
-            goToHome(navController)
+            // Store the flag first: changing the language recreates the activity, which would
+            // cancel this scope before the write lands.
+            coroutineScope.launch {
+                splashViewModel.writeSplashStatus()
+                languageViewModel.changeLanguage(selectedLanguage)
+                languageViewModel.applyLanguage(selectedLanguage)
+                goToHome(navController)
+            }
         } else {
+            languageViewModel.changeLanguage(selectedLanguage)
+            languageViewModel.applyLanguage(selectedLanguage)
             navController.popBackStack()
         }
     }

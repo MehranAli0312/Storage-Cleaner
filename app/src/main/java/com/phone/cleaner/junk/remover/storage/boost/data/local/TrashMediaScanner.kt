@@ -10,7 +10,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaType
 import com.phone.cleaner.junk.remover.storage.boost.util.SpecialMediaFilters
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableDate
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableSize
-import com.example.common.showLog
 import java.io.File
 import android.net.Uri
 import com.phone.cleaner.junk.remover.storage.boost.util.SpecialMediaFilters.isVideoFile
@@ -62,8 +61,7 @@ class TrashMediaScanner(
                         result = result
                     )
                 }
-            } catch (exception: Exception) {
-                showLog("TrashImageScanner: MediaStore trashed query failed: ${exception.message}")
+            } catch (_: Exception) {
             }
         }
     }
@@ -88,9 +86,7 @@ class TrashMediaScanner(
         result: MutableList<MediaFile>,
     ) {
 
-        root.walkTopDown().maxDepth(8).onFail { file, e ->
-            showLog("Cannot access : ${file.absolutePath} ${e.message}")
-        }.forEach { file ->
+        root.walkTopDown().maxDepth(8).forEach { file ->
 
             if (!file.isDirectory) return@forEach
 

@@ -1,9 +1,10 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 
-import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.LanguageUseCase
@@ -27,14 +28,19 @@ class LanguageViewModel(private val languageUseCase: LanguageUseCase) : ViewMode
         }
     }
 
-    fun applyLanguage(context: Context, languageCode: String) {
-        val locale = Locale.forLanguageTag(languageCode)
-        Locale.setDefault(locale)
+    // AppCompat applies the locale to resources and number formatting together, persists it
+    // across restarts, and recreates the activity, so we only call it when the language differs.
+    fun applyLanguage(languageCode: String) {
+        val requested = Locale.forLanguageTag(languageCode)
+        val appLocales = AppCompatDelegate.getApplicationLocales()
+        val active = (if (appLocales.isEmpty) LocaleListCompat.getAdjustedDefault() else appLocales)[0]
 
-        val config = context.resources.configuration
-        config.setLocale(locale)
+        val isAlreadyActive = active != null &&
+            active.language == requested.language &&
+            (requested.country.isEmpty() || active.country == requested.country)
+        if (isAlreadyActive) return
 
-        context.resources.updateConfiguration(config, context.resources.displayMetrics)
+        AppCompatDelegate.setApplicationLocales(LocaleListCompat.create(requested))
     }
 
     fun getLanguageCode() {

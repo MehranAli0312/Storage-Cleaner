@@ -8,7 +8,6 @@ import androidx.core.database.getStringOrNull
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableDate
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableSize
-import com.example.common.showLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -54,10 +53,7 @@ class VideoDataSource {
                     sortOrder
                 )
                 if (cursor != null) return cursor
-            } catch (e: IllegalArgumentException) {
-                showLog("VideoDataSource: URI $uri not available, trying next. Reason: ${e.message}")
-            } catch (e: Exception) {
-                showLog("VideoDataSource: Unexpected query error for $uri: ${e.message}")
+            } catch (_: Exception) {
             }
         }
         return null

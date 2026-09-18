@@ -3,7 +3,6 @@ package com.phone.cleaner.junk.remover.storage.boost.data.local.calendar
 import android.content.Context
 import android.provider.CalendarContract
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
-import com.example.common.showLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -50,11 +49,8 @@ class CalendarEventScanner(
                     )
                 }
             }
-        }.onFailure { error ->
-            showLog("CalendarEventScanner: scan failed -> ${error.message}")
         }
 
-        showLog("CalendarEventScanner: scanned=${events.size}")
         events
     }
 

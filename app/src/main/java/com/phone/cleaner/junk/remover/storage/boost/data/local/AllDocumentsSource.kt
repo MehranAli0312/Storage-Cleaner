@@ -11,7 +11,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.getDocumentMimeTypes
 import com.phone.cleaner.junk.remover.storage.boost.util.resolveDocumentType
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableDate
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableSize
-import com.example.common.showLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -31,8 +30,7 @@ class AllDocumentsSource {
         sortOrder: String?,
     ): Cursor? = try {
         contentResolver.query(uri, projection, selection, selectionArgs, sortOrder)
-    } catch (exception: Exception) {
-        showLog("DocumentsSource: query failed - ${exception.message}")
+    } catch (_: Exception) {
         null
     }
 
@@ -89,10 +87,7 @@ class AllDocumentsSource {
             }
         }
 
-        if (!foundAny) {
-            showLog("DocumentsSource: getAllDocuments: no file found")
-            emit(null)
-        }
+        if (!foundAny) emit(null)
     }.flowOn(Dispatchers.IO)
 
     private suspend fun FlowCollector<AllDocumentEntity?>.emitDocumentsFromCursor(

@@ -2,7 +2,6 @@ package com.pdfutility.billing
 
 import android.app.Activity
 import android.content.Context
-import android.util.Log
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.PendingPurchasesParams
@@ -23,7 +22,6 @@ import com.pdfutility.billing.presentation.interfaces.BillingPurchaseListener
 import com.pdfutility.billing.presentation.states.BillingState
 import com.pdfutility.billing.presentation.states.PurchaseResult
 import com.pdfutility.billing.presentation.states.QueryResponse
-import com.pdfutility.billing.utilities.constants.Constants.TAG
 import com.pdfutility.billing.utilities.extensions.setAll
 import com.pdfutility.billing.utilities.responses.BillingResponse
 import kotlinx.coroutines.CoroutineScope
@@ -44,7 +42,6 @@ class BillingManager(
 ) {
 
     private val purchasesUpdatedListener = PurchasesUpdatedListener { billingResult, purchases: List<Purchase>? ->
-        Log.d(TAG, "BillingManager: purchasesUpdatedListener: ${billingResult.responseCode} -- ${billingResult.debugMessage}")
         purchaseUpdateListener(billingResult, purchases)
     }
 

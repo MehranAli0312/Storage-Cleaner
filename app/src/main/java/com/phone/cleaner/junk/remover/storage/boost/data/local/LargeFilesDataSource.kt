@@ -7,7 +7,6 @@ import androidx.core.database.getStringOrNull
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.LargeFileEntity
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableDate
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableSize
-import com.example.common.showLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -45,8 +44,7 @@ class LargeFilesDataSource {
 
         val cursor = try {
             contentResolver.query(uri, projection, selection, selectionArgs, sortOrder)
-        } catch (e: Exception) {
-            showLog("LargeFilesDataSource: query failed: ${e.message}")
+        } catch (_: Exception) {
             null
         }
 

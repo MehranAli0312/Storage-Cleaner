@@ -1,11 +1,9 @@
 package com.pdfutility.billing.domain
 
-import android.util.Log
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.ProductDetails.PricingPhase
 import com.android.billingclient.api.ProductDetails.PricingPhases
 import com.android.billingclient.api.Purchase
-import com.pdfutility.billing.utilities.constants.Constants.TAG
 import com.pdfutility.billing.data.repository.BillingRepository
 import com.pdfutility.billing.data.entities.purchase.PurchaseDetail
 import com.pdfutility.billing.presentation.enums.ProductType
@@ -70,7 +68,6 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
                 QueryResponse.Success(it)
             },
             onFailure = {
-                Log.e(TAG, "UseCaseQueryPurchases: queryPurchases: ", it)
                 repository.currentState = BillingState.CONSOLE_PURCHASE_FAILED
                 QueryResponse.Error(it.localizedMessage ?: "Unknown error")
             }
@@ -79,8 +76,6 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
 
     private suspend fun checkForAcknowledgedPurchases(inApp: List<Purchase>, subs: List<Purchase>) {
         val list = inApp + subs
-        Log.i(TAG, "BillingService: checkForAcknowledgements: ${list.count { it.isAcknowledged.not() }} purchase(s) needs to be acknowledge")
-
         val unAcknowledgeList = list.filter { it.isAcknowledged.not() }
         if (unAcknowledgeList.isNotEmpty()) {
             repository.currentState = BillingState.CONSOLE_PURCHASE_ACKNOWLEDGEMENT_CHECK

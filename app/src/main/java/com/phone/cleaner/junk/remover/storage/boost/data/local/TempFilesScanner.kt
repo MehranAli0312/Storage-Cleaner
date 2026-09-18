@@ -23,7 +23,6 @@ class TempFilesScanner(private val context: Context) {
                 seenPaths = seenPaths,
                 collectAll = true,
                 matchesFile = { true },
-                tag = "TempFilesScanner",
             )
         }
 
@@ -32,7 +31,6 @@ class TempFilesScanner(private val context: Context) {
             folderNames = tempFolderNames,
             result = result,
             seenPaths = seenPaths,
-            tag = "TempFilesScanner",
         )
 
         JunkFileScanSupport.scanDirectory(
@@ -41,7 +39,6 @@ class TempFilesScanner(private val context: Context) {
             seenPaths = seenPaths,
             collectAll = false,
             matchesFile = { file -> isTempFile(file) },
-            tag = "TempFilesScanner",
             maxDepth = 6,
         )
 

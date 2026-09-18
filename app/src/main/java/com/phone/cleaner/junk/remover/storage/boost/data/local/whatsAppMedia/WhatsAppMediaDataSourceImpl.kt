@@ -15,7 +15,6 @@ import com.phone.cleaner.junk.remover.storage.boost.util.isEligibleWhatsAppFile
 import com.phone.cleaner.junk.remover.storage.boost.util.isIgnoredWhatsAppFile
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableDate
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableSize
-import com.example.common.showLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -166,10 +165,7 @@ class WhatsAppMediaDataSourceImpl(
                     return cursor
                 }
                 cursor?.close()
-            } catch (e: IllegalArgumentException) {
-                showLog("WhatsAppMediaDataSourceImpl: performQueryWithFallbacks: URI $candidateUri not available, trying next. Reason: ${e.message}")
-            } catch (e: Exception) {
-                showLog("WhatsAppMediaDataSourceImpl: performQueryWithFallbacks: Unexpected query error for $candidateUri: ${e.message}")
+            } catch (_: Exception) {
             }
         }
         return null
@@ -194,8 +190,7 @@ class WhatsAppMediaDataSourceImpl(
 
                         WhatsAppMediaType.DOCUMENT -> add(MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL))
                     }
-                } catch (e: Exception) {
-                    showLog("WhatsAppMediaDataSourceImpl: getCandidateUris: Priority 1: URI not available, trying next. Reason: ${e.message}")
+                } catch (_: Exception) {
                 }
 
                 try {
@@ -214,8 +209,7 @@ class WhatsAppMediaDataSourceImpl(
 
                         WhatsAppMediaType.DOCUMENT -> add(MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY))
                     }
-                } catch (e: Exception) {
-                    showLog("WhatsAppMediaDataSourceImpl: getCandidateUris: Priority 2: URI not available, trying next. Reason: ${e.message}")
+                } catch (_: Exception) {
                 }
             } else {
                 when (mediaType) {
@@ -298,8 +292,7 @@ class WhatsAppMediaDataSourceImpl(
                     it.getString(it.getColumnIndexOrThrow(MediaStore.Images.Thumbnails.DATA))
                 } else null
             }
-        } catch (e: Exception) {
-            showLog("WhatsAppMediaDataSourceImpl: getImageThumbnailPath: Exception: ${e.message}")
+        } catch (_: Exception) {
             null
         }
     }
@@ -328,8 +321,7 @@ class WhatsAppMediaDataSourceImpl(
                     it.getString(it.getColumnIndexOrThrow(MediaStore.Video.Thumbnails.DATA))
                 } else null
             }
-        } catch (e: Exception) {
-            showLog("WhatsAppMediaDataSourceImpl: getVideoThumbnailPath: Exception: ${e.message}")
+        } catch (_: Exception) {
             null
         }
     }

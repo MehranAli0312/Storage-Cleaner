@@ -3,10 +3,8 @@ package com.phone.cleaner.junk.remover.storage.boost.data.local
 import android.content.Context
 import android.os.Environment
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkFile
-import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.util.residualFileExtensions
 import com.phone.cleaner.junk.remover.storage.boost.util.residualFolderNames
-import com.example.common.showLog
 import java.io.File
 
 class JunkResidualFilesScanner(private val context: Context) {
@@ -16,7 +14,6 @@ class JunkResidualFilesScanner(private val context: Context) {
         val seenPaths = mutableSetOf<String>()
 
         val externalRoot = Environment.getExternalStorageDirectory()
-        logStorageDiagnostics(externalRoot)
 
         JunkFileScanSupport.scanDirectory(
             directory = File(externalRoot, "LOST.DIR"),
@@ -24,7 +21,6 @@ class JunkResidualFilesScanner(private val context: Context) {
             seenPaths = seenPaths,
             collectAll = true,
             matchesFile = { true },
-            tag = "JunkResidualFilesScanner",
         )
 
         JunkFileScanSupport.findAndScanNamedFolders(
@@ -32,12 +28,10 @@ class JunkResidualFilesScanner(private val context: Context) {
             folderNames = residualFolderNames,
             result = result,
             seenPaths = seenPaths,
-            tag = "JunkResidualFilesScanner",
         )
 
         scanResidualFilesOnStorage(externalRoot, result, seenPaths)
 
-        showLog("JunkResidualFilesScanner: total found = ${result.size}")
         return result
     }
 
@@ -68,15 +62,5 @@ class JunkResidualFilesScanner(private val context: Context) {
 
         val fileName = file.name.lowercase()
         return fileName.contains("crash") && fileName.endsWith(".txt")
-    }
-
-    private fun logStorageDiagnostics(externalRoot: File) {
-        val rootFiles = JunkFileScanSupport.tryListFiles(externalRoot)
-        showLog(
-            "JunkResidualFilesScanner: root=${externalRoot.absolutePath} | " +
-                    "exists=${externalRoot.exists()} | canRead=${externalRoot.canRead()} | " +
-                    "isExternalStorageManager=${StoragePermissionCompat.isManagerModeEnabled()} | " +
-                    "rootItems=${rootFiles?.size ?: "NULL"}",
-        )
     }
 }

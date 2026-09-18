@@ -4,7 +4,6 @@ import android.content.ContentResolver
 import android.net.Uri
 import android.provider.MediaStore
 import androidx.core.net.toUri
-import com.example.common.showLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -59,8 +58,7 @@ object FileDeleter {
 
     private fun ContentResolver.deleteContent(uri: Uri): Boolean = try {
         delete(uri, null, null) > 0
-    } catch (exception: Exception) {
-        showLog("FileDeleter: content delete failed for $uri -> ${exception.message}")
+    } catch (_: Exception) {
         false
     }
 
@@ -68,8 +66,7 @@ object FileDeleter {
         query(uri, arrayOf(MediaStore.MediaColumns.SIZE), null, null, null)?.use { cursor ->
             if (cursor.moveToFirst()) cursor.getLong(0) else 0L
         } ?: 0L
-    } catch (exception: Exception) {
-        showLog("FileDeleter: size lookup failed for $uri -> ${exception.message}")
+    } catch (_: Exception) {
         0L
     }
 }

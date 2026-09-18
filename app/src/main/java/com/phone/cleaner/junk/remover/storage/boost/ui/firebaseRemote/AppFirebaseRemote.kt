@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote
 
 import com.example.ads.AdsManager
-import com.example.common.showLog
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import com.google.firebase.remoteconfig.remoteConfigSettings
@@ -79,12 +78,10 @@ class AppFirebaseRemote(
             .addOnSuccessListener {
                 val usable = applyConfig(RemoteConfigResolution.FetchResolved)
                 if (!usable) {
-                    showLog("Ads remote config: fetch returned nothing usable, keeping pass 1")
                     _resolution.value = RemoteConfigResolution.FetchUnusable
                 }
             }
-            .addOnFailureListener { error ->
-                showLog("Ads remote config: fetch failed (${error.message}), keeping pass 1")
+            .addOnFailureListener {
                 _resolution.value = RemoteConfigResolution.FetchFailed
             }
     }
@@ -92,9 +89,7 @@ class AppFirebaseRemote(
     private fun applyConfig(target: RemoteConfigResolution): Boolean {
         val raw = remoteConfig.getString(ADS_CONFIG_KEY)
         val parsed = raw.takeIf { it.isNotBlank() }?.let { json ->
-            runCatching { gson.fromJson(json, AdsRemoteConfig::class.java) }
-                .onFailure { showLog("Ads remote config: could not parse '$ADS_CONFIG_KEY'") }
-                .getOrNull()
+            runCatching { gson.fromJson(json, AdsRemoteConfig::class.java) }.getOrNull()
         }
 
         if (parsed == null) {
@@ -107,7 +102,6 @@ class AppFirebaseRemote(
         store.update(parsed)
         _resolution.value = target
         onPlacementConfigChanged(adsManager)
-        showLog("Ads remote config applied ($target): splash fullAd=${parsed.splashFullAd}")
         return true
     }
 

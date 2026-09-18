@@ -2,7 +2,6 @@ package com.pdfutility.billing.data.dataSource
 
 import android.app.Activity
 import android.os.Build
-import android.util.Log
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -16,7 +15,6 @@ import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
 import com.pdfutility.billing.presentation.states.BillingState
-import com.pdfutility.billing.utilities.constants.Constants.TAG
 import com.pdfutility.billing.utilities.responses.BillingResponse
 
 internal class BillingService(private val billingClient: BillingClient) {
@@ -27,10 +25,7 @@ internal class BillingService(private val billingClient: BillingClient) {
     val isBillingClientReady get() = billingClient.isReady
 
     var currentState: BillingState = BillingState.NONE
-        internal set(value) {
-            field = value
-            Log.d(TAG, "BillingService: updateState: $value")
-        }
+        internal set
 
     fun startConnection(onResult: (Boolean, String?) -> Unit) {
         currentState = BillingState.CONNECTING
@@ -63,7 +58,6 @@ internal class BillingService(private val billingClient: BillingClient) {
             false -> BillingState.FETCHING_INAPP_PURCHASES_FAILED
         }
 
-        Log.i(TAG, "BillingService: queryInAppPurchases: productType = $inApp, PurchaseList: ${result.purchasesList}, Error: ${result.billingResult.debugMessage}")
         return result.purchasesList
     }
 
@@ -78,7 +72,6 @@ internal class BillingService(private val billingClient: BillingClient) {
             false -> BillingState.FETCHING_SUBSCRIPTION_PURCHASES_FAILED
         }
 
-        Log.i(TAG, "BillingService: querySubsPurchases: productType = $subs, PurchaseList: ${result.purchasesList}, Error: ${result.billingResult.debugMessage}")
         return result.purchasesList
     }
 
@@ -97,7 +90,6 @@ internal class BillingService(private val billingClient: BillingClient) {
             false -> BillingState.FETCHING_INAPP_PRODUCTS_FAILED
         }
 
-        Log.i(TAG, "BillingService: queryInAppProductDetails: productType = $inApp, ProductDetailsList: ${result.productDetailsList}, Error: ${result.billingResult.debugMessage}")
         return result.productDetailsList
     }
 
@@ -116,7 +108,6 @@ internal class BillingService(private val billingClient: BillingClient) {
             false -> BillingState.FETCHING_SUBSCRIPTION_PRODUCTS_FAILED
         }
 
-        Log.i(TAG, "BillingService: querySubsProductDetails: productType = $subs, ProductDetailsList: ${result.productDetailsList}, Error: ${result.billingResult.debugMessage}")
         return result.productDetailsList
     }
 
@@ -138,24 +129,14 @@ internal class BillingService(private val billingClient: BillingClient) {
     fun consumePurchases(purchases: List<Purchase>) {
         purchases.forEach { purchase ->
             val consumeParams = ConsumeParams.newBuilder().setPurchaseToken(purchase.purchaseToken).build()
-            billingClient.consumeAsync(consumeParams) { billingResult, response ->
-                when (BillingResponse(billingResult.responseCode).isOk) {
-                    true -> Log.d(TAG, "BillingService: consumePurchases: Purchases has been successfully consumed for these products: ${purchase.products}, response: $response")
-                    false -> Log.e(TAG, "BillingService: consumePurchases: Purchases has been failed to consume for these products: ${purchase.products}, response: $response")
-                }
-            }
+            billingClient.consumeAsync(consumeParams) { _, _ -> }
         }
     }
 
     fun acknowledgePurchases(purchases: List<Purchase>) {
         purchases.forEach { purchase ->
             val acknowledgePurchaseParams = AcknowledgePurchaseParams.newBuilder().setPurchaseToken(purchase.purchaseToken).build()
-            billingClient.acknowledgePurchase(acknowledgePurchaseParams) { billingResult ->
-                when (BillingResponse(billingResult.responseCode).isOk) {
-                    true -> Log.d(TAG, "BillingService: acknowledgePurchases: Purchases has been successfully acknowledged for these products: ${purchase.products}")
-                    false -> Log.e(TAG, "BillingService: acknowledgePurchases: Purchases has been failed to acknowledge for these products: ${purchase.products}")
-                }
-            }
+            billingClient.acknowledgePurchase(acknowledgePurchaseParams) { }
         }
     }
 }

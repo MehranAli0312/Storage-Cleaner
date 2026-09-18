@@ -4,7 +4,6 @@ import android.content.Context
 import android.os.Environment
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkFile
 import com.phone.cleaner.junk.remover.storage.boost.util.cacheFolderNames
-import com.example.common.showLog
 import java.io.File
 
 class CacheFilesScanner(private val context: Context) {
@@ -24,7 +23,6 @@ class CacheFilesScanner(private val context: Context) {
                 seenPaths = seenPaths,
                 collectAll = true,
                 matchesFile = { true },
-                tag = "CacheFilesScanner",
             )
         }
 
@@ -36,7 +34,6 @@ class CacheFilesScanner(private val context: Context) {
                 seenPaths = seenPaths,
                 collectAll = true,
                 matchesFile = { true },
-                tag = "CacheFilesScanner",
             )
         }
 
@@ -45,10 +42,8 @@ class CacheFilesScanner(private val context: Context) {
             folderNames = cacheFolderNames,
             result = result,
             seenPaths = seenPaths,
-            tag = "CacheFilesScanner",
         )
 
-        showLog("CacheFilesScanner: total found = ${result.size}")
         return result
     }
 }

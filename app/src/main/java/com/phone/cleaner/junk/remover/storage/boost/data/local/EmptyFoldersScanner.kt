@@ -3,7 +3,6 @@ package com.phone.cleaner.junk.remover.storage.boost.data.local
 import android.content.Context
 import android.os.Environment
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkFile
-import com.example.common.showLog
 import java.io.File
 
 class EmptyFoldersScanner(private val context: Context) {
@@ -21,7 +20,6 @@ class EmptyFoldersScanner(private val context: Context) {
             depth = 0,
         )
 
-        showLog("EmptyFoldersScanner: total found = ${result.size}")
         return result
     }
 

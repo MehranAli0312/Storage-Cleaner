@@ -15,7 +15,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.StorageApkFil
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.TempFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleanerUiState
 import com.phone.cleaner.junk.remover.storage.boost.widget.PhoneCleanerWidgetUpdater
-import com.example.common.showLog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -85,7 +84,6 @@ class JunkCleanerRepositoryImpl(
                 }
             }.getOrElse { error ->
                 if (error is CancellationException) throw error
-                showLog("JunkCleanerRepository: scan failed - ${error.message}")
                 ScanResult()
             }
 
@@ -121,11 +119,6 @@ class JunkCleanerRepositoryImpl(
         val result = withContext(Dispatchers.IO) {
             cleanSelectedJunkUseCase.deleteFiles(selectedPaths)
         }
-
-        showLog(
-            "JunkCleanerRepository: cleaned deleted=${result.deletedCount} | " +
-                "failed=${result.failedCount} | freed=${result.freedBytes}",
-        )
 
         _uiState.update {
             it.copy(

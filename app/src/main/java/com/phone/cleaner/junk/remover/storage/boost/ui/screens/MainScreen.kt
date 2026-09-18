@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.compose.rememberNavController
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppSystemBars
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.AppNavGraph
@@ -27,14 +26,13 @@ fun MainScreen(
 
     MyAppTheme(darkTheme = isDarkTheme) {
 
-        val context = LocalContext.current
         val currentLanguageCode = languageChangeViewModel.currentLanguageCode
         val isLanguageLoaded = languageChangeViewModel.isLanguageLoaded
 
         if (isLanguageLoaded) {
             androidx.compose.runtime.remember(currentLanguageCode) {
                 if (currentLanguageCode.isNotBlank()) {
-                    languageChangeViewModel.applyLanguage(context, currentLanguageCode)
+                    languageChangeViewModel.applyLanguage(currentLanguageCode)
                 }
                 true
             }

@@ -49,8 +49,10 @@ fun OnboardScreen(
     val isAdPage = pages.getOrNull(currentPage) == OnboardPageType.Ad
 
     fun finishOnboarding() {
-        splashViewModel.writeSplashStatus()
-        goToHome(navController)
+        scope.launch {
+            splashViewModel.writeSplashStatus()
+            goToHome(navController)
+        }
     }
 
     BackHandler {

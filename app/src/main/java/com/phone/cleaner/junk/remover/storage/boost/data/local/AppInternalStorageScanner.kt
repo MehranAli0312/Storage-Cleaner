@@ -2,7 +2,6 @@ package com.phone.cleaner.junk.remover.storage.boost.data.local
 
 import android.content.Context
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkFile
-import com.example.common.showLog
 import java.io.File
 
 class AppInternalStorageScanner(private val context: Context) {
@@ -18,7 +17,6 @@ class AppInternalStorageScanner(private val context: Context) {
             scanDirectory(dir, result, seenPaths)
         }
 
-        showLog("AppInternalStorageScanner: total found = ${result.size}")
         return result
     }
 
@@ -29,35 +27,18 @@ class AppInternalStorageScanner(private val context: Context) {
         maxDepth: Int = 12
     ) {
         if (!directory.exists()) return
-
-        val beforeCount = result.size
-        val listable = tryListFiles(directory)
-
-        if (listable == null) {
-            showLog("AppInternalStorageScanner: skip (not listable) ${directory.absolutePath}")
-            return
-        }
+        if (tryListFiles(directory) == null) return
 
         directory.walkTopDown()
-            .onFail { file, exception ->
-                showLog("AppInternalStorageScanner: walk fail ${file.absolutePath} -> ${exception.message}")
-            }
             .maxDepth(maxDepth)
             .filter { it.isFile }
             .forEach { file -> addFile(file, result, seenPaths) }
-
-        val found = result.size - beforeCount
-        showLog(
-            "AppInternalStorageScanner: '${directory.name}' -> found=$found | " +
-                    "path=${directory.absolutePath}"
-        )
     }
 
     private fun tryListFiles(directory: File): Array<File>? {
         return try {
             directory.listFiles()
-        } catch (exception: SecurityException) {
-            showLog("AppInternalStorageScanner: SecurityException on ${directory.absolutePath}")
+        } catch (_: SecurityException) {
             null
         }
     }

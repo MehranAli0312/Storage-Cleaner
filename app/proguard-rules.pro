@@ -38,6 +38,13 @@
     public <init>(android.content.Context, androidx.work.WorkerParameters);
 }
 
+# Room (2.6.1, pulled in by WorkManager) builds WorkDatabase_Impl through its no-arg
+# constructor by reflection. Room's own rule keeps the class but not the constructor
+# under R8 full mode, which crashed WorkManagerInitializer at startup.
+-keep class * extends androidx.room.RoomDatabase {
+    <init>();
+}
+
 # The Glance widget and its receiver are constructed by the framework, not by app code.
 -keep class com.phone.cleaner.junk.remover.storage.boost.widget.** { *; }
 

@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.local
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkFile
-import com.example.common.showLog
 import java.io.File
 
 internal object JunkFileScanSupport {
@@ -9,8 +8,7 @@ internal object JunkFileScanSupport {
     fun tryListFiles(directory: File): Array<File>? {
         return try {
             directory.listFiles()
-        } catch (exception: SecurityException) {
-            showLog("JunkFileScanSupport: SecurityException on ${directory.absolutePath}")
+        } catch (_: SecurityException) {
             null
         }
     }
@@ -38,29 +36,17 @@ internal object JunkFileScanSupport {
         seenPaths: MutableSet<String>,
         collectAll: Boolean,
         matchesFile: (File) -> Boolean,
-        tag: String,
         maxDepth: Int = 10,
     ) {
         if (!directory.exists()) return
-
-        val beforeCount = result.size
-        if (tryListFiles(directory) == null) {
-            showLog("$tag: skip (not listable) ${directory.absolutePath}")
-            return
-        }
+        if (tryListFiles(directory) == null) return
 
         directory.walkTopDown()
-            .onFail { file, exception ->
-                showLog("$tag: walk fail ${file.absolutePath} -> ${exception.message}")
-            }
             .maxDepth(maxDepth)
             .filter { file ->
                 file.isFile && (collectAll || matchesFile(file))
             }
             .forEach { file -> addFile(file, result, seenPaths) }
-
-        val found = result.size - beforeCount
-        showLog("$tag: '${directory.name}' -> found=$found | path=${directory.absolutePath}")
     }
 
     fun findAndScanNamedFolders(
@@ -68,7 +54,6 @@ internal object JunkFileScanSupport {
         folderNames: Set<String>,
         result: MutableList<JunkFile>,
         seenPaths: MutableSet<String>,
-        tag: String,
         depth: Int = 0,
         maxDepth: Int = 8,
     ) {
@@ -88,7 +73,6 @@ internal object JunkFileScanSupport {
                     seenPaths = seenPaths,
                     collectAll = true,
                     matchesFile = { true },
-                    tag = tag,
                 )
             } else {
                 findAndScanNamedFolders(
@@ -96,7 +80,6 @@ internal object JunkFileScanSupport {
                     folderNames = folderNames,
                     result = result,
                     seenPaths = seenPaths,
-                    tag = tag,
                     depth = depth + 1,
                     maxDepth = maxDepth,
                 )
