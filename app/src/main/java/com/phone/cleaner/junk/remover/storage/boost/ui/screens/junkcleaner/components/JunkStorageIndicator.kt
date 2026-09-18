@@ -25,6 +25,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.toStorageSizeDisplay
 
 @Composable
@@ -97,7 +98,7 @@ internal fun JunkStorageIndicator(
                     } else {
                         stringResource(
                             R.string.clean_button,
-                            "${sizeDisplay.value} ${sizeDisplay.unit}",
+                            totalSizeBytes.formatStorageSize(),
                         )
                     },
                     style = MaterialTheme.typography.labelSmall.copy(

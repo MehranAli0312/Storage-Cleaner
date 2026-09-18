@@ -121,3 +121,43 @@ Parse `https://www.figma.com/design/:fileKey/...?node-id=30-4778` → `fileKey` 
 **Update existing screen:** inspect `BatteryManagerScreen` (or the named screen) first, then match the Figma node; keep logic/nav; reuse components; use MCP assets.
 
 **New UI from Figma:** implement the frame in this project’s architecture; reuse components; use MCP assets; no placeholders.
+
+
+# RTL / Arabic support (all Android Compose projects)
+
+Every app must work in Arabic (RTL). Android mirrors the layout in RTL; that is correct.
+Never force the whole app to LTR (`android:supportsRtl="false"` or a root
+`LayoutDirection.Ltr`). Write all new UI code so it already works in RTL:
+
+- **Direction-neutral layout:** use `start`/`end`, never `left`/`right`, in padding,
+  alignment and arrangement. No hard-coded x offsets that assume LTR.
+- **Directional icons:** every new vector icon that shows direction (back, forward, next,
+  list chevron, prev/next) gets `android:autoMirrored="true"`, after `xmlns:android`.
+  Don't mirror media controls, up/down arrows, checkmarks, logos, flags or illustrations.
+  If you rotate a mirrored icon by ±90°, flip the angle in RTL
+  (`LocalLayoutDirection.current == LayoutDirection.Rtl`).
+- **Number + unit:** a number next to a Latin unit ("1.5 MB", "32.5 °C", "4432 mV")
+  swaps order in RTL. Build these values only through the project's central formatter,
+  and wrap them in a first-strong isolate (U+2068 … U+2069). If the project has no helper
+  yet, add one once in `util/BidiText.kt`:
+  `fun String.bidiIsolate(): String = "\u2068$this\u2069"`.
+  Use U+2068, not U+2066 (U+2066 reverses translated Arabic words). If a number and a
+  unit are two `Text`s in a `Row`, wrap that `Row` in `LtrLayout { }`.
+- **Charts and Canvas:** a Canvas always draws left-to-right, but the Texts around it
+  mirror. Wrap every chart that has axis or slot labels in `LtrLayout { }` (add
+  `ui/common/LtrLayout.kt` once if missing:
+  `CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, content = content)`).
+  Any other custom drawing must read `LocalLayoutDirection`.
+- **Digits:** the app locale is set with Latin digits (`nu=latn`) for languages whose
+  default digits aren't 0–9 (`LanguageViewModel.applyLanguage`). Don't bypass it: format
+  numbers with the default locale, or with `Locale.US` only where a fixed format is
+  required. Never hard-code Arabic-Indic digits.
+- **Strings:** every user-visible text goes in `strings.xml` with placeholders
+  (`%1$s MB`) so translators control word order. Never build sentences by joining
+  strings in code.
+- **Don't** set `TextDirection.Content` globally in the typography, and don't
+  force-LTR whole screens to hide an RTL bug; fix the specific component.
+
+When a change touches UI, say in the reply whether it was checked in Arabic (RTL). When
+testing on a device in RTL, tap by text via `uiautomator dump` bounds, not by fixed
+coordinates.

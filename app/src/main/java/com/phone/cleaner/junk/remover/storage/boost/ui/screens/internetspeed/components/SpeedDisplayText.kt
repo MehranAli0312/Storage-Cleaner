@@ -9,6 +9,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.LtrLayout
 import com.phone.cleaner.junk.remover.storage.boost.util.SpeedDisplay
 
 @Composable
@@ -18,20 +19,22 @@ internal fun SpeedDisplayText(
     unitStyle: TextStyle,
     modifier: Modifier = Modifier,
 ) {
-    Row(
-        modifier = modifier,
-        verticalAlignment = Alignment.Bottom,
-    ) {
-        Text(
-            text = display.value,
-            style = valueStyle,
-        )
-        if (display.unit.isNotEmpty()) {
-            Spacer(Modifier.width(4.dp))
+    LtrLayout {
+        Row(
+            modifier = modifier,
+            verticalAlignment = Alignment.Bottom,
+        ) {
             Text(
-                text = display.unit,
-                style = unitStyle,
+                text = display.value,
+                style = valueStyle,
             )
+            if (display.unit.isNotEmpty()) {
+                Spacer(Modifier.width(4.dp))
+                Text(
+                    text = display.unit,
+                    style = unitStyle,
+                )
+            }
         }
     }
 }

@@ -48,135 +48,137 @@ fun CustomCompressionSlider(
 
     val snapValues = listOf(10, 50, 90)
 
-    Column(modifier = modifier) {
+    LtrLayout {
+        Column(modifier = modifier) {
 
-        BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(20.dp)
-        ) {
-
-            val widthPx = constraints.maxWidth.toFloat()
-            val density = LocalDensity.current
-
-            val thumbRadius = with(density) { 10.dp.toPx() }
-
-            fun valueToX(v: Int): Float {
-                return thumbRadius +
-                        ((v - 1f) / 99f) * (widthPx - thumbRadius * 2)
-            }
-
-            fun xToNearestValue(x: Float): Int {
-
-                val positions = snapValues.associateWith {
-                    valueToX(it)
-                }
-
-                return positions.minBy {
-                    abs(it.value - x)
-                }.key
-            }
-
-            val thumbX = valueToX(value)
-            val trackInactive = AppMainColor.copy(alpha = 0.3f)
-            val trackActive = Brush.horizontalGradient(
-                colors = listOf(AppMainColor, AppSecondaryColor),
-            )
-
-            Canvas(
+            BoxWithConstraints(
                 modifier = Modifier
-                    .fillMaxSize()
-                    .pointerInput(enabled) {
-
-                        if (!enabled) return@pointerInput
-
-                        detectDragGestures(
-                            onDragStart = {
-                                onValueChange(xToNearestValue(it.x))
-                            },
-                            onDrag = { change, _ ->
-                                onValueChange(
-                                    xToNearestValue(change.position.x)
-                                )
-                            }
-                        )
-                    }
+                    .fillMaxWidth()
+                    .height(20.dp)
             ) {
 
-                val centerY = size.height / 2
+                val widthPx = constraints.maxWidth.toFloat()
+                val density = LocalDensity.current
 
-                val activeEnd = if (value == 90) {
-                    size.width - thumbRadius
-                } else {
-                    thumbX
+                val thumbRadius = with(density) { 10.dp.toPx() }
+
+                fun valueToX(v: Int): Float {
+                    return thumbRadius +
+                            ((v - 1f) / 99f) * (widthPx - thumbRadius * 2)
                 }
 
-                drawLine(
-                    color = trackInactive,
-                    start = Offset(thumbRadius, centerY),
-                    end = Offset(size.width - thumbRadius, centerY),
-                    strokeWidth = 5.dp.toPx(),
-                    cap = StrokeCap.Round
-                )
+                fun xToNearestValue(x: Float): Int {
 
-                drawLine(
-                    brush = trackActive,
-                    start = Offset(thumbRadius, centerY),
-                    end = Offset(activeEnd, centerY),
-                    strokeWidth = 5.dp.toPx(),
-                    cap = StrokeCap.Round
-                )
-
-                snapValues.forEach {
-                    if (it < value) {
-                        drawCircle(
-                            color = Color.White,
-                            radius = 2.dp.toPx(),
-                            center = Offset(valueToX(it), centerY)
-                        )
+                    val positions = snapValues.associateWith {
+                        valueToX(it)
                     }
+
+                    return positions.minBy {
+                        abs(it.value - x)
+                    }.key
                 }
 
-                drawCircle(
-                    color = Color.White,
-                    radius = 10.dp.toPx(),
-                    center = Offset(thumbX, centerY)
+                val thumbX = valueToX(value)
+                val trackInactive = AppMainColor.copy(alpha = 0.3f)
+                val trackActive = Brush.horizontalGradient(
+                    colors = listOf(AppMainColor, AppSecondaryColor),
                 )
-                drawCircle(
-                    color = AppMainColor,
-                    radius = 7.dp.toPx(),
-                    center = Offset(thumbX, centerY),
-                    style = Stroke(width = 6.dp.toPx())
+
+                Canvas(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .pointerInput(enabled) {
+
+                            if (!enabled) return@pointerInput
+
+                            detectDragGestures(
+                                onDragStart = {
+                                    onValueChange(xToNearestValue(it.x))
+                                },
+                                onDrag = { change, _ ->
+                                    onValueChange(
+                                        xToNearestValue(change.position.x)
+                                    )
+                                }
+                            )
+                        }
+                ) {
+
+                    val centerY = size.height / 2
+
+                    val activeEnd = if (value == 90) {
+                        size.width - thumbRadius
+                    } else {
+                        thumbX
+                    }
+
+                    drawLine(
+                        color = trackInactive,
+                        start = Offset(thumbRadius, centerY),
+                        end = Offset(size.width - thumbRadius, centerY),
+                        strokeWidth = 5.dp.toPx(),
+                        cap = StrokeCap.Round
+                    )
+
+                    drawLine(
+                        brush = trackActive,
+                        start = Offset(thumbRadius, centerY),
+                        end = Offset(activeEnd, centerY),
+                        strokeWidth = 5.dp.toPx(),
+                        cap = StrokeCap.Round
+                    )
+
+                    snapValues.forEach {
+                        if (it < value) {
+                            drawCircle(
+                                color = Color.White,
+                                radius = 2.dp.toPx(),
+                                center = Offset(valueToX(it), centerY)
+                            )
+                        }
+                    }
+
+                    drawCircle(
+                        color = Color.White,
+                        radius = 10.dp.toPx(),
+                        center = Offset(thumbX, centerY)
+                    )
+                    drawCircle(
+                        color = AppMainColor,
+                        radius = 7.dp.toPx(),
+                        center = Offset(thumbX, centerY),
+                        style = Stroke(width = 6.dp.toPx())
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(20.dp))
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.secondaryContainer)
+                    .padding(10.dp),
+                horizontalArrangement = Arrangement.spacedBy(9.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                CompressType(
+                    type = stringResource(R.string.low),
+                    compressPercent = "15",
+                    selected = value == snapValues[0],
+                )
+                CompressType(
+                    type = stringResource(R.string.medium),
+                    compressPercent = "50",
+                    selected = value == snapValues[1],
+                )
+                CompressType(
+                    type = stringResource(R.string.high),
+                    compressPercent = "80",
+                    selected = value == snapValues[2],
                 )
             }
-        }
-
-        Spacer(Modifier.height(20.dp))
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(MaterialTheme.colorScheme.secondaryContainer)
-                .padding(10.dp),
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CompressType(
-                type = stringResource(R.string.low),
-                compressPercent = "15",
-                selected = value == snapValues[0],
-            )
-            CompressType(
-                type = stringResource(R.string.medium),
-                compressPercent = "50",
-                selected = value == snapValues[1],
-            )
-            CompressType(
-                type = stringResource(R.string.high),
-                compressPercent = "80",
-                selected = value == snapValues[2],
-            )
         }
     }
 }

@@ -33,6 +33,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.LtrLayout
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 import kotlin.math.roundToInt
 
@@ -81,129 +82,131 @@ fun UsageTrendChart(
     val currentIsSlotSelectable by rememberUpdatedState(isSlotSelectable)
     val slotCount = values.size
 
-    Column(modifier = modifier.fillMaxWidth()) {
-        if (highlightIndex != null) {
-            HighlightCallout(
-                text = formatAxis(values[highlightIndex]),
-                index = highlightIndex,
-                slotCount = values.size,
-                plotWidthPx = plotWidthPx,
-                calloutWidthPx = calloutWidthPx,
-                color = lineColor,
-            )
+    LtrLayout {
+        Column(modifier = modifier.fillMaxWidth()) {
+            if (highlightIndex != null) {
+                HighlightCallout(
+                    text = formatAxis(values[highlightIndex]),
+                    index = highlightIndex,
+                    slotCount = values.size,
+                    plotWidthPx = plotWidthPx,
+                    calloutWidthPx = calloutWidthPx,
+                    color = lineColor,
+                )
 
-            Spacer(Modifier.height(6.dp))
-        }
+                Spacer(Modifier.height(6.dp))
+            }
 
-        Canvas(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(PlotHeight)
-                .onSizeChanged { plotWidthPx = it.width }
-                .then(
-                    if (onSlotSelected != null && slotCount > 1) {
-                        Modifier.pointerInput(slotCount) {
-                            detectTapGestures { offset ->
-                                val slot = slotAt(
-                                    x = offset.x,
-                                    width = size.width.toFloat(),
-                                    slotCount = slotCount,
-                                )
-                                if (currentIsSlotSelectable(slot)) {
-                                    currentOnSlotSelected?.invoke(slot)
+            Canvas(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(PlotHeight)
+                    .onSizeChanged { plotWidthPx = it.width }
+                    .then(
+                        if (onSlotSelected != null && slotCount > 1) {
+                            Modifier.pointerInput(slotCount) {
+                                detectTapGestures { offset ->
+                                    val slot = slotAt(
+                                        x = offset.x,
+                                        width = size.width.toFloat(),
+                                        slotCount = slotCount,
+                                    )
+                                    if (currentIsSlotSelectable(slot)) {
+                                        currentOnSlotSelected?.invoke(slot)
+                                    }
                                 }
                             }
-                        }
+                        } else {
+                            Modifier
+                        },
+                    ),
+            ) {
+                drawLine(
+                    color = baselineColor,
+                    start = Offset(0f, size.height),
+                    end = Offset(size.width, size.height),
+                    strokeWidth = 1f,
+                )
+
+                if (values.size < 2) return@Canvas
+
+                val strokePx = LineStroke.toPx()
+                val usableHeight = (size.height - strokePx * 2f).coerceAtLeast(1f)
+                val step = size.width / (values.size - 1).toFloat()
+
+                val points = values.mapIndexed { index, value ->
+                    val fraction = if (peak > 0L) {
+                        (value.toFloat() / peak).coerceIn(0f, 1f)
                     } else {
-                        Modifier
-                    },
-                ),
-        ) {
-            drawLine(
-                color = baselineColor,
-                start = Offset(0f, size.height),
-                end = Offset(size.width, size.height),
-                strokeWidth = 1f,
-            )
-
-            if (values.size < 2) return@Canvas
-
-            val strokePx = LineStroke.toPx()
-            val usableHeight = (size.height - strokePx * 2f).coerceAtLeast(1f)
-            val step = size.width / (values.size - 1).toFloat()
-
-            val points = values.mapIndexed { index, value ->
-                val fraction = if (peak > 0L) {
-                    (value.toFloat() / peak).coerceIn(0f, 1f)
-                } else {
-                    0f
-                }
-                Offset(
-                    x = step * index,
-                    y = strokePx + usableHeight * (1f - fraction),
-                )
-            }
-
-            if (peak > 0L) {
-                val linePath = smoothPathThrough(points)
-
-                drawPath(
-                    path = Path().apply {
-                        addPath(linePath)
-                        lineTo(points.last().x, size.height)
-                        lineTo(points.first().x, size.height)
-                        close()
-                    },
-                    brush = fillBrush,
-                )
-
-                drawPath(
-                    path = linePath,
-                    color = lineColor,
-                    style = Stroke(width = strokePx, cap = StrokeCap.Round),
-                )
-            }
-
-            if (highlightIndex != null && (peak > 0L || selectedIndex != null)) {
-                val point = points[highlightIndex]
-
-                if (selectedIndex != null) {
-                    drawLine(
-                        color = lineColor.copy(alpha = 0.25f),
-                        start = Offset(point.x, point.y),
-                        end = Offset(point.x, size.height),
-                        strokeWidth = 1.dp.toPx(),
+                        0f
+                    }
+                    Offset(
+                        x = step * index,
+                        y = strokePx + usableHeight * (1f - fraction),
                     )
                 }
 
-                drawCircle(
-                    color = lineColor.copy(alpha = 0.18f),
-                    radius = PointRingRadius.toPx(),
-                    center = point,
-                )
-                drawCircle(color = lineColor, radius = PointRadius.toPx(), center = point)
-            }
-        }
+                if (peak > 0L) {
+                    val linePath = smoothPathThrough(points)
 
-        if (slotLabels.isNotEmpty()) {
-            Spacer(Modifier.height(8.dp))
+                    drawPath(
+                        path = Path().apply {
+                            addPath(linePath)
+                            lineTo(points.last().x, size.height)
+                            lineTo(points.first().x, size.height)
+                            close()
+                        },
+                        brush = fillBrush,
+                    )
 
-            Row(modifier = Modifier.fillMaxWidth()) {
-                slotLabels.forEachIndexed { index, label ->
-                    Box(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = label,
-                            modifier = Modifier.fillMaxWidth(),
-                            style = if (index == selectedIndex) {
-                                labelStyle.copy(
-                                    color = lineColor,
-                                    fontWeight = FontWeight.Bold,
-                                )
-                            } else {
-                                labelStyle
-                            },
-                            textAlign = TextAlign.Center,
+                    drawPath(
+                        path = linePath,
+                        color = lineColor,
+                        style = Stroke(width = strokePx, cap = StrokeCap.Round),
+                    )
+                }
+
+                if (highlightIndex != null && (peak > 0L || selectedIndex != null)) {
+                    val point = points[highlightIndex]
+
+                    if (selectedIndex != null) {
+                        drawLine(
+                            color = lineColor.copy(alpha = 0.25f),
+                            start = Offset(point.x, point.y),
+                            end = Offset(point.x, size.height),
+                            strokeWidth = 1.dp.toPx(),
                         )
+                    }
+
+                    drawCircle(
+                        color = lineColor.copy(alpha = 0.18f),
+                        radius = PointRingRadius.toPx(),
+                        center = point,
+                    )
+                    drawCircle(color = lineColor, radius = PointRadius.toPx(), center = point)
+                }
+            }
+
+            if (slotLabels.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+
+                Row(modifier = Modifier.fillMaxWidth()) {
+                    slotLabels.forEachIndexed { index, label ->
+                        Box(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = label,
+                                modifier = Modifier.fillMaxWidth(),
+                                style = if (index == selectedIndex) {
+                                    labelStyle.copy(
+                                        color = lineColor,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                } else {
+                                    labelStyle
+                                },
+                                textAlign = TextAlign.Center,
+                            )
+                        }
                     }
                 }
             }

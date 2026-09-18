@@ -32,6 +32,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.LtrLayout
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.BatteryUiState
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 
@@ -109,26 +110,28 @@ internal fun BatteryStatusHeroFull(
                 ),
             )
 
-            Row(
-                verticalAlignment = Alignment.Bottom,
-            ) {
-                Text(
-                    text = "$level",
-                    style = MaterialTheme.typography.displayMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 48.sp,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        lineHeight = 52.sp,
-                    ),
-                )
-                Text(
-                    text = "%",
-                    modifier = Modifier.padding(start = 2.dp, bottom = 8.dp),
-                    style = MaterialTheme.typography.titleLarge.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        color = levelColor,
-                    ),
-                )
+            LtrLayout {
+                Row(
+                    verticalAlignment = Alignment.Bottom,
+                ) {
+                    Text(
+                        text = "$level",
+                        style = MaterialTheme.typography.displayMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 48.sp,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            lineHeight = 52.sp,
+                        ),
+                    )
+                    Text(
+                        text = "%",
+                        modifier = Modifier.padding(start = 2.dp, bottom = 8.dp),
+                        style = MaterialTheme.typography.titleLarge.copy(
+                            fontWeight = FontWeight.SemiBold,
+                            color = levelColor,
+                        ),
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(10.dp))

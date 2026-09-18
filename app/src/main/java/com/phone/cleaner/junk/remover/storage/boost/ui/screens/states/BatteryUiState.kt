@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.states
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.BatteryOptimizeStep
+import com.phone.cleaner.junk.remover.storage.boost.util.bidiIsolate
 
 data class BatteryUiState(
     val level: Int = 0,
@@ -20,16 +21,16 @@ data class BatteryUiState(
     val isOptimizationComplete: Boolean = false,
 ) {
     val temperatureLabel: String
-        get() = String.format("%.1f °C", temperature)
+        get() = String.format("%.1f °C", temperature).bidiIsolate()
 
     val voltageLabel: String
-        get() = if (voltageMv > 0) "$voltageMv mV" else "—"
+        get() = if (voltageMv > 0) "$voltageMv mV".bidiIsolate() else "—"
 
     val capacityLabel: String
-        get() = if (capacity > 0) "$capacity mAh" else "—"
+        get() = if (capacity > 0) "$capacity mAh".bidiIsolate() else "—"
 
     val currentLabel: String
-        get() = if (currentMa != 0) "${kotlin.math.abs(currentMa)} mA" else "—"
+        get() = if (currentMa != 0) "${kotlin.math.abs(currentMa)} mA".bidiIsolate() else "—"
 
     val visibleOptimizeSteps: List<BatteryOptimizeStepUi>
         get() = optimizeSteps.filter { it.isVisible }
