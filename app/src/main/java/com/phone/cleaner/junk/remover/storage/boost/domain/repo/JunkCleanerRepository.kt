@@ -8,6 +8,7 @@ interface JunkCleanerRepository {
     val uiState: StateFlow<JunkCleanerUiState>
 
     fun scanAll()
+    fun syncAutomationAccess()
     suspend fun cleanSelected(): Long
     fun toggleCategoryExpand(type: JunkCategoryType)
     fun toggleCategorySelectAll(type: JunkCategoryType)

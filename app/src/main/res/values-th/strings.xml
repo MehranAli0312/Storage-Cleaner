@@ -26,11 +26,24 @@
     <string name="app_cleaner">จัดการแอป</string>
     <string name="smart_cleaning">ทำความสะอาดอัจฉริยะ</string>
     <string name="junk_files">ไฟล์ขยะ</string>
-    <string name="junkFiles">ไฟล์ขยะ</string>
     <string name="cleaner">ตัวล้าง</string>
     <string name="temporary_files">ไฟล์ชั่วคราว</string>
     <string name="cache_files">ไฟล์แคช</string>
+    <string name="app_cache">แคชของแอป</string>
+    <string name="usage_access">สิทธิ์เข้าถึงการใช้งาน</string>
+    <string name="app_cache_usage_access_message">อนุญาตสิทธิ์เข้าถึงการใช้งานเพื่อให้เราอ่านขนาดแคชของแต่ละแอปได้</string>
+    <string name="app_cache_accessibility_message">ช่วยให้เราเปิดการตั้งค่าพื้นที่เก็บข้อมูลของแอปที่คุณเลือกและแตะล้างแคชหรือล้างพื้นที่เก็บข้อมูลให้โดยอัตโนมัติ</string>
+    <string name="browser_data">ข้อมูลเบราว์เซอร์</string>
+    <string name="browser_data_subtitle">ประวัติ คุกกี้ การเข้าสู่ระบบ และข้อมูลเว็บไซต์</string>
+    <string name="browser_data_warning_title">ล้างข้อมูลเบราว์เซอร์ไหม</string>
+    <string name="browser_data_warning_message">ข้อมูลทั้งหมดที่เบราว์เซอร์ที่เลือกจัดเก็บไว้จะถูกลบอย่างถาวร รวมถึงประวัติ คุกกี้ การเข้าสู่ระบบที่บันทึกไว้ แท็บที่เปิดอยู่ และการตั้งค่า ข้อมูลที่ซิงค์กับบัญชีของคุณจะไม่ได้รับผลกระทบ</string>
+    <string name="cleaning_junk_files">กำลังลบไฟล์ขยะ…</string>
+    <string name="cleaning_app_cache_progress">กำลังล้างแคชของแอป %1$d จาก %2$d</string>
+    <string name="cleaning_browser_data_progress">กำลังล้างข้อมูลเบราว์เซอร์ %1$d จาก %2$d</string>
+    <string name="automation_keep_hands_off">โปรดอย่าแตะหน้าจอ เราจะพาคุณกลับมาเมื่อเสร็จ</string>
     <string name="apk_cache_files">ไฟล์แคช APK</string>
+    <string name="installed_apks">APK ที่ติดตั้งแล้ว</string>
+    <string name="uninstalled_apks">APK ที่ยังไม่ได้ติดตั้ง</string>
     <string name="residuals_files">ไฟล์ตกค้าง</string>
     <string name="empty_folders">โฟลเดอร์ว่าง</string>
     <string name="clean_button">ล้าง %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">จากพื้นที่เก็บข้อมูล %1$s ของอุปกรณ์</string>
     <string name="size_label">ขนาด %1$s</string>
     <string name="scanning">กำลังสแกน…</string>
+    <string name="junk_scanning_progress">กำลังสแกน %1$d%%</string>
     <string name="see_all">ดูทั้งหมด</string>
     <string name="no_wa_media_found">ไม่พบ%1$sใน WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">ลบรูปภาพต้นฉบับ</string>
     <string name="delete_original_video">ลบวิดีโอต้นฉบับ</string>
     <string name="save_videos_failed">บันทึกวิดีโอที่บีบอัดไม่สำเร็จ</string>
-    <string name="home_junk_scanning_hint">กำลังตรวจหาแคช ไฟล์ชั่วคราว และข้อมูลตกค้าง…</string>
 
     <string name="upgrade_restore_success">กู้คืนการซื้อแล้ว</string>
     <string name="upgrade_restore_empty">ไม่มีการซื้อให้กู้คืน</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">เลือก &lt;b&gt;อนุญาต&lt;/b&gt;</string>
     <string name="go_to_settings">ไปที่การตั้งค่า</string>
     <string name="process_manager_success_message">หยุดแล้ว %1$d แอป</string>
-    <string name="force_stop_accessibility_description">อนุญาตให้พักแอปแตะ “บังคับหยุด” ในการตั้งค่าแอประหว่างโหมดอัตโนมัติ</string>
+    <string name="force_stop_accessibility_description">อนุญาตให้ไฮเบอร์เนตแอปแตะบังคับหยุด และตัวล้างไฟล์ขยะแตะล้างแคชและล้างพื้นที่เก็บข้อมูลในการตั้งค่าแอประหว่างการล้างอัตโนมัติ</string>
 
     <string name="property_settings">การตั้งค่า</string>
     <string name="share_apk">แชร์ APK</string>

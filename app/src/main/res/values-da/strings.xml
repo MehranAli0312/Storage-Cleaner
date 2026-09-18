@@ -26,11 +26,24 @@
     <string name="app_cleaner">App-håndtering</string>
     <string name="smart_cleaning">Smart oprydning</string>
     <string name="junk_files">Skraldfiler</string>
-    <string name="junkFiles">Skraldfiler</string>
     <string name="cleaner">Cleaner</string>
     <string name="temporary_files">Midlertidige filer</string>
     <string name="cache_files">Cachefiler</string>
+    <string name="app_cache">App-cache</string>
+    <string name="usage_access">Adgang til brug</string>
+    <string name="app_cache_usage_access_message">Giv adgang til brug, så vi kan se, hvor meget cache hver app bruger.</string>
+    <string name="app_cache_accessibility_message">Dette lader os åbne lagerindstillingerne for de apps, du vælger, og automatisk trykke på Ryd cache eller Ryd lagerplads.</string>
+    <string name="browser_data">Browserdata</string>
+    <string name="browser_data_subtitle">Historik, cookies, logins og webstedsdata</string>
+    <string name="browser_data_warning_title">Vil du rydde browserdata?</string>
+    <string name="browser_data_warning_message">Alt, der er gemt af de valgte browsere, slettes permanent, herunder historik, cookies, gemte logins, åbne faner og indstillinger. Data, der er synkroniseret med din konto, påvirkes ikke.</string>
+    <string name="cleaning_junk_files">Sletter uønskede filer…</string>
+    <string name="cleaning_app_cache_progress">Rydder app-cache %1$d af %2$d</string>
+    <string name="cleaning_browser_data_progress">Rydder browserdata %1$d af %2$d</string>
+    <string name="automation_keep_hands_off">Rør ikke skærmen. Vi bringer dig tilbage, når det er færdigt.</string>
     <string name="apk_cache_files">APK-cachefiler</string>
+    <string name="installed_apks">Installerede APK-filer</string>
+    <string name="uninstalled_apks">Ikke-installerede APK-filer</string>
     <string name="residuals_files">Restfiler</string>
     <string name="empty_folders">Tomme mapper</string>
     <string name="clean_button">Ryd %1$s op</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">af %1$s enhedslager</string>
     <string name="size_label">Størrelse %1$s</string>
     <string name="scanning">Scanner…</string>
+    <string name="junk_scanning_progress">Scanner %1$d%%</string>
     <string name="see_all">Se alle</string>
     <string name="no_wa_media_found">Ingen %1$s fundet i WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Slet originalbilledet</string>
     <string name="delete_original_video">Slet originalvideoen</string>
     <string name="save_videos_failed">Den komprimerede video kunne ikke gemmes</string>
-    <string name="home_junk_scanning_hint">Kontrollerer cache, midlertidige filer og rester…</string>
 
     <string name="upgrade_restore_success">Køb gendannet</string>
     <string name="upgrade_restore_empty">Ingen køb fundet</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Vælg &lt;b&gt;Tillad&lt;/b&gt;</string>
     <string name="go_to_settings">Gå til Indstillinger</string>
     <string name="process_manager_success_message">%1$d apps stoppet</string>
-    <string name="force_stop_accessibility_description">Tillader Sæt apps i dvale at trykke på Gennemtving stop i appindstillingerne under automatisk stop.</string>
+    <string name="force_stop_accessibility_description">Lader Dvale-apps trykke på Tving stop, og Junk Cleaner trykke på Ryd cache og Ryd lagerplads i appindstillinger under automatisk rengøring.</string>
 
     <string name="property_settings">Indstillinger</string>
     <string name="share_apk">Del APK</string>

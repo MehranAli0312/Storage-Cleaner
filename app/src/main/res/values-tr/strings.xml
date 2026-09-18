@@ -26,11 +26,24 @@
     <string name="app_cleaner">Uygulama Yöneticisi</string>
     <string name="smart_cleaning">Akıllı Temizlik</string>
     <string name="junk_files">Gereksiz Dosyalar</string>
-    <string name="junkFiles">Gereksiz Dosyalar</string>
     <string name="cleaner">Temizleyici</string>
     <string name="temporary_files">Geçici Dosyalar</string>
     <string name="cache_files">Önbellek Dosyaları</string>
+    <string name="app_cache">Uygulama önbelleği</string>
+    <string name="usage_access">Kullanım erişimi</string>
+    <string name="app_cache_usage_access_message">Her uygulamanın ne kadar önbellek kullandığını görebilmemiz için kullanım erişimine izin verin.</string>
+    <string name="app_cache_accessibility_message">Bu, seçtiğiniz uygulamaların depolama ayarlarını açıp Önbelleği temizle veya Depolama alanını temizle düğmesine otomatik olarak dokunmamızı sağlar.</string>
+    <string name="browser_data">Tarayıcı verileri</string>
+    <string name="browser_data_subtitle">Geçmiş, çerezler, oturum açma bilgileri ve site verileri</string>
+    <string name="browser_data_warning_title">Tarayıcı verileri temizlensin mi?</string>
+    <string name="browser_data_warning_message">Seçilen tarayıcıların depoladığı her şey kalıcı olarak silinir; geçmiş, çerezler, kayıtlı oturum açma bilgileri, açık sekmeler ve ayarlar dahil. Hesabınızla senkronize edilen veriler etkilenmez.</string>
+    <string name="cleaning_junk_files">Gereksiz dosyalar siliniyor…</string>
+    <string name="cleaning_app_cache_progress">Uygulama önbelleği temizleniyor %1$d / %2$d</string>
+    <string name="cleaning_browser_data_progress">Tarayıcı verileri temizleniyor %1$d / %2$d</string>
+    <string name="automation_keep_hands_off">Lütfen ekrana dokunmayın. İşlem bitince sizi geri getireceğiz.</string>
     <string name="apk_cache_files">APK Önbellek Dosyaları</string>
+    <string name="installed_apks">Yüklü APK’lar</string>
+    <string name="uninstalled_apks">Yüklü olmayan APK’lar</string>
     <string name="residuals_files">Artık Dosyalar</string>
     <string name="empty_folders">Boş Klasörler</string>
     <string name="clean_button">%1$s Temizle</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">%1$s cihaz depolamasının</string>
     <string name="size_label">Boyut %1$s</string>
     <string name="scanning">Taranıyor…</string>
+    <string name="junk_scanning_progress">Taranıyor %%%1$d</string>
     <string name="see_all">Tümünü gör</string>
     <string name="no_wa_media_found">WhatsApp\'ta %1$s bulunamadı</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Orijinal Fotoğrafı Sil</string>
     <string name="delete_original_video">Orijinal Videoyu Sil</string>
     <string name="save_videos_failed">Sıkıştırılmış videolar kaydedilemedi</string>
-    <string name="home_junk_scanning_hint">Önbellek, geçici dosyalar ve artıklar denetleniyor…</string>
 
     <string name="upgrade_restore_success">Satın alımlar geri yüklendi</string>
     <string name="upgrade_restore_empty">Geri yüklenecek satın alım yok</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;İzin ver&lt;/b&gt; öğesini seçin</string>
     <string name="go_to_settings">Ayarlara git</string>
     <string name="process_manager_success_message">%1$d uygulama durduruldu</string>
-    <string name="force_stop_accessibility_description">Uygulamaları durdur özelliğinin otomatik modda uygulama ayarlarında Zorla durdur\'a dokunmasına izin verir.</string>
+    <string name="force_stop_accessibility_description">Otomatik temizlik sırasında Uygulamaları Uyut özelliğinin Durmaya zorla düğmesine, Gereksiz Dosya Temizleyicinin ise Önbelleği temizle ve Depolama alanını temizle düğmelerine uygulama ayarlarında dokunmasına izin verir.</string>
 
     <string name="property_settings">Ayarlar</string>
     <string name="share_apk">APK\'yı paylaş</string>

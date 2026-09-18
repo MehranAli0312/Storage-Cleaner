@@ -24,9 +24,20 @@ class ForceStopAccessibilityService : AccessibilityService() {
     private var lastClickAtMs = 0L
     private var deadlineAtMs = 0L
     private var finishing = false
+    private var cleanerAutomation: CleanerAutomationController? = null
+
+    override fun onServiceConnected() {
+        super.onServiceConnected()
+        cleanerAutomation = CleanerAutomationController(this)
+    }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         if (event == null) return
+        val cleaner = cleanerAutomation
+        if (cleaner != null && cleaner.isActive) {
+            cleaner.onEvent(event)
+            return
+        }
         if (!ProcessManagerSession.isFlowActive) {
             resetSessionState()
             return
@@ -46,6 +57,8 @@ class ForceStopAccessibilityService : AccessibilityService() {
 
     override fun onUnbind(intent: Intent?): Boolean {
         resetSessionState()
+        cleanerAutomation?.release()
+        cleanerAutomation = null
         return super.onUnbind(intent)
     }
 

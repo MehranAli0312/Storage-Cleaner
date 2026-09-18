@@ -33,8 +33,10 @@ fun JunkCategoryHeaderRow(
     onExpandClick: () -> Unit,
     onSelectAllClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isLocked: Boolean = false,
+    onLockedClick: () -> Unit = {},
 ) {
-    val canExpand = category.type.isExpandable && category.items.isNotEmpty()
+    val canExpand = !isLocked && category.type.isExpandable && category.items.isNotEmpty()
     val arrowRotation by animateFloatAsState(
         targetValue = if (category.isExpanded) 180f else 0f,
         label = "categoryArrowRotation",
@@ -49,10 +51,10 @@ fun JunkCategoryHeaderRow(
             modifier = Modifier
                 .weight(1f)
                 .then(
-                    if (canExpand) {
-                        Modifier.bounceClick(onClick = onExpandClick)
-                    } else {
-                        Modifier
+                    when {
+                        isLocked -> Modifier.bounceClick(onClick = onLockedClick)
+                        canExpand -> Modifier.bounceClick(onClick = onExpandClick)
+                        else -> Modifier
                     },
                 ),
             verticalArrangement = Arrangement.spacedBy(5.dp),
@@ -79,7 +81,8 @@ fun JunkCategoryHeaderRow(
             )
 
             Text(
-                text = category.totalSizeBytes.formatStorageSize(),
+                text = category.type.subtitleRes?.let { stringResource(it) }
+                    ?: category.totalSizeBytes.formatStorageSize(),
                 style = MaterialTheme.typography.labelSmall.copy(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontWeight = FontWeight.Normal,
@@ -88,7 +91,16 @@ fun JunkCategoryHeaderRow(
             )
         }
 
-        if (canExpand) {
+        if (isLocked) {
+            Icon(
+                painter = painterResource(R.drawable.ic_warning),
+                contentDescription = stringResource(R.string.permission_needed),
+                tint = MaterialTheme.colorScheme.error,
+                modifier = Modifier
+                    .size(24.dp)
+                    .bounceClick(onClick = onLockedClick),
+            )
+        } else if (canExpand) {
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_down),
                 contentDescription = stringResource(category.type.titleRes),

@@ -26,11 +26,24 @@
     <string name="app_cleaner">Menedżer aplikacji</string>
     <string name="smart_cleaning">Inteligentne czyszczenie</string>
     <string name="junk_files">Zbędne pliki</string>
-    <string name="junkFiles">Zbędne pliki</string>
     <string name="cleaner">Czyszczenie</string>
     <string name="temporary_files">Pliki tymczasowe</string>
     <string name="cache_files">Pliki pamięci podręcznej</string>
+    <string name="app_cache">Pamięć podręczna aplikacji</string>
+    <string name="usage_access">Dostęp do danych o użyciu</string>
+    <string name="app_cache_usage_access_message">Zezwól na dostęp do danych o użyciu, abyśmy mogli sprawdzić, ile pamięci podręcznej zajmuje każda aplikacja.</string>
+    <string name="app_cache_accessibility_message">Dzięki temu możemy otworzyć ustawienia pamięci wybranych aplikacji i automatycznie kliknąć Wyczyść pamięć podręczną lub Wyczyść pamięć.</string>
+    <string name="browser_data">Dane przeglądarki</string>
+    <string name="browser_data_subtitle">Historia, pliki cookie, dane logowania i dane witryn</string>
+    <string name="browser_data_warning_title">Wyczyścić dane przeglądarki?</string>
+    <string name="browser_data_warning_message">Wszystko, co zapisały wybrane przeglądarki, zostanie trwale usunięte, w tym historia, pliki cookie, zapisane dane logowania, otwarte karty i ustawienia. Dane zsynchronizowane z kontem pozostaną bez zmian.</string>
+    <string name="cleaning_junk_files">Usuwanie niepotrzebnych plików…</string>
+    <string name="cleaning_app_cache_progress">Czyszczenie pamięci podręcznej aplikacji %1$d z %2$d</string>
+    <string name="cleaning_browser_data_progress">Czyszczenie danych przeglądarki %1$d z %2$d</string>
+    <string name="automation_keep_hands_off">Nie dotykaj ekranu. Wrócimy tutaj po zakończeniu.</string>
     <string name="apk_cache_files">Pliki pamięci podręcznej APK</string>
+    <string name="installed_apks">Zainstalowane pliki APK</string>
+    <string name="uninstalled_apks">Niezainstalowane pliki APK</string>
     <string name="residuals_files">Pliki resztkowe</string>
     <string name="empty_folders">Puste foldery</string>
     <string name="clean_button">Wyczyść %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">z %1$s pamięci urządzenia</string>
     <string name="size_label">Rozmiar %1$s</string>
     <string name="scanning">Skanowanie…</string>
+    <string name="junk_scanning_progress">Skanowanie %1$d%%</string>
     <string name="see_all">Zobacz wszystko</string>
     <string name="no_wa_media_found">Nie znaleziono %1$s w WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Usuń oryginalne zdjęcie</string>
     <string name="delete_original_video">Usuń oryginalny film</string>
     <string name="save_videos_failed">Nie udało się zapisać skompresowanych filmów</string>
-    <string name="home_junk_scanning_hint">Sprawdzanie pamięci podręcznej, plików tymczasowych i pozostałości…</string>
 
     <string name="upgrade_restore_success">Zakupy przywrócone</string>
     <string name="upgrade_restore_empty">Brak zakupów do przywrócenia</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Wybierz &lt;b&gt;Zezwól&lt;/b&gt;</string>
     <string name="go_to_settings">Przejdź do ustawień</string>
     <string name="process_manager_success_message">Zatrzymano aplikacje: %1$d</string>
-    <string name="force_stop_accessibility_description">Pozwala funkcji Uśpij aplikacje naciskać „Wymuś zatrzymanie” w ustawieniach aplikacji w trybie automatycznym.</string>
+    <string name="force_stop_accessibility_description">Pozwala funkcji Hibernacja aplikacji kliknąć Wymuś zatrzymanie, a funkcji Czyszczenie kliknąć Wyczyść pamięć podręczną i Wyczyść pamięć w ustawieniach aplikacji podczas automatycznego czyszczenia.</string>
 
     <string name="property_settings">Ustawienia</string>
     <string name="share_apk">Udostępnij APK</string>

@@ -26,11 +26,24 @@
     <string name="app_cleaner">Quản lý ứng dụng</string>
     <string name="smart_cleaning">Dọn dẹp thông minh</string>
     <string name="junk_files">Tệp rác</string>
-    <string name="junkFiles">Tệp rác</string>
     <string name="cleaner">Dọn dẹp</string>
     <string name="temporary_files">Tệp tạm</string>
     <string name="cache_files">Tệp bộ nhớ đệm</string>
+    <string name="app_cache">Bộ nhớ đệm ứng dụng</string>
+    <string name="usage_access">Quyền truy cập dữ liệu sử dụng</string>
+    <string name="app_cache_usage_access_message">Cho phép truy cập dữ liệu sử dụng để chúng tôi xem mỗi ứng dụng đang dùng bao nhiêu bộ nhớ đệm.</string>
+    <string name="app_cache_accessibility_message">Điều này cho phép chúng tôi mở cài đặt bộ nhớ của các ứng dụng bạn chọn và tự động nhấn Xóa bộ nhớ đệm hoặc Xóa bộ nhớ.</string>
+    <string name="browser_data">Dữ liệu trình duyệt</string>
+    <string name="browser_data_subtitle">Lịch sử, cookie, thông tin đăng nhập và dữ liệu trang web</string>
+    <string name="browser_data_warning_title">Xóa dữ liệu trình duyệt?</string>
+    <string name="browser_data_warning_message">Mọi dữ liệu do các trình duyệt đã chọn lưu trữ sẽ bị xóa vĩnh viễn, bao gồm lịch sử, cookie, thông tin đăng nhập đã lưu, thẻ đang mở và cài đặt. Dữ liệu đã đồng bộ với tài khoản của bạn không bị ảnh hưởng.</string>
+    <string name="cleaning_junk_files">Đang xóa tệp rác…</string>
+    <string name="cleaning_app_cache_progress">Đang xóa bộ nhớ đệm ứng dụng %1$d/%2$d</string>
+    <string name="cleaning_browser_data_progress">Đang xóa dữ liệu trình duyệt %1$d/%2$d</string>
+    <string name="automation_keep_hands_off">Vui lòng không chạm vào màn hình. Chúng tôi sẽ đưa bạn quay lại khi hoàn tất.</string>
     <string name="apk_cache_files">Tệp bộ nhớ đệm APK</string>
+    <string name="installed_apks">APK đã cài đặt</string>
+    <string name="uninstalled_apks">APK chưa cài đặt</string>
     <string name="residuals_files">Tệp còn sót lại</string>
     <string name="empty_folders">Thư mục trống</string>
     <string name="clean_button">Dọn %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">trên %1$s bộ nhớ thiết bị</string>
     <string name="size_label">Dung lượng %1$s</string>
     <string name="scanning">Đang quét…</string>
+    <string name="junk_scanning_progress">Đang quét %1$d%%</string>
     <string name="see_all">Xem tất cả</string>
     <string name="no_wa_media_found">Không tìm thấy %1$s trong WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Xóa ảnh gốc</string>
     <string name="delete_original_video">Xóa video gốc</string>
     <string name="save_videos_failed">Không lưu được video đã nén</string>
-    <string name="home_junk_scanning_hint">Đang kiểm tra bộ nhớ đệm, tệp tạm và dữ liệu còn sót…</string>
 
     <string name="upgrade_restore_success">Đã khôi phục giao dịch mua</string>
     <string name="upgrade_restore_empty">Không có giao dịch mua để khôi phục</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Chọn &lt;b&gt;Cho phép&lt;/b&gt;</string>
     <string name="go_to_settings">Đi tới Cài đặt</string>
     <string name="process_manager_success_message">Đã dừng %1$d ứng dụng</string>
-    <string name="force_stop_accessibility_description">Cho phép Ngủ đông ứng dụng nhấn “Buộc dừng” trong cài đặt ứng dụng khi ở chế độ tự động.</string>
+    <string name="force_stop_accessibility_description">Cho phép Ngủ đông ứng dụng nhấn Buộc dừng, và Dọn rác nhấn Xóa bộ nhớ đệm và Xóa bộ nhớ trong cài đặt ứng dụng khi dọn dẹp tự động.</string>
 
     <string name="property_settings">Cài đặt</string>
     <string name="share_apk">Chia sẻ APK</string>

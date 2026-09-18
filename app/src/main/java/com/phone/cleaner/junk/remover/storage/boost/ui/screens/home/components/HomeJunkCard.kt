@@ -37,7 +37,8 @@ import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 @Composable
 fun HomeJunkCard(
     totalSizeBytes: Long = 0L,
-    @Suppress("UNUSED_PARAMETER") isScanning: Boolean = false,
+    isScanning: Boolean = false,
+    scanProgress: Int = 0,
     @SuppressLint("ModifierParameter") modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
@@ -116,25 +117,31 @@ fun HomeJunkCard(
                     .wrapContentSize()
                     .clip(RoundedCornerShape(50))
                     .background(colorScheme.onPrimary)
-                    .clickable(onClick = onClick)
+                    .clickable(enabled = !isScanning, onClick = onClick)
                     .padding(horizontal = 40.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.Center,
             ) {
                 Text(
-                    text = stringResource(R.string.clean_now),
+                    text = if (isScanning) {
+                        stringResource(R.string.junk_scanning_progress, scanProgress)
+                    } else {
+                        stringResource(R.string.clean_now)
+                    },
                     style = MaterialTheme.typography.labelLarge.copy(
                         fontWeight = FontWeight.SemiBold,
                         color = colorScheme.primary,
                     ),
                 )
-                Spacer(modifier = Modifier.width(8.dp))
-                Icon(
-                    painter = painterResource(R.drawable.ic_arrow_forward),
-                    contentDescription = null,
-                    tint = colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                )
+                if (!isScanning) {
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Icon(
+                        painter = painterResource(R.drawable.ic_arrow_forward),
+                        contentDescription = null,
+                        tint = colorScheme.primary,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
             }
         }
     }

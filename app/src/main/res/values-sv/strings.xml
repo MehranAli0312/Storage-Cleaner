@@ -26,11 +26,24 @@
     <string name="app_cleaner">Apphanterare</string>
     <string name="smart_cleaning">Smart rensning</string>
     <string name="junk_files">Skräpfiler</string>
-    <string name="junkFiles">Skräpfiler</string>
     <string name="cleaner">Rensare</string>
     <string name="temporary_files">Tillfälliga filer</string>
     <string name="cache_files">Cachefiler</string>
+    <string name="app_cache">Appcache</string>
+    <string name="usage_access">Användningsåtkomst</string>
+    <string name="app_cache_usage_access_message">Tillåt användningsåtkomst så att vi kan se hur mycket cache varje app använder.</string>
+    <string name="app_cache_accessibility_message">Det låter oss öppna lagringsinställningarna för de appar du väljer och trycka på Rensa cacheminne eller Rensa lagringsutrymme automatiskt.</string>
+    <string name="browser_data">Webbläsardata</string>
+    <string name="browser_data_subtitle">Historik, cookies, inloggningar och webbplatsdata</string>
+    <string name="browser_data_warning_title">Rensa webbläsardata?</string>
+    <string name="browser_data_warning_message">Allt som de valda webbläsarna har sparat raderas permanent, inklusive historik, cookies, sparade inloggningar, öppna flikar och inställningar. Data som synkroniseras med ditt konto påverkas inte.</string>
+    <string name="cleaning_junk_files">Raderar skräpfiler…</string>
+    <string name="cleaning_app_cache_progress">Rensar appcache %1$d av %2$d</string>
+    <string name="cleaning_browser_data_progress">Rensar webbläsardata %1$d av %2$d</string>
+    <string name="automation_keep_hands_off">Rör inte skärmen. Vi tar dig tillbaka när det är klart.</string>
     <string name="apk_cache_files">APK-cachefiler</string>
+    <string name="installed_apks">Installerade APK-filer</string>
+    <string name="uninstalled_apks">Ej installerade APK-filer</string>
     <string name="residuals_files">Restfiler</string>
     <string name="empty_folders">Tomma mappar</string>
     <string name="clean_button">Rensa %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">av %1$s enhetslagring</string>
     <string name="size_label">Storlek %1$s</string>
     <string name="scanning">Skannar…</string>
+    <string name="junk_scanning_progress">Skannar %1$d%%</string>
     <string name="see_all">Visa alla</string>
     <string name="no_wa_media_found">Inga %1$s hittades i WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Ta bort originalfotot</string>
     <string name="delete_original_video">Ta bort originalvideon</string>
     <string name="save_videos_failed">Det gick inte att spara den komprimerade videon</string>
-    <string name="home_junk_scanning_hint">Söker efter cache, tillfälliga filer och rester…</string>
 
     <string name="upgrade_restore_success">Köpen har återställts</string>
     <string name="upgrade_restore_empty">Inga köp hittades</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Välj &lt;b&gt;Tillåt&lt;/b&gt;</string>
     <string name="go_to_settings">Gå till inställningar</string>
     <string name="process_manager_success_message">%1$d appar stoppade</string>
-    <string name="force_stop_accessibility_description">Låter Försätt appar i vila trycka på Tvinga att avsluta i appinställningarna under automatiskt stopp.</string>
+    <string name="force_stop_accessibility_description">Låter Viloläge för appar trycka på Tvinga stopp, och Skräprensaren trycka på Rensa cacheminne och Rensa lagringsutrymme i appinställningar under automatisk rensning.</string>
 
     <string name="property_settings">Inställningar</string>
     <string name="share_apk">Dela APK</string>

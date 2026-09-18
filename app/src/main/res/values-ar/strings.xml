@@ -26,11 +26,24 @@
     <string name="app_cleaner">مدير التطبيقات</string>
     <string name="smart_cleaning">تنظيف ذكي</string>
     <string name="junk_files">ملفات غير مرغوبة</string>
-    <string name="junkFiles">الملفات غير المرغوبة</string>
     <string name="cleaner">المنظف</string>
     <string name="temporary_files">ملفات مؤقتة</string>
     <string name="cache_files">ملفات ذاكرة التخزين المؤقت</string>
+    <string name="app_cache">ذاكرة التطبيقات المؤقتة</string>
+    <string name="usage_access">الوصول إلى الاستخدام</string>
+    <string name="app_cache_usage_access_message">اسمح بالوصول إلى الاستخدام حتى نتمكن من معرفة حجم الذاكرة المؤقتة لكل تطبيق.</string>
+    <string name="app_cache_accessibility_message">يتيح لنا هذا فتح إعدادات التخزين للتطبيقات التي تختارها والضغط على «محو ذاكرة التخزين المؤقت» أو «محو مساحة التخزين» تلقائيًا.</string>
+    <string name="browser_data">بيانات المتصفح</string>
+    <string name="browser_data_subtitle">السجل وملفات تعريف الارتباط وتسجيلات الدخول وبيانات المواقع</string>
+    <string name="browser_data_warning_title">هل تريد محو بيانات المتصفح؟</string>
+    <string name="browser_data_warning_message">سيتم حذف كل ما خزّنته المتصفحات المحددة نهائيًا، بما في ذلك السجل وملفات تعريف الارتباط وتسجيلات الدخول المحفوظة وعلامات التبويب المفتوحة والإعدادات. لا تتأثر البيانات المتزامنة مع حسابك.</string>
+    <string name="cleaning_junk_files">جارٍ حذف الملفات غير المرغوب فيها…</string>
+    <string name="cleaning_app_cache_progress">جارٍ محو ذاكرة التخزين المؤقت للتطبيقات %1$d من %2$d</string>
+    <string name="cleaning_browser_data_progress">جارٍ محو بيانات المتصفح %1$d من %2$d</string>
+    <string name="automation_keep_hands_off">يُرجى عدم لمس الشاشة. سنعيدك عند الانتهاء.</string>
     <string name="apk_cache_files">ملفات APK المؤقتة</string>
+    <string name="installed_apks">ملفات APK المثبتة</string>
+    <string name="uninstalled_apks">ملفات APK غير المثبتة</string>
     <string name="residuals_files">ملفات متبقية</string>
     <string name="empty_folders">مجلدات فارغة</string>
     <string name="clean_button">تنظيف %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">من %1$s من مساحة الجهاز</string>
     <string name="size_label">الحجم %1$s</string>
     <string name="scanning">جارٍ الفحص…</string>
+    <string name="junk_scanning_progress">جارٍ الفحص %1$d%%</string>
     <string name="see_all">عرض الكل</string>
     <string name="no_wa_media_found">لم يتم العثور على %1$s في واتساب</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">حذف الصورة الأصلية</string>
     <string name="delete_original_video">حذف الفيديو الأصلي</string>
     <string name="save_videos_failed">تعذّر حفظ الفيديو المضغوط</string>
-    <string name="home_junk_scanning_hint">جارٍ فحص الذاكرة المؤقتة والملفات المؤقتة والبقايا…</string>
 
     <string name="upgrade_restore_success">تمت استعادة المشتريات</string>
     <string name="upgrade_restore_empty">لم يتم العثور على مشتريات</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">اختر &lt;b&gt;السماح&lt;/b&gt;</string>
     <string name="go_to_settings">الانتقال إلى الإعدادات</string>
     <string name="process_manager_success_message">تم إيقاف %1$d من التطبيقات</string>
-    <string name="force_stop_accessibility_description">يسمح لإسبات التطبيقات بالضغط على «فرض الإيقاف» في إعدادات التطبيقات أثناء الوضع التلقائي.</string>
+    <string name="force_stop_accessibility_description">يسمح لإسبات التطبيقات بالضغط على «فرض الإيقاف»، ولمنظف الملفات غير المرغوب فيها بالضغط على «محو ذاكرة التخزين المؤقت» و«محو مساحة التخزين» في إعدادات التطبيقات أثناء التنظيف التلقائي.</string>
 
     <string name="property_settings">الإعدادات</string>
     <string name="share_apk">مشاركة ملف APK</string>

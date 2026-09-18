@@ -26,11 +26,24 @@
     <string name="app_cleaner">Gestionnaire d\'applis</string>
     <string name="smart_cleaning">Nettoyage intelligent</string>
     <string name="junk_files">Fichiers inutiles</string>
-    <string name="junkFiles">Fichiers inutiles</string>
     <string name="cleaner">Nettoyeur</string>
     <string name="temporary_files">Fichiers temporaires</string>
     <string name="cache_files">Fichiers de cache</string>
+    <string name="app_cache">Cache des applis</string>
+    <string name="usage_access">Accès aux données d’utilisation</string>
+    <string name="app_cache_usage_access_message">Autorisez l’accès aux données d’utilisation pour voir la taille du cache de chaque appli.</string>
+    <string name="app_cache_accessibility_message">Cela nous permet d’ouvrir les paramètres de stockage des applis que vous sélectionnez et d’appuyer automatiquement sur Vider le cache ou Effacer le stockage.</string>
+    <string name="browser_data">Données du navigateur</string>
+    <string name="browser_data_subtitle">Historique, cookies, identifiants et données des sites</string>
+    <string name="browser_data_warning_title">Effacer les données du navigateur ?</string>
+    <string name="browser_data_warning_message">Tout ce que les navigateurs sélectionnés ont enregistré sera définitivement supprimé, y compris l’historique, les cookies, les identifiants enregistrés, les onglets ouverts et les paramètres. Les données synchronisées avec votre compte ne sont pas concernées.</string>
+    <string name="cleaning_junk_files">Suppression des fichiers inutiles…</string>
+    <string name="cleaning_app_cache_progress">Vidage du cache des applis %1$d sur %2$d</string>
+    <string name="cleaning_browser_data_progress">Effacement des données du navigateur %1$d sur %2$d</string>
+    <string name="automation_keep_hands_off">Ne touchez pas l’écran. Nous vous ramènerons ici une fois terminé.</string>
     <string name="apk_cache_files">Fichiers de cache APK</string>
+    <string name="installed_apks">APK installés</string>
+    <string name="uninstalled_apks">APK non installés</string>
     <string name="residuals_files">Fichiers résiduels</string>
     <string name="empty_folders">Dossiers vides</string>
     <string name="clean_button">Nettoyer %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">sur %1$s de stockage de l\'appareil</string>
     <string name="size_label">Taille %1$s</string>
     <string name="scanning">Analyse en cours…</string>
+    <string name="junk_scanning_progress">Analyse %1$d%%</string>
     <string name="see_all">Tout voir</string>
     <string name="no_wa_media_found">Aucun élément « %1$s » trouvé dans WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Supprimer la photo originale</string>
     <string name="delete_original_video">Supprimer la vidéo originale</string>
     <string name="save_videos_failed">Impossible d\'enregistrer la vidéo compressée</string>
-    <string name="home_junk_scanning_hint">Vérification du cache, des fichiers temporaires et des résidus…</string>
 
     <string name="upgrade_restore_success">Achats restaurés</string>
     <string name="upgrade_restore_empty">Aucun achat trouvé</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Sélectionnez &lt;b&gt;Autoriser&lt;/b&gt;</string>
     <string name="go_to_settings">Accéder aux paramètres</string>
     <string name="process_manager_success_message">%1$d applications arrêtées</string>
-    <string name="force_stop_accessibility_description">Permet à Mise en veille des applis d\'appuyer sur Forcer l\'arrêt dans les paramètres des applications pendant l\'arrêt automatique.</string>
+    <string name="force_stop_accessibility_description">Permet à Mise en veille des applis d’appuyer sur Forcer l’arrêt, et au Nettoyeur d’appuyer sur Vider le cache et Effacer le stockage dans les paramètres des applis pendant le nettoyage automatique.</string>
 
     <string name="property_settings">Paramètres</string>
     <string name="share_apk">Partager l\'APK</string>

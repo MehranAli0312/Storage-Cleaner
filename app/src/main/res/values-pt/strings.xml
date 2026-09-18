@@ -26,11 +26,24 @@
     <string name="app_cleaner">Gestor de apps</string>
     <string name="smart_cleaning">Limpeza inteligente</string>
     <string name="junk_files">Ficheiros inúteis</string>
-    <string name="junkFiles">Ficheiros inúteis</string>
     <string name="cleaner">Limpador</string>
     <string name="temporary_files">Ficheiros temporários</string>
     <string name="cache_files">Ficheiros de cache</string>
+    <string name="app_cache">Cache de apps</string>
+    <string name="usage_access">Acesso ao uso</string>
+    <string name="app_cache_usage_access_message">Permita o acesso ao uso para podermos ver quanto cache cada app está usando.</string>
+    <string name="app_cache_accessibility_message">Isso nos permite abrir as configurações de armazenamento dos apps selecionados e tocar em Limpar cache ou Limpar armazenamento automaticamente.</string>
+    <string name="browser_data">Dados do navegador</string>
+    <string name="browser_data_subtitle">Histórico, cookies, logins e dados de sites</string>
+    <string name="browser_data_warning_title">Limpar dados do navegador?</string>
+    <string name="browser_data_warning_message">Tudo o que os navegadores selecionados armazenaram será excluído permanentemente, incluindo histórico, cookies, logins salvos, guias abertas e configurações. Os dados sincronizados com sua conta não são afetados.</string>
+    <string name="cleaning_junk_files">Excluindo arquivos inúteis…</string>
+    <string name="cleaning_app_cache_progress">Limpando cache de apps %1$d de %2$d</string>
+    <string name="cleaning_browser_data_progress">Limpando dados do navegador %1$d de %2$d</string>
+    <string name="automation_keep_hands_off">Não toque na tela. Vamos trazer você de volta quando terminar.</string>
     <string name="apk_cache_files">Ficheiros de cache APK</string>
+    <string name="installed_apks">APKs instalados</string>
+    <string name="uninstalled_apks">APKs não instalados</string>
     <string name="residuals_files">Ficheiros residuais</string>
     <string name="empty_folders">Pastas vazias</string>
     <string name="clean_button">Limpar %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">de %1$s do armazenamento do dispositivo</string>
     <string name="size_label">Tamanho %1$s</string>
     <string name="scanning">A analisar…</string>
+    <string name="junk_scanning_progress">Verificando %1$d%%</string>
     <string name="see_all">Ver tudo</string>
     <string name="no_wa_media_found">Nenhum %1$s encontrado no WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Eliminar a foto original</string>
     <string name="delete_original_video">Eliminar o vídeo original</string>
     <string name="save_videos_failed">Não foi possível guardar o vídeo comprimido</string>
-    <string name="home_junk_scanning_hint">A verificar cache, ficheiros temporários e resíduos…</string>
 
     <string name="upgrade_restore_success">Compras restauradas</string>
     <string name="upgrade_restore_empty">Nenhuma compra encontrada</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Selecione &lt;b&gt;Permitir&lt;/b&gt;</string>
     <string name="go_to_settings">Ir para Definições</string>
     <string name="process_manager_success_message">%1$d apps paradas</string>
-    <string name="force_stop_accessibility_description">Permite que Hibernar apps toque em Forçar paragem nas definições das apps durante a paragem automática.</string>
+    <string name="force_stop_accessibility_description">Permite que Hibernar apps toque em Forçar parada, e que o Limpador toque em Limpar cache e Limpar armazenamento nas configurações dos apps durante a limpeza automática.</string>
 
     <string name="property_settings">Definições</string>
     <string name="share_apk">Partilhar APK</string>

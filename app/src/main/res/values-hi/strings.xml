@@ -26,11 +26,24 @@
     <string name="app_cleaner">ऐप मैनेजर</string>
     <string name="smart_cleaning">स्मार्ट क्लीनिंग</string>
     <string name="junk_files">जंक फ़ाइलें</string>
-    <string name="junkFiles">जंक फ़ाइलें</string>
     <string name="cleaner">क्लीनर</string>
     <string name="temporary_files">अस्थायी फ़ाइलें</string>
     <string name="cache_files">कैश फ़ाइलें</string>
+    <string name="app_cache">ऐप कैश</string>
+    <string name="usage_access">उपयोग एक्सेस</string>
+    <string name="app_cache_usage_access_message">उपयोग एक्सेस दें ताकि हम देख सकें कि हर ऐप कितना कैश इस्तेमाल कर रहा है।</string>
+    <string name="app_cache_accessibility_message">इससे हम आपके चुने गए ऐप की स्टोरेज सेटिंग खोलकर अपने आप कैश साफ़ करें या स्टोरेज साफ़ करें पर टैप कर सकते हैं।</string>
+    <string name="browser_data">ब्राउज़र डेटा</string>
+    <string name="browser_data_subtitle">इतिहास, कुकी, लॉगिन और साइट डेटा</string>
+    <string name="browser_data_warning_title">ब्राउज़र डेटा साफ़ करें?</string>
+    <string name="browser_data_warning_message">चुने गए ब्राउज़र का सारा डेटा हमेशा के लिए मिट जाएगा, जिसमें इतिहास, कुकी, सेव किए गए लॉगिन, खुले टैब और सेटिंग शामिल हैं। आपके खाते से सिंक किया गया डेटा प्रभावित नहीं होगा।</string>
+    <string name="cleaning_junk_files">जंक फ़ाइलें हटाई जा रही हैं…</string>
+    <string name="cleaning_app_cache_progress">ऐप कैश साफ़ हो रहा है %1$d / %2$d</string>
+    <string name="cleaning_browser_data_progress">ब्राउज़र डेटा साफ़ हो रहा है %1$d / %2$d</string>
+    <string name="automation_keep_hands_off">कृपया स्क्रीन को न छुएँ। पूरा होने पर हम आपको वापस ले आएँगे।</string>
     <string name="apk_cache_files">APK कैश फ़ाइलें</string>
+    <string name="installed_apks">इंस्टॉल किए गए APK</string>
+    <string name="uninstalled_apks">इंस्टॉल न किए गए APK</string>
     <string name="residuals_files">बची हुई फ़ाइलें</string>
     <string name="empty_folders">खाली फ़ोल्डर</string>
     <string name="clean_button">%1$s साफ़ करें</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">डिवाइस स्टोरेज %1$s में से</string>
     <string name="size_label">आकार %1$s</string>
     <string name="scanning">स्कैन हो रहा है…</string>
+    <string name="junk_scanning_progress">स्कैन हो रहा है %1$d%%</string>
     <string name="see_all">सभी देखें</string>
     <string name="no_wa_media_found">WhatsApp में कोई %1$s नहीं मिला</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">मूल तस्वीर हटाएं</string>
     <string name="delete_original_video">मूल वीडियो हटाएं</string>
     <string name="save_videos_failed">कंप्रेस किया गया वीडियो सेव नहीं हो सका</string>
-    <string name="home_junk_scanning_hint">कैश, अस्थायी फ़ाइलें और बची हुई फ़ाइलें जांची जा रही हैं…</string>
 
     <string name="upgrade_restore_success">खरीदारी पुनर्स्थापित हुई</string>
     <string name="upgrade_restore_empty">कोई खरीदारी नहीं मिली</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;अनुमति दें&lt;/b&gt; चुनें</string>
     <string name="go_to_settings">सेटिंग्स पर जाएँ</string>
     <string name="process_manager_success_message">%1$d ऐप्स बंद किए गए</string>
-    <string name="force_stop_accessibility_description">स्वचालित मोड में ऐप्स हाइबरनेट करें को ऐप सेटिंग में “फ़ोर्स स्टॉप” दबाने की अनुमति देता है।</string>
+    <string name="force_stop_accessibility_description">स्वचालित सफ़ाई के दौरान ऐप हाइबरनेट को ऐप सेटिंग में फ़ोर्स स्टॉप, और जंक क्लीनर को कैश साफ़ करें और स्टोरेज साफ़ करें पर टैप करने देता है।</string>
 
     <string name="property_settings">सेटिंग</string>
     <string name="share_apk">APK शेयर करें</string>

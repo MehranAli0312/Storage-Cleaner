@@ -26,11 +26,24 @@
     <string name="app_cleaner">Менеджер приложений</string>
     <string name="smart_cleaning">Умная очистка</string>
     <string name="junk_files">Ненужные файлы</string>
-    <string name="junkFiles">Ненужные файлы</string>
     <string name="cleaner">Очистка</string>
     <string name="temporary_files">Временные файлы</string>
     <string name="cache_files">Файлы кеша</string>
+    <string name="app_cache">Кеш приложений</string>
+    <string name="usage_access">Доступ к истории использования</string>
+    <string name="app_cache_usage_access_message">Разрешите доступ к истории использования, чтобы мы видели, сколько кеша занимает каждое приложение.</string>
+    <string name="app_cache_accessibility_message">Это позволяет нам открывать настройки хранилища выбранных приложений и автоматически нажимать «Очистить кеш» или «Очистить хранилище».</string>
+    <string name="browser_data">Данные браузера</string>
+    <string name="browser_data_subtitle">История, файлы cookie, данные для входа и данные сайтов</string>
+    <string name="browser_data_warning_title">Очистить данные браузера?</string>
+    <string name="browser_data_warning_message">Все данные выбранных браузеров будут удалены без возможности восстановления, включая историю, файлы cookie, сохранённые данные для входа, открытые вкладки и настройки. Данные, синхронизированные с аккаунтом, не затрагиваются.</string>
+    <string name="cleaning_junk_files">Удаление ненужных файлов…</string>
+    <string name="cleaning_app_cache_progress">Очистка кеша приложений %1$d из %2$d</string>
+    <string name="cleaning_browser_data_progress">Очистка данных браузера %1$d из %2$d</string>
+    <string name="automation_keep_hands_off">Не касайтесь экрана. Мы вернём вас обратно, когда всё будет готово.</string>
     <string name="apk_cache_files">Файлы кеша APK</string>
+    <string name="installed_apks">Установленные APK</string>
+    <string name="uninstalled_apks">Неустановленные APK</string>
     <string name="residuals_files">Остаточные файлы</string>
     <string name="empty_folders">Пустые папки</string>
     <string name="clean_button">Очистить %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">из %1$s памяти устройства</string>
     <string name="size_label">Размер %1$s</string>
     <string name="scanning">Сканирование…</string>
+    <string name="junk_scanning_progress">Сканирование %1$d%%</string>
     <string name="see_all">Показать все</string>
     <string name="no_wa_media_found">%1$s не найдено в WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Удалить оригинал фото</string>
     <string name="delete_original_video">Удалить оригинал видео</string>
     <string name="save_videos_failed">Не удалось сохранить сжатое видео</string>
-    <string name="home_junk_scanning_hint">Проверка кеша, временных файлов и остатков…</string>
 
     <string name="upgrade_restore_success">Покупки восстановлены</string>
     <string name="upgrade_restore_empty">Покупки не найдены</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Выберите &lt;b&gt;Разрешить&lt;/b&gt;</string>
     <string name="go_to_settings">Перейти в настройки</string>
     <string name="process_manager_success_message">Остановлено приложений: %1$d</string>
-    <string name="force_stop_accessibility_description">Позволяет гибернации приложений нажимать «Остановить» в настройках приложений в автоматическом режиме.</string>
+    <string name="force_stop_accessibility_description">Позволяет функции «Усыпление приложений» нажимать «Остановить», а «Очистке мусора» — «Очистить кеш» и «Очистить хранилище» в настройках приложений во время автоматической очистки.</string>
 
     <string name="property_settings">Настройки</string>
     <string name="share_apk">Поделиться APK</string>

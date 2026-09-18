@@ -26,11 +26,24 @@
     <string name="app_cleaner">Διαχείριση εφαρμογών</string>
     <string name="smart_cleaning">Έξυπνος καθαρισμός</string>
     <string name="junk_files">Άχρηστα αρχεία</string>
-    <string name="junkFiles">Άχρηστα αρχεία</string>
     <string name="cleaner">Καθαριστής</string>
     <string name="temporary_files">Προσωρινά αρχεία</string>
     <string name="cache_files">Αρχεία προσωρινής μνήμης</string>
+    <string name="app_cache">Προσωρινή μνήμη εφαρμογών</string>
+    <string name="usage_access">Πρόσβαση χρήσης</string>
+    <string name="app_cache_usage_access_message">Επιτρέψτε την πρόσβαση χρήσης για να βλέπουμε πόση προσωρινή μνήμη χρησιμοποιεί κάθε εφαρμογή.</string>
+    <string name="app_cache_accessibility_message">Αυτό μας επιτρέπει να ανοίγουμε τις ρυθμίσεις αποθήκευσης των εφαρμογών που επιλέγετε και να πατάμε αυτόματα Εκκαθάριση προσωρινής μνήμης ή Διαγραφή αποθηκευτικού χώρου.</string>
+    <string name="browser_data">Δεδομένα προγράμματος περιήγησης</string>
+    <string name="browser_data_subtitle">Ιστορικό, cookies, συνδέσεις και δεδομένα ιστοτόπων</string>
+    <string name="browser_data_warning_title">Διαγραφή δεδομένων προγράμματος περιήγησης;</string>
+    <string name="browser_data_warning_message">Όλα όσα έχουν αποθηκεύσει τα επιλεγμένα προγράμματα περιήγησης θα διαγραφούν οριστικά, όπως ιστορικό, cookies, αποθηκευμένες συνδέσεις, ανοιχτές καρτέλες και ρυθμίσεις. Τα δεδομένα που συγχρονίζονται με τον λογαριασμό σας δεν επηρεάζονται.</string>
+    <string name="cleaning_junk_files">Διαγραφή άχρηστων αρχείων…</string>
+    <string name="cleaning_app_cache_progress">Εκκαθάριση προσωρινής μνήμης εφαρμογών %1$d από %2$d</string>
+    <string name="cleaning_browser_data_progress">Διαγραφή δεδομένων περιήγησης %1$d από %2$d</string>
+    <string name="automation_keep_hands_off">Μην αγγίζετε την οθόνη. Θα σας επαναφέρουμε όταν ολοκληρωθεί.</string>
     <string name="apk_cache_files">Αρχεία προσωρινής μνήμης APK</string>
+    <string name="installed_apks">Εγκατεστημένα APK</string>
+    <string name="uninstalled_apks">Μη εγκατεστημένα APK</string>
     <string name="residuals_files">Υπολειμματικά αρχεία</string>
     <string name="empty_folders">Κενοί φάκελοι</string>
     <string name="clean_button">Καθαρισμός %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">από %1$s αποθηκευτικού χώρου συσκευής</string>
     <string name="size_label">Μέγεθος %1$s</string>
     <string name="scanning">Σάρωση…</string>
+    <string name="junk_scanning_progress">Σάρωση %1$d%%</string>
     <string name="see_all">Προβολή όλων</string>
     <string name="no_wa_media_found">Δεν βρέθηκαν %1$s στο WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Διαγραφή αρχικής φωτογραφίας</string>
     <string name="delete_original_video">Διαγραφή αρχικού βίντεο</string>
     <string name="save_videos_failed">Αποτυχία αποθήκευσης συμπιεσμένων βίντεο</string>
-    <string name="home_junk_scanning_hint">Έλεγχος για προσωρινή μνήμη, προσωρινά αρχεία και υπολείμματα…</string>
 
     <string name="upgrade_restore_success">Οι αγορές επαναφέρθηκαν</string>
     <string name="upgrade_restore_empty">Δεν υπάρχουν αγορές για επαναφορά</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Επιλέξτε &lt;b&gt;Να επιτρέπεται&lt;/b&gt;</string>
     <string name="go_to_settings">Μετάβαση στις Ρυθμίσεις</string>
     <string name="process_manager_success_message">Σταμάτησαν %1$d εφαρμογές</string>
-    <string name="force_stop_accessibility_description">Επιτρέπει στην Αδρανοποίηση εφαρμογών να πατά «Αναγκαστική διακοπή» στις ρυθμίσεις εφαρμογών κατά την αυτόματη λειτουργία.</string>
+    <string name="force_stop_accessibility_description">Επιτρέπει στην Αδρανοποίηση εφαρμογών να πατά Αναγκαστική διακοπή και στον Καθαρισμό άχρηστων να πατά Εκκαθάριση προσωρινής μνήμης και Διαγραφή αποθηκευτικού χώρου στις ρυθμίσεις εφαρμογών κατά τον αυτόματο καθαρισμό.</string>
 
     <string name="property_settings">Ρυθμίσεις</string>
     <string name="share_apk">Κοινή χρήση APK</string>

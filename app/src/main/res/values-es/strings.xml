@@ -26,11 +26,24 @@
     <string name="app_cleaner">Gestor de apps</string>
     <string name="smart_cleaning">Limpieza inteligente</string>
     <string name="junk_files">Archivos basura</string>
-    <string name="junkFiles">Archivos basura</string>
     <string name="cleaner">Limpiador</string>
     <string name="temporary_files">Archivos temporales</string>
     <string name="cache_files">Archivos de caché</string>
+    <string name="app_cache">Caché de apps</string>
+    <string name="usage_access">Acceso de uso</string>
+    <string name="app_cache_usage_access_message">Permite el acceso de uso para que podamos ver cuánta caché usa cada app.</string>
+    <string name="app_cache_accessibility_message">Esto nos permite abrir los ajustes de almacenamiento de las apps que selecciones y tocar Borrar caché o Borrar almacenamiento automáticamente.</string>
+    <string name="browser_data">Datos del navegador</string>
+    <string name="browser_data_subtitle">Historial, cookies, inicios de sesión y datos de sitios</string>
+    <string name="browser_data_warning_title">¿Borrar datos del navegador?</string>
+    <string name="browser_data_warning_message">Se eliminará de forma permanente todo lo guardado por los navegadores seleccionados, incluidos el historial, las cookies, los inicios de sesión guardados, las pestañas abiertas y los ajustes. Los datos sincronizados con tu cuenta no se verán afectados.</string>
+    <string name="cleaning_junk_files">Eliminando archivos basura…</string>
+    <string name="cleaning_app_cache_progress">Borrando caché de apps %1$d de %2$d</string>
+    <string name="cleaning_browser_data_progress">Borrando datos del navegador %1$d de %2$d</string>
+    <string name="automation_keep_hands_off">No toques la pantalla. Te traeremos de vuelta cuando termine.</string>
     <string name="apk_cache_files">Archivos de caché APK</string>
+    <string name="installed_apks">APK instalados</string>
+    <string name="uninstalled_apks">APK no instalados</string>
     <string name="residuals_files">Archivos residuales</string>
     <string name="empty_folders">Carpetas vacías</string>
     <string name="clean_button">Limpiar %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">de %1$s de almacenamiento del dispositivo</string>
     <string name="size_label">Tamaño %1$s</string>
     <string name="scanning">Analizando…</string>
+    <string name="junk_scanning_progress">Escaneando %1$d%%</string>
     <string name="see_all">Ver todo</string>
     <string name="no_wa_media_found">No se encontraron %1$s en WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Eliminar la foto original</string>
     <string name="delete_original_video">Eliminar el vídeo original</string>
     <string name="save_videos_failed">No se pudo guardar el vídeo comprimido</string>
-    <string name="home_junk_scanning_hint">Comprobando caché, archivos temporales y residuos…</string>
 
     <string name="upgrade_restore_success">Compras restauradas</string>
     <string name="upgrade_restore_empty">No se encontraron compras</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Selecciona &lt;b&gt;Permitir&lt;/b&gt;</string>
     <string name="go_to_settings">Ir a Ajustes</string>
     <string name="process_manager_success_message">%1$d apps detenidas</string>
-    <string name="force_stop_accessibility_description">Permite que Hibernar apps pulse Forzar detención en los ajustes de las apps durante la detención automática.</string>
+    <string name="force_stop_accessibility_description">Permite que Hibernar apps toque Forzar detención y que el Limpiador toque Borrar caché y Borrar almacenamiento en los ajustes de apps durante la limpieza automática.</string>
 
     <string name="property_settings">Ajustes</string>
     <string name="share_apk">Compartir APK</string>

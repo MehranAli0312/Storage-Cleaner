@@ -15,6 +15,11 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.Networ
 import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.ProcessorDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarEventScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.notification.NotificationCountStore
+import com.phone.cleaner.junk.remover.storage.boost.data.local.AppCacheCleaner
+import com.phone.cleaner.junk.remover.storage.boost.data.local.AppCacheScanner
+import com.phone.cleaner.junk.remover.storage.boost.data.local.BrowserAppsScanner
+import com.phone.cleaner.junk.remover.storage.boost.data.local.BrowserDataCleaner
+import com.phone.cleaner.junk.remover.storage.boost.data.local.CleanerAutomationRunner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.CacheFilesScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MlKitImageLabeler
 import com.phone.cleaner.junk.remover.storage.boost.data.local.EmptyFoldersScanner
@@ -59,6 +64,11 @@ val localModule = module {
     single { JunkResidualFilesScanner(get()) }
     single { TempFilesScanner(get()) }
     single { CacheFilesScanner(get()) }
+    single { AppCacheScanner(androidContext()) }
+    single { CleanerAutomationRunner(androidContext()) }
+    single { AppCacheCleaner(get(), get()) }
+    single { BrowserAppsScanner(androidContext()) }
+    single { BrowserDataCleaner(get(), get()) }
     single { MlKitImageLabeler(androidContext()) }
     single { EmptyFoldersScanner(get()) }
     single { CleanJunkFilesDeleter() }

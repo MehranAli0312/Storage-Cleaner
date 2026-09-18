@@ -29,6 +29,7 @@ fun CleanableListItem(
     isSelected: Boolean,
     onSelectionChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    showSize: Boolean = true,
 ) {
     Row(
         modifier = modifier
@@ -54,7 +55,7 @@ fun CleanableListItem(
                 overflow = TextOverflow.Ellipsis,
             )
 
-            val subtitle = cleanableItemSubtitle(item)
+            val subtitle = if (showSize) cleanableItemSubtitle(item) else ""
             if (subtitle.isNotBlank()) {
                 Text(
                     text = subtitle,

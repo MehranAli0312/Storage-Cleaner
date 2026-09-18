@@ -26,11 +26,24 @@
     <string name="app_cleaner">Менеджер додатків</string>
     <string name="smart_cleaning">Розумне очищення</string>
     <string name="junk_files">Непотрібні файли</string>
-    <string name="junkFiles">Непотрібні файли</string>
     <string name="cleaner">Очищення</string>
     <string name="temporary_files">Тимчасові файли</string>
     <string name="cache_files">Файли кешу</string>
+    <string name="app_cache">Кеш застосунків</string>
+    <string name="usage_access">Доступ до історії використання</string>
+    <string name="app_cache_usage_access_message">Дозвольте доступ до історії використання, щоб ми бачили, скільки кешу займає кожен застосунок.</string>
+    <string name="app_cache_accessibility_message">Це дає змогу відкривати налаштування пам’яті вибраних застосунків і автоматично натискати «Очистити кеш» або «Очистити пам’ять».</string>
+    <string name="browser_data">Дані браузера</string>
+    <string name="browser_data_subtitle">Історія, файли cookie, дані для входу та дані сайтів</string>
+    <string name="browser_data_warning_title">Очистити дані браузера?</string>
+    <string name="browser_data_warning_message">Усе, що зберегли вибрані браузери, буде остаточно видалено, зокрема історію, файли cookie, збережені дані для входу, відкриті вкладки й налаштування. Дані, синхронізовані з обліковим записом, не зміняться.</string>
+    <string name="cleaning_junk_files">Видалення непотрібних файлів…</string>
+    <string name="cleaning_app_cache_progress">Очищення кешу застосунків %1$d з %2$d</string>
+    <string name="cleaning_browser_data_progress">Очищення даних браузера %1$d з %2$d</string>
+    <string name="automation_keep_hands_off">Не торкайтеся екрана. Ми повернемо вас, щойно все буде готово.</string>
     <string name="apk_cache_files">Файли кешу APK</string>
+    <string name="installed_apks">Встановлені APK</string>
+    <string name="uninstalled_apks">Невстановлені APK</string>
     <string name="residuals_files">Залишкові файли</string>
     <string name="empty_folders">Порожні папки</string>
     <string name="clean_button">Очистити %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">із %1$s пам\'яті пристрою</string>
     <string name="size_label">Розмір %1$s</string>
     <string name="scanning">Сканування…</string>
+    <string name="junk_scanning_progress">Сканування %1$d%%</string>
     <string name="see_all">Показати все</string>
     <string name="no_wa_media_found">%1$s не знайдено у WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Видалити оригінальне фото</string>
     <string name="delete_original_video">Видалити оригінальне відео</string>
     <string name="save_videos_failed">Не вдалося зберегти стиснуті відео</string>
-    <string name="home_junk_scanning_hint">Перевірка кешу, тимчасових файлів і залишків…</string>
 
     <string name="upgrade_restore_success">Покупки відновлено</string>
     <string name="upgrade_restore_empty">Немає покупок для відновлення</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Виберіть &lt;b&gt;Дозволити&lt;/b&gt;</string>
     <string name="go_to_settings">Перейти до налаштувань</string>
     <string name="process_manager_success_message">Зупинено застосунків: %1$d</string>
-    <string name="force_stop_accessibility_description">Дозволяє функції «Призупинити застосунки» натискати «Примусово зупинити» в налаштуваннях застосунків в автоматичному режимі.</string>
+    <string name="force_stop_accessibility_description">Дозволяє функції «Присипляння застосунків» натискати «Примусово зупинити», а «Очищенню» — «Очистити кеш» і «Очистити пам’ять» у налаштуваннях застосунків під час автоматичного очищення.</string>
 
     <string name="property_settings">Налаштування</string>
     <string name="share_apk">Поділитися APK</string>

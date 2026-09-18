@@ -82,6 +82,23 @@ sealed class PermissionGuide(
         ),
     )
 
+    data object CleanerAccessibilityDetails : PermissionGuide(
+        key = "cleaner_accessibility_details",
+        titleRes = R.string.accessibility,
+        messageRes = R.string.app_cache_accessibility_message,
+        steps = listOf(PermissionGuideStep.TurnOnService),
+    )
+
+    data object CleanerAccessibilityList : PermissionGuide(
+        key = "cleaner_accessibility_list",
+        titleRes = R.string.accessibility,
+        messageRes = R.string.app_cache_accessibility_message,
+        steps = listOf(
+            PermissionGuideStep.OpenInstalledApps,
+            PermissionGuideStep.SelectServiceAndTurnOn,
+        ),
+    )
+
     data object AppNotifications : PermissionGuide(
         key = "app_notifications",
         titleRes = R.string.settings_notifications,
@@ -102,6 +119,8 @@ sealed class PermissionGuide(
                 CalendarAppDetails,
                 AccessibilityServiceDetails,
                 AccessibilityServiceList,
+                CleanerAccessibilityDetails,
+                CleanerAccessibilityList,
                 AppNotifications,
             )
         }

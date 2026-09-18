@@ -26,11 +26,24 @@
     <string name="app_cleaner">Pengelola Aplikasi</string>
     <string name="smart_cleaning">Pembersihan Cerdas</string>
     <string name="junk_files">File Sampah</string>
-    <string name="junkFiles">File Sampah</string>
     <string name="cleaner">Pembersih</string>
     <string name="temporary_files">File Sementara</string>
     <string name="cache_files">File Cache</string>
+    <string name="app_cache">Cache aplikasi</string>
+    <string name="usage_access">Akses penggunaan</string>
+    <string name="app_cache_usage_access_message">Izinkan akses penggunaan agar kami dapat melihat berapa banyak cache yang dipakai setiap aplikasi.</string>
+    <string name="app_cache_accessibility_message">Ini memungkinkan kami membuka setelan penyimpanan aplikasi yang Anda pilih dan mengetuk Hapus cache atau Hapus penyimpanan secara otomatis.</string>
+    <string name="browser_data">Data browser</string>
+    <string name="browser_data_subtitle">Riwayat, cookie, info masuk, dan data situs</string>
+    <string name="browser_data_warning_title">Hapus data browser?</string>
+    <string name="browser_data_warning_message">Semua yang disimpan browser yang dipilih akan dihapus permanen, termasuk riwayat, cookie, info masuk tersimpan, tab terbuka, dan setelan. Data yang disinkronkan ke akun Anda tidak terpengaruh.</string>
+    <string name="cleaning_junk_files">Menghapus file sampah…</string>
+    <string name="cleaning_app_cache_progress">Menghapus cache aplikasi %1$d dari %2$d</string>
+    <string name="cleaning_browser_data_progress">Menghapus data browser %1$d dari %2$d</string>
+    <string name="automation_keep_hands_off">Jangan sentuh layar. Kami akan membawa Anda kembali setelah selesai.</string>
     <string name="apk_cache_files">File Cache APK</string>
+    <string name="installed_apks">APK terpasang</string>
+    <string name="uninstalled_apks">APK belum terpasang</string>
     <string name="residuals_files">File Sisa</string>
     <string name="empty_folders">Folder Kosong</string>
     <string name="clean_button">Bersihkan %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">dari %1$s penyimpanan perangkat</string>
     <string name="size_label">Ukuran %1$s</string>
     <string name="scanning">Memindai…</string>
+    <string name="junk_scanning_progress">Memindai %1$d%%</string>
     <string name="see_all">Lihat semua</string>
     <string name="no_wa_media_found">%1$s tidak ditemukan di WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Hapus Foto Asli</string>
     <string name="delete_original_video">Hapus Video Asli</string>
     <string name="save_videos_failed">Gagal menyimpan video terkompres</string>
-    <string name="home_junk_scanning_hint">Memeriksa cache, file sementara, dan sisa data…</string>
 
     <string name="upgrade_restore_success">Pembelian dipulihkan</string>
     <string name="upgrade_restore_empty">Tidak ada pembelian untuk dipulihkan</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Pilih &lt;b&gt;Izinkan&lt;/b&gt;</string>
     <string name="go_to_settings">Buka Setelan</string>
     <string name="process_manager_success_message">%1$d aplikasi dihentikan</string>
-    <string name="force_stop_accessibility_description">Mengizinkan Istirahatkan Aplikasi mengetuk Paksa berhenti di setelan aplikasi selama penghentian otomatis.</string>
+    <string name="force_stop_accessibility_description">Mengizinkan Hibernasi Aplikasi mengetuk Paksa berhenti, dan Pembersih Sampah mengetuk Hapus cache dan Hapus penyimpanan di setelan aplikasi selama pembersihan otomatis.</string>
 
     <string name="property_settings">Setelan</string>
     <string name="share_apk">Bagikan APK</string>

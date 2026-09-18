@@ -26,11 +26,24 @@
     <string name="app_cleaner">App-Manager</string>
     <string name="smart_cleaning">Intelligente Bereinigung</string>
     <string name="junk_files">Datenmüll</string>
-    <string name="junkFiles">Datenmüll</string>
     <string name="cleaner">Cleaner</string>
     <string name="temporary_files">Temporäre Dateien</string>
     <string name="cache_files">Cache-Dateien</string>
+    <string name="app_cache">App-Cache</string>
+    <string name="usage_access">Nutzungszugriff</string>
+    <string name="app_cache_usage_access_message">Erlaube den Nutzungszugriff, damit wir sehen können, wie viel Cache jede App belegt.</string>
+    <string name="app_cache_accessibility_message">Damit können wir die Speichereinstellungen der ausgewählten Apps öffnen und automatisch auf „Cache leeren“ oder „Speicher löschen“ tippen.</string>
+    <string name="browser_data">Browserdaten</string>
+    <string name="browser_data_subtitle">Verlauf, Cookies, Anmeldungen und Websitedaten</string>
+    <string name="browser_data_warning_title">Browserdaten löschen?</string>
+    <string name="browser_data_warning_message">Alles, was die ausgewählten Browser gespeichert haben, wird dauerhaft gelöscht, einschließlich Verlauf, Cookies, gespeicherter Anmeldungen, offener Tabs und Einstellungen. Mit deinem Konto synchronisierte Daten bleiben erhalten.</string>
+    <string name="cleaning_junk_files">Junk-Dateien werden gelöscht…</string>
+    <string name="cleaning_app_cache_progress">App-Cache wird geleert: %1$d von %2$d</string>
+    <string name="cleaning_browser_data_progress">Browserdaten werden gelöscht: %1$d von %2$d</string>
+    <string name="automation_keep_hands_off">Bitte berühre den Bildschirm nicht. Wir bringen dich zurück, sobald alles fertig ist.</string>
     <string name="apk_cache_files">APK-Cache-Dateien</string>
+    <string name="installed_apks">Installierte APKs</string>
+    <string name="uninstalled_apks">Nicht installierte APKs</string>
     <string name="residuals_files">Restdateien</string>
     <string name="empty_folders">Leere Ordner</string>
     <string name="clean_button">%1$s bereinigen</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">von %1$s Gerätespeicher</string>
     <string name="size_label">Größe %1$s</string>
     <string name="scanning">Wird gescannt…</string>
+    <string name="junk_scanning_progress">Scannen %1$d%%</string>
     <string name="see_all">Alle ansehen</string>
     <string name="no_wa_media_found">Keine %1$s in WhatsApp gefunden</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Originalfoto löschen</string>
     <string name="delete_original_video">Originalvideo löschen</string>
     <string name="save_videos_failed">Komprimiertes Video konnte nicht gespeichert werden</string>
-    <string name="home_junk_scanning_hint">Cache, temporäre Dateien und Reste werden geprüft…</string>
 
     <string name="upgrade_restore_success">Käufe wiederhergestellt</string>
     <string name="upgrade_restore_empty">Keine Käufe gefunden</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;Zulassen&lt;/b&gt; auswählen</string>
     <string name="go_to_settings">Zu den Einstellungen</string>
     <string name="process_manager_success_message">%1$d Apps beendet</string>
-    <string name="force_stop_accessibility_description">Erlaubt „Apps ruhen lassen“, beim automatischen Beenden in den App-Einstellungen auf „Beenden erzwingen“ zu tippen.</string>
+    <string name="force_stop_accessibility_description">Erlaubt „Apps ruhen lassen“, auf „Beenden erzwingen“ zu tippen, und dem Junk Cleaner, während der automatischen Bereinigung in den App-Einstellungen auf „Cache leeren“ und „Speicher löschen“ zu tippen.</string>
 
     <string name="property_settings">Einstellungen</string>
     <string name="share_apk">APK teilen</string>

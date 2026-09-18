@@ -26,11 +26,24 @@
     <string name="app_cleaner">Appbeheer</string>
     <string name="smart_cleaning">Slim opruimen</string>
     <string name="junk_files">Rommelbestanden</string>
-    <string name="junkFiles">Rommelbestanden</string>
     <string name="cleaner">Cleaner</string>
     <string name="temporary_files">Tijdelijke bestanden</string>
     <string name="cache_files">Cachebestanden</string>
+    <string name="app_cache">App-cache</string>
+    <string name="usage_access">Gebruikstoegang</string>
+    <string name="app_cache_usage_access_message">Geef gebruikstoegang zodat we kunnen zien hoeveel cache elke app gebruikt.</string>
+    <string name="app_cache_accessibility_message">Hiermee kunnen we de opslaginstellingen van de apps die je kiest openen en automatisch op Cache wissen of Opslag wissen tikken.</string>
+    <string name="browser_data">Browsergegevens</string>
+    <string name="browser_data_subtitle">Geschiedenis, cookies, inloggegevens en sitegegevens</string>
+    <string name="browser_data_warning_title">Browsergegevens wissen?</string>
+    <string name="browser_data_warning_message">Alles wat de geselecteerde browsers hebben opgeslagen, wordt definitief verwijderd, inclusief geschiedenis, cookies, opgeslagen inloggegevens, open tabbladen en instellingen. Gegevens die met je account zijn gesynchroniseerd, blijven behouden.</string>
+    <string name="cleaning_junk_files">Ongewenste bestanden verwijderen…</string>
+    <string name="cleaning_app_cache_progress">App-cache wissen %1$d van %2$d</string>
+    <string name="cleaning_browser_data_progress">Browsergegevens wissen %1$d van %2$d</string>
+    <string name="automation_keep_hands_off">Raak het scherm niet aan. We brengen je terug zodra het klaar is.</string>
     <string name="apk_cache_files">APK-cachebestanden</string>
+    <string name="installed_apks">Geïnstalleerde APK’s</string>
+    <string name="uninstalled_apks">Niet-geïnstalleerde APK’s</string>
     <string name="residuals_files">Restbestanden</string>
     <string name="empty_folders">Lege mappen</string>
     <string name="clean_button">%1$s opruimen</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">van %1$s apparaatopslag</string>
     <string name="size_label">Grootte %1$s</string>
     <string name="scanning">Scannen…</string>
+    <string name="junk_scanning_progress">Scannen %1$d%%</string>
     <string name="see_all">Alles bekijken</string>
     <string name="no_wa_media_found">Geen %1$s gevonden in WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Originele foto verwijderen</string>
     <string name="delete_original_video">Originele video verwijderen</string>
     <string name="save_videos_failed">Kan gecomprimeerde video niet opslaan</string>
-    <string name="home_junk_scanning_hint">Controleren op cache, tijdelijke bestanden en restanten…</string>
 
     <string name="upgrade_restore_success">Aankopen hersteld</string>
     <string name="upgrade_restore_empty">Geen aankopen om te herstellen</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Selecteer &lt;b&gt;Toestaan&lt;/b&gt;</string>
     <string name="go_to_settings">Naar instellingen</string>
     <string name="process_manager_success_message">%1$d apps gestopt</string>
-    <string name="force_stop_accessibility_description">Laat Apps sluimeren tijdens automatisch stoppen op Gedwongen stoppen tikken in de app-instellingen.</string>
+    <string name="force_stop_accessibility_description">Laat Apps in slaapstand op Gedwongen stoppen tikken, en Junk Cleaner op Cache wissen en Opslag wissen in app-instellingen tijdens automatisch opschonen.</string>
 
     <string name="property_settings">Instellingen</string>
     <string name="share_apk">APK delen</string>

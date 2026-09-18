@@ -163,6 +163,7 @@ fun HomeScreen(
             HomeJunkCard(
                 totalSizeBytes = uiState.totalSelectedSizeBytes,
                 isScanning = uiState.isScanning,
+                scanProgress = uiState.scanProgress,
             ) {
                 if (navController.acceptNavigationClick()) {
                     permissionManager.runWithRoute(NavRoute.JunkCleanerScreenRoute.route) {

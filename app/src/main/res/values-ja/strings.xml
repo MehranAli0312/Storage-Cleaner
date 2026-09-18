@@ -26,11 +26,24 @@
     <string name="app_cleaner">アプリ管理</string>
     <string name="smart_cleaning">スマートクリーニング</string>
     <string name="junk_files">不要ファイル</string>
-    <string name="junkFiles">不要ファイル</string>
     <string name="cleaner">クリーナー</string>
     <string name="temporary_files">一時ファイル</string>
     <string name="cache_files">キャッシュファイル</string>
+    <string name="app_cache">アプリのキャッシュ</string>
+    <string name="usage_access">使用状況へのアクセス</string>
+    <string name="app_cache_usage_access_message">各アプリのキャッシュ量を読み取るため、使用状況へのアクセスを許可してください。</string>
+    <string name="app_cache_accessibility_message">選択したアプリのストレージ設定を開き、「キャッシュを削除」または「ストレージを消去」を自動でタップできるようになります。</string>
+    <string name="browser_data">ブラウザデータ</string>
+    <string name="browser_data_subtitle">履歴、Cookie、ログイン情報、サイトデータ</string>
+    <string name="browser_data_warning_title">ブラウザデータを削除しますか？</string>
+    <string name="browser_data_warning_message">選択したブラウザに保存されているすべてのデータが完全に削除されます（履歴、Cookie、保存したログイン情報、開いているタブ、設定を含む）。アカウントに同期されたデータには影響しません。</string>
+    <string name="cleaning_junk_files">不要なファイルを削除しています…</string>
+    <string name="cleaning_app_cache_progress">アプリのキャッシュを削除中 %1$d / %2$d</string>
+    <string name="cleaning_browser_data_progress">ブラウザデータを削除中 %1$d / %2$d</string>
+    <string name="automation_keep_hands_off">画面に触れないでください。完了したら元の画面に戻ります。</string>
     <string name="apk_cache_files">APK キャッシュファイル</string>
+    <string name="installed_apks">インストール済みAPK</string>
+    <string name="uninstalled_apks">未インストールのAPK</string>
     <string name="residuals_files">残存ファイル</string>
     <string name="empty_folders">空のフォルダ</string>
     <string name="clean_button">%1$s を削除</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">デバイス容量 %1$s のうち</string>
     <string name="size_label">サイズ %1$s</string>
     <string name="scanning">スキャン中…</string>
+    <string name="junk_scanning_progress">スキャン中 %1$d%%</string>
     <string name="see_all">すべて表示</string>
     <string name="no_wa_media_found">WhatsApp に %1$s が見つかりません</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">元の写真を削除</string>
     <string name="delete_original_video">元の動画を削除</string>
     <string name="save_videos_failed">圧縮した動画を保存できませんでした</string>
-    <string name="home_junk_scanning_hint">キャッシュ、一時ファイル、残存データを確認中…</string>
 
     <string name="upgrade_restore_success">購入を復元しました</string>
     <string name="upgrade_restore_empty">購入履歴が見つかりません</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;許可&lt;/b&gt;を選択</string>
     <string name="go_to_settings">設定に移動</string>
     <string name="process_manager_success_message">%1$d 個のアプリを停止しました</string>
-    <string name="force_stop_accessibility_description">自動停止中に、アプリを休止がアプリ設定の「強制停止」をタップできるようにします。</string>
+    <string name="force_stop_accessibility_description">自動クリーニング中に、アプリの休止が「強制停止」を、ジャンククリーナーが「キャッシュを削除」と「ストレージを消去」をアプリ設定でタップできるようにします。</string>
 
     <string name="property_settings">設定</string>
     <string name="share_apk">APK を共有</string>

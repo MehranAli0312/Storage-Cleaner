@@ -26,11 +26,24 @@
     <string name="app_cleaner">앱 관리</string>
     <string name="smart_cleaning">스마트 정리</string>
     <string name="junk_files">불필요한 파일</string>
-    <string name="junkFiles">불필요한 파일</string>
     <string name="cleaner">클리너</string>
     <string name="temporary_files">임시 파일</string>
     <string name="cache_files">캐시 파일</string>
+    <string name="app_cache">앱 캐시</string>
+    <string name="usage_access">사용 정보 접근</string>
+    <string name="app_cache_usage_access_message">각 앱의 캐시 용량을 확인할 수 있도록 사용 정보 접근을 허용하세요.</string>
+    <string name="app_cache_accessibility_message">선택한 앱의 저장공간 설정을 열고 캐시 지우기 또는 저장공간 지우기를 자동으로 탭할 수 있습니다.</string>
+    <string name="browser_data">브라우저 데이터</string>
+    <string name="browser_data_subtitle">방문 기록, 쿠키, 로그인 정보, 사이트 데이터</string>
+    <string name="browser_data_warning_title">브라우저 데이터를 삭제할까요?</string>
+    <string name="browser_data_warning_message">선택한 브라우저에 저장된 모든 데이터가 영구적으로 삭제됩니다. 방문 기록, 쿠키, 저장된 로그인 정보, 열린 탭, 설정이 포함됩니다. 계정에 동기화된 데이터는 영향을 받지 않습니다.</string>
+    <string name="cleaning_junk_files">정크 파일 삭제 중…</string>
+    <string name="cleaning_app_cache_progress">앱 캐시 삭제 중 %1$d/%2$d</string>
+    <string name="cleaning_browser_data_progress">브라우저 데이터 삭제 중 %1$d/%2$d</string>
+    <string name="automation_keep_hands_off">화면을 터치하지 마세요. 완료되면 다시 돌아옵니다.</string>
     <string name="apk_cache_files">APK 캐시 파일</string>
+    <string name="installed_apks">설치된 APK</string>
+    <string name="uninstalled_apks">설치되지 않은 APK</string>
     <string name="residuals_files">잔여 파일</string>
     <string name="empty_folders">빈 폴더</string>
     <string name="clean_button">%1$s 정리</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">기기 저장공간 %1$s 중</string>
     <string name="size_label">크기 %1$s</string>
     <string name="scanning">검사 중…</string>
+    <string name="junk_scanning_progress">스캔 중 %1$d%%</string>
     <string name="see_all">모두 보기</string>
     <string name="no_wa_media_found">WhatsApp에서 %1$s을(를) 찾을 수 없습니다</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">원본 사진 삭제</string>
     <string name="delete_original_video">원본 동영상 삭제</string>
     <string name="save_videos_failed">압축한 동영상을 저장하지 못했습니다</string>
-    <string name="home_junk_scanning_hint">캐시, 임시 파일, 잔여 데이터를 확인하는 중…</string>
 
     <string name="upgrade_restore_success">구매가 복원되었습니다</string>
     <string name="upgrade_restore_empty">구매 내역이 없습니다</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;허용&lt;/b&gt;을 선택하세요</string>
     <string name="go_to_settings">설정으로 이동</string>
     <string name="process_manager_success_message">앱 %1$d개를 중지했습니다</string>
-    <string name="force_stop_accessibility_description">자동 모드에서 앱 최대 절전이 앱 설정의 \'강제 중지\'를 탭할 수 있도록 허용합니다.</string>
+    <string name="force_stop_accessibility_description">자동 정리 중에 앱 절전이 강제 중지를, 정크 클리너가 캐시 지우기와 저장공간 지우기를 앱 설정에서 탭할 수 있도록 허용합니다.</string>
 
     <string name="property_settings">설정</string>
     <string name="share_apk">APK 공유</string>

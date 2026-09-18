@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.data.local
 
 import android.content.Context
 import android.os.Environment
+import android.os.StatFs
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkFile
 import java.io.File
 
@@ -11,12 +12,14 @@ class EmptyFoldersScanner(private val context: Context) {
         val result = mutableListOf<JunkFile>()
         val seenPaths = mutableSetOf<String>()
         val storageRoot = Environment.getExternalStorageDirectory()
+        val minFolderSizeBytes = storageBlockSizeBytes(storageRoot)
 
         scanDirectory(
             directory = storageRoot,
             storageRoot = storageRoot,
             result = result,
             seenPaths = seenPaths,
+            minFolderSizeBytes = minFolderSizeBytes,
             depth = 0,
         )
 
@@ -28,6 +31,7 @@ class EmptyFoldersScanner(private val context: Context) {
         storageRoot: File,
         result: MutableList<JunkFile>,
         seenPaths: MutableSet<String>,
+        minFolderSizeBytes: Long,
         depth: Int,
     ) {
         if (depth > MAX_DEPTH || result.size >= MAX_RESULTS) return
@@ -53,7 +57,7 @@ class EmptyFoldersScanner(private val context: Context) {
                         JunkFile(
                             name = relativePath.ifEmpty { child.name },
                             path = path,
-                            sizeBytes = 0L,
+                            sizeBytes = child.length().takeIf { it > 0L } ?: minFolderSizeBytes,
                         ),
                     )
                 }
@@ -63,13 +67,21 @@ class EmptyFoldersScanner(private val context: Context) {
                     storageRoot = storageRoot,
                     result = result,
                     seenPaths = seenPaths,
+                    minFolderSizeBytes = minFolderSizeBytes,
                     depth = depth + 1,
                 )
             }
         }
     }
 
+    private fun storageBlockSizeBytes(storageRoot: File): Long =
+        runCatching { StatFs(storageRoot.path).blockSizeLong }
+            .getOrNull()
+            ?.takeIf { it > 0L }
+            ?: DEFAULT_BLOCK_SIZE_BYTES
+
     private companion object {
+        const val DEFAULT_BLOCK_SIZE_BYTES = 4_096L
         const val MAX_DEPTH = 12
         const val MAX_RESULTS = 5_000
     }

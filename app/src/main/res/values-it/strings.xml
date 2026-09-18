@@ -26,11 +26,24 @@
     <string name="app_cleaner">Gestione app</string>
     <string name="smart_cleaning">Pulizia intelligente</string>
     <string name="junk_files">File inutili</string>
-    <string name="junkFiles">File inutili</string>
     <string name="cleaner">Pulizia</string>
     <string name="temporary_files">File temporanei</string>
     <string name="cache_files">File di cache</string>
+    <string name="app_cache">Cache delle app</string>
+    <string name="usage_access">Accesso ai dati di utilizzo</string>
+    <string name="app_cache_usage_access_message">Consenti l’accesso ai dati di utilizzo per vedere quanta cache usa ogni app.</string>
+    <string name="app_cache_accessibility_message">Questo ci permette di aprire le impostazioni di archiviazione delle app selezionate e toccare Svuota cache o Cancella spazio di archiviazione automaticamente.</string>
+    <string name="browser_data">Dati del browser</string>
+    <string name="browser_data_subtitle">Cronologia, cookie, accessi e dati dei siti</string>
+    <string name="browser_data_warning_title">Cancellare i dati del browser?</string>
+    <string name="browser_data_warning_message">Tutto ciò che è salvato dai browser selezionati verrà eliminato definitivamente, inclusi cronologia, cookie, accessi salvati, schede aperte e impostazioni. I dati sincronizzati con il tuo account non vengono toccati.</string>
+    <string name="cleaning_junk_files">Eliminazione dei file inutili…</string>
+    <string name="cleaning_app_cache_progress">Svuotamento cache app %1$d di %2$d</string>
+    <string name="cleaning_browser_data_progress">Cancellazione dati browser %1$d di %2$d</string>
+    <string name="automation_keep_hands_off">Non toccare lo schermo. Ti riporteremo qui al termine.</string>
     <string name="apk_cache_files">File di cache APK</string>
+    <string name="installed_apks">APK installati</string>
+    <string name="uninstalled_apks">APK non installati</string>
     <string name="residuals_files">File residui</string>
     <string name="empty_folders">Cartelle vuote</string>
     <string name="clean_button">Pulisci %1$s</string>
@@ -54,6 +67,7 @@
     <string name="wa_storage_of_device">di %1$s di spazio del dispositivo</string>
     <string name="size_label">Dimensione %1$s</string>
     <string name="scanning">Scansione…</string>
+    <string name="junk_scanning_progress">Scansione %1$d%%</string>
     <string name="see_all">Vedi tutto</string>
     <string name="no_wa_media_found">Nessun elemento %1$s trovato in WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -315,7 +329,6 @@
     <string name="delete_original_photo">Elimina la foto originale</string>
     <string name="delete_original_video">Elimina il video originale</string>
     <string name="save_videos_failed">Impossibile salvare il video compresso</string>
-    <string name="home_junk_scanning_hint">Controllo di cache, file temporanei e residui…</string>
 
     <string name="upgrade_restore_success">Acquisti ripristinati</string>
     <string name="upgrade_restore_empty">Nessun acquisto trovato</string>
@@ -378,7 +391,7 @@
     <string name="accessibility_step_allow">Seleziona &lt;b&gt;Consenti&lt;/b&gt;</string>
     <string name="go_to_settings">Vai alle impostazioni</string>
     <string name="process_manager_success_message">%1$d app arrestate</string>
-    <string name="force_stop_accessibility_description">Consente a Ibernazione app di toccare Arresto forzato nelle impostazioni delle app durante l\'arresto automatico.</string>
+    <string name="force_stop_accessibility_description">Consente a Iberna app di toccare Termina, e al Pulitore di toccare Svuota cache e Cancella spazio di archiviazione nelle impostazioni delle app durante la pulizia automatica.</string>
 
     <string name="property_settings">Impostazioni</string>
     <string name="share_apk">Condividi APK</string>

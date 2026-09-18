@@ -14,6 +14,8 @@ import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.DeviceInfoRepo
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BatteryRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BatteryUsageRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CalendarRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppCacheRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BrowserDataRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CacheFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CleanJunkFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.EmptyFoldersRepositoryImpl
@@ -35,6 +37,8 @@ import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.ThemeRepositor
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.ContactBackupRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.ContactsRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AllDocumentRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppCacheRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BrowserDataRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CacheFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CleanJunkFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.EmptyFoldersRepository
@@ -117,6 +121,8 @@ val repositoryModule = module {
             appInternalStorageUseCase = get(),
             tempFilesUseCase = get(),
             cacheFilesUseCase = get(),
+            appCacheUseCase = get(),
+            browserDataUseCase = get(),
             emptyFoldersUseCase = get(),
             cleanSelectedJunkUseCase = get(),
             appContext = androidContext(),
@@ -126,6 +132,10 @@ val repositoryModule = module {
     single<TempFilesRepository> { TempFilesRepositoryImpl(get()) }
 
     single<CacheFilesRepository> { CacheFilesRepositoryImpl(get()) }
+
+    single<AppCacheRepository> { AppCacheRepositoryImpl(get(), get()) }
+
+    single<BrowserDataRepository> { BrowserDataRepositoryImpl(get(), get()) }
 
     single<EmptyFoldersRepository> { EmptyFoldersRepositoryImpl(get()) }
 

@@ -21,6 +21,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDailyUsage
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.OptimizeBatteryStepsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ProcessManagerPreferencesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AppCacheUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.BrowserDataUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CacheFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CheckInternetConnectivityUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DiagnoseFixMyPhoneUseCase
@@ -53,6 +55,8 @@ val useCaseModule = module {
     factory { JunkResidualFilesUseCase(get()) }
     factory { TempFilesUseCase(get()) }
     factory { CacheFilesUseCase(get()) }
+    factory { AppCacheUseCase(get()) }
+    factory { BrowserDataUseCase(get()) }
     factory { EmptyFoldersUseCase(get()) }
     factory { CleanSelectedJunkUseCase(get()) }
     factory { AppInternalStorageUseCase(get()) }
