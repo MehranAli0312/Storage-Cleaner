@@ -17,11 +17,9 @@ class BrowserAppsScanner(private val context: Context) {
         if (!hasAccess()) return emptyList()
 
         val packageManager = context.packageManager
-        val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse(BROWSER_PROBE_URL))
-            .addCategory(Intent.CATEGORY_BROWSABLE)
+        val defaultBrowser = defaultBrowserPackage(packageManager)
 
-        return packageManager.queryIntentActivities(browserIntent, PackageManager.MATCH_ALL)
-            .map { it.activityInfo.packageName }
+        return (webHandlerPackages(packageManager) + listOfNotNull(defaultBrowser))
             .distinct()
             .filter { it != context.packageName }
             .mapNotNull { packageName ->
@@ -34,13 +32,31 @@ class BrowserAppsScanner(private val context: Context) {
                     )
                 }.getOrNull()
             }
-            .sortedBy { it.appName.lowercase() }
+            .sortedWith(
+                compareByDescending<BrowserApp> { it.packageName == defaultBrowser }
+                    .thenBy { it.appName.lowercase() }
+            )
     }
 
     fun totalDataBytes(packageNames: Collection<String>): Long =
         packageNames.sumOf { AppCacheStats.appDataBytes(context, it) ?: 0L }
 
+    private fun webHandlerPackages(packageManager: PackageManager): List<String> =
+        packageManager.queryIntentActivities(schemeOnlyWebIntent(), PackageManager.MATCH_DEFAULT_ONLY)
+            .map { it.activityInfo.packageName }
+
+    private fun defaultBrowserPackage(packageManager: PackageManager): String? =
+        packageManager.resolveActivity(schemeOnlyWebIntent(), PackageManager.MATCH_DEFAULT_ONLY)
+            ?.activityInfo
+            ?.packageName
+            ?.takeIf { it != ANDROID_RESOLVER_PACKAGE && it != context.packageName }
+
+    private fun schemeOnlyWebIntent(): Intent =
+        Intent(Intent.ACTION_VIEW, Uri.fromParts(WEB_SCHEME, "", null))
+            .addCategory(Intent.CATEGORY_BROWSABLE)
+
     private companion object {
-        const val BROWSER_PROBE_URL = "https://www.example.com"
+        const val WEB_SCHEME = "http"
+        const val ANDROID_RESOLVER_PACKAGE = "android"
     }
 }

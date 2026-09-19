@@ -41,7 +41,9 @@ object ProcessManagerSession {
             it.copy(
                 processedCount = 0,
                 stoppedCount = 0,
+                isActive = true,
                 isFinished = false,
+                isStoppedByUser = false,
             )
         }
         return first
@@ -63,6 +65,7 @@ object ProcessManagerSession {
             it.copy(
                 processedCount = processedCount,
                 stoppedCount = stoppedCount,
+                isActive = next != null,
                 isFinished = next == null,
             )
         }
@@ -73,6 +76,15 @@ object ProcessManagerSession {
     fun abort() {
         isFlowActive = false
         currentTargetPackage = ""
+        _state.update { it.copy(isActive = false) }
+    }
+
+    @Synchronized
+    fun stopByUser() {
+        if (!isFlowActive) return
+        isFlowActive = false
+        currentTargetPackage = ""
+        _state.update { it.copy(isActive = false, isFinished = true, isStoppedByUser = true) }
     }
 
     @Synchronized

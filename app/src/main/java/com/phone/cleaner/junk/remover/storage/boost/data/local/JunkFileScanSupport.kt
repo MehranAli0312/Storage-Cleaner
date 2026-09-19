@@ -30,6 +30,18 @@ internal object JunkFileScanSupport {
         )
     }
 
+    fun directorySizeBytes(directory: File): Long {
+        return try {
+            directory.walkTopDown()
+                .filter { it.isFile }
+                .sumOf { it.length() }
+        } catch (_: SecurityException) {
+            0L
+        } catch (_: Exception) {
+            0L
+        }
+    }
+
     fun scanDirectory(
         directory: File,
         result: MutableList<JunkFile>,
@@ -49,13 +61,14 @@ internal object JunkFileScanSupport {
             .forEach { file -> addFile(file, result, seenPaths) }
     }
 
-    fun findAndScanNamedFolders(
+    fun findNamedFolders(
         directory: File,
         folderNames: Set<String>,
-        result: MutableList<JunkFile>,
-        seenPaths: MutableSet<String>,
+        result: MutableList<File>,
+        seenPaths: MutableSet<String> = mutableSetOf(),
         depth: Int = 0,
         maxDepth: Int = 8,
+        skipAndroidAtRoot: Boolean = true,
     ) {
         if (depth > maxDepth) return
 
@@ -63,27 +76,53 @@ internal object JunkFileScanSupport {
 
         for (child in children) {
             if (!child.isDirectory) continue
-            if (child.name.equals("Android", ignoreCase = true) && depth == 0) continue
+            if (skipAndroidAtRoot && child.name.equals("Android", ignoreCase = true) && depth == 0) continue
 
             val folderName = child.name.lowercase()
             if (folderName in folderNames) {
-                scanDirectory(
-                    directory = child,
-                    result = result,
-                    seenPaths = seenPaths,
-                    collectAll = true,
-                    matchesFile = { true },
-                )
+                if (seenPaths.add(child.absolutePath)) {
+                    result.add(child)
+                }
             } else {
-                findAndScanNamedFolders(
+                findNamedFolders(
                     directory = child,
                     folderNames = folderNames,
                     result = result,
                     seenPaths = seenPaths,
                     depth = depth + 1,
                     maxDepth = maxDepth,
+                    skipAndroidAtRoot = skipAndroidAtRoot,
                 )
             }
+        }
+    }
+
+    fun findAndScanNamedFolders(
+        directory: File,
+        folderNames: Set<String>,
+        result: MutableList<JunkFile>,
+        seenPaths: MutableSet<String>,
+        depth: Int = 0,
+        maxDepth: Int = 8,
+        skipAndroidAtRoot: Boolean = true,
+    ) {
+        val folders = mutableListOf<File>()
+        findNamedFolders(
+            directory = directory,
+            folderNames = folderNames,
+            result = folders,
+            depth = depth,
+            maxDepth = maxDepth,
+            skipAndroidAtRoot = skipAndroidAtRoot,
+        )
+        for (folder in folders) {
+            scanDirectory(
+                directory = folder,
+                result = result,
+                seenPaths = seenPaths,
+                collectAll = true,
+                matchesFile = { true },
+            )
         }
     }
 }

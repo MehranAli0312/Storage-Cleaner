@@ -13,7 +13,10 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import com.phone.cleaner.junk.remover.storage.boost.R
 
-internal class AutomationProgressOverlay(private val service: AccessibilityService) {
+internal class AutomationProgressOverlay(
+    private val service: AccessibilityService,
+    private val onStopClick: () -> Unit,
+) {
 
     private val windowManager: WindowManager? by lazy {
         service.getSystemService(WindowManager::class.java)
@@ -21,16 +24,13 @@ internal class AutomationProgressOverlay(private val service: AccessibilityServi
     private var container: LinearLayout? = null
     private var messageView: TextView? = null
 
-    fun render(state: CleanerAutomationState) {
-        if (!state.isActive) {
+    fun render(state: AutomationOverlayState) {
+        if (!state.isVisible) {
             hide()
             return
         }
         val message = service.getString(
-            when (state.task) {
-                CleanerAutomationTask.AppCache -> R.string.cleaning_app_cache_progress
-                CleanerAutomationTask.BrowserData -> R.string.cleaning_browser_data_progress
-            },
+            state.messageRes,
             state.currentPosition,
             state.totalCount,
         )
@@ -58,7 +58,7 @@ internal class AutomationProgressOverlay(private val service: AccessibilityServi
             typeface = Typeface.DEFAULT_BOLD
             background = roundedBackground(ContextCompat.getColor(service, R.color.app_main))
             setPadding(dp(STOP_PADDING_H_DP), dp(STOP_PADDING_V_DP), dp(STOP_PADDING_H_DP), dp(STOP_PADDING_V_DP))
-            setOnClickListener { CleanerAutomationSession.stopByUser() }
+            setOnClickListener { onStopClick() }
         }
         val layout = LinearLayout(service).apply {
             orientation = LinearLayout.HORIZONTAL

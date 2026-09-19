@@ -3,6 +3,9 @@ package com.phone.cleaner.junk.remover.storage.boost.domain.usecase
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppsRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProcessManagerApps
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.lastOrNull
+import kotlinx.coroutines.flow.map
 
 class GetAppsUseCase(
     private val repository: AppsRepository
@@ -20,13 +23,17 @@ class GetAppsUseCase(
         return repository.isAppInstalled(packageName)
     }
 
+    fun observeProcessManagerApps(): Flow<ProcessManagerApps> {
+        return repository.observeRunningApps().map { runningApps ->
+            ProcessManagerApps(
+                installedApps = runningApps.filter { !it.isSystemApp && it.canForceStop },
+                systemApps = runningApps.filter { it.isSystemApp && it.canForceStop },
+                vitalApps = runningApps.filter { !it.canForceStop },
+            )
+        }
+    }
+
     suspend fun getProcessManagerApps(): ProcessManagerApps {
-        val runningApps = repository.getAllApps()
-            .filter { !it.isForceStopped && it.isRecentlyActive }
-        return ProcessManagerApps(
-            installedApps = runningApps.filter { !it.isSystemApp && it.canForceStop },
-            systemApps = runningApps.filter { it.isSystemApp && it.canForceStop },
-            vitalApps = runningApps.filter { !it.canForceStop },
-        )
+        return observeProcessManagerApps().lastOrNull() ?: ProcessManagerApps()
     }
 }

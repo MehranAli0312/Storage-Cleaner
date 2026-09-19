@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,20 +20,18 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.drawable.toBitmap
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIcon
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerPropertyAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.topRound
@@ -51,9 +48,6 @@ internal fun ProcessManagerPropertiesSheet(
     if (app == null) return
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val imageBitmap = remember(app.icon) {
-        app.icon?.toBitmap(width = 128, height = 128)?.asImageBitmap()
-    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -72,22 +66,13 @@ internal fun ProcessManagerPropertiesSheet(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (imageBitmap != null) {
-                    Image(
-                        bitmap = imageBitmap,
-                        contentDescription = app.appName,
-                        modifier = Modifier
-                            .size(36.dp)
-                            .clip(RoundedCornerShape(8.dp)),
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_junk_installed_apk),
-                        contentDescription = app.appName,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(36.dp),
-                    )
-                }
+                AppIcon(
+                    packageName = app.packageName,
+                    contentDescription = app.appName,
+                    modifier = Modifier
+                        .size(36.dp)
+                        .clip(RoundedCornerShape(8.dp)),
+                )
 
                 Spacer(modifier = Modifier.width(14.dp))
 

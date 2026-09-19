@@ -3,6 +3,7 @@ package com.phone.cleaner.junk.remover.storage.boost.data.repoImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.local.InstalledAppsScanner
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppsRepository
+import kotlinx.coroutines.flow.Flow
 
 class AppsRepositoryImpl(
     private val installedAppsScanner: InstalledAppsScanner
@@ -16,8 +17,8 @@ class AppsRepositoryImpl(
         return installedAppsScanner.getSystemApps()
     }
 
-    override suspend fun getAllApps(): List<AppInfo> {
-        return installedAppsScanner.getAllApps()
+    override fun observeRunningApps(): Flow<List<AppInfo>> {
+        return installedAppsScanner.observeRunningApps()
     }
 
     override suspend fun isAppInstalled(packageName: String): Boolean {

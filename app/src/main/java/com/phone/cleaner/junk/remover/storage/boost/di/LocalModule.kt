@@ -30,6 +30,7 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.JunkResidualFiles
 import com.phone.cleaner.junk.remover.storage.boost.data.local.LargeFilesDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.StorageApkFilesScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.TempFilesScanner
+import com.phone.cleaner.junk.remover.storage.boost.data.local.ThumbnailFilesScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.TrashMediaScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.VideoDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
@@ -63,6 +64,7 @@ val localModule = module {
     single { NetworkUsageDataSource(androidContext()) }
     single { JunkResidualFilesScanner(get()) }
     single { TempFilesScanner(get()) }
+    single { ThumbnailFilesScanner(get()) }
     single { CacheFilesScanner(get()) }
     single { AppCacheScanner(androidContext()) }
     single { CleanerAutomationRunner(androidContext()) }

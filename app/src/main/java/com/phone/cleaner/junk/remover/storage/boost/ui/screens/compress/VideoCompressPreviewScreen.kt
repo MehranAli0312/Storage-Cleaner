@@ -68,6 +68,7 @@ fun VideoCompressPreviewScreen(
             uiState is VideoCompressUiState.Saving
     val compressProgress = uiState.compressProgressPercent()
     var isOpeningSuccess by remember { mutableStateOf(false) }
+    var isPreviewPlaying by remember { mutableStateOf(true) }
 
     if (compressProgress != null && !isOpeningSuccess) {
         VideoCompressProgressDialog(
@@ -79,6 +80,12 @@ fun VideoCompressPreviewScreen(
                 }
             },
         )
+    }
+
+    LaunchedEffect(isBusy) {
+        if (isBusy) {
+            isPreviewPlaying = false
+        }
     }
 
     LaunchedEffect(Unit) {
@@ -125,6 +132,7 @@ fun VideoCompressPreviewScreen(
                 ) {
                     VideoCompressPreviewPlayer(
                         path = video.path,
+                        playWhenReady = isPreviewPlaying && !isBusy,
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth(),
@@ -156,7 +164,10 @@ fun VideoCompressPreviewScreen(
 
         AnimatedButton(
             enabled = selectedVideo != null && !isBusy,
-            onClick = { vm.compressVideo(context) },
+            onClick = {
+                isPreviewPlaying = false
+                vm.compressVideo(context)
+            },
         ) {
             Text(
                 text = stringResource(R.string.start_compress),

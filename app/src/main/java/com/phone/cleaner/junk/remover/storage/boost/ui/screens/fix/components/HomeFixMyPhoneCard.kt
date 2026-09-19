@@ -26,7 +26,6 @@ import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.White
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.brandGradientBackground
 
 @Composable
 fun HomeFixMyPhoneCard(
@@ -40,13 +39,12 @@ fun HomeFixMyPhoneCard(
             .fillMaxWidth()
             .bounceClick(onClick = onClick),
         shape = shape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primary),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .brandGradientBackground(shape)
                 .padding(horizontal = 10.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

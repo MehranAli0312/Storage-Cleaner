@@ -8,4 +8,5 @@ data class CleanableItem(
     val sizeBytes: Long,
     val icon: Drawable? = null,
     val isInstalledApk: Boolean? = null,
+    val cleanEmptyDescendantsOnly: Boolean = false,
 )

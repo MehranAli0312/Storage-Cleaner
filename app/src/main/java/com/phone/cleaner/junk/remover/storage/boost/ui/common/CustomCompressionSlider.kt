@@ -1,5 +1,10 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.common
 
+import androidx.annotation.StringRes
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -17,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,11 +38,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.util.lerp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppSecondaryColor
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import kotlin.math.abs
+
+private data class CompressionLevel(
+    @param:StringRes @get:StringRes val titleRes: Int,
+    val percentLabel: String,
+    val sliderValue: Int,
+)
+
+private val CompressionLevels = listOf(
+    CompressionLevel(R.string.low, "15", 10),
+    CompressionLevel(R.string.medium, "50", 50),
+    CompressionLevel(R.string.high, "80", 90),
+)
+
+private const val SELECTION_ANIM_MILLIS = 280
 
 @Composable
 fun CustomCompressionSlider(
@@ -46,7 +67,19 @@ fun CustomCompressionSlider(
     enabled: Boolean = true
 ) {
 
-    val snapValues = listOf(10, 50, 90)
+    val snapValues = CompressionLevels.map { it.sliderValue }
+    val selectionSpec = tween<Float>(SELECTION_ANIM_MILLIS, easing = FastOutSlowInEasing)
+
+    val animatedValue by animateFloatAsState(
+        targetValue = value.toFloat(),
+        animationSpec = selectionSpec,
+        label = "compressionValue",
+    )
+    val maxTrackFraction by animateFloatAsState(
+        targetValue = if (value == snapValues.last()) 1f else 0f,
+        animationSpec = selectionSpec,
+        label = "compressionTrackEnd",
+    )
 
     LtrLayout {
         Column(modifier = modifier) {
@@ -62,7 +95,7 @@ fun CustomCompressionSlider(
 
                 val thumbRadius = with(density) { 10.dp.toPx() }
 
-                fun valueToX(v: Int): Float {
+                fun valueToX(v: Float): Float {
                     return thumbRadius +
                             ((v - 1f) / 99f) * (widthPx - thumbRadius * 2)
                 }
@@ -70,7 +103,7 @@ fun CustomCompressionSlider(
                 fun xToNearestValue(x: Float): Int {
 
                     val positions = snapValues.associateWith {
-                        valueToX(it)
+                        valueToX(it.toFloat())
                     }
 
                     return positions.minBy {
@@ -78,7 +111,7 @@ fun CustomCompressionSlider(
                     }.key
                 }
 
-                val thumbX = valueToX(value)
+                val thumbX = valueToX(animatedValue)
                 val trackInactive = AppMainColor.copy(alpha = 0.3f)
                 val trackActive = Brush.horizontalGradient(
                     colors = listOf(AppMainColor, AppSecondaryColor),
@@ -106,11 +139,11 @@ fun CustomCompressionSlider(
 
                     val centerY = size.height / 2
 
-                    val activeEnd = if (value == 90) {
-                        size.width - thumbRadius
-                    } else {
-                        thumbX
-                    }
+                    val activeEnd = lerp(
+                        thumbX,
+                        size.width - thumbRadius,
+                        maxTrackFraction,
+                    )
 
                     drawLine(
                         color = trackInactive,
@@ -129,11 +162,11 @@ fun CustomCompressionSlider(
                     )
 
                     snapValues.forEach {
-                        if (it < value) {
+                        if (it < animatedValue) {
                             drawCircle(
                                 color = Color.White,
                                 radius = 2.dp.toPx(),
-                                center = Offset(valueToX(it), centerY)
+                                center = Offset(valueToX(it.toFloat()), centerY)
                             )
                         }
                     }
@@ -163,21 +196,15 @@ fun CustomCompressionSlider(
                 horizontalArrangement = Arrangement.spacedBy(9.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                CompressType(
-                    type = stringResource(R.string.low),
-                    compressPercent = "15",
-                    selected = value == snapValues[0],
-                )
-                CompressType(
-                    type = stringResource(R.string.medium),
-                    compressPercent = "50",
-                    selected = value == snapValues[1],
-                )
-                CompressType(
-                    type = stringResource(R.string.high),
-                    compressPercent = "80",
-                    selected = value == snapValues[2],
-                )
+                CompressionLevels.forEach { level ->
+                    CompressType(
+                        type = stringResource(level.titleRes),
+                        compressPercent = level.percentLabel,
+                        selected = value == level.sliderValue,
+                        enabled = enabled,
+                        onClick = { onValueChange(level.sliderValue) },
+                    )
+                }
             }
         }
     }
@@ -188,18 +215,34 @@ private fun RowScope.CompressType(
     type: String,
     compressPercent: String,
     selected: Boolean,
+    enabled: Boolean,
+    onClick: () -> Unit,
 ) {
+    val colorScheme = MaterialTheme.colorScheme
+    val colorSpec = tween<Color>(SELECTION_ANIM_MILLIS, easing = FastOutSlowInEasing)
+
+    val containerColor by animateColorAsState(
+        targetValue = if (selected) colorScheme.primary else AppTheme.extendedColors.mutedBackground,
+        animationSpec = colorSpec,
+        label = "compressTypeContainer",
+    )
+    val titleColor by animateColorAsState(
+        targetValue = if (selected) colorScheme.onPrimary else colorScheme.onBackground,
+        animationSpec = colorSpec,
+        label = "compressTypeTitle",
+    )
+    val percentColor by animateColorAsState(
+        targetValue = if (selected) colorScheme.onPrimary else colorScheme.onSurfaceVariant,
+        animationSpec = colorSpec,
+        label = "compressTypePercent",
+    )
+
     Column(
         modifier = Modifier
             .weight(1f)
+            .bounceClick(enabled = enabled, onClick = onClick)
             .clip(RoundedCornerShape(5.dp))
-            .background(
-                if (selected) {
-                    MaterialTheme.colorScheme.primary
-                } else {
-                    AppTheme.extendedColors.mutedBackground
-                },
-            )
+            .background(containerColor)
             .padding(horizontal = 10.dp, vertical = 5.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp),
@@ -208,11 +251,7 @@ private fun RowScope.CompressType(
             text = type,
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.labelMedium.copy(
-                color = if (selected) {
-                    MaterialTheme.colorScheme.onPrimary
-                } else {
-                    MaterialTheme.colorScheme.onBackground
-                },
+                color = titleColor,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 12.sp,
             ),
@@ -222,11 +261,7 @@ private fun RowScope.CompressType(
             text = stringResource(R.string.compress_level, compressPercent),
             textAlign = TextAlign.Center,
             style = MaterialTheme.typography.labelSmall.copy(
-                color = if (selected) {
-                    MaterialTheme.colorScheme.onPrimary
-                } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
-                },
+                color = percentColor,
                 fontWeight = FontWeight.Normal,
                 fontSize = 10.sp,
             ),

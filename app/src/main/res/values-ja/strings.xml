@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">AIスマホクリーナー：不要ファイル削除</string>
     <string name="skip">スキップ</string>
     <string name="next">次へ</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">設定</string>
     <string name="light_theme">ライト</string>
     <string name="dark_theme">ダーク</string>
-    <string name="settings_appearance">外観</string>
     <string name="settings_notifications">通知</string>
     <string name="settings_notifications_desc">不要ファイルのお知らせを見逃さないよう、オンにしておきましょう。</string>
     <string name="settings_theme">テーマ</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">不要ファイル</string>
     <string name="cleaner">クリーナー</string>
     <string name="temporary_files">一時ファイル</string>
+    <string name="thumbnails">サムネイル</string>
     <string name="cache_files">キャッシュファイル</string>
     <string name="app_cache">アプリのキャッシュ</string>
     <string name="usage_access">使用状況へのアクセス</string>
@@ -46,6 +46,13 @@
     <string name="uninstalled_apks">未インストールのAPK</string>
     <string name="residuals_files">残存ファイル</string>
     <string name="empty_folders">空のフォルダ</string>
+    <string name="junk_group_safe_to_clean">安全に削除</string>
+    <string name="junk_group_auto_clean">自動クリーン</string>
+    <string name="junk_group_review_first">先に確認</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="other">%1$d/%2$d 件</item>
+    </plurals>
     <string name="clean_button">%1$s を削除</string>
     <string name="never_used">未使用</string>
     <string name="installed_apk">インストール済み</string>
@@ -67,7 +74,9 @@
     <string name="wa_storage_of_device">デバイス容量 %1$s のうち</string>
     <string name="size_label">サイズ %1$s</string>
     <string name="scanning">スキャン中…</string>
-    <string name="junk_scanning_progress">スキャン中 %1$d%%</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">削除</string>
+    <string name="home_junk_storage_usage">%1$s / %2$s</string>
     <string name="see_all">すべて表示</string>
     <string name="no_wa_media_found">WhatsApp に %1$s が見つかりません</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +139,11 @@
     <string name="contacts_subtitle">重複を見つけ、不足を補い、バックアップを保存</string>
     <string name="ai_smart_scanning">写真を分類中… %1$d / %2$d</string>
     <string name="home_section_photos">写真の整理</string>
-    <string name="home_section_photos_desc">重複、類似写真、スクリーンショット</string>
+    <string name="home_tile_similar">類似</string>
+    <string name="home_tile_duplicates">重複</string>
+    <string name="home_tile_trash">ゴミ箱</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">動画マネージャー</string>
-    <string name="home_section_videos_desc">動画を確認して重複を削除</string>
     <string name="no_image_categories">分類された写真が見つかりません</string>
     <string name="category_photo_count">%1$d 枚 · %2$s</string>
     <string name="dup_videos">重複した動画</string>
@@ -391,6 +402,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;許可&lt;/b&gt;を選択</string>
     <string name="go_to_settings">設定に移動</string>
     <string name="process_manager_success_message">%1$d 個のアプリを停止しました</string>
+    <string name="hibernating_app_progress">アプリを休止中 %1$d / %2$d</string>
     <string name="force_stop_accessibility_description">自動クリーニング中に、アプリの休止が「強制停止」を、ジャンククリーナーが「キャッシュを削除」と「ストレージを消去」をアプリ設定でタップできるようにします。</string>
 
     <string name="property_settings">設定</string>
@@ -428,7 +440,6 @@
 
     <string name="tool_calendar_cleaner">カレンダークリーナー</string>
     <string name="tool_calendar_cleaner_desc">過去の予定、繰り返しの予定、タイトルなしの予定を削除</string>
-    <string name="n_items">%1$d 件</string>
     <string name="delete">削除</string>
     <string name="delete_dialog_calendar_message">選択した予定はカレンダーから削除され、元に戻すことはできません。</string>
     <string name="calendar_permission_required">この端末の予定を見つけるため、カレンダーへのアクセスを許可してください。</string>

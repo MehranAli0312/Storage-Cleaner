@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">Czyszczenie telefonu AI: Usuwanie śmieci</string>
     <string name="skip">Pomiń</string>
     <string name="next">Dalej</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">Ustawienia</string>
     <string name="light_theme">Jasny</string>
     <string name="dark_theme">Ciemny</string>
-    <string name="settings_appearance">Styl wyświetlania</string>
     <string name="settings_notifications">Powiadomienia</string>
     <string name="settings_notifications_desc">Nie przegap alertów o śmieciach — zostaw to włączone.</string>
     <string name="settings_theme">Motyw</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">Zbędne pliki</string>
     <string name="cleaner">Czyszczenie</string>
     <string name="temporary_files">Pliki tymczasowe</string>
+    <string name="thumbnails">Miniatury</string>
     <string name="cache_files">Pliki pamięci podręcznej</string>
     <string name="app_cache">Pamięć podręczna aplikacji</string>
     <string name="usage_access">Dostęp do danych o użyciu</string>
@@ -46,6 +46,16 @@
     <string name="uninstalled_apks">Niezainstalowane pliki APK</string>
     <string name="residuals_files">Pliki resztkowe</string>
     <string name="empty_folders">Puste foldery</string>
+    <string name="junk_group_safe_to_clean">Bezpieczne do usunięcia</string>
+    <string name="junk_group_auto_clean">Automatyczne czyszczenie</string>
+    <string name="junk_group_review_first">Najpierw sprawdź</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="one">%1$d/%2$d element</item>
+        <item quantity="few">%1$d/%2$d elementy</item>
+        <item quantity="many">%1$d/%2$d elementów</item>
+        <item quantity="other">%1$d/%2$d elementu</item>
+    </plurals>
     <string name="clean_button">Wyczyść %1$s</string>
     <string name="never_used">Nigdy nieużywane</string>
     <string name="installed_apk">Zainstalowana</string>
@@ -67,7 +77,9 @@
     <string name="wa_storage_of_device">z %1$s pamięci urządzenia</string>
     <string name="size_label">Rozmiar %1$s</string>
     <string name="scanning">Skanowanie…</string>
-    <string name="junk_scanning_progress">Skanowanie %1$d%%</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">Wyczyść</string>
+    <string name="home_junk_storage_usage">%1$s z %2$s</string>
     <string name="see_all">Zobacz wszystko</string>
     <string name="no_wa_media_found">Nie znaleziono %1$s w WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +142,11 @@
     <string name="contacts_subtitle">Znajdź duplikaty, uzupełnij luki, zrób kopię zapasową</string>
     <string name="ai_smart_scanning">Sortowanie zdjęć&#8230; %1$d z %2$d</string>
     <string name="home_section_photos">Porządkowanie zdjęć</string>
-    <string name="home_section_photos_desc">Duplikaty, podobne zdjęcia i zrzuty ekranu</string>
+    <string name="home_tile_similar">Podobne</string>
+    <string name="home_tile_duplicates">Duplikaty</string>
+    <string name="home_tile_trash">Kosz</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Zarządzanie wideo</string>
-    <string name="home_section_videos_desc">Przejrzyj filmy i usuń duplikaty</string>
     <string name="no_image_categories">Nie znaleziono skategoryzowanych zdjęć</string>
     <string name="category_photo_count">Zdjęcia: %1$d · %2$s</string>
     <string name="dup_videos">Duplikaty filmów</string>
@@ -391,6 +405,7 @@
     <string name="accessibility_step_allow">Wybierz &lt;b&gt;Zezwól&lt;/b&gt;</string>
     <string name="go_to_settings">Przejdź do ustawień</string>
     <string name="process_manager_success_message">Zatrzymano aplikacje: %1$d</string>
+    <string name="hibernating_app_progress">Hibernowanie aplikacji %1$d z %2$d</string>
     <string name="force_stop_accessibility_description">Pozwala funkcji Hibernacja aplikacji kliknąć Wymuś zatrzymanie, a funkcji Czyszczenie kliknąć Wyczyść pamięć podręczną i Wyczyść pamięć w ustawieniach aplikacji podczas automatycznego czyszczenia.</string>
 
     <string name="property_settings">Ustawienia</string>
@@ -428,7 +443,6 @@
 
     <string name="tool_calendar_cleaner">Czyszczenie kalendarza</string>
     <string name="tool_calendar_cleaner_desc">Usuń minione, cykliczne i bez tytułu wydarzenia</string>
-    <string name="n_items">Elementy: %1$d</string>
     <string name="delete">Usuń</string>
     <string name="delete_dialog_calendar_message">Wybrane wydarzenia zostaną usunięte z kalendarza i nie będzie można ich przywrócić.</string>
     <string name="calendar_permission_required">Zezwól na dostęp do kalendarza, abyśmy mogli znaleźć wydarzenia na tym urządzeniu.</string>

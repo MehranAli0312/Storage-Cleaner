@@ -5,5 +5,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CleanJunkFilesRe
 class CleanSelectedJunkUseCase(
     private val cleanJunkFilesRepository: CleanJunkFilesRepository,
 ) {
-    fun deleteFiles(paths: List<String>) = cleanJunkFilesRepository.deleteFiles(paths)
+    fun deleteFiles(
+        paths: List<String>,
+        emptyContentOnlyPaths: Set<String> = emptySet(),
+    ) = cleanJunkFilesRepository.deleteFiles(paths, emptyContentOnlyPaths)
 }

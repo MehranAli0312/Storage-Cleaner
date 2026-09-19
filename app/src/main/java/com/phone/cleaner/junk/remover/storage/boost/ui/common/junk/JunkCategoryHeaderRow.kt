@@ -16,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -34,6 +35,7 @@ fun JunkCategoryHeaderRow(
     onSelectAllClick: () -> Unit,
     modifier: Modifier = Modifier,
     isLocked: Boolean = false,
+    showSize: Boolean = true,
     onLockedClick: () -> Unit = {},
 ) {
     val canExpand = !isLocked && category.type.isExpandable && category.items.isNotEmpty()
@@ -47,6 +49,10 @@ fun JunkCategoryHeaderRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(30.dp),
     ) {
+        AppRadioButton(
+            checked = category.isAllSelected,
+            onCheckedChange = onSelectAllClick,
+        )
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -80,15 +86,32 @@ fun JunkCategoryHeaderRow(
                 ),
             )
 
-            Text(
-                text = category.type.subtitleRes?.let { stringResource(it) }
-                    ?: category.totalSizeBytes.formatStorageSize(),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontWeight = FontWeight.Normal,
-                    fontSize = 11.sp,
-                ),
-            )
+            val subtitle = when {
+                showSize && category.items.isNotEmpty() -> stringResource(
+                    R.string.junk_category_summary,
+                    category.selectedSizeBytes.formatStorageSize(),
+                    category.totalSizeBytes.formatStorageSize(),
+                    pluralStringResource(
+                        R.plurals.junk_category_item_count,
+                        category.items.size,
+                        category.selectedIds.size,
+                        category.items.size,
+                    ),
+                )
+
+                else -> category.type.subtitleRes?.let { stringResource(it) }
+            }
+
+            if (subtitle != null) {
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.labelSmall.copy(
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Normal,
+                        fontSize = 11.sp,
+                    ),
+                )
+            }
         }
 
         if (isLocked) {
@@ -111,10 +134,5 @@ fun JunkCategoryHeaderRow(
                     .bounceClick(onClick = onExpandClick),
             )
         }
-
-        AppRadioButton(
-            checked = category.isAllSelected,
-            onCheckedChange = onSelectAllClick,
-        )
     }
 }

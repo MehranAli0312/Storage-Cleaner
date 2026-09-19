@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">AI फ़ोन क्लीनर: जंक रिमूवर</string>
     <string name="skip">छोड़ें</string>
     <string name="next">आगे</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">सेटिंग्स</string>
     <string name="light_theme">लाइट</string>
     <string name="dark_theme">डार्क</string>
-    <string name="settings_appearance">रूप</string>
     <string name="settings_notifications">सूचनाएँ</string>
     <string name="settings_notifications_desc">जंक अलर्ट न चूकें — इसे चालू रखें.</string>
     <string name="settings_theme">थीम</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">जंक फ़ाइलें</string>
     <string name="cleaner">क्लीनर</string>
     <string name="temporary_files">अस्थायी फ़ाइलें</string>
+    <string name="thumbnails">थंबनेल</string>
     <string name="cache_files">कैश फ़ाइलें</string>
     <string name="app_cache">ऐप कैश</string>
     <string name="usage_access">उपयोग एक्सेस</string>
@@ -46,6 +46,14 @@
     <string name="uninstalled_apks">इंस्टॉल न किए गए APK</string>
     <string name="residuals_files">बची हुई फ़ाइलें</string>
     <string name="empty_folders">खाली फ़ोल्डर</string>
+    <string name="junk_group_safe_to_clean">साफ़ करना सुरक्षित</string>
+    <string name="junk_group_auto_clean">ऑटो क्लीन</string>
+    <string name="junk_group_review_first">पहले जाँचें</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="one">%1$d/%2$d आइटम</item>
+        <item quantity="other">%1$d/%2$d आइटम</item>
+    </plurals>
     <string name="clean_button">%1$s साफ़ करें</string>
     <string name="never_used">कभी उपयोग नहीं हुआ</string>
     <string name="installed_apk">इंस्टॉल किया गया</string>
@@ -67,7 +75,9 @@
     <string name="wa_storage_of_device">डिवाइस स्टोरेज %1$s में से</string>
     <string name="size_label">आकार %1$s</string>
     <string name="scanning">स्कैन हो रहा है…</string>
-    <string name="junk_scanning_progress">स्कैन हो रहा है %1$d%%</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">साफ़ करें</string>
+    <string name="home_junk_storage_usage">%1$s में से %2$s</string>
     <string name="see_all">सभी देखें</string>
     <string name="no_wa_media_found">WhatsApp में कोई %1$s नहीं मिला</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +140,11 @@
     <string name="contacts_subtitle">डुप्लिकेट खोजें, कमी पूरी करें, बैकअप रखें</string>
     <string name="ai_smart_scanning">आपकी फ़ोटो सॉर्ट हो रही हैं&#8230; %1$d में से %2$d</string>
     <string name="home_section_photos">फ़ोटो क्लीनअप</string>
-    <string name="home_section_photos_desc">डुप्लिकेट, मिलती-जुलती तस्वीरें और स्क्रीनशॉट</string>
+    <string name="home_tile_similar">मिलती-जुलती</string>
+    <string name="home_tile_duplicates">डुप्लिकेट</string>
+    <string name="home_tile_trash">ट्रैश</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">वीडियो मैनेजर</string>
-    <string name="home_section_videos_desc">क्लिप ब्राउज़ करें और डुप्लिकेट हटाएं</string>
     <string name="no_image_categories">कोई वर्गीकृत तस्वीर नहीं मिली</string>
     <string name="category_photo_count">%1$d तस्वीरें · %2$s</string>
     <string name="dup_videos">डुप्लिकेट वीडियो</string>
@@ -391,6 +403,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;अनुमति दें&lt;/b&gt; चुनें</string>
     <string name="go_to_settings">सेटिंग्स पर जाएँ</string>
     <string name="process_manager_success_message">%1$d ऐप्स बंद किए गए</string>
+    <string name="hibernating_app_progress">ऐप हाइबरनेट हो रहा है %1$d / %2$d</string>
     <string name="force_stop_accessibility_description">स्वचालित सफ़ाई के दौरान ऐप हाइबरनेट को ऐप सेटिंग में फ़ोर्स स्टॉप, और जंक क्लीनर को कैश साफ़ करें और स्टोरेज साफ़ करें पर टैप करने देता है।</string>
 
     <string name="property_settings">सेटिंग</string>
@@ -428,7 +441,6 @@
 
     <string name="tool_calendar_cleaner">कैलेंडर क्लीनर</string>
     <string name="tool_calendar_cleaner_desc">पिछले, दोहराए जाने वाले और बिना शीर्षक वाले इवेंट साफ़ करें</string>
-    <string name="n_items">%1$d आइटम</string>
     <string name="delete">हटाएँ</string>
     <string name="delete_dialog_calendar_message">चुने गए इवेंट आपके कैलेंडर से हट जाएँगे और वापस नहीं आएँगे.</string>
     <string name="calendar_permission_required">इस डिवाइस पर इवेंट खोजने के लिए कैलेंडर ऐक्सेस दें.</string>

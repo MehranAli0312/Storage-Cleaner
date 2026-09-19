@@ -33,6 +33,7 @@ import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.MediaFilesRepo
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.SplashStatusRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.StorageApkFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.TempFilesRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.ThumbnailFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.ThemeRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.ContactBackupRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.ContactsRepository
@@ -64,6 +65,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.MediaFilesReposi
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.SplashStatusRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.StorageApkFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.TempFilesRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.ThumbnailFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.ThemeRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.WhatsAppMediaRepository
 import org.koin.android.ext.koin.androidContext
@@ -120,6 +122,7 @@ val repositoryModule = module {
             junkResidualFilesUseCase = get(),
             appInternalStorageUseCase = get(),
             tempFilesUseCase = get(),
+            thumbnailFilesUseCase = get(),
             cacheFilesUseCase = get(),
             appCacheUseCase = get(),
             browserDataUseCase = get(),
@@ -130,6 +133,8 @@ val repositoryModule = module {
     }
 
     single<TempFilesRepository> { TempFilesRepositoryImpl(get()) }
+
+    single<ThumbnailFilesRepository> { ThumbnailFilesRepositoryImpl(get()) }
 
     single<CacheFilesRepository> { CacheFilesRepositoryImpl(get()) }
 

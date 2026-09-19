@@ -53,3 +53,9 @@
 -dontwarn org.bouncycastle.**
 -dontwarn org.openjsse.**
 -dontwarn javax.annotation.**
+
+# Fallback for the media3 LogSessionId crash on API < 31 (androidx/media#2535).
+# Primary fix is disableHorizontalClassMerging in gradle.properties. If the crash
+# still shows up on Android 9-11, uncomment this - keeping the classes stops R8
+# merging them, at the cost of no shrinking/obfuscation for media3.
+#-keep class androidx.media3.** { *; }

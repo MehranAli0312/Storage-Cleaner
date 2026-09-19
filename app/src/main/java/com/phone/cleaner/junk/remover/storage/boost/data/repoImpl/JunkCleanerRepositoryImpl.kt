@@ -15,6 +15,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.EmptyFoldersU
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkResidualFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.StorageApkFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.TempFilesUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ThumbnailFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleanerUiState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleaningStage
 import com.phone.cleaner.junk.remover.storage.boost.widget.PhoneCleanerWidgetUpdater
@@ -40,6 +41,7 @@ class JunkCleanerRepositoryImpl(
     private val junkResidualFilesUseCase: JunkResidualFilesUseCase,
     private val appInternalStorageUseCase: AppInternalStorageUseCase,
     private val tempFilesUseCase: TempFilesUseCase,
+    private val thumbnailFilesUseCase: ThumbnailFilesUseCase,
     private val cacheFilesUseCase: CacheFilesUseCase,
     private val appCacheUseCase: AppCacheUseCase,
     private val browserDataUseCase: BrowserDataUseCase,
@@ -84,6 +86,7 @@ class JunkCleanerRepositoryImpl(
                         val residualFiles = async { scanStep { junkResidualFilesUseCase.scanJunkResidualFiles() } }
                         val internalFiles = async { scanStep { appInternalStorageUseCase.scanAppInternalStorage() } }
                         val tempFiles = async { scanStep { tempFilesUseCase.scanTempFiles() } }
+                        val thumbnailFiles = async { scanStep { thumbnailFilesUseCase.scanThumbnailFiles() } }
                         val cacheFiles = async { scanStep { cacheFilesUseCase.scanCacheFiles() } }
                         val emptyFolders = async { scanStep { emptyFoldersUseCase.scanEmptyFolders() } }
                         val appCaches = async { scanStep { appCacheUseCase.scanAppCaches() } }
@@ -99,6 +102,7 @@ class JunkCleanerRepositoryImpl(
                             residualFiles = residualFiles.await().map { it.toCleanableItem() },
                             internalFiles = internalFiles.await().map { it.toCleanableItem() },
                             tempFiles = tempFiles.await().map { it.toCleanableItem() },
+                            thumbnailFiles = thumbnailFiles.await().map { it.toCleanableItem() },
                             cacheFiles = cacheFiles.await().map { it.toCleanableItem() },
                             emptyFolders = emptyFolders.await().map { it.toCleanableItem() },
                             appCaches = appCaches.await().map { it.toCleanableItem() },
@@ -121,6 +125,7 @@ class JunkCleanerRepositoryImpl(
                         when (category.type) {
                             JunkCategoryType.JUNK -> category.withScannedItems(scanResult.internalFiles)
                             JunkCategoryType.TEMP -> category.withScannedItems(scanResult.tempFiles)
+                            JunkCategoryType.THUMBNAIL -> category.withScannedItems(scanResult.thumbnailFiles)
                             JunkCategoryType.CACHE -> category.withScannedItems(scanResult.cacheFiles)
                             JunkCategoryType.APP_CACHE -> category.withScannedItems(scanResult.appCaches)
                             JunkCategoryType.BROWSER_DATA -> category.withScannedItems(scanResult.browsers)
@@ -162,7 +167,14 @@ class JunkCleanerRepositoryImpl(
 
     override suspend fun cleanSelected(): Long {
         val categories = _uiState.value.categories
-        val selectedPaths = categories.filterNot { it.type.requiresAutomationAccess }.selectedItemIds()
+        val selectedFileItems = categories
+            .filterNot { it.type.requiresAutomationAccess }
+            .flatMap { category -> category.items.filter { it.id in category.selectedIds } }
+        val selectedPaths = selectedFileItems.map { it.id }
+        val emptyContentOnlyPaths = selectedFileItems
+            .filter { it.cleanEmptyDescendantsOnly }
+            .map { it.id }
+            .toSet()
         val selectedAppCaches = categories.filter { it.type == JunkCategoryType.APP_CACHE }.selectedItemIds()
         val selectedBrowsers = categories.filter { it.type == JunkCategoryType.BROWSER_DATA }.selectedItemIds()
 
@@ -175,7 +187,7 @@ class JunkCleanerRepositoryImpl(
 
         val freedBytes = try {
             var freed = withContext(Dispatchers.IO) {
-                cleanSelectedJunkUseCase.deleteFiles(selectedPaths)
+                cleanSelectedJunkUseCase.deleteFiles(selectedPaths, emptyContentOnlyPaths)
             }.freedBytes
             var isStoppedByUser = false
 
@@ -272,6 +284,7 @@ class JunkCleanerRepositoryImpl(
         val residualFiles: List<CleanableItem> = emptyList(),
         val internalFiles: List<CleanableItem> = emptyList(),
         val tempFiles: List<CleanableItem> = emptyList(),
+        val thumbnailFiles: List<CleanableItem> = emptyList(),
         val cacheFiles: List<CleanableItem> = emptyList(),
         val emptyFolders: List<CleanableItem> = emptyList(),
         val appCaches: List<CleanableItem> = emptyList(),
@@ -280,7 +293,7 @@ class JunkCleanerRepositoryImpl(
     )
 
     private companion object {
-        const val SCAN_STEP_COUNT = 8
+        const val SCAN_STEP_COUNT = 9
         const val MAX_SCAN_PROGRESS = 100
     }
 }

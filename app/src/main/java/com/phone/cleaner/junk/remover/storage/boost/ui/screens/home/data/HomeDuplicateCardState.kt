@@ -13,12 +13,14 @@ fun homeFeatureCardState(
     isLoading: Boolean,
     totalSizeBytes: Long,
     firstFilePath: String?,
+    itemCount: Int = 0,
     hasContent: Boolean = firstFilePath != null,
 ): HomeFeatureCardState = when {
     isLoading -> HomeFeatureCardState.Loading(type = type)
     !hasContent -> HomeFeatureCardState.Empty(type = type)
     else -> HomeFeatureCardState.Ready(
         sizeLabel = totalSizeBytes.formatStorageSize(),
+        itemCount = itemCount,
         thumbnailPath = firstFilePath?.takeIf { type.usesThumbnail },
         iconRes = type.readyIconRes,
     )
@@ -35,6 +37,7 @@ fun duplicateGroupCardState(
         isLoading = uiState is DuplicateMediaUiState.Loading || uiState is DuplicateMediaUiState.Idle,
         totalSizeBytes = groups.sumOf { it.totalSizeInBytes },
         firstFilePath = firstFile?.path,
+        itemCount = groups.sumOf { it.count },
         hasContent = uiState is DuplicateMediaUiState.Content && firstFile != null,
     )
 }
@@ -50,6 +53,7 @@ fun duplicateMediaFilesCardState(
         isLoading = uiState is DuplicateMediaUiState.Loading || uiState is DuplicateMediaUiState.Idle,
         totalSizeBytes = groups.sumOf { it.totalSizeInBytes },
         firstFilePath = firstFile?.path,
+        itemCount = groups.sumOf { it.count },
         hasContent = uiState is DuplicateMediaUiState.Content && firstFile != null,
     )
 }
@@ -65,5 +69,6 @@ fun duplicateDocumentCardState(
     isLoading = uiState is DuplicateDocumentUiState.Loading,
     totalSizeBytes = groups.sumOf { it.totalSizeInBytes },
     firstFilePath = null,
+    itemCount = groups.sumOf { it.count },
     hasContent = uiState is DuplicateDocumentUiState.Content && groups.isNotEmpty(),
 )

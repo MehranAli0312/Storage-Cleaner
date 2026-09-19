@@ -50,8 +50,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationCli
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.allLanguageItems
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.resolveDefaultLanguageCode
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToHome
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.components.LanguageItemCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToHome
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.BrandGradient
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.LanguageViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SplashViewModel
@@ -106,7 +106,8 @@ fun LocalizeScreen(
             selectedLanguage
         }
 
-        val index = allLanguageItems.indexOfFirst { it.code.equals(resolvedCode, ignoreCase = true) }
+        val index =
+            allLanguageItems.indexOfFirst { it.code.equals(resolvedCode, ignoreCase = true) }
         if (index >= 0) {
             listState.scrollToItem(index)
         }

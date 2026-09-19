@@ -25,10 +25,13 @@ class ForceStopAccessibilityService : AccessibilityService() {
     private var deadlineAtMs = 0L
     private var finishing = false
     private var cleanerAutomation: CleanerAutomationController? = null
+    private var progressOverlay: AutomationOverlayController? = null
+    private val settingsTexts by lazy { SettingsTexts(this) }
 
     override fun onServiceConnected() {
         super.onServiceConnected()
         cleanerAutomation = CleanerAutomationController(this)
+        progressOverlay = AutomationOverlayController(this)
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
@@ -59,6 +62,8 @@ class ForceStopAccessibilityService : AccessibilityService() {
         resetSessionState()
         cleanerAutomation?.release()
         cleanerAutomation = null
+        progressOverlay?.release()
+        progressOverlay = null
         return super.onUnbind(intent)
     }
 
@@ -100,23 +105,22 @@ class ForceStopAccessibilityService : AccessibilityService() {
             return
         }
 
-        val roots = readableRoots()
+        val roots = AccessibilityNodeActions.readableRoots(this)
         if (forceStopClicks > 0 && now - lastClickAtMs >= CONFIRM_GAP_MS) {
             val confirm = roots.firstNotNullOfOrNull { findConfirmButton(it) }
-            if (confirm != null && performClick(confirm)) {
-                lastClickAtMs = now
-                scheduleTick(VERIFY_DELAY_MS)
+            if (confirm != null && AccessibilityNodeActions.performClick(confirm)) {
+                finishCurrent(stopped = true)
                 return
             }
         }
 
         val forceStop = roots.firstNotNullOfOrNull { findForceStopNode(it) }
         if (forceStop != null) {
-            if (isUsable(forceStop)) {
+            if (AccessibilityNodeActions.isUsable(forceStop)) {
                 sawEnabledForceStop = true
                 if (forceStopClicks < MAX_FORCE_STOP_CLICKS &&
                     now - lastClickAtMs >= CLICK_RETRY_GAP_MS &&
-                    performClick(forceStop)
+                    AccessibilityNodeActions.performClick(forceStop)
                 ) {
                     forceStopClicks++
                     lastClickAtMs = now
@@ -187,61 +191,26 @@ class ForceStopAccessibilityService : AccessibilityService() {
         finishing = false
     }
 
-    private fun readableRoots(): List<AccessibilityNodeInfo> {
-        val active = rootInActiveWindow
-        if (active != null && active.packageName != packageName) return listOf(active)
-
-        return runCatching { windows }.getOrNull()
-            ?.mapNotNull { window -> runCatching { window.root }.getOrNull() }
-            ?.filter { it.packageName != packageName }
-            .orEmpty()
-    }
-
     private fun findForceStopNode(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
         FORCE_STOP_VIEW_IDS.forEach { viewId ->
             val match = root.findAccessibilityNodeInfosByViewId(viewId).orEmpty().firstOrNull()
             if (match != null) return match
         }
-        val matches = FORCE_STOP_TEXTS.flatMap { text ->
+        val matches = settingsTexts.forceStop.flatMap { text ->
             root.findAccessibilityNodeInfosByText(text).orEmpty()
         }
-        return matches.firstOrNull { isButton(it) && isUsable(it) }
-            ?: matches.firstOrNull { isUsable(it) }
+        return matches.firstOrNull { AccessibilityNodeActions.isButton(it) && AccessibilityNodeActions.isUsable(it) }
+            ?: matches.firstOrNull { AccessibilityNodeActions.isUsable(it) }
             ?: matches.firstOrNull()
     }
 
     private fun findConfirmButton(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
         val positive = root.findAccessibilityNodeInfosByViewId(POSITIVE_BUTTON_ID).orEmpty()
-        positive.firstOrNull { isUsable(it) }?.let { return it }
+        positive.firstOrNull { AccessibilityNodeActions.isUsable(it) }?.let { return it }
 
-        return CONFIRM_TEXTS
+        return settingsTexts.confirm
             .flatMap { root.findAccessibilityNodeInfosByText(it).orEmpty() }
-            .firstOrNull { isButton(it) && isUsable(it) }
-    }
-
-    private fun isButton(node: AccessibilityNodeInfo): Boolean {
-        return node.className?.contains("Button", ignoreCase = true) == true
-    }
-
-    private fun isUsable(node: AccessibilityNodeInfo): Boolean {
-        if (!node.isEnabled) return false
-        var current: AccessibilityNodeInfo? = node
-        while (current != null) {
-            if (current.isClickable) return current.isEnabled
-            current = current.parent
-        }
-        return false
-    }
-
-    private fun performClick(node: AccessibilityNodeInfo?): Boolean {
-        var current = node
-        while (current != null) {
-            if (current.isClickable && current.isEnabled) {
-                return current.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-            }
-            current = current.parent
-        }
-        return false
+            .firstOrNull { AccessibilityNodeActions.isButton(it) && AccessibilityNodeActions.isUsable(it) }
     }
 
     private companion object {
@@ -257,21 +226,11 @@ class ForceStopAccessibilityService : AccessibilityService() {
         const val POSITIVE_BUTTON_ID = "android:id/button1"
 
         val FORCE_STOP_VIEW_IDS = listOf(
+            "com.android.settings:id/forcestop_button",
             "com.android.settings:id/force_stop_button",
             "com.android.settings:id/right_button",
+            "com.samsung.android.settings:id/forcestop_button",
             "com.samsung.android.settings:id/force_stop_button",
-        )
-
-        val FORCE_STOP_TEXTS = listOf(
-            "Force stop",
-            "Force close",
-            "Stop app",
-        )
-        val CONFIRM_TEXTS = listOf(
-            "OK",
-            "Force stop",
-            "Stop",
-            "Yes",
         )
     }
 }

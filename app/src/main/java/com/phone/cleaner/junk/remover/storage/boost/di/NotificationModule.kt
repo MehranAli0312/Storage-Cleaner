@@ -33,6 +33,7 @@ val notificationModule = module {
             junkResidualFilesUseCase = get(),
             appInternalStorageUseCase = get(),
             tempFilesUseCase = get(),
+            thumbnailFilesUseCase = get(),
             cacheFilesUseCase = get(),
             emptyFoldersUseCase = get(),
             getMediaFilesUseCase = get(),

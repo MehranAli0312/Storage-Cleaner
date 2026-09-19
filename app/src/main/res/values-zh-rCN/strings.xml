@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">AI手机清理：垃圾清除</string>
     <string name="skip">跳过</string>
     <string name="next">下一步</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">设置</string>
     <string name="light_theme">浅色</string>
     <string name="dark_theme">深色</string>
-    <string name="settings_appearance">外观</string>
     <string name="settings_notifications">通知</string>
     <string name="settings_notifications_desc">别错过垃圾清理提醒 — 请保持开启。</string>
     <string name="settings_theme">主题</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">垃圾文件</string>
     <string name="cleaner">清理器</string>
     <string name="temporary_files">临时文件</string>
+    <string name="thumbnails">缩略图</string>
     <string name="cache_files">缓存文件</string>
     <string name="app_cache">应用缓存</string>
     <string name="usage_access">使用情况访问权限</string>
@@ -46,6 +46,13 @@
     <string name="uninstalled_apks">未安装的 APK</string>
     <string name="residuals_files">残留文件</string>
     <string name="empty_folders">空文件夹</string>
+    <string name="junk_group_safe_to_clean">可安全清理</string>
+    <string name="junk_group_auto_clean">自动清理</string>
+    <string name="junk_group_review_first">请先检查</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="other">%1$d/%2$d 项</item>
+    </plurals>
     <string name="clean_button">清理 %1$s</string>
     <string name="never_used">从未使用</string>
     <string name="installed_apk">已安装</string>
@@ -67,7 +74,9 @@
     <string name="wa_storage_of_device">占设备存储 %1$s</string>
     <string name="size_label">大小 %1$s</string>
     <string name="scanning">正在扫描…</string>
-    <string name="junk_scanning_progress">正在扫描 %1$d%%</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">清理</string>
+    <string name="home_junk_storage_usage">%1$s / %2$s</string>
     <string name="see_all">查看全部</string>
     <string name="no_wa_media_found">WhatsApp 中未找到%1$s</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +139,11 @@
     <string name="contacts_subtitle">查找重复、补全信息、保留备份</string>
     <string name="ai_smart_scanning">正在分类照片&#8230; %1$d / %2$d</string>
     <string name="home_section_photos">照片清理</string>
-    <string name="home_section_photos_desc">重复、相似照片和截图</string>
+    <string name="home_tile_similar">相似</string>
+    <string name="home_tile_duplicates">重复</string>
+    <string name="home_tile_trash">回收站</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">视频管理</string>
-    <string name="home_section_videos_desc">浏览视频并删除重复项</string>
     <string name="no_image_categories">未找到已分类的照片</string>
     <string name="category_photo_count">%1$d 张照片 · %2$s</string>
     <string name="dup_videos">重复视频</string>
@@ -391,6 +402,7 @@
     <string name="accessibility_step_allow">选择&lt;b&gt;允许&lt;/b&gt;</string>
     <string name="go_to_settings">前往设置</string>
     <string name="process_manager_success_message">已停止 %1$d 个应用</string>
+    <string name="hibernating_app_progress">正在休眠应用 %1$d/%2$d</string>
     <string name="force_stop_accessibility_description">允许“应用休眠”点按“强行停止”，并允许“垃圾清理”在自动清理期间于应用设置中点按“清除缓存”和“清除存储空间”。</string>
 
     <string name="property_settings">设置</string>
@@ -428,7 +440,6 @@
 
     <string name="tool_calendar_cleaner">日历清理</string>
     <string name="tool_calendar_cleaner_desc">清理过期、重复和无标题日程</string>
-    <string name="n_items">%1$d 项</string>
     <string name="delete">删除</string>
     <string name="delete_dialog_calendar_message">所选日程将从日历中移除且无法恢复。</string>
     <string name="calendar_permission_required">允许日历访问，以便查找此设备上的日程。</string>

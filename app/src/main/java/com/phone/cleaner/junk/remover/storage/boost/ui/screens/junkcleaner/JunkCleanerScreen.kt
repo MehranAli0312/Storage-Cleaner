@@ -10,13 +10,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,21 +34,19 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.CleanableListItem
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.JunkCategoryHeaderRow
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessSheet
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessStep
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.AppCachePermissionSheet
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkCategoryCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkSectionHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkStorageIndicator
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.AppCacheAccessStep
-import com.phone.cleaner.junk.remover.storage.boost.accessibility.CleanerAccessibilitySettings
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
@@ -120,71 +113,40 @@ fun JunkCleanerScreen(
                     }
                 }
 
-                items(
-                    items = uiState.categories,
-                    key = { "category_card_${it.type.name}" },
-                    contentType = { "junk_category" },
-                ) { category ->
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(12.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        ),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+                uiState.sections.forEach { section ->
+                    item(
+                        key = "section_header_${section.group.name}",
+                        contentType = "junk_section_header",
                     ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(13.dp),
-                            verticalArrangement = Arrangement.spacedBy(20.dp),
-                        ) {
-                            val isLocked = category.type.requiresAutomationAccess && !uiState.hasAutomationAccess
+                        JunkSectionHeader(group = section.group)
+                    }
 
-                            JunkCategoryHeaderRow(
-                                category = category,
-                                onExpandClick = { viewModel.toggleCategoryExpand(category.type) },
-                                onSelectAllClick = { viewModel.toggleCategorySelectAll(category.type) },
-                                isLocked = isLocked,
-                                onLockedClick = {
-                                    val nextStep = AppCacheAccessStep.next(context)
-                                    if (nextStep == null) {
-                                        viewModel.syncAutomationAccess()
-                                    } else {
-                                        appCacheAccessStep = nextStep
-                                    }
-                                },
-                            )
-
-                            if (!isLocked && category.type.isExpandable && category.isExpanded && category.items.isNotEmpty()) {
-                                LazyColumn(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .heightIn(max = 360.dp),
-                                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                                    userScrollEnabled = category.items.size > 5,
-                                ) {
-                                    items(
-                                        items = category.items,
-                                        key = { it.id },
-                                    ) { item ->
-                                        CleanableListItem(
-                                            item = item,
-                                            isSelected = item.id in category.selectedIds,
-                                            onSelectionChange = { isSelected ->
-                                                viewModel.toggleItemSelection(
-                                                    type = category.type,
-                                                    itemId = item.id,
-                                                    isSelected = isSelected,
-                                                )
-                                            },
-                                            modifier = Modifier.fillMaxWidth(),
-                                            showSize = category.type.showsSize,
-                                        )
-                                    }
+                    items(
+                        items = section.categories,
+                        key = { "category_card_${it.type.name}" },
+                        contentType = { "junk_category" },
+                    ) { category ->
+                        JunkCategoryCard(
+                            category = category,
+                            isLocked = category.type.requiresAutomationAccess && !uiState.hasAutomationAccess,
+                            onExpandClick = { viewModel.toggleCategoryExpand(category.type) },
+                            onSelectAllClick = { viewModel.toggleCategorySelectAll(category.type) },
+                            onLockedClick = {
+                                val nextStep = AppCacheAccessStep.next(context)
+                                if (nextStep == null) {
+                                    viewModel.syncAutomationAccess()
+                                } else {
+                                    appCacheAccessStep = nextStep
                                 }
-                            }
-                        }
+                            },
+                            onItemSelectionChange = { itemId, isSelected ->
+                                viewModel.toggleItemSelection(
+                                    type = category.type,
+                                    itemId = itemId,
+                                    isSelected = isSelected,
+                                )
+                            },
+                        )
                     }
                 }
             }
@@ -237,23 +199,10 @@ fun JunkCleanerScreen(
         message = stringResource(R.string.browser_data_warning_message),
     )
 
-    AppCachePermissionSheet(
+    AppCacheAccessSheet(
         step = appCacheAccessStep,
         onDismiss = { appCacheAccessStep = null },
-        onOpenSettings = { step ->
-            if (navController.acceptNavigationClick()) {
-                appCacheAccessStep = null
-                when (step) {
-                    AppCacheAccessStep.UsageAccess -> permissionManager.openPermissionSettings(
-                        context,
-                        AppPermission.UsageAccess,
-                    )
-
-                    AppCacheAccessStep.Accessibility ->
-                        CleanerAccessibilitySettings.open(context)
-                }
-            }
-        },
+        canOpenSettings = { navController.acceptNavigationClick() },
     )
 }
 

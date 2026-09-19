@@ -1,4 +1,4 @@
-package com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models
+package com.phone.cleaner.junk.remover.storage.boost.ui.common.junk
 
 import android.content.Context
 import com.phone.cleaner.junk.remover.storage.boost.accessibility.CleanerAccessibilityStatus

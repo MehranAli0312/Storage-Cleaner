@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">ИИ Очиститель телефона: удаление мусора</string>
     <string name="skip">Пропустить</string>
     <string name="next">Далее</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">Настройки</string>
     <string name="light_theme">Светлая</string>
     <string name="dark_theme">Тёмная</string>
-    <string name="settings_appearance">Внешний вид</string>
     <string name="settings_notifications">Уведомления</string>
     <string name="settings_notifications_desc">Не пропускайте оповещения о мусоре — оставьте включённым.</string>
     <string name="settings_theme">Тема</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">Ненужные файлы</string>
     <string name="cleaner">Очистка</string>
     <string name="temporary_files">Временные файлы</string>
+    <string name="thumbnails">Эскизы</string>
     <string name="cache_files">Файлы кеша</string>
     <string name="app_cache">Кеш приложений</string>
     <string name="usage_access">Доступ к истории использования</string>
@@ -46,6 +46,16 @@
     <string name="uninstalled_apks">Неустановленные APK</string>
     <string name="residuals_files">Остаточные файлы</string>
     <string name="empty_folders">Пустые папки</string>
+    <string name="junk_group_safe_to_clean">Безопасно очистить</string>
+    <string name="junk_group_auto_clean">Автоочистка</string>
+    <string name="junk_group_review_first">Сначала проверьте</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="one">%1$d/%2$d элемент</item>
+        <item quantity="few">%1$d/%2$d элемента</item>
+        <item quantity="many">%1$d/%2$d элементов</item>
+        <item quantity="other">%1$d/%2$d элемента</item>
+    </plurals>
     <string name="clean_button">Очистить %1$s</string>
     <string name="never_used">Не использовалось</string>
     <string name="installed_apk">Установлено</string>
@@ -67,7 +77,9 @@
     <string name="wa_storage_of_device">из %1$s памяти устройства</string>
     <string name="size_label">Размер %1$s</string>
     <string name="scanning">Сканирование…</string>
-    <string name="junk_scanning_progress">Сканирование %1$d%%</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">Очистить</string>
+    <string name="home_junk_storage_usage">%1$s из %2$s</string>
     <string name="see_all">Показать все</string>
     <string name="no_wa_media_found">%1$s не найдено в WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +142,11 @@
     <string name="contacts_subtitle">Найдите дубликаты, заполните пробелы, сохраните резервную копию</string>
     <string name="ai_smart_scanning">Сортировка фото&#8230; %1$d из %2$d</string>
     <string name="home_section_photos">Очистка фото</string>
-    <string name="home_section_photos_desc">Дубликаты, похожие снимки и скриншоты</string>
+    <string name="home_tile_similar">Похожие</string>
+    <string name="home_tile_duplicates">Дубликаты</string>
+    <string name="home_tile_trash">Корзина</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Менеджер видео</string>
-    <string name="home_section_videos_desc">Просматривайте видео и удаляйте дубликаты</string>
     <string name="no_image_categories">Категоризированные фото не найдены</string>
     <string name="category_photo_count">%1$d фото · %2$s</string>
     <string name="dup_videos">Дубликаты видео</string>
@@ -391,6 +405,7 @@
     <string name="accessibility_step_allow">Выберите &lt;b&gt;Разрешить&lt;/b&gt;</string>
     <string name="go_to_settings">Перейти в настройки</string>
     <string name="process_manager_success_message">Остановлено приложений: %1$d</string>
+    <string name="hibernating_app_progress">Остановка приложения %1$d из %2$d</string>
     <string name="force_stop_accessibility_description">Позволяет функции «Усыпление приложений» нажимать «Остановить», а «Очистке мусора» — «Очистить кеш» и «Очистить хранилище» в настройках приложений во время автоматической очистки.</string>
 
     <string name="property_settings">Настройки</string>
@@ -428,7 +443,6 @@
 
     <string name="tool_calendar_cleaner">Очистка календаря</string>
     <string name="tool_calendar_cleaner_desc">Удалите прошедшие, повторяющиеся и безымянные события</string>
-    <string name="n_items">Элементов: %1$d</string>
     <string name="delete">Удалить</string>
     <string name="delete_dialog_calendar_message">Выбранные события будут удалены из календаря и их нельзя будет восстановить.</string>
     <string name="calendar_permission_required">Разрешите доступ к календарю, чтобы мы нашли события на этом устройстве.</string>

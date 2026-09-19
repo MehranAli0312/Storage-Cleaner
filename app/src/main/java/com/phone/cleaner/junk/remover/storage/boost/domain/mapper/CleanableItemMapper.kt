@@ -18,6 +18,7 @@ fun JunkFile.toCleanableItem(): CleanableItem = CleanableItem(
     id = path,
     title = name,
     sizeBytes = sizeBytes,
+    cleanEmptyDescendantsOnly = cleanEmptyDescendantsOnly,
 )
 
 fun AppCache.toCleanableItem(): CleanableItem = CleanableItem(

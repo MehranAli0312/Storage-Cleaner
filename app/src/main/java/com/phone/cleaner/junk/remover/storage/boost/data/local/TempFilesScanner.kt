@@ -12,6 +12,7 @@ class TempFilesScanner(private val context: Context) {
     fun scanTempFiles(): List<JunkFile> {
         val result = mutableListOf<JunkFile>()
         val seenPaths = mutableSetOf<String>()
+        val storageRoot = Environment.getExternalStorageDirectory()
 
         listOfNotNull(
             context.cacheDir?.parentFile?.let { File(it, "temp") },
@@ -27,11 +28,22 @@ class TempFilesScanner(private val context: Context) {
         }
 
         JunkFileScanSupport.findAndScanNamedFolders(
-            directory = Environment.getExternalStorageDirectory(),
+            directory = storageRoot,
             folderNames = tempFolderNames,
             result = result,
             seenPaths = seenPaths,
         )
+
+        File(storageRoot, "Android/media").takeIf { it.isDirectory }?.let { mediaRoot ->
+            JunkFileScanSupport.findAndScanNamedFolders(
+                directory = mediaRoot,
+                folderNames = tempFolderNames,
+                result = result,
+                seenPaths = seenPaths,
+                maxDepth = 6,
+                skipAndroidAtRoot = false,
+            )
+        }
 
         JunkFileScanSupport.scanDirectory(
             directory = context.cacheDir,
@@ -42,7 +54,34 @@ class TempFilesScanner(private val context: Context) {
             maxDepth = 6,
         )
 
+        scanTempFilesOnStorage(
+            root = storageRoot,
+            result = result,
+            seenPaths = seenPaths,
+        )
+
         return result
+    }
+
+    private fun scanTempFilesOnStorage(
+        root: File,
+        result: MutableList<JunkFile>,
+        seenPaths: MutableSet<String>,
+        depth: Int = 0,
+        maxDepth: Int = 5,
+    ) {
+        if (depth > maxDepth) return
+
+        val children = JunkFileScanSupport.tryListFiles(root) ?: return
+
+        for (child in children) {
+            if (child.isFile && isTempFile(child)) {
+                JunkFileScanSupport.addFile(child, result, seenPaths)
+            } else if (child.isDirectory) {
+                if (child.name.equals("Android", ignoreCase = true) && depth == 0) continue
+                scanTempFilesOnStorage(child, result, seenPaths, depth + 1, maxDepth)
+            }
+        }
     }
 
     private fun isTempFile(file: File): Boolean {
@@ -53,6 +92,9 @@ class TempFilesScanner(private val context: Context) {
         if (parentName in tempFolderNames) return true
 
         val fileName = file.name.lowercase()
-        return fileName.endsWith(".tmp") || fileName.endsWith(".temp")
+        return fileName.endsWith(".tmp") ||
+            fileName.endsWith(".temp") ||
+            fileName.endsWith(".crdownload") ||
+            fileName.endsWith(".partial")
     }
 }

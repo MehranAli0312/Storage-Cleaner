@@ -27,6 +27,16 @@ private const val MAX_TWO_DECIMALS = "0.##"
 
 fun Long.formatStorageSize(): String = toStorageSizeDisplay().run { "$value $unit".bidiIsolate() }
 
+private const val GIGA = 1_000_000_000L
+private val DEVICE_CAPACITY_STEPS_GB = longArrayOf(8, 16, 32, 64, 128, 256, 512, 1024, 2048)
+
+fun Long.roundedDeviceCapacity(): Long {
+    if (this <= 0L) return this
+    val gigabytes = this / GIGA
+    val step = DEVICE_CAPACITY_STEPS_GB.firstOrNull { it >= gigabytes } ?: return this
+    return step * GIGA
+}
+
 fun Long.toStorageSizeDisplay(): StorageSizeDisplay {
     if (this <= 0L) return StorageSizeDisplay("0", UNIT_BYTE)
 

@@ -3,7 +3,9 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -24,6 +26,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.HomeFixMyPhoneCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolSectionHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuSections
@@ -63,6 +66,18 @@ fun ToolsScreen(
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item(
+                key = "section_header_fix",
+                span = { GridItemSpan(maxLineSpan) },
+            ) {
+                HomeFixMyPhoneCard(
+                    onClick = {
+                        navController.navigateOnClick(NavRoute.FixMyPhoneScreenRoute.route)
+                    },
+                )
+
+                Spacer(modifier = Modifier.size(20.dp))
+            }
             toolMenuSections.forEach { section ->
                 item(
                     key = "section_header_${section.titleRes}",

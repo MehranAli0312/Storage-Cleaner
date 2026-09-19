@@ -1,6 +1,8 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.states
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategory
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategoryGroup
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategorySection
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategoryType
 
 data class JunkCleanerUiState(
@@ -12,6 +14,11 @@ data class JunkCleanerUiState(
     val lastFreedBytes: Long = 0L,
     val cleaningStage: JunkCleaningStage? = null,
 ) {
+    val sections: List<JunkCategorySection>
+        get() = categories
+            .groupBy { it.type.group }
+            .map { (group, groupCategories) -> JunkCategorySection(group, groupCategories) }
+
     val hasSelectedBrowserData: Boolean
         get() = categories.any { it.type == JunkCategoryType.BROWSER_DATA && it.selectedIds.isNotEmpty() }
 
@@ -23,6 +30,9 @@ data class JunkCleanerUiState(
 
     val hasSelectedItems: Boolean
         get() = categories.any { it.selectedIds.isNotEmpty() }
+
+    fun groupSizeBytes(group: JunkCategoryGroup): Long =
+        categories.filter { it.type.group == group }.sumOf { it.totalSizeBytes }
 
     fun category(type: JunkCategoryType): JunkCategory =
         categories.first { it.type == type }

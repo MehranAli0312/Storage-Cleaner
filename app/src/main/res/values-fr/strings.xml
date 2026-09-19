@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">Nettoyeur de Téléphone IA : Fichiers Inutiles</string>
     <string name="skip">Ignorer</string>
     <string name="next">Suivant</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">Paramètres</string>
     <string name="light_theme">Clair</string>
     <string name="dark_theme">Sombre</string>
-    <string name="settings_appearance">Apparence</string>
     <string name="settings_notifications">Notifications</string>
     <string name="settings_notifications_desc">Ne manquez aucune alerte de fichiers inutiles — laissez activé.</string>
     <string name="settings_theme">Thème</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">Fichiers inutiles</string>
     <string name="cleaner">Nettoyeur</string>
     <string name="temporary_files">Fichiers temporaires</string>
+    <string name="thumbnails">Miniatures</string>
     <string name="cache_files">Fichiers de cache</string>
     <string name="app_cache">Cache des applis</string>
     <string name="usage_access">Accès aux données d’utilisation</string>
@@ -46,6 +46,14 @@
     <string name="uninstalled_apks">APK non installés</string>
     <string name="residuals_files">Fichiers résiduels</string>
     <string name="empty_folders">Dossiers vides</string>
+    <string name="junk_group_safe_to_clean">Nettoyage sans risque</string>
+    <string name="junk_group_auto_clean">Nettoyage auto</string>
+    <string name="junk_group_review_first">À vérifier d’abord</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="one">%1$d/%2$d élément</item>
+        <item quantity="other">%1$d/%2$d éléments</item>
+    </plurals>
     <string name="clean_button">Nettoyer %1$s</string>
     <string name="never_used">Jamais utilisé</string>
     <string name="installed_apk">Installé</string>
@@ -67,7 +75,9 @@
     <string name="wa_storage_of_device">sur %1$s de stockage de l\'appareil</string>
     <string name="size_label">Taille %1$s</string>
     <string name="scanning">Analyse en cours…</string>
-    <string name="junk_scanning_progress">Analyse %1$d%%</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">Nettoyer</string>
+    <string name="home_junk_storage_usage">%1$s sur %2$s</string>
     <string name="see_all">Tout voir</string>
     <string name="no_wa_media_found">Aucun élément « %1$s » trouvé dans WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +140,11 @@
     <string name="contacts_subtitle">Trouvez les doublons, complétez les fiches, gardez une sauvegarde</string>
     <string name="ai_smart_scanning">Tri de vos photos… %1$d sur %2$d</string>
     <string name="home_section_photos">Nettoyage des photos</string>
-    <string name="home_section_photos_desc">Doublons, photos similaires et captures d\'écran</string>
+    <string name="home_tile_similar">Similaires</string>
+    <string name="home_tile_duplicates">Doublons</string>
+    <string name="home_tile_trash">Corbeille</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Gestionnaire de vidéos</string>
-    <string name="home_section_videos_desc">Parcourez les clips et supprimez les doublons</string>
     <string name="no_image_categories">Aucune photo catégorisée trouvée</string>
     <string name="category_photo_count">%1$d photos · %2$s</string>
     <string name="dup_videos">Vidéos en double</string>
@@ -391,6 +403,7 @@
     <string name="accessibility_step_allow">Sélectionnez &lt;b&gt;Autoriser&lt;/b&gt;</string>
     <string name="go_to_settings">Accéder aux paramètres</string>
     <string name="process_manager_success_message">%1$d applications arrêtées</string>
+    <string name="hibernating_app_progress">Mise en veille de l’appli %1$d sur %2$d</string>
     <string name="force_stop_accessibility_description">Permet à Mise en veille des applis d’appuyer sur Forcer l’arrêt, et au Nettoyeur d’appuyer sur Vider le cache et Effacer le stockage dans les paramètres des applis pendant le nettoyage automatique.</string>
 
     <string name="property_settings">Paramètres</string>
@@ -428,7 +441,6 @@
 
     <string name="tool_calendar_cleaner">Nettoyeur de calendrier</string>
     <string name="tool_calendar_cleaner_desc">Effacez les événements passés, récurrents et sans titre</string>
-    <string name="n_items">%1$d éléments</string>
     <string name="delete">Supprimer</string>
     <string name="delete_dialog_calendar_message">Les événements sélectionnés seront supprimés de votre calendrier et ne pourront pas être restaurés.</string>
     <string name="calendar_permission_required">Autorisez l\'accès au calendrier pour que nous puissions trouver les événements sur cet appareil.</string>

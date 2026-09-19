@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">AI 폰 클리너: 정크 파일 제거</string>
     <string name="skip">건너뛰기</string>
     <string name="next">다음</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">설정</string>
     <string name="light_theme">라이트</string>
     <string name="dark_theme">다크</string>
-    <string name="settings_appearance">화면 스타일</string>
     <string name="settings_notifications">알림</string>
     <string name="settings_notifications_desc">정크 알림을 놓치지 마세요 — 켜 두세요.</string>
     <string name="settings_theme">테마</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">불필요한 파일</string>
     <string name="cleaner">클리너</string>
     <string name="temporary_files">임시 파일</string>
+    <string name="thumbnails">썸네일</string>
     <string name="cache_files">캐시 파일</string>
     <string name="app_cache">앱 캐시</string>
     <string name="usage_access">사용 정보 접근</string>
@@ -46,6 +46,13 @@
     <string name="uninstalled_apks">설치되지 않은 APK</string>
     <string name="residuals_files">잔여 파일</string>
     <string name="empty_folders">빈 폴더</string>
+    <string name="junk_group_safe_to_clean">안전하게 정리</string>
+    <string name="junk_group_auto_clean">자동 정리</string>
+    <string name="junk_group_review_first">먼저 확인</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="other">%1$d/%2$d개</item>
+    </plurals>
     <string name="clean_button">%1$s 정리</string>
     <string name="never_used">사용한 적 없음</string>
     <string name="installed_apk">설치됨</string>
@@ -67,7 +74,9 @@
     <string name="wa_storage_of_device">기기 저장공간 %1$s 중</string>
     <string name="size_label">크기 %1$s</string>
     <string name="scanning">검사 중…</string>
-    <string name="junk_scanning_progress">스캔 중 %1$d%%</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">정리</string>
+    <string name="home_junk_storage_usage">%1$s / %2$s</string>
     <string name="see_all">모두 보기</string>
     <string name="no_wa_media_found">WhatsApp에서 %1$s을(를) 찾을 수 없습니다</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +139,11 @@
     <string name="contacts_subtitle">중복 찾기, 빈칸 채우기, 백업 유지</string>
     <string name="ai_smart_scanning">사진을 분류하는 중&#8230; %1$d / %2$d</string>
     <string name="home_section_photos">사진 정리</string>
-    <string name="home_section_photos_desc">중복, 비슷한 사진 및 스크린샷</string>
+    <string name="home_tile_similar">비슷한</string>
+    <string name="home_tile_duplicates">중복</string>
+    <string name="home_tile_trash">휴지통</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">동영상 관리</string>
-    <string name="home_section_videos_desc">동영상을 살펴보고 중복을 삭제하세요</string>
     <string name="no_image_categories">분류된 사진이 없습니다</string>
     <string name="category_photo_count">사진 %1$d장 · %2$s</string>
     <string name="dup_videos">중복 동영상</string>
@@ -391,6 +402,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;허용&lt;/b&gt;을 선택하세요</string>
     <string name="go_to_settings">설정으로 이동</string>
     <string name="process_manager_success_message">앱 %1$d개를 중지했습니다</string>
+    <string name="hibernating_app_progress">앱 절전 중 %1$d/%2$d</string>
     <string name="force_stop_accessibility_description">자동 정리 중에 앱 절전이 강제 중지를, 정크 클리너가 캐시 지우기와 저장공간 지우기를 앱 설정에서 탭할 수 있도록 허용합니다.</string>
 
     <string name="property_settings">설정</string>
@@ -428,7 +440,6 @@
 
     <string name="tool_calendar_cleaner">캘린더 정리</string>
     <string name="tool_calendar_cleaner_desc">지난·반복·제목 없는 일정을 지웁니다</string>
-    <string name="n_items">항목 %1$d개</string>
     <string name="delete">삭제</string>
     <string name="delete_dialog_calendar_message">선택한 일정이 캘린더에서 삭제되며 복구할 수 없습니다.</string>
     <string name="calendar_permission_required">이 기기의 일정을 찾으려면 캘린더 접근을 허용하세요.</string>

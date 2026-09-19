@@ -14,6 +14,7 @@ sealed interface HomeFeatureCardState {
 
     data class Ready(
         val sizeLabel: String,
+        val itemCount: Int = 0,
         val thumbnailPath: String? = null,
         val iconRes: Int? = null,
     ) : HomeFeatureCardState

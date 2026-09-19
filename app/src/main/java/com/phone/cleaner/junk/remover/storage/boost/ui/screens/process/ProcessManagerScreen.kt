@@ -91,13 +91,15 @@ fun ProcessManagerScreen(
     }
 
     var preselectApplied by remember(preselectPackage) { mutableStateOf(preselectPackage == null) }
-    LaunchedEffect(runningApps, uiState.isLoading, preselectApplied) {
+    LaunchedEffect(runningApps, uiState.isComplete, preselectApplied) {
         val target = preselectPackage
-        if (preselectApplied || target == null || uiState.isLoading) return@LaunchedEffect
+        if (preselectApplied || target == null) return@LaunchedEffect
         if (runningApps.any { it.packageName == target }) {
             selectedPackages.add(target)
+            preselectApplied = true
+        } else if (uiState.isComplete) {
+            preselectApplied = true
         }
-        preselectApplied = true
     }
 
     val skipStartIntro by vm.skipStartIntro.collectAsStateWithLifecycle()

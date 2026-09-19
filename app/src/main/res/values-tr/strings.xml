@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">AI Telefon Temizleyici: Gereksiz Dosya Silici</string>
     <string name="skip">Atla</string>
     <string name="next">İleri</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">Ayarlar</string>
     <string name="light_theme">Açık</string>
     <string name="dark_theme">Koyu</string>
-    <string name="settings_appearance">Görünüm Stili</string>
     <string name="settings_notifications">Bildirimler</string>
     <string name="settings_notifications_desc">Çöp uyarılarını kaçırmayın — bunu açık tutun.</string>
     <string name="settings_theme">Tema</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">Gereksiz Dosyalar</string>
     <string name="cleaner">Temizleyici</string>
     <string name="temporary_files">Geçici Dosyalar</string>
+    <string name="thumbnails">Küçük resimler</string>
     <string name="cache_files">Önbellek Dosyaları</string>
     <string name="app_cache">Uygulama önbelleği</string>
     <string name="usage_access">Kullanım erişimi</string>
@@ -46,6 +46,14 @@
     <string name="uninstalled_apks">Yüklü olmayan APK’lar</string>
     <string name="residuals_files">Artık Dosyalar</string>
     <string name="empty_folders">Boş Klasörler</string>
+    <string name="junk_group_safe_to_clean">Güvenle temizle</string>
+    <string name="junk_group_auto_clean">Otomatik temizlik</string>
+    <string name="junk_group_review_first">Önce incele</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="one">%1$d/%2$d öğe</item>
+        <item quantity="other">%1$d/%2$d öğe</item>
+    </plurals>
     <string name="clean_button">%1$s Temizle</string>
     <string name="never_used">Hiç kullanılmadı</string>
     <string name="installed_apk">Yüklü</string>
@@ -67,7 +75,9 @@
     <string name="wa_storage_of_device">%1$s cihaz depolamasının</string>
     <string name="size_label">Boyut %1$s</string>
     <string name="scanning">Taranıyor…</string>
-    <string name="junk_scanning_progress">Taranıyor %%%1$d</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">Temizle</string>
+    <string name="home_junk_storage_usage">%1$s / %2$s</string>
     <string name="see_all">Tümünü gör</string>
     <string name="no_wa_media_found">WhatsApp\'ta %1$s bulunamadı</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +140,11 @@
     <string name="contacts_subtitle">Yinelenenleri bulun, boşlukları doldurun, yedek tutun</string>
     <string name="ai_smart_scanning">Fotoğraflar sıralanıyor&#8230; %1$d / %2$d</string>
     <string name="home_section_photos">Fotoğrafları Temizle</string>
-    <string name="home_section_photos_desc">Yinelenen ve benzer fotoğraflar ile ekran görüntüleri</string>
+    <string name="home_tile_similar">Benzer</string>
+    <string name="home_tile_duplicates">Yinelenen</string>
+    <string name="home_tile_trash">Çöp</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Videoları Yönet</string>
-    <string name="home_section_videos_desc">Videolarınıza göz atın ve yinelenenleri silin</string>
     <string name="no_image_categories">Kategorilere ayrılmış fotoğraf bulunamadı</string>
     <string name="category_photo_count">%1$d fotoğraf · %2$s</string>
     <string name="dup_videos">Yinelenen Videolar</string>
@@ -391,6 +403,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;İzin ver&lt;/b&gt; öğesini seçin</string>
     <string name="go_to_settings">Ayarlara git</string>
     <string name="process_manager_success_message">%1$d uygulama durduruldu</string>
+    <string name="hibernating_app_progress">Uygulama uyku moduna alınıyor %1$d / %2$d</string>
     <string name="force_stop_accessibility_description">Otomatik temizlik sırasında Uygulamaları Uyut özelliğinin Durmaya zorla düğmesine, Gereksiz Dosya Temizleyicinin ise Önbelleği temizle ve Depolama alanını temizle düğmelerine uygulama ayarlarında dokunmasına izin verir.</string>
 
     <string name="property_settings">Ayarlar</string>
@@ -428,7 +441,6 @@
 
     <string name="tool_calendar_cleaner">Takvim Temizleyici</string>
     <string name="tool_calendar_cleaner_desc">Geçmiş, yinelenen ve başlıksız etkinlikleri temizleyin</string>
-    <string name="n_items">%1$d öğe</string>
     <string name="delete">Sil</string>
     <string name="delete_dialog_calendar_message">Seçilen etkinlikler takvimden kaldırılır ve geri getirilemez.</string>
     <string name="calendar_permission_required">Bu cihazdaki etkinlikleri bulmak için takvim erişimine izin verin.</string>

@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">KI Telefon-Reiniger: Junk-Entferner</string>
     <string name="skip">Überspringen</string>
     <string name="next">Weiter</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">Einstellungen</string>
     <string name="light_theme">Hell</string>
     <string name="dark_theme">Dunkel</string>
-    <string name="settings_appearance">Darstellung</string>
     <string name="settings_notifications">Benachrichtigungen</string>
     <string name="settings_notifications_desc">Verpassen Sie keine Datenmüll-Hinweise — lassen Sie dies aktiviert.</string>
     <string name="settings_theme">Design</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">Datenmüll</string>
     <string name="cleaner">Cleaner</string>
     <string name="temporary_files">Temporäre Dateien</string>
+    <string name="thumbnails">Miniaturansichten</string>
     <string name="cache_files">Cache-Dateien</string>
     <string name="app_cache">App-Cache</string>
     <string name="usage_access">Nutzungszugriff</string>
@@ -46,6 +46,14 @@
     <string name="uninstalled_apks">Nicht installierte APKs</string>
     <string name="residuals_files">Restdateien</string>
     <string name="empty_folders">Leere Ordner</string>
+    <string name="junk_group_safe_to_clean">Sicher zu löschen</string>
+    <string name="junk_group_auto_clean">Automatisch reinigen</string>
+    <string name="junk_group_review_first">Zuerst prüfen</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="one">%1$d/%2$d Element</item>
+        <item quantity="other">%1$d/%2$d Elemente</item>
+    </plurals>
     <string name="clean_button">%1$s bereinigen</string>
     <string name="never_used">Nie verwendet</string>
     <string name="installed_apk">Installiert</string>
@@ -67,7 +75,9 @@
     <string name="wa_storage_of_device">von %1$s Gerätespeicher</string>
     <string name="size_label">Größe %1$s</string>
     <string name="scanning">Wird gescannt…</string>
-    <string name="junk_scanning_progress">Scannen %1$d%%</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">Bereinigen</string>
+    <string name="home_junk_storage_usage">%1$s von %2$s</string>
     <string name="see_all">Alle ansehen</string>
     <string name="no_wa_media_found">Keine %1$s in WhatsApp gefunden</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +140,11 @@
     <string name="contacts_subtitle">Duplikate finden, Lücken füllen, Sicherung behalten</string>
     <string name="ai_smart_scanning">Fotos werden sortiert&#8230; %1$d von %2$d</string>
     <string name="home_section_photos">Fotobereinigung</string>
-    <string name="home_section_photos_desc">Duplikate, ähnliche Aufnahmen &amp; Screenshots</string>
+    <string name="home_tile_similar">Ähnlich</string>
+    <string name="home_tile_duplicates">Duplikate</string>
+    <string name="home_tile_trash">Papierkorb</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Video-Manager</string>
-    <string name="home_section_videos_desc">Clips durchsuchen und Duplikate entfernen</string>
     <string name="no_image_categories">Keine kategorisierten Fotos gefunden</string>
     <string name="category_photo_count">%1$d Fotos · %2$s</string>
     <string name="dup_videos">Doppelte Videos</string>
@@ -391,6 +403,7 @@
     <string name="accessibility_step_allow">&lt;b&gt;Zulassen&lt;/b&gt; auswählen</string>
     <string name="go_to_settings">Zu den Einstellungen</string>
     <string name="process_manager_success_message">%1$d Apps beendet</string>
+    <string name="hibernating_app_progress">App wird stillgelegt: %1$d von %2$d</string>
     <string name="force_stop_accessibility_description">Erlaubt „Apps ruhen lassen“, auf „Beenden erzwingen“ zu tippen, und dem Junk Cleaner, während der automatischen Bereinigung in den App-Einstellungen auf „Cache leeren“ und „Speicher löschen“ zu tippen.</string>
 
     <string name="property_settings">Einstellungen</string>
@@ -428,7 +441,6 @@
 
     <string name="tool_calendar_cleaner">Kalender-Cleaner</string>
     <string name="tool_calendar_cleaner_desc">Vergangene, wiederkehrende und unbenannte Termine entfernen</string>
-    <string name="n_items">%1$d Elemente</string>
     <string name="delete">Löschen</string>
     <string name="delete_dialog_calendar_message">Die ausgewählten Termine werden aus Ihrem Kalender entfernt und können nicht wiederhergestellt werden.</string>
     <string name="calendar_permission_required">Erlauben Sie den Kalenderzugriff, damit wir die Termine auf diesem Gerät finden können.</string>

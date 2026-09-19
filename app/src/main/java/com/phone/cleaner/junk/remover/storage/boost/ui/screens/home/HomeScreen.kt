@@ -1,13 +1,10 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.home
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
@@ -15,7 +12,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -31,14 +30,17 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.OnResumeEffect
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessSheet
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessStep
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.HomeFixMyPhoneCard
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeFeatures
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeJunkCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomePhotoCleanupRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeSection
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeVideoCleanupRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.duplicateGroupCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.duplicateMediaFilesCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureEmptyType
@@ -66,6 +68,7 @@ fun HomeScreen(
     val colorScheme = MaterialTheme.colorScheme
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val storageSpecs by viewModel.storageSpecs.collectAsStateWithLifecycle()
     val similarUiState by similarPhotoViewModel.uiState.collectAsStateWithLifecycle()
     val duplicateUiState by duplicatePhotoViewModel.uiState.collectAsStateWithLifecycle()
     val screenshotUiState by screenshotPhotosViewModel.uiState.collectAsStateWithLifecycle()
@@ -76,6 +79,12 @@ fun HomeScreen(
     val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
     val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
     val scrollState = rememberScrollState()
+    var appCacheAccessStep by remember { mutableStateOf<AppCacheAccessStep?>(null) }
+
+    OnResumeEffect {
+        viewModel.refreshStorageSpecs()
+        viewModel.syncAutomationAccess()
+    }
 
     LaunchedEffect(hasAllFilesAccess) {
         if (hasAllFilesAccess) {
@@ -161,9 +170,20 @@ fun HomeScreen(
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
             HomeJunkCard(
-                totalSizeBytes = uiState.totalSelectedSizeBytes,
-                isScanning = uiState.isScanning,
-                scanProgress = uiState.scanProgress,
+                uiState = uiState,
+                storageSpecs = storageSpecs,
+                hasStorageAccess = hasAllFilesAccess,
+                onStorageAccessClick = {
+                    permissionManager.requestAttention(AppPermission.AllFilesAccess)
+                },
+                onAutomationAccessClick = {
+                    val nextStep = AppCacheAccessStep.next(context)
+                    if (nextStep == null) {
+                        viewModel.syncAutomationAccess()
+                    } else {
+                        appCacheAccessStep = nextStep
+                    }
+                },
             ) {
                 if (navController.acceptNavigationClick()) {
                     permissionManager.runWithRoute(NavRoute.JunkCleanerScreenRoute.route) {
@@ -172,115 +192,55 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.size(16.dp))
-
-            HomeFixMyPhoneCard(
-                onClick = {
-                    navController.navigateOnClick(NavRoute.FixMyPhoneScreenRoute.route)
-                },
-            )
-
             Spacer(modifier = Modifier.size(20.dp))
 
             HomeSection(
                 title = stringResource(R.string.home_section_photos),
-                subtitle = stringResource(R.string.home_section_photos_desc),
+                iconRes = R.drawable.ic_section_photo_cleanup,
+                contentSpacing = 6.dp,
             ) {
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    HomeFeatures(
-                        modifier = Modifier.weight(1f),
-                        title = stringResource(R.string.similar_photos),
-                        cardState = similarCardState,
-                        onClick = {
-                            if (navController.acceptNavigationClick()) {
-                                permissionManager.runWithRoute(NavRoute.SimilarPhotoScreenRoute.route) {
-                                    navController.navigate(NavRoute.SimilarPhotoScreenRoute.route)
-                                }
+                HomePhotoCleanupRow(
+                    similarCardState = similarCardState,
+                    duplicatePhotoCardState = duplicatePhotoCardState,
+                    screenshotCardState = screenshotCardState,
+                    trashCardState = trashCardState,
+                    onFeatureClick = { route ->
+                        if (navController.acceptNavigationClick()) {
+                            permissionManager.runWithRoute(route) {
+                                navController.navigate(route)
                             }
-                        },
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    HomeFeatures(
-                        modifier = Modifier.weight(1f),
-                        title = stringResource(R.string.dup_photos),
-                        cardState = duplicatePhotoCardState,
-                        onClick = {
-                            if (navController.acceptNavigationClick()) {
-                                permissionManager.runWithRoute(NavRoute.DuplicatePhotoScreenRoute.route) {
-                                    navController.navigate(NavRoute.DuplicatePhotoScreenRoute.route)
-                                }
-                            }
-                        },
-                    )
-                }
-
-                Spacer(modifier = Modifier.size(12.dp))
-
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    HomeFeatures(
-                        modifier = Modifier.weight(1f),
-                        title = stringResource(R.string.screenshot),
-                        cardState = screenshotCardState,
-                        onClick = {
-                            if (navController.acceptNavigationClick()) {
-                                permissionManager.runWithRoute(NavRoute.ScreenshotPhotosScreenRoute.route) {
-                                    navController.navigate(NavRoute.ScreenshotPhotosScreenRoute.route)
-                                }
-                            }
-                        },
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    HomeFeatures(
-                        modifier = Modifier.weight(1f),
-                        title = stringResource(R.string.trash_photos),
-                        cardState = trashCardState,
-                        onClick = {
-                            if (navController.acceptNavigationClick()) {
-                                permissionManager.runWithRoute(NavRoute.TrashPhotosScreenRoute.route) {
-                                    navController.navigate(NavRoute.TrashPhotosScreenRoute.route)
-                                }
-                            }
-                        },
-                    )
-                }
+                        }
+                    },
+                )
             }
 
             Spacer(modifier = Modifier.size(20.dp))
 
             HomeSection(
                 title = stringResource(R.string.home_section_videos),
-                subtitle = stringResource(R.string.home_section_videos_desc),
+                iconRes = R.drawable.ic_section_video_cleanup,
+                contentSpacing = 6.dp,
             ) {
-                Row(modifier = Modifier.fillMaxWidth()) {
-                    HomeFeatures(
-                        modifier = Modifier.weight(1f),
-                        title = stringResource(R.string.all_videos),
-                        cardState = allVideosCardState,
-                        onClick = {
-                            if (navController.acceptNavigationClick()) {
-                                permissionManager.runWithRoute(NavRoute.AllVideosScreenRoute.route) {
-                                    navController.navigate(NavRoute.AllVideosScreenRoute.route)
-                                }
+                HomeVideoCleanupRow(
+                    allVideosCardState = allVideosCardState,
+                    duplicateVideoCardState = duplicateVideoCardState,
+                    onFeatureClick = { route ->
+                        if (navController.acceptNavigationClick()) {
+                            permissionManager.runWithRoute(route) {
+                                navController.navigate(route)
                             }
-                        },
-                    )
-                    Spacer(modifier = Modifier.width(10.dp))
-                    HomeFeatures(
-                        modifier = Modifier.weight(1f),
-                        title = stringResource(R.string.dup_videos),
-                        cardState = duplicateVideoCardState,
-                        onClick = {
-                            if (navController.acceptNavigationClick()) {
-                                permissionManager.runWithRoute(NavRoute.DuplicateVideoScreenRoute.route) {
-                                    navController.navigate(NavRoute.DuplicateVideoScreenRoute.route)
-                                }
-                            }
-                        },
-                    )
-                }
+                        }
+                    },
+                )
             }
 
             Spacer(modifier = Modifier.size(12.dp))
         }
     }
+
+    AppCacheAccessSheet(
+        step = appCacheAccessStep,
+        onDismiss = { appCacheAccessStep = null },
+        canOpenSettings = { navController.acceptNavigationClick() },
+    )
 }

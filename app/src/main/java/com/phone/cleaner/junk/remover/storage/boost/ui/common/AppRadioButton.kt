@@ -32,7 +32,7 @@ fun AppRadioButton(
 
     Box(
         modifier = modifier
-            .size(16.dp)
+            .size(20.dp)
             .clip(CircleShape)
             .background(
                 if (checked) Brush.linearGradient(

@@ -11,6 +11,8 @@ import com.example.ads.lifecycle.AdsAppLifecycleObserver
 import com.phone.cleaner.junk.remover.storage.boost.ads.ProStatusStore
 import com.phone.cleaner.junk.remover.storage.boost.ads.appAdsModule
 import com.phone.cleaner.junk.remover.storage.boost.ads.splashAdsLoads
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIconFetcher
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIconKeyer
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
 import com.phone.cleaner.junk.remover.storage.boost.di.localModule
 import com.phone.cleaner.junk.remover.storage.boost.di.notificationModule
@@ -71,6 +73,8 @@ class MyApp : Application() {
                 ImageLoader.Builder(this)
                     .components {
                         add(VideoFrameDecoder.Factory())
+                        add(AppIconFetcher.Factory())
+                        add(AppIconKeyer())
                     }
                     .crossfade(true)
                     .build()

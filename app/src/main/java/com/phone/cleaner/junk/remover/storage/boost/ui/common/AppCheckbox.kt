@@ -33,7 +33,7 @@ fun AppCheckbox(
 
     Box(
         modifier = modifier
-            .size(16.dp)
+            .size(18.dp)
             .clip(RoundedCornerShape(cornerRadius))
             .background(
                 if (checked) Brush.linearGradient(

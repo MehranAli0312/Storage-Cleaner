@@ -1,4 +1,4 @@
-<resources>
+﻿<resources>
     <string name="app_name">ШІ Очищення телефона: видалення сміття</string>
     <string name="skip">Пропустити</string>
     <string name="next">Далі</string>
@@ -9,7 +9,6 @@
     <string name="item_settings">Налаштування</string>
     <string name="light_theme">Світла</string>
     <string name="dark_theme">Темна</string>
-    <string name="settings_appearance">Стиль відображення</string>
     <string name="settings_notifications">Сповіщення</string>
     <string name="settings_notifications_desc">Не пропустіть сповіщення про сміття — залиште увімкненим.</string>
     <string name="settings_theme">Тема</string>
@@ -28,6 +27,7 @@
     <string name="junk_files">Непотрібні файли</string>
     <string name="cleaner">Очищення</string>
     <string name="temporary_files">Тимчасові файли</string>
+    <string name="thumbnails">Мініатюри</string>
     <string name="cache_files">Файли кешу</string>
     <string name="app_cache">Кеш застосунків</string>
     <string name="usage_access">Доступ до історії використання</string>
@@ -46,6 +46,16 @@
     <string name="uninstalled_apks">Невстановлені APK</string>
     <string name="residuals_files">Залишкові файли</string>
     <string name="empty_folders">Порожні папки</string>
+    <string name="junk_group_safe_to_clean">Безпечно очистити</string>
+    <string name="junk_group_auto_clean">Автоочищення</string>
+    <string name="junk_group_review_first">Спершу перевірте</string>
+    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
+    <plurals name="junk_category_item_count">
+        <item quantity="one">%1$d/%2$d елемент</item>
+        <item quantity="few">%1$d/%2$d елементи</item>
+        <item quantity="many">%1$d/%2$d елементів</item>
+        <item quantity="other">%1$d/%2$d елемента</item>
+    </plurals>
     <string name="clean_button">Очистити %1$s</string>
     <string name="never_used">Ніколи не використовувався</string>
     <string name="installed_apk">Установлено</string>
@@ -67,7 +77,9 @@
     <string name="wa_storage_of_device">із %1$s пам\'яті пристрою</string>
     <string name="size_label">Розмір %1$s</string>
     <string name="scanning">Сканування…</string>
-    <string name="junk_scanning_progress">Сканування %1$d%%</string>
+    <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_junk_clean">Очистити</string>
+    <string name="home_junk_storage_usage">%1$s із %2$s</string>
     <string name="see_all">Показати все</string>
     <string name="no_wa_media_found">%1$s не знайдено у WhatsApp</string>
     <string name="less_than_one_percent">&lt; 1%</string>
@@ -130,9 +142,11 @@
     <string name="contacts_subtitle">Знайдіть дублікати, заповніть прогалини, зробіть резервну копію</string>
     <string name="ai_smart_scanning">Сортування фото&#8230; %1$d з %2$d</string>
     <string name="home_section_photos">Очищення фото</string>
-    <string name="home_section_photos_desc">Дублікати, схожі фото та знімки екрана</string>
+    <string name="home_tile_similar">Схожі</string>
+    <string name="home_tile_duplicates">Дублікати</string>
+    <string name="home_tile_trash">Кошик</string>
+    <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Керування відео</string>
-    <string name="home_section_videos_desc">Перегляньте свої відео та видаліть дублікати</string>
     <string name="no_image_categories">Категоризованих фото не знайдено</string>
     <string name="category_photo_count">Фото: %1$d · %2$s</string>
     <string name="dup_videos">Дублікати відео</string>
@@ -391,6 +405,7 @@
     <string name="accessibility_step_allow">Виберіть &lt;b&gt;Дозволити&lt;/b&gt;</string>
     <string name="go_to_settings">Перейти до налаштувань</string>
     <string name="process_manager_success_message">Зупинено застосунків: %1$d</string>
+    <string name="hibernating_app_progress">Зупинка застосунку %1$d з %2$d</string>
     <string name="force_stop_accessibility_description">Дозволяє функції «Присипляння застосунків» натискати «Примусово зупинити», а «Очищенню» — «Очистити кеш» і «Очистити пам’ять» у налаштуваннях застосунків під час автоматичного очищення.</string>
 
     <string name="property_settings">Налаштування</string>
@@ -428,7 +443,6 @@
 
     <string name="tool_calendar_cleaner">Очищення календаря</string>
     <string name="tool_calendar_cleaner_desc">Видаліть минулі, повторювані та без назви події</string>
-    <string name="n_items">Елементів: %1$d</string>
     <string name="delete">Видалити</string>
     <string name="delete_dialog_calendar_message">Вибрані події буде видалено з календаря, і їх не можна буде відновити.</string>
     <string name="calendar_permission_required">Дозвольте доступ до календаря, щоб ми знайшли події на цьому пристрої.</string>

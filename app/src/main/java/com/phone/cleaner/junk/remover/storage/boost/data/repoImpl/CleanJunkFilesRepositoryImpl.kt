@@ -7,6 +7,9 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CleanJunkFilesRe
 class CleanJunkFilesRepositoryImpl(
     private val cleanJunkFilesDeleter: CleanJunkFilesDeleter,
 ) : CleanJunkFilesRepository {
-    override fun deleteFiles(paths: List<String>): CleanJunkResult =
-        cleanJunkFilesDeleter.deleteFiles(paths)
+    override fun deleteFiles(
+        paths: List<String>,
+        emptyContentOnlyPaths: Set<String>,
+    ): CleanJunkResult =
+        cleanJunkFilesDeleter.deleteFiles(paths, emptyContentOnlyPaths)
 }

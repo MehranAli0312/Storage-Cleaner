@@ -161,6 +161,7 @@ val viewModelModule = module {
     viewModel {
         JunkCleanerViewModel(
             junkCleanerRepository = get(),
+            getDeviceInfoUseCase = get(),
         )
     }
 
