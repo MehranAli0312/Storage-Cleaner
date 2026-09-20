@@ -3,6 +3,7 @@ package com.phone.cleaner.junk.remover.storage.boost.accessibility
 import android.accessibilityservice.AccessibilityService
 import android.os.Handler
 import android.os.Looper
+import android.view.accessibility.AccessibilityNodeInfo
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AppCacheStats
 
 internal class ClearCacheAutomator(
@@ -17,6 +18,8 @@ internal class ClearCacheAutomator(
     private var initialCacheBytes = 0L
     private var storageClicks = 0
     private var clearCacheClicks = 0
+    private var confirmClicks = 0
+    private var scrollAttempts = 0
     private var lastClickAtMs = 0L
     private var deadlineAtMs = 0L
     private var finishing = false
@@ -40,6 +43,8 @@ internal class ClearCacheAutomator(
         initialCacheBytes = 0L
         storageClicks = 0
         clearCacheClicks = 0
+        confirmClicks = 0
+        scrollAttempts = 0
         lastClickAtMs = 0L
         deadlineAtMs = 0L
         finishing = false
@@ -86,7 +91,22 @@ internal class ClearCacheAutomator(
         }
 
         val roots = AccessibilityNodeActions.readableRoots(service)
-        val clearCache = AccessibilityNodeActions.findInRoots(roots, settingsTexts.clearCache)
+
+        if (dismissDangerousDialog(roots, now)) return
+
+        if (clearCacheClicks > 0 && now - lastClickAtMs >= CONFIRM_GAP_MS) {
+            val confirm = roots.firstNotNullOfOrNull { findClearCacheConfirm(it) }
+            if (confirm != null && confirmClicks < MAX_CONFIRM_CLICKS &&
+                AccessibilityNodeActions.performClick(confirm)
+            ) {
+                confirmClicks++
+                lastClickAtMs = now
+                scheduleTick(VERIFY_DELAY_MS)
+                return
+            }
+        }
+
+        val clearCache = findClearCache(roots)
         if (clearCache != null) {
             if (!AccessibilityNodeActions.isUsable(clearCache)) {
                 if (clearCacheClicks > 0 || initialCacheBytes <= 0L) {
@@ -103,16 +123,72 @@ internal class ClearCacheAutomator(
                 return
             }
         } else if (storageClicks < MAX_STORAGE_CLICKS && now - lastClickAtMs >= CLICK_RETRY_GAP_MS) {
-            val storage = AccessibilityNodeActions.findInRoots(roots, settingsTexts.storage)
+            val storage = findStorage(roots)
             if (storage != null && AccessibilityNodeActions.performClick(storage)) {
                 storageClicks++
+                scrollAttempts = 0
                 lastClickAtMs = now
                 scheduleTick(VERIFY_DELAY_MS)
                 return
             }
         }
 
+        if (clearCache == null &&
+            scrollAttempts < MAX_SCROLL_ATTEMPTS &&
+            now - lastClickAtMs >= SCROLL_GAP_MS &&
+            AccessibilityNodeActions.scrollForward(roots)
+        ) {
+            scrollAttempts++
+            lastClickAtMs = now
+            scheduleTick(VERIFY_DELAY_MS)
+            return
+        }
+
         scheduleTick(TICK_INTERVAL_MS)
+    }
+
+    private fun findClearCache(roots: List<AccessibilityNodeInfo>): AccessibilityNodeInfo? =
+        AccessibilityNodeActions.findActionInRoots(
+            roots = roots,
+            dedicatedViewIds = CLEAR_CACHE_VIEW_IDS,
+            allowedTexts = settingsTexts.clearCache,
+            deniedTexts = settingsTexts.dangerousActions,
+            allowPartialLabel = true,
+        )
+
+    private fun findStorage(roots: List<AccessibilityNodeInfo>): AccessibilityNodeInfo? =
+        AccessibilityNodeActions.findActionInRoots(
+            roots = roots,
+            dedicatedViewIds = STORAGE_VIEW_IDS,
+            allowedTexts = settingsTexts.storage,
+            deniedTexts = settingsTexts.dangerousActions,
+            allowPartialLabel = true,
+        )
+
+    private fun findClearCacheConfirm(root: AccessibilityNodeInfo): AccessibilityNodeInfo? =
+        AccessibilityNodeActions.findSafeConfirmButton(
+            root = root,
+            dialogTexts = settingsTexts.clearCacheDialog,
+            confirmTexts = settingsTexts.clearConfirm,
+            deniedTexts = settingsTexts.dangerousActions,
+        )
+
+    private fun dismissDangerousDialog(
+        roots: List<AccessibilityNodeInfo>,
+        now: Long,
+    ): Boolean {
+        val dangerous = roots.any { root ->
+            AccessibilityNodeActions.isDeniedOnlyDialog(
+                root = root,
+                deniedTexts = settingsTexts.dangerousActions,
+                allowedDialogTexts = settingsTexts.clearCacheDialog,
+            )
+        }
+        if (!dangerous) return false
+        service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+        lastClickAtMs = now
+        scheduleTick(VERIFY_DELAY_MS)
+        return true
     }
 
     private fun finishCurrent() {
@@ -139,10 +215,32 @@ internal class ClearCacheAutomator(
         const val FIRST_TICK_DELAY_MS = 700L
         const val TICK_INTERVAL_MS = 350L
         const val CLICK_RETRY_GAP_MS = 1_200L
-        const val VERIFY_DELAY_MS = 600L
+        const val CONFIRM_GAP_MS = 400L
+        const val SCROLL_GAP_MS = 700L
+        const val VERIFY_DELAY_MS = 700L
         const val STEP_DELAY_MS = 400L
-        const val TARGET_TIMEOUT_MS = 12_000L
-        const val MAX_STORAGE_CLICKS = 2
-        const val MAX_CLEAR_CACHE_CLICKS = 2
+        const val TARGET_TIMEOUT_MS = 20_000L
+        const val MAX_STORAGE_CLICKS = 4
+        const val MAX_CLEAR_CACHE_CLICKS = 3
+        const val MAX_CONFIRM_CLICKS = 2
+        const val MAX_SCROLL_ATTEMPTS = 6
+
+        val CLEAR_CACHE_VIEW_IDS = listOf(
+            "com.android.settings:id/clear_cache_button",
+            "com.android.settings:id/clear_cache",
+            "com.samsung.android.settings:id/clear_cache_button",
+            "com.samsung.android.settings:id/clear_cache",
+            "com.oplus.settings:id/clear_cache_button",
+            "com.oneplus.settings:id/clear_cache_button",
+        )
+
+        val STORAGE_VIEW_IDS = listOf(
+            "com.android.settings:id/storage_settings",
+            "com.android.settings:id/app_storage",
+            "com.android.settings:id/storage_use",
+            "com.samsung.android.settings:id/storage_settings",
+            "com.oplus.settings:id/storage_settings",
+            "com.oneplus.settings:id/storage_settings",
+        )
     }
 }

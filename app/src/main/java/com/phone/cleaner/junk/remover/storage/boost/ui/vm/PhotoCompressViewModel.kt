@@ -6,7 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
+import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.ImageCompressor
+import com.phone.cleaner.junk.remover.storage.boost.util.refreshMediaStore
 import com.phone.cleaner.junk.remover.storage.boost.util.states.CompressedPhoto
 import com.phone.cleaner.junk.remover.storage.boost.util.states.MediaLoadingState
 import com.phone.cleaner.junk.remover.storage.boost.util.states.PhotoCompressUiState
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -153,17 +156,35 @@ class PhotoCompressViewModel(
             val saved = withContext(Dispatchers.IO) {
                 val baseName = File(photo.original.path).nameWithoutExtension
                 val name = "compressed_${baseName}_${System.currentTimeMillis()}.jpg"
-                val savedUri = ImageCompressor.saveToPictures(context, photo.compressedPath, name)
-                if (savedUri != null && deleteOriginal) {
-                    runCatching { File(photo.original.path).delete() }
-                }
-                savedUri != null
+                ImageCompressor.saveToPictures(context, photo.compressedPath, name) != null
             }
-            _uiState.value = if (saved) {
-                PhotoCompressUiState.Saved
-            } else {
+            if (!saved) {
                 _errors.tryEmit("save_failed")
-                PhotoCompressUiState.Ready(photo)
+                _uiState.value = PhotoCompressUiState.Ready(photo)
+                return@launch
+            }
+            if (deleteOriginal) {
+                deleteOriginalPhoto(context, photo.original.path)
+            }
+            _uiState.value = PhotoCompressUiState.Saved
+        }
+    }
+
+    private suspend fun deleteOriginalPhoto(context: Context, path: String) {
+        val result = FileDeleter.deleteFiles(listOf(path), context.contentResolver)
+        if (result.deletedCount == 0) return
+        removeFromImages(path)
+        refreshMediaStore(context, path) {}
+    }
+
+    private fun removeFromImages(path: String) {
+        if (!imagesCache.removeAll { it.path == path }) return
+        val remaining = imagesCache.toList()
+        _imagesState.update { current ->
+            when (current) {
+                is MediaLoadingState.Success -> MediaLoadingState.Success(remaining)
+                is MediaLoadingState.Complete -> MediaLoadingState.Complete(remaining)
+                else -> current
             }
         }
     }

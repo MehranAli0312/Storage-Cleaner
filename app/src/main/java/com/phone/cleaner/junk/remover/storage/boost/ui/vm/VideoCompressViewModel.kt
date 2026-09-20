@@ -6,7 +6,9 @@ import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
+import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.VideoCompressor
+import com.phone.cleaner.junk.remover.storage.boost.util.refreshMediaStore
 import com.phone.cleaner.junk.remover.storage.boost.util.states.COMPRESS_PROGRESS_COMPLETE
 import com.phone.cleaner.junk.remover.storage.boost.util.states.CompressedVideo
 import com.phone.cleaner.junk.remover.storage.boost.util.states.MediaLoadingState
@@ -167,17 +169,35 @@ class VideoCompressViewModel(
             val saved = withContext(Dispatchers.IO) {
                 val baseName = File(video.original.path).nameWithoutExtension
                 val name = "compressed_${baseName}_${System.currentTimeMillis()}.mp4"
-                val savedUri = VideoCompressor.saveToMovies(context, video.compressedPath, name)
-                if (savedUri != null && deleteOriginal) {
-                    runCatching { File(video.original.path).delete() }
-                }
-                savedUri != null
+                VideoCompressor.saveToMovies(context, video.compressedPath, name) != null
             }
-            _uiState.value = if (saved) {
-                VideoCompressUiState.Saved
-            } else {
+            if (!saved) {
                 _errors.tryEmit("save_failed")
-                VideoCompressUiState.Ready(video)
+                _uiState.value = VideoCompressUiState.Ready(video)
+                return@launch
+            }
+            if (deleteOriginal) {
+                deleteOriginalVideo(context, video.original.path)
+            }
+            _uiState.value = VideoCompressUiState.Saved
+        }
+    }
+
+    private suspend fun deleteOriginalVideo(context: Context, path: String) {
+        val result = FileDeleter.deleteFiles(listOf(path), context.contentResolver)
+        if (result.deletedCount == 0) return
+        removeFromVideos(path)
+        refreshMediaStore(context, path) {}
+    }
+
+    private fun removeFromVideos(path: String) {
+        if (!videosCache.removeAll { it.path == path }) return
+        val remaining = videosCache.toList()
+        _videosState.update { current ->
+            when (current) {
+                is MediaLoadingState.Success -> MediaLoadingState.Success(remaining)
+                is MediaLoadingState.Complete -> MediaLoadingState.Complete(remaining)
+                else -> current
             }
         }
     }

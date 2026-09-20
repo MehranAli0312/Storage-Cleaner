@@ -112,6 +112,21 @@ class ForceStopAccessibilityService : AccessibilityService() {
                 finishCurrent(stopped = true)
                 return
             }
+            if (roots.any {
+                    AccessibilityNodeActions.isDeniedOnlyDialog(
+                        root = it,
+                        deniedTexts = settingsTexts.uninstall,
+                        allowedDialogTexts = settingsTexts.forceStop,
+                    )
+                }
+            ) {
+                performGlobalAction(GLOBAL_ACTION_BACK)
+                forceStopClicks = 0
+                sawEnabledForceStop = false
+                lastClickAtMs = now
+                scheduleTick(VERIFY_DELAY_MS)
+                return
+            }
         }
 
         val forceStop = roots.firstNotNullOfOrNull { findForceStopNode(it) }
@@ -192,26 +207,49 @@ class ForceStopAccessibilityService : AccessibilityService() {
     }
 
     private fun findForceStopNode(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
-        FORCE_STOP_VIEW_IDS.forEach { viewId ->
-            val match = root.findAccessibilityNodeInfosByViewId(viewId).orEmpty().firstOrNull()
-            if (match != null) return match
+        FORCE_STOP_DEDICATED_VIEW_IDS.forEach { viewId ->
+            root.findAccessibilityNodeInfosByViewId(viewId).orEmpty()
+                .firstOrNull { isAcceptableForceStopNode(it, requireForceStopLabel = false) }
+                ?.let { return it }
         }
+
+        FORCE_STOP_POSITIONAL_VIEW_IDS.forEach { viewId ->
+            root.findAccessibilityNodeInfosByViewId(viewId).orEmpty()
+                .firstOrNull { isAcceptableForceStopNode(it, requireForceStopLabel = true) }
+                ?.let { return it }
+        }
+
         val matches = settingsTexts.forceStop.flatMap { text ->
             root.findAccessibilityNodeInfosByText(text).orEmpty()
-        }
+                .filter { AccessibilityNodeActions.labelEqualsAny(it, listOf(text)) }
+        }.filter { isAcceptableForceStopNode(it, requireForceStopLabel = true) }
+
         return matches.firstOrNull { AccessibilityNodeActions.isButton(it) && AccessibilityNodeActions.isUsable(it) }
             ?: matches.firstOrNull { AccessibilityNodeActions.isUsable(it) }
             ?: matches.firstOrNull()
     }
 
-    private fun findConfirmButton(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
-        val positive = root.findAccessibilityNodeInfosByViewId(POSITIVE_BUTTON_ID).orEmpty()
-        positive.firstOrNull { AccessibilityNodeActions.isUsable(it) }?.let { return it }
-
-        return settingsTexts.confirm
-            .flatMap { root.findAccessibilityNodeInfosByText(it).orEmpty() }
-            .firstOrNull { AccessibilityNodeActions.isButton(it) && AccessibilityNodeActions.isUsable(it) }
+    private fun isAcceptableForceStopNode(
+        node: AccessibilityNodeInfo,
+        requireForceStopLabel: Boolean,
+    ): Boolean {
+        if (AccessibilityNodeActions.labelContainsAny(node, settingsTexts.uninstall)) return false
+        val label = AccessibilityNodeActions.nodeLabel(node)
+        if (label.isEmpty()) return !requireForceStopLabel
+        val isForceStopLabel =
+            AccessibilityNodeActions.labelEqualsAny(node, settingsTexts.forceStop) ||
+                AccessibilityNodeActions.labelContainsAny(node, settingsTexts.forceStop)
+        if (isForceStopLabel) return true
+        return !requireForceStopLabel
     }
+
+    private fun findConfirmButton(root: AccessibilityNodeInfo): AccessibilityNodeInfo? =
+        AccessibilityNodeActions.findSafeConfirmButton(
+            root = root,
+            dialogTexts = settingsTexts.forceStop,
+            confirmTexts = settingsTexts.confirm,
+            deniedTexts = settingsTexts.uninstall,
+        )
 
     private companion object {
         const val FIRST_TICK_DELAY_MS = 700L
@@ -223,14 +261,17 @@ class ForceStopAccessibilityService : AccessibilityService() {
         const val TARGET_TIMEOUT_MS = 12_000L
         const val MAX_FORCE_STOP_CLICKS = 4
 
-        const val POSITIVE_BUTTON_ID = "android:id/button1"
-
-        val FORCE_STOP_VIEW_IDS = listOf(
+        val FORCE_STOP_DEDICATED_VIEW_IDS = listOf(
             "com.android.settings:id/forcestop_button",
             "com.android.settings:id/force_stop_button",
-            "com.android.settings:id/right_button",
             "com.samsung.android.settings:id/forcestop_button",
             "com.samsung.android.settings:id/force_stop_button",
+        )
+
+        val FORCE_STOP_POSITIONAL_VIEW_IDS = listOf(
+            "com.android.settings:id/right_button",
+            "com.android.settings:id/left_button",
+            "com.android.settings:id/middle_button",
         )
     }
 }

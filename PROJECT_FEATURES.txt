@@ -1,0 +1,260 @@
+Phone Cleaner - Main Features & Sub Functions
+=============================================
+
+BOTTOM NAVIGATION
+-----------------
+1. Home
+2. AI Sort (Smart Albums)
+3. Compress
+4. Contacts
+5. Tools
+
+
+HOME
+----
+1. Junk Cleaner card (scan progress + total selected size)
+2. Fix My Phone card
+3. Photos section
+   3.1 Similar Photos
+   3.2 Duplicate Photos
+   3.3 Screenshots
+   3.4 Trash Photos
+4. Videos section
+   4.1 All Videos
+   4.2 Duplicate Videos
+
+
+JUNK CLEANER
+------------
+1. Scan junk / cache / leftover files
+2. Junk files
+3. Temporary files
+4. Cache files
+5. App Cache (automation / usage access)
+6. Browser Data (history, cookies, logins, site data)
+7. Installed APKs
+8. Uninstalled APKs
+9. Residuals files
+10. Empty folders
+11. Select / deselect categories and items
+12. Clean selected junk
+13. Cleaner processing + success screen
+
+
+FIX MY PHONE
+------------
+1. Diagnose phone problems
+2. Feels Slow
+3. Battery Drains Fast
+4. Getting Hot
+5. Slow Internet
+6. App Keeps Crashing
+7. Apps Open Slowly
+8. Too Much Mobile Data
+9. Too Many Notifications
+10. Something Else
+11. Suggested fix plan / actions
+12. Deep-link to related tools (Junk, File Cleaner, Compress, App Manager, Process Manager, Battery, Data Usage, Speed Test, etc.)
+
+
+AI SORT (SMART ALBUMS)
+----------------------
+1. Scan photos with AI / ML Kit
+2. Sort photos into smart categories (scene, people, etc.)
+3. Category album cards (count + size)
+4. Open category photo list
+5. Preview / delete photos from a category
+
+
+COMPRESS
+--------
+1. Compress dashboard
+2. Photo Compressor
+   2.1 Select photos
+   2.2 Compress preview (original vs compressed)
+   2.3 Compress & save
+   2.4 Success + optional delete original
+3. Video Compressor
+   3.1 Select videos
+   3.2 Compress preview (original vs compressed)
+   3.3 Start compress
+   3.4 Success + optional delete original video
+
+
+CONTACTS
+--------
+Duplicates
+1. Duplicate Names
+2. Duplicate Numbers
+3. Duplicate Emails
+
+Incomplete
+4. Incomplete Names
+5. Incomplete Numbers
+6. Without Name
+
+General
+7. All Contacts
+8. Contact Backup
+9. Backup detail / restore
+
+
+TOOLS - MEDIA & FILES
+---------------------
+
+WA Cleaner
+1. WhatsApp Images (Received / Sent)
+2. WhatsApp Videos (Received / Sent)
+3. WhatsApp Audio (Received / Sent)
+4. WhatsApp Documents
+5. See All lists per media type
+6. Preview / play / select / delete
+
+File Cleaner
+1. Scan oversized / document files
+2. Filter by type (All, PDF, Word, Excel, PowerPoint, Text, HTML)
+3. Sort by size / date
+4. Select / select all / delete
+
+Remove Duplicate
+1. Duplicate Photos
+2. Duplicate Videos
+3. Duplicate Audios
+4. Duplicate Files
+5. Group / flat list selection and delete
+
+AI Cleaner (screen available in app)
+1. Storage usage indicator
+2. Images cleanup
+3. Videos cleanup
+4. APK Files cleanup
+5. Large Files cleanup
+6. See All per category
+7. Preview / play / select / delete
+
+
+TOOLS - APPS
+------------
+
+App Manager
+1. List user-installed apps (size + last used)
+2. Sort by size / usage
+3. Select app
+4. Uninstall app
+5. Usage Access permission gate
+
+Process Manager
+1. Start / intro (Automatic Mode)
+2. List running / background apps
+3. Stop selected processes
+4. App property actions
+   4.1 Open app
+   4.2 Google Play
+   4.3 App Settings
+   4.4 Share APK
+   4.5 Uninstall
+5. Success screen (stopped count)
+
+
+TOOLS - BATTERY
+---------------
+
+Battery Manager
+1. Battery info overview
+2. Battery Information detail
+   2.1 Health
+   2.2 Temperature
+   2.3 Voltage
+   2.4 Capacity
+   2.5 Level
+   2.6 Status
+   2.7 Power Source
+   2.8 Technology
+   2.9 Current Draw
+3. Optimize steps
+   3.1 Screen Timeout
+   3.2 Sound
+   3.3 Brightness
+   3.4 Vibration
+4. Battery tips
+5. Apply selected optimizations
+
+Battery Usage
+1. Apps ranked by battery drain
+2. Drain severity (Heavy / Moderate / Fine)
+3. App usage duration / percent
+4. Open app usage detail
+
+
+TOOLS - ACTIVITY
+----------------
+
+Screen Time
+1. Apps ranked by screen time
+2. Period / breakdown views
+3. App activity detail (daily / hourly)
+
+Notification Stats
+1. Apps ranked by notification count
+2. App activity detail
+
+
+TOOLS - NETWORK
+---------------
+
+Data Usage
+1. Total data usage report
+2. Filter period (This Month / Last Month)
+3. Wi-Fi vs Mobile breakdown
+4. Per-app data usage list
+5. App data usage detail + daily breakdown
+
+Internet Speed Test
+1. Prepare / connect to server
+2. Download speed test
+3. Upload speed test
+4. Result summary
+5. Try again
+
+
+TOOLS - CALENDAR
+----------------
+
+Calendar Cleaner
+1. Untitled events
+2. Repeating events
+3. Past events
+4. Expand category / select all
+5. Delete selected calendar events
+
+
+SETTINGS
+--------
+1. Notifications toggle
+2. Theme (Light / Dark)
+3. Language
+4. Rate Us
+5. Privacy Policy
+6. Share App
+7. Exit
+
+
+PRO / UPGRADE
+-------------
+1. Upgrade to Pro screen
+2. Free trial / weekly / yearly plans
+3. Premium features list
+4. Restore purchases
+
+
+APP FLOW / OTHER
+----------------
+1. Splash
+2. Language selection (first launch)
+3. Onboarding
+4. Dashboard (Home / AI Sort / Compress / Contacts / Tools)
+5. Cleaner Processing screen
+6. Deletion Success screen
+7. Image Viewer
+8. Video Player
+9. Permissions (All Files, Contacts, Calendar, Usage Access, Notification Access, Modify Settings, Accessibility / Automation)

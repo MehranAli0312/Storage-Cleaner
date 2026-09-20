@@ -20,6 +20,7 @@ internal class BrowserDataAutomator(
     private var clearStorageClicks = 0
     private var freeUpSpaceClicks = 0
     private var confirmClicks = 0
+    private var scrollAttempts = 0
     private var lastClickAtMs = 0L
     private var lastConfirmAtMs = 0L
     private var deadlineAtMs = 0L
@@ -46,6 +47,7 @@ internal class BrowserDataAutomator(
         clearStorageClicks = 0
         freeUpSpaceClicks = 0
         confirmClicks = 0
+        scrollAttempts = 0
         lastClickAtMs = 0L
         lastConfirmAtMs = 0L
         deadlineAtMs = 0L
@@ -99,8 +101,10 @@ internal class BrowserDataAutomator(
         val roots = AccessibilityNodeActions.readableRoots(service)
         val clickable = now - lastClickAtMs >= CLICK_RETRY_GAP_MS
 
+        if (dismissDangerousDialog(roots, now)) return
+
         if (hasTriggeredClear() && now - lastClickAtMs >= CONFIRM_GAP_MS) {
-            val confirm = roots.firstNotNullOfOrNull { findConfirmButton(it) }
+            val confirm = roots.firstNotNullOfOrNull { findClearStorageConfirm(it) }
             if (confirm != null && confirmClicks < MAX_CONFIRM_CLICKS &&
                 AccessibilityNodeActions.performClick(confirm)
             ) {
@@ -113,17 +117,18 @@ internal class BrowserDataAutomator(
         }
 
         if (clickable) {
-            val freeUpSpace = AccessibilityNodeActions.findInRoots(roots, FREE_UP_SPACE_TEXTS)
+            val freeUpSpace = findFreeUpSpace(roots)
             if (freeUpSpace != null && freeUpSpaceClicks < MAX_ACTION_CLICKS &&
                 clickUsable(freeUpSpace)
             ) {
                 freeUpSpaceClicks++
+                scrollAttempts = 0
                 lastClickAtMs = now
                 scheduleTick(VERIFY_DELAY_MS)
                 return
             }
 
-            val clearStorage = AccessibilityNodeActions.findInRoots(roots, settingsTexts.clearStorage)
+            val clearStorage = findClearStorage(roots)
             if (clearStorage != null) {
                 if (!AccessibilityNodeActions.isUsable(clearStorage) && initialDataBytes <= 0L) {
                     finishCurrent()
@@ -131,19 +136,32 @@ internal class BrowserDataAutomator(
                 }
                 if (clearStorageClicks < MAX_ACTION_CLICKS && clickUsable(clearStorage)) {
                     clearStorageClicks++
+                    scrollAttempts = 0
                     lastClickAtMs = now
                     scheduleTick(VERIFY_DELAY_MS)
                     return
                 }
             } else if (!hasTriggeredClear() && storageClicks < MAX_STORAGE_CLICKS) {
-                val storage = AccessibilityNodeActions.findInRoots(roots, settingsTexts.storage)
+                val storage = findStorage(roots)
                 if (storage != null && AccessibilityNodeActions.performClick(storage)) {
                     storageClicks++
+                    scrollAttempts = 0
                     lastClickAtMs = now
                     scheduleTick(VERIFY_DELAY_MS)
                     return
                 }
             }
+        }
+
+        if (!hasTriggeredClear() &&
+            scrollAttempts < MAX_SCROLL_ATTEMPTS &&
+            now - lastClickAtMs >= SCROLL_GAP_MS &&
+            AccessibilityNodeActions.scrollForward(roots)
+        ) {
+            scrollAttempts++
+            lastClickAtMs = now
+            scheduleTick(VERIFY_DELAY_MS)
+            return
         }
 
         scheduleTick(TICK_INTERVAL_MS)
@@ -154,13 +172,59 @@ internal class BrowserDataAutomator(
     private fun clickUsable(node: AccessibilityNodeInfo): Boolean =
         AccessibilityNodeActions.isUsable(node) && AccessibilityNodeActions.performClick(node)
 
-    private fun findConfirmButton(root: AccessibilityNodeInfo): AccessibilityNodeInfo? {
-        root.findAccessibilityNodeInfosByViewId(POSITIVE_BUTTON_ID).orEmpty()
-            .firstOrNull { AccessibilityNodeActions.isUsable(it) }
-            ?.let { return it }
+    private fun findFreeUpSpace(roots: List<AccessibilityNodeInfo>): AccessibilityNodeInfo? =
+        AccessibilityNodeActions.findActionInRoots(
+            roots = roots,
+            dedicatedViewIds = emptyList(),
+            allowedTexts = settingsTexts.freeUpSpace,
+            deniedTexts = settingsTexts.dangerousActions,
+            allowPartialLabel = true,
+        )
 
-        return AccessibilityNodeActions.findExactText(root, CONFIRM_TEXTS)
-            ?.takeIf { AccessibilityNodeActions.isButton(it) && AccessibilityNodeActions.isUsable(it) }
+    private fun findClearStorage(roots: List<AccessibilityNodeInfo>): AccessibilityNodeInfo? =
+        AccessibilityNodeActions.findActionInRoots(
+            roots = roots,
+            dedicatedViewIds = CLEAR_STORAGE_VIEW_IDS,
+            allowedTexts = settingsTexts.clearStorage,
+            deniedTexts = settingsTexts.dangerousActions,
+            allowPartialLabel = true,
+        )
+
+    private fun findStorage(roots: List<AccessibilityNodeInfo>): AccessibilityNodeInfo? =
+        AccessibilityNodeActions.findActionInRoots(
+            roots = roots,
+            dedicatedViewIds = STORAGE_VIEW_IDS,
+            allowedTexts = settingsTexts.storage,
+            deniedTexts = settingsTexts.dangerousActions,
+            allowPartialLabel = true,
+        )
+
+    private fun findClearStorageConfirm(root: AccessibilityNodeInfo): AccessibilityNodeInfo? =
+        AccessibilityNodeActions.findSafeConfirmButton(
+            root = root,
+            dialogTexts = settingsTexts.clearStorageDialog,
+            confirmTexts = settingsTexts.clearConfirm,
+            deniedTexts = settingsTexts.uninstall,
+        )
+
+    private fun dismissDangerousDialog(
+        roots: List<AccessibilityNodeInfo>,
+        now: Long,
+    ): Boolean {
+        val dangerous = roots.any { root ->
+            AccessibilityNodeActions.isDeniedOnlyDialog(
+                root = root,
+                deniedTexts = settingsTexts.dangerousActions,
+                allowedDialogTexts = settingsTexts.clearStorageDialog,
+            )
+        }
+        if (!dangerous) return false
+        service.performGlobalAction(AccessibilityService.GLOBAL_ACTION_BACK)
+        clearStorageClicks = 0
+        freeUpSpaceClicks = 0
+        lastClickAtMs = now
+        scheduleTick(VERIFY_DELAY_MS)
+        return true
     }
 
     private fun isDataCleared(): Boolean {
@@ -188,24 +252,32 @@ internal class BrowserDataAutomator(
         const val TICK_INTERVAL_MS = 350L
         const val CLICK_RETRY_GAP_MS = 1_200L
         const val CONFIRM_GAP_MS = 400L
+        const val SCROLL_GAP_MS = 700L
         const val VERIFY_DELAY_MS = 700L
         const val STEP_DELAY_MS = 500L
         const val SETTLE_AFTER_CONFIRM_MS = 2_500L
-        const val TARGET_TIMEOUT_MS = 20_000L
-        const val MAX_STORAGE_CLICKS = 2
-        const val MAX_ACTION_CLICKS = 2
+        const val TARGET_TIMEOUT_MS = 24_000L
+        const val MAX_STORAGE_CLICKS = 4
+        const val MAX_ACTION_CLICKS = 3
         const val MAX_CONFIRM_CLICKS = 2
+        const val MAX_SCROLL_ATTEMPTS = 6
 
-        const val POSITIVE_BUTTON_ID = "android:id/button1"
-
-        val FREE_UP_SPACE_TEXTS = listOf(
-            "Free up space",
-            "Clear all data",
+        val CLEAR_STORAGE_VIEW_IDS = listOf(
+            "com.android.settings:id/clear_data_button",
+            "com.android.settings:id/clear_user_data",
+            "com.samsung.android.settings:id/clear_data_button",
+            "com.samsung.android.settings:id/clear_user_data",
+            "com.oplus.settings:id/clear_data_button",
+            "com.oneplus.settings:id/clear_data_button",
         )
-        val CONFIRM_TEXTS = listOf(
-            "OK",
-            "Delete",
-            "Clear",
+
+        val STORAGE_VIEW_IDS = listOf(
+            "com.android.settings:id/storage_settings",
+            "com.android.settings:id/app_storage",
+            "com.android.settings:id/storage_use",
+            "com.samsung.android.settings:id/storage_settings",
+            "com.oplus.settings:id/storage_settings",
+            "com.oneplus.settings:id/storage_settings",
         )
     }
 }
