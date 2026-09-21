@@ -1,17 +1,15 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 
 import android.content.Context
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupScanKind
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRepository
 import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.VideoCompressor
 import com.phone.cleaner.junk.remover.storage.boost.util.refreshMediaStore
 import com.phone.cleaner.junk.remover.storage.boost.util.states.COMPRESS_PROGRESS_COMPLETE
 import com.phone.cleaner.junk.remover.storage.boost.util.states.CompressedVideo
-import com.phone.cleaner.junk.remover.storage.boost.util.states.MediaLoadingState
 import com.phone.cleaner.junk.remover.storage.boost.util.states.VideoCompressUiState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -21,32 +19,21 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
 class VideoCompressViewModel(
-    private val getMediaFilesUseCase: GetMediaFilesUseCase,
-) : ViewModel() {
+    photoGroupScanRepository: PhotoGroupScanRepository,
+) : PhotoGroupViewModel(photoGroupScanRepository, PhotoGroupScanKind.ALL_VIDEOS) {
 
     companion object {
         const val DEFAULT_COMPRESSION_LEVEL = 50
     }
 
-    private var loadJob: Job? = null
     private var compressJob: Job? = null
     private var saveJob: Job? = null
-
-    private val videosCache = mutableListOf<MediaFile>()
-
-    private var settledWithoutPermission = false
-
-    private val _videosState = MutableStateFlow<MediaLoadingState>(MediaLoadingState.Idle)
-    val videosState: StateFlow<MediaLoadingState> = _videosState.asStateFlow()
 
     private val _selectedVideo = MutableStateFlow<MediaFile?>(null)
     val selectedVideo: StateFlow<MediaFile?> = _selectedVideo.asStateFlow()
@@ -54,59 +41,15 @@ class VideoCompressViewModel(
     private val _compressionLevel = MutableStateFlow(DEFAULT_COMPRESSION_LEVEL)
     val compressionLevel: StateFlow<Int> = _compressionLevel.asStateFlow()
 
-    private val _uiState = MutableStateFlow<VideoCompressUiState>(VideoCompressUiState.Idle)
-    val uiState: StateFlow<VideoCompressUiState> = _uiState.asStateFlow()
+    private val _compressUiState = MutableStateFlow<VideoCompressUiState>(VideoCompressUiState.Idle)
+    val compressUiState: StateFlow<VideoCompressUiState> = _compressUiState.asStateFlow()
 
     private val _errors = MutableSharedFlow<String>(extraBufferCapacity = 1)
     val errors: SharedFlow<String> = _errors.asSharedFlow()
 
-    fun loadVideos(context: Context) {
-        if (!hasStoragePermission(context)) {
-            settledWithoutPermission = true
-            _videosState.value = MediaLoadingState.Complete(emptyList(), true)
-            return
-        }
-        if (settledWithoutPermission) {
-            settledWithoutPermission = false
-            _videosState.value = MediaLoadingState.Idle
-        }
-        if (_videosState.value !is MediaLoadingState.Idle &&
-            _videosState.value !is MediaLoadingState.Error
-        ) {
-            return
-        }
-
-        loadJob?.cancel()
-        videosCache.clear()
-        loadJob = viewModelScope.launch {
-            var lastUpdate = 0L
-            val seen = mutableSetOf<String>()
-            getMediaFilesUseCase.getVideos()
-                .onStart { _videosState.value = MediaLoadingState.Loading }
-                .catch { e ->
-                    _videosState.value = MediaLoadingState.Error(e.message ?: "Error")
-                }
-                .onCompletion { cause ->
-                    if (cause == null) {
-                        _videosState.value = MediaLoadingState.Complete(videosCache.toList())
-                    }
-                }
-                .collect { file ->
-                    if (seen.add(file.path)) {
-                        videosCache.add(file)
-                        val now = System.currentTimeMillis()
-                        if (now - lastUpdate > 200) {
-                            _videosState.value = MediaLoadingState.Success(videosCache.toList())
-                            lastUpdate = now
-                        }
-                    }
-                }
-        }
-    }
-
     fun selectVideo(video: MediaFile) {
         _selectedVideo.value = video
-        _uiState.value = VideoCompressUiState.Idle
+        _compressUiState.value = VideoCompressUiState.Idle
         _compressionLevel.value = DEFAULT_COMPRESSION_LEVEL
     }
 
@@ -114,19 +57,19 @@ class VideoCompressViewModel(
         _compressionLevel.value = level.coerceIn(0, 100)
     }
 
-    fun clearSelection() {
+    fun clearCompressSelection() {
         _selectedVideo.value = null
         _compressionLevel.value = DEFAULT_COMPRESSION_LEVEL
-        _uiState.value = VideoCompressUiState.Idle
+        _compressUiState.value = VideoCompressUiState.Idle
     }
 
     fun compressVideo(context: Context) {
         val original = _selectedVideo.value ?: return
-        if (_uiState.value is VideoCompressUiState.Compressing) return
+        if (_compressUiState.value is VideoCompressUiState.Compressing) return
 
         compressJob?.cancel()
         compressJob = viewModelScope.launch {
-            _uiState.value = VideoCompressUiState.Compressing()
+            _compressUiState.value = VideoCompressUiState.Compressing()
             val result = withContext(Dispatchers.Main) {
                 VideoCompressor.compressVideo(
                     context = context,
@@ -141,7 +84,7 @@ class VideoCompressViewModel(
                     compressedSizeBytes = file.length(),
                 )
             }
-            _uiState.value = when (result) {
+            _compressUiState.value = when (result) {
                 null -> VideoCompressUiState.Error("Compression failed")
                 else -> VideoCompressUiState.Ready(result)
             }
@@ -149,7 +92,7 @@ class VideoCompressViewModel(
     }
 
     private fun updateCompressProgress(progress: Int) {
-        _uiState.update { current ->
+        _compressUiState.update { current ->
             if (current is VideoCompressUiState.Compressing) {
                 val capped = progress.coerceIn(0, COMPRESS_PROGRESS_COMPLETE - 1)
                 VideoCompressUiState.Compressing(maxOf(current.progress, capped))
@@ -160,12 +103,12 @@ class VideoCompressViewModel(
     }
 
     fun saveCompressed(context: Context, deleteOriginal: Boolean = false) {
-        val video = (_uiState.value as? VideoCompressUiState.Ready)?.video ?: return
-        if (_uiState.value is VideoCompressUiState.Saving) return
+        val video = (_compressUiState.value as? VideoCompressUiState.Ready)?.video ?: return
+        if (_compressUiState.value is VideoCompressUiState.Saving) return
 
         saveJob?.cancel()
         saveJob = viewModelScope.launch {
-            _uiState.value = VideoCompressUiState.Saving(video)
+            _compressUiState.value = VideoCompressUiState.Saving(video)
             val saved = withContext(Dispatchers.IO) {
                 val baseName = File(video.original.path).nameWithoutExtension
                 val name = "compressed_${baseName}_${System.currentTimeMillis()}.mp4"
@@ -173,44 +116,27 @@ class VideoCompressViewModel(
             }
             if (!saved) {
                 _errors.tryEmit("save_failed")
-                _uiState.value = VideoCompressUiState.Ready(video)
+                _compressUiState.value = VideoCompressUiState.Ready(video)
                 return@launch
             }
             if (deleteOriginal) {
                 deleteOriginalVideo(context, video.original.path)
             }
-            _uiState.value = VideoCompressUiState.Saved
+            _compressUiState.value = VideoCompressUiState.Saved
         }
     }
 
     private suspend fun deleteOriginalVideo(context: Context, path: String) {
         val result = FileDeleter.deleteFiles(listOf(path), context.contentResolver)
         if (result.deletedCount == 0) return
-        removeFromVideos(path)
+        dropDeletedPaths(setOf(path))
         refreshMediaStore(context, path) {}
-    }
-
-    private fun removeFromVideos(path: String) {
-        if (!videosCache.removeAll { it.path == path }) return
-        val remaining = videosCache.toList()
-        _videosState.update { current ->
-            when (current) {
-                is MediaLoadingState.Success -> MediaLoadingState.Success(remaining)
-                is MediaLoadingState.Complete -> MediaLoadingState.Complete(remaining)
-                else -> current
-            }
-        }
     }
 
     fun savedBytes(video: CompressedVideo): Long =
         (video.original.sizeInBytes - video.compressedSizeBytes).coerceAtLeast(0L)
 
-    private fun hasStoragePermission(context: Context): Boolean {
-        return StoragePermissionCompat.hasStorageAccess(context)
-    }
-
     override fun onCleared() {
-        loadJob?.cancel()
         compressJob?.cancel()
         saveJob?.cancel()
         super.onCleared()

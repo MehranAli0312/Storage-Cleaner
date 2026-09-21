@@ -38,12 +38,18 @@ class GetMediaFilesUseCase(
 
     fun similarImages(): Flow<List<DuplicateGroup>> = repository.similarImageGroups()
 
+    suspend fun getImagesSnapshot(): List<MediaFile> = repository.imagesSnapshot()
+
     suspend fun getDuplicateVideos(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
         findDuplicateGroups(repository.videosSnapshot())
     }
 
     suspend fun getAllVideosSorted(): List<MediaFile> = withContext(Dispatchers.IO) {
         repository.videosSnapshot().sortedByDescending { it.sizeInBytes }
+    }
+
+    suspend fun getAllImagesSorted(): List<MediaFile> = withContext(Dispatchers.IO) {
+        repository.imagesSnapshot().sortedByDescending { it.sizeInBytes }
     }
 
     suspend fun getScreenshotPhotos(): List<MediaFile> = withContext(Dispatchers.IO) {

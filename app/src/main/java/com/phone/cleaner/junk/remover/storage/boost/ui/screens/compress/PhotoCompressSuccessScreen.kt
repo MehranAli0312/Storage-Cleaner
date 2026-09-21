@@ -36,7 +36,7 @@ fun PhotoCompressSuccessScreen(
     vm: PhotoCompressViewModel,
 ) {
     val context = LocalContext.current
-    val uiState by vm.uiState.collectAsStateWithLifecycle()
+    val uiState by vm.compressUiState.collectAsStateWithLifecycle()
     val compressedPhoto = uiState.activeCompressedPhoto()
     val isSaving = uiState is PhotoCompressUiState.Saving
 
@@ -56,7 +56,7 @@ fun PhotoCompressSuccessScreen(
         when (uiState) {
             is PhotoCompressUiState.Saved -> {
                 navigateToCompressDashboard()
-                vm.clearSelection()
+                vm.clearCompressSelection()
             }
 
             else -> Unit
@@ -65,7 +65,7 @@ fun PhotoCompressSuccessScreen(
 
     BackHandler(enabled = !isSaving) {
         navigateToCompressDashboard()
-        vm.clearSelection()
+        vm.clearCompressSelection()
     }
 
     LaunchedEffect(compressedPhoto, uiState) {
@@ -118,7 +118,7 @@ fun PhotoCompressSuccessScreen(
         back = {
             if (navController.acceptNavigationClick()) {
                 navigateToCompressDashboard()
-                vm.clearSelection()
+                vm.clearCompressSelection()
             }
         }
     )

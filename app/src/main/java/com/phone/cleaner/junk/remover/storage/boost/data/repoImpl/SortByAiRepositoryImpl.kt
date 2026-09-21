@@ -1,9 +1,12 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.repoImpl
 
 import android.content.Context
+import com.phone.cleaner.junk.remover.storage.boost.data.local.ImageLabelStore
+import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MlKitImageLabeler
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.SortByAiCategory
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.SortByAiRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
@@ -14,11 +17,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -27,11 +32,17 @@ import java.util.Locale
 class SortByAiRepositoryImpl(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
     private val mlKitImageLabeler: MlKitImageLabeler,
+    private val imageLabelStore: ImageLabelStore,
+    private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
 ) : SortByAiRepository {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private val _uiState = MutableStateFlow<SortByAiUiState>(SortByAiUiState.Idle)
     private var scanJob: Job? = null
+
+    private var scannedVersion: Long? = null
+
+    private var scanningVersion: Long? = null
 
     override fun uiState(): StateFlow<SortByAiUiState> = _uiState.asStateFlow()
 
@@ -72,12 +83,17 @@ class SortByAiRepositoryImpl(
         }
 
         val current = _uiState.value
-        if (!force && current is SortByAiUiState.Content && !current.isPartial) return
-        if (!force && scanJob?.isActive == true) return
+        val currentVersion = mediaLibraryVersionTracker.version(MediaLibraryKind.IMAGES)
+        val isStale = scannedVersion != currentVersion
+        val isScanUpToDate = scanJob?.isActive == true && scanningVersion == currentVersion
 
-        if (force) {
-            scanJob?.cancel()
+        if (!force) {
+            if (!isStale && current is SortByAiUiState.Content && !current.isPartial) return
+            if (isScanUpToDate) return
         }
+
+        scanJob?.cancel()
+        scanningVersion = currentVersion
 
         scanJob = scope.launch {
             val hadCompleteContent = current is SortByAiUiState.Content && !current.isPartial
@@ -90,6 +106,7 @@ class SortByAiRepositoryImpl(
                     scanAndGroupImages()
                 }
             }.onSuccess { categories ->
+                scannedVersion = currentVersion
                 _uiState.value = SortByAiUiState.Content(
                     categories = categories,
                     scannedCount = categories.sumOf { it.count },
@@ -106,27 +123,63 @@ class SortByAiRepositoryImpl(
     }
 
     private suspend fun scanAndGroupImages(): List<SortByAiCategory> {
-        val images = getMediaFilesUseCase.getImages().toList()
+        val images = getMediaFilesUseCase.getImagesSnapshot()
         if (images.isEmpty()) return emptyList()
 
+        val cachedLabels = imageLabelStore.load()
+        val freshLabels = HashMap<String, String>(images.size)
         val grouped = linkedMapOf<String, MutableList<MediaFile>>()
         val titles = linkedMapOf<String, String>()
 
-        images.forEachIndexed { index, image ->
-            val detected = mlKitImageLabeler.detectPrimaryLabel(image.path)
-            val categoryId = detected?.let { normalizeCategoryId(it.text) } ?: OTHER_CATEGORY_ID
-            val categoryTitle = detected?.text?.toDisplayTitle() ?: OTHER_CATEGORY_TITLE
+        var labelledEveryImage = false
+        var lastProgressAt = System.currentTimeMillis()
 
-            titles.putIfAbsent(categoryId, categoryTitle)
-            grouped.getOrPut(categoryId) { mutableListOf() }.add(image)
+        try {
+            images.forEachIndexed { index, image ->
+                currentCoroutineContext().ensureActive()
 
-            if (shouldPublishProgress(index, images.lastIndex)) {
-                publishProgress(grouped, titles, scannedCount = index + 1, totalCount = images.size)
+                val key = labelCacheKey(image)
+                val label = cachedLabels[key] ?: detectLabel(image.path)
+                freshLabels[key] = label
+
+                val categoryId = label.takeIf { it.isNotBlank() }
+                    ?.let { normalizeCategoryId(it) }
+                    ?: OTHER_CATEGORY_ID
+                val categoryTitle = label.takeIf { it.isNotBlank() }
+                    ?.toDisplayTitle()
+                    ?: OTHER_CATEGORY_TITLE
+
+                titles.putIfAbsent(categoryId, categoryTitle)
+                grouped.getOrPut(categoryId) { mutableListOf() }.add(image)
+
+                val now = System.currentTimeMillis()
+                if (index < images.lastIndex && now - lastProgressAt >= PROGRESS_INTERVAL_MS) {
+                    lastProgressAt = now
+                    publishProgress(
+                        grouped = grouped,
+                        titles = titles,
+                        scannedCount = index + 1,
+                        totalCount = images.size,
+                    )
+                }
+            }
+
+            labelledEveryImage = true
+        } finally {
+            withContext(NonCancellable) {
+                val toStore = if (labelledEveryImage) freshLabels else cachedLabels + freshLabels
+                if (toStore != cachedLabels) imageLabelStore.save(toStore)
             }
         }
 
         return buildCategories(grouped, titles)
     }
+
+    private suspend fun detectLabel(path: String): String =
+        mlKitImageLabeler.detectPrimaryLabel(path)?.text.orEmpty()
+
+    private fun labelCacheKey(image: MediaFile): String =
+        "${image.sizeInBytes}|${image.dateModified}|${image.path}"
 
     private fun publishProgress(
         grouped: Map<String, List<MediaFile>>,
@@ -161,9 +214,6 @@ class SortByAiRepositoryImpl(
         )
     }
 
-    private fun shouldPublishProgress(index: Int, lastIndex: Int): Boolean {
-        return index == lastIndex || (index + 1) % PROGRESS_EVERY == 0
-    }
 
     private fun normalizeCategoryId(label: String): String =
         label.trim()
@@ -187,6 +237,6 @@ class SortByAiRepositoryImpl(
     private companion object {
         const val OTHER_CATEGORY_ID = "other"
         const val OTHER_CATEGORY_TITLE = "Other"
-        const val PROGRESS_EVERY = 8
+        const val PROGRESS_INTERVAL_MS = 1_500L
     }
 }

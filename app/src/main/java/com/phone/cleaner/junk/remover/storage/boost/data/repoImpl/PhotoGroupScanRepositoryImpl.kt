@@ -176,6 +176,21 @@ class PhotoGroupScanRepositoryImpl(
         }
     }
 
+    override fun dropDeletedPaths(kind: PhotoGroupScanKind, deleted: Set<String>) {
+        if (deleted.isEmpty()) return
+        val session = sessions.getValue(kind)
+        val content = session.state.value as? DuplicateMediaUiState.Content ?: return
+        scope.launch {
+            publishGroups(
+                kind = kind,
+                session = session,
+                groups = remainingGroupsAfterDelete(kind, content.groups, deleted),
+                persistSummary = true,
+            )
+            session.selectedPaths.update { it - deleted }
+        }
+    }
+
     private suspend fun publishGroups(
         kind: PhotoGroupScanKind,
         session: ScanSession,
@@ -196,6 +211,7 @@ class PhotoGroupScanRepositoryImpl(
     private fun libraryVersionFor(kind: PhotoGroupScanKind): Long = when (kind) {
         PhotoGroupScanKind.SIMILAR,
         PhotoGroupScanKind.DUPLICATE,
+        PhotoGroupScanKind.ALL_PHOTOS,
         PhotoGroupScanKind.SCREENSHOT_PHOTOS,
         -> mediaLibraryVersionTracker.version(MediaLibraryKind.IMAGES)
 
@@ -215,6 +231,10 @@ class PhotoGroupScanRepositoryImpl(
 
         PhotoGroupScanKind.DUPLICATE_VIDEO -> flow {
             emit(getMediaFilesUseCase.getDuplicateVideos())
+        }
+
+        PhotoGroupScanKind.ALL_PHOTOS -> flow {
+            emit(asSingleGroup(getMediaFilesUseCase.getAllImagesSorted()))
         }
 
         PhotoGroupScanKind.ALL_VIDEOS -> flow {
@@ -239,6 +259,7 @@ class PhotoGroupScanRepositoryImpl(
         deleted: Set<String>,
     ): List<DuplicateGroup> {
         return when (kind) {
+            PhotoGroupScanKind.ALL_PHOTOS,
             PhotoGroupScanKind.ALL_VIDEOS,
             PhotoGroupScanKind.SCREENSHOT_PHOTOS,
             PhotoGroupScanKind.TRASH_PHOTOS,

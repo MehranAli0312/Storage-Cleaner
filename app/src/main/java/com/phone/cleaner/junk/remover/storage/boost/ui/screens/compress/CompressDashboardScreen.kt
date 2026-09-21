@@ -56,7 +56,7 @@ fun CompressDashboardScreen(
                 .fillMaxWidth()
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp, vertical = 20.dp),
+                .padding(horizontal = 20.dp, vertical = 30.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             CompressDashboardContent(
@@ -64,7 +64,7 @@ fun CompressDashboardScreen(
                     title = stringResource(R.string.video_compressor),
                     kind = CompressDashboardKind.Videos,
                 ),
-                videoVm = videoVm,
+                viewModel = videoVm,
                 onClick = {
                     if (navController.acceptNavigationClick()) {
                         permissionManager.runWithRoute(NavRoute.VideosCompressScreenRoute.route) {
@@ -79,7 +79,7 @@ fun CompressDashboardScreen(
                     title = stringResource(R.string.photo_compressor),
                     kind = CompressDashboardKind.Photos,
                 ),
-                photoVm = photoVm,
+                viewModel = photoVm,
                 onClick = {
                     if (navController.acceptNavigationClick()) {
                         permissionManager.runWithRoute(NavRoute.PhotoCompressScreenRoute.route) {

@@ -49,4 +49,8 @@ abstract class PhotoGroupViewModel(
     fun deleteSelected(onDone: (DeleteResult) -> Unit = {}) {
         photoGroupScanRepository.deleteSelected(scanKind, onDone)
     }
+
+    fun dropDeletedPaths(paths: Set<String>) {
+        photoGroupScanRepository.dropDeletedPaths(scanKind, paths)
+    }
 }

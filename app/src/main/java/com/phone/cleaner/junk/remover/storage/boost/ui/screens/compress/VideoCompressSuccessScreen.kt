@@ -36,7 +36,7 @@ fun VideoCompressSuccessScreen(
     vm: VideoCompressViewModel,
 ) {
     val context = LocalContext.current
-    val uiState by vm.uiState.collectAsStateWithLifecycle()
+    val uiState by vm.compressUiState.collectAsStateWithLifecycle()
     val compressedVideo = uiState.activeCompressedVideo()
     val isSaving = uiState is VideoCompressUiState.Saving
 
@@ -56,7 +56,7 @@ fun VideoCompressSuccessScreen(
         when (uiState) {
             is VideoCompressUiState.Saved -> {
                 navigateToCompressDashboard()
-                vm.clearSelection()
+                vm.clearCompressSelection()
             }
 
             else -> Unit
@@ -65,7 +65,7 @@ fun VideoCompressSuccessScreen(
 
     BackHandler(enabled = !isSaving) {
         navigateToCompressDashboard()
-        vm.clearSelection()
+        vm.clearCompressSelection()
     }
 
     LaunchedEffect(compressedVideo, uiState) {
@@ -115,7 +115,7 @@ fun VideoCompressSuccessScreen(
         back = {
             if (navController.acceptNavigationClick()) {
                 navigateToCompressDashboard()
-                vm.clearSelection()
+                vm.clearCompressSelection()
             }
         }
     )

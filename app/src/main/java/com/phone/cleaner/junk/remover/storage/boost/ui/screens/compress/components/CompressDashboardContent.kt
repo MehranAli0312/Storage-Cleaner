@@ -3,53 +3,43 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.compone
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.CompressDashboardKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.ContentModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoCompressViewModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.states.mediaItems
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.data.compressDashboardCardState
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoGroupViewModel
 
 @Composable
 fun CompressDashboardContent(
     contentModel: ContentModel,
-    photoVm: PhotoCompressViewModel? = null,
-    videoVm: VideoCompressViewModel? = null,
+    viewModel: PhotoGroupViewModel,
     onClick: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val permissionUiState by LocalAppPermissionManager.current.uiState
         .collectAsStateWithLifecycle()
-    val storageGranted = permissionUiState.isGranted(AppPermission.AllFilesAccess)
+    val hasPermission = permissionUiState.isGranted(AppPermission.AllFilesAccess)
 
-    when (contentModel.kind) {
-        CompressDashboardKind.Photos -> {
-            val vm = photoVm ?: return
-            LaunchedEffect(vm, storageGranted) {
-                vm.loadImages(context)
-            }
-            val state by vm.imagesState.collectAsStateWithLifecycle()
-            CompressDashboardContentBody(
-                contentModel = contentModel,
-                items = state.mediaItems(),
-                onClick = onClick,
-            )
-        }
-
-        CompressDashboardKind.Videos -> {
-            val vm = videoVm ?: return
-            LaunchedEffect(vm, storageGranted) {
-                vm.loadVideos(context)
-            }
-            val state by vm.videosState.collectAsStateWithLifecycle()
-            CompressDashboardContentBody(
-                contentModel = contentModel,
-                items = state.mediaItems(),
-                onClick = onClick,
-            )
-        }
+    LaunchedEffect(hasPermission) {
+        viewModel.loadGroups(context)
     }
+
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val summary by viewModel.summary.collectAsStateWithLifecycle()
+    val cardState = remember(contentModel.kind, uiState, summary) {
+        compressDashboardCardState(
+            kind = contentModel.kind,
+            uiState = uiState,
+            cachedSummary = summary,
+        )
+    }
+
+    CompressDashboardContentBody(
+        contentModel = contentModel,
+        cardState = cardState,
+        onClick = onClick,
+    )
 }

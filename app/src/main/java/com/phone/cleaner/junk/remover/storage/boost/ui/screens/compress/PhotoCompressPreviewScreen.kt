@@ -56,7 +56,7 @@ fun PhotoCompressPreviewScreen(
 ) {
     val context = LocalContext.current
     val selectedPhoto by vm.selectedPhoto.collectAsStateWithLifecycle()
-    val uiState by vm.uiState.collectAsStateWithLifecycle()
+    val uiState by vm.compressUiState.collectAsStateWithLifecycle()
     val compressionLevel by vm.compressionLevel.collectAsStateWithLifecycle()
 
     val photoBytes = selectedPhoto?.sizeInBytes ?: 0L

@@ -7,6 +7,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -14,6 +15,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
+import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaGridShimmer
@@ -21,9 +24,9 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressMediaItem
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.data.compressFiles
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.states.MediaLoadingState
-import com.phone.cleaner.junk.remover.storage.boost.util.states.mediaItems
+import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 
 @Composable
 fun VideosCompressScreen(
@@ -31,14 +34,16 @@ fun VideosCompressScreen(
     vm: VideoCompressViewModel,
 ) {
     val context = LocalContext.current
+    val permissionUiState by LocalAppPermissionManager.current.uiState
+        .collectAsStateWithLifecycle()
+    val hasPermission = permissionUiState.isGranted(AppPermission.AllFilesAccess)
 
-    LaunchedEffect(Unit) {
-        vm.loadVideos(context)
+    LaunchedEffect(hasPermission) {
+        vm.loadGroups(context)
     }
 
-    val state by vm.videosState.collectAsStateWithLifecycle()
-    val allItems = state.mediaItems()
-    val isLoading = state is MediaLoadingState.Loading || state is MediaLoadingState.Idle
+    val uiState by vm.uiState.collectAsStateWithLifecycle()
+    val allItems = remember(uiState) { uiState.compressFiles() }
 
     Column(
         modifier = Modifier
@@ -57,21 +62,38 @@ fun VideosCompressScreen(
             menuItems = { },
         )
 
-        when {
-            isLoading -> MediaGridShimmer(modifier = Modifier.weight(1f))
-            allItems.isEmpty() -> MediaEmptyHint(modifier = Modifier.weight(1f))
-            else -> CompressMediaItem(
+        when (val state = uiState) {
+            is DuplicateMediaUiState.Idle,
+            is DuplicateMediaUiState.Loading -> MediaGridShimmer(modifier = Modifier.weight(1f))
+
+            is DuplicateMediaUiState.PermissionRequired -> MediaEmptyHint(
                 modifier = Modifier.weight(1f),
-                cell = 2,
-                items = allItems,
-                onItemClick = { video ->
-                    if (navController.acceptNavigationClick()) {
-                        vm.selectVideo(video)
-                        navController.navigate(NavRoute.VideoCompressPreviewScreenRoute.route)
-                    }
-                },
+                message = stringResource(R.string.storage_permission_required),
             )
+
+            is DuplicateMediaUiState.Error -> MediaEmptyHint(
+                modifier = Modifier.weight(1f),
+                message = state.message,
+            )
+
+            is DuplicateMediaUiState.Content -> if (allItems.isEmpty()) {
+                MediaEmptyHint(
+                    modifier = Modifier.weight(1f),
+                    message = stringResource(R.string.no_videos_found),
+                )
+            } else {
+                CompressMediaItem(
+                    modifier = Modifier.weight(1f),
+                    cell = 2,
+                    items = allItems,
+                    onItemClick = { video ->
+                        if (navController.acceptNavigationClick()) {
+                            vm.selectVideo(video)
+                            navController.navigate(NavRoute.VideoCompressPreviewScreenRoute.route)
+                        }
+                    },
+                )
+            }
         }
     }
 }
-

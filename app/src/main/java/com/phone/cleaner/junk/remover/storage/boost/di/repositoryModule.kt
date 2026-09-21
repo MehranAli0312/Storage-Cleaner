@@ -129,6 +129,8 @@ val repositoryModule = module {
         SortByAiRepositoryImpl(
             getMediaFilesUseCase = get(),
             mlKitImageLabeler = get(),
+            imageLabelStore = get(),
+            mediaLibraryVersionTracker = get(),
         )
     }
 

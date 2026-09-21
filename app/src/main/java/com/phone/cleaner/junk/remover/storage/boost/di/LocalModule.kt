@@ -3,6 +3,7 @@ package com.phone.cleaner.junk.remover.storage.boost.di
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AllDocumentsSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AudioDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AppDataStore
+import com.phone.cleaner.junk.remover.storage.boost.data.local.ImageLabelStore
 import com.phone.cleaner.junk.remover.storage.boost.data.local.PerceptualHashStore
 import com.phone.cleaner.junk.remover.storage.boost.data.local.SimilarImageScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.PhotoGroupSummaryStore
@@ -48,6 +49,7 @@ val localModule = module {
     single { AllDocumentsSource() }
 
     single { AppDataStore(get()) }
+    single { ImageLabelStore(androidContext()) }
     single { PerceptualHashStore(androidContext()) }
     single { SimilarImageScanner(get()) }
     single { PhotoGroupSummaryStore(androidContext()) }

@@ -55,7 +55,7 @@ fun VideoCompressPreviewScreen(
 ) {
     val context = LocalContext.current
     val selectedVideo by vm.selectedVideo.collectAsStateWithLifecycle()
-    val uiState by vm.uiState.collectAsStateWithLifecycle()
+    val uiState by vm.compressUiState.collectAsStateWithLifecycle()
     val compressionLevel by vm.compressionLevel.collectAsStateWithLifecycle()
 
     val videoBytes = selectedVideo?.sizeInBytes ?: 0L
