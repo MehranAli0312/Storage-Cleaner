@@ -8,8 +8,6 @@ import android.provider.MediaStore
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaType
 import com.phone.cleaner.junk.remover.storage.boost.util.SpecialMediaFilters
-import com.phone.cleaner.junk.remover.storage.boost.util.toReadableDate
-import com.phone.cleaner.junk.remover.storage.boost.util.toReadableSize
 import java.io.File
 import android.net.Uri
 import com.phone.cleaner.junk.remover.storage.boost.util.SpecialMediaFilters.isVideoFile
@@ -158,8 +156,6 @@ class TrashMediaScanner(
             result += MediaFile(
                 path = contentUri.toString(),
                 name = name,
-                readableSize = size.toReadableSize(),
-                readableDate = date.toReadableDate(),
                 sizeInBytes = size,
                 dateModified = date,
                 mediaType = mediaType,
@@ -187,8 +183,6 @@ class TrashMediaScanner(
         result += MediaFile(
             path = path,
             name = file.name,
-            readableSize = size.toReadableSize(),
-            readableDate = dateModified.toReadableDate(),
             sizeInBytes = size,
             dateModified = dateModified,
             mediaType = mediaType,

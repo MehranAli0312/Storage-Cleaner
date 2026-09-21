@@ -21,6 +21,36 @@ val tempFileExtensions = setOf(
 
 val cacheFolderNames = setOf(
     "cache",
+    "caches",
+    ".cache",
+    ".caches",
+    "cachedata",
+    "cache_data",
+    "imagecache",
+    "image_cache",
+    "videocache",
+    "video_cache",
+    "webcache",
+    "web_cache",
+    "diskcache",
+    "disk_cache",
+    "localcache",
+    ".localcache",
+    "glidecache",
+    ".glide",
+)
+
+val appLeftoverFolderNames = setOf(
+    ".offline",
+    ".preload",
+    ".ads",
+    ".adcache",
+    "mxplayerad",
+    ".system_config",
+    ".datastorage",
+    ".utsystemconfig",
+    ".push_deviceid",
+    ".tcookieid",
 )
 
 val thumbnailFolderNames = setOf(

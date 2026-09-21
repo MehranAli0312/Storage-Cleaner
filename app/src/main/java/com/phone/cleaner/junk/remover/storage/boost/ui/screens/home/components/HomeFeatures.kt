@@ -38,14 +38,7 @@ fun HomeFeatures(
                 .clip(shape)
 
         ) {
-            when (cardState) {
-                is HomeFeatureCardState.Loading -> HomeFeatureLoadingBackground(type = cardState.type)
-                is HomeFeatureCardState.Empty -> HomeFeatureEmptyBackground(type = cardState.type)
-                is HomeFeatureCardState.Ready -> HomeFeatureReadyBackground(
-                    thumbnailPath = cardState.thumbnailPath,
-                    iconRes = cardState.iconRes,
-                )
-            }
+            HomeFeatureBackground(cardState = cardState)
         }
         Spacer(Modifier.height(10.dp))
         Text(

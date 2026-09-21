@@ -41,8 +41,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.H
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomePhotoCleanupRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeSection
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeVideoCleanupRow
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.duplicateGroupCardState
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.duplicateMediaFilesCardState
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.rememberPhotoGroupCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureEmptyType
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllVideosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewModel
@@ -69,12 +68,6 @@ fun HomeScreen(
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val storageSpecs by viewModel.storageSpecs.collectAsStateWithLifecycle()
-    val similarUiState by similarPhotoViewModel.uiState.collectAsStateWithLifecycle()
-    val duplicateUiState by duplicatePhotoViewModel.uiState.collectAsStateWithLifecycle()
-    val screenshotUiState by screenshotPhotosViewModel.uiState.collectAsStateWithLifecycle()
-    val trashUiState by trashPhotosViewModel.uiState.collectAsStateWithLifecycle()
-    val allVideosUiState by allVideosViewModel.uiState.collectAsStateWithLifecycle()
-    val duplicateVideoUiState by duplicateVideoViewModel.uiState.collectAsStateWithLifecycle()
     val permissionManager = LocalAppPermissionManager.current
     val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
     val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
@@ -83,47 +76,31 @@ fun HomeScreen(
 
     OnResumeEffect {
         viewModel.refreshStorageSpecs()
+        viewModel.syncStorageAccess()
         viewModel.syncAutomationAccess()
     }
 
     LaunchedEffect(hasAllFilesAccess) {
-        if (hasAllFilesAccess) {
-            similarPhotoViewModel.loadGroups(context)
-            duplicatePhotoViewModel.loadGroups(context)
-            screenshotPhotosViewModel.loadGroups(context)
-            trashPhotosViewModel.loadGroups(context)
-            allVideosViewModel.loadGroups(context)
-            duplicateVideoViewModel.loadGroups(context)
-        }
+        similarPhotoViewModel.loadGroups(context)
+        duplicatePhotoViewModel.loadGroups(context)
+        screenshotPhotosViewModel.loadGroups(context)
+        trashPhotosViewModel.loadGroups(context)
+        allVideosViewModel.loadGroups(context)
+        duplicateVideoViewModel.loadGroups(context)
     }
 
-    val similarCardState = remember(similarUiState) {
-        duplicateGroupCardState(uiState = similarUiState)
-    }
-    val duplicatePhotoCardState = remember(duplicateUiState) {
-        duplicateGroupCardState(
-            uiState = duplicateUiState,
-            emptyType = HomeFeatureEmptyType.Photo,
-        )
-    }
-    val screenshotCardState = remember(screenshotUiState) {
-        duplicateMediaFilesCardState(uiState = screenshotUiState)
-    }
-    val trashCardState = remember(trashUiState) {
-        duplicateMediaFilesCardState(uiState = trashUiState)
-    }
-    val allVideosCardState = remember(allVideosUiState) {
-        duplicateMediaFilesCardState(
-            uiState = allVideosUiState,
-            emptyType = HomeFeatureEmptyType.Video,
-        )
-    }
-    val duplicateVideoCardState = remember(duplicateVideoUiState) {
-        duplicateGroupCardState(
-            uiState = duplicateVideoUiState,
-            emptyType = HomeFeatureEmptyType.Video,
-        )
-    }
+    val similarCardState = rememberPhotoGroupCardState(similarPhotoViewModel)
+    val duplicatePhotoCardState = rememberPhotoGroupCardState(duplicatePhotoViewModel)
+    val screenshotCardState = rememberPhotoGroupCardState(screenshotPhotosViewModel)
+    val trashCardState = rememberPhotoGroupCardState(trashPhotosViewModel)
+    val allVideosCardState = rememberPhotoGroupCardState(
+        viewModel = allVideosViewModel,
+        emptyType = HomeFeatureEmptyType.Video,
+    )
+    val duplicateVideoCardState = rememberPhotoGroupCardState(
+        viewModel = duplicateVideoViewModel,
+        emptyType = HomeFeatureEmptyType.Video,
+    )
 
     Column(
         modifier = Modifier

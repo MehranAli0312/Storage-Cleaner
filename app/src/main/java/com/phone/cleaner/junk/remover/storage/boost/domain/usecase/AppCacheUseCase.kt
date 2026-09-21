@@ -5,7 +5,9 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppCacheReposito
 class AppCacheUseCase(
     private val appCacheRepository: AppCacheRepository,
 ) {
-    fun hasAccess() = appCacheRepository.hasAccess()
+    fun canScan() = appCacheRepository.canScan()
+
+    fun canClean() = appCacheRepository.canClean()
 
     fun scanAppCaches() = appCacheRepository.scanAppCaches()
 

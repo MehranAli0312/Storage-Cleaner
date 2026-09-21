@@ -20,7 +20,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
@@ -57,8 +56,6 @@ fun RemoveDuplicateScreen(
 ) {
     val context = LocalContext.current
     val permissionManager = LocalAppPermissionManager.current
-    val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
-    val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
 
     val duplicatePhotoUiState by duplicatePhotoViewModel.uiState.collectAsStateWithLifecycle()
     val duplicateVideoUiState by duplicateVideoViewModel.uiState.collectAsStateWithLifecycle()
@@ -66,12 +63,10 @@ fun RemoveDuplicateScreen(
     val duplicateFileUiState by duplicateFileViewModel.uiState.collectAsStateWithLifecycle()
 
     OnResumeEffect {
-        if (hasAllFilesAccess) {
-            duplicatePhotoViewModel.loadGroups(context)
-            duplicateVideoViewModel.loadGroups(context)
-            duplicateAudioViewModel.loadDuplicates(context)
-            duplicateFileViewModel.loadDuplicates(context)
-        }
+        duplicatePhotoViewModel.loadGroups(context)
+        duplicateVideoViewModel.loadGroups(context)
+        duplicateAudioViewModel.loadDuplicates(context)
+        duplicateFileViewModel.loadDuplicates(context)
     }
 
     val features = listOf(

@@ -6,8 +6,6 @@ import android.os.Build
 import android.provider.MediaStore
 import androidx.core.database.getStringOrNull
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
-import com.phone.cleaner.junk.remover.storage.boost.util.toReadableDate
-import com.phone.cleaner.junk.remover.storage.boost.util.toReadableSize
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -74,7 +72,7 @@ class ImageDataSource {
                 val path = cur.getStringOrNull(pathColumn) ?: continue
 
                 val file = File(path)
-                if (file.exists() && file.length() > 0L) {
+                if (file.length() > 0L) {
                     val name = cur.getString(nameColumn) ?: file.name
                     val size = cur.getLong(sizeColumn)
                     val dateModified = cur.getLong(dateColumn)
@@ -82,8 +80,6 @@ class ImageDataSource {
                     val entity = MediaFile(
                         path,
                         name,
-                        size.toReadableSize(),
-                        dateModified.toReadableDate(),
                         size,
                         dateModified
                     )

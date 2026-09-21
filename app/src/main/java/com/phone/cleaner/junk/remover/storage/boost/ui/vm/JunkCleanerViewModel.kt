@@ -30,6 +30,8 @@ class JunkCleanerViewModel(
 
     fun scanAll() = junkCleanerRepository.scanAll()
 
+    fun syncStorageAccess() = junkCleanerRepository.syncStorageAccess()
+
     fun syncAutomationAccess() = junkCleanerRepository.syncAutomationAccess()
 
     suspend fun cleanSelected(): Long = junkCleanerRepository.cleanSelected()

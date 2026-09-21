@@ -46,6 +46,7 @@ fun HomeFeatureTile(
     } else {
         Modifier
     }
+    val subtitle = tileSubtitle(cardState)
 
     Box(
         modifier = modifier
@@ -53,14 +54,7 @@ fun HomeFeatureTile(
             .then(clickModifier)
             .clip(TileShape),
     ) {
-        when (cardState) {
-            is HomeFeatureCardState.Loading -> HomeFeatureLoadingBackground(type = cardState.type)
-            is HomeFeatureCardState.Empty -> HomeFeatureEmptyBackground(type = cardState.type)
-            is HomeFeatureCardState.Ready -> HomeFeatureReadyBackground(
-                thumbnailPath = cardState.thumbnailPath,
-                iconRes = cardState.iconRes,
-            )
-        }
+        HomeFeatureBackground(cardState = cardState)
 
         Box(
             modifier = Modifier
@@ -85,14 +79,10 @@ fun HomeFeatureTile(
                 overflow = TextOverflow.Ellipsis,
             )
 
-            if (cardState is HomeFeatureCardState.Ready) {
+            if (subtitle != null) {
                 Spacer(modifier = Modifier.height(3.dp))
                 Text(
-                    text = stringResource(
-                        R.string.home_tile_count_size,
-                        cardState.itemCount,
-                        cardState.sizeLabel,
-                    ),
+                    text = subtitle,
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 10.sp,
                         lineHeight = 10.sp,
@@ -105,4 +95,19 @@ fun HomeFeatureTile(
             }
         }
     }
+}
+
+@Composable
+private fun tileSubtitle(cardState: HomeFeatureCardState): String? = when (cardState) {
+    is HomeFeatureCardState.Ready -> stringResource(
+        R.string.home_tile_count_size,
+        cardState.itemCount,
+        cardState.sizeLabel,
+    )
+
+    is HomeFeatureCardState.Loading -> stringResource(R.string.scanning)
+    is HomeFeatureCardState.Retry -> stringResource(R.string.speed_test_try_again)
+    is HomeFeatureCardState.Locked,
+    is HomeFeatureCardState.Empty,
+    -> null
 }

@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.common.junk
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -115,10 +116,9 @@ fun JunkCategoryHeaderRow(
         }
 
         if (isLocked) {
-            Icon(
+            Image(
                 painter = painterResource(R.drawable.ic_warning),
                 contentDescription = stringResource(R.string.permission_needed),
-                tint = MaterialTheme.colorScheme.error,
                 modifier = Modifier
                     .size(24.dp)
                     .bounceClick(onClick = onLockedClick),

@@ -10,11 +10,12 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.UsageAccessHelper
 
 class BrowserAppsScanner(private val context: Context) {
 
-    fun hasAccess(): Boolean =
-        UsageAccessHelper.isGranted(context) && CleanerAccessibilityStatus.isEnabled(context)
+    fun canScan(): Boolean = UsageAccessHelper.isGranted(context)
+
+    fun canClean(): Boolean = canScan() && CleanerAccessibilityStatus.isEnabled(context)
 
     fun scanBrowsers(): List<BrowserApp> {
-        if (!hasAccess()) return emptyList()
+        if (!canScan()) return emptyList()
 
         val packageManager = context.packageManager
         val defaultBrowser = defaultBrowserPackage(packageManager)

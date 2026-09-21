@@ -14,7 +14,7 @@ class BrowserDataCleaner(
         packageNames: List<String>,
         onProgress: (current: Int, total: Int) -> Unit,
     ): AutomationCleanResult {
-        if (packageNames.isEmpty() || !browserAppsScanner.hasAccess()) return AutomationCleanResult()
+        if (packageNames.isEmpty() || !browserAppsScanner.canClean()) return AutomationCleanResult()
 
         val beforeBytes = withContext(Dispatchers.IO) { browserAppsScanner.totalDataBytes(packageNames) }
         val isStoppedByUser = automationRunner.run(

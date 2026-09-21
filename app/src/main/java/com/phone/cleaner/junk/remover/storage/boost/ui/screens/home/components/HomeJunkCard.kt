@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategoryGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.StorageSpecs
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.homeJunkRingValue
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.homeJunkTileValue
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingDividerVertical
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleanerUiState
@@ -73,7 +74,11 @@ fun HomeJunkCard(
         modifier = modifier
             .fillMaxWidth()
             .clickable {
-                if (uiState.isScanning) scanAttentionTrigger++ else onClick()
+                when {
+                    uiState.isScanning -> scanAttentionTrigger++
+                    !hasStorageAccess -> onStorageAccessClick()
+                    else -> onClick()
+                }
             },
         shape = CardShape,
         colors = CardDefaults.cardColors(containerColor = colorScheme.secondaryContainer),
@@ -86,9 +91,12 @@ fun HomeJunkCard(
         ) {
             Row(modifier = Modifier.fillMaxWidth()) {
                 HomeJunkScanRing(
-                    isScanning = uiState.isScanning,
-                    scanProgress = uiState.scanProgress,
-                    sizeLabel = uiState.totalSelectedSizeBytes.formatStorageSize(),
+                    value = homeJunkRingValue(
+                        hasStorageAccess = hasStorageAccess,
+                        isScanning = uiState.isScanning,
+                        scanProgress = uiState.scanProgress,
+                        sizeLabel = uiState.totalSelectedSizeBytes.formatStorageSize(),
+                    ),
                     attentionTrigger = scanAttentionTrigger,
                     modifier = Modifier
                         .weight(1f)
@@ -132,6 +140,11 @@ fun HomeJunkCard(
                     Spacer(modifier = Modifier.height(16.dp))
 
                     CleanNowButton(
+                        label = if (hasStorageAccess) {
+                            stringResource(R.string.clean_now)
+                        } else {
+                            stringResource(R.string.allow_access)
+                        },
                         modifier = Modifier.padding(),
                     )
                 }
@@ -167,7 +180,7 @@ fun HomeJunkCard(
                     iconRes = R.drawable.ic_junk_tile_cache,
                     title = stringResource(R.string.cache_files),
                     value = homeJunkTileValue(
-                        hasAccess = uiState.hasAutomationAccess,
+                        hasAccess = uiState.canScanAutomation,
                         isScanning = uiState.isScanning,
                         sizeBytes = uiState.groupSizeBytes(JunkCategoryGroup.AUTO_CLEAN),
                     ),
@@ -192,6 +205,7 @@ fun HomeJunkCard(
 
 @Composable
 private fun CleanNowButton(
+    label: String,
     modifier: Modifier = Modifier,
 ) {
     val colorScheme = MaterialTheme.colorScheme
@@ -218,7 +232,7 @@ private fun CleanNowButton(
         horizontalArrangement = Arrangement.Center
     ) {
         Text(
-            text = stringResource(R.string.clean_now),
+            text = label,
             style = MaterialTheme.typography.labelLarge.copy(
                 fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,

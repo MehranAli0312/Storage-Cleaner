@@ -5,7 +5,9 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BrowserDataRepos
 class BrowserDataUseCase(
     private val browserDataRepository: BrowserDataRepository,
 ) {
-    fun hasAccess() = browserDataRepository.hasAccess()
+    fun canScan() = browserDataRepository.canScan()
+
+    fun canClean() = browserDataRepository.canClean()
 
     fun scanBrowsers() = browserDataRepository.scanBrowsers()
 

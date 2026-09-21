@@ -3,6 +3,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupScanKind
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupSummary
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRepository
 import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
@@ -15,6 +16,9 @@ abstract class PhotoGroupViewModel(
 
     val uiState: StateFlow<DuplicateMediaUiState> =
         photoGroupScanRepository.uiState(scanKind)
+
+    val summary: StateFlow<PhotoGroupSummary?> =
+        photoGroupScanRepository.summary(scanKind)
 
     val selectedPaths: StateFlow<Set<String>> =
         photoGroupScanRepository.selectedPaths(scanKind)

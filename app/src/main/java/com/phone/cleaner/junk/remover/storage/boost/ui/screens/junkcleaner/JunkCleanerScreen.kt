@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
@@ -68,6 +69,7 @@ fun JunkCleanerScreen(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 permissionManager.refresh()
+                viewModel.syncStorageAccess()
                 viewModel.syncAutomationAccess()
             }
         }
@@ -128,10 +130,21 @@ fun JunkCleanerScreen(
                     ) { category ->
                         JunkCategoryCard(
                             category = category,
-                            isLocked = category.type.requiresAutomationAccess && !uiState.hasAutomationAccess,
+                            isLocked = if (category.type.requiresAutomationAccess) {
+                                !uiState.hasAutomationAccess
+                            } else {
+                                !uiState.hasStorageAccess
+                            },
                             onExpandClick = { viewModel.toggleCategoryExpand(category.type) },
                             onSelectAllClick = { viewModel.toggleCategorySelectAll(category.type) },
                             onLockedClick = {
+                                if (!category.type.requiresAutomationAccess) {
+                                    permissionManager.openPermissionSettings(
+                                        context,
+                                        AppPermission.AllFilesAccess,
+                                    )
+                                    return@JunkCategoryCard
+                                }
                                 val nextStep = AppCacheAccessStep.next(context)
                                 if (nextStep == null) {
                                     viewModel.syncAutomationAccess()

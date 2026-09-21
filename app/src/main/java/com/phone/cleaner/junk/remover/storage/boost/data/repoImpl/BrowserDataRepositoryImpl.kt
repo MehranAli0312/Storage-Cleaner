@@ -10,7 +10,9 @@ class BrowserDataRepositoryImpl(
     private val browserAppsScanner: BrowserAppsScanner,
     private val browserDataCleaner: BrowserDataCleaner,
 ) : BrowserDataRepository {
-    override fun hasAccess(): Boolean = browserAppsScanner.hasAccess()
+    override fun canScan(): Boolean = browserAppsScanner.canScan()
+
+    override fun canClean(): Boolean = browserAppsScanner.canClean()
 
     override fun scanBrowsers(): List<BrowserApp> = browserAppsScanner.scanBrowsers()
 

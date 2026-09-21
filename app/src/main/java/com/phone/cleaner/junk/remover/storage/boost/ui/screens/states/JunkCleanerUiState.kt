@@ -9,6 +9,8 @@ data class JunkCleanerUiState(
     val categories: List<JunkCategory> = JunkCategoryType.displayOrder.map { JunkCategory(type = it) },
     val isScanning: Boolean = false,
     val scanProgress: Int = 0,
+    val hasStorageAccess: Boolean = false,
+    val canScanAutomation: Boolean = false,
     val hasAutomationAccess: Boolean = false,
     val isCleaning: Boolean = false,
     val lastFreedBytes: Long = 0L,

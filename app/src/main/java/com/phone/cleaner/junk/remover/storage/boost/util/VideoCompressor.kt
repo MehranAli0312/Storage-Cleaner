@@ -34,7 +34,7 @@ import kotlin.math.sqrt
 @UnstableApi
 object VideoCompressor {
 
-    private const val MOVIES_SUBDIR = "CompressedVideos"
+    private const val MOVIES_SUBDIR = COMPRESSED_VIDEOS_FOLDER
     private const val PROGRESS_POLL_INTERVAL_MS = 200L
     private const val MIN_TARGET_BITRATE = 200_000
     private const val MAX_TARGET_BITRATE = 10_000_000

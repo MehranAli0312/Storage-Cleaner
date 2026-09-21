@@ -26,13 +26,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.ContactBackupSummary
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.backup.components.ContactBackupActionButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.backup.components.ContactBackupListCard
@@ -49,6 +49,7 @@ fun ContactBackupsScreen(
     viewModel: ContactBackupsViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
+    val permissionManager = LocalAppPermissionManager.current
 
     ContactPermissionLoadEffect { force ->
         viewModel.load(context)
@@ -122,11 +123,13 @@ fun ContactBackupsScreen(
                                     backup = backup,
                                     isDeleting = state.deletingBackupId == backup.id,
                                     onClick = {
-                                        navController.navigateOnClick(
-                                            NavRoute.ContactBackupDetailScreenRoute.createRoute(
-                                                backup.id
-                                            ),
-                                        )
+                                        val route = NavRoute.ContactBackupDetailScreenRoute
+                                            .createRoute(backup.id)
+                                        if (navController.acceptNavigationClick()) {
+                                            permissionManager.runWithRoute(route) {
+                                                navController.navigate(route)
+                                            }
+                                        }
                                     },
                                     onDelete = { backupPendingDelete = backup },
                                 )
@@ -143,9 +146,11 @@ fun ContactBackupsScreen(
                     onClick = {
                         if (navController.acceptNavigationClick()) {
                             viewModel.createBackup(context) { backupId ->
-                                navController.navigate(
-                                    NavRoute.ContactBackupDetailScreenRoute.createRoute(backupId),
-                                )
+                                val route = NavRoute.ContactBackupDetailScreenRoute
+                                    .createRoute(backupId)
+                                permissionManager.runWithRoute(route) {
+                                    navController.navigate(route)
+                                }
                             }
                         }
                     },

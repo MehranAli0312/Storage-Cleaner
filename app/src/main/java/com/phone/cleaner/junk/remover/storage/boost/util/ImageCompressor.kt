@@ -13,7 +13,7 @@ import java.io.FileOutputStream
 
 object ImageCompressor {
 
-    private const val PICTURES_SUBDIR = "CompressedPhotos"
+    private const val PICTURES_SUBDIR = COMPRESSED_PHOTOS_FOLDER
 
     fun compressImage(
         context: Context,

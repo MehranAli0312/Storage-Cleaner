@@ -9,6 +9,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaF
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.RandomAccessFile
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -46,6 +47,29 @@ fun File.contentHash(bufferSize: Int = 8 * 1024): String? {
                 digest.update(buffer, 0, read)
                 read = input.read(buffer)
             }
+        }
+        digest.digest().joinToString("") { "%02x".format(it) }
+    } catch (e: Exception) {
+        null
+    }
+}
+
+const val PARTIAL_HASH_WINDOW_BYTES = 64 * 1024
+
+fun File.partialContentHash(windowSize: Int = PARTIAL_HASH_WINDOW_BYTES): String? {
+    val length = length()
+    if (length <= 0L) return null
+    if (length <= windowSize * 2L) return contentHash()
+
+    return try {
+        val digest = MessageDigest.getInstance("MD5")
+        val buffer = ByteArray(windowSize)
+        RandomAccessFile(this, "r").use { file ->
+            file.readFully(buffer)
+            digest.update(buffer)
+            file.seek(length - windowSize)
+            file.readFully(buffer)
+            digest.update(buffer)
         }
         digest.digest().joinToString("") { "%02x".format(it) }
     } catch (e: Exception) {

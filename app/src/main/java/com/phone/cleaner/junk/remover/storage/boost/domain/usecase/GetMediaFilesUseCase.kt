@@ -3,9 +3,10 @@ package com.phone.cleaner.junk.remover.storage.boost.domain.usecase
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.MediaFilesRepository
-import com.phone.cleaner.junk.remover.storage.boost.util.PerceptualImageHash
+import com.phone.cleaner.junk.remover.storage.boost.util.PARTIAL_HASH_WINDOW_BYTES
 import com.phone.cleaner.junk.remover.storage.boost.util.SpecialMediaFilters.isScreenshot
 import com.phone.cleaner.junk.remover.storage.boost.util.contentHash
+import com.phone.cleaner.junk.remover.storage.boost.util.partialContentHash
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -32,32 +33,21 @@ class GetMediaFilesUseCase(
     }
 
     suspend fun getDuplicateImages(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
-        val allImages = repository.getImagesFromStorage().toList()
-        findDuplicateGroups(allImages)
+        findDuplicateGroups(repository.imagesSnapshot())
     }
 
-    suspend fun getSimilarImages(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
-        val allImages = repository.getImagesFromStorage().toList()
-        val context = coroutineContext
-        PerceptualImageHash.findSimilarGroups(allImages) {
-            context.ensureActive()
-        }
-    }
+    fun similarImages(): Flow<List<DuplicateGroup>> = repository.similarImageGroups()
 
     suspend fun getDuplicateVideos(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
-        val allVideos = repository.getVideosFromStorage().toList()
-        findDuplicateGroups(allVideos)
+        findDuplicateGroups(repository.videosSnapshot())
     }
 
     suspend fun getAllVideosSorted(): List<MediaFile> = withContext(Dispatchers.IO) {
-        repository.getVideosFromStorage()
-            .toList()
-            .sortedByDescending { it.sizeInBytes }
+        repository.videosSnapshot().sortedByDescending { it.sizeInBytes }
     }
 
     suspend fun getScreenshotPhotos(): List<MediaFile> = withContext(Dispatchers.IO) {
-        repository.getImagesFromStorage()
-            .toList()
+        repository.imagesSnapshot()
             .filter { it.isScreenshot() }
             .sortedByDescending { it.dateModified }
     }
@@ -67,8 +57,7 @@ class GetMediaFilesUseCase(
     }
 
     suspend fun getDuplicateAudios(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
-        val allAudios = repository.getAudiosFromStorage().toList()
-        findDuplicateGroups(allAudios)
+        findDuplicateGroups(repository.audiosSnapshot())
     }
 
     private suspend fun findDuplicateGroups(files: List<MediaFile>): List<DuplicateGroup> {
@@ -79,15 +68,31 @@ class GetMediaFilesUseCase(
             .groupBy { it.sizeInBytes }
             .filterValues { it.size > 1 }
 
-        for (sameSize in bySize.values) {
+        for ((sizeInBytes, sameSize) in bySize) {
             currentCoroutineContext().ensureActive()
 
-            sameSize
-                .groupBy { File(it.path).contentHash() }
+            val partialHashCoversWholeFile = sizeInBytes <= PARTIAL_HASH_WINDOW_BYTES * 2L
+
+            val byPartialHash = sameSize
+                .groupBy { File(it.path).partialContentHash() }
                 .filterKeys { it != null }
                 .filterValues { it.size > 1 }
-                .values
-                .forEach { duplicates -> result += DuplicateGroup(duplicates) }
+
+            for (candidates in byPartialHash.values) {
+                currentCoroutineContext().ensureActive()
+
+                if (partialHashCoversWholeFile) {
+                    result += DuplicateGroup(candidates)
+                    continue
+                }
+
+                candidates
+                    .groupBy { File(it.path).contentHash() }
+                    .filterKeys { it != null }
+                    .filterValues { it.size > 1 }
+                    .values
+                    .forEach { duplicates -> result += DuplicateGroup(duplicates) }
+            }
         }
 
         return result.sortedByDescending { it.totalSizeInBytes }

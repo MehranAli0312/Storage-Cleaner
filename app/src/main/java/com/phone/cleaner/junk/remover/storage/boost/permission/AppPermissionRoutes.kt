@@ -6,6 +6,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 object AppPermissionRoutes {
 
     private val allFilesAccessRoutes = setOf(
+        NavRoute.AiSmartScreenRoute.route,
         NavRoute.JunkCleanerScreenRoute.route,
         NavRoute.AiCleanerScreenRoute.route,
         NavRoute.WACleanerScreenRoute.route,
@@ -32,6 +33,7 @@ object AppPermissionRoutes {
     )
 
     private val usageAccessRoutes = setOf(
+        NavRoute.FixMyPhoneScreenRoute.route,
         NavRoute.AppCleanerScreenRoute.route,
         NavRoute.ProcessManagerScreenRoute.createRoute(),
         NavRoute.ProcessManagerStartScreenRoute.route,

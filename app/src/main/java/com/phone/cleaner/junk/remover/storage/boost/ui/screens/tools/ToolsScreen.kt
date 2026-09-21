@@ -26,7 +26,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.HomeFixMyPhoneCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.FixMyPhoneCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolSectionHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuSections
@@ -70,9 +70,14 @@ fun ToolsScreen(
                 key = "section_header_fix",
                 span = { GridItemSpan(maxLineSpan) },
             ) {
-                HomeFixMyPhoneCard(
+                FixMyPhoneCard(
                     onClick = {
-                        navController.navigateOnClick(NavRoute.FixMyPhoneScreenRoute.route)
+                        val route = NavRoute.FixMyPhoneScreenRoute.route
+                        if (navController.acceptNavigationClick()) {
+                            permissionManager.runWithRoute(route) {
+                                navController.navigate(route)
+                            }
+                        }
                     },
                 )
 

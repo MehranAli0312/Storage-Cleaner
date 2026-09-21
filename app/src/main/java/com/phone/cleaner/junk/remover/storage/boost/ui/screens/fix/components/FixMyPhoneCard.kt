@@ -28,7 +28,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.White
 
 @Composable
-fun HomeFixMyPhoneCard(
+fun FixMyPhoneCard(
     @SuppressLint("ModifierParameter") modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {

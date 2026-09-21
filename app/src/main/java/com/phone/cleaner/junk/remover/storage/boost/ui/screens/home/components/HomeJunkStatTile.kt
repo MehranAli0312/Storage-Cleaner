@@ -40,7 +40,7 @@ import com.valentinilk.shimmer.shimmer
 
 private val TileIconSize = 30.dp
 private val ValueSlotHeight = 18.dp
-private val WarningIconSize = 18.dp
+private val WarningIconSize = 30.dp
 private val ScanningPlaceholderWidth = 34.dp
 private val ScanningPlaceholderHeight = 9.dp
 
@@ -122,10 +122,9 @@ private fun TilePermissionWarning(onClick: () -> Unit) {
         label = "junkTileWarningPulse",
     )
 
-    Icon(
+    Image(
         painter = painterResource(R.drawable.ic_warning),
         contentDescription = stringResource(R.string.permission_needed),
-        tint = MaterialTheme.colorScheme.error,
         modifier = Modifier
             .size(WarningIconSize)
             .graphicsLayer {

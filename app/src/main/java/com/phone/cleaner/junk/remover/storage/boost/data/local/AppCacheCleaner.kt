@@ -14,7 +14,7 @@ class AppCacheCleaner(
         packageNames: List<String>,
         onProgress: (current: Int, total: Int) -> Unit,
     ): AutomationCleanResult {
-        if (packageNames.isEmpty() || !appCacheScanner.hasAccess()) return AutomationCleanResult()
+        if (packageNames.isEmpty() || !appCacheScanner.canClean()) return AutomationCleanResult()
 
         val beforeBytes = withContext(Dispatchers.IO) { appCacheScanner.totalCacheBytes(packageNames) }
         val isStoppedByUser = automationRunner.run(

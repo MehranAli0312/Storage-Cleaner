@@ -29,13 +29,7 @@ val notificationModule = module {
     single {
         HeavySignalCollector(
             context = androidContext(),
-            storageApkFilesUseCase = get(),
-            junkResidualFilesUseCase = get(),
-            appInternalStorageUseCase = get(),
-            tempFilesUseCase = get(),
-            thumbnailFilesUseCase = get(),
-            cacheFilesUseCase = get(),
-            emptyFoldersUseCase = get(),
+            junkTreeScanUseCase = get(),
             getMediaFilesUseCase = get(),
             whatsAppMediaUseCase = get(),
         )

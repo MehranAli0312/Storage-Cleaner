@@ -6,7 +6,6 @@ import com.phone.cleaner.junk.remover.storage.boost.data.contact.local.ContactsL
 import com.phone.cleaner.junk.remover.storage.boost.data.contact.repo.ContactBackupRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.contact.repo.ContactsRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AllDocumentRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppInternalStorageRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppsRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppUsageRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.DataUsageRepositoryImpl
@@ -16,34 +15,26 @@ import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BatteryUsageRe
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CalendarRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppCacheRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BrowserDataRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CacheFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CleanJunkFilesRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.EmptyFoldersRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.JunkCleanerRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.SortByAiRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.PhotoGroupScanRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.ProcessManagerPreferencesRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.JunkResidualFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.LargeFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.InternetSpeedRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.NetworkConnectivityRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.LanguageRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.MediaFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.SplashStatusRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.StorageApkFilesRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.TempFilesRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.ThumbnailFilesRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.JunkTreeRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.ThemeRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.ContactBackupRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.ContactsRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AllDocumentRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppCacheRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BrowserDataRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CacheFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CleanJunkFilesRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.EmptyFoldersRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppInternalStorageRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppsRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppUsageRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.DataUsageRepository
@@ -56,16 +47,13 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkCleanerRepos
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.SortByAiRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.ProcessManagerPreferencesRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkResidualFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.InternetSpeedRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.LargeFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.NetworkConnectivityRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.LanguageRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.MediaFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.SplashStatusRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.StorageApkFilesRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.TempFilesRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.ThumbnailFilesRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkTreeRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.ThemeRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.WhatsAppMediaRepository
 import org.koin.android.ext.koin.androidContext
@@ -114,46 +102,28 @@ val repositoryModule = module {
         )
     }
 
-    single<JunkResidualFilesRepository> { JunkResidualFilesRepositoryImpl(get()) }
-
     single<JunkCleanerRepository> {
         JunkCleanerRepositoryImpl(
-            storageApkFilesUseCase = get(),
-            junkResidualFilesUseCase = get(),
-            appInternalStorageUseCase = get(),
-            tempFilesUseCase = get(),
-            thumbnailFilesUseCase = get(),
-            cacheFilesUseCase = get(),
+            junkTreeScanUseCase = get(),
             appCacheUseCase = get(),
             browserDataUseCase = get(),
-            emptyFoldersUseCase = get(),
             cleanSelectedJunkUseCase = get(),
             appContext = androidContext(),
         )
     }
 
-    single<TempFilesRepository> { TempFilesRepositoryImpl(get()) }
-
-    single<ThumbnailFilesRepository> { ThumbnailFilesRepositoryImpl(get()) }
-
-    single<CacheFilesRepository> { CacheFilesRepositoryImpl(get()) }
-
     single<AppCacheRepository> { AppCacheRepositoryImpl(get(), get()) }
 
     single<BrowserDataRepository> { BrowserDataRepositoryImpl(get(), get()) }
 
-    single<EmptyFoldersRepository> { EmptyFoldersRepositoryImpl(get()) }
-
     single<CleanJunkFilesRepository> { CleanJunkFilesRepositoryImpl(get()) }
 
-    single<AppInternalStorageRepository> { AppInternalStorageRepositoryImpl(get()) }
+    single<JunkTreeRepository> { JunkTreeRepositoryImpl(get()) }
 
-    single<StorageApkFilesRepository> { StorageApkFilesRepositoryImpl(get()) }
-
-    single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get(), get(), get()) }
+    single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get(), get(), get(), get(), get()) }
 
     single { MediaLibraryVersionTracker(androidContext()) }
-    single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get(), get(), get()) }
+    single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get(), get(), get(), get()) }
 
     single<SortByAiRepository> {
         SortByAiRepositoryImpl(

@@ -154,7 +154,7 @@ val viewModelModule = module {
     viewModel {
         AiCleanerViewModel(
             getMediaFilesUseCase = get(),
-            storageApkFilesUseCase = get(),
+            junkTreeScanUseCase = get(),
             largeFilesUseCase = get(),
         )
     }

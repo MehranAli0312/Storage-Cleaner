@@ -92,6 +92,18 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.Cleaner.PermissionGuide" />
 
+        <activity
+            android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity"
+            android:excludeFromRecents="true"
+            android:finishOnTaskLaunch="true"
+            tools:node="merge" />
+
+        <activity
+            android:name="androidx.glance.appwidget.action.ActionTrampolineActivity"
+            android:finishOnTaskLaunch="true"
+            android:noHistory="true"
+            tools:node="merge" />
+
         <receiver
             android:name=".widget.PhoneCleanerWidgetReceiver"
             android:exported="true"

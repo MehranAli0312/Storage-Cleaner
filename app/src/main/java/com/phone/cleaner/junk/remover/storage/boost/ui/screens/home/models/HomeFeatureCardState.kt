@@ -8,6 +8,14 @@ sealed interface HomeFeatureCardState {
         val type: HomeFeatureEmptyType = HomeFeatureEmptyType.Photo,
     ) : HomeFeatureCardState
 
+    data class Locked(
+        val type: HomeFeatureEmptyType = HomeFeatureEmptyType.Photo,
+    ) : HomeFeatureCardState
+
+    data class Retry(
+        val type: HomeFeatureEmptyType = HomeFeatureEmptyType.Photo,
+    ) : HomeFeatureCardState
+
     data class Empty(
         val type: HomeFeatureEmptyType = HomeFeatureEmptyType.Photo,
     ) : HomeFeatureCardState

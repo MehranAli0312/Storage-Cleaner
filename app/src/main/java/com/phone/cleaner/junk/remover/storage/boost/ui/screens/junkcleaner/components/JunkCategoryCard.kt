@@ -51,7 +51,7 @@ fun JunkCategoryCard(
                 onExpandClick = onExpandClick,
                 onSelectAllClick = onSelectAllClick,
                 isLocked = isLocked,
-                showSize = !isLocked && category.type.showsSize,
+                showSize = category.type.showsSize && category.totalSizeBytes > 0L,
                 onLockedClick = onLockedClick,
             )
 

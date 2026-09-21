@@ -1,0 +1,1046 @@
+Compiled from "com.android.billingclient:billing@@9.1.0"
+public class com.android.billingclient.api.ProxyBillingActivity extends android.app.Activity {
+  static final java.lang.String KEY_IN_APP_MESSAGE_RESULT_RECEIVER = "in_app_message_result_receiver";
+
+  private static final java.lang.String TAG = "ProxyBillingActivity";
+
+  private static final int REQUEST_CODE_LAUNCH_ACTIVITY = 100;
+
+  private static final int REQUEST_CODE_IN_APP_MESSAGE_FLOW = 101;
+
+  private static final int REQUEST_CODE_FIRST_PARTY_PURCHASE_FLOW = 110;
+
+  static final int RESULT_CODE_PLAY_CANCELLED = 3;
+
+  static final int RESULT_CODE_PLAY_CANCELLED_WITHOUT_COMPLETE_ACTION = 4;
+
+  static final int RESULT_CODE_PLAY_CANCELED_WITH_ON_CREATE_RUNTIME_EXCEPTION = 5;
+
+  private static final java.lang.String KEY_SEND_CANCELLED_BROADCAST_IF_FINISHED = "send_cancelled_broadcast_if_finished";
+
+  private static final java.lang.String KEY_ACTIVITY_CODE = "activity_code";
+
+  static final java.lang.String EXTERNAL_BROADCAST_PERMISSION = "com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST";
+
+  private android.os.ResultReceiver inAppMessageResultReceiver;
+
+  private boolean sendCancelledBroadcastIfFinished;
+
+  private boolean isFlowFromFirstPartyClient;
+
+  private int activityCode;
+
+  private long billingClientTransactionId;
+
+  private boolean wasServiceAutoReconnected;
+
+  com.android.billingclient.api.zzej proxyBillingBroadcastReceiver;
+
+  com.android.billingclient.api.zzdd billingLogger;
+
+  private android.content.Intent makeAlternativeBillingIntent(java.lang.String);
+    Code:
+       0: new           #95                 // class android/content/Intent
+       3: dup
+       4: ldc           #97                 // String com.android.vending.billing.ALTERNATIVE_BILLING
+       6: invokespecial #101                // Method android/content/Intent."<init>":(Ljava/lang/String;)V
+       9: dup
+      10: aload_0
+      11: invokevirtual #105                // Method getApplicationContext:()Landroid/content/Context;
+      14: invokevirtual #111                // Method android/content/Context.getPackageName:()Ljava/lang/String;
+      17: invokevirtual #114                // Method android/content/Intent.setPackage:(Ljava/lang/String;)Landroid/content/Intent;
+      20: pop
+      21: dup
+      22: ldc           #116                // String ALTERNATIVE_BILLING_USER_CHOICE_DATA
+      24: aload_1
+      25: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+      28: pop
+      29: areturn
+
+  private android.content.Intent makePurchasesUpdatedIntent();
+    Code:
+       0: new           #95                 // class android/content/Intent
+       3: dup
+       4: ldc           #127                // String com.android.vending.billing.LOCAL_BROADCAST_PURCHASES_UPDATED
+       6: invokespecial #101                // Method android/content/Intent."<init>":(Ljava/lang/String;)V
+       9: dup
+      10: aload_0
+      11: invokevirtual #105                // Method getApplicationContext:()Landroid/content/Context;
+      14: invokevirtual #111                // Method android/content/Context.getPackageName:()Ljava/lang/String;
+      17: invokevirtual #114                // Method android/content/Intent.setPackage:(Ljava/lang/String;)Landroid/content/Intent;
+      20: pop
+      21: areturn
+
+  public com.android.billingclient.api.ProxyBillingActivity();
+    Code:
+       0: aload_0
+       1: invokespecial #130                // Method android/app/Activity."<init>":()V
+       4: return
+
+  protected void onActivityResult(int, int, android.content.Intent);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: iload_2
+       3: aload_3
+       4: invokespecial #134                // Method android/app/Activity.onActivityResult:(IILandroid/content/Intent;)V
+       7: iload_1
+       8: bipush        100
+      10: if_icmpeq     457
+      13: iload_1
+      14: bipush        110
+      16: if_icmpne     341
+      19: aload_3
+      20: ifnonnull     335
+      23: iconst_0
+      24: istore        4
+      26: aload_3
+      27: ldc           #54                 // String ProxyBillingActivity
+      29: invokestatic  #140                // Method com/google/android/gms/internal/play_billing/zzc.zzi:(Landroid/content/Intent;Ljava/lang/String;)Lcom/android/billingclient/api/BillingResult;
+      32: invokevirtual #144                // Method com/android/billingclient/api/BillingResult.getResponseCode:()I
+      35: istore        5
+      37: iload_2
+      38: iconst_m1
+      39: if_icmpne     49
+      42: iload         5
+      44: ifeq          330
+      47: iconst_m1
+      48: istore_2
+      49: new           #146                // class java/lang/StringBuilder
+      52: dup
+      53: invokespecial #147                // Method java/lang/StringBuilder."<init>":()V
+      56: dup
+      57: ldc           #149                // String Activity finished with resultCode
+      59: invokevirtual #153                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      62: pop
+      63: dup
+      64: iload_2
+      65: invokevirtual #156                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      68: pop
+      69: dup
+      70: ldc           #158                // String  and billing\'s responseCode:
+      72: invokevirtual #153                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      75: pop
+      76: dup
+      77: iload         5
+      79: invokevirtual #156                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+      82: pop
+      83: invokevirtual #161                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      86: astore        5
+      88: ldc           #54                 // String ProxyBillingActivity
+      90: aload         5
+      92: invokestatic  #165                // Method com/google/android/gms/internal/play_billing/zzc.zzn:(Ljava/lang/String;Ljava/lang/String;)V
+      95: iconst_1
+      96: iload         4
+      98: if_icmpeq     313
+     101: new           #146                // class java/lang/StringBuilder
+     104: dup
+     105: invokespecial #147                // Method java/lang/StringBuilder."<init>":()V
+     108: dup
+     109: ldc           #167                // String Got null data with resultCode
+     111: invokevirtual #153                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     114: pop
+     115: dup
+     116: iload_2
+     117: invokevirtual #156                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     120: pop
+     121: dup
+     122: ldc           #169                // String !
+     124: invokevirtual #153                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     127: pop
+     128: invokevirtual #161                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     131: astore        4
+     133: ldc           #54                 // String ProxyBillingActivity
+     135: aload         4
+     137: invokestatic  #165                // Method com/google/android/gms/internal/play_billing/zzc.zzn:(Ljava/lang/String;Ljava/lang/String;)V
+     140: aload_0
+     141: iload_2
+     142: aload_3
+     143: invokespecial #173                // Method isKnownError:(ILandroid/content/Intent;)Z
+     146: ifeq          227
+     149: aload_0
+     150: iload_2
+     151: aload_3
+     152: invokespecial #177                // Method getLoggingErrorReason:(ILandroid/content/Intent;)Lcom/google/android/gms/internal/play_billing/zzjs;
+     155: astore        4
+     157: aload_0
+     158: getfield      #179                // Field billingClientTransactionId:J
+     161: lstore        6
+     163: aload_3
+     164: ifnonnull     222
+     167: iconst_1
+     168: istore_2
+     169: aload_0
+     170: aload         4
+     172: lload         6
+     174: iload_2
+     175: invokespecial #185                // Method makePurchaseUpdatedIntentWithResponseCodeAndReason:(Lcom/google/android/gms/internal/play_billing/zzjs;JZ)Landroid/content/Intent;
+     178: astore_2
+     179: iload_1
+     180: bipush        110
+     182: if_icmpne     193
+     185: aload_2
+     186: ldc           #187                // String IS_FIRST_PARTY_PURCHASE
+     188: iconst_1
+     189: invokevirtual #190                // Method android/content/Intent.putExtra:(Ljava/lang/String;Z)Landroid/content/Intent;
+     192: pop
+     193: aload_0
+     194: aload_2
+     195: invokevirtual #194                // Method sendBroadcast:(Landroid/content/Intent;)V
+     198: aload_0
+     199: iconst_0
+     200: putfield      #196                // Field sendCancelledBroadcastIfFinished:Z
+     203: aload_0
+     204: invokespecial #200                // Method isProxyBillingBroadcastReceiverRegistered:()Z
+     207: ifeq          217
+     210: aload_0
+     211: getfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+     214: invokevirtual #207                // Method com/android/billingclient/api/zzej.zzb:()V
+     217: aload_0
+     218: invokevirtual #210                // Method finish:()V
+     221: return
+     222: iconst_0
+     223: istore_2
+     224: goto          169
+     227: aload_3
+     228: invokevirtual #214                // Method android/content/Intent.getExtras:()Landroid/os/Bundle;
+     231: ldc           #116                // String ALTERNATIVE_BILLING_USER_CHOICE_DATA
+     233: invokevirtual #220                // Method android/os/Bundle.getString:(Ljava/lang/String;)Ljava/lang/String;
+     236: astore_2
+     237: aload_2
+     238: ifnull        287
+     241: aload_0
+     242: aload_2
+     243: invokespecial #222                // Method makeAlternativeBillingIntent:(Ljava/lang/String;)Landroid/content/Intent;
+     246: dup
+     247: ldc           #224                // String INTENT_SOURCE
+     249: ldc           #226                // String LAUNCH_BILLING_FLOW
+     251: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+     254: pop
+     255: astore_2
+     256: aload_0
+     257: getfield      #179                // Field billingClientTransactionId:J
+     260: lstore        6
+     262: aload_2
+     263: ldc           #227                // String billingClientTransactionId
+     265: lload         6
+     267: invokevirtual #230                // Method android/content/Intent.putExtra:(Ljava/lang/String;J)Landroid/content/Intent;
+     270: pop
+     271: aload_0
+     272: getfield      #232                // Field wasServiceAutoReconnected:Z
+     275: istore_3
+     276: aload_2
+     277: ldc           #233                // String wasServiceAutoReconnected
+     279: iload_3
+     280: invokevirtual #190                // Method android/content/Intent.putExtra:(Ljava/lang/String;Z)Landroid/content/Intent;
+     283: pop
+     284: goto          179
+     287: aload_0
+     288: invokespecial #235                // Method makePurchasesUpdatedIntent:()Landroid/content/Intent;
+     291: dup
+     292: aload_3
+     293: invokevirtual #214                // Method android/content/Intent.getExtras:()Landroid/os/Bundle;
+     296: invokevirtual #239                // Method android/content/Intent.putExtras:(Landroid/os/Bundle;)Landroid/content/Intent;
+     299: pop
+     300: dup
+     301: ldc           #224                // String INTENT_SOURCE
+     303: ldc           #226                // String LAUNCH_BILLING_FLOW
+     305: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+     308: pop
+     309: astore_2
+     310: goto          256
+     313: aload_3
+     314: invokevirtual #214                // Method android/content/Intent.getExtras:()Landroid/os/Bundle;
+     317: ifnonnull     140
+     320: ldc           #54                 // String ProxyBillingActivity
+     322: ldc           #241                // String Got null bundle!
+     324: invokestatic  #165                // Method com/google/android/gms/internal/play_billing/zzc.zzn:(Ljava/lang/String;Ljava/lang/String;)V
+     327: goto          140
+     330: iconst_m1
+     331: istore_2
+     332: goto          95
+     335: iconst_1
+     336: istore        4
+     338: goto          26
+     341: iload_1
+     342: bipush        101
+     344: if_icmpne     415
+     347: getstatic     #244                // Field com/google/android/gms/internal/play_billing/zzc.zza:I
+     350: pop
+     351: ldc           #54                 // String ProxyBillingActivity
+     353: astore_1
+     354: aload_3
+     355: ifnonnull     403
+     358: aload_1
+     359: ldc           #246                // String Got null intent!
+     361: invokestatic  #165                // Method com/google/android/gms/internal/play_billing/zzc.zzn:(Ljava/lang/String;Ljava/lang/String;)V
+     364: iconst_0
+     365: aconst_null
+     366: astore_3
+     367: istore_1
+     368: aload_0
+     369: getfield      #248                // Field inAppMessageResultReceiver:Landroid/os/ResultReceiver;
+     372: astore        4
+     374: aload         4
+     376: ifnull        198
+     379: aload_3
+     380: ifnonnull     395
+     383: aconst_null
+     384: astore_2
+     385: aload         4
+     387: iload_1
+     388: aload_2
+     389: invokevirtual #254                // Method android/os/ResultReceiver.send:(ILandroid/os/Bundle;)V
+     392: goto          198
+     395: aload_3
+     396: invokevirtual #214                // Method android/content/Intent.getExtras:()Landroid/os/Bundle;
+     399: astore_2
+     400: goto          385
+     403: aload_3
+     404: invokevirtual #214                // Method android/content/Intent.getExtras:()Landroid/os/Bundle;
+     407: aload_1
+     408: invokestatic  #259                // Method com/google/android/gms/internal/play_billing/zzc.zza:(Landroid/os/Bundle;Ljava/lang/String;)I
+     411: istore_1
+     412: goto          368
+     415: new           #146                // class java/lang/StringBuilder
+     418: dup
+     419: invokespecial #147                // Method java/lang/StringBuilder."<init>":()V
+     422: dup
+     423: ldc_w         #261                // String Got onActivityResult with wrong requestCode:
+     426: invokevirtual #153                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     429: pop
+     430: dup
+     431: iload_1
+     432: invokevirtual #156                // Method java/lang/StringBuilder.append:(I)Ljava/lang/StringBuilder;
+     435: pop
+     436: dup
+     437: ldc_w         #263                // String ; skipping...
+     440: invokevirtual #153                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+     443: pop
+     444: invokevirtual #161                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+     447: astore_1
+     448: ldc           #54                 // String ProxyBillingActivity
+     450: aload_1
+     451: invokestatic  #165                // Method com/google/android/gms/internal/play_billing/zzc.zzn:(Ljava/lang/String;Ljava/lang/String;)V
+     454: goto          198
+     457: aload_3
+     458: ifnonnull     467
+     461: iconst_0
+     462: istore        4
+     464: goto          26
+     467: iconst_1
+     468: istore        4
+     470: goto          26
+
+  protected void onCreate(android.os.Bundle);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #271                // Method android/app/Activity.onCreate:(Landroid/os/Bundle;)V
+       5: aload_0
+       6: aload_1
+       7: invokespecial #275                // Method isInAppMessageFlow:(Landroid/os/Bundle;)Z
+      10: ifne          107
+      13: aload_0
+      14: invokevirtual #279                // Method getPackageManager:()Landroid/content/pm/PackageManager;
+      17: aload_0
+      18: invokevirtual #280                // Method getPackageName:()Ljava/lang/String;
+      21: iconst_0
+      22: invokevirtual #284                // Method android/content/pm/PackageManager.getPackageInfo:(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+      25: getfield      #289                // Field android/content/pm/PackageInfo.versionCode:I
+      28: istore_2
+      29: aload_0
+      30: getfield      #291                // Field billingLogger:Lcom/android/billingclient/api/zzdd;
+      33: ifnonnull     103
+      36: aload_0
+      37: invokevirtual #105                // Method getApplicationContext:()Landroid/content/Context;
+      40: astore_3
+      41: invokestatic  #296                // Method com/google/android/gms/internal/play_billing/zzkg.zza:()Lcom/google/android/gms/internal/play_billing/zzke;
+      44: dup
+      45: aload_0
+      46: invokevirtual #280                // Method getPackageName:()Ljava/lang/String;
+      49: invokevirtual #302                // Method com/google/android/gms/internal/play_billing/zzke.zzq:(Ljava/lang/String;)Lcom/google/android/gms/internal/play_billing/zzke;
+      52: pop
+      53: dup
+      54: ldc_w         #304                // String 9.1.0
+      57: invokevirtual #307                // Method com/google/android/gms/internal/play_billing/zzke.zzx:(Ljava/lang/String;)Lcom/google/android/gms/internal/play_billing/zzke;
+      60: pop
+      61: dup
+      62: iload_2
+      63: invokevirtual #310                // Method com/google/android/gms/internal/play_billing/zzke.zzb:(I)Lcom/google/android/gms/internal/play_billing/zzke;
+      66: pop
+      67: dup
+      68: getstatic     #313                // Field android/os/Build$VERSION.SDK_INT:I
+      71: invokevirtual #315                // Method com/google/android/gms/internal/play_billing/zzke.zza:(I)Lcom/google/android/gms/internal/play_billing/zzke;
+      74: pop
+      75: dup
+      76: ldc2_w        #316                // long 926300087l
+      79: invokevirtual #321                // Method com/google/android/gms/internal/play_billing/zzke.zzp:(J)Lcom/google/android/gms/internal/play_billing/zzke;
+      82: pop
+      83: invokevirtual #326                // Method com/google/android/gms/internal/play_billing/zzgl.zzi:()Lcom/google/android/gms/internal/play_billing/zzgp;
+      86: checkcast     #293                // class com/google/android/gms/internal/play_billing/zzkg
+      89: astore_2
+      90: aload_0
+      91: new           #328                // class com/android/billingclient/api/zzdr
+      94: dup
+      95: aload_3
+      96: aload_2
+      97: invokespecial #331                // Method com/android/billingclient/api/zzdr."<init>":(Landroid/content/Context;Lcom/google/android/gms/internal/play_billing/zzkg;)V
+     100: putfield      #291                // Field billingLogger:Lcom/android/billingclient/api/zzdd;
+     103: aload_0
+     104: invokespecial #334                // Method registerProxyBillingBroadcastReceiver:()V
+     107: aload_1
+     108: ifnonnull     378
+     111: ldc           #54                 // String ProxyBillingActivity
+     113: ldc_w         #336                // String Launching Play Store billing flow
+     116: invokestatic  #339                // Method com/google/android/gms/internal/play_billing/zzc.zzm:(Ljava/lang/String;Ljava/lang/String;)V
+     119: aload_0
+     120: bipush        100
+     122: putfield      #341                // Field activityCode:I
+     125: aload_0
+     126: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     129: ldc_w         #346                // String BUY_INTENT
+     132: invokevirtual #350                // Method android/content/Intent.hasExtra:(Ljava/lang/String;)Z
+     135: ifeq          321
+     138: aload_0
+     139: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     142: ldc_w         #346                // String BUY_INTENT
+     145: invokevirtual #354                // Method android/content/Intent.getParcelableExtra:(Ljava/lang/String;)Landroid/os/Parcelable;
+     148: checkcast     #356                // class android/app/PendingIntent
+     151: astore_1
+     152: aload_0
+     153: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     156: ldc_w         #358                // String IS_FLOW_FROM_FIRST_PARTY_CLIENT
+     159: invokevirtual #350                // Method android/content/Intent.hasExtra:(Ljava/lang/String;)Z
+     162: ifeq          190
+     165: aload_0
+     166: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     169: ldc_w         #358                // String IS_FLOW_FROM_FIRST_PARTY_CLIENT
+     172: iconst_0
+     173: invokevirtual #362                // Method android/content/Intent.getBooleanExtra:(Ljava/lang/String;Z)Z
+     176: ifeq          190
+     179: aload_0
+     180: iconst_1
+     181: putfield      #364                // Field isFlowFromFirstPartyClient:Z
+     184: aload_0
+     185: bipush        110
+     187: putfield      #341                // Field activityCode:I
+     190: aload_0
+     191: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     194: ldc           #227                // String billingClientTransactionId
+     196: invokevirtual #350                // Method android/content/Intent.hasExtra:(Ljava/lang/String;)Z
+     199: ifeq          216
+     202: aload_0
+     203: dup
+     204: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     207: ldc           #227                // String billingClientTransactionId
+     209: lconst_0
+     210: invokevirtual #368                // Method android/content/Intent.getLongExtra:(Ljava/lang/String;J)J
+     213: putfield      #179                // Field billingClientTransactionId:J
+     216: aload_0
+     217: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     220: ldc           #233                // String wasServiceAutoReconnected
+     222: invokevirtual #350                // Method android/content/Intent.hasExtra:(Ljava/lang/String;)Z
+     225: ifeq          242
+     228: aload_0
+     229: dup
+     230: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     233: ldc           #233                // String wasServiceAutoReconnected
+     235: iconst_0
+     236: invokevirtual #362                // Method android/content/Intent.getBooleanExtra:(Ljava/lang/String;Z)Z
+     239: putfield      #232                // Field wasServiceAutoReconnected:Z
+     242: aload_0
+     243: iconst_1
+     244: putfield      #196                // Field sendCancelledBroadcastIfFinished:Z
+     247: getstatic     #313                // Field android/os/Build$VERSION.SDK_INT:I
+     250: istore_2
+     251: iload_2
+     252: bipush        36
+     254: if_icmplt     292
+     257: invokestatic  #374                // Method android/app/ActivityOptions.makeBasic:()Landroid/app/ActivityOptions;
+     260: iconst_3
+     261: invokevirtual #378                // Method android/app/ActivityOptions.setPendingIntentBackgroundActivityStartMode:(I)Landroid/app/ActivityOptions;
+     264: invokevirtual #381                // Method android/app/ActivityOptions.toBundle:()Landroid/os/Bundle;
+     267: astore_2
+     268: aload_1
+     269: invokevirtual #385                // Method android/app/PendingIntent.getIntentSender:()Landroid/content/IntentSender;
+     272: aload_0
+     273: dup_x1
+     274: getfield      #341                // Field activityCode:I
+     277: new           #95                 // class android/content/Intent
+     280: dup
+     281: invokespecial #386                // Method android/content/Intent."<init>":()V
+     284: iconst_0
+     285: iconst_0
+     286: iconst_0
+     287: aload_2
+     288: invokevirtual #390                // Method startIntentSenderForResult:(Landroid/content/IntentSender;ILandroid/content/Intent;IIILandroid/os/Bundle;)V
+     291: return
+     292: getstatic     #313                // Field android/os/Build$VERSION.SDK_INT:I
+     295: istore_2
+     296: iload_2
+     297: bipush        34
+     299: if_icmplt     316
+     302: invokestatic  #374                // Method android/app/ActivityOptions.makeBasic:()Landroid/app/ActivityOptions;
+     305: iconst_1
+     306: invokevirtual #378                // Method android/app/ActivityOptions.setPendingIntentBackgroundActivityStartMode:(I)Landroid/app/ActivityOptions;
+     309: invokevirtual #381                // Method android/app/ActivityOptions.toBundle:()Landroid/os/Bundle;
+     312: astore_2
+     313: goto          268
+     316: aconst_null
+     317: astore_2
+     318: goto          268
+     321: aload_0
+     322: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     325: ldc_w         #392                // String IN_APP_MESSAGE_INTENT
+     328: invokevirtual #350                // Method android/content/Intent.hasExtra:(Ljava/lang/String;)Z
+     331: ifeq          373
+     334: aload_0
+     335: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     338: ldc_w         #392                // String IN_APP_MESSAGE_INTENT
+     341: invokevirtual #354                // Method android/content/Intent.getParcelableExtra:(Ljava/lang/String;)Landroid/os/Parcelable;
+     344: checkcast     #356                // class android/app/PendingIntent
+     347: aload_0
+     348: dup
+     349: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+     352: ldc           #51                 // String in_app_message_result_receiver
+     354: invokevirtual #354                // Method android/content/Intent.getParcelableExtra:(Ljava/lang/String;)Landroid/os/Parcelable;
+     357: checkcast     #250                // class android/os/ResultReceiver
+     360: putfield      #248                // Field inAppMessageResultReceiver:Landroid/os/ResultReceiver;
+     363: aload_0
+     364: bipush        101
+     366: putfield      #341                // Field activityCode:I
+     369: astore_1
+     370: goto          190
+     373: aconst_null
+     374: astore_1
+     375: goto          190
+     378: ldc           #54                 // String ProxyBillingActivity
+     380: ldc_w         #394                // String Launching Play Store billing flow from savedInstanceState
+     383: invokestatic  #339                // Method com/google/android/gms/internal/play_billing/zzc.zzm:(Ljava/lang/String;Ljava/lang/String;)V
+     386: aload_0
+     387: aload_1
+     388: ldc           #71                 // String send_cancelled_broadcast_if_finished
+     390: iconst_0
+     391: invokevirtual #397                // Method android/os/Bundle.getBoolean:(Ljava/lang/String;Z)Z
+     394: putfield      #196                // Field sendCancelledBroadcastIfFinished:Z
+     397: aload_1
+     398: ldc           #51                 // String in_app_message_result_receiver
+     400: invokevirtual #400                // Method android/os/Bundle.containsKey:(Ljava/lang/String;)Z
+     403: ifeq          419
+     406: aload_0
+     407: aload_1
+     408: ldc           #51                 // String in_app_message_result_receiver
+     410: invokevirtual #403                // Method android/os/Bundle.getParcelable:(Ljava/lang/String;)Landroid/os/Parcelable;
+     413: checkcast     #250                // class android/os/ResultReceiver
+     416: putfield      #248                // Field inAppMessageResultReceiver:Landroid/os/ResultReceiver;
+     419: aload_0
+     420: aload_1
+     421: ldc_w         #358                // String IS_FLOW_FROM_FIRST_PARTY_CLIENT
+     424: iconst_0
+     425: invokevirtual #397                // Method android/os/Bundle.getBoolean:(Ljava/lang/String;Z)Z
+     428: putfield      #364                // Field isFlowFromFirstPartyClient:Z
+     431: aload_0
+     432: aload_1
+     433: ldc           #74                 // String activity_code
+     435: bipush        100
+     437: invokevirtual #407                // Method android/os/Bundle.getInt:(Ljava/lang/String;I)I
+     440: putfield      #341                // Field activityCode:I
+     443: aload_1
+     444: ldc           #227                // String billingClientTransactionId
+     446: invokevirtual #400                // Method android/os/Bundle.containsKey:(Ljava/lang/String;)Z
+     449: ifeq          462
+     452: aload_0
+     453: aload_1
+     454: ldc           #227                // String billingClientTransactionId
+     456: invokevirtual #411                // Method android/os/Bundle.getLong:(Ljava/lang/String;)J
+     459: putfield      #179                // Field billingClientTransactionId:J
+     462: aload_1
+     463: ldc           #233                // String wasServiceAutoReconnected
+     465: invokevirtual #400                // Method android/os/Bundle.containsKey:(Ljava/lang/String;)Z
+     468: ifeq          482
+     471: aload_0
+     472: aload_1
+     473: ldc           #233                // String wasServiceAutoReconnected
+     475: invokevirtual #413                // Method android/os/Bundle.getBoolean:(Ljava/lang/String;)Z
+     478: putfield      #232                // Field wasServiceAutoReconnected:Z
+     481: return
+     482: return
+     483: astore_2
+     484: ldc           #54                 // String ProxyBillingActivity
+     486: ldc_w         #415                // String Failed to get package info for current package.
+     489: aload_2
+     490: invokestatic  #419                // Method com/google/android/gms/internal/play_billing/zzc.zzo:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+     493: iconst_m1
+     494: istore_2
+     495: goto          29
+     498: astore_1
+     499: ldc           #54                 // String ProxyBillingActivity
+     501: ldc_w         #421                // String Got exception while trying to start a purchase flow.
+     504: aload_1
+     505: invokestatic  #419                // Method com/google/android/gms/internal/play_billing/zzc.zzo:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+     508: aload_0
+     509: getfield      #248                // Field inAppMessageResultReceiver:Landroid/os/ResultReceiver;
+     512: astore_1
+     513: aload_1
+     514: ifnull        533
+     517: aload_1
+     518: iconst_0
+     519: aconst_null
+     520: invokevirtual #254                // Method android/os/ResultReceiver.send:(ILandroid/os/Bundle;)V
+     523: aload_0
+     524: iconst_0
+     525: putfield      #196                // Field sendCancelledBroadcastIfFinished:Z
+     528: aload_0
+     529: invokevirtual #210                // Method finish:()V
+     532: return
+     533: getstatic     #425                // Field com/google/android/gms/internal/play_billing/zzjs.zzbG:Lcom/google/android/gms/internal/play_billing/zzjs;
+     536: aload_0
+     537: dup_x1
+     538: getfield      #179                // Field billingClientTransactionId:J
+     541: iconst_0
+     542: invokespecial #185                // Method makePurchaseUpdatedIntentWithResponseCodeAndReason:(Lcom/google/android/gms/internal/play_billing/zzjs;JZ)Landroid/content/Intent;
+     545: astore_1
+     546: aload_0
+     547: getfield      #364                // Field isFlowFromFirstPartyClient:Z
+     550: ifeq          561
+     553: aload_1
+     554: ldc           #187                // String IS_FIRST_PARTY_PURCHASE
+     556: iconst_1
+     557: invokevirtual #190                // Method android/content/Intent.putExtra:(Ljava/lang/String;Z)Landroid/content/Intent;
+     560: pop
+     561: aload_0
+     562: aload_1
+     563: invokevirtual #194                // Method sendBroadcast:(Landroid/content/Intent;)V
+     566: goto          523
+    Exception table:
+       from    to  target type
+          13    29   483   Class android/content/pm/PackageManager$NameNotFoundException
+         242   251   498   Class android/content/IntentSender$SendIntentException
+         257   291   498   Class android/content/IntentSender$SendIntentException
+         292   296   498   Class android/content/IntentSender$SendIntentException
+         302   316   498   Class android/content/IntentSender$SendIntentException
+
+  protected void onDestroy();
+    Code:
+       0: aload_0
+       1: invokespecial #432                // Method android/app/Activity.onDestroy:()V
+       4: aload_0
+       5: invokespecial #200                // Method isProxyBillingBroadcastReceiverRegistered:()Z
+       8: ifeq          158
+      11: aload_0
+      12: getfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+      15: invokevirtual #435                // Method com/android/billingclient/api/zzej.zza:()Lcom/android/billingclient/api/BillingResult;
+      18: astore_1
+      19: aload_0
+      20: dup
+      21: getfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+      24: invokevirtual #439                // Method unregisterReceiver:(Landroid/content/BroadcastReceiver;)V
+      27: aload_0
+      28: invokevirtual #442                // Method isFinishing:()Z
+      31: ifne          35
+      34: return
+      35: aload_0
+      36: getfield      #196                // Field sendCancelledBroadcastIfFinished:Z
+      39: ifeq          34
+      42: aload_0
+      43: invokespecial #235                // Method makePurchasesUpdatedIntent:()Landroid/content/Intent;
+      46: astore_2
+      47: aload_1
+      48: ifnull        135
+      51: aload_2
+      52: ldc_w         #444                // String RESPONSE_CODE
+      55: aload_1
+      56: invokevirtual #144                // Method com/android/billingclient/api/BillingResult.getResponseCode:()I
+      59: invokevirtual #447                // Method android/content/Intent.putExtra:(Ljava/lang/String;I)Landroid/content/Intent;
+      62: pop
+      63: aload_2
+      64: ldc_w         #449                // String DEBUG_MESSAGE
+      67: aload_1
+      68: invokevirtual #452                // Method com/android/billingclient/api/BillingResult.getDebugMessage:()Ljava/lang/String;
+      71: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+      74: pop
+      75: aload_0
+      76: getfield      #364                // Field isFlowFromFirstPartyClient:Z
+      79: ifeq          90
+      82: aload_2
+      83: ldc           #187                // String IS_FIRST_PARTY_PURCHASE
+      85: iconst_1
+      86: invokevirtual #190                // Method android/content/Intent.putExtra:(Ljava/lang/String;Z)Landroid/content/Intent;
+      89: pop
+      90: aload_0
+      91: getfield      #341                // Field activityCode:I
+      94: istore_1
+      95: iload_1
+      96: bipush        110
+      98: if_icmpeq     107
+     101: iload_1
+     102: bipush        100
+     104: if_icmpne     129
+     107: aload_2
+     108: ldc           #224                // String INTENT_SOURCE
+     110: ldc           #226                // String LAUNCH_BILLING_FLOW
+     112: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+     115: pop
+     116: aload_0
+     117: getfield      #179                // Field billingClientTransactionId:J
+     120: lstore_3
+     121: aload_2
+     122: ldc           #227                // String billingClientTransactionId
+     124: lload_3
+     125: invokevirtual #230                // Method android/content/Intent.putExtra:(Ljava/lang/String;J)Landroid/content/Intent;
+     128: pop
+     129: aload_0
+     130: aload_2
+     131: invokevirtual #194                // Method sendBroadcast:(Landroid/content/Intent;)V
+     134: return
+     135: aload_2
+     136: ldc_w         #444                // String RESPONSE_CODE
+     139: iconst_1
+     140: invokevirtual #447                // Method android/content/Intent.putExtra:(Ljava/lang/String;I)Landroid/content/Intent;
+     143: pop
+     144: aload_2
+     145: ldc_w         #449                // String DEBUG_MESSAGE
+     148: ldc_w         #454                // String Billing dialog closed.
+     151: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+     154: pop
+     155: goto          75
+     158: aconst_null
+     159: astore_1
+     160: goto          27
+     163: astore_2
+     164: ldc           #54                 // String ProxyBillingActivity
+     166: ldc_w         #456                // String Failed to unregister receiver.
+     169: aload_2
+     170: invokestatic  #419                // Method com/google/android/gms/internal/play_billing/zzc.zzo:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+     173: goto          27
+    Exception table:
+       from    to  target type
+          19    27   163   Class java/lang/RuntimeException
+
+  protected void onSaveInstanceState(android.os.Bundle);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #459                // Method android/app/Activity.onSaveInstanceState:(Landroid/os/Bundle;)V
+       5: aload_0
+       6: getfield      #248                // Field inAppMessageResultReceiver:Landroid/os/ResultReceiver;
+       9: astore_2
+      10: aload_2
+      11: ifnull        21
+      14: aload_1
+      15: ldc           #51                 // String in_app_message_result_receiver
+      17: aload_2
+      18: invokevirtual #463                // Method android/os/Bundle.putParcelable:(Ljava/lang/String;Landroid/os/Parcelable;)V
+      21: aload_0
+      22: getfield      #196                // Field sendCancelledBroadcastIfFinished:Z
+      25: istore_2
+      26: aload_1
+      27: ldc           #71                 // String send_cancelled_broadcast_if_finished
+      29: iload_2
+      30: invokevirtual #467                // Method android/os/Bundle.putBoolean:(Ljava/lang/String;Z)V
+      33: aload_0
+      34: getfield      #364                // Field isFlowFromFirstPartyClient:Z
+      37: istore_2
+      38: aload_1
+      39: ldc_w         #358                // String IS_FLOW_FROM_FIRST_PARTY_CLIENT
+      42: iload_2
+      43: invokevirtual #467                // Method android/os/Bundle.putBoolean:(Ljava/lang/String;Z)V
+      46: aload_0
+      47: getfield      #341                // Field activityCode:I
+      50: istore_2
+      51: aload_1
+      52: ldc           #74                 // String activity_code
+      54: iload_2
+      55: invokevirtual #471                // Method android/os/Bundle.putInt:(Ljava/lang/String;I)V
+      58: aload_0
+      59: getfield      #179                // Field billingClientTransactionId:J
+      62: lstore_3
+      63: aload_1
+      64: ldc           #227                // String billingClientTransactionId
+      66: lload_3
+      67: invokevirtual #475                // Method android/os/Bundle.putLong:(Ljava/lang/String;J)V
+      70: aload_0
+      71: getfield      #232                // Field wasServiceAutoReconnected:Z
+      74: istore_0
+      75: aload_1
+      76: ldc           #233                // String wasServiceAutoReconnected
+      78: iload_0
+      79: invokevirtual #467                // Method android/os/Bundle.putBoolean:(Ljava/lang/String;Z)V
+      82: return
+
+  private synchronized void registerProxyBillingBroadcastReceiver();
+    Code:
+       0: new           #204                // class com/android/billingclient/api/zzej
+       3: dup
+       4: aload_0
+       5: dup_x2
+       6: getfield      #291                // Field billingLogger:Lcom/android/billingclient/api/zzdd;
+       9: invokespecial #482                // Method com/android/billingclient/api/zzej."<init>":(Lcom/android/billingclient/api/zzdd;)V
+      12: putfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+      15: new           #484                // class android/content/IntentFilter
+      18: astore_1
+      19: aload_1
+      20: ldc_w         #486                // String com.android.vending.billing.IN_APP_BILLING_RESULT_UPDATE_ACTION
+      23: invokespecial #487                // Method android/content/IntentFilter."<init>":(Ljava/lang/String;)V
+      26: aload_1
+      27: ldc_w         #489                // String com.android.vending.billing.PLAY_BILLING_ACTIVITY_CREATED_ACTION
+      30: invokevirtual #492                // Method android/content/IntentFilter.addAction:(Ljava/lang/String;)V
+      33: aload_0
+      34: dup
+      35: getfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+      38: aload_1
+      39: ldc           #77                 // String com.google.android.finsky.permission.PLAY_BILLING_LIBRARY_BROADCAST
+      41: aconst_null
+      42: iconst_2
+      43: invokestatic  #498                // Method androidx/core/content/ContextCompat.registerReceiver:(Landroid/content/Context;Landroid/content/BroadcastReceiver;Landroid/content/IntentFilter;Ljava/lang/String;Landroid/os/Handler;I)Landroid/content/Intent;
+      46: pop
+      47: return
+      48: astore_1
+      49: aload_0
+      50: aconst_null
+      51: putfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+      54: aload_1
+      55: instanceof    #479                // class java/lang/NoSuchMethodError
+      58: ifeq          95
+      61: aload_0
+      62: getfield      #291                // Field billingLogger:Lcom/android/billingclient/api/zzdd;
+      65: invokestatic  #505                // Method com/google/android/gms/internal/play_billing/zzld.zza:()Lcom/google/android/gms/internal/play_billing/zzla;
+      68: dup
+      69: iconst_2
+      70: invokevirtual #510                // Method com/google/android/gms/internal/play_billing/zzla.zza:(I)Lcom/google/android/gms/internal/play_billing/zzla;
+      73: pop
+      74: invokevirtual #326                // Method com/google/android/gms/internal/play_billing/zzgl.zzi:()Lcom/google/android/gms/internal/play_billing/zzgp;
+      77: checkcast     #502                // class com/google/android/gms/internal/play_billing/zzld
+      80: invokeinterface #516,  2          // InterfaceMethod com/android/billingclient/api/zzdd.zzl:(Lcom/google/android/gms/internal/play_billing/zzld;)V
+      85: ldc           #54                 // String ProxyBillingActivity
+      87: ldc_w         #518                // String Failed to register receiver.
+      90: aload_1
+      91: invokestatic  #419                // Method com/google/android/gms/internal/play_billing/zzc.zzo:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+      94: return
+      95: aload_0
+      96: getfield      #291                // Field billingLogger:Lcom/android/billingclient/api/zzdd;
+      99: invokestatic  #505                // Method com/google/android/gms/internal/play_billing/zzld.zza:()Lcom/google/android/gms/internal/play_billing/zzla;
+     102: dup
+     103: iconst_1
+     104: invokevirtual #510                // Method com/google/android/gms/internal/play_billing/zzla.zza:(I)Lcom/google/android/gms/internal/play_billing/zzla;
+     107: pop
+     108: invokevirtual #326                // Method com/google/android/gms/internal/play_billing/zzgl.zzi:()Lcom/google/android/gms/internal/play_billing/zzgp;
+     111: checkcast     #502                // class com/google/android/gms/internal/play_billing/zzld
+     114: invokeinterface #516,  2          // InterfaceMethod com/android/billingclient/api/zzdd.zzl:(Lcom/google/android/gms/internal/play_billing/zzld;)V
+     119: goto          85
+    Exception table:
+       from    to  target type
+           0    47    48   Class java/lang/RuntimeException
+           0    47    48   Class java/lang/NoSuchMethodError
+
+  private boolean isInAppMessageFlow(android.os.Bundle);
+    Code:
+       0: aload_1
+       1: ifnonnull     24
+       4: aload_0
+       5: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+       8: ifnonnull     13
+      11: iconst_0
+      12: ireturn
+      13: aload_0
+      14: invokevirtual #344                // Method getIntent:()Landroid/content/Intent;
+      17: ldc_w         #392                // String IN_APP_MESSAGE_INTENT
+      20: invokevirtual #350                // Method android/content/Intent.hasExtra:(Ljava/lang/String;)Z
+      23: ireturn
+      24: aload_1
+      25: ldc           #51                 // String in_app_message_result_receiver
+      27: invokevirtual #400                // Method android/os/Bundle.containsKey:(Ljava/lang/String;)Z
+      30: ireturn
+
+  private boolean isKnownError(int, android.content.Intent);
+    Code:
+       0: aload_0
+       1: iload_1
+       2: aload_2
+       3: invokespecial #177                // Method getLoggingErrorReason:(ILandroid/content/Intent;)Lcom/google/android/gms/internal/play_billing/zzjs;
+       6: getstatic     #520                // Field com/google/android/gms/internal/play_billing/zzjs.zza:Lcom/google/android/gms/internal/play_billing/zzjs;
+       9: invokevirtual #524                // Method com/google/android/gms/internal/play_billing/zzjs.equals:(Ljava/lang/Object;)Z
+      12: ifne          17
+      15: iconst_1
+      16: ireturn
+      17: iconst_0
+      18: ireturn
+
+  private boolean isProxyBillingBroadcastReceiverRegistered();
+    Code:
+       0: aload_0
+       1: getfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+       4: ifnull        9
+       7: iconst_1
+       8: ireturn
+       9: iconst_0
+      10: ireturn
+
+  private android.content.Intent makePurchaseUpdatedIntentWithResponseCodeAndReason(com.google.android.gms.internal.play_billing.zzjs, long, boolean);
+    Code:
+       0: aload_0
+       1: invokespecial #235                // Method makePurchasesUpdatedIntent:()Landroid/content/Intent;
+       4: astore        5
+       6: iload         4
+       8: ifeq          193
+      11: aload_0
+      12: invokespecial #200                // Method isProxyBillingBroadcastReceiverRegistered:()Z
+      15: ifeq          100
+      18: aload_0
+      19: getfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+      22: invokevirtual #435                // Method com/android/billingclient/api/zzej.zza:()Lcom/android/billingclient/api/BillingResult;
+      25: ifnull        100
+      28: aload_0
+      29: getfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+      32: invokevirtual #435                // Method com/android/billingclient/api/zzej.zza:()Lcom/android/billingclient/api/BillingResult;
+      35: dup
+      36: invokevirtual #144                // Method com/android/billingclient/api/BillingResult.getResponseCode:()I
+      39: istore_1
+      40: aload         5
+      42: ldc_w         #444                // String RESPONSE_CODE
+      45: iload_1
+      46: invokevirtual #447                // Method android/content/Intent.putExtra:(Ljava/lang/String;I)Landroid/content/Intent;
+      49: pop
+      50: invokevirtual #452                // Method com/android/billingclient/api/BillingResult.getDebugMessage:()Ljava/lang/String;
+      53: astore_1
+      54: aload         5
+      56: ldc_w         #449                // String DEBUG_MESSAGE
+      59: aload_1
+      60: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+      63: pop
+      64: aload         5
+      66: ldc           #224                // String INTENT_SOURCE
+      68: ldc           #226                // String LAUNCH_BILLING_FLOW
+      70: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+      73: pop
+      74: aload         5
+      76: ldc           #227                // String billingClientTransactionId
+      78: lload_2
+      79: invokevirtual #230                // Method android/content/Intent.putExtra:(Ljava/lang/String;J)Landroid/content/Intent;
+      82: pop
+      83: aload_0
+      84: getfield      #232                // Field wasServiceAutoReconnected:Z
+      87: istore_0
+      88: aload         5
+      90: ldc           #233                // String wasServiceAutoReconnected
+      92: iload_0
+      93: invokevirtual #190                // Method android/content/Intent.putExtra:(Ljava/lang/String;Z)Landroid/content/Intent;
+      96: pop
+      97: aload         5
+      99: areturn
+     100: aload_0
+     101: invokespecial #200                // Method isProxyBillingBroadcastReceiverRegistered:()Z
+     104: ifeq          193
+     107: aload_0
+     108: getfield      #202                // Field proxyBillingBroadcastReceiver:Lcom/android/billingclient/api/zzej;
+     111: invokevirtual #527                // Method com/android/billingclient/api/zzej.zzc:()Z
+     114: ifne          193
+     117: aload         5
+     119: ldc_w         #444                // String RESPONSE_CODE
+     122: iconst_3
+     123: invokevirtual #447                // Method android/content/Intent.putExtra:(Ljava/lang/String;I)Landroid/content/Intent;
+     126: pop
+     127: aload         5
+     129: ldc_w         #449                // String DEBUG_MESSAGE
+     132: ldc_w         #529                // String Play Store is blocked.
+     135: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+     138: pop
+     139: invokestatic  #533                // Method com/android/billingclient/api/BillingResult.newBuilder:()Lcom/android/billingclient/api/BillingResult$Builder;
+     142: dup
+     143: iconst_3
+     144: invokevirtual #537                // Method com/android/billingclient/api/BillingResult$Builder.setResponseCode:(I)Lcom/android/billingclient/api/BillingResult$Builder;
+     147: pop
+     148: dup
+     149: ldc_w         #529                // String Play Store is blocked.
+     152: invokevirtual #541                // Method com/android/billingclient/api/BillingResult$Builder.setDebugMessage:(Ljava/lang/String;)Lcom/android/billingclient/api/BillingResult$Builder;
+     155: pop
+     156: invokevirtual #544                // Method com/android/billingclient/api/BillingResult$Builder.build:()Lcom/android/billingclient/api/BillingResult;
+     159: astore_1
+     160: getstatic     #547                // Field com/google/android/gms/internal/play_billing/zzjs.zzbL:Lcom/google/android/gms/internal/play_billing/zzjs;
+     163: getstatic     #550                // Field com/android/billingclient/api/zzdc.zza:I
+     166: pop
+     167: iconst_2
+     168: aload_1
+     169: aconst_null
+     170: getstatic     #555                // Field com/google/android/gms/internal/play_billing/zzjz.zza:Lcom/google/android/gms/internal/play_billing/zzjz;
+     173: invokestatic  #558                // Method com/android/billingclient/api/zzdc.zzb:(Lcom/google/android/gms/internal/play_billing/zzjs;ILcom/android/billingclient/api/BillingResult;Ljava/lang/String;Lcom/google/android/gms/internal/play_billing/zzjz;)Lcom/google/android/gms/internal/play_billing/zzjl;
+     176: invokevirtual #564                // Method com/google/android/gms/internal/play_billing/zzfa.zzQ:()[B
+     179: astore_1
+     180: aload         5
+     182: ldc_w         #566                // String FAILURE_LOGGING_PAYLOAD
+     185: aload_1
+     186: invokevirtual #569                // Method android/content/Intent.putExtra:(Ljava/lang/String;[B)Landroid/content/Intent;
+     189: pop
+     190: goto          64
+     193: aload         5
+     195: ldc_w         #444                // String RESPONSE_CODE
+     198: bipush        6
+     200: invokevirtual #447                // Method android/content/Intent.putExtra:(Ljava/lang/String;I)Landroid/content/Intent;
+     203: pop
+     204: aload         5
+     206: ldc_w         #449                // String DEBUG_MESSAGE
+     209: ldc_w         #571                // String An internal error occurred.
+     212: invokevirtual #120                // Method android/content/Intent.putExtra:(Ljava/lang/String;Ljava/lang/String;)Landroid/content/Intent;
+     215: pop
+     216: aload_1
+     217: iconst_2
+     218: invokestatic  #533                // Method com/android/billingclient/api/BillingResult.newBuilder:()Lcom/android/billingclient/api/BillingResult$Builder;
+     221: dup
+     222: bipush        6
+     224: invokevirtual #537                // Method com/android/billingclient/api/BillingResult$Builder.setResponseCode:(I)Lcom/android/billingclient/api/BillingResult$Builder;
+     227: pop
+     228: dup
+     229: ldc_w         #571                // String An internal error occurred.
+     232: invokevirtual #541                // Method com/android/billingclient/api/BillingResult$Builder.setDebugMessage:(Ljava/lang/String;)Lcom/android/billingclient/api/BillingResult$Builder;
+     235: pop
+     236: invokevirtual #544                // Method com/android/billingclient/api/BillingResult$Builder.build:()Lcom/android/billingclient/api/BillingResult;
+     239: getstatic     #550                // Field com/android/billingclient/api/zzdc.zza:I
+     242: pop
+     243: aconst_null
+     244: getstatic     #555                // Field com/google/android/gms/internal/play_billing/zzjz.zza:Lcom/google/android/gms/internal/play_billing/zzjz;
+     247: invokestatic  #558                // Method com/android/billingclient/api/zzdc.zzb:(Lcom/google/android/gms/internal/play_billing/zzjs;ILcom/android/billingclient/api/BillingResult;Ljava/lang/String;Lcom/google/android/gms/internal/play_billing/zzjz;)Lcom/google/android/gms/internal/play_billing/zzjl;
+     250: invokevirtual #564                // Method com/google/android/gms/internal/play_billing/zzfa.zzQ:()[B
+     253: astore_1
+     254: aload         5
+     256: ldc_w         #566                // String FAILURE_LOGGING_PAYLOAD
+     259: aload_1
+     260: invokevirtual #569                // Method android/content/Intent.putExtra:(Ljava/lang/String;[B)Landroid/content/Intent;
+     263: pop
+     264: goto          64
+
+  private com.google.android.gms.internal.play_billing.zzjs getLoggingErrorReason(int, android.content.Intent);
+    Code:
+       0: aload_2
+       1: ifnonnull     68
+       4: iload_1
+       5: lookupswitch  { // 4
+                    -1: 64
+                     0: 60
+                     3: 56
+                     4: 52
+               default: 48
+          }
+      48: getstatic     #576                // Field com/google/android/gms/internal/play_billing/zzjs.zzbm:Lcom/google/android/gms/internal/play_billing/zzjs;
+      51: areturn
+      52: getstatic     #579                // Field com/google/android/gms/internal/play_billing/zzjs.zzbl:Lcom/google/android/gms/internal/play_billing/zzjs;
+      55: areturn
+      56: getstatic     #582                // Field com/google/android/gms/internal/play_billing/zzjs.zzbk:Lcom/google/android/gms/internal/play_billing/zzjs;
+      59: areturn
+      60: getstatic     #585                // Field com/google/android/gms/internal/play_billing/zzjs.zzbj:Lcom/google/android/gms/internal/play_billing/zzjs;
+      63: areturn
+      64: getstatic     #588                // Field com/google/android/gms/internal/play_billing/zzjs.zzbi:Lcom/google/android/gms/internal/play_billing/zzjs;
+      67: areturn
+      68: aload_2
+      69: invokevirtual #214                // Method android/content/Intent.getExtras:()Landroid/os/Bundle;
+      72: ifnonnull     79
+      75: getstatic     #591                // Field com/google/android/gms/internal/play_billing/zzjs.zzv:Lcom/google/android/gms/internal/play_billing/zzjs;
+      78: areturn
+      79: iload_1
+      80: iconst_5
+      81: if_icmpne     88
+      84: getstatic     #594                // Field com/google/android/gms/internal/play_billing/zzjs.zzbI:Lcom/google/android/gms/internal/play_billing/zzjs;
+      87: areturn
+      88: getstatic     #520                // Field com/google/android/gms/internal/play_billing/zzjs.zza:Lcom/google/android/gms/internal/play_billing/zzjs;
+      91: areturn
+}

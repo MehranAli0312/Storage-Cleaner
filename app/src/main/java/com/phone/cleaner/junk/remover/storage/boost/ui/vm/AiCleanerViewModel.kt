@@ -8,7 +8,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.LargeFileEntit
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.LargeFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.StorageApkFilesUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkTreeScanUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
 import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
@@ -27,7 +27,7 @@ import kotlinx.coroutines.withContext
 
 class AiCleanerViewModel(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
-    private val storageApkFilesUseCase: StorageApkFilesUseCase,
+    private val junkTreeScanUseCase: JunkTreeScanUseCase,
     private val largeFilesUseCase: LargeFilesUseCase,
 ) : ViewModel() {
 
@@ -118,7 +118,7 @@ class AiCleanerViewModel(
         viewModelScope.launch {
             _apkLoading.value = true
             val files = withContext(Dispatchers.IO) {
-                storageApkFilesUseCase.scanStorageApkFiles()
+                junkTreeScanUseCase.scanJunkTree().apkFiles
             }
             _apkFiles.value = files
             _apkLoading.value = false

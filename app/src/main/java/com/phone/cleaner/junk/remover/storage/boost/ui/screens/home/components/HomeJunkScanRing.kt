@@ -9,6 +9,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,6 +18,8 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,6 +37,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -41,10 +45,12 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeJunkRingValue
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
 private val RingStroke = 7.dp
 private val RippleStroke = 4.dp
+private val PermissionIconSize = 30.dp
 private const val SWEEP_START_DEGREES = -90f
 private const val FULL_SWEEP_DEGREES = 360f
 private const val TRACK_ARC_ALPHA = 0.7f
@@ -65,6 +71,7 @@ private const val RIPPLE_STROKE_DECAY = 0.35f
 private const val RIPPLE_FILL_ALPHA = 0.22f
 private val RippleLayerAlphas = listOf(0.95f, 0.65f, 0.4f)
 private const val RING_DIAMETER_FRACTION = 1f / RIPPLE_END_SCALE
+private const val MIN_DRAW_RADIUS_PX = 0.5f
 
 private const val ATTENTION_PULSE_COUNT = 3
 private const val ATTENTION_PULSE_MILLIS = 230
@@ -73,14 +80,17 @@ private const val ATTENTION_MAX_SCALE = 1.12f
 
 @Composable
 fun HomeJunkScanRing(
-    isScanning: Boolean,
-    scanProgress: Int,
-    sizeLabel: String,
+    value: HomeJunkRingValue,
     modifier: Modifier = Modifier,
     attentionTrigger: Int = 0,
 ) {
     val colorScheme = MaterialTheme.colorScheme
-    val targetFraction = if (isScanning) scanProgress / PERCENT_MAX else 1f
+    val isScanning = value is HomeJunkRingValue.Scanning
+    val targetFraction = if (value is HomeJunkRingValue.Scanning) {
+        value.progress / PERCENT_MAX
+    } else {
+        1f
+    }
     val sweepFraction by animateFloatAsState(
         targetValue = targetFraction.coerceIn(0f, 1f),
         label = "junkScanSweep",
@@ -125,9 +135,11 @@ fun HomeJunkScanRing(
 
     val trackColor = AppTheme.extendedColors.stroke
     val accentColor = colorScheme.primary
-    val arcBrush = Brush.verticalGradient(
-        colors = listOf(accentColor.copy(alpha = TRACK_ARC_ALPHA), accentColor),
-    )
+    val arcBrush = remember(accentColor) {
+        Brush.verticalGradient(
+            colors = listOf(accentColor.copy(alpha = TRACK_ARC_ALPHA), accentColor),
+        )
+    }
     val contentColor = lerp(LocalContentColor.current, colorScheme.onPrimary, fillProgress)
 
     Box(
@@ -142,6 +154,7 @@ fun HomeJunkScanRing(
             val ringCenter = Offset(size.width / 2f, size.height / 2f)
             val rippleHeadroom = RippleStroke.toPx() / 2f
             val ringRadius = (size.minDimension / 2f - rippleHeadroom) / RIPPLE_END_SCALE
+            if (ringRadius < MIN_DRAW_RADIUS_PX) return@Canvas
             val arcTopLeft = Offset(ringCenter.x - ringRadius, ringCenter.y - ringRadius)
             val arcSize = Size(ringRadius * 2f, ringRadius * 2f)
 
@@ -213,9 +226,7 @@ fun HomeJunkScanRing(
             modifier = Modifier
                 .fillMaxSize(RING_DIAMETER_FRACTION)
                 .padding(RingStroke),
-            isScanning = isScanning,
-            scanProgress = scanProgress,
-            sizeLabel = sizeLabel,
+            value = value,
             contentColor = contentColor,
             accentColor = accentColor,
             attentionFraction = { attention.value },
@@ -225,9 +236,7 @@ fun HomeJunkScanRing(
 
 @Composable
 private fun ScanRingLabels(
-    isScanning: Boolean,
-    scanProgress: Int,
-    sizeLabel: String,
+    value: HomeJunkRingValue,
     contentColor: Color,
     accentColor: Color,
     attentionFraction: () -> Float,
@@ -247,11 +256,41 @@ private fun ScanRingLabels(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        if (value is HomeJunkRingValue.PermissionRequired) {
+            Image(
+                painter = painterResource(R.drawable.ic_warning),
+                contentDescription = null,
+                modifier = Modifier.size(PermissionIconSize),
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+                text = stringResource(R.string.permission_needed),
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 14.sp,
+                    lineHeight = 16.sp,
+                    fontWeight = FontWeight.Bold,
+                    textAlign = TextAlign.Center,
+                    color = labelColor,
+                ),
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            return@Column
+        }
+
+        val isScanning = value is HomeJunkRingValue.Scanning
+
         Text(
-            text = if (isScanning) {
-                stringResource(R.string.junk_scan_percent, scanProgress)
-            } else {
-                sizeLabel
+            text = when (value) {
+                is HomeJunkRingValue.Scanning -> stringResource(
+                    R.string.junk_scan_percent,
+                    value.progress,
+                )
+
+                is HomeJunkRingValue.Result -> value.sizeLabel
+                HomeJunkRingValue.PermissionRequired -> ""
             },
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = if (isScanning) 15.sp else 22.sp,

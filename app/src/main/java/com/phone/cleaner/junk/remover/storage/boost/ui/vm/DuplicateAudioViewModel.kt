@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateGroup
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
@@ -42,7 +43,7 @@ class DuplicateAudioViewModel(
             return
         }
 
-        val currentVersion = mediaLibraryVersionTracker.version
+        val currentVersion = mediaLibraryVersionTracker.version(MediaLibraryKind.AUDIOS)
         val isStale = scannedVersion != currentVersion
         if (!force && !isStale && _uiState.value is DuplicateMediaUiState.Content) return
 

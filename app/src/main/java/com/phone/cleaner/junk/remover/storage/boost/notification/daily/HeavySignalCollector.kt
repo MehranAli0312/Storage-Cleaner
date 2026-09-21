@@ -1,14 +1,8 @@
 package com.phone.cleaner.junk.remover.storage.boost.notification.daily
 
 import android.content.Context
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AppInternalStorageUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CacheFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.EmptyFoldersUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkResidualFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.StorageApkFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.TempFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ThumbnailFilesUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkTreeScanUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.WhatsAppMediaUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.util.estimatedCompressionSavings
@@ -19,13 +13,7 @@ import kotlinx.coroutines.withContext
 
 class HeavySignalCollector(
     private val context: Context,
-    private val storageApkFilesUseCase: StorageApkFilesUseCase,
-    private val junkResidualFilesUseCase: JunkResidualFilesUseCase,
-    private val appInternalStorageUseCase: AppInternalStorageUseCase,
-    private val tempFilesUseCase: TempFilesUseCase,
-    private val thumbnailFilesUseCase: ThumbnailFilesUseCase,
-    private val cacheFilesUseCase: CacheFilesUseCase,
-    private val emptyFoldersUseCase: EmptyFoldersUseCase,
+    private val junkTreeScanUseCase: JunkTreeScanUseCase,
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
     private val whatsAppMediaUseCase: WhatsAppMediaUseCase,
 ) {
@@ -45,15 +33,7 @@ class HeavySignalCollector(
     }
 
     private fun junkTotalBytes(nowMs: Long): SignalReading? {
-        val total = listOf(
-            storageApkFilesUseCase.scanStorageApkFiles().sumOf { it.sizeKb.toLong() * BYTES_PER_KB },
-            junkResidualFilesUseCase.scanJunkResidualFiles().sumOf { it.sizeBytes },
-            appInternalStorageUseCase.scanAppInternalStorage().sumOf { it.sizeBytes },
-            tempFilesUseCase.scanTempFiles().sumOf { it.sizeBytes },
-            thumbnailFilesUseCase.scanThumbnailFiles().sumOf { it.sizeBytes },
-            cacheFilesUseCase.scanCacheFiles().sumOf { it.sizeBytes },
-            emptyFoldersUseCase.scanEmptyFolders().sumOf { it.sizeBytes },
-        ).sum()
+        val total = junkTreeScanUseCase.scanJunkTree().totalJunkBytes
 
         if (total <= 0L) return null
         return SignalReading.ofBytes(SignalType.JUNK_TOTAL_BYTES, total, nowMs)

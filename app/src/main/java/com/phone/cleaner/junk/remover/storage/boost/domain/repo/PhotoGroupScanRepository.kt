@@ -2,12 +2,14 @@ package com.phone.cleaner.junk.remover.storage.boost.domain.repo
 
 import android.content.Context
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupScanKind
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupSummary
 import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 import kotlinx.coroutines.flow.StateFlow
 
 interface PhotoGroupScanRepository {
     fun uiState(kind: PhotoGroupScanKind): StateFlow<DuplicateMediaUiState>
+    fun summary(kind: PhotoGroupScanKind): StateFlow<PhotoGroupSummary?>
     fun selectedPaths(kind: PhotoGroupScanKind): StateFlow<Set<String>>
     fun keepBestShots(kind: PhotoGroupScanKind): StateFlow<Boolean>
 

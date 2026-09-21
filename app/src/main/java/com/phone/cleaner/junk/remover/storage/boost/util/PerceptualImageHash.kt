@@ -42,17 +42,10 @@ object PerceptualImageHash {
         }
     }
 
-    fun findSimilarGroups(
-        files: List<MediaFile>,
+    fun groupSimilar(
+        entries: List<Pair<MediaFile, Long>>,
         ensureActive: () -> Unit,
     ): List<DuplicateGroup> {
-        val entries = buildList {
-            for (file in files) {
-                ensureActive()
-                val hash = File(file.path).perceptualHash() ?: continue
-                add(file to hash)
-            }
-        }
         if (entries.size < 2) return emptyList()
 
         val parent = IntArray(entries.size) { it }

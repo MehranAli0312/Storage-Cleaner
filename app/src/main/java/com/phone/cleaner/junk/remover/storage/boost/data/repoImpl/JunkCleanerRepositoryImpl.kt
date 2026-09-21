@@ -5,17 +5,13 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.mapper.toCleanableIte
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanableItem
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategory
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategoryType
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkTreeScan
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkCleanerRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AppCacheUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AppInternalStorageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.BrowserDataUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CacheFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CleanSelectedJunkUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.EmptyFoldersUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkResidualFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.StorageApkFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.TempFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ThumbnailFilesUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkTreeScanUseCase
+import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleanerUiState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleaningStage
 import com.phone.cleaner.junk.remover.storage.boost.widget.PhoneCleanerWidgetUpdater
@@ -26,6 +22,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -37,15 +34,9 @@ import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicInteger
 
 class JunkCleanerRepositoryImpl(
-    private val storageApkFilesUseCase: StorageApkFilesUseCase,
-    private val junkResidualFilesUseCase: JunkResidualFilesUseCase,
-    private val appInternalStorageUseCase: AppInternalStorageUseCase,
-    private val tempFilesUseCase: TempFilesUseCase,
-    private val thumbnailFilesUseCase: ThumbnailFilesUseCase,
-    private val cacheFilesUseCase: CacheFilesUseCase,
+    private val junkTreeScanUseCase: JunkTreeScanUseCase,
     private val appCacheUseCase: AppCacheUseCase,
     private val browserDataUseCase: BrowserDataUseCase,
-    private val emptyFoldersUseCase: EmptyFoldersUseCase,
     private val cleanSelectedJunkUseCase: CleanSelectedJunkUseCase,
     private val appContext: Context,
 ) : JunkCleanerRepository {
@@ -73,40 +64,49 @@ class JunkCleanerRepositoryImpl(
     override fun scanAll() {
         scanJob?.cancel()
         scanJob = repositoryScope.launch {
-            _uiState.update { it.copy(isScanning = true, scanProgress = 0) }
+            // Without all-files access the app sees directory names but no files at all, so a
+            // storage walk would report folders full of other apps' files as empty.
+            val canScanStorage = hasStorageAccess()
+            val stepCount = if (canScanStorage) SCAN_STEP_COUNT else SCAN_STEP_COUNT - 1
+
+            _uiState.update {
+                it.copy(isScanning = true, scanProgress = 0, hasStorageAccess = canScanStorage)
+            }
             val completedSteps = AtomicInteger(0)
+            val progressTicker = launch { creepScanProgress(completedSteps, stepCount) }
 
             suspend fun <T> scanStep(block: suspend () -> T): T =
-                block().also { reportScanProgress(completedSteps.incrementAndGet()) }
+                block().also { reportScanProgress(completedSteps.incrementAndGet(), stepCount) }
 
             val scanResult = runCatching {
                 withContext(Dispatchers.IO) {
                     coroutineScope {
-                        val apkFiles = async { scanStep { storageApkFilesUseCase.scanStorageApkFiles() } }
-                        val residualFiles = async { scanStep { junkResidualFilesUseCase.scanJunkResidualFiles() } }
-                        val internalFiles = async { scanStep { appInternalStorageUseCase.scanAppInternalStorage() } }
-                        val tempFiles = async { scanStep { tempFilesUseCase.scanTempFiles() } }
-                        val thumbnailFiles = async { scanStep { thumbnailFilesUseCase.scanThumbnailFiles() } }
-                        val cacheFiles = async { scanStep { cacheFilesUseCase.scanCacheFiles() } }
-                        val emptyFolders = async { scanStep { emptyFoldersUseCase.scanEmptyFolders() } }
+                        val junkTree = if (canScanStorage) {
+                            async { scanStep { junkTreeScanUseCase.scanJunkTree() } }
+                        } else {
+                            null
+                        }
                         val appCaches = async { scanStep { appCacheUseCase.scanAppCaches() } }
                         val browsers = async { scanStep { browserDataUseCase.scanBrowsers() } }
 
-                        val (installedApks, uninstalledApks) = apkFiles.await()
+                        val tree = junkTree?.await() ?: JunkTreeScan()
+                        val (installedApks, uninstalledApks) = tree.apkFiles
                             .map { it.toCleanableItem() }
                             .partition { it.isInstalledApk == true }
 
                         ScanResult(
                             installedApkFiles = installedApks,
                             uninstalledApkFiles = uninstalledApks,
-                            residualFiles = residualFiles.await().map { it.toCleanableItem() },
-                            internalFiles = internalFiles.await().map { it.toCleanableItem() },
-                            tempFiles = tempFiles.await().map { it.toCleanableItem() },
-                            thumbnailFiles = thumbnailFiles.await().map { it.toCleanableItem() },
-                            cacheFiles = cacheFiles.await().map { it.toCleanableItem() },
-                            emptyFolders = emptyFolders.await().map { it.toCleanableItem() },
+                            residualFiles = tree.residualFiles.map { it.toCleanableItem() },
+                            leftoverFiles = tree.leftoverFiles.map { it.toCleanableItem() },
+                            tempFiles = tree.tempFiles.map { it.toCleanableItem() },
+                            thumbnailFiles = tree.thumbnailFiles.map { it.toCleanableItem() },
+                            cacheFiles = tree.cacheFiles.map { it.toCleanableItem() },
+                            emptyFolders = tree.emptyFolders.map { it.toCleanableItem() },
                             appCaches = appCaches.await().map { it.toCleanableItem() },
                             browsers = browsers.await().map { it.toCleanableItem() },
+                            hasStorageAccess = canScanStorage,
+                            canScanAutomation = canScanAutomation(),
                             hasAutomationAccess = hasAutomationAccess(),
                         )
                     }
@@ -116,14 +116,18 @@ class JunkCleanerRepositoryImpl(
                 ScanResult()
             }
 
+            progressTicker.cancel()
+
             _uiState.update { state ->
                 state.copy(
                     isScanning = false,
                     scanProgress = MAX_SCAN_PROGRESS,
+                    hasStorageAccess = scanResult.hasStorageAccess,
+                    canScanAutomation = scanResult.canScanAutomation,
                     hasAutomationAccess = scanResult.hasAutomationAccess,
                     categories = state.categories.map { category ->
                         when (category.type) {
-                            JunkCategoryType.JUNK -> category.withScannedItems(scanResult.internalFiles)
+                            JunkCategoryType.JUNK -> category.withScannedItems(scanResult.leftoverFiles)
                             JunkCategoryType.TEMP -> category.withScannedItems(scanResult.tempFiles)
                             JunkCategoryType.THUMBNAIL -> category.withScannedItems(scanResult.thumbnailFiles)
                             JunkCategoryType.CACHE -> category.withScannedItems(scanResult.cacheFiles)
@@ -140,9 +144,16 @@ class JunkCleanerRepositoryImpl(
         }
     }
 
+    override fun syncStorageAccess() {
+        if (hasStorageAccess() == _uiState.value.hasStorageAccess) return
+        scanAll()
+    }
+
     override fun syncAutomationAccess() {
-        val hasAccess = hasAutomationAccess()
-        if (hasAccess == _uiState.value.hasAutomationAccess) return
+        val canScan = canScanAutomation()
+        val canClean = hasAutomationAccess()
+        val currentState = _uiState.value
+        if (canScan == currentState.canScanAutomation && canClean == currentState.hasAutomationAccess) return
 
         automationScanJob?.cancel()
         automationScanJob = repositoryScope.launch {
@@ -152,7 +163,8 @@ class JunkCleanerRepositoryImpl(
             }
             _uiState.update { state ->
                 state.copy(
-                    hasAutomationAccess = hasAccess,
+                    canScanAutomation = canScan,
+                    hasAutomationAccess = canClean,
                     categories = state.categories.map { category ->
                         when (category.type) {
                             JunkCategoryType.APP_CACHE -> category.withScannedItems(appCaches)
@@ -219,8 +231,14 @@ class JunkCleanerRepositoryImpl(
         _uiState.update { it.copy(cleaningStage = stage) }
     }
 
+    private fun hasStorageAccess(): Boolean =
+        StoragePermissionCompat.hasStorageAccess(appContext)
+
+    private fun canScanAutomation(): Boolean =
+        appCacheUseCase.canScan() && browserDataUseCase.canScan()
+
     private fun hasAutomationAccess(): Boolean =
-        appCacheUseCase.hasAccess() && browserDataUseCase.hasAccess()
+        appCacheUseCase.canClean() && browserDataUseCase.canClean()
 
     override fun toggleCategoryExpand(type: JunkCategoryType) {
         updateCategory(type) { category ->
@@ -262,11 +280,31 @@ class JunkCleanerRepositoryImpl(
         }
     }
 
-    private fun reportScanProgress(completedSteps: Int) {
+    private fun reportScanProgress(completedSteps: Int, stepCount: Int) {
         _uiState.update {
-            it.copy(scanProgress = completedSteps * MAX_SCAN_PROGRESS / SCAN_STEP_COUNT)
+            it.copy(scanProgress = it.scanProgress.coerceAtLeast(stepProgress(completedSteps, stepCount)))
         }
     }
+
+    /**
+     * Scanners run in parallel and differ in cost by more than an order of magnitude, so step
+     * completion alone leaves the bar frozen for long stretches. Between completions the progress
+     * eases toward the next step boundary without ever reaching or passing it.
+     */
+    private suspend fun creepScanProgress(completedSteps: AtomicInteger, stepCount: Int) {
+        while (true) {
+            delay(PROGRESS_TICK_MS)
+            val ceiling = stepProgress(completedSteps.get() + 1, stepCount) - 1
+            _uiState.update { state ->
+                if (!state.isScanning || state.scanProgress >= ceiling) return@update state
+                val remaining = ceiling - state.scanProgress
+                state.copy(scanProgress = state.scanProgress + (remaining / PROGRESS_EASE_DIVISOR).coerceAtLeast(1))
+            }
+        }
+    }
+
+    private fun stepProgress(completedSteps: Int, stepCount: Int): Int =
+        completedSteps * MAX_SCAN_PROGRESS / stepCount
 
     private fun List<JunkCategory>.selectedItemIds(): List<String> =
         flatMap { category -> category.items.filter { it.id in category.selectedIds } }
@@ -282,18 +320,22 @@ class JunkCleanerRepositoryImpl(
         val installedApkFiles: List<CleanableItem> = emptyList(),
         val uninstalledApkFiles: List<CleanableItem> = emptyList(),
         val residualFiles: List<CleanableItem> = emptyList(),
-        val internalFiles: List<CleanableItem> = emptyList(),
+        val leftoverFiles: List<CleanableItem> = emptyList(),
         val tempFiles: List<CleanableItem> = emptyList(),
         val thumbnailFiles: List<CleanableItem> = emptyList(),
         val cacheFiles: List<CleanableItem> = emptyList(),
         val emptyFolders: List<CleanableItem> = emptyList(),
         val appCaches: List<CleanableItem> = emptyList(),
         val browsers: List<CleanableItem> = emptyList(),
+        val hasStorageAccess: Boolean = false,
+        val canScanAutomation: Boolean = false,
         val hasAutomationAccess: Boolean = false,
     )
 
     private companion object {
-        const val SCAN_STEP_COUNT = 9
+        const val SCAN_STEP_COUNT = 3
         const val MAX_SCAN_PROGRESS = 100
+        const val PROGRESS_TICK_MS = 250L
+        const val PROGRESS_EASE_DIVISOR = 6
     }
 }

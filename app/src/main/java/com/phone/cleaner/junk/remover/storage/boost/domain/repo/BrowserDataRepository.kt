@@ -4,7 +4,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.AutomationClea
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.BrowserApp
 
 interface BrowserDataRepository {
-    fun hasAccess(): Boolean
+    fun canScan(): Boolean
+    fun canClean(): Boolean
     fun scanBrowsers(): List<BrowserApp>
     suspend fun clearData(
         packageNames: List<String>,

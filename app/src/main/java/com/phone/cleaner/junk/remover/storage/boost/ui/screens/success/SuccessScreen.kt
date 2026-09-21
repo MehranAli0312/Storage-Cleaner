@@ -21,9 +21,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.LottieView
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateClearingBackStack
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateFromHomeClearingBackStack
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.successItems
@@ -39,6 +41,8 @@ fun SuccessScreen(
     freedBytes: Long,
     callerRoute: String = "",
 ) {
+    val permissionManager = LocalAppPermissionManager.current
+
     BackHandler {
         navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)
     }
@@ -104,7 +108,11 @@ fun SuccessScreen(
                 contentType = { "cleaner_card" },
             ) { item ->
                 CleanerCard(item = item) {
-                    navController.navigateFromHomeClearingBackStack(item.route)
+                    if (navController.acceptNavigationClick()) {
+                        permissionManager.runWithRoute(item.route) {
+                            navController.navigateFromHomeClearingBackStack(item.route)
+                        }
+                    }
                 }
             }
         }

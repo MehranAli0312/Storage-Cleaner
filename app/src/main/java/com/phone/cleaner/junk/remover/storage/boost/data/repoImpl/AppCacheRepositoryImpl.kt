@@ -10,7 +10,9 @@ class AppCacheRepositoryImpl(
     private val appCacheScanner: AppCacheScanner,
     private val appCacheCleaner: AppCacheCleaner,
 ) : AppCacheRepository {
-    override fun hasAccess(): Boolean = appCacheScanner.hasAccess()
+    override fun canScan(): Boolean = appCacheScanner.canScan()
+
+    override fun canClean(): Boolean = appCacheScanner.canClean()
 
     override fun scanAppCaches(): List<AppCache> = appCacheScanner.scanAppCaches()
 

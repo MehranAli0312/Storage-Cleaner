@@ -3,8 +3,12 @@ package com.phone.cleaner.junk.remover.storage.boost.data.repoImpl
 import android.content.ContentResolver
 import android.content.Context
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
+import com.phone.cleaner.junk.remover.storage.boost.data.local.PhotoGroupSummaryStore
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateGroup
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupScanKind
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupSummary
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
@@ -16,9 +20,11 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -27,12 +33,14 @@ class PhotoGroupScanRepositoryImpl(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
     private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
     private val contentResolver: ContentResolver,
+    private val summaryStore: PhotoGroupSummaryStore,
 ) : PhotoGroupScanRepository {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private class ScanSession {
         val state = MutableStateFlow<DuplicateMediaUiState>(DuplicateMediaUiState.Idle)
+        val summary = MutableStateFlow<PhotoGroupSummary?>(null)
         val selectedPaths = MutableStateFlow<Set<String>>(emptySet())
         val keepBestShots = MutableStateFlow(false)
         var job: Job? = null
@@ -44,8 +52,20 @@ class PhotoGroupScanRepositoryImpl(
 
     private val sessions = PhotoGroupScanKind.entries.associateWith { ScanSession() }
 
+    init {
+        scope.launch {
+            summaryStore.readAll().forEach { (kind, cached) ->
+                val session = sessions.getValue(kind)
+                if (session.summary.value == null) session.summary.value = cached
+            }
+        }
+    }
+
     override fun uiState(kind: PhotoGroupScanKind): StateFlow<DuplicateMediaUiState> =
         sessions.getValue(kind).state.asStateFlow()
+
+    override fun summary(kind: PhotoGroupScanKind): StateFlow<PhotoGroupSummary?> =
+        sessions.getValue(kind).summary.asStateFlow()
 
     override fun selectedPaths(kind: PhotoGroupScanKind): StateFlow<Set<String>> =
         sessions.getValue(kind).selectedPaths.asStateFlow()
@@ -61,7 +81,7 @@ class PhotoGroupScanRepositoryImpl(
             return
         }
 
-        val currentVersion = mediaLibraryVersionTracker.version
+        val currentVersion = libraryVersionFor(kind)
         val isStale = session.scannedVersion != currentVersion
         val isScanUpToDate = session.job?.isActive == true && session.scanningVersion == currentVersion
 
@@ -80,10 +100,17 @@ class PhotoGroupScanRepositoryImpl(
             }
             session.selectedPaths.value = emptySet()
 
-            runCatching { loadGroups(kind) }
+            runCatching {
+                var latest = emptyList<DuplicateGroup>()
+                scanGroups(kind).collect { groups ->
+                    latest = groups
+                    publishGroups(kind, session, groups, persistSummary = false)
+                }
+                latest
+            }
                 .onSuccess { groups ->
                     session.scannedVersion = currentVersion
-                    session.state.value = DuplicateMediaUiState.Content(groups)
+                    publishGroups(kind, session, groups, persistSummary = true)
                     if (session.keepBestShots.value) {
                         selectDuplicatesKeepingBest(session, groups)
                     }
@@ -137,8 +164,11 @@ class PhotoGroupScanRepositoryImpl(
 
             val content = session.state.value as? DuplicateMediaUiState.Content
             if (content != null && deleted.isNotEmpty()) {
-                session.state.value = DuplicateMediaUiState.Content(
-                    remainingGroupsAfterDelete(kind, content.groups, deleted),
+                publishGroups(
+                    kind = kind,
+                    session = session,
+                    groups = remainingGroupsAfterDelete(kind, content.groups, deleted),
+                    persistSummary = true,
                 )
             }
             session.selectedPaths.update { it - deleted }
@@ -146,26 +176,62 @@ class PhotoGroupScanRepositoryImpl(
         }
     }
 
-    private suspend fun loadGroups(kind: PhotoGroupScanKind): List<DuplicateGroup> =
-        when (kind) {
-            PhotoGroupScanKind.SIMILAR -> getMediaFilesUseCase.getSimilarImages()
-            PhotoGroupScanKind.DUPLICATE -> getMediaFilesUseCase.getDuplicateImages()
-            PhotoGroupScanKind.DUPLICATE_VIDEO -> getMediaFilesUseCase.getDuplicateVideos()
-            PhotoGroupScanKind.ALL_VIDEOS -> {
-                val videos = getMediaFilesUseCase.getAllVideosSorted()
-                if (videos.isEmpty()) emptyList() else listOf(DuplicateGroup(videos))
-            }
+    private suspend fun publishGroups(
+        kind: PhotoGroupScanKind,
+        session: ScanSession,
+        groups: List<DuplicateGroup>,
+        persistSummary: Boolean,
+    ) {
+        session.state.value = DuplicateMediaUiState.Content(groups)
 
-            PhotoGroupScanKind.SCREENSHOT_PHOTOS -> {
-                val photos = getMediaFilesUseCase.getScreenshotPhotos()
-                if (photos.isEmpty()) emptyList() else listOf(DuplicateGroup(photos))
-            }
+        val summary = PhotoGroupSummary(
+            itemCount = groups.sumOf { it.count },
+            totalSizeBytes = groups.sumOf { it.totalSizeInBytes },
+            thumbnailPath = groups.firstNotNullOfOrNull { it.files.firstOrNull() }?.path,
+        )
+        session.summary.value = summary
+        if (persistSummary) summaryStore.write(kind, summary)
+    }
 
-            PhotoGroupScanKind.TRASH_PHOTOS -> {
-                val photos = getMediaFilesUseCase.getTrashPhotos()
-                if (photos.isEmpty()) emptyList() else listOf(DuplicateGroup(photos))
-            }
+    private fun libraryVersionFor(kind: PhotoGroupScanKind): Long = when (kind) {
+        PhotoGroupScanKind.SIMILAR,
+        PhotoGroupScanKind.DUPLICATE,
+        PhotoGroupScanKind.SCREENSHOT_PHOTOS,
+        -> mediaLibraryVersionTracker.version(MediaLibraryKind.IMAGES)
+
+        PhotoGroupScanKind.DUPLICATE_VIDEO,
+        PhotoGroupScanKind.ALL_VIDEOS,
+        -> mediaLibraryVersionTracker.version(MediaLibraryKind.VIDEOS)
+
+        PhotoGroupScanKind.TRASH_PHOTOS -> mediaLibraryVersionTracker.version
+    }
+
+    private fun scanGroups(kind: PhotoGroupScanKind): Flow<List<DuplicateGroup>> = when (kind) {
+        PhotoGroupScanKind.SIMILAR -> getMediaFilesUseCase.similarImages()
+
+        PhotoGroupScanKind.DUPLICATE -> flow {
+            emit(getMediaFilesUseCase.getDuplicateImages())
         }
+
+        PhotoGroupScanKind.DUPLICATE_VIDEO -> flow {
+            emit(getMediaFilesUseCase.getDuplicateVideos())
+        }
+
+        PhotoGroupScanKind.ALL_VIDEOS -> flow {
+            emit(asSingleGroup(getMediaFilesUseCase.getAllVideosSorted()))
+        }
+
+        PhotoGroupScanKind.SCREENSHOT_PHOTOS -> flow {
+            emit(asSingleGroup(getMediaFilesUseCase.getScreenshotPhotos()))
+        }
+
+        PhotoGroupScanKind.TRASH_PHOTOS -> flow {
+            emit(asSingleGroup(getMediaFilesUseCase.getTrashPhotos()))
+        }
+    }
+
+    private fun asSingleGroup(files: List<MediaFile>): List<DuplicateGroup> =
+        if (files.isEmpty()) emptyList() else listOf(DuplicateGroup(files))
 
     private fun remainingGroupsAfterDelete(
         kind: PhotoGroupScanKind,

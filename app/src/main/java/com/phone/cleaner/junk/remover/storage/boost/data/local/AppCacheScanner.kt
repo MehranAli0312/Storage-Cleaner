@@ -9,11 +9,12 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.UsageAccessHelper
 
 class AppCacheScanner(private val context: Context) {
 
-    fun hasAccess(): Boolean =
-        UsageAccessHelper.isGranted(context) && CleanerAccessibilityStatus.isEnabled(context)
+    fun canScan(): Boolean = UsageAccessHelper.isGranted(context)
+
+    fun canClean(): Boolean = canScan() && CleanerAccessibilityStatus.isEnabled(context)
 
     fun scanAppCaches(): List<AppCache> {
-        if (!hasAccess()) return emptyList()
+        if (!canScan()) return emptyList()
 
         val packageManager = context.packageManager
         return launcherPackageNames()

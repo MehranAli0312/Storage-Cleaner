@@ -14,11 +14,11 @@ android {
         applicationId = "com.phone.cleaner.junk.remover.storage.boost"
         minSdk = 24
         targetSdk = 37
-        versionCode = 9
-        versionName = "1.0.9"
+//        versionCode = 9
+//        versionName = "1.0.9"
 
-//        versionCode = 100
-//        versionName = "1.0.0"
+        versionCode = 100
+        versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

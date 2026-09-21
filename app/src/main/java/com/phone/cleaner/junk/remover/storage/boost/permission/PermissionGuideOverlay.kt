@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -99,8 +98,9 @@ fun PermissionGuideOverlay(
                 onClick = onDismiss,
                 modifier = Modifier
                     .align(Alignment.CenterHorizontally)
-                    .width(174.dp),
+                    .fillMaxWidth(),
                 verticalPadding = 9.dp,
+                horizontalPadding = 20.dp
             )
         }
     }
@@ -115,16 +115,22 @@ private fun PermissionGuideStepContent(
     val instruction = when (step) {
         PermissionGuideStep.TurnOnApp ->
             stringResource(R.string.permission_guide_find_app, appName)
+
         PermissionGuideStep.FindAppInList ->
             stringResource(R.string.permission_guide_find_app_in_list, appName)
+
         PermissionGuideStep.TurnOnAppNotifications ->
             stringResource(R.string.permission_guide_turn_on_notifications, appName)
+
         PermissionGuideStep.OpenInstalledApps ->
             stringResource(R.string.permission_guide_open_installed_apps)
+
         PermissionGuideStep.SelectServiceAndTurnOn ->
             stringResource(R.string.permission_guide_select_service, appName)
+
         PermissionGuideStep.TurnOnService ->
             stringResource(R.string.permission_guide_turn_on_service, appName)
+
         is PermissionGuideStep.AllowInAppDetails ->
             stringResource(
                 R.string.permission_guide_app_details,

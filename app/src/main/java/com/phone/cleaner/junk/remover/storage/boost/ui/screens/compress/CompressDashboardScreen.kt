@@ -17,6 +17,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
@@ -31,6 +32,8 @@ fun CompressDashboardScreen(
     photoVm: PhotoCompressViewModel,
     videoVm: VideoCompressViewModel,
 ) {
+    val permissionManager = LocalAppPermissionManager.current
+
     Column(modifier = Modifier.fillMaxSize()) {
         AppBarMixTitle(
             text = AnnotatedString(stringResource(R.string.compressor)),
@@ -64,7 +67,9 @@ fun CompressDashboardScreen(
                 videoVm = videoVm,
                 onClick = {
                     if (navController.acceptNavigationClick()) {
-                        navController.navigate(NavRoute.VideosCompressScreenRoute.route)
+                        permissionManager.runWithRoute(NavRoute.VideosCompressScreenRoute.route) {
+                            navController.navigate(NavRoute.VideosCompressScreenRoute.route)
+                        }
                     }
                 },
             )
@@ -77,7 +82,9 @@ fun CompressDashboardScreen(
                 photoVm = photoVm,
                 onClick = {
                     if (navController.acceptNavigationClick()) {
-                        navController.navigate(NavRoute.PhotoCompressScreenRoute.route)
+                        permissionManager.runWithRoute(NavRoute.PhotoCompressScreenRoute.route) {
+                            navController.navigate(NavRoute.PhotoCompressScreenRoute.route)
+                        }
                     }
                 },
             )

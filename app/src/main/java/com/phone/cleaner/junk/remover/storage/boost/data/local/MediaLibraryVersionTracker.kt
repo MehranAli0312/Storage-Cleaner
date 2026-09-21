@@ -6,24 +6,33 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
 import java.util.concurrent.atomic.AtomicLong
 
 class MediaLibraryVersionTracker(
     appContext: Context,
 ) {
 
-    private val counter = AtomicLong(0L)
+    private val handler = Handler(Looper.getMainLooper())
 
-    val version: Long get() = counter.get()
+    private val counters = MediaLibraryKind.entries.associateWith { AtomicLong(0L) }
+
+    private val pendingBumps = MediaLibraryKind.entries.associateWith { kind ->
+        Runnable { counters.getValue(kind).incrementAndGet() }
+    }
+
+    val version: Long get() = counters.values.sumOf { it.get() }
+
+    fun version(kind: MediaLibraryKind): Long = counters.getValue(kind).get()
 
     init {
-        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+        val observer = object : ContentObserver(handler) {
             override fun onChange(selfChange: Boolean) {
-                counter.incrementAndGet()
+                scheduleBump(null)
             }
 
             override fun onChange(selfChange: Boolean, uri: Uri?) {
-                counter.incrementAndGet()
+                scheduleBump(uri)
             }
         }
 
@@ -33,9 +42,31 @@ class MediaLibraryVersionTracker(
         }
     }
 
-    fun isStale(scannedVersion: Long?): Boolean = scannedVersion != version
+    private fun scheduleBump(uri: Uri?) {
+        val changed = uri?.let(::kindOf)
+        val kinds = if (changed == null) MediaLibraryKind.entries else listOf(changed)
+
+        kinds.forEach { kind ->
+            val bump = pendingBumps.getValue(kind)
+            handler.removeCallbacks(bump)
+            handler.postDelayed(bump, DEBOUNCE_MS)
+        }
+    }
+
+    private fun kindOf(uri: Uri): MediaLibraryKind? {
+        val path = uri.toString()
+        return when {
+            "/images/" in path -> MediaLibraryKind.IMAGES
+            "/video/" in path -> MediaLibraryKind.VIDEOS
+            "/audio/" in path -> MediaLibraryKind.AUDIOS
+            else -> null
+        }
+    }
 
     private companion object {
+
+        const val DEBOUNCE_MS = 700L
+
         val OBSERVED_URIS = listOf(
             MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
             MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
