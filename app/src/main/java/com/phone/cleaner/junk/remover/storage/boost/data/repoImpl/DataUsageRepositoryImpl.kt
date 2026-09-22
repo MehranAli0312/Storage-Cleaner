@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.repoImpl
 
 import android.content.Context
-import com.phone.cleaner.junk.remover.storage.boost.data.local.InstalledAppsScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.dataUsage.NetworkUsageDataSource
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppDataUsage
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
@@ -9,6 +8,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.DataUsageRepor
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkType
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.UsagePeriod
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.UsageRangeFactory
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppsRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.DataUsageRepository
 import com.phone.cleaner.junk.remover.storage.boost.permission.UsageAccessHelper
 import kotlinx.coroutines.Dispatchers
@@ -19,7 +19,7 @@ import kotlinx.coroutines.withContext
 class DataUsageRepositoryImpl(
     private val context: Context,
     private val networkUsageDataSource: NetworkUsageDataSource,
-    private val installedAppsScanner: InstalledAppsScanner,
+    private val appsRepository: AppsRepository,
     private val nowProvider: () -> Long = System::currentTimeMillis,
 ) : DataUsageRepository {
 
@@ -36,7 +36,7 @@ class DataUsageRepositoryImpl(
             val totalBytes = async { networkUsageDataSource.totalBytes(networkType, range) }
             val dailyBytes = async { networkUsageDataSource.dailyBytes(networkType, range) }
             val bytesByUid = async { networkUsageDataSource.bytesByUid(networkType, range) }
-            val installedApps = async { installedAppsScanner.getAllApps() }
+            val installedApps = async { appsRepository.getAllApps() }
 
             DataUsageReport(
                 totalBytes = totalBytes.await(),

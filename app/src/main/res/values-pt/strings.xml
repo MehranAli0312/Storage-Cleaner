@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Limpar</string>
     <string name="splash_tagline_protect">Proteger</string>
     <string name="splash_logo_content_description">Logótipo do App Cleaner</string>
-    <string name="ai_cleaner">Limpeza com IA</string>
     <string name="wa_cleaner">Limpeza do WhatsApp</string>
     <string name="file_cleaner">Limpeza de ficheiros</string>
     <string name="app_cleaner">Gestor de apps</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Limpando cache de apps %1$d de %2$d</string>
     <string name="cleaning_browser_data_progress">Limpando dados do navegador %1$d de %2$d</string>
     <string name="automation_keep_hands_off">Não toque na tela. Vamos trazer você de volta quando terminar.</string>
-    <string name="apk_cache_files">Ficheiros de cache APK</string>
     <string name="installed_apks">APKs instalados</string>
     <string name="uninstalled_apks">APKs não instalados</string>
     <string name="residuals_files">Ficheiros residuais</string>
@@ -62,16 +60,12 @@
     <string name="video">Vídeos</string>
 
     <string name="apk_files">Ficheiros APK</string>
-    <string name="large_files">Ficheiros grandes</string>
-    <string name="memory_used">Memória utilizada</string>
     <string name="no_media_found">Nenhum %1$s encontrado</string>
 
     <string name="back">Voltar</string>
     <string name="images">Imagens</string>
     <string name="files">Ficheiros</string>
     <string name="wa_memory_used">Memória utilizada pelo WhatsApp</string>
-    <string name="remaining_memory">Memória restante</string>
-    <string name="of_storage">de %1$s</string>
     <string name="wa_storage_of_device">de %1$s do armazenamento do dispositivo</string>
     <string name="size_label">Tamanho %1$s</string>
     <string name="scanning">A analisar…</string>
@@ -264,7 +258,6 @@
     <string name="speed_test_upload">Envio</string>
     <string name="speed_test_try_again">Tentar novamente</string>
     <string name="processing">A processar</string>
-    <string name="ai_cleaner_desc">Analise e limpe os ficheiros do telemóvel</string>
     <string name="wa_cleaner_desc">Recupere espaço de conversas, fotos, vídeos e documentos</string>
     <string name="file_cleaner_desc">Encontre ficheiros enormes que ocupam o seu armazenamento</string>
     <string name="clean">Limpar</string>

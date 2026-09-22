@@ -1,10 +1,9 @@
 package com.phone.cleaner.junk.remover.storage.boost.di
 
-import com.phone.cleaner.junk.remover.storage.boost.data.local.AllDocumentsSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AudioDataSource
+import com.phone.cleaner.junk.remover.storage.boost.data.local.DeviceFilesDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AppDataStore
-import com.phone.cleaner.junk.remover.storage.boost.data.local.ImageLabelStore
-import com.phone.cleaner.junk.remover.storage.boost.data.local.PerceptualHashStore
+import com.phone.cleaner.junk.remover.storage.boost.data.local.KeyValueTextStore
 import com.phone.cleaner.junk.remover.storage.boost.data.local.SimilarImageScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.PhotoGroupSummaryStore
 import com.phone.cleaner.junk.remover.storage.boost.data.local.BatteryOptimizeHelper
@@ -28,7 +27,7 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.MlKitImageLabeler
 import com.phone.cleaner.junk.remover.storage.boost.data.local.CleanJunkFilesDeleter
 import com.phone.cleaner.junk.remover.storage.boost.data.local.ImageDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.InstalledAppsScanner
-import com.phone.cleaner.junk.remover.storage.boost.data.local.LargeFilesDataSource
+import com.phone.cleaner.junk.remover.storage.boost.data.local.PackageChangeVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.data.local.TrashMediaScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.VideoDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
@@ -46,12 +45,14 @@ val localModule = module {
     single { androidContext().contentResolver }
     single { ProPlanConfig() }
     single { BillingManager(androidContext()).setSubscriptions(Constants.skuList) }
-    single { AllDocumentsSource() }
+    single { DeviceFilesDataSource() }
 
     single { AppDataStore(get()) }
-    single { ImageLabelStore(androidContext()) }
-    single { PerceptualHashStore(androidContext()) }
-    single { SimilarImageScanner(get()) }
+    single {
+        SimilarImageScanner(
+            KeyValueTextStore(androidContext(), KeyValueTextStore.PERCEPTUAL_HASHES_FILE),
+        )
+    }
     single { PhotoGroupSummaryStore(androidContext()) }
     single { AppPermissionManager(androidContext()) }
 
@@ -73,11 +74,11 @@ val localModule = module {
     single { MlKitImageLabeler(androidContext()) }
     single { CleanJunkFilesDeleter() }
     single { InstalledAppsScanner(get()) }
+    single { PackageChangeVersionTracker(androidContext()) }
     single { ImageDataSource() }
     single { TrashMediaScanner(androidContext()) }
     single { VideoDataSource() }
     single { AudioDataSource() }
-    single { LargeFilesDataSource() }
 
     single { NetworkConnectivityChecker(androidContext()) }
 

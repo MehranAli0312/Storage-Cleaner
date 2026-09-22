@@ -7,6 +7,10 @@ import android.net.Uri
 import com.phone.cleaner.junk.remover.storage.boost.accessibility.CleanerAccessibilityStatus
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.BrowserApp
 import com.phone.cleaner.junk.remover.storage.boost.permission.UsageAccessHelper
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 
 class BrowserAppsScanner(private val context: Context) {
 
@@ -14,16 +18,18 @@ class BrowserAppsScanner(private val context: Context) {
 
     fun canClean(): Boolean = canScan() && CleanerAccessibilityStatus.isEnabled(context)
 
-    fun scanBrowsers(): List<BrowserApp> {
-        if (!canScan()) return emptyList()
+    suspend fun scanBrowsers(): List<BrowserApp> = withContext(Dispatchers.IO) {
+        if (!canScan()) return@withContext emptyList()
 
         val packageManager = context.packageManager
         val defaultBrowser = defaultBrowserPackage(packageManager)
 
-        return (webHandlerPackages(packageManager) + listOfNotNull(defaultBrowser))
+        (webHandlerPackages(packageManager) + listOfNotNull(defaultBrowser))
             .distinct()
             .filter { it != context.packageName }
             .mapNotNull { packageName ->
+                currentCoroutineContext().ensureActive()
+
                 runCatching {
                     val appInfo = packageManager.getApplicationInfo(packageName, 0)
                     BrowserApp(

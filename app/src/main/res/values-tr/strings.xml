@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Temizle</string>
     <string name="splash_tagline_protect">Koru</string>
     <string name="splash_logo_content_description">App Cleaner logosu</string>
-    <string name="ai_cleaner">AI Temizleyici</string>
     <string name="wa_cleaner">WhatsApp Temizleyici</string>
     <string name="file_cleaner">Dosya Temizleyici</string>
     <string name="app_cleaner">Uygulama Yöneticisi</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Uygulama önbelleği temizleniyor %1$d / %2$d</string>
     <string name="cleaning_browser_data_progress">Tarayıcı verileri temizleniyor %1$d / %2$d</string>
     <string name="automation_keep_hands_off">Lütfen ekrana dokunmayın. İşlem bitince sizi geri getireceğiz.</string>
-    <string name="apk_cache_files">APK Önbellek Dosyaları</string>
     <string name="installed_apks">Yüklü APK’lar</string>
     <string name="uninstalled_apks">Yüklü olmayan APK’lar</string>
     <string name="residuals_files">Artık Dosyalar</string>
@@ -62,16 +60,12 @@
     <string name="video">Video</string>
 
     <string name="apk_files">APK Dosyaları</string>
-    <string name="large_files">Büyük Dosyalar</string>
-    <string name="memory_used">Kullanılan Bellek</string>
     <string name="no_media_found">%1$s bulunamadı</string>
 
     <string name="back">Geri</string>
     <string name="images">Görseller</string>
     <string name="files">Dosyalar</string>
     <string name="wa_memory_used">WhatsApp Bellek Kullanımı</string>
-    <string name="remaining_memory">Kalan Bellek</string>
-    <string name="of_storage">/ %1$s</string>
     <string name="wa_storage_of_device">%1$s cihaz depolamasının</string>
     <string name="size_label">Boyut %1$s</string>
     <string name="scanning">Taranıyor…</string>
@@ -264,7 +258,6 @@
     <string name="speed_test_upload">Yükleme</string>
     <string name="speed_test_try_again">Tekrar Dene</string>
     <string name="processing">İşleniyor</string>
-    <string name="ai_cleaner_desc">Telefonunuzdaki dosyaları tarayın ve temizleyin</string>
     <string name="wa_cleaner_desc">Sohbetler, fotoğraflar, videolar ve belgelerden alan kazanın</string>
     <string name="file_cleaner_desc">Depolama alanınızı sessizce dolduran büyük dosyaları bulun</string>
     <string name="clean">Temizle</string>

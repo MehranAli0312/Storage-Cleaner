@@ -1,25 +1,24 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.usecase
 
-import android.content.Context
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AllDocumentEntity
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateDocumentGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AllDocumentRepository
+import com.phone.cleaner.junk.remover.storage.boost.util.PARTIAL_HASH_WINDOW_BYTES
 import com.phone.cleaner.junk.remover.storage.boost.util.contentHash
+import com.phone.cleaner.junk.remover.storage.boost.util.partialContentHash
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.withContext
 import java.io.File
 
 class AllDocumentsUseCase(private val repository: AllDocumentRepository) {
 
-    suspend operator fun invoke(context: Context) = repository.getAllDocuments(context)
+    suspend operator fun invoke(): List<AllDocumentEntity> = repository.getAllDocuments()
 
-    suspend fun getDuplicateDocuments(context: Context): List<DuplicateDocumentGroup> =
+    suspend fun getDuplicateDocuments(): List<DuplicateDocumentGroup> =
         withContext(Dispatchers.IO) {
-            val allDocuments = repository.getAllDocuments(context).toList().filterNotNull()
-            findDuplicateGroups(allDocuments)
+            findDuplicateGroups(repository.getAllDocuments())
         }
 
     private suspend fun findDuplicateGroups(
@@ -32,15 +31,31 @@ class AllDocumentsUseCase(private val repository: AllDocumentRepository) {
             .groupBy { it.sizeInBytes }
             .filterValues { it.size > 1 }
 
-        for (sameSize in bySize.values) {
+        for ((sizeInBytes, sameSize) in bySize) {
             currentCoroutineContext().ensureActive()
 
-            sameSize
-                .groupBy { File(it.path).contentHash() }
+            val partialHashCoversWholeFile = sizeInBytes <= PARTIAL_HASH_WINDOW_BYTES * 2L
+
+            val byPartialHash = sameSize
+                .groupBy { File(it.path).partialContentHash() }
                 .filterKeys { it != null }
                 .filterValues { it.size > 1 }
-                .values
-                .forEach { duplicates -> result += DuplicateDocumentGroup(duplicates) }
+
+            for (candidates in byPartialHash.values) {
+                currentCoroutineContext().ensureActive()
+
+                if (partialHashCoversWholeFile) {
+                    result += DuplicateDocumentGroup(candidates)
+                    continue
+                }
+
+                candidates
+                    .groupBy { File(it.path).contentHash() }
+                    .filterKeys { it != null }
+                    .filterValues { it.size > 1 }
+                    .values
+                    .forEach { duplicates -> result += DuplicateDocumentGroup(duplicates) }
+            }
         }
 
         return result.sortedByDescending { it.totalSizeInBytes }

@@ -1,27 +1,41 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.repoImpl
 
 import com.phone.cleaner.junk.remover.storage.boost.data.local.InstalledAppsScanner
+import com.phone.cleaner.junk.remover.storage.boost.data.local.PackageChangeVersionTracker
+import com.phone.cleaner.junk.remover.storage.boost.data.local.SnapshotCache
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppsRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 
 class AppsRepositoryImpl(
-    private val installedAppsScanner: InstalledAppsScanner
+    private val installedAppsScanner: InstalledAppsScanner,
+    private val packageChangeVersionTracker: PackageChangeVersionTracker,
 ) : AppsRepository {
 
-    override suspend fun getUserInstalledApps(): List<AppInfo> {
-        return installedAppsScanner.getUserInstalledApps()
+    private val apps = SnapshotCache<List<AppInfo>>(
+        isCacheable = { loaded -> loaded.isNotEmpty() },
+    )
+
+    override fun isUsageAccessGranted(): Boolean = installedAppsScanner.isUsageAccessGranted()
+
+    override suspend fun getUserInstalledApps(): List<AppInfo> =
+        snapshot().filter { it.isLauncherApp && !it.isSystemApp }
+
+    override suspend fun getAllApps(): List<AppInfo> = snapshot()
+
+    override fun observeRunningApps(): Flow<List<AppInfo>> = flow {
+        emit(snapshot().filter { it.isRecentlyActive && !it.isForceStopped })
     }
 
-    override suspend fun getSystemApps(): List<AppInfo> {
-        return installedAppsScanner.getSystemApps()
-    }
+    override suspend fun isAppInstalled(packageName: String): Boolean =
+        installedAppsScanner.isAppInstalled(packageName)
 
-    override fun observeRunningApps(): Flow<List<AppInfo>> {
-        return installedAppsScanner.observeRunningApps()
-    }
+    private suspend fun snapshot(): List<AppInfo> {
+        if (!isUsageAccessGranted()) return emptyList()
 
-    override suspend fun isAppInstalled(packageName: String): Boolean {
-        return installedAppsScanner.isAppInstalled(packageName)
+        return apps.get(packageChangeVersionTracker.version) {
+            installedAppsScanner.scanInstalledApps()
+        }
     }
 }

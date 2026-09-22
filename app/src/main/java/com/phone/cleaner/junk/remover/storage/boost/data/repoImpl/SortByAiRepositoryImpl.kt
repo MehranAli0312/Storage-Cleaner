@@ -1,7 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.repoImpl
 
 import android.content.Context
-import com.phone.cleaner.junk.remover.storage.boost.data.local.ImageLabelStore
+import com.phone.cleaner.junk.remover.storage.boost.data.local.KeyValueTextStore
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MlKitImageLabeler
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.SortByAiCategory
@@ -32,7 +32,7 @@ import java.util.Locale
 class SortByAiRepositoryImpl(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
     private val mlKitImageLabeler: MlKitImageLabeler,
-    private val imageLabelStore: ImageLabelStore,
+    private val imageLabelStore: KeyValueTextStore,
     private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
 ) : SortByAiRepository {
 

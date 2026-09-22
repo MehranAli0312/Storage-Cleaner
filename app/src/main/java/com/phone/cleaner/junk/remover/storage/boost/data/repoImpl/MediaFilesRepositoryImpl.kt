@@ -5,6 +5,7 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.AudioDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.ImageDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.data.local.SimilarImageScanner
+import com.phone.cleaner.junk.remover.storage.boost.data.local.SnapshotCache
 import com.phone.cleaner.junk.remover.storage.boost.data.local.TrashMediaScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.VideoDataSource
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateGroup
@@ -15,12 +16,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.toList
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import java.lang.ref.SoftReference
 
 class MediaFilesRepositoryImpl(
     private val context: Context,
@@ -32,15 +29,15 @@ class MediaFilesRepositoryImpl(
     private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
 ) : MediaFilesRepository {
 
-    private class Snapshot(val libraryKind: MediaLibraryKind) {
-        val mutex = Mutex()
-        var version: Long? = null
-        var files: SoftReference<List<MediaFile>>? = null
-    }
+    private val images = SnapshotCache<List<MediaFile>>()
 
-    private val images = Snapshot(MediaLibraryKind.IMAGES)
-    private val videos = Snapshot(MediaLibraryKind.VIDEOS)
-    private val audios = Snapshot(MediaLibraryKind.AUDIOS)
+    private val videos = SnapshotCache<List<MediaFile>>()
+
+    private val audios = SnapshotCache<List<MediaFile>>()
+
+    private val trashedMedia = SnapshotCache<List<MediaFile>>(
+        timeToLiveMs = SnapshotCache.FOLDER_SCAN_TTL_MS,
+    )
 
     override fun getVideosFromStorage(): Flow<MediaFile> {
         return videoDataSource.getAllVideos(context.contentResolver)
@@ -54,37 +51,29 @@ class MediaFilesRepositoryImpl(
         return audioDataSource.getAllAudios(context.contentResolver)
     }
 
-    override fun getTrashedImagesFromStorage(): Flow<MediaFile> = flow {
-        trashMediaScanner.scan(context.contentResolver).forEach { emit(it) }
-    }.flowOn(Dispatchers.IO)
-
     override fun similarImageGroups(): Flow<List<DuplicateGroup>> = flow {
         emitAll(similarImageScanner.scan(imagesSnapshot()))
     }
 
     override suspend fun imagesSnapshot(): List<MediaFile> =
-        images.cached { getImagesFromStorage().toList() }
+        images.get(versionOf(MediaLibraryKind.IMAGES)) {
+            withContext(Dispatchers.IO) { getImagesFromStorage().toList() }
+        }
 
     override suspend fun videosSnapshot(): List<MediaFile> =
-        videos.cached { getVideosFromStorage().toList() }
+        videos.get(versionOf(MediaLibraryKind.VIDEOS)) {
+            withContext(Dispatchers.IO) { getVideosFromStorage().toList() }
+        }
 
     override suspend fun audiosSnapshot(): List<MediaFile> =
-        audios.cached { getAudiosFromStorage().toList() }
-
-    private suspend fun Snapshot.cached(load: suspend () -> List<MediaFile>): List<MediaFile> {
-        val requestedVersion = mediaLibraryVersionTracker.version(libraryKind)
-        cachedFiles(requestedVersion)?.let { return it }
-
-        return mutex.withLock {
-            cachedFiles(requestedVersion)?.let { return@withLock it }
-
-            val loaded = withContext(Dispatchers.IO) { load() }
-            files = SoftReference(loaded)
-            version = requestedVersion
-            loaded
+        audios.get(versionOf(MediaLibraryKind.AUDIOS)) {
+            withContext(Dispatchers.IO) { getAudiosFromStorage().toList() }
         }
-    }
 
-    private fun Snapshot.cachedFiles(requestedVersion: Long): List<MediaFile>? =
-        if (version == requestedVersion) files?.get() else null
+    override suspend fun trashedMediaSnapshot(): List<MediaFile> =
+        trashedMedia.get(mediaLibraryVersionTracker.version) {
+            trashMediaScanner.scan(context.contentResolver)
+        }
+
+    private fun versionOf(kind: MediaLibraryKind): Long = mediaLibraryVersionTracker.version(kind)
 }

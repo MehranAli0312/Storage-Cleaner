@@ -7,6 +7,7 @@ import com.phone.cleaner.junk.remover.storage.boost.data.contact.repo.ContactBac
 import com.phone.cleaner.junk.remover.storage.boost.data.contact.repo.ContactsRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AllDocumentRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppsRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.DeviceFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppUsageRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.DataUsageRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.DeviceInfoRepositoryImpl
@@ -18,10 +19,10 @@ import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BrowserDataRep
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CleanJunkFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.JunkCleanerRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.SortByAiRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.local.KeyValueTextStore
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.PhotoGroupScanRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.ProcessManagerPreferencesRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.LargeFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.InternetSpeedRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.NetworkConnectivityRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.LanguageRepositoryImpl
@@ -38,6 +39,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CleanJunkFilesRe
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppsRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppUsageRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.DataUsageRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.DeviceFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.DeviceInfoRepository
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.WhatsAppMediaRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BatteryRepository
@@ -48,7 +50,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.SortByAiReposito
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.ProcessManagerPreferencesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.InternetSpeedRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.LargeFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.NetworkConnectivityRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.LanguageRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.MediaFilesRepository
@@ -61,6 +62,14 @@ import org.koin.dsl.module
 
 
 val repositoryModule = module {
+
+    single<DeviceFilesRepository> {
+        DeviceFilesRepositoryImpl(
+            contentResolver = get(),
+            deviceFilesDataSource = get(),
+            mediaLibraryVersionTracker = get(),
+        )
+    }
 
     single<AllDocumentRepository> { AllDocumentRepositoryImpl(get()) }
 
@@ -89,7 +98,7 @@ val repositoryModule = module {
         DataUsageRepositoryImpl(
             context = androidContext(),
             networkUsageDataSource = get(),
-            installedAppsScanner = get(),
+            appsRepository = get(),
         )
     }
 
@@ -129,16 +138,28 @@ val repositoryModule = module {
         SortByAiRepositoryImpl(
             getMediaFilesUseCase = get(),
             mlKitImageLabeler = get(),
-            imageLabelStore = get(),
+            imageLabelStore = KeyValueTextStore(
+                androidContext(),
+                KeyValueTextStore.IMAGE_LABELS_FILE,
+            ),
             mediaLibraryVersionTracker = get(),
         )
     }
 
-    single<AppsRepository> { AppsRepositoryImpl(get()) }
+    single<AppsRepository> {
+        AppsRepositoryImpl(
+            installedAppsScanner = get(),
+            packageChangeVersionTracker = get(),
+        )
+    }
 
-    single<WhatsAppMediaRepository> { WhatsAppMediaRepositoryImpl(get()) }
+    single<WhatsAppMediaRepository> {
+        WhatsAppMediaRepositoryImpl(
+            whatsAppMediaDataSource = get(),
+            mediaLibraryVersionTracker = get(),
+        )
+    }
 
-    single<LargeFilesRepository> { LargeFilesRepositoryImpl(get(), get()) }
 
     single<NetworkConnectivityRepository> { NetworkConnectivityRepositoryImpl(get()) }
     single<InternetSpeedRepository> { InternetSpeedRepositoryImpl() }

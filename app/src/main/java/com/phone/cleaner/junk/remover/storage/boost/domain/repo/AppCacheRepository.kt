@@ -6,7 +6,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.AutomationClea
 interface AppCacheRepository {
     fun canScan(): Boolean
     fun canClean(): Boolean
-    fun scanAppCaches(): List<AppCache>
+    suspend fun scanAppCaches(): List<AppCache>
+    fun invalidate()
     suspend fun clearCaches(
         packageNames: List<String>,
         onProgress: (current: Int, total: Int) -> Unit,

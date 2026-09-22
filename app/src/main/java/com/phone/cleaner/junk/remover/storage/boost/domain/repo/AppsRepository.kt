@@ -5,9 +5,11 @@ import kotlinx.coroutines.flow.Flow
 
 interface AppsRepository {
 
+    fun isUsageAccessGranted(): Boolean
+
     suspend fun getUserInstalledApps(): List<AppInfo>
 
-    suspend fun getSystemApps(): List<AppInfo>
+    suspend fun getAllApps(): List<AppInfo>
 
     fun observeRunningApps(): Flow<List<AppInfo>>
 

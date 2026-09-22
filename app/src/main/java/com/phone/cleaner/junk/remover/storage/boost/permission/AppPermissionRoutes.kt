@@ -8,12 +8,9 @@ object AppPermissionRoutes {
     private val allFilesAccessRoutes = setOf(
         NavRoute.AiSmartScreenRoute.route,
         NavRoute.JunkCleanerScreenRoute.route,
-        NavRoute.AiCleanerScreenRoute.route,
         NavRoute.WACleanerScreenRoute.route,
         NavRoute.WAAudioSeeAllScreenRoute.route,
         NavRoute.WADocSeeAllScreenRoute.route,
-        NavRoute.AiApkSeeAllScreenRoute.route,
-        NavRoute.AiLargeFilesSeeAllScreenRoute.route,
         NavRoute.FileCleanerScreenRoute.route,
         NavRoute.RemoveDuplicateScreenRoute.route,
         NavRoute.DuplicatePhotoScreenRoute.route,
@@ -95,9 +92,7 @@ object AppPermissionRoutes {
         if (route in contactsRoutes) return AppPermission.ReadContacts
         if (route in calendarRoutes) return AppPermission.CalendarAccess
         if (route in allFilesAccessRoutes) return AppPermission.AllFilesAccess
-        if (route.startsWith("WA_SEE_ALL_SCREEN/") ||
-            route.startsWith("AI_MEDIA_SEE_ALL_SCREEN/")
-        ) {
+        if (route.startsWith("WA_SEE_ALL_SCREEN/")) {
             return AppPermission.AllFilesAccess
         }
         if (route.startsWith("IMAGE_CATEGORY_LIST_SCREEN/")) {

@@ -21,12 +21,10 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -34,12 +32,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.drawable.toBitmap
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.ShimmerBlock
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIcon
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer
 import com.valentinilk.shimmer.ShimmerBounds
@@ -77,10 +75,6 @@ internal fun ApkListItem(
     isSelected: Boolean,
     onToggle: () -> Unit,
 ) {
-    val imageBitmap = remember(apk.icon) {
-        apk.icon?.toBitmap(width = 128, height = 128)?.asImageBitmap()
-    }
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -91,20 +85,12 @@ internal fun ApkListItem(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        if (imageBitmap != null) {
-            Image(
-                bitmap = imageBitmap,
-                contentDescription = apk.appName,
-                modifier = Modifier.size(30.dp),
-            )
-        } else {
-            Icon(
-                painter = painterResource(R.drawable.ic_apk_cache),
-                contentDescription = apk.appName,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(30.dp),
-            )
-        }
+        AppIcon(
+            packageName = apk.packageName,
+            contentDescription = apk.appName,
+            fallbackRes = R.drawable.ic_apk_cache,
+            modifier = Modifier.size(30.dp),
+        )
 
         Column(
             modifier = Modifier.weight(1f),

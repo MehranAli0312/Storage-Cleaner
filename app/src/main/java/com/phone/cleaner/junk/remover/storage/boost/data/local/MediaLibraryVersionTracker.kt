@@ -44,7 +44,11 @@ class MediaLibraryVersionTracker(
 
     private fun scheduleBump(uri: Uri?) {
         val changed = uri?.let(::kindOf)
-        val kinds = if (changed == null) MediaLibraryKind.entries else listOf(changed)
+        val kinds = if (changed == null) {
+            MediaLibraryKind.entries
+        } else {
+            listOf(changed, MediaLibraryKind.FILES)
+        }
 
         kinds.forEach { kind ->
             val bump = pendingBumps.getValue(kind)

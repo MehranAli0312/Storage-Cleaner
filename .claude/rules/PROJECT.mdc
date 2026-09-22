@@ -53,7 +53,7 @@ ui/screens/<feature>/
 
 Shared UI → `ui/common/`. Feature-only → feature `components/` / `models/`. Domain models stay in `domain/models`.
 
-Follow existing splits: `ui/screens/aicleaner/`, `ui/screens/whatsapp/components/`, `ui/screens/states/`.
+Follow existing splits: `ui/screens/whatsapp/components/`, `ui/screens/home/models/`, `ui/screens/states/`.
 
 ---
 
@@ -63,7 +63,7 @@ Follow existing splits: `ui/screens/aicleaner/`, `ui/screens/whatsapp/components
 
 **Permissions:** `AppPermissionManager` + `PermissionNoticeCard` + `runWithRoute` / `runWithPermissions`. If permission is missing: show the notice, **do not navigate**. Do not invent a per-feature permission screen.
 
-**Clean / delete:** `DeleteConfirmationDialog` → `navigateToCleanerProcessing` → `deletePathsAwait(paths)` → real delete → MediaStore refresh → `CleanerSuccess`. Success only after the real operation. Reuse `CleanerSession`. Same flow for AI / WhatsApp / Duplicate / Junk / other file cleaners.
+**Clean / delete:** `DeleteConfirmationDialog` → `navigateToCleanerProcessing` → `deletePathsAwait(paths)` → real delete → MediaStore refresh → `CleanerSuccess`. Success only after the real operation. Reuse `CleanerSession`. Same flow for WhatsApp / Duplicate / Junk / other file cleaners.
 
 **Scans:** off main thread, cancellable, lifecycle-aware. No heavy work in Composables.
 
@@ -84,7 +84,7 @@ Follow existing splits: `ui/screens/aicleaner/`, `ui/screens/whatsapp/components
 
 ## UI and resources
 
-- Reuse theme colors, typography, and existing components (`FeatureCategoryCard`, `AiStorage`, `PermissionNoticeCard`, etc.) before creating new ones.
+- Reuse theme colors, typography, and existing components (`FeatureCardModel` rows, `StorageIndicatorCard`, `PermissionNoticeCard`, etc.) before creating new ones.
 - No hardcoded user-facing strings or URLs. Use `strings.xml` / plurals / content descriptions.
 - Match existing coding style. Smallest safe change. Do not rewrite unrelated files.
 - Register new VM / UseCase / Repo / DataSource in existing Koin modules only.

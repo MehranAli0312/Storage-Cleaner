@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Rensa</string>
     <string name="splash_tagline_protect">Skydda</string>
     <string name="splash_logo_content_description">App Cleaner-logotyp</string>
-    <string name="ai_cleaner">AI-rensare</string>
     <string name="wa_cleaner">WhatsApp-rensare</string>
     <string name="file_cleaner">Filrensare</string>
     <string name="app_cleaner">Apphanterare</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Rensar appcache %1$d av %2$d</string>
     <string name="cleaning_browser_data_progress">Rensar webbläsardata %1$d av %2$d</string>
     <string name="automation_keep_hands_off">Rör inte skärmen. Vi tar dig tillbaka när det är klart.</string>
-    <string name="apk_cache_files">APK-cachefiler</string>
     <string name="installed_apks">Installerade APK-filer</string>
     <string name="uninstalled_apks">Ej installerade APK-filer</string>
     <string name="residuals_files">Restfiler</string>
@@ -62,16 +60,12 @@
     <string name="video">Videor</string>
 
     <string name="apk_files">APK-filer</string>
-    <string name="large_files">Stora filer</string>
-    <string name="memory_used">Använt minne</string>
     <string name="no_media_found">Inga %1$s hittades</string>
 
     <string name="back">Tillbaka</string>
     <string name="images">Bilder</string>
     <string name="files">Filer</string>
     <string name="wa_memory_used">WhatsApp-minne som används</string>
-    <string name="remaining_memory">Återstående minne</string>
-    <string name="of_storage">av %1$s</string>
     <string name="wa_storage_of_device">av %1$s enhetslagring</string>
     <string name="size_label">Storlek %1$s</string>
     <string name="scanning">Skannar…</string>
@@ -264,7 +258,6 @@
     <string name="speed_test_upload">Uppladdning</string>
     <string name="speed_test_try_again">Försök igen</string>
     <string name="processing">Bearbetar</string>
-    <string name="ai_cleaner_desc">Skanna och rensa filerna på din telefon</string>
     <string name="wa_cleaner_desc">Återta utrymme från chattar, foton, videor och dokument</string>
     <string name="file_cleaner_desc">Hitta stora filer som i tysthet fyller din lagring</string>
     <string name="clean">Rensa</string>

@@ -1,5 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.usecase
 
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.BrowserApp
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BrowserDataRepository
 
 class BrowserDataUseCase(
@@ -9,7 +10,9 @@ class BrowserDataUseCase(
 
     fun canClean() = browserDataRepository.canClean()
 
-    fun scanBrowsers() = browserDataRepository.scanBrowsers()
+    suspend fun scanBrowsers(): List<BrowserApp> = browserDataRepository.scanBrowsers()
+
+    fun invalidate() = browserDataRepository.invalidate()
 
     suspend fun clearData(
         packageNames: List<String>,

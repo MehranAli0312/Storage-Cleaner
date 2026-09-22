@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">クリーン</string>
     <string name="splash_tagline_protect">保護</string>
     <string name="splash_logo_content_description">App Cleaner のロゴ</string>
-    <string name="ai_cleaner">AI クリーナー</string>
     <string name="wa_cleaner">WhatsApp クリーナー</string>
     <string name="file_cleaner">ファイルクリーナー</string>
     <string name="app_cleaner">アプリ管理</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">アプリのキャッシュを削除中 %1$d / %2$d</string>
     <string name="cleaning_browser_data_progress">ブラウザデータを削除中 %1$d / %2$d</string>
     <string name="automation_keep_hands_off">画面に触れないでください。完了したら元の画面に戻ります。</string>
-    <string name="apk_cache_files">APK キャッシュファイル</string>
     <string name="installed_apks">インストール済みAPK</string>
     <string name="uninstalled_apks">未インストールのAPK</string>
     <string name="residuals_files">残存ファイル</string>
@@ -61,16 +59,12 @@
     <string name="video">動画</string>
 
     <string name="apk_files">APK ファイル</string>
-    <string name="large_files">大きなファイル</string>
-    <string name="memory_used">使用中の容量</string>
     <string name="no_media_found">%1$s が見つかりません</string>
 
     <string name="back">戻る</string>
     <string name="images">画像</string>
     <string name="files">ファイル</string>
     <string name="wa_memory_used">WhatsApp の使用容量</string>
-    <string name="remaining_memory">残り容量</string>
-    <string name="of_storage">/ %1$s</string>
     <string name="wa_storage_of_device">デバイス容量 %1$s のうち</string>
     <string name="size_label">サイズ %1$s</string>
     <string name="scanning">スキャン中…</string>
@@ -263,7 +257,6 @@
     <string name="speed_test_upload">アップロード</string>
     <string name="speed_test_try_again">再試行</string>
     <string name="processing">処理中</string>
-    <string name="ai_cleaner_desc">スマホのファイルをスキャンして整理</string>
     <string name="wa_cleaner_desc">チャット・写真・動画・書類から容量を取り戻す</string>
     <string name="file_cleaner_desc">気づかないうちに容量を圧迫している大きなファイルを検出</string>
     <string name="clean">削除</string>

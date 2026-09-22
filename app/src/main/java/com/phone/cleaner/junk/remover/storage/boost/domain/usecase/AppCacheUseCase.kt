@@ -1,5 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.usecase
 
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppCache
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppCacheRepository
 
 class AppCacheUseCase(
@@ -9,7 +10,9 @@ class AppCacheUseCase(
 
     fun canClean() = appCacheRepository.canClean()
 
-    fun scanAppCaches() = appCacheRepository.scanAppCaches()
+    suspend fun scanAppCaches(): List<AppCache> = appCacheRepository.scanAppCaches()
+
+    fun invalidate() = appCacheRepository.invalidate()
 
     suspend fun clearCaches(
         packageNames: List<String>,

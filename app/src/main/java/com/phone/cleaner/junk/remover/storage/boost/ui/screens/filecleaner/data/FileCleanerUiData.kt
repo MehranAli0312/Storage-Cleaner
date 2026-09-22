@@ -15,7 +15,9 @@ internal fun documentTypeIconRes(type: DocumentType, extension: String): Int = w
 }
 
 internal fun AllDocumentsExtractionState.documentItems(): List<AllDocumentEntity> = when (this) {
-    is AllDocumentsExtractionState.Success -> documents
     is AllDocumentsExtractionState.Complete -> documents
-    else -> emptyList()
+    is AllDocumentsExtractionState.Loading,
+    is AllDocumentsExtractionState.PermissionRequired,
+    is AllDocumentsExtractionState.Error,
+    -> emptyList()
 }

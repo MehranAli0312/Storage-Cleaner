@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">क्लीन</string>
     <string name="splash_tagline_protect">सुरक्षा</string>
     <string name="splash_logo_content_description">ऐप क्लीनर लोगो</string>
-    <string name="ai_cleaner">AI क्लीनर</string>
     <string name="wa_cleaner">WhatsApp क्लीनर</string>
     <string name="file_cleaner">फ़ाइल क्लीनर</string>
     <string name="app_cleaner">ऐप मैनेजर</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">ऐप कैश साफ़ हो रहा है %1$d / %2$d</string>
     <string name="cleaning_browser_data_progress">ब्राउज़र डेटा साफ़ हो रहा है %1$d / %2$d</string>
     <string name="automation_keep_hands_off">कृपया स्क्रीन को न छुएँ। पूरा होने पर हम आपको वापस ले आएँगे।</string>
-    <string name="apk_cache_files">APK कैश फ़ाइलें</string>
     <string name="installed_apks">इंस्टॉल किए गए APK</string>
     <string name="uninstalled_apks">इंस्टॉल न किए गए APK</string>
     <string name="residuals_files">बची हुई फ़ाइलें</string>
@@ -62,16 +60,12 @@
     <string name="video">वीडियो</string>
 
     <string name="apk_files">APK फ़ाइलें</string>
-    <string name="large_files">बड़ी फ़ाइलें</string>
-    <string name="memory_used">उपयोग की गई मेमोरी</string>
     <string name="no_media_found">कोई %1$s नहीं मिला</string>
 
     <string name="back">वापस</string>
     <string name="images">तस्वीरें</string>
     <string name="files">फ़ाइलें</string>
     <string name="wa_memory_used">WhatsApp द्वारा उपयोग की गई मेमोरी</string>
-    <string name="remaining_memory">शेष मेमोरी</string>
-    <string name="of_storage">%1$s में से</string>
     <string name="wa_storage_of_device">डिवाइस स्टोरेज %1$s में से</string>
     <string name="size_label">आकार %1$s</string>
     <string name="scanning">स्कैन हो रहा है…</string>
@@ -264,7 +258,6 @@
     <string name="speed_test_upload">अपलोड</string>
     <string name="speed_test_try_again">फिर से प्रयास करें</string>
     <string name="processing">प्रोसेस हो रहा है</string>
-    <string name="ai_cleaner_desc">फ़ोन की फ़ाइलें स्कैन करें और साफ़ करें</string>
     <string name="wa_cleaner_desc">चैट, तस्वीरों, वीडियो और दस्तावेज़ों से जगह वापस पाएं</string>
     <string name="file_cleaner_desc">बड़ी फ़ाइलें ढूंढें जो चुपचाप आपका स्टोरेज भर रही हैं</string>
     <string name="clean">साफ़ करें</string>

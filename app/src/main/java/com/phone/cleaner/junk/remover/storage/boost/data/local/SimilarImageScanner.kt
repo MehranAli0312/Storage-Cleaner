@@ -19,14 +19,16 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 class SimilarImageScanner(
-    private val perceptualHashStore: PerceptualHashStore,
+    private val perceptualHashStore: KeyValueTextStore,
 ) {
 
     @OptIn(ExperimentalCoroutinesApi::class)
     private val decodeDispatcher = Dispatchers.IO.limitedParallelism(DECODE_PARALLELISM)
 
     fun scan(files: List<MediaFile>): Flow<List<DuplicateGroup>> = flow {
-        val cachedHashes = perceptualHashStore.load()
+        val cachedHashes = perceptualHashStore.load().mapNotNull { (key, value) ->
+            value.toLongOrNull()?.let { hash -> key to hash }
+        }.toMap()
         val entries = ArrayList<Pair<MediaFile, Long>>(files.size)
         val freshHashes = HashMap<String, Long>(files.size)
 
@@ -63,7 +65,9 @@ class SimilarImageScanner(
         } finally {
             withContext(NonCancellable) {
                 val toStore = if (scannedEveryFile) freshHashes else cachedHashes + freshHashes
-                if (toStore != cachedHashes) perceptualHashStore.save(toStore)
+                if (toStore != cachedHashes) {
+                    perceptualHashStore.save(toStore.mapValues { (_, hash) -> hash.toString() })
+                }
             }
         }
     }.flowOn(Dispatchers.IO)

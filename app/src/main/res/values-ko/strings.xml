@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">정리</string>
     <string name="splash_tagline_protect">보호</string>
     <string name="splash_logo_content_description">App Cleaner 로고</string>
-    <string name="ai_cleaner">AI 클리너</string>
     <string name="wa_cleaner">WhatsApp 클리너</string>
     <string name="file_cleaner">파일 클리너</string>
     <string name="app_cleaner">앱 관리</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">앱 캐시 삭제 중 %1$d/%2$d</string>
     <string name="cleaning_browser_data_progress">브라우저 데이터 삭제 중 %1$d/%2$d</string>
     <string name="automation_keep_hands_off">화면을 터치하지 마세요. 완료되면 다시 돌아옵니다.</string>
-    <string name="apk_cache_files">APK 캐시 파일</string>
     <string name="installed_apks">설치된 APK</string>
     <string name="uninstalled_apks">설치되지 않은 APK</string>
     <string name="residuals_files">잔여 파일</string>
@@ -61,16 +59,12 @@
     <string name="video">동영상</string>
 
     <string name="apk_files">APK 파일</string>
-    <string name="large_files">대용량 파일</string>
-    <string name="memory_used">사용 중인 용량</string>
     <string name="no_media_found">%1$s을(를) 찾을 수 없습니다</string>
 
     <string name="back">뒤로</string>
     <string name="images">이미지</string>
     <string name="files">파일</string>
     <string name="wa_memory_used">WhatsApp 사용 용량</string>
-    <string name="remaining_memory">남은 용량</string>
-    <string name="of_storage">/ %1$s</string>
     <string name="wa_storage_of_device">기기 저장공간 %1$s 중</string>
     <string name="size_label">크기 %1$s</string>
     <string name="scanning">검사 중…</string>
@@ -263,7 +257,6 @@
     <string name="speed_test_upload">업로드</string>
     <string name="speed_test_try_again">다시 시도</string>
     <string name="processing">처리 중</string>
-    <string name="ai_cleaner_desc">휴대폰 파일을 검사하고 정리하세요</string>
     <string name="wa_cleaner_desc">채팅, 사진, 동영상, 문서에서 저장공간을 되찾으세요</string>
     <string name="file_cleaner_desc">저장공간을 조용히 차지하는 대용량 파일을 찾으세요</string>
     <string name="clean">정리</string>

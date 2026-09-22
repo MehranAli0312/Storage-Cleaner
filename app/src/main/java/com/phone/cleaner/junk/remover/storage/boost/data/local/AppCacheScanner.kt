@@ -6,6 +6,10 @@ import android.content.pm.PackageManager
 import com.phone.cleaner.junk.remover.storage.boost.accessibility.CleanerAccessibilityStatus
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppCache
 import com.phone.cleaner.junk.remover.storage.boost.permission.UsageAccessHelper
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 
 class AppCacheScanner(private val context: Context) {
 
@@ -13,13 +17,15 @@ class AppCacheScanner(private val context: Context) {
 
     fun canClean(): Boolean = canScan() && CleanerAccessibilityStatus.isEnabled(context)
 
-    fun scanAppCaches(): List<AppCache> {
-        if (!canScan()) return emptyList()
+    suspend fun scanAppCaches(): List<AppCache> = withContext(Dispatchers.IO) {
+        if (!canScan()) return@withContext emptyList()
 
         val packageManager = context.packageManager
-        return launcherPackageNames()
+        launcherPackageNames()
             .filter { it != context.packageName }
             .mapNotNull { packageName ->
+                currentCoroutineContext().ensureActive()
+
                 val cacheBytes = AppCacheStats.cacheBytes(context, packageName)
                     ?.takeIf { it > 0L }
                     ?: return@mapNotNull null

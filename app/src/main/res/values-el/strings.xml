@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Καθαρισμός</string>
     <string name="splash_tagline_protect">Προστασία</string>
     <string name="splash_logo_content_description">Λογότυπο App Cleaner</string>
-    <string name="ai_cleaner">Καθαριστής AI</string>
     <string name="wa_cleaner">Καθαριστής WhatsApp</string>
     <string name="file_cleaner">Καθαριστής αρχείων</string>
     <string name="app_cleaner">Διαχείριση εφαρμογών</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Εκκαθάριση προσωρινής μνήμης εφαρμογών %1$d από %2$d</string>
     <string name="cleaning_browser_data_progress">Διαγραφή δεδομένων περιήγησης %1$d από %2$d</string>
     <string name="automation_keep_hands_off">Μην αγγίζετε την οθόνη. Θα σας επαναφέρουμε όταν ολοκληρωθεί.</string>
-    <string name="apk_cache_files">Αρχεία προσωρινής μνήμης APK</string>
     <string name="installed_apks">Εγκατεστημένα APK</string>
     <string name="uninstalled_apks">Μη εγκατεστημένα APK</string>
     <string name="residuals_files">Υπολειμματικά αρχεία</string>
@@ -62,16 +60,12 @@
     <string name="video">Βίντεο</string>
 
     <string name="apk_files">Αρχεία APK</string>
-    <string name="large_files">Μεγάλα αρχεία</string>
-    <string name="memory_used">Χρησιμοποιημένη μνήμη</string>
     <string name="no_media_found">Δεν βρέθηκαν %1$s</string>
 
     <string name="back">Πίσω</string>
     <string name="images">Εικόνες</string>
     <string name="files">Αρχεία</string>
     <string name="wa_memory_used">Χρήση μνήμης WhatsApp</string>
-    <string name="remaining_memory">Υπόλοιπη μνήμη</string>
-    <string name="of_storage">από %1$s</string>
     <string name="wa_storage_of_device">από %1$s αποθηκευτικού χώρου συσκευής</string>
     <string name="size_label">Μέγεθος %1$s</string>
     <string name="scanning">Σάρωση…</string>
@@ -264,7 +258,6 @@
     <string name="speed_test_upload">Αποστολή</string>
     <string name="speed_test_try_again">Δοκιμή ξανά</string>
     <string name="processing">Επεξεργασία</string>
-    <string name="ai_cleaner_desc">Σαρώστε και καθαρίστε τα αρχεία του τηλεφώνου σας</string>
     <string name="wa_cleaner_desc">Ανακτήστε χώρο από συνομιλίες, φωτογραφίες, βίντεο και έγγραφα</string>
     <string name="file_cleaner_desc">Βρείτε μεγάλα αρχεία που γεμίζουν αθόρυβα τον χώρο σας</string>
     <string name="clean">Καθαρισμός</string>

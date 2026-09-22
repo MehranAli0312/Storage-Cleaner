@@ -21,6 +21,10 @@ import com.phone.cleaner.junk.remover.storage.boost.util.residualFolderNames
 import com.phone.cleaner.junk.remover.storage.boost.util.tempFolderNames
 import com.phone.cleaner.junk.remover.storage.boost.util.thumbnailFolderNames
 import com.phone.cleaner.junk.remover.storage.boost.util.toReadableDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
@@ -30,12 +34,14 @@ import java.io.File
  */
 class JunkTreeScanner(private val context: Context) {
 
-    fun scan(): JunkTreeScan {
+    suspend fun scan(): JunkTreeScan = withContext(Dispatchers.IO) {
+        val scanContext = currentCoroutineContext()
         val storageRoot = Environment.getExternalStorageDirectory()
         val buckets = Buckets(
             storageRoot = storageRoot,
             minFolderSizeBytes = storageBlockSizeBytes(storageRoot),
             installedPackages = installedPackageNames(),
+            ensureActive = { scanContext.ensureActive() },
         )
 
         val rootNode = walk(
@@ -51,7 +57,7 @@ class JunkTreeScanner(private val context: Context) {
             collectEmptyRoots(mediaNode, depth = 0, skipProtectedRoots = false, result = buckets.emptyRoots)
         }
 
-        return JunkTreeScan(
+        JunkTreeScan(
             apkFiles = buckets.apkFiles,
             residualFiles = buckets.residual.items,
             leftoverFiles = buckets.leftover.items,
@@ -85,6 +91,8 @@ class JunkTreeScanner(private val context: Context) {
         var hasOwnRealFile = false
 
         for (entry in entries) {
+            buckets.ensureActive()
+
             val childDepth = depth + 1
 
             if (!entry.isDirectory) {
@@ -481,6 +489,7 @@ class JunkTreeScanner(private val context: Context) {
         val storageRoot: File,
         val minFolderSizeBytes: Long,
         val installedPackages: Set<String>,
+        val ensureActive: () -> Unit,
     ) {
         val apkFiles = mutableListOf<AppInfo>()
         val leftover = Bucket()

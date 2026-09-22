@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,28 +12,21 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.drawable.toBitmap
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppDataUsage
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIcon
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-
-private const val ICON_BITMAP_SIZE = 128
 
 @Composable
 internal fun DataUsageAppRow(
@@ -46,11 +38,6 @@ internal fun DataUsageAppRow(
     onLimitClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val imageBitmap = remember(usage.app.icon) {
-        usage.app.icon?.toBitmap(width = ICON_BITMAP_SIZE, height = ICON_BITMAP_SIZE)
-            ?.asImageBitmap()
-    }
-
     Column(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier
@@ -66,23 +53,13 @@ internal fun DataUsageAppRow(
                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)),
                 contentAlignment = Alignment.Center,
             ) {
-                if (imageBitmap != null) {
-                    Image(
-                        bitmap = imageBitmap,
-                        contentDescription = usage.app.appName,
-                        contentScale = ContentScale.Fit,
-                        modifier = Modifier
-                            .size(32.dp)
-                            .clip(RoundedCornerShape(7.dp)),
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_junk_installed_apk),
-                        contentDescription = usage.app.appName,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(32.dp),
-                    )
-                }
+                AppIcon(
+                    packageName = usage.app.packageName,
+                    contentDescription = usage.app.appName,
+                    modifier = Modifier
+                        .size(32.dp)
+                        .clip(RoundedCornerShape(7.dp)),
+                )
             }
 
             Spacer(Modifier.width(14.dp))

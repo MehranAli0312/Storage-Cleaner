@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Dọn dẹp</string>
     <string name="splash_tagline_protect">Bảo vệ</string>
     <string name="splash_logo_content_description">Logo App Cleaner</string>
-    <string name="ai_cleaner">Dọn dẹp AI</string>
     <string name="wa_cleaner">Dọn dẹp WhatsApp</string>
     <string name="file_cleaner">Dọn dẹp tệp</string>
     <string name="app_cleaner">Quản lý ứng dụng</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Đang xóa bộ nhớ đệm ứng dụng %1$d/%2$d</string>
     <string name="cleaning_browser_data_progress">Đang xóa dữ liệu trình duyệt %1$d/%2$d</string>
     <string name="automation_keep_hands_off">Vui lòng không chạm vào màn hình. Chúng tôi sẽ đưa bạn quay lại khi hoàn tất.</string>
-    <string name="apk_cache_files">Tệp bộ nhớ đệm APK</string>
     <string name="installed_apks">APK đã cài đặt</string>
     <string name="uninstalled_apks">APK chưa cài đặt</string>
     <string name="residuals_files">Tệp còn sót lại</string>
@@ -61,16 +59,12 @@
     <string name="video">Video</string>
 
     <string name="apk_files">Tệp APK</string>
-    <string name="large_files">Tệp lớn</string>
-    <string name="memory_used">Bộ nhớ đã dùng</string>
     <string name="no_media_found">Không tìm thấy %1$s</string>
 
     <string name="back">Quay lại</string>
     <string name="images">Hình ảnh</string>
     <string name="files">Tệp</string>
     <string name="wa_memory_used">Bộ nhớ WhatsApp đã dùng</string>
-    <string name="remaining_memory">Bộ nhớ còn lại</string>
-    <string name="of_storage">trên %1$s</string>
     <string name="wa_storage_of_device">trên %1$s bộ nhớ thiết bị</string>
     <string name="size_label">Dung lượng %1$s</string>
     <string name="scanning">Đang quét…</string>
@@ -263,7 +257,6 @@
     <string name="speed_test_upload">Tải lên</string>
     <string name="speed_test_try_again">Thử lại</string>
     <string name="processing">Đang xử lý</string>
-    <string name="ai_cleaner_desc">Quét và dọn dẹp các tệp trên điện thoại của bạn</string>
     <string name="wa_cleaner_desc">Lấy lại dung lượng từ tin nhắn, ảnh, video và tài liệu</string>
     <string name="file_cleaner_desc">Tìm những tệp lớn đang âm thầm chiếm bộ nhớ của bạn</string>
     <string name="clean">Dọn dẹp</string>

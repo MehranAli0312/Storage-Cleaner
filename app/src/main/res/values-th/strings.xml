@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">ทำความสะอาด</string>
     <string name="splash_tagline_protect">ปกป้อง</string>
     <string name="splash_logo_content_description">โลโก้ App Cleaner</string>
-    <string name="ai_cleaner">ตัวล้าง AI</string>
     <string name="wa_cleaner">ตัวล้าง WhatsApp</string>
     <string name="file_cleaner">ตัวล้างไฟล์</string>
     <string name="app_cleaner">จัดการแอป</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">กำลังล้างแคชของแอป %1$d จาก %2$d</string>
     <string name="cleaning_browser_data_progress">กำลังล้างข้อมูลเบราว์เซอร์ %1$d จาก %2$d</string>
     <string name="automation_keep_hands_off">โปรดอย่าแตะหน้าจอ เราจะพาคุณกลับมาเมื่อเสร็จ</string>
-    <string name="apk_cache_files">ไฟล์แคช APK</string>
     <string name="installed_apks">APK ที่ติดตั้งแล้ว</string>
     <string name="uninstalled_apks">APK ที่ยังไม่ได้ติดตั้ง</string>
     <string name="residuals_files">ไฟล์ตกค้าง</string>
@@ -61,16 +59,12 @@
     <string name="video">วิดีโอ</string>
 
     <string name="apk_files">ไฟล์ APK</string>
-    <string name="large_files">ไฟล์ขนาดใหญ่</string>
-    <string name="memory_used">หน่วยความจำที่ใช้</string>
     <string name="no_media_found">ไม่พบ%1$s</string>
 
     <string name="back">ย้อนกลับ</string>
     <string name="images">รูปภาพ</string>
     <string name="files">ไฟล์</string>
     <string name="wa_memory_used">หน่วยความจำที่ WhatsApp ใช้</string>
-    <string name="remaining_memory">หน่วยความจำคงเหลือ</string>
-    <string name="of_storage">จาก %1$s</string>
     <string name="wa_storage_of_device">จากพื้นที่เก็บข้อมูล %1$s ของอุปกรณ์</string>
     <string name="size_label">ขนาด %1$s</string>
     <string name="scanning">กำลังสแกน…</string>
@@ -263,7 +257,6 @@
     <string name="speed_test_upload">อัปโหลด</string>
     <string name="speed_test_try_again">ลองอีกครั้ง</string>
     <string name="processing">กำลังประมวลผล</string>
-    <string name="ai_cleaner_desc">สแกนและล้างไฟล์ในโทรศัพท์ของคุณ</string>
     <string name="wa_cleaner_desc">คืนพื้นที่จากแชท รูปภาพ วิดีโอ และเอกสาร</string>
     <string name="file_cleaner_desc">ค้นหาไฟล์ขนาดใหญ่ที่แอบกินพื้นที่จัดเก็บของคุณ</string>
     <string name="clean">ล้าง</string>

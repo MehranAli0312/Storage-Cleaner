@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateDocumentGroup
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AllDocumentsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
@@ -43,7 +44,7 @@ class DuplicateFileViewModel(
             return
         }
 
-        val currentVersion = mediaLibraryVersionTracker.version
+        val currentVersion = mediaLibraryVersionTracker.version(MediaLibraryKind.FILES)
         val isStale = scannedVersion != currentVersion
         if (!force && !isStale && _uiState.value is DuplicateDocumentUiState.Content) return
 
@@ -52,7 +53,7 @@ class DuplicateFileViewModel(
             _uiState.value = DuplicateDocumentUiState.Loading
             _selectedPaths.value = emptySet()
 
-            runCatching { getAllDocumentsUseCase.getDuplicateDocuments(context) }
+            runCatching { getAllDocumentsUseCase.getDuplicateDocuments() }
                 .onSuccess { groups ->
                     scannedVersion = currentVersion
                     _uiState.value = DuplicateDocumentUiState.Content(groups)

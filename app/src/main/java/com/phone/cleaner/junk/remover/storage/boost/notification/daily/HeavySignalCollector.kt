@@ -32,7 +32,7 @@ class HeavySignalCollector(
         )
     }
 
-    private fun junkTotalBytes(nowMs: Long): SignalReading? {
+    private suspend fun junkTotalBytes(nowMs: Long): SignalReading? {
         val total = junkTreeScanUseCase.scanJunkTree().totalJunkBytes
 
         if (total <= 0L) return null
@@ -64,7 +64,7 @@ class HeavySignalCollector(
     }
 
     private suspend fun compressibleSavingsBytes(nowMs: Long): SignalReading? {
-        val photoBytes = getMediaFilesUseCase.getImages().toList().sumOf { it.sizeInBytes }
+        val photoBytes = getMediaFilesUseCase.getImagesSnapshot().sumOf { it.sizeInBytes }
         val videoBytes = getMediaFilesUseCase.getAllVideosSorted().sumOf { it.sizeInBytes }
 
         val savings = (photoBytes + videoBytes).estimatedCompressionSavings()

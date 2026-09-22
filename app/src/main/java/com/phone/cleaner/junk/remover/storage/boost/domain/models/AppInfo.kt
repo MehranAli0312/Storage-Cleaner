@@ -20,4 +20,5 @@ data class AppInfo(
     val lastUpdateTimeMs: Long = 0L,
     val isForceStopped: Boolean = false,
     val isRecentlyActive: Boolean = true,
+    val isLauncherApp: Boolean = false,
 )

@@ -11,12 +11,12 @@ class GetAppsUseCase(
     private val repository: AppsRepository
 ) {
 
-    suspend fun getUserInstalledApps(): List<AppInfo> {
-        return repository.getUserInstalledApps()
+    fun isUsageAccessGranted(): Boolean {
+        return repository.isUsageAccessGranted()
     }
 
-    suspend fun getSystemApps(): List<AppInfo> {
-        return repository.getSystemApps()
+    suspend fun getUserInstalledApps(): List<AppInfo> {
+        return repository.getUserInstalledApps()
     }
 
     suspend fun isAppInstalled(packageName: String): Boolean {

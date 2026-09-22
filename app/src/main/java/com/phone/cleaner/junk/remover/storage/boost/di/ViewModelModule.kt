@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.di
 
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllDocumentViewModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AiCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppActivityViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageDetailViewModel
@@ -44,7 +43,12 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 val viewModelModule = module {
-    viewModel { AllDocumentViewModel(getAllDocumentsUseCase = get()) }
+    viewModel {
+        AllDocumentViewModel(
+            getAllDocumentsUseCase = get(),
+            mediaLibraryVersionTracker = get(),
+        )
+    }
     viewModel { SplashViewModel(get()) }
     single { LanguageViewModel(get()) }
     single { ThemeViewModel(get()) }
@@ -129,7 +133,12 @@ val viewModelModule = module {
             restoreContactBackupUseCase = get(),
         )
     }
-    viewModel { AppsViewModel(getAppsUseCase = get()) }
+    viewModel {
+        AppsViewModel(
+            getAppsUseCase = get(),
+            packageChangeVersionTracker = get(),
+        )
+    }
     viewModel { DataUsageViewModel(getDataUsageUseCase = get()) }
     viewModel { parameters ->
         AppActivityViewModel(
@@ -151,13 +160,6 @@ val viewModelModule = module {
         )
     }
     viewModel { FixMyPhoneViewModel(diagnoseFixMyPhoneUseCase = get()) }
-    viewModel {
-        AiCleanerViewModel(
-            getMediaFilesUseCase = get(),
-            junkTreeScanUseCase = get(),
-            largeFilesUseCase = get(),
-        )
-    }
     viewModel {
         JunkCleanerViewModel(
             junkCleanerRepository = get(),

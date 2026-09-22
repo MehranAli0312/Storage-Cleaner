@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Wyczyść</string>
     <string name="splash_tagline_protect">Chroń</string>
     <string name="splash_logo_content_description">Logo App Cleaner</string>
-    <string name="ai_cleaner">Czyszczenie AI</string>
     <string name="wa_cleaner">Czyszczenie WhatsApp</string>
     <string name="file_cleaner">Czyszczenie plików</string>
     <string name="app_cleaner">Menedżer aplikacji</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Czyszczenie pamięci podręcznej aplikacji %1$d z %2$d</string>
     <string name="cleaning_browser_data_progress">Czyszczenie danych przeglądarki %1$d z %2$d</string>
     <string name="automation_keep_hands_off">Nie dotykaj ekranu. Wrócimy tutaj po zakończeniu.</string>
-    <string name="apk_cache_files">Pliki pamięci podręcznej APK</string>
     <string name="installed_apks">Zainstalowane pliki APK</string>
     <string name="uninstalled_apks">Niezainstalowane pliki APK</string>
     <string name="residuals_files">Pliki resztkowe</string>
@@ -64,16 +62,12 @@
     <string name="video">Wideo</string>
 
     <string name="apk_files">Pliki APK</string>
-    <string name="large_files">Duże pliki</string>
-    <string name="memory_used">Użyta pamięć</string>
     <string name="no_media_found">Nie znaleziono: %1$s</string>
 
     <string name="back">Wstecz</string>
     <string name="images">Zdjęcia</string>
     <string name="files">Pliki</string>
     <string name="wa_memory_used">Pamięć użyta przez WhatsApp</string>
-    <string name="remaining_memory">Pozostała pamięć</string>
-    <string name="of_storage">z %1$s</string>
     <string name="wa_storage_of_device">z %1$s pamięci urządzenia</string>
     <string name="size_label">Rozmiar %1$s</string>
     <string name="scanning">Skanowanie…</string>
@@ -266,7 +260,6 @@
     <string name="speed_test_upload">Wysyłanie</string>
     <string name="speed_test_try_again">Spróbuj ponownie</string>
     <string name="processing">Przetwarzanie</string>
-    <string name="ai_cleaner_desc">Skanuj i czyść pliki w telefonie</string>
     <string name="wa_cleaner_desc">Odzyskaj miejsce zajęte przez czaty, zdjęcia, filmy i dokumenty</string>
     <string name="file_cleaner_desc">Znajdź duże pliki, które po cichu zapełniają pamięć</string>
     <string name="clean">Wyczyść</string>

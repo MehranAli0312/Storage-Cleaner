@@ -130,11 +130,14 @@ class AppUsageDataSource(
         breakdown: AppUsageBreakdown,
     ): AppUsageSeries = withContext(Dispatchers.IO) {
         val manager = requireManager()
-        val app = loadAppEntry(manager, packageName, day)
+        val endMs = day.queryEndMs(nowProvider())
+        val dayEvents = if (endMs > day.startMs) queryEvents(manager, day.startMs, endMs) else null
+
+        val app = loadAppEntry(manager, packageName, day, dayEvents)
         currentCoroutineContext().ensureActive()
 
         val slots = when (breakdown) {
-            AppUsageBreakdown.HOURLY -> hourlySlots(manager, packageName, day)
+            AppUsageBreakdown.HOURLY -> hourlySlots(packageName, day, dayEvents)
             AppUsageBreakdown.DAILY -> dailySlots(manager, packageName, day)
         }
 
@@ -145,19 +148,19 @@ class AppUsageDataSource(
         manager: UsageStatsManager,
         packageName: String,
         day: UsageDay,
+        dayEvents: RangeEvents?,
     ): AppUsageEntry {
         val identity = resolve(packageName)
         val endMs = day.queryEndMs(nowProvider())
 
-        val measure = if (endMs <= day.startMs) {
+        val measure = if (dayEvents == null || endMs <= day.startMs) {
             UsageMeasure()
         } else {
             UsageMeasure(
                 screenTimeMs = ForegroundTimeQuery
                     .totalsByPackage(manager, day.startMs, endMs)[packageName] ?: 0L,
                 notificationCount = notificationCountStore.totals(day.startMs)[packageName] ?: 0,
-                timesOpened = queryEvents(manager, day.startMs, endMs)
-                    .opens.count { it.packageName == packageName },
+                timesOpened = dayEvents.opens.count { it.packageName == packageName },
             )
         }
 
@@ -170,14 +173,13 @@ class AppUsageDataSource(
     }
 
     private suspend fun hourlySlots(
-        manager: UsageStatsManager,
         packageName: String,
         day: UsageDay,
+        events: RangeEvents?,
     ): List<UsageMeasure> {
         val endMs = day.queryEndMs(nowProvider())
-        if (endMs <= day.startMs) return List(HOURS_PER_DAY) { UsageMeasure() }
+        if (events == null || endMs <= day.startMs) return List(HOURS_PER_DAY) { UsageMeasure() }
 
-        val events = queryEvents(manager, day.startMs, endMs)
         val hourlyScreenMs = ScreenSessionCalculator.hourlyDurationsMs(
             sessions = events.appSessions[packageName].orEmpty(),
             dayStartMs = day.startMs,

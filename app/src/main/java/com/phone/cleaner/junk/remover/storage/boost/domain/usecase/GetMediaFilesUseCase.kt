@@ -11,7 +11,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.withContext
 import java.io.File
 
@@ -58,9 +57,7 @@ class GetMediaFilesUseCase(
             .sortedByDescending { it.dateModified }
     }
 
-    suspend fun getTrashPhotos(): List<MediaFile> = withContext(Dispatchers.IO) {
-        repository.getTrashedImagesFromStorage().toList()
-    }
+    suspend fun getTrashPhotos(): List<MediaFile> = repository.trashedMediaSnapshot()
 
     suspend fun getDuplicateAudios(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
         findDuplicateGroups(repository.audiosSnapshot())

@@ -3,31 +3,35 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AllDocumentEntity
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AllDocumentsUseCase
+import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
 import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.states.AllDocumentsExtractionState
-import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.catch
-import kotlinx.coroutines.flow.onCompletion
-import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class AllDocumentViewModel(
-    private val getAllDocumentsUseCase: AllDocumentsUseCase
+    private val getAllDocumentsUseCase: AllDocumentsUseCase,
+    private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
 ) : ViewModel() {
 
     private var loadingJobDocuments: Job? = null
+
     private val _documentsState =
         MutableStateFlow<AllDocumentsExtractionState>(AllDocumentsExtractionState.Loading)
-    val documentsState: StateFlow<AllDocumentsExtractionState> = _documentsState
-    val allDocumentsCache = mutableListOf<AllDocumentEntity>()
+    val documentsState: StateFlow<AllDocumentsExtractionState> = _documentsState.asStateFlow()
+
+    private val allDocumentsCache = mutableListOf<AllDocumentEntity>()
+
+    private var scannedVersion: Long? = null
 
     fun isPermissionGranted(activity: Context): Boolean {
         return StoragePermissionCompat.hasStorageAccess(activity)
@@ -43,11 +47,7 @@ class AllDocumentViewModel(
 
             if (deletedSet.isNotEmpty()) {
                 allDocumentsCache.removeAll { it.path in deletedSet }
-                val snapshot = allDocumentsCache.toList()
-                _documentsState.value = AllDocumentsExtractionState.Complete(
-                    documents = snapshot,
-                    isEmpty = snapshot.isEmpty(),
-                )
+                publishCachedDocuments()
             }
 
             onResult(result)
@@ -61,64 +61,39 @@ class AllDocumentViewModel(
 
     fun getAllDocuments(context: Context) {
         if (!isPermissionGranted(context)) {
-            _documentsState.value = AllDocumentsExtractionState.Complete(emptyList(), true)
+            _documentsState.value = AllDocumentsExtractionState.PermissionRequired
             return
         }
 
-        if (_documentsState.value is AllDocumentsExtractionState.Complete) {
-            viewModelScope.launch {
-                val snapshot = allDocumentsCache.toList()
-                _documentsState.value =
-                    AllDocumentsExtractionState.Complete(snapshot, snapshot.isEmpty())
-            }
-            return
-        }
+        val currentVersion = mediaLibraryVersionTracker.version(MediaLibraryKind.FILES)
+        val isStale = scannedVersion != currentVersion
+        if (!isStale && _documentsState.value is AllDocumentsExtractionState.Complete) return
 
         cancelDocumentsLoading()
         loadingJobDocuments = viewModelScope.launch {
-            var lastUpdateTimestamp = 0L
-
-            val existingPaths = withContext(Dispatchers.Default) {
-                allDocumentsCache.map { it.path }.toMutableSet()
+            if (allDocumentsCache.isEmpty()) {
+                _documentsState.value = AllDocumentsExtractionState.Loading
             }
 
-            getAllDocumentsUseCase(context).onStart {
-                if (allDocumentsCache.isNotEmpty()) {
-                    val snapshot = allDocumentsCache.toList()
-                    _documentsState.value = AllDocumentsExtractionState.Success(snapshot)
-                } else {
-                    _documentsState.value = AllDocumentsExtractionState.Loading
+            runCatching { getAllDocumentsUseCase() }
+                .onSuccess { documents ->
+                    scannedVersion = currentVersion
+                    allDocumentsCache.clear()
+                    allDocumentsCache.addAll(documents)
+                    publishCachedDocuments()
                 }
-            }.catch { e ->
-                _documentsState.value =
-                    AllDocumentsExtractionState.Error(e.message ?: "Unknown error")
-            }.onCompletion {
-                if (it == null) {
-                    val snapshot = allDocumentsCache.toList()
-                    _documentsState.value = AllDocumentsExtractionState.Complete(
-                        snapshot, snapshot.isEmpty()
+                .onFailure { error ->
+                    if (error is CancellationException) throw error
+                    _documentsState.value = AllDocumentsExtractionState.Error(
+                        error.message ?: "Something went wrong",
                     )
                 }
-            }.collect { document ->
-                if (document == null) {
-                    if (allDocumentsCache.isEmpty()) {
-                        _documentsState.value =
-                            AllDocumentsExtractionState.Complete(emptyList(), true)
-                    }
-                    return@collect
-                }
-
-                if (existingPaths.add(document.path)) {
-                    allDocumentsCache.add(document)
-
-                    val currentTime = System.currentTimeMillis()
-                    if (currentTime - lastUpdateTimestamp > 200) {
-                        _documentsState.value =
-                            AllDocumentsExtractionState.Success(allDocumentsCache.toList())
-                        lastUpdateTimestamp = currentTime
-                    }
-                }
-            }
         }
+    }
+
+    private fun publishCachedDocuments() {
+        val snapshot = allDocumentsCache.toList()
+        _documentsState.value =
+            AllDocumentsExtractionState.Complete(snapshot, snapshot.isEmpty())
     }
 }

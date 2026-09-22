@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Pulisci</string>
     <string name="splash_tagline_protect">Proteggi</string>
     <string name="splash_logo_content_description">Logo di App Cleaner</string>
-    <string name="ai_cleaner">Pulizia con IA</string>
     <string name="wa_cleaner">Pulizia WhatsApp</string>
     <string name="file_cleaner">Pulizia file</string>
     <string name="app_cleaner">Gestione app</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Svuotamento cache app %1$d di %2$d</string>
     <string name="cleaning_browser_data_progress">Cancellazione dati browser %1$d di %2$d</string>
     <string name="automation_keep_hands_off">Non toccare lo schermo. Ti riporteremo qui al termine.</string>
-    <string name="apk_cache_files">File di cache APK</string>
     <string name="installed_apks">APK installati</string>
     <string name="uninstalled_apks">APK non installati</string>
     <string name="residuals_files">File residui</string>
@@ -62,16 +60,12 @@
     <string name="video">Video</string>
 
     <string name="apk_files">File APK</string>
-    <string name="large_files">File di grandi dimensioni</string>
-    <string name="memory_used">Memoria usata</string>
     <string name="no_media_found">Nessun elemento %1$s trovato</string>
 
     <string name="back">Indietro</string>
     <string name="images">Immagini</string>
     <string name="files">File</string>
     <string name="wa_memory_used">Memoria usata da WhatsApp</string>
-    <string name="remaining_memory">Memoria rimanente</string>
-    <string name="of_storage">di %1$s</string>
     <string name="wa_storage_of_device">di %1$s di spazio del dispositivo</string>
     <string name="size_label">Dimensione %1$s</string>
     <string name="scanning">Scansione…</string>
@@ -264,7 +258,6 @@
     <string name="speed_test_upload">Upload</string>
     <string name="speed_test_try_again">Riprova</string>
     <string name="processing">Elaborazione</string>
-    <string name="ai_cleaner_desc">Analizza e pulisci i file del telefono</string>
     <string name="wa_cleaner_desc">Recupera spazio da chat, foto, video e documenti</string>
     <string name="file_cleaner_desc">Trova i file enormi che consumano lo spazio in silenzio</string>
     <string name="clean">Pulisci</string>

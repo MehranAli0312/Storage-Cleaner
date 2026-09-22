@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">تنظيف</string>
     <string name="splash_tagline_protect">حماية</string>
     <string name="splash_logo_content_description">شعار تطبيق المنظف</string>
-    <string name="ai_cleaner">منظف الذكاء الاصطناعي</string>
     <string name="wa_cleaner">منظف واتساب</string>
     <string name="file_cleaner">منظف الملفات</string>
     <string name="app_cleaner">مدير التطبيقات</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">جارٍ محو ذاكرة التخزين المؤقت للتطبيقات %1$d من %2$d</string>
     <string name="cleaning_browser_data_progress">جارٍ محو بيانات المتصفح %1$d من %2$d</string>
     <string name="automation_keep_hands_off">يُرجى عدم لمس الشاشة. سنعيدك عند الانتهاء.</string>
-    <string name="apk_cache_files">ملفات APK المؤقتة</string>
     <string name="installed_apks">ملفات APK المثبتة</string>
     <string name="uninstalled_apks">ملفات APK غير المثبتة</string>
     <string name="residuals_files">ملفات متبقية</string>
@@ -66,16 +64,12 @@
     <string name="video">فيديوهات</string>
 
     <string name="apk_files">ملفات APK</string>
-    <string name="large_files">ملفات كبيرة</string>
-    <string name="memory_used">الذاكرة المستخدمة</string>
     <string name="no_media_found">لم يتم العثور على %1$s</string>
 
     <string name="back">رجوع</string>
     <string name="images">الصور</string>
     <string name="files">الملفات</string>
     <string name="wa_memory_used">ذاكرة واتساب المستخدمة</string>
-    <string name="remaining_memory">الذاكرة المتبقية</string>
-    <string name="of_storage">من %1$s</string>
     <string name="wa_storage_of_device">من %1$s من مساحة الجهاز</string>
     <string name="size_label">الحجم %1$s</string>
     <string name="scanning">جارٍ الفحص…</string>
@@ -268,7 +262,6 @@
     <string name="speed_test_upload">الرفع</string>
     <string name="speed_test_try_again">حاول مرة أخرى</string>
     <string name="processing">جارٍ المعالجة</string>
-    <string name="ai_cleaner_desc">افحص ملفات الهاتف ونظّفها</string>
     <string name="wa_cleaner_desc">استعد المساحة من المحادثات والصور والفيديوهات والمستندات</string>
     <string name="file_cleaner_desc">اعثر على الملفات الضخمة التي تستهلك مساحتك بصمت</string>
     <string name="clean">تنظيف</string>

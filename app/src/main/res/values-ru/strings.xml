@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Очистка</string>
     <string name="splash_tagline_protect">Защита</string>
     <string name="splash_logo_content_description">Логотип App Cleaner</string>
-    <string name="ai_cleaner">ИИ-очистка</string>
     <string name="wa_cleaner">Очистка WhatsApp</string>
     <string name="file_cleaner">Очистка файлов</string>
     <string name="app_cleaner">Менеджер приложений</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Очистка кеша приложений %1$d из %2$d</string>
     <string name="cleaning_browser_data_progress">Очистка данных браузера %1$d из %2$d</string>
     <string name="automation_keep_hands_off">Не касайтесь экрана. Мы вернём вас обратно, когда всё будет готово.</string>
-    <string name="apk_cache_files">Файлы кеша APK</string>
     <string name="installed_apks">Установленные APK</string>
     <string name="uninstalled_apks">Неустановленные APK</string>
     <string name="residuals_files">Остаточные файлы</string>
@@ -64,16 +62,12 @@
     <string name="video">Видео</string>
 
     <string name="apk_files">Файлы APK</string>
-    <string name="large_files">Большие файлы</string>
-    <string name="memory_used">Использовано памяти</string>
     <string name="no_media_found">%1$s не найдено</string>
 
     <string name="back">Назад</string>
     <string name="images">Изображения</string>
     <string name="files">Файлы</string>
     <string name="wa_memory_used">Память, занятая WhatsApp</string>
-    <string name="remaining_memory">Оставшаяся память</string>
-    <string name="of_storage">из %1$s</string>
     <string name="wa_storage_of_device">из %1$s памяти устройства</string>
     <string name="size_label">Размер %1$s</string>
     <string name="scanning">Сканирование…</string>
@@ -266,7 +260,6 @@
     <string name="speed_test_upload">Отдача</string>
     <string name="speed_test_try_again">Повторить</string>
     <string name="processing">Обработка</string>
-    <string name="ai_cleaner_desc">Сканируйте и очищайте файлы телефона</string>
     <string name="wa_cleaner_desc">Освободите место от чатов, фото, видео и документов</string>
     <string name="file_cleaner_desc">Найдите огромные файлы, незаметно заполняющие память</string>
     <string name="clean">Очистить</string>

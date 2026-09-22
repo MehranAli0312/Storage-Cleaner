@@ -223,6 +223,9 @@ class JunkCleanerRepositoryImpl(
         }
 
         _uiState.update { it.copy(lastFreedBytes = freedBytes) }
+        junkTreeScanUseCase.invalidate()
+        appCacheUseCase.invalidate()
+        browserDataUseCase.invalidate()
         scanAll()
         return freedBytes
     }

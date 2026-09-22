@@ -13,56 +13,51 @@ import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
 import com.phone.cleaner.junk.remover.storage.boost.util.getWhatsAppMediaFolders
 import com.phone.cleaner.junk.remover.storage.boost.util.isEligibleWhatsAppFile
 import com.phone.cleaner.junk.remover.storage.boost.util.isIgnoredWhatsAppFile
-import com.phone.cleaner.junk.remover.storage.boost.util.toReadableDate
-import com.phone.cleaner.junk.remover.storage.boost.util.toReadableSize
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.FlowCollector
-import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.withContext
 import java.io.File
 
 class WhatsAppMediaDataSourceImpl(
     private val contentResolver: ContentResolver
 ) : WhatsAppMediaDataSource {
 
-    override fun getImages(): Flow<WhatsAppMediaEntity> = getMediaByType(WhatsAppMediaType.IMAGE)
+    override suspend fun scanAll(): List<WhatsAppMediaEntity> = withContext(Dispatchers.IO) {
+        val foldersByType = getWhatsAppMediaFolders()
+        val collectedPaths = mutableSetOf<String>()
+        val media = mutableListOf<WhatsAppMediaEntity>()
 
-    override fun getAudios(): Flow<WhatsAppMediaEntity> = getMediaByType(WhatsAppMediaType.AUDIO)
+        WhatsAppMediaType.entries.forEach { mediaType ->
+            foldersByType[mediaType]?.forEach { folder ->
+                currentCoroutineContext().ensureActive()
 
-    override fun getVideos(): Flow<WhatsAppMediaEntity> = getMediaByType(WhatsAppMediaType.VIDEO)
-
-    override fun getDocuments(): Flow<WhatsAppMediaEntity> =
-        getMediaByType(WhatsAppMediaType.DOCUMENT)
-
-    private fun getMediaByType(mediaType: WhatsAppMediaType): Flow<WhatsAppMediaEntity> = flow {
-        val mediaFolders = getWhatsAppMediaFolders()[mediaType] ?: return@flow
-        val emittedPaths = mutableSetOf<String>()
-
-        mediaFolders.forEach { folder ->
-            val cursor = performQueryWithFallbacks(mediaType, folder.path)
-            if (cursor != null) {
-                cursor.use { cur ->
-                    emitMediaFromCursor(
-                        cur,
-                        mediaType,
-                        folder.isSent,
-                        emittedPaths
-                    )
+                val cursor = performQueryWithFallbacks(mediaType, folder.path)
+                if (cursor != null) {
+                    cursor.use { cur ->
+                        collectMediaFromCursor(
+                            cur,
+                            mediaType,
+                            folder.isSent,
+                            collectedPaths,
+                            media,
+                        )
+                    }
+                } else {
+                    collectMediaFromFileSystem(folder, mediaType, collectedPaths, media)
                 }
-            } else {
-                scanFileSystem(folder, mediaType, emittedPaths)
             }
         }
-    }.flowOn(Dispatchers.IO)
 
-    private suspend fun FlowCollector<WhatsAppMediaEntity>.emitMediaFromCursor(
+        media
+    }
+
+    private suspend fun collectMediaFromCursor(
         cur: Cursor,
         mediaType: WhatsAppMediaType,
         isSent: Boolean,
-        emittedPaths: MutableSet<String>
+        collectedPaths: MutableSet<String>,
+        media: MutableList<WhatsAppMediaEntity>,
     ) {
         val idColumn = cur.getColumnIndex(MediaStore.MediaColumns._ID).takeIf { it >= 0 }
         val pathColumn =
@@ -89,11 +84,10 @@ class WhatsAppMediaDataSourceImpl(
             currentCoroutineContext().ensureActive()
 
             val path = if (pathColumn >= 0) cur.getString(pathColumn) else continue
-            if (!emittedPaths.add(path)) continue
+            if (!collectedPaths.add(path)) continue
 
             val file = File(path)
-            if (file.exists() &&
-                file.length() > 0L &&
+            if (file.length() > 0L &&
                 !isIgnoredWhatsAppFile(file.name) &&
                 isEligibleWhatsAppFile(file, mediaType, trustMediaStoreType = true)
             ) {
@@ -118,11 +112,9 @@ class WhatsAppMediaDataSourceImpl(
                     else -> null
                 }
 
-                val entity = WhatsAppMediaEntity(
+                media += WhatsAppMediaEntity(
                     path = path,
                     name = name,
-                    readableSize = size.toReadableSize(),
-                    readableDate = dateModified.toReadableDate(),
                     sizeInBytes = size,
                     dateModified = dateModified,
                     mediaType = mediaType,
@@ -130,8 +122,6 @@ class WhatsAppMediaDataSourceImpl(
                     thumbnailPath = thumbnailPath,
                     duration = duration
                 )
-
-                emit(entity)
             }
         }
     }
@@ -326,38 +316,40 @@ class WhatsAppMediaDataSourceImpl(
         }
     }
 
-    private suspend fun FlowCollector<WhatsAppMediaEntity>.scanFileSystem(
+    private suspend fun collectMediaFromFileSystem(
         folder: WhatsAppMediaFolder,
         mediaType: WhatsAppMediaType,
-        emittedPaths: MutableSet<String>
+        collectedPaths: MutableSet<String>,
+        media: MutableList<WhatsAppMediaEntity>,
     ) {
         val baseDir = File(Environment.getExternalStorageDirectory(), folder.path)
+        if (!baseDir.isDirectory) return
 
-        if (baseDir.exists() && baseDir.isDirectory) {
-            baseDir.listFiles()?.forEach { file ->
-                currentCoroutineContext().ensureActive()
+        baseDir.listFiles()?.forEach { file ->
+            currentCoroutineContext().ensureActive()
 
-                if (file.isFile &&
-                    file.canRead() &&
-                    !isIgnoredWhatsAppFile(file.name) &&
-                    isEligibleWhatsAppFile(file, mediaType, trustMediaStoreType = false) &&
-                    emittedPaths.add(file.absolutePath)
-                ) {
-                    val entity = WhatsAppMediaEntity(
-                        path = file.absolutePath,
-                        name = file.name,
-                        readableSize = file.length().toReadableSize(),
-                        readableDate = file.lastModified().toReadableDate(),
-                        sizeInBytes = file.length(),
-                        dateModified = file.lastModified(),
-                        mediaType = mediaType,
-                        isSent = folder.isSent,
-                        thumbnailPath = null,
-                        duration = null
-                    )
-                    emit(entity)
-                }
+            if (file.isFile &&
+                file.canRead() &&
+                !isIgnoredWhatsAppFile(file.name) &&
+                isEligibleWhatsAppFile(file, mediaType, trustMediaStoreType = false) &&
+                collectedPaths.add(file.absolutePath)
+            ) {
+                media += WhatsAppMediaEntity(
+                    path = file.absolutePath,
+                    name = file.name,
+                    sizeInBytes = file.length(),
+                    dateModified = file.lastModified() / MILLIS_PER_SECOND,
+                    mediaType = mediaType,
+                    isSent = folder.isSent,
+                    thumbnailPath = null,
+                    duration = null
+                )
             }
         }
+    }
+
+    private companion object {
+
+        const val MILLIS_PER_SECOND = 1000L
     }
 }

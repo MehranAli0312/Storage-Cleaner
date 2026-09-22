@@ -4,4 +4,5 @@ enum class MediaLibraryKind {
     IMAGES,
     VIDEOS,
     AUDIOS,
+    FILES,
 }

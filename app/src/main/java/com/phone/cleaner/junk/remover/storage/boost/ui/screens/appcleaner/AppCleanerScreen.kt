@@ -40,6 +40,7 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissio
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppManagerSortDropdownRow
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
@@ -50,6 +51,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.compon
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.ApkList
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.ApkListShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.UsageAccessRequiredHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.appItems
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppsUiState
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.AppManagerSortOption
 import com.phone.cleaner.junk.remover.storage.boost.util.sortedByAppManagerOption
@@ -81,9 +84,7 @@ fun AppCleanerScreen(
     }
 
     LaunchedEffect(hasUsageAccess) {
-        if (hasUsageAccess) {
-            vm.loadUserInstalledApps()
-        }
+        vm.loadUserInstalledApps()
     }
 
     LaunchedEffect(Unit) {
@@ -93,8 +94,7 @@ fun AppCleanerScreen(
     }
 
     val uiState by vm.uiState.collectAsStateWithLifecycle()
-    val apps = uiState.installedApps
-    val isLoading = uiState.isLoading
+    val apps = remember(uiState) { uiState.appItems() }
     var sortOption by remember { mutableStateOf(AppManagerSortOption.SIZE) }
     val listState = rememberLazyListState()
     val sortedApps = remember(apps, sortOption) {
@@ -126,7 +126,7 @@ fun AppCleanerScreen(
         pendingUninstallApp = null
         selectedPath = null
         if (uninstallingApp == null) {
-            vm.loadUserInstalledApps()
+            vm.loadUserInstalledApps(force = true)
         } else {
             vm.onUninstallFinished(uninstallingApp) {
                 navController.navigateToSuccess(
@@ -155,8 +155,8 @@ fun AppCleanerScreen(
             menuItems = { },
         )
 
-        when {
-            !hasUsageAccess -> UsageAccessRequiredHint(
+        when (val state = uiState) {
+            is AppsUiState.UsageAccessRequired -> UsageAccessRequiredHint(
                 modifier = Modifier.weight(1f),
                 onAllowClick = {
                     if (navController.acceptNavigationClick()) {
@@ -165,9 +165,16 @@ fun AppCleanerScreen(
                 },
             )
 
-            isLoading -> ApkListShimmer(modifier = Modifier.weight(1f))
-            sortedApps.isEmpty() -> ApkEmptyHint(modifier = Modifier.weight(1f))
-            else -> {
+            is AppsUiState.Loading -> ApkListShimmer(modifier = Modifier.weight(1f))
+
+            is AppsUiState.Error -> MediaEmptyHint(
+                modifier = Modifier.weight(1f),
+                message = state.message,
+            )
+
+            is AppsUiState.Content -> if (sortedApps.isEmpty()) {
+                ApkEmptyHint(modifier = Modifier.weight(1f))
+            } else {
                 AppManagerSortDropdownRow(
                     selected = sortOption,
                     onSelected = { sortOption = it },

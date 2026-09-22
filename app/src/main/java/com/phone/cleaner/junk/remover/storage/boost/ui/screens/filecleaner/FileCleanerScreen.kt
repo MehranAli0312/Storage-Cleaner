@@ -27,8 +27,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
+import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.FileCleanerFilterRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
@@ -57,16 +60,17 @@ fun FileCleanerScreen(
 ) {
     val context = LocalContext.current
 
-    LaunchedEffect(Unit) {
-        if (vm.documentsState.value is AllDocumentsExtractionState.Loading) {
-            vm.getAllDocuments(context)
-        }
+    val permissionUiState by LocalAppPermissionManager.current.uiState
+        .collectAsStateWithLifecycle()
+    val hasPermission = permissionUiState.isGranted(AppPermission.AllFilesAccess)
+
+    LaunchedEffect(hasPermission) {
+        vm.getAllDocuments(context)
     }
 
     val state by vm.documentsState.collectAsStateWithLifecycle()
 
     val allItems = state.documentItems()
-    val isLoading = state is AllDocumentsExtractionState.Loading
     var sortOption by remember { mutableStateOf(CleanerSortOption.SIZE) }
     var typeFilter by remember { mutableStateOf(DocumentTypeFilterOption.ALL) }
     val listState = rememberLazyListState()
@@ -146,10 +150,23 @@ fun FileCleanerScreen(
             },
         )
 
-        when {
-            isLoading -> FileCleanerListShimmer(modifier = Modifier.weight(1f))
-            allItems.isEmpty() -> FileCleanerEmptyHint(modifier = Modifier.weight(1f))
-            else -> {
+        when (val documentsState = state) {
+            is AllDocumentsExtractionState.Loading ->
+                FileCleanerListShimmer(modifier = Modifier.weight(1f))
+
+            is AllDocumentsExtractionState.PermissionRequired -> MediaEmptyHint(
+                modifier = Modifier.weight(1f),
+                message = stringResource(R.string.storage_permission_required_files),
+            )
+
+            is AllDocumentsExtractionState.Error -> MediaEmptyHint(
+                modifier = Modifier.weight(1f),
+                message = documentsState.message,
+            )
+
+            is AllDocumentsExtractionState.Complete -> if (allItems.isEmpty()) {
+                FileCleanerEmptyHint(modifier = Modifier.weight(1f))
+            } else {
                 FileCleanerFilterRow(
                     sortOption = sortOption,
                     onSortSelected = { sortOption = it },

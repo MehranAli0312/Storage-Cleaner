@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Ryd op</string>
     <string name="splash_tagline_protect">Beskyt</string>
     <string name="splash_logo_content_description">App Cleaner-logo</string>
-    <string name="ai_cleaner">AI-oprydning</string>
     <string name="wa_cleaner">WhatsApp-oprydning</string>
     <string name="file_cleaner">Filoprydning</string>
     <string name="app_cleaner">App-håndtering</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Rydder app-cache %1$d af %2$d</string>
     <string name="cleaning_browser_data_progress">Rydder browserdata %1$d af %2$d</string>
     <string name="automation_keep_hands_off">Rør ikke skærmen. Vi bringer dig tilbage, når det er færdigt.</string>
-    <string name="apk_cache_files">APK-cachefiler</string>
     <string name="installed_apks">Installerede APK-filer</string>
     <string name="uninstalled_apks">Ikke-installerede APK-filer</string>
     <string name="residuals_files">Restfiler</string>
@@ -62,16 +60,12 @@
     <string name="video">Videoer</string>
 
     <string name="apk_files">APK-filer</string>
-    <string name="large_files">Store filer</string>
-    <string name="memory_used">Brugt lager</string>
     <string name="no_media_found">Ingen %1$s fundet</string>
 
     <string name="back">Tilbage</string>
     <string name="images">Billeder</string>
     <string name="files">Filer</string>
     <string name="wa_memory_used">Lager brugt af WhatsApp</string>
-    <string name="remaining_memory">Resterende lager</string>
-    <string name="of_storage">af %1$s</string>
     <string name="wa_storage_of_device">af %1$s enhedslager</string>
     <string name="size_label">Størrelse %1$s</string>
     <string name="scanning">Scanner…</string>
@@ -264,7 +258,6 @@
     <string name="speed_test_upload">Upload</string>
     <string name="speed_test_try_again">Prøv igen</string>
     <string name="processing">Behandler</string>
-    <string name="ai_cleaner_desc">Scan og ryd op i telefonens filer</string>
     <string name="wa_cleaner_desc">Frigør plads fra chats, billeder, videoer &amp; dokumenter</string>
     <string name="file_cleaner_desc">Find store filer, der stille fylder dit lager op</string>
     <string name="clean">Ryd op</string>

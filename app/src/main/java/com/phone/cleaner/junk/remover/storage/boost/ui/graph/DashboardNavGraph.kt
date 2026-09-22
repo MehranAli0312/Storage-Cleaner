@@ -9,10 +9,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.navArgument
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.addScreenWithTransitions
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aiSmart.AiSmartScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.AiApkSeeAllScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.AiCleanerScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.AiLargeFilesSeeAllScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aicleaner.AiMediaSeeAllScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.AppCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppActivityDetailsScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppUsageDetailScreen
@@ -88,11 +84,7 @@ fun DashboardNavGraph(
         addWAAudioSeeAllScreen(navController, this)
         addWADocSeeAllScreen(navController, this)
 
-        addAiCleanerScreen(navController, this)
         addCleanerProcessingScreen(navController, this)
-        addAiMediaSeeAllScreen(navController, this)
-        addAiApkSeeAllScreen(navController, this)
-        addAiLargeFilesSeeAllScreen(navController, this)
         addAppCleanerScreen(navController, this)
 
         addFileCleanerScreen(navController, this)
@@ -308,16 +300,6 @@ private fun addWADocSeeAllScreen(
     }
 }
 
-private fun addAiCleanerScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.AiCleanerScreenRoute.route
-    ) {
-        AiCleanerScreen(navController = navController)
-    }
-}
-
 private fun addCleanerProcessingScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -325,38 +307,6 @@ private fun addCleanerProcessingScreen(
         route = NavRoute.CleanerProcessingScreenRoute.route
     ) {
         CleanerProcessingScreen(navController = navController)
-    }
-}
-
-private fun addAiMediaSeeAllScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.AiMediaSeeAllScreenRoute.route,
-        arguments = listOf(navArgument("mediaType") { type = NavType.StringType }),
-    ) { backStackEntry ->
-        val mediaType = backStackEntry.arguments?.getString("mediaType") ?: "IMAGE"
-        AiMediaSeeAllScreen(navController = navController, mediaTypeArg = mediaType)
-    }
-}
-
-private fun addAiApkSeeAllScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.AiApkSeeAllScreenRoute.route,
-    ) {
-        AiApkSeeAllScreen(navController = navController)
-    }
-}
-
-private fun addAiLargeFilesSeeAllScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.AiLargeFilesSeeAllScreenRoute.route,
-    ) {
-        AiLargeFilesSeeAllScreen(navController = navController)
     }
 }
 

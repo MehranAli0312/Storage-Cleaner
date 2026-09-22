@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Bersihkan</string>
     <string name="splash_tagline_protect">Lindungi</string>
     <string name="splash_logo_content_description">Logo App Cleaner</string>
-    <string name="ai_cleaner">Pembersih AI</string>
     <string name="wa_cleaner">Pembersih WhatsApp</string>
     <string name="file_cleaner">Pembersih File</string>
     <string name="app_cleaner">Pengelola Aplikasi</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Menghapus cache aplikasi %1$d dari %2$d</string>
     <string name="cleaning_browser_data_progress">Menghapus data browser %1$d dari %2$d</string>
     <string name="automation_keep_hands_off">Jangan sentuh layar. Kami akan membawa Anda kembali setelah selesai.</string>
-    <string name="apk_cache_files">File Cache APK</string>
     <string name="installed_apks">APK terpasang</string>
     <string name="uninstalled_apks">APK belum terpasang</string>
     <string name="residuals_files">File Sisa</string>
@@ -61,16 +59,12 @@
     <string name="video">Video</string>
 
     <string name="apk_files">File APK</string>
-    <string name="large_files">File Besar</string>
-    <string name="memory_used">Memori Terpakai</string>
     <string name="no_media_found">%1$s tidak ditemukan</string>
 
     <string name="back">Kembali</string>
     <string name="images">Gambar</string>
     <string name="files">File</string>
     <string name="wa_memory_used">Memori WhatsApp Terpakai</string>
-    <string name="remaining_memory">Sisa Memori</string>
-    <string name="of_storage">dari %1$s</string>
     <string name="wa_storage_of_device">dari %1$s penyimpanan perangkat</string>
     <string name="size_label">Ukuran %1$s</string>
     <string name="scanning">Memindai…</string>
@@ -263,7 +257,6 @@
     <string name="speed_test_upload">Unggah</string>
     <string name="speed_test_try_again">Coba Lagi</string>
     <string name="processing">Memproses</string>
-    <string name="ai_cleaner_desc">Pindai dan bersihkan file di ponsel Anda</string>
     <string name="wa_cleaner_desc">Dapatkan kembali ruang dari obrolan, foto, video, dan dokumen</string>
     <string name="file_cleaner_desc">Temukan file besar yang diam-diam memenuhi penyimpanan</string>
     <string name="clean">Bersihkan</string>

@@ -7,10 +7,10 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.AllDocumentEnt
 sealed interface AllDocumentsExtractionState {
 
     @Keep
-    object Loading : AllDocumentsExtractionState
+    data object Loading : AllDocumentsExtractionState
 
     @Keep
-    data class Success(val documents: List<AllDocumentEntity>) : AllDocumentsExtractionState
+    data object PermissionRequired : AllDocumentsExtractionState
 
     @Keep
     data class Error(val message: String) : AllDocumentsExtractionState

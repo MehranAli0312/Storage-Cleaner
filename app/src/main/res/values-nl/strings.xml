@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Opruimen</string>
     <string name="splash_tagline_protect">Beschermen</string>
     <string name="splash_logo_content_description">App Cleaner-logo</string>
-    <string name="ai_cleaner">AI-cleaner</string>
     <string name="wa_cleaner">WhatsApp-cleaner</string>
     <string name="file_cleaner">Bestandscleaner</string>
     <string name="app_cleaner">Appbeheer</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">App-cache wissen %1$d van %2$d</string>
     <string name="cleaning_browser_data_progress">Browsergegevens wissen %1$d van %2$d</string>
     <string name="automation_keep_hands_off">Raak het scherm niet aan. We brengen je terug zodra het klaar is.</string>
-    <string name="apk_cache_files">APK-cachebestanden</string>
     <string name="installed_apks">Geïnstalleerde APK’s</string>
     <string name="uninstalled_apks">Niet-geïnstalleerde APK’s</string>
     <string name="residuals_files">Restbestanden</string>
@@ -62,16 +60,12 @@
     <string name="video">Video</string>
 
     <string name="apk_files">APK-bestanden</string>
-    <string name="large_files">Grote bestanden</string>
-    <string name="memory_used">Gebruikt geheugen</string>
     <string name="no_media_found">Geen %1$s gevonden</string>
 
     <string name="back">Terug</string>
     <string name="images">Afbeeldingen</string>
     <string name="files">Bestanden</string>
     <string name="wa_memory_used">WhatsApp-gebruik</string>
-    <string name="remaining_memory">Resterend geheugen</string>
-    <string name="of_storage">van %1$s</string>
     <string name="wa_storage_of_device">van %1$s apparaatopslag</string>
     <string name="size_label">Grootte %1$s</string>
     <string name="scanning">Scannen…</string>
@@ -264,7 +258,6 @@
     <string name="speed_test_upload">Upload</string>
     <string name="speed_test_try_again">Opnieuw proberen</string>
     <string name="processing">Bezig</string>
-    <string name="ai_cleaner_desc">Scan en ruim de bestanden op je telefoon op</string>
     <string name="wa_cleaner_desc">Win opslag terug van chats, foto\'s, video\'s en documenten</string>
     <string name="file_cleaner_desc">Vind grote bestanden die stilletjes je opslag vullen</string>
     <string name="clean">Opruimen</string>

@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Clean</string>
     <string name="splash_tagline_protect">Protect</string>
     <string name="splash_logo_content_description">App Cleaner logo</string>
-    <string name="ai_cleaner">Ai Cleaner</string>
     <string name="wa_cleaner">WA Cleaner</string>
     <string name="file_cleaner">File Cleaner</string>
     <string name="app_cleaner">App Manager</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Clearing app cache %1$d of %2$d</string>
     <string name="cleaning_browser_data_progress">Clearing browser data %1$d of %2$d</string>
     <string name="automation_keep_hands_off">Please don’t touch the screen. We’ll bring you back when it’s done.</string>
-    <string name="apk_cache_files">APK Cache files</string>
     <string name="installed_apks">Installed APKs</string>
     <string name="uninstalled_apks">Uninstalled APKs</string>
     <string name="residuals_files">Residuals files</string>
@@ -62,16 +60,12 @@
     <string name="video">Videos</string>
 
     <string name="apk_files">APK Files</string>
-    <string name="large_files">Large Files</string>
-    <string name="memory_used">Memory Used</string>
     <string name="no_media_found">No %1$s found</string>
 
     <string name="back">Back</string>
     <string name="images">Images</string>
     <string name="files">Files</string>
     <string name="wa_memory_used">WhatsApp Memory Used</string>
-    <string name="remaining_memory">Remaining Memory</string>
-    <string name="of_storage">of %1$s</string>
     <string name="wa_storage_of_device">of %1$s device storage</string>
     <string name="size_label">Size %1$s</string>
     <string name="scanning">Scanning…</string>
@@ -165,6 +159,7 @@
     <string name="no_duplicate_audios">No duplicate audios found</string>
     <string name="no_duplicate_files">No duplicate files found</string>
     <string name="storage_permission_required">Storage permission is required to scan photos</string>
+    <string name="storage_permission_required_files">Storage permission is required to scan files</string>
     <string name="permission_all_files_title">Storage Access Needed</string>
     <string name="permission_all_files_message">Scan your device to find and remove junk, cache, and large files.</string>
     <string name="permission_modify_settings_title">Settings Access Needed</string>
@@ -265,7 +260,6 @@
     <string name="speed_test_upload">Upload</string>
     <string name="speed_test_try_again">Try Again</string>
     <string name="processing">Processing</string>
-    <string name="ai_cleaner_desc">Scan and clean phone files</string>
     <string name="wa_cleaner_desc">Reclaim space from chats, photos, videos &amp; docs</string>
     <string name="file_cleaner_desc">Find oversized files quietly draining your storage</string>
     <string name="clean">Clean</string>

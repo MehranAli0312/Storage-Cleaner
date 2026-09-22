@@ -26,7 +26,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CheckInternet
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DiagnoseFixMyPhoneUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.RunSpeedTestUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CleanSelectedJunkUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.LargeFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.LanguageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.SplashStatusUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkTreeScanUseCase
@@ -52,7 +51,6 @@ val useCaseModule = module {
     factory { CleanSelectedJunkUseCase(get()) }
     factory { JunkTreeScanUseCase(get()) }
     factory { GetMediaFilesUseCase(get()) }
-    factory { LargeFilesUseCase(get()) }
     factory { WhatsAppMediaUseCase(get()) }
 
     factory { GetAppsUseCase(repository = get()) }

@@ -19,7 +19,6 @@
     <string name="splash_tagline_clean">Nettoyer</string>
     <string name="splash_tagline_protect">Protéger</string>
     <string name="splash_logo_content_description">Logo App Cleaner</string>
-    <string name="ai_cleaner">Nettoyage IA</string>
     <string name="wa_cleaner">Nettoyeur WhatsApp</string>
     <string name="file_cleaner">Nettoyeur de fichiers</string>
     <string name="app_cleaner">Gestionnaire d\'applis</string>
@@ -41,7 +40,6 @@
     <string name="cleaning_app_cache_progress">Vidage du cache des applis %1$d sur %2$d</string>
     <string name="cleaning_browser_data_progress">Effacement des données du navigateur %1$d sur %2$d</string>
     <string name="automation_keep_hands_off">Ne touchez pas l’écran. Nous vous ramènerons ici une fois terminé.</string>
-    <string name="apk_cache_files">Fichiers de cache APK</string>
     <string name="installed_apks">APK installés</string>
     <string name="uninstalled_apks">APK non installés</string>
     <string name="residuals_files">Fichiers résiduels</string>
@@ -62,16 +60,12 @@
     <string name="video">Vidéos</string>
 
     <string name="apk_files">Fichiers APK</string>
-    <string name="large_files">Fichiers volumineux</string>
-    <string name="memory_used">Mémoire utilisée</string>
     <string name="no_media_found">Aucun élément « %1$s » trouvé</string>
 
     <string name="back">Retour</string>
     <string name="images">Images</string>
     <string name="files">Fichiers</string>
     <string name="wa_memory_used">Mémoire utilisée par WhatsApp</string>
-    <string name="remaining_memory">Mémoire restante</string>
-    <string name="of_storage">sur %1$s</string>
     <string name="wa_storage_of_device">sur %1$s de stockage de l\'appareil</string>
     <string name="size_label">Taille %1$s</string>
     <string name="scanning">Analyse en cours…</string>
@@ -264,7 +258,6 @@
     <string name="speed_test_upload">Envoi</string>
     <string name="speed_test_try_again">Réessayer</string>
     <string name="processing">Traitement</string>
-    <string name="ai_cleaner_desc">Analysez et nettoyez les fichiers du téléphone</string>
     <string name="wa_cleaner_desc">Récupérez de l\'espace sur les discussions, photos, vidéos et documents</string>
     <string name="file_cleaner_desc">Trouvez les fichiers volumineux qui grignotent votre stockage</string>
     <string name="clean">Nettoyer</string>

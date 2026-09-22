@@ -13,12 +13,6 @@ data class ToolMenuSection(
 
 private val mediaToolItems = listOf(
     FeatureCardModel(
-        icon = R.drawable.ai_cleaner_feature,
-        title = R.string.ai_cleaner,
-        subtitle = R.string.ai_cleaner_desc,
-        route = NavRoute.AiCleanerScreenRoute.route,
-    ),
-    FeatureCardModel(
         icon = R.drawable.wa_cleaner_feature,
         title = R.string.wa_cleaner,
         subtitle = R.string.wa_cleaner_desc,
@@ -36,9 +30,7 @@ private val mediaToolItems = listOf(
         subtitle = R.string.tool_remove_duplicate_desc,
         route = NavRoute.RemoveDuplicateScreenRoute.route,
     ),
-).filter {
-    it.route != NavRoute.AiCleanerScreenRoute.route
-}
+)
 
 val toolMenuSections: List<ToolMenuSection> = listOf(
     ToolMenuSection(

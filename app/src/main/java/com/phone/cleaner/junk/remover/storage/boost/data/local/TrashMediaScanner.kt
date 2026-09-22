@@ -1,70 +1,88 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.local
 
 import android.content.ContentResolver
+import android.content.ContentUris
 import android.content.Context
+import android.database.Cursor
+import android.net.Uri
 import android.os.Build
+import android.os.Bundle
 import android.os.Environment
 import android.provider.MediaStore
+import androidx.annotation.RequiresApi
+import androidx.core.database.getStringOrNull
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaType
 import com.phone.cleaner.junk.remover.storage.boost.util.SpecialMediaFilters
-import java.io.File
-import android.net.Uri
 import com.phone.cleaner.junk.remover.storage.boost.util.SpecialMediaFilters.isVideoFile
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.withContext
+import java.io.File
 
 class TrashMediaScanner(
     private val context: Context,
 ) {
 
-    fun scan(contentResolver: ContentResolver): List<MediaFile> {
-        val seen = mutableSetOf<String>()
-        val result = mutableListOf<MediaFile>()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            queryTrashedFromMediaStore(contentResolver, seen, result)
+    suspend fun scan(contentResolver: ContentResolver): List<MediaFile> =
+        withContext(Dispatchers.IO) {
+            val seen = mutableSetOf<String>()
+            val result = mutableListOf<MediaFile>()
+
+            val trashedByPath = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                queryTrashedFromMediaStore(contentResolver)
+            } else {
+                emptyMap()
+            }
+
+            scanTrashFolders(seen, result)
+
+            trashedByPath.forEach { (path, mediaFile) ->
+                if (path.isNotEmpty() && path in seen) return@forEach
+                if (!seen.add(mediaFile.path)) return@forEach
+                result += mediaFile
+            }
+
+            result.sortedByDescending { it.dateModified }
         }
 
-        scanTrashFolders(seen, result)
-
-        return result.sortedByDescending { it.dateModified }
-    }
-
-    private fun queryTrashedFromMediaStore(
+    @RequiresApi(Build.VERSION_CODES.R)
+    private suspend fun queryTrashedFromMediaStore(
         contentResolver: ContentResolver,
-        seen: MutableSet<String>,
-        result: MutableList<MediaFile>,
-    ) {
+    ): Map<String, MediaFile> {
+        val trashed = LinkedHashMap<String, MediaFile>()
+
         val projection = arrayOf(
             MediaStore.MediaColumns._ID,
             MediaStore.MediaColumns.DISPLAY_NAME,
             MediaStore.MediaColumns.SIZE,
             MediaStore.MediaColumns.DATE_MODIFIED,
-            MediaStore.MediaColumns.IS_TRASHED
+            MediaStore.MediaColumns.DATA,
         )
 
-        val selection = "${MediaStore.MediaColumns.IS_TRASHED}=?"
-        val selectionArgs = arrayOf("1")
-        for (uri in mediaContentUris) {
-            try {
-                contentResolver.query(
-                    uri,
-                    projection,
-                    selection,
-                    selectionArgs,
-                    "${MediaStore.MediaColumns.DATE_MODIFIED} DESC",
-                )?.use { cursor ->
-                    appendFromCursor(
-                        cursor = cursor,
-                        collectionUri = uri,
-                        seen = seen,
-                        result = result
-                    )
+        val queryArgs = Bundle().apply {
+            putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_ONLY)
+            putString(
+                ContentResolver.QUERY_ARG_SQL_SORT_ORDER,
+                "${MediaStore.MediaColumns.DATE_MODIFIED} DESC",
+            )
+        }
+
+        for (uri in trashedMediaContentUris) {
+            currentCoroutineContext().ensureActive()
+
+            runCatching {
+                contentResolver.query(uri, projection, queryArgs, null)?.use { cursor ->
+                    appendFromCursor(cursor = cursor, collectionUri = uri, trashed = trashed)
                 }
-            } catch (_: Exception) {
             }
         }
+
+        return trashed
     }
 
-    private fun scanTrashFolders(
+    private suspend fun scanTrashFolders(
         seen: MutableSet<String>,
         result: MutableList<MediaFile>,
     ) {
@@ -74,90 +92,76 @@ class TrashMediaScanner(
         ).distinctBy { it.absolutePath }
 
         roots.forEach { root ->
-            findTrashDirectories(root, seen, result)
+            collectTrashedFiles(root, seen, result)
         }
     }
 
-    private fun findTrashDirectories(
+    private suspend fun collectTrashedFiles(
         root: File,
         seen: MutableSet<String>,
         result: MutableList<MediaFile>,
     ) {
+        val trashRoots = mutableListOf<String>()
 
-        root.walkTopDown().maxDepth(8).forEach { file ->
+        root.walkTopDown()
+            .maxDepth(MAX_DEPTH)
+            .onEnter { directory -> !isSkippedDirectory(directory) }
+            .forEach { file ->
+                currentCoroutineContext().ensureActive()
 
-            if (!file.isDirectory) return@forEach
-
-            val name = file.name.lowercase()
-
-            if (
-                name.contains("trash") ||
-                name.contains("recycle") ||
-                name.contains("deleted")
-            ) {
-                file.walkTopDown()
-                    .maxDepth(10)
-                    .forEach { child ->
-
-                        if (!child.isFile) return@forEach
-
-                        if (!SpecialMediaFilters.isMediaFile(child))
-                            return@forEach
-
-                        addMediaFile(
-                            child,
-                            seen,
-                            result
-                        )
+                if (file.isDirectory) {
+                    if (isTrashDirectory(file.name)) {
+                        trashRoots += file.absolutePath + File.separator
                     }
+                    return@forEach
+                }
+
+                val path = file.absolutePath
+                if (trashRoots.none { trashRoot -> path.startsWith(trashRoot) }) return@forEach
+                if (!SpecialMediaFilters.isMediaFile(file)) return@forEach
+
+                addMediaFile(file, seen, result)
             }
-        }
     }
 
+    private fun isTrashDirectory(name: String): Boolean {
+        val lowercaseName = name.lowercase()
+        return TRASH_DIRECTORY_MARKERS.any { marker -> marker in lowercaseName }
+    }
+
+    private fun isSkippedDirectory(directory: File): Boolean {
+        val path = directory.absolutePath
+        return SKIPPED_PATH_MARKERS.any { marker -> marker in path }
+    }
 
     private fun appendFromCursor(
-        cursor: android.database.Cursor,
-        collectionUri: android.net.Uri,
-        seen: MutableSet<String>,
-        result: MutableList<MediaFile>,
+        cursor: Cursor,
+        collectionUri: Uri,
+        trashed: MutableMap<String, MediaFile>,
     ) {
-        val idColumn =
-            cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
+        val idColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
+        val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
+        val sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
+        val dateColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED)
+        val pathColumn = cursor.getColumnIndex(MediaStore.MediaColumns.DATA)
 
-        val nameColumn =
-            cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
-
-        val sizeColumn =
-            cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE)
-
-        val dateColumn =
-            cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED)
+        val mediaType = if (VIDEO_URI_MARKER in collectionUri.toString()) {
+            MediaType.VIDEO
+        } else {
+            MediaType.IMAGE
+        }
 
         while (cursor.moveToNext()) {
+            val contentUri = ContentUris.withAppendedId(collectionUri, cursor.getLong(idColumn))
+            val filePath = if (pathColumn >= 0) cursor.getStringOrNull(pathColumn).orEmpty() else ""
+            val key = filePath.ifEmpty { contentUri.toString() }
+            if (trashed.containsKey(key)) continue
 
-            val id = cursor.getLong(idColumn)
-            val contentUri = android.content.ContentUris.withAppendedId(
-                collectionUri,
-                id
-            )
-
-            val mediaType =
-                if (collectionUri.toString().contains("/video"))
-                    MediaType.VIDEO
-                else
-                    MediaType.IMAGE
-
-            val name = cursor.getString(nameColumn) ?: ""
-            val size = cursor.getLong(sizeColumn)
-            val date = cursor.getLong(dateColumn)
-
-            if (!seen.add(contentUri.toString())) continue
-
-            result += MediaFile(
+            trashed[key] = MediaFile(
                 path = contentUri.toString(),
-                name = name,
-                sizeInBytes = size,
-                dateModified = date,
+                name = cursor.getString(nameColumn) ?: "",
+                sizeInBytes = cursor.getLong(sizeColumn),
+                dateModified = cursor.getLong(dateColumn),
                 mediaType = mediaType,
             )
         }
@@ -169,54 +173,38 @@ class TrashMediaScanner(
         result: MutableList<MediaFile>,
     ) {
         val path = file.absolutePath
-
         if (!seen.add(path)) return
-
-        val size = file.length()
-        val dateModified = file.lastModified() / 1000L
-        val mediaType =
-            if (isVideoFile(file))
-                MediaType.VIDEO
-            else
-                MediaType.IMAGE
 
         result += MediaFile(
             path = path,
             name = file.name,
-            sizeInBytes = size,
-            dateModified = dateModified,
-            mediaType = mediaType,
+            sizeInBytes = file.length(),
+            dateModified = file.lastModified() / MILLIS_PER_SECOND,
+            mediaType = if (isVideoFile(file)) MediaType.VIDEO else MediaType.IMAGE,
         )
     }
 
-    private val mediaContentUris: List<Uri> by lazy {
-
+    private val trashedMediaContentUris: List<Uri> by lazy {
         buildList {
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-
-                runCatching {
-                    add(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL))
-                }
-
-                runCatching {
-                    add(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY))
-                }
-
-                runCatching {
-                    add(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL))
-                }
-
-                runCatching {
-                    add(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY))
-                }
-
-            } else {
-
-                add(MediaStore.Images.Media.EXTERNAL_CONTENT_URI)
-                add(MediaStore.Video.Media.EXTERNAL_CONTENT_URI)
-
+            runCatching {
+                add(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL))
+            }
+            runCatching {
+                add(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL))
             }
         }
+    }
+
+    private companion object {
+
+        const val MAX_DEPTH = 18
+
+        const val MILLIS_PER_SECOND = 1000L
+
+        const val VIDEO_URI_MARKER = "/video"
+
+        val TRASH_DIRECTORY_MARKERS = listOf("trash", "recycle", "deleted")
+
+        val SKIPPED_PATH_MARKERS = listOf("/Android/data", "/Android/obb")
     }
 }

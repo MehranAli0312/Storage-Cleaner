@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.notification.daily
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
-import com.phone.cleaner.junk.remover.storage.boost.config.FeatureFlags
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 
 enum class ThresholdDirection { ABOVE, BELOW }
@@ -114,15 +113,7 @@ private val ROUTE_PROCESS_MANAGER: String
     get() = NavRoute.ProcessManagerScreenRoute.createRoute()
 
 internal val ROUTE_RECLAIM_SPACE: String
-    get() = if (FeatureFlags.isAiCleanerEnabled) {
-        NavRoute.AiCleanerScreenRoute.route
-    } else {
-        NavRoute.JunkCleanerScreenRoute.route
-    }
+    get() = NavRoute.JunkCleanerScreenRoute.route
 
 internal val ROUTE_WHAT_IS_NEXT: String
-    get() = if (FeatureFlags.isAiCleanerEnabled) {
-        NavRoute.AiCleanerScreenRoute.route
-    } else {
-        NavRoute.ToolsScreenRoute.route
-    }
+    get() = NavRoute.ToolsScreenRoute.route
