@@ -125,6 +125,7 @@
 
     <string name="dup_photos">Ảnh trùng lặp</string>
     <string name="similar_photos">Ảnh tương tự</string>
+    <string name="blur_photos">Ảnh bị mờ</string>
     <string name="image_categories">Danh mục thông minh</string>
     <string name="ai_smart_title">Album thông minh</string>
     <string name="ai_smart_subtitle">Ảnh được AI sắp xếp theo cảnh, người &amp; hơn thế</string>
@@ -134,14 +135,18 @@
     <string name="ai_smart_scanning">Đang sắp xếp ảnh&#8230; %1$d trên %2$d</string>
     <string name="home_section_photos">Dọn dẹp ảnh</string>
     <string name="home_tile_similar">Tương tự</string>
+    <string name="home_tile_blur">Bị mờ</string>
     <string name="home_tile_duplicates">Trùng lặp</string>
     <string name="home_tile_trash">Thùng rác</string>
+    <string name="home_tile_recordings">Bản ghi</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Quản lý video</string>
     <string name="no_image_categories">Không tìm thấy ảnh đã phân loại</string>
     <string name="category_photo_count">%1$d ảnh · %2$s</string>
     <string name="dup_videos">Video trùng lặp</string>
     <string name="all_videos">Tất cả video</string>
+    <string name="screen_recordings">Ghi màn hình</string>
+    <string name="similar_videos">Video tương tự</string>
     <string name="screenshot">Ảnh chụp màn hình</string>
     <string name="trash_photos">Ảnh trong thùng rác</string>
     <string name="no_videos_found">Không tìm thấy video</string>
@@ -151,7 +156,10 @@
     <string name="keep_best_shots">Giữ ảnh đẹp nhất</string>
     <string name="no_duplicate_photos">Không tìm thấy ảnh trùng lặp</string>
     <string name="no_similar_photos">Không tìm thấy ảnh tương tự</string>
+    <string name="no_blur_photos">Không tìm thấy ảnh mờ</string>
     <string name="no_screenshot_photos">Không tìm thấy ảnh chụp màn hình</string>
+    <string name="no_screen_recordings">Không tìm thấy bản ghi màn hình</string>
+    <string name="no_similar_videos">Không có video tương tự — mọi đoạn clip đều độc đáo</string>
     <string name="no_trash_photos">Không có ảnh trong thùng rác</string>
     <string name="no_duplicate_videos">Không tìm thấy video trùng lặp</string>
     <string name="no_duplicate_audios">Không tìm thấy tệp âm thanh trùng lặp</string>

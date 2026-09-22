@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicLong
 
 class ContactsRepositoryImpl(
     private val localDataSource: ContactsLocalDataSource,
@@ -27,6 +28,10 @@ class ContactsRepositoryImpl(
     }
 
     private val cacheLock = Mutex()
+
+    private val version = AtomicLong(0L)
+
+    override val dataVersion: Long get() = version.get()
 
     @Volatile
     private var cachedContacts: List<ContactRecord>? = null
@@ -40,6 +45,7 @@ class ContactsRepositoryImpl(
                 ignoreNextProviderChange = false
             } else {
                 cachedContacts = null
+                version.incrementAndGet()
             }
         }
     }
@@ -96,6 +102,7 @@ class ContactsRepositoryImpl(
             cacheLock.withLock {
                 cachedContacts = cachedContacts?.filterNot { it.id in contactIds }
             }
+            version.incrementAndGet()
         }
         return ContactDeleteResult(
             deletedCount = deletedCount,
@@ -105,6 +112,7 @@ class ContactsRepositoryImpl(
 
     override suspend fun invalidateCache() {
         cacheLock.withLock { cachedContacts = null }
+        version.incrementAndGet()
     }
 
     private suspend fun loadContacts(forceRefresh: Boolean): List<ContactRecord> {

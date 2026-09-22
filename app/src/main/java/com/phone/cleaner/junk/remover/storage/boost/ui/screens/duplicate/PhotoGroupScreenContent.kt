@@ -26,7 +26,7 @@ import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaCleanEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
@@ -117,7 +117,7 @@ internal fun PhotoGroupScreenContent(
 
             is DuplicateMediaUiState.Content -> {
                 if (uiState.isEmpty) {
-                    MediaEmptyHint(
+                    MediaCleanEmptyHint(
                         modifier = Modifier.weight(1f),
                         message = stringResource(emptyMessageRes),
                     )

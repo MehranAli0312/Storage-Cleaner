@@ -44,11 +44,14 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.H
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.rememberPhotoGroupCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureEmptyType
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllVideosViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BlurPhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateVideoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenRecordingsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarPhotoViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarVideoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.TrashPhotosViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -57,11 +60,14 @@ fun HomeScreen(
     navController: NavHostController,
     viewModel: JunkCleanerViewModel = koinViewModel(),
     similarPhotoViewModel: SimilarPhotoViewModel = koinViewModel(),
+    blurPhotoViewModel: BlurPhotoViewModel = koinViewModel(),
     duplicatePhotoViewModel: DuplicatePhotoViewModel = koinViewModel(),
     screenshotPhotosViewModel: ScreenshotPhotosViewModel = koinViewModel(),
     trashPhotosViewModel: TrashPhotosViewModel = koinViewModel(),
     allVideosViewModel: AllVideosViewModel = koinViewModel(),
     duplicateVideoViewModel: DuplicateVideoViewModel = koinViewModel(),
+    screenRecordingsViewModel: ScreenRecordingsViewModel = koinViewModel(),
+    similarVideoViewModel: SimilarVideoViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
     val colorScheme = MaterialTheme.colorScheme
@@ -87,6 +93,9 @@ fun HomeScreen(
         trashPhotosViewModel.loadGroups(context)
         allVideosViewModel.loadGroups(context)
         duplicateVideoViewModel.loadGroups(context)
+        screenRecordingsViewModel.loadGroups(context)
+        similarVideoViewModel.loadGroups(context)
+        blurPhotoViewModel.loadGroups(context)
     }
 
     val similarCardState = rememberPhotoGroupCardState(similarPhotoViewModel)
@@ -101,6 +110,15 @@ fun HomeScreen(
         viewModel = duplicateVideoViewModel,
         emptyType = HomeFeatureEmptyType.Video,
     )
+    val screenRecordingCardState = rememberPhotoGroupCardState(
+        viewModel = screenRecordingsViewModel,
+        emptyType = HomeFeatureEmptyType.Video,
+    )
+    val similarVideoCardState = rememberPhotoGroupCardState(
+        viewModel = similarVideoViewModel,
+        emptyType = HomeFeatureEmptyType.Video,
+    )
+    val blurCardState = rememberPhotoGroupCardState(blurPhotoViewModel)
 
     Column(
         modifier = Modifier
@@ -181,6 +199,7 @@ fun HomeScreen(
                     duplicatePhotoCardState = duplicatePhotoCardState,
                     screenshotCardState = screenshotCardState,
                     trashCardState = trashCardState,
+                    blurCardState = blurCardState,
                     onFeatureClick = { route ->
                         if (navController.acceptNavigationClick()) {
                             permissionManager.runWithRoute(route) {
@@ -201,6 +220,8 @@ fun HomeScreen(
                 HomeVideoCleanupRow(
                     allVideosCardState = allVideosCardState,
                     duplicateVideoCardState = duplicateVideoCardState,
+                    screenRecordingCardState = screenRecordingCardState,
+                    similarVideoCardState = similarVideoCardState,
                     onFeatureClick = { route ->
                         if (navController.acceptNavigationClick()) {
                             permissionManager.runWithRoute(route) {

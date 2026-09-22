@@ -130,6 +130,7 @@
 
     <string name="dup_photos">الصور المكررة</string>
     <string name="similar_photos">الصور المتشابهة</string>
+    <string name="blur_photos">صور ضبابية</string>
     <string name="image_categories">فئات ذكية</string>
     <string name="ai_smart_title">ألبومات ذكية</string>
     <string name="ai_smart_subtitle">صور مرتّبة بالذكاء الاصطناعي حسب المشهد والأشخاص والمزيد</string>
@@ -139,14 +140,18 @@
     <string name="ai_smart_scanning">جارٍ ترتيب صورك&#8230; %1$d من %2$d</string>
     <string name="home_section_photos">تنظيف الصور</string>
     <string name="home_tile_similar">متشابهة</string>
+    <string name="home_tile_blur">ضبابية</string>
     <string name="home_tile_duplicates">مكررة</string>
     <string name="home_tile_trash">المحذوفات</string>
+    <string name="home_tile_recordings">التسجيلات</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">مدير الفيديو</string>
     <string name="no_image_categories">لم يتم العثور على صور مصنفة</string>
     <string name="category_photo_count">%1$d صورة · %2$s</string>
     <string name="dup_videos">الفيديوهات المكررة</string>
     <string name="all_videos">كل الفيديوهات</string>
+    <string name="screen_recordings">تسجيلات الشاشة</string>
+    <string name="similar_videos">مقاطع فيديو متشابهة</string>
     <string name="screenshot">لقطات الشاشة</string>
     <string name="trash_photos">صور المحذوفات</string>
     <string name="no_videos_found">لم يتم العثور على فيديوهات</string>
@@ -154,13 +159,16 @@
     <string name="dup_audios">الملفات الصوتية المكررة</string>
     <string name="dup_files">الملفات المكررة</string>
     <string name="keep_best_shots">الاحتفاظ بأفضل اللقطات</string>
-    <string name="no_duplicate_photos">لا توجد صور مكررة</string>
-    <string name="no_similar_photos">لا توجد صور متشابهة</string>
+    <string name="no_duplicate_photos">لا توجد صور مكررة — معرضك يبدو نظيفاً</string>
+    <string name="no_similar_photos">لا توجد صور متشابهة — كل شيء يبدو فريداً</string>
+    <string name="no_blur_photos">لا توجد صور ضبابية</string>
     <string name="no_screenshot_photos">لا توجد لقطات شاشة</string>
-    <string name="no_trash_photos">لا توجد صور في المحذوفات</string>
-    <string name="no_duplicate_videos">لا توجد فيديوهات مكررة</string>
-    <string name="no_duplicate_audios">لا توجد ملفات صوتية مكررة</string>
-    <string name="no_duplicate_files">لا توجد ملفات مكررة</string>
+    <string name="no_screen_recordings">لم يتم العثور على تسجيلات شاشة</string>
+    <string name="no_similar_videos">لا توجد مقاطع فيديو متشابهة — كل مقطع يبدو فريدًا</string>
+    <string name="no_trash_photos">المحذوفات فارغة — لا يوجد شيء للتنظيف</string>
+    <string name="no_duplicate_videos">لا توجد فيديوهات مكررة — مقاطعك تبدو نظيفة</string>
+    <string name="no_duplicate_audios">لا توجد ملفات صوتية مكررة — مكتبتك تبدو نظيفة</string>
+    <string name="no_duplicate_files">لا توجد ملفات مكررة — التخزين يبدو مرتباً</string>
     <string name="storage_permission_required">إذن التخزين مطلوب لفحص الصور</string>
     <string name="permission_all_files_title">مطلوب الوصول إلى التخزين</string>
     <string name="permission_all_files_message">افحص جهازك للعثور على الملفات غير المرغوبة والذاكرة المؤقتة والملفات الكبيرة وحذفها.</string>
@@ -345,6 +353,7 @@
     <string name="home_sub_title"><![CDATA[منظف ومسرّع]]></string>
     <string name="phone">الهاتف</string>
     <string name="no_data">لا توجد بيانات</string>
+    <string name="looking_good">يبدو رائعاً!</string>
 
     <string name="error_not_found">غير موجود</string>
 

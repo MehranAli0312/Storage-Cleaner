@@ -126,6 +126,7 @@
 
     <string name="dup_photos">Yinelenen Fotoğraflar</string>
     <string name="similar_photos">Benzer Fotoğraflar</string>
+    <string name="blur_photos">Bulanık Fotoğraflar</string>
     <string name="image_categories">Akıllı Kategoriler</string>
     <string name="ai_smart_title">Akıllı Albümler</string>
     <string name="ai_smart_subtitle">AI ile sahne, kişiler &amp; daha fazlasına göre sıralı fotoğraflar</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">Fotoğraflar sıralanıyor&#8230; %1$d / %2$d</string>
     <string name="home_section_photos">Fotoğrafları Temizle</string>
     <string name="home_tile_similar">Benzer</string>
+    <string name="home_tile_blur">Bulanık</string>
     <string name="home_tile_duplicates">Yinelenen</string>
     <string name="home_tile_trash">Çöp</string>
+    <string name="home_tile_recordings">Kayıtlar</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Videoları Yönet</string>
     <string name="no_image_categories">Kategorilere ayrılmış fotoğraf bulunamadı</string>
     <string name="category_photo_count">%1$d fotoğraf · %2$s</string>
     <string name="dup_videos">Yinelenen Videolar</string>
     <string name="all_videos">Tüm Videolar</string>
+    <string name="screen_recordings">Ekran Kayıtları</string>
+    <string name="similar_videos">Benzer Videolar</string>
     <string name="screenshot">Ekran Görüntüleri</string>
     <string name="trash_photos">Çöpteki Fotoğraflar</string>
     <string name="no_videos_found">Video bulunamadı</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">En İyi Kareleri Sakla</string>
     <string name="no_duplicate_photos">Yinelenen fotoğraf bulunamadı</string>
     <string name="no_similar_photos">Benzer fotoğraf bulunamadı</string>
+    <string name="no_blur_photos">Bulanık fotoğraf bulunamadı</string>
     <string name="no_screenshot_photos">Ekran görüntüsü bulunamadı</string>
+    <string name="no_screen_recordings">Ekran kaydı bulunamadı</string>
+    <string name="no_similar_videos">Benzer video yok — her klip benzersiz görünüyor</string>
     <string name="no_trash_photos">Çöpte fotoğraf yok</string>
     <string name="no_duplicate_videos">Yinelenen video bulunamadı</string>
     <string name="no_duplicate_audios">Yinelenen ses dosyası bulunamadı</string>

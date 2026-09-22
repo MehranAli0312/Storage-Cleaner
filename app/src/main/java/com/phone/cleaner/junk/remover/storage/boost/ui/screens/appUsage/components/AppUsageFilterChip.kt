@@ -56,7 +56,7 @@ internal fun <T> AppUsageFilterChip(
                 .width(width)
                 .height(34.dp)
                 .clip(RoundedCornerShape(6.dp))
-                .background(ChipBackground)
+                .background(MaterialTheme.colorScheme.primary)
                 .then(if (enabled) Modifier.clickable { expanded = true } else Modifier)
                 .padding(start = 12.dp, end = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -65,7 +65,7 @@ internal fun <T> AppUsageFilterChip(
             Text(
                 text = stringResource(labelRes),
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = ChipTextColor,
+                    color = Color.White,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                 ),
@@ -73,7 +73,7 @@ internal fun <T> AppUsageFilterChip(
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_down),
                 contentDescription = null,
-                tint = ChipTextColor,
+                tint = Color.White,
                 modifier = Modifier.size(24.dp),
             )
         }

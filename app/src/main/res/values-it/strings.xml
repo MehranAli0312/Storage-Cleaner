@@ -126,6 +126,7 @@
 
     <string name="dup_photos">Foto duplicate</string>
     <string name="similar_photos">Foto simili</string>
+    <string name="blur_photos">Foto sfocate</string>
     <string name="image_categories">Categorie intelligenti</string>
     <string name="ai_smart_title">Album intelligenti</string>
     <string name="ai_smart_subtitle">Foto ordinate dall\'IA per scena, persone e altro</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">Ordinamento delle foto… %1$d di %2$d</string>
     <string name="home_section_photos">Pulizia foto</string>
     <string name="home_tile_similar">Simili</string>
+    <string name="home_tile_blur">Sfocate</string>
     <string name="home_tile_duplicates">Duplicati</string>
     <string name="home_tile_trash">Cestino</string>
+    <string name="home_tile_recordings">Registrazioni</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Gestione video</string>
     <string name="no_image_categories">Nessuna foto categorizzata trovata</string>
     <string name="category_photo_count">%1$d foto · %2$s</string>
     <string name="dup_videos">Video duplicati</string>
     <string name="all_videos">Tutti i video</string>
+    <string name="screen_recordings">Registrazioni schermo</string>
+    <string name="similar_videos">Video simili</string>
     <string name="screenshot">Screenshot</string>
     <string name="trash_photos">Foto nel cestino</string>
     <string name="no_videos_found">Nessun video trovato</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">Conserva gli scatti migliori</string>
     <string name="no_duplicate_photos">Nessuna foto duplicata trovata</string>
     <string name="no_similar_photos">Nessuna foto simile trovata</string>
+    <string name="no_blur_photos">Nessuna foto sfocata trovata</string>
     <string name="no_screenshot_photos">Nessuno screenshot trovato</string>
+    <string name="no_screen_recordings">Nessuna registrazione dello schermo trovata</string>
+    <string name="no_similar_videos">Nessun video simile — ogni clip sembra unica</string>
     <string name="no_trash_photos">Nessuna foto nel cestino</string>
     <string name="no_duplicate_videos">Nessun video duplicato trovato</string>
     <string name="no_duplicate_audios">Nessun audio duplicato trovato</string>

@@ -125,6 +125,7 @@
 
     <string name="dup_photos">Foto Duplikat</string>
     <string name="similar_photos">Foto Serupa</string>
+    <string name="blur_photos">Foto Buram</string>
     <string name="image_categories">Kategori Cerdas</string>
     <string name="ai_smart_title">Album Cerdas</string>
     <string name="ai_smart_subtitle">Foto dipilah AI berdasarkan suasana, orang, dan lainnya</string>
@@ -134,14 +135,18 @@
     <string name="ai_smart_scanning">Memilah foto Anda… %1$d dari %2$d</string>
     <string name="home_section_photos">Bersihkan Foto</string>
     <string name="home_tile_similar">Serupa</string>
+    <string name="home_tile_blur">Buram</string>
     <string name="home_tile_duplicates">Duplikat</string>
     <string name="home_tile_trash">Sampah</string>
+    <string name="home_tile_recordings">Rekaman</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Kelola Video</string>
     <string name="no_image_categories">Tidak ada foto berkategori</string>
     <string name="category_photo_count">%1$d foto · %2$s</string>
     <string name="dup_videos">Video Duplikat</string>
     <string name="all_videos">Semua Video</string>
+    <string name="screen_recordings">Rekaman Layar</string>
+    <string name="similar_videos">Video Serupa</string>
     <string name="screenshot">Tangkapan Layar</string>
     <string name="trash_photos">Foto Sampah</string>
     <string name="no_videos_found">Video tidak ditemukan</string>
@@ -151,7 +156,10 @@
     <string name="keep_best_shots">Simpan Foto Terbaik</string>
     <string name="no_duplicate_photos">Tidak ada foto duplikat</string>
     <string name="no_similar_photos">Tidak ada foto serupa</string>
+    <string name="no_blur_photos">Tidak ada foto buram ditemukan</string>
     <string name="no_screenshot_photos">Tidak ada tangkapan layar</string>
+    <string name="no_screen_recordings">Tidak ada rekaman layar ditemukan</string>
+    <string name="no_similar_videos">Tidak ada video serupa — setiap klip terlihat unik</string>
     <string name="no_trash_photos">Tidak ada foto di sampah</string>
     <string name="no_duplicate_videos">Tidak ada video duplikat</string>
     <string name="no_duplicate_audios">Tidak ada file audio duplikat</string>

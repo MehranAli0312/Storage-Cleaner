@@ -126,6 +126,7 @@
 
     <string name="dup_photos">Dubbletter av foton</string>
     <string name="similar_photos">Liknande foton</string>
+    <string name="blur_photos">Suddiga foton</string>
     <string name="image_categories">Smarta kategorier</string>
     <string name="ai_smart_title">Smarta album</string>
     <string name="ai_smart_subtitle">Foton sorterade av AI efter motiv, personer &amp; mer</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">Sorterar dina foton… %1$d av %2$d</string>
     <string name="home_section_photos">Rensa foton</string>
     <string name="home_tile_similar">Liknande</string>
+    <string name="home_tile_blur">Suddiga</string>
     <string name="home_tile_duplicates">Dubbletter</string>
     <string name="home_tile_trash">Papperskorg</string>
+    <string name="home_tile_recordings">Inspelningar</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Hantera videor</string>
     <string name="no_image_categories">Inga kategoriserade foton hittades</string>
     <string name="category_photo_count">%1$d foton · %2$s</string>
     <string name="dup_videos">Dubbletter av videor</string>
     <string name="all_videos">Alla videor</string>
+    <string name="screen_recordings">Skärminspelningar</string>
+    <string name="similar_videos">Liknande videor</string>
     <string name="screenshot">Skärmbilder</string>
     <string name="trash_photos">Foton i papperskorgen</string>
     <string name="no_videos_found">Inga videor hittades</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">Behåll de bästa bilderna</string>
     <string name="no_duplicate_photos">Inga dubbletter av foton hittades</string>
     <string name="no_similar_photos">Inga liknande foton hittades</string>
+    <string name="no_blur_photos">Inga suddiga foton hittades</string>
     <string name="no_screenshot_photos">Inga skärmbilder hittades</string>
+    <string name="no_screen_recordings">Inga skärminspelningar hittades</string>
+    <string name="no_similar_videos">Inga liknande videor — alla klipp ser unika ut</string>
     <string name="no_trash_photos">Inga foton i papperskorgen</string>
     <string name="no_duplicate_videos">Inga dubbletter av videor hittades</string>
     <string name="no_duplicate_audios">Inga dubbletter av ljudfiler hittades</string>

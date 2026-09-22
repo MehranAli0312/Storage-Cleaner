@@ -18,6 +18,7 @@ data class MediaFile(
     val sizeInBytes: Long,
     val dateModified: Long,
     val mediaType: MediaType = MediaType.IMAGE,
+    val durationMs: Long = 0L,
 ) : Parcelable {
 
     val readableDate: String get() = dateModified.toReadableDate()

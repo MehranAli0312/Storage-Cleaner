@@ -26,6 +26,7 @@ import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.LottieView
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.RateUsPrompt
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
@@ -47,6 +48,8 @@ fun ProcessManagerSuccessScreen(
     BackHandler {
         navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)
     }
+
+    RateUsPrompt(cleanedItems = stoppedCount, freedBytes = 0L)
 
     Column(
         modifier = Modifier.fillMaxSize(),

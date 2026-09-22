@@ -125,6 +125,7 @@
 
     <string name="dup_photos">重复照片</string>
     <string name="similar_photos">相似照片</string>
+    <string name="blur_photos">模糊照片</string>
     <string name="image_categories">智能分类</string>
     <string name="ai_smart_title">智能相册</string>
     <string name="ai_smart_subtitle">按场景、人物等由 AI 分类的照片</string>
@@ -134,14 +135,18 @@
     <string name="ai_smart_scanning">正在分类照片&#8230; %1$d / %2$d</string>
     <string name="home_section_photos">照片清理</string>
     <string name="home_tile_similar">相似</string>
+    <string name="home_tile_blur">模糊</string>
     <string name="home_tile_duplicates">重复</string>
     <string name="home_tile_trash">回收站</string>
+    <string name="home_tile_recordings">录屏</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">视频管理</string>
     <string name="no_image_categories">未找到已分类的照片</string>
     <string name="category_photo_count">%1$d 张照片 · %2$s</string>
     <string name="dup_videos">重复视频</string>
     <string name="all_videos">全部视频</string>
+    <string name="screen_recordings">屏幕录制</string>
+    <string name="similar_videos">相似视频</string>
     <string name="screenshot">截图</string>
     <string name="trash_photos">回收站照片</string>
     <string name="no_videos_found">未找到视频</string>
@@ -151,7 +156,10 @@
     <string name="keep_best_shots">保留最佳照片</string>
     <string name="no_duplicate_photos">未找到重复照片</string>
     <string name="no_similar_photos">未找到相似照片</string>
+    <string name="no_blur_photos">未找到模糊照片</string>
     <string name="no_screenshot_photos">未找到截图</string>
+    <string name="no_screen_recordings">未找到录屏文件</string>
+    <string name="no_similar_videos">没有相似视频 — 每个片段都独一无二</string>
     <string name="no_trash_photos">回收站中没有照片</string>
     <string name="no_duplicate_videos">未找到重复视频</string>
     <string name="no_duplicate_audios">未找到重复音频</string>

@@ -10,6 +10,8 @@ interface MediaFilesRepository {
     fun getImagesFromStorage(): Flow<MediaFile>
     fun getAudiosFromStorage(): Flow<MediaFile>
     fun similarImageGroups(): Flow<List<DuplicateGroup>>
+    fun similarVideoGroups(): Flow<List<DuplicateGroup>>
+    fun blurImageGroups(): Flow<List<DuplicateGroup>>
 
     suspend fun imagesSnapshot(): List<MediaFile>
     suspend fun videosSnapshot(): List<MediaFile>

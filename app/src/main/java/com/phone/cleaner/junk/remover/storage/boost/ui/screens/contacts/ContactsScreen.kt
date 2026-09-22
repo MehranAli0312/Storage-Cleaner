@@ -25,6 +25,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -72,6 +73,11 @@ fun ContactsScreen(
             contactsPermissionAttempted = false
         }
         viewModel.loadHub(context)
+    }
+
+    LifecycleResumeEffect(Unit) {
+        viewModel.loadHub(context)
+        onPauseOrDispose { }
     }
 
     fun onAllowAccessClick() {

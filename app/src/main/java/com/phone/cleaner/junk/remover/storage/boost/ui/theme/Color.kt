@@ -19,6 +19,18 @@ val OnSoftAccentDark = Color(0xFFE6F1FF)
 val PrimaryContainerDark = Color(0xFF0557B0)
 val OnPrimaryContainerDark = Color(0xFFE6F1FF)
 
+val Orange = Color(0xFFF97316)
+val SoftAccentOrangeLight = Color(0xFFFFF1E3)
+val OnSoftAccentOrangeLight = Color(0xFFB4530A)
+val SoftAccentOrangeDark = Color(0xFFB4530A)
+val OnSoftAccentOrangeDark = Color(0xFFFFF1E3)
+
+val Green = Color(0xFF12A66B)
+val SoftAccentGreenLight = Color(0xFFE4F7EF)
+val OnSoftAccentGreenLight = Color(0xFF0A6B45)
+val SoftAccentGreenDark = Color(0xFF0A6B45)
+val OnSoftAccentGreenDark = Color(0xFFE4F7EF)
+
 val SurfaceBar = Color(0xFFFDFDFD)
 
 val Background = Color(0xFFF1F4FD)

@@ -1,6 +1,8 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.graph
 
 import android.os.SystemClock
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavOptionsBuilder
@@ -25,6 +27,16 @@ fun NavController.navigateOnClick(route: String, builder: NavOptionsBuilder.() -
 fun NavController.popBackStackOnClick() {
     if (acceptNavigationClick()) popBackStack()
 }
+
+fun NavController.callerRouteOrHome(): String {
+    val previousRoute = previousBackStackEntry?.destination?.route.orEmpty()
+    val isNavigable = previousRoute.isNotBlank() && !previousRoute.contains('{')
+    return if (isNavigable) previousRoute else NavRoute.HomeScreenRoute.route
+}
+
+@Composable
+fun rememberCallerRoute(navController: NavController): String =
+    remember(navController) { navController.callerRouteOrHome() }
 
 fun NavController.navigateToSuccess(
     deletedCount: Int,

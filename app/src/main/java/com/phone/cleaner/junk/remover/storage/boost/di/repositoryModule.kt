@@ -29,6 +29,7 @@ import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.LanguageReposi
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.MediaFilesRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.SplashStatusRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.JunkTreeRepositoryImpl
+import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.RateUsRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.ThemeRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.ContactBackupRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.ContactsRepository
@@ -55,6 +56,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.LanguageReposito
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.MediaFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.SplashStatusRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkTreeRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.repo.RateUsRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.ThemeRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.WhatsAppMediaRepository
 import org.koin.android.ext.koin.androidContext
@@ -78,6 +80,8 @@ val repositoryModule = module {
     single<LanguageRepository> { LanguageRepositoryImpl(get()) }
 
     single<ThemeRepository> { ThemeRepositoryImpl(get()) }
+
+    single<RateUsRepository> { RateUsRepositoryImpl(get()) }
 
     single<ProcessManagerPreferencesRepository> { ProcessManagerPreferencesRepositoryImpl(get()) }
 
@@ -129,7 +133,9 @@ val repositoryModule = module {
 
     single<JunkTreeRepository> { JunkTreeRepositoryImpl(get()) }
 
-    single<MediaFilesRepository> { MediaFilesRepositoryImpl(get(), get(), get(), get(), get(), get(), get()) }
+    single<MediaFilesRepository> {
+        MediaFilesRepositoryImpl(get(), get(), get(), get(), get(), get(), get(), get(), get())
+    }
 
     single { MediaLibraryVersionTracker(androidContext()) }
     single<PhotoGroupScanRepository> { PhotoGroupScanRepositoryImpl(get(), get(), get(), get()) }

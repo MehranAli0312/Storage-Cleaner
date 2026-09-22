@@ -13,6 +13,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -23,10 +24,10 @@ import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.LottieView
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.RateUsPrompt
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateClearingBackStack
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateFromHomeClearingBackStack
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.successItems
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.components.CleanerCard
@@ -42,10 +43,20 @@ fun SuccessScreen(
     callerRoute: String = "",
 ) {
     val permissionManager = LocalAppPermissionManager.current
+    val returnRoute = callerRoute.ifBlank { NavRoute.HomeScreenRoute.route }
+    val nextItems = remember(returnRoute) {
+        successItems.filterNot { it.route == returnRoute }
+    }
+
+    fun leaveSuccess() {
+        navController.navigateFromHomeClearingBackStack(returnRoute)
+    }
 
     BackHandler {
-        navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)
+        leaveSuccess()
     }
+
+    RateUsPrompt(cleanedItems = deletedCount, freedBytes = freedBytes)
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -57,9 +68,7 @@ fun SuccessScreen(
             modifier = Modifier
                 .padding(top = 30.dp, start = 20.dp)
                 .size(26.dp)
-                .bounceClick {
-                    navController.navigateClearingBackStack(NavRoute.HomeScreenRoute.route)
-                },
+                .bounceClick { leaveSuccess() },
         )
 
         LazyColumn(
@@ -103,7 +112,7 @@ fun SuccessScreen(
             }
 
             items(
-                items = successItems,
+                items = nextItems,
                 key = { it.route },
                 contentType = { "cleaner_card" },
             ) { item ->

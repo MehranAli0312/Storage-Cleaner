@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.Flow
 
 interface ContactsRepository {
 
+    val dataVersion: Long
+
     suspend fun getContactHubCounts(forceRefresh: Boolean = false): ContactHubCounts
 
     fun queryFeatureFlow(

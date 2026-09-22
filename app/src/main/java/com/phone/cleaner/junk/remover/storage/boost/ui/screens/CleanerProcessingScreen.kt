@@ -44,7 +44,7 @@ fun CleanerProcessingScreen(
         navController.navigateToSuccess(
             deletedCount = deletedCount,
             freedBytes = freedBytes,
-            callerRoute = NavRoute.JunkCleanerScreenRoute.route,
+            callerRoute = NavRoute.HomeScreenRoute.route,
         )
     }
 

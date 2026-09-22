@@ -67,6 +67,7 @@ class DuplicateAudioViewModel(
     }
 
     fun toggleSelection(path: String) {
+        _keepBestShots.value = false
         _selectedPaths.update { current ->
             if (path in current) current - path else current + path
         }
@@ -74,10 +75,12 @@ class DuplicateAudioViewModel(
 
     fun selectAll() {
         val groups = (_uiState.value as? DuplicateMediaUiState.Content)?.groups ?: return
+        _keepBestShots.value = false
         _selectedPaths.value = groups.flatMap { group -> group.files.map { it.path } }.toSet()
     }
 
     fun clearSelection() {
+        _keepBestShots.value = false
         _selectedPaths.value = emptySet()
     }
 

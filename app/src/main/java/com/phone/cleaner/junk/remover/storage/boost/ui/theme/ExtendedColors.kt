@@ -14,6 +14,14 @@ data class ExtendedColors(
     val stroke: Color,
     val cardBorder: Color,
     val checkboxUnchecked: Color,
+    val accentOrange: Color,
+    val onAccentOrange: Color,
+    val softAccentOrange: Color,
+    val onSoftAccentOrange: Color,
+    val accentGreen: Color,
+    val onAccentGreen: Color,
+    val softAccentGreen: Color,
+    val onSoftAccentGreen: Color,
 )
 
 val LightExtendedColors = ExtendedColors(
@@ -25,6 +33,14 @@ val LightExtendedColors = ExtendedColors(
     stroke = StrokeColor,
     cardBorder = CardBorder,
     checkboxUnchecked = CheckboxUncheckedLight,
+    accentOrange = Orange,
+    onAccentOrange = White,
+    softAccentOrange = SoftAccentOrangeLight,
+    onSoftAccentOrange = OnSoftAccentOrangeLight,
+    accentGreen = Green,
+    onAccentGreen = White,
+    softAccentGreen = SoftAccentGreenLight,
+    onSoftAccentGreen = OnSoftAccentGreenLight,
 )
 
 val DarkExtendedColors = ExtendedColors(
@@ -36,6 +52,14 @@ val DarkExtendedColors = ExtendedColors(
     stroke = StrokeColorDark,
     cardBorder = CardBorderDark,
     checkboxUnchecked = CheckboxUncheckedDark,
+    accentOrange = Orange,
+    onAccentOrange = White,
+    softAccentOrange = SoftAccentOrangeDark,
+    onSoftAccentOrange = OnSoftAccentOrangeDark,
+    accentGreen = Green,
+    onAccentGreen = White,
+    softAccentGreen = SoftAccentGreenDark,
+    onSoftAccentGreen = OnSoftAccentGreenDark,
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }

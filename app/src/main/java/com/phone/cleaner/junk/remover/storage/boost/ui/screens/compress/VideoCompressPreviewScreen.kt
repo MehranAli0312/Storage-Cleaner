@@ -79,6 +79,10 @@ fun VideoCompressPreviewScreen(
                     popUpTo(NavRoute.VideoCompressPreviewScreenRoute.route) { inclusive = true }
                 }
             },
+            onCancel = {
+                vm.cancelCompression()
+                isPreviewPlaying = true
+            },
         )
     }
 

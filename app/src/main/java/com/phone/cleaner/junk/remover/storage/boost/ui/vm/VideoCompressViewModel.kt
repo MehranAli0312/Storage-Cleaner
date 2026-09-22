@@ -91,6 +91,12 @@ class VideoCompressViewModel(
         }
     }
 
+    fun cancelCompression() {
+        compressJob?.cancel()
+        compressJob = null
+        _compressUiState.value = VideoCompressUiState.Idle
+    }
+
     private fun updateCompressProgress(progress: Int) {
         _compressUiState.update { current ->
             if (current is VideoCompressUiState.Compressing) {

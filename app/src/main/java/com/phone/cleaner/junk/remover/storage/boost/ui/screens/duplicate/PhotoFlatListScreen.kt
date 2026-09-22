@@ -29,7 +29,7 @@ import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaCleanEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaGrid
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaGridShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
@@ -38,6 +38,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.rememberCallerRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateMessageState
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoGroupViewModel
@@ -54,6 +55,7 @@ fun PhotoFlatListScreen(
     onPlay: (String) -> Unit = {},
 ) {
     val context = LocalContext.current
+    val returnRoute = rememberCallerRoute(navController)
 
     LaunchedEffect(Unit) {
         viewModel.loadGroups(context, force = false)
@@ -127,7 +129,7 @@ fun PhotoFlatListScreen(
             is DuplicateMediaUiState.Content -> {
                 val content = uiState as DuplicateMediaUiState.Content
                 if (content.isEmpty) {
-                    MediaEmptyHint(
+                    MediaCleanEmptyHint(
                         modifier = Modifier.weight(1f),
                         message = stringResource(emptyMessageRes),
                     )
@@ -180,7 +182,7 @@ fun PhotoFlatListScreen(
                     navController.navigateToSuccess(
                         deletedCount = result.deletedCount,
                         freedBytes = result.freedBytes,
-                        callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,
+                        callerRoute = returnRoute,
                     )
                 }
             }

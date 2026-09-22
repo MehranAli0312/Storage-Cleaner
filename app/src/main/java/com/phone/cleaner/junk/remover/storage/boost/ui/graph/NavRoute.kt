@@ -46,9 +46,12 @@ private object Routes {
     const val REMOVE_DUPLICATE_SCREEN = "REMOVE_DUPLICATE_SCREEN"
     const val DUPLICATE_PHOTO_SCREEN = "DUPLICATE_PHOTO_SCREEN"
     const val SIMILAR_PHOTO_SCREEN = "SIMILAR_PHOTO_SCREEN"
+    const val BLUR_PHOTOS_SCREEN = "BLUR_PHOTOS_SCREEN"
     const val DUPLICATE_VIDEO_SCREEN = "DUPLICATE_VIDEO_SCREEN"
+    const val SIMILAR_VIDEO_SCREEN = "SIMILAR_VIDEO_SCREEN"
     const val ALL_VIDEOS_SCREEN = "ALL_VIDEOS_SCREEN"
     const val SCREENSHOT_PHOTOS_SCREEN = "SCREENSHOT_PHOTOS_SCREEN"
+    const val SCREEN_RECORDINGS_SCREEN = "SCREEN_RECORDINGS_SCREEN"
     const val TRASH_PHOTOS_SCREEN = "TRASH_PHOTOS_SCREEN"
     const val DUPLICATE_AUDIO_SCREEN = "DUPLICATE_AUDIO_SCREEN"
     const val DUPLICATE_FILE_SCREEN = "DUPLICATE_FILE_SCREEN"
@@ -130,9 +133,12 @@ sealed class NavRoute(val route: String) {
     data object RemoveDuplicateScreenRoute : NavRoute(Routes.REMOVE_DUPLICATE_SCREEN)
     data object DuplicatePhotoScreenRoute : NavRoute(Routes.DUPLICATE_PHOTO_SCREEN)
     data object SimilarPhotoScreenRoute : NavRoute(Routes.SIMILAR_PHOTO_SCREEN)
+    data object BlurPhotosScreenRoute : NavRoute(Routes.BLUR_PHOTOS_SCREEN)
     data object DuplicateVideoScreenRoute : NavRoute(Routes.DUPLICATE_VIDEO_SCREEN)
+    data object SimilarVideoScreenRoute : NavRoute(Routes.SIMILAR_VIDEO_SCREEN)
     data object AllVideosScreenRoute : NavRoute(Routes.ALL_VIDEOS_SCREEN)
     data object ScreenshotPhotosScreenRoute : NavRoute(Routes.SCREENSHOT_PHOTOS_SCREEN)
+    data object ScreenRecordingsScreenRoute : NavRoute(Routes.SCREEN_RECORDINGS_SCREEN)
     data object TrashPhotosScreenRoute : NavRoute(Routes.TRASH_PHOTOS_SCREEN)
     data object DuplicateAudioScreenRoute : NavRoute(Routes.DUPLICATE_AUDIO_SCREEN)
     data object DuplicateFileScreenRoute : NavRoute(Routes.DUPLICATE_FILE_SCREEN)

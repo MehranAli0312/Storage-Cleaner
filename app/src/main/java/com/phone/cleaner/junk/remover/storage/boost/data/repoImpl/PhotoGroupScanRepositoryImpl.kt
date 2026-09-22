@@ -52,6 +52,11 @@ class PhotoGroupScanRepositoryImpl(
 
     private val sessions = PhotoGroupScanKind.entries.associateWith { ScanSession() }
 
+    private val deferredScanKinds = setOf(
+        PhotoGroupScanKind.BLUR_PHOTOS,
+        PhotoGroupScanKind.SIMILAR_VIDEO,
+    )
+
     init {
         scope.launch {
             summaryStore.readAll().forEach { (kind, cached) ->
@@ -94,6 +99,7 @@ class PhotoGroupScanRepositoryImpl(
         session.scanningVersion = currentVersion
 
         session.job = scope.launch {
+            awaitPrecedingScans(kind)
             val showLoading = session.state.value !is DuplicateMediaUiState.Content || force
             if (showLoading) {
                 session.state.value = DuplicateMediaUiState.Loading
@@ -125,7 +131,9 @@ class PhotoGroupScanRepositoryImpl(
     }
 
     override fun toggleSelection(kind: PhotoGroupScanKind, path: String) {
-        sessions.getValue(kind).selectedPaths.update { current ->
+        val session = sessions.getValue(kind)
+        session.keepBestShots.value = false
+        session.selectedPaths.update { current ->
             if (path in current) current - path else current + path
         }
     }
@@ -133,11 +141,14 @@ class PhotoGroupScanRepositoryImpl(
     override fun selectAll(kind: PhotoGroupScanKind) {
         val session = sessions.getValue(kind)
         val groups = (session.state.value as? DuplicateMediaUiState.Content)?.groups ?: return
+        session.keepBestShots.value = false
         session.selectedPaths.value = groups.flatMap { group -> group.files.map { it.path } }.toSet()
     }
 
     override fun clearSelection(kind: PhotoGroupScanKind) {
-        sessions.getValue(kind).selectedPaths.value = emptySet()
+        val session = sessions.getValue(kind)
+        session.keepBestShots.value = false
+        session.selectedPaths.value = emptySet()
     }
 
     override fun setKeepBestShots(kind: PhotoGroupScanKind, enabled: Boolean) {
@@ -191,6 +202,15 @@ class PhotoGroupScanRepositoryImpl(
         }
     }
 
+    private suspend fun awaitPrecedingScans(kind: PhotoGroupScanKind) {
+        if (kind !in deferredScanKinds) return
+        sessions
+            .filterKeys { it !in deferredScanKinds }
+            .values
+            .mapNotNull { it.job }
+            .forEach { it.join() }
+    }
+
     private suspend fun publishGroups(
         kind: PhotoGroupScanKind,
         session: ScanSession,
@@ -210,13 +230,16 @@ class PhotoGroupScanRepositoryImpl(
 
     private fun libraryVersionFor(kind: PhotoGroupScanKind): Long = when (kind) {
         PhotoGroupScanKind.SIMILAR,
+        PhotoGroupScanKind.BLUR_PHOTOS,
         PhotoGroupScanKind.DUPLICATE,
         PhotoGroupScanKind.ALL_PHOTOS,
         PhotoGroupScanKind.SCREENSHOT_PHOTOS,
         -> mediaLibraryVersionTracker.version(MediaLibraryKind.IMAGES)
 
         PhotoGroupScanKind.DUPLICATE_VIDEO,
+        PhotoGroupScanKind.SIMILAR_VIDEO,
         PhotoGroupScanKind.ALL_VIDEOS,
+        PhotoGroupScanKind.SCREEN_RECORDINGS,
         -> mediaLibraryVersionTracker.version(MediaLibraryKind.VIDEOS)
 
         PhotoGroupScanKind.TRASH_PHOTOS -> mediaLibraryVersionTracker.version
@@ -225,6 +248,8 @@ class PhotoGroupScanRepositoryImpl(
     private fun scanGroups(kind: PhotoGroupScanKind): Flow<List<DuplicateGroup>> = when (kind) {
         PhotoGroupScanKind.SIMILAR -> getMediaFilesUseCase.similarImages()
 
+        PhotoGroupScanKind.BLUR_PHOTOS -> getMediaFilesUseCase.blurImages()
+
         PhotoGroupScanKind.DUPLICATE -> flow {
             emit(getMediaFilesUseCase.getDuplicateImages())
         }
@@ -232,6 +257,8 @@ class PhotoGroupScanRepositoryImpl(
         PhotoGroupScanKind.DUPLICATE_VIDEO -> flow {
             emit(getMediaFilesUseCase.getDuplicateVideos())
         }
+
+        PhotoGroupScanKind.SIMILAR_VIDEO -> getMediaFilesUseCase.similarVideos()
 
         PhotoGroupScanKind.ALL_PHOTOS -> flow {
             emit(asSingleGroup(getMediaFilesUseCase.getAllImagesSorted()))
@@ -243,6 +270,10 @@ class PhotoGroupScanRepositoryImpl(
 
         PhotoGroupScanKind.SCREENSHOT_PHOTOS -> flow {
             emit(asSingleGroup(getMediaFilesUseCase.getScreenshotPhotos()))
+        }
+
+        PhotoGroupScanKind.SCREEN_RECORDINGS -> flow {
+            emit(asSingleGroup(getMediaFilesUseCase.getScreenRecordings()))
         }
 
         PhotoGroupScanKind.TRASH_PHOTOS -> flow {
@@ -259,9 +290,11 @@ class PhotoGroupScanRepositoryImpl(
         deleted: Set<String>,
     ): List<DuplicateGroup> {
         return when (kind) {
+            PhotoGroupScanKind.BLUR_PHOTOS,
             PhotoGroupScanKind.ALL_PHOTOS,
             PhotoGroupScanKind.ALL_VIDEOS,
             PhotoGroupScanKind.SCREENSHOT_PHOTOS,
+            PhotoGroupScanKind.SCREEN_RECORDINGS,
             PhotoGroupScanKind.TRASH_PHOTOS,
             -> {
                 val remaining = groups

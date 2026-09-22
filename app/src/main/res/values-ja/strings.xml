@@ -125,6 +125,7 @@
 
     <string name="dup_photos">重複した写真</string>
     <string name="similar_photos">類似した写真</string>
+    <string name="blur_photos">ぼやけた写真</string>
     <string name="image_categories">スマートカテゴリ</string>
     <string name="ai_smart_title">スマートアルバム</string>
     <string name="ai_smart_subtitle">AIがシーンや人物などで写真を分類</string>
@@ -134,14 +135,18 @@
     <string name="ai_smart_scanning">写真を分類中… %1$d / %2$d</string>
     <string name="home_section_photos">写真の整理</string>
     <string name="home_tile_similar">類似</string>
+    <string name="home_tile_blur">ぼやけた</string>
     <string name="home_tile_duplicates">重複</string>
     <string name="home_tile_trash">ゴミ箱</string>
+    <string name="home_tile_recordings">録画</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">動画マネージャー</string>
     <string name="no_image_categories">分類された写真が見つかりません</string>
     <string name="category_photo_count">%1$d 枚 · %2$s</string>
     <string name="dup_videos">重複した動画</string>
     <string name="all_videos">すべての動画</string>
+    <string name="screen_recordings">画面録画</string>
+    <string name="similar_videos">類似の動画</string>
     <string name="screenshot">スクリーンショット</string>
     <string name="trash_photos">ゴミ箱の写真</string>
     <string name="no_videos_found">動画が見つかりません</string>
@@ -151,7 +156,10 @@
     <string name="keep_best_shots">ベストショットを残す</string>
     <string name="no_duplicate_photos">重複した写真は見つかりません</string>
     <string name="no_similar_photos">類似した写真は見つかりません</string>
+    <string name="no_blur_photos">ぼやけた写真は見つかりません</string>
     <string name="no_screenshot_photos">スクリーンショットは見つかりません</string>
+    <string name="no_screen_recordings">画面録画が見つかりません</string>
+    <string name="no_similar_videos">類似の動画はありません — どれも個性的です</string>
     <string name="no_trash_photos">ゴミ箱に写真はありません</string>
     <string name="no_duplicate_videos">重複した動画は見つかりません</string>
     <string name="no_duplicate_audios">重複したオーディオは見つかりません</string>

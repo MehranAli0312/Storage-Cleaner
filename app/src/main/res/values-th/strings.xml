@@ -125,6 +125,7 @@
 
     <string name="dup_photos">รูปภาพซ้ำ</string>
     <string name="similar_photos">รูปภาพที่คล้ายกัน</string>
+    <string name="blur_photos">ภาพเบลอ</string>
     <string name="image_categories">หมวดหมู่อัจฉริยะ</string>
     <string name="ai_smart_title">อัลบั้มอัจฉริยะ</string>
     <string name="ai_smart_subtitle">รูปที่ AI จัดตามฉาก คน และอื่น ๆ</string>
@@ -134,14 +135,18 @@
     <string name="ai_smart_scanning">กำลังจัดเรียงรูปของคุณ&#8230; %1$d จาก %2$d</string>
     <string name="home_section_photos">จัดระเบียบรูปภาพ</string>
     <string name="home_tile_similar">คล้ายกัน</string>
+    <string name="home_tile_blur">เบลอ</string>
     <string name="home_tile_duplicates">ซ้ำ</string>
     <string name="home_tile_trash">ถังขยะ</string>
+    <string name="home_tile_recordings">การบันทึก</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">จัดการวิดีโอ</string>
     <string name="no_image_categories">ไม่พบรูปภาพที่จัดหมวดหมู่</string>
     <string name="category_photo_count">%1$d รูป · %2$s</string>
     <string name="dup_videos">วิดีโอซ้ำ</string>
     <string name="all_videos">วิดีโอทั้งหมด</string>
+    <string name="screen_recordings">การบันทึกหน้าจอ</string>
+    <string name="similar_videos">วิดีโอที่คล้ายกัน</string>
     <string name="screenshot">ภาพหน้าจอ</string>
     <string name="trash_photos">รูปภาพในถังขยะ</string>
     <string name="no_videos_found">ไม่พบวิดีโอ</string>
@@ -151,7 +156,10 @@
     <string name="keep_best_shots">เก็บภาพที่ดีที่สุด</string>
     <string name="no_duplicate_photos">ไม่พบรูปภาพซ้ำ</string>
     <string name="no_similar_photos">ไม่พบรูปภาพที่คล้ายกัน</string>
+    <string name="no_blur_photos">ไม่พบภาพเบลอ</string>
     <string name="no_screenshot_photos">ไม่พบภาพหน้าจอ</string>
+    <string name="no_screen_recordings">ไม่พบการบันทึกหน้าจอ</string>
+    <string name="no_similar_videos">ไม่มีวิดีโอที่คล้ายกัน — ทุกคลิปดูไม่ซ้ำกัน</string>
     <string name="no_trash_photos">ไม่มีรูปภาพในถังขยะ</string>
     <string name="no_duplicate_videos">ไม่พบวิดีโอซ้ำ</string>
     <string name="no_duplicate_audios">ไม่พบไฟล์เสียงซ้ำ</string>

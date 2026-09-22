@@ -48,6 +48,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.All
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.ContactsWithoutNameScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.IncompleteContactNamesScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.IncompleteContactNumbersScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.BlurPhotosScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.DuplicateAudioScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.DuplicateFileScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.DuplicatePhotoScreen
@@ -59,6 +60,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.TrashPh
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.image.ImageViewerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.ToolsScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.AllVideosScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.ScreenRecordingsScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.SimilarVideoScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.VideoPlayerScreen
 import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
 
@@ -94,11 +97,14 @@ fun DashboardNavGraph(
         addImageCategoryListScreen(navController, this)
         addRemoveDuplicateScreen(navController, this)
         addSimilarPhotoScreen(navController, this)
+        addBlurPhotosScreen(navController, this)
         addDuplicatePhotoScreen(navController, this)
         addScreenshotPhotosScreen(navController, this)
         addTrashPhotosScreen(navController, this)
         addAllVideosScreen(navController, this)
+        addScreenRecordingsScreen(navController, this)
         addDuplicateVideoScreen(navController, this)
+        addSimilarVideoScreen(navController, this)
         addDuplicateAudioScreen(navController, this)
         addDuplicateFileScreen(navController, this)
 
@@ -366,6 +372,17 @@ private fun addSimilarPhotoScreen(
     }
 }
 
+private fun addBlurPhotosScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.BlurPhotosScreenRoute.route,
+    ) {
+        BlurPhotosScreen(navController = navController)
+    }
+}
+
 private fun addDuplicatePhotoScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -406,6 +423,28 @@ private fun addAllVideosScreen(
         route = NavRoute.AllVideosScreenRoute.route,
     ) {
         AllVideosScreen(navController = navController)
+    }
+}
+
+private fun addScreenRecordingsScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ScreenRecordingsScreenRoute.route,
+    ) {
+        ScreenRecordingsScreen(navController = navController)
+    }
+}
+
+private fun addSimilarVideoScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.SimilarVideoScreenRoute.route,
+    ) {
+        SimilarVideoScreen(navController = navController)
     }
 }
 

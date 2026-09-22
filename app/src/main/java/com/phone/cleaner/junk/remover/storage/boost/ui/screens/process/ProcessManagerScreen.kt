@@ -36,6 +36,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateClearingBackStack
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.UsageAccessRequiredHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerAccessibilitySheet
@@ -109,7 +110,9 @@ fun ProcessManagerScreen(
     val stopState by ProcessManagerSession.state.collectAsStateWithLifecycle()
     LaunchedEffect(stopState.isFinished) {
         if (stopState.isFinished) {
-            navController.navigate(NavRoute.ProcessManagerSuccessScreenRoute.route)
+            navController.navigateClearingBackStack(
+                NavRoute.ProcessManagerSuccessScreenRoute.route,
+            )
         }
     }
 

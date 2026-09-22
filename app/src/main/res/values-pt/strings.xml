@@ -126,6 +126,7 @@
 
     <string name="dup_photos">Fotos duplicadas</string>
     <string name="similar_photos">Fotos semelhantes</string>
+    <string name="blur_photos">Fotos desfocadas</string>
     <string name="image_categories">Categorias inteligentes</string>
     <string name="ai_smart_title">Álbuns inteligentes</string>
     <string name="ai_smart_subtitle">Fotos organizadas por IA por cena, pessoas e mais</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">A organizar as suas fotos… %1$d de %2$d</string>
     <string name="home_section_photos">Limpeza de fotos</string>
     <string name="home_tile_similar">Semelhantes</string>
+    <string name="home_tile_blur">Desfocadas</string>
     <string name="home_tile_duplicates">Duplicados</string>
     <string name="home_tile_trash">Reciclagem</string>
+    <string name="home_tile_recordings">Gravações</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Gestor de vídeos</string>
     <string name="no_image_categories">Nenhuma foto categorizada encontrada</string>
     <string name="category_photo_count">%1$d fotos · %2$s</string>
     <string name="dup_videos">Vídeos duplicados</string>
     <string name="all_videos">Todos os vídeos</string>
+    <string name="screen_recordings">Gravações de tela</string>
+    <string name="similar_videos">Vídeos semelhantes</string>
     <string name="screenshot">Capturas de ecrã</string>
     <string name="trash_photos">Fotos na reciclagem</string>
     <string name="no_videos_found">Nenhum vídeo encontrado</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">Manter as melhores fotos</string>
     <string name="no_duplicate_photos">Nenhuma foto duplicada encontrada</string>
     <string name="no_similar_photos">Nenhuma foto semelhante encontrada</string>
+    <string name="no_blur_photos">Nenhuma foto desfocada encontrada</string>
     <string name="no_screenshot_photos">Nenhuma captura de ecrã encontrada</string>
+    <string name="no_screen_recordings">Nenhuma gravação de tela encontrada</string>
+    <string name="no_similar_videos">Nenhum vídeo semelhante — cada clipe parece único</string>
     <string name="no_trash_photos">Nenhuma foto na reciclagem</string>
     <string name="no_duplicate_videos">Nenhum vídeo duplicado encontrado</string>
     <string name="no_duplicate_audios">Nenhum áudio duplicado encontrado</string>

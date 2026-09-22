@@ -4,7 +4,9 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.AudioDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.DeviceFilesDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AppDataStore
 import com.phone.cleaner.junk.remover.storage.boost.data.local.KeyValueTextStore
+import com.phone.cleaner.junk.remover.storage.boost.data.local.BlurImageScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.SimilarImageScanner
+import com.phone.cleaner.junk.remover.storage.boost.data.local.SimilarVideoScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.PhotoGroupSummaryStore
 import com.phone.cleaner.junk.remover.storage.boost.data.local.BatteryOptimizeHelper
 import com.phone.cleaner.junk.remover.storage.boost.data.local.BatteryUsageDataSource
@@ -51,6 +53,16 @@ val localModule = module {
     single {
         SimilarImageScanner(
             KeyValueTextStore(androidContext(), KeyValueTextStore.PERCEPTUAL_HASHES_FILE),
+        )
+    }
+    single {
+        SimilarVideoScanner(
+            KeyValueTextStore(androidContext(), KeyValueTextStore.VIDEO_FINGERPRINTS_FILE),
+        )
+    }
+    single {
+        BlurImageScanner(
+            KeyValueTextStore(androidContext(), KeyValueTextStore.SHARPNESS_SCORES_FILE),
         )
     }
     single { PhotoGroupSummaryStore(androidContext()) }

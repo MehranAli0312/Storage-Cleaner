@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
@@ -89,7 +88,10 @@ fun HomeJunkCard(
                 .fillMaxWidth()
                 .padding(start = 12.dp, end = 10.dp, top = 14.dp, bottom = 10.dp),
         ) {
-            Row(modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 HomeJunkScanRing(
                     value = homeJunkRingValue(
                         hasStorageAccess = hasStorageAccess,
@@ -98,21 +100,18 @@ fun HomeJunkCard(
                         sizeLabel = uiState.totalSelectedSizeBytes.formatStorageSize(),
                     ),
                     attentionTrigger = scanAttentionTrigger,
-                    modifier = Modifier
-                        .weight(1f)
+                    modifier = Modifier.weight(1f),
                 )
 
                 Spacer(modifier = Modifier.width(12.dp))
 
                 Column(
-                    modifier = Modifier
-                        .fillMaxHeight()
-                        .align(Alignment.CenterVertically),
-                    horizontalAlignment = Alignment.CenterHorizontally
-                )
-                {
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
                     Text(
                         text = stringResource(R.string.smart_cleaning),
+                        modifier = Modifier.fillMaxWidth(),
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontSize = 15.sp,
                             lineHeight = 18.sp,
@@ -127,6 +126,9 @@ fun HomeJunkCard(
 
                     Text(
                         text = storageSpecs.usageLabel(),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(14.dp),
                         style = MaterialTheme.typography.labelLarge.copy(
                             fontSize = 12.sp,
                             lineHeight = 14.sp,
@@ -145,7 +147,6 @@ fun HomeJunkCard(
                         } else {
                             stringResource(R.string.allow_access)
                         },
-                        modifier = Modifier.padding(),
                     )
                 }
             }
@@ -256,7 +257,7 @@ private fun CleanNowButton(
 @Composable
 private fun StorageSpecs?.usageLabel(): String {
     if (this == null || totalBytes <= 0L) {
-        return stringResource(R.string.smart_cleaning_desc)
+        return ""
     }
     return stringResource(
         R.string.home_junk_storage_usage,

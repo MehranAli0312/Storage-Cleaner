@@ -126,6 +126,7 @@
 
     <string name="dup_photos">Dublerede billeder</string>
     <string name="similar_photos">Lignende billeder</string>
+    <string name="blur_photos">Slørede billeder</string>
     <string name="image_categories">Smarte kategorier</string>
     <string name="ai_smart_title">Smarte albums</string>
     <string name="ai_smart_subtitle">Billeder sorteret af AI efter motiv, personer &amp; mere</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">Sorterer dine billeder&#8230; %1$d af %2$d</string>
     <string name="home_section_photos">Billedoprydning</string>
     <string name="home_tile_similar">Lignende</string>
+    <string name="home_tile_blur">Slørede</string>
     <string name="home_tile_duplicates">Dubletter</string>
     <string name="home_tile_trash">Papirkurv</string>
+    <string name="home_tile_recordings">Optagelser</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Videohåndtering</string>
     <string name="no_image_categories">Ingen kategoriserede billeder fundet</string>
     <string name="category_photo_count">%1$d billeder · %2$s</string>
     <string name="dup_videos">Dublerede videoer</string>
     <string name="all_videos">Alle videoer</string>
+    <string name="screen_recordings">Skærmoptagelser</string>
+    <string name="similar_videos">Lignende videoer</string>
     <string name="screenshot">Skærmbilleder</string>
     <string name="trash_photos">Billeder i papirkurven</string>
     <string name="no_videos_found">Ingen videoer fundet</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">Behold de bedste billeder</string>
     <string name="no_duplicate_photos">Ingen dublerede billeder fundet</string>
     <string name="no_similar_photos">Ingen lignende billeder fundet</string>
+    <string name="no_blur_photos">Ingen slørede billeder fundet</string>
     <string name="no_screenshot_photos">Ingen skærmbilleder fundet</string>
+    <string name="no_screen_recordings">Ingen skærmoptagelser fundet</string>
+    <string name="no_similar_videos">Ingen lignende videoer — alle klip ser unikke ud</string>
     <string name="no_trash_photos">Ingen billeder i papirkurven</string>
     <string name="no_duplicate_videos">Ingen dublerede videoer fundet</string>
     <string name="no_duplicate_audios">Ingen dublerede lydfiler fundet</string>

@@ -4,6 +4,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.MediaFilesRepository
 import com.phone.cleaner.junk.remover.storage.boost.util.PARTIAL_HASH_WINDOW_BYTES
+import com.phone.cleaner.junk.remover.storage.boost.util.SpecialMediaFilters.isScreenRecording
 import com.phone.cleaner.junk.remover.storage.boost.util.SpecialMediaFilters.isScreenshot
 import com.phone.cleaner.junk.remover.storage.boost.util.contentHash
 import com.phone.cleaner.junk.remover.storage.boost.util.partialContentHash
@@ -37,6 +38,10 @@ class GetMediaFilesUseCase(
 
     fun similarImages(): Flow<List<DuplicateGroup>> = repository.similarImageGroups()
 
+    fun similarVideos(): Flow<List<DuplicateGroup>> = repository.similarVideoGroups()
+
+    fun blurImages(): Flow<List<DuplicateGroup>> = repository.blurImageGroups()
+
     suspend fun getImagesSnapshot(): List<MediaFile> = repository.imagesSnapshot()
 
     suspend fun getDuplicateVideos(): List<DuplicateGroup> = withContext(Dispatchers.IO) {
@@ -54,6 +59,12 @@ class GetMediaFilesUseCase(
     suspend fun getScreenshotPhotos(): List<MediaFile> = withContext(Dispatchers.IO) {
         repository.imagesSnapshot()
             .filter { it.isScreenshot() }
+            .sortedByDescending { it.dateModified }
+    }
+
+    suspend fun getScreenRecordings(): List<MediaFile> = withContext(Dispatchers.IO) {
+        repository.videosSnapshot()
+            .filter { it.isScreenRecording() }
             .sortedByDescending { it.dateModified }
     }
 

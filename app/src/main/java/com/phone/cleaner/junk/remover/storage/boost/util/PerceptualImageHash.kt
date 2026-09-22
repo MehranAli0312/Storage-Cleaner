@@ -13,12 +13,15 @@ object PerceptualImageHash {
 
     const val SIMILAR_HAMMING_THRESHOLD = 12
 
-    private const val DCT_SIZE = 32
+    const val DCT_SIZE = 32
+
     private const val HASH_SIZE = 8
     private const val MAX_BUCKET_SIZE = 200
 
     fun hammingDistance(first: Long, second: Long): Int =
         java.lang.Long.bitCount(first xor second)
+
+    fun hashOf(bitmap: Bitmap): Long = computePHash(bitmap)
 
     fun File.perceptualHash(): Long? {
         if (!isFile || !exists()) return null
@@ -48,22 +51,7 @@ object PerceptualImageHash {
     ): List<DuplicateGroup> {
         if (entries.size < 2) return emptyList()
 
-        val parent = IntArray(entries.size) { it }
-
-        fun find(index: Int): Int {
-            var root = index
-            while (parent[root] != root) {
-                parent[root] = parent[parent[root]]
-                root = parent[root]
-            }
-            return root
-        }
-
-        fun union(first: Int, second: Int) {
-            val rootA = find(first)
-            val rootB = find(second)
-            if (rootA != rootB) parent[rootB] = rootA
-        }
+        val sets = DisjointSet(entries.size)
 
         val bandBuckets = Array(4) { mutableMapOf<Int, MutableList<Int>>() }
         entries.forEachIndexed { index, (_, hash) ->
@@ -92,7 +80,7 @@ object PerceptualImageHash {
                             if (!compared.add(pairKey)) continue
                             val distance = hammingDistance(entries[a].second, entries[b].second)
                             if (distance <= SIMILAR_HAMMING_THRESHOLD) {
-                                union(a, b)
+                                sets.union(a, b)
                             }
                         }
                     }
@@ -100,17 +88,7 @@ object PerceptualImageHash {
             }
         }
 
-        val grouped = mutableMapOf<Int, MutableList<MediaFile>>()
-        for (index in entries.indices) {
-            grouped.getOrPut(find(index)) { mutableListOf() }.add(entries[index].first)
-        }
-
-        return grouped.values
-            .filter { it.size > 1 }
-            .map { groupFiles ->
-                DuplicateGroup(groupFiles.sortedByDescending { it.sizeInBytes })
-            }
-            .sortedByDescending { it.totalSizeInBytes }
+        return sets.toDuplicateGroups(entries.map { (file, _) -> file })
     }
 
     private fun computePHash(source: Bitmap): Long {

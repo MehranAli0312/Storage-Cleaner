@@ -36,7 +36,8 @@ class VideoDataSource {
             MediaStore.Video.VideoColumns.DATA,
             MediaStore.Video.VideoColumns.DISPLAY_NAME,
             MediaStore.Video.VideoColumns.SIZE,
-            MediaStore.Video.VideoColumns.DATE_MODIFIED
+            MediaStore.Video.VideoColumns.DATE_MODIFIED,
+            MediaStore.Video.VideoColumns.DURATION
         )
 
         val sortOrder = "${MediaStore.Video.VideoColumns.SIZE} DESC"
@@ -65,6 +66,7 @@ class VideoDataSource {
             val nameColumn = cur.getColumnIndexOrThrow(MediaStore.Video.VideoColumns.DISPLAY_NAME)
             val sizeColumn = cur.getColumnIndexOrThrow(MediaStore.Video.VideoColumns.SIZE)
             val dateColumn = cur.getColumnIndexOrThrow(MediaStore.Video.VideoColumns.DATE_MODIFIED)
+            val durationColumn = cur.getColumnIndex(MediaStore.Video.VideoColumns.DURATION)
 
             while (cur.moveToNext()) {
                 currentCoroutineContext().ensureActive()
@@ -78,10 +80,11 @@ class VideoDataSource {
                     val dateModified = cur.getLong(dateColumn)
 
                     val entity = MediaFile(
-                        path,
-                        name,
-                        size,
-                        dateModified
+                        path = path,
+                        name = name,
+                        sizeInBytes = size,
+                        dateModified = dateModified,
+                        durationMs = cur.durationAt(durationColumn),
                     )
 
                     emit(entity)
@@ -90,4 +93,7 @@ class VideoDataSource {
         }
 
     }.flowOn(Dispatchers.IO)
+
+    private fun Cursor.durationAt(column: Int): Long =
+        if (column < 0 || isNull(column)) 0L else getLong(column)
 }

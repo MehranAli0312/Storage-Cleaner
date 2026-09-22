@@ -3,7 +3,6 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.AllContactsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.ContactsWithoutNameViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.IncompleteContactNamesViewModel
@@ -20,7 +19,6 @@ fun IncompleteContactNamesScreen(
         viewModel = viewModel,
         screenTitleRes = R.string.contact_incomplete_names,
         emptyMessageRes = R.string.no_incomplete_contact_names,
-        successCallerRoute = NavRoute.ContactIncompleteNamesScreenRoute.route,
     )
 }
 
@@ -34,7 +32,6 @@ fun IncompleteContactNumbersScreen(
         viewModel = viewModel,
         screenTitleRes = R.string.contact_incomplete_numbers,
         emptyMessageRes = R.string.no_incomplete_contact_numbers,
-        successCallerRoute = NavRoute.ContactIncompleteNumbersScreenRoute.route,
     )
 }
 
@@ -48,7 +45,6 @@ fun ContactsWithoutNameScreen(
         viewModel = viewModel,
         screenTitleRes = R.string.contact_without_name,
         emptyMessageRes = R.string.no_contacts_without_name,
-        successCallerRoute = NavRoute.ContactWithoutNameScreenRoute.route,
     )
 }
 
@@ -62,6 +58,5 @@ fun AllContactsScreen(
         viewModel = viewModel,
         screenTitleRes = R.string.contact_all_contacts,
         emptyMessageRes = R.string.no_contacts_found,
-        successCallerRoute = NavRoute.ContactAllContactsScreenRoute.route,
     )
 }

@@ -26,6 +26,7 @@ fun HomePhotoCleanupRow(
     duplicatePhotoCardState: HomeFeatureCardState,
     screenshotCardState: HomeFeatureCardState,
     trashCardState: HomeFeatureCardState,
+    blurCardState: HomeFeatureCardState,
     onFeatureClick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -34,6 +35,7 @@ fun HomePhotoCleanupRow(
         duplicatePhotoCardState,
         screenshotCardState,
         trashCardState,
+        blurCardState,
     ) {
         listOf(
             HomePhotoTile(
@@ -55,6 +57,11 @@ fun HomePhotoCleanupRow(
                 titleRes = R.string.home_tile_trash,
                 route = NavRoute.TrashPhotosScreenRoute.route,
                 cardState = trashCardState,
+            ),
+            HomePhotoTile(
+                titleRes = R.string.home_tile_blur,
+                route = NavRoute.BlurPhotosScreenRoute.route,
+                cardState = blurCardState,
             ),
         )
     }

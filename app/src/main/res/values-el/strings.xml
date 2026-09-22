@@ -126,6 +126,7 @@
 
     <string name="dup_photos">Διπλότυπες φωτογραφίες</string>
     <string name="similar_photos">Παρόμοιες φωτογραφίες</string>
+    <string name="blur_photos">Θολές φωτογραφίες</string>
     <string name="image_categories">Έξυπνες κατηγορίες</string>
     <string name="ai_smart_title">Έξυπνα άλμπουμ</string>
     <string name="ai_smart_subtitle">Φωτογραφίες ταξινομημένες με AI κατά σκηνή, άτομα &amp; άλλα</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">Ταξινόμηση φωτογραφιών&#8230; %1$d από %2$d</string>
     <string name="home_section_photos">Καθαρισμός φωτογραφιών</string>
     <string name="home_tile_similar">Παρόμοιες</string>
+    <string name="home_tile_blur">Θολές</string>
     <string name="home_tile_duplicates">Διπλότυπα</string>
     <string name="home_tile_trash">Κάδος</string>
+    <string name="home_tile_recordings">Εγγραφές</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Διαχείριση βίντεο</string>
     <string name="no_image_categories">Δεν βρέθηκαν κατηγοριοποιημένες φωτογραφίες</string>
     <string name="category_photo_count">%1$d φωτογραφίες · %2$s</string>
     <string name="dup_videos">Διπλότυπα βίντεο</string>
     <string name="all_videos">Όλα τα βίντεο</string>
+    <string name="screen_recordings">Εγγραφές οθόνης</string>
+    <string name="similar_videos">Παρόμοια βίντεο</string>
     <string name="screenshot">Στιγμιότυπα</string>
     <string name="trash_photos">Φωτογραφίες στον κάδο</string>
     <string name="no_videos_found">Δεν βρέθηκαν βίντεο</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">Διατήρηση καλύτερων λήψεων</string>
     <string name="no_duplicate_photos">Δεν βρέθηκαν διπλότυπες φωτογραφίες</string>
     <string name="no_similar_photos">Δεν βρέθηκαν παρόμοιες φωτογραφίες</string>
+    <string name="no_blur_photos">Δεν βρέθηκαν θολές φωτογραφίες</string>
     <string name="no_screenshot_photos">Δεν βρέθηκαν στιγμιότυπα</string>
+    <string name="no_screen_recordings">Δεν βρέθηκαν εγγραφές οθόνης</string>
+    <string name="no_similar_videos">Δεν υπάρχουν παρόμοια βίντεο — κάθε κλιπ φαίνεται μοναδικό</string>
     <string name="no_trash_photos">Δεν υπάρχουν φωτογραφίες στον κάδο</string>
     <string name="no_duplicate_videos">Δεν βρέθηκαν διπλότυπα βίντεο</string>
     <string name="no_duplicate_audios">Δεν βρέθηκαν διπλότυπα αρχεία ήχου</string>

@@ -127,6 +127,7 @@
 
     <string name="dup_photos">Duplicate Photos</string>
     <string name="similar_photos">Similar Photos</string>
+    <string name="blur_photos">Blurry Photos</string>
     <string name="image_categories">Smart Categories</string>
     <string name="ai_smart_title">Smart Albums</string>
     <string name="ai_smart_subtitle">AI-sorted photos by scene, people &amp; more</string>
@@ -136,14 +137,18 @@
     <string name="ai_smart_scanning">Sorting your photos&#8230; %1$d of %2$d</string>
     <string name="home_section_photos">Photo Cleanup</string>
     <string name="home_tile_similar">Similar</string>
+    <string name="home_tile_blur">Blurry</string>
     <string name="home_tile_duplicates">Duplicates</string>
     <string name="home_tile_trash">Trash</string>
+    <string name="home_tile_recordings">Recordings</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Video Manager</string>
     <string name="no_image_categories">No categorized photos found</string>
     <string name="category_photo_count">%1$d photos · %2$s</string>
     <string name="dup_videos">Duplicate Videos</string>
     <string name="all_videos">All Videos</string>
+    <string name="screen_recordings">Screen Recordings</string>
+    <string name="similar_videos">Similar Videos</string>
     <string name="screenshot">Screenshots</string>
     <string name="trash_photos">Trash Photos</string>
     <string name="no_videos_found">No videos found</string>
@@ -151,13 +156,17 @@
     <string name="dup_audios">Duplicate Audios</string>
     <string name="dup_files">Duplicate Files</string>
     <string name="keep_best_shots">Keep Best Shots</string>
-    <string name="no_duplicate_photos">No duplicate photos found</string>
-    <string name="no_similar_photos">No similar photos found</string>
+    <string name="looking_good">Looking Good!</string>
+    <string name="no_duplicate_photos">No duplicate photos — your gallery looks clean</string>
+    <string name="no_similar_photos">No similar photos — everything looks unique</string>
+    <string name="no_blur_photos">No blurry photos — every shot looks sharp</string>
     <string name="no_screenshot_photos">No screenshot photos found</string>
-    <string name="no_trash_photos">No trash photos found</string>
-    <string name="no_duplicate_videos">No duplicate videos found</string>
-    <string name="no_duplicate_audios">No duplicate audios found</string>
-    <string name="no_duplicate_files">No duplicate files found</string>
+    <string name="no_screen_recordings">No screen recordings found</string>
+    <string name="no_similar_videos">No similar videos — every clip looks unique</string>
+    <string name="no_trash_photos">Trash is empty — nothing to clean</string>
+    <string name="no_duplicate_videos">No duplicate videos — your clips look clean</string>
+    <string name="no_duplicate_audios">No duplicate audios — your library looks clean</string>
+    <string name="no_duplicate_files">No duplicate files — storage looks tidy</string>
     <string name="storage_permission_required">Storage permission is required to scan photos</string>
     <string name="storage_permission_required_files">Storage permission is required to scan files</string>
     <string name="permission_all_files_title">Storage Access Needed</string>
@@ -244,6 +253,14 @@
     <string name="yes">Yes</string>
     <string name="please_rate">Please Rate</string>
     <string name="rate_us_description">"If you Enjoy using our app,\nPlease rate us "</string>
+    <string name="rate_us_premium_title">Enjoying the app?</string>
+    <string name="rate_us_premium_subtitle">Tap a star to rate us. Your feedback keeps the app getting better.</string>
+    <string name="rate_us_premium_action">Rate Now</string>
+    <string name="rate_us_premium_dismiss">Maybe Later</string>
+    <plurals name="rate_us_premium_star">
+        <item quantity="one">%1$d star</item>
+        <item quantity="other">%1$d stars</item>
+    </plurals>
     <string name="done">Done</string>
 
     <string name="no_network_connection">No Network Connection</string>

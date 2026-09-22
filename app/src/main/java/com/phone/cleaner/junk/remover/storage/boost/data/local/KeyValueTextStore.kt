@@ -52,6 +52,10 @@ class KeyValueTextStore(
 
         const val IMAGE_LABELS_FILE = "image_labels.txt"
 
+        const val SHARPNESS_SCORES_FILE = "sharpness_scores.txt"
+
+        const val VIDEO_FINGERPRINTS_FILE = "video_fingerprints.txt"
+
         private const val TEMP_SUFFIX = ".tmp"
 
         private const val SEPARATOR = '\t'

@@ -26,7 +26,7 @@ class ContactsHubViewModel(
     val uiState: StateFlow<ContactsHubUiState> = _uiState.asStateFlow()
 
     private var loadJob: Job? = null
-    private var hasLoadedOnce = false
+    private var loadedVersion: Long? = null
 
     fun loadHub(context: Context, force: Boolean = false) {
         if (!AppPermissionChecker.isGranted(context, AppPermission.ReadContacts)) {
@@ -34,7 +34,13 @@ class ContactsHubViewModel(
             return
         }
 
-        if (!force && hasLoadedOnce && _uiState.value is ContactsHubUiState.Content) {
+        if (!force && loadJob?.isActive == true) return
+
+        val currentVersion = getContactHubCountsUseCase.dataVersion
+        if (!force &&
+            loadedVersion == currentVersion &&
+            _uiState.value is ContactsHubUiState.Content
+        ) {
             return
         }
 
@@ -52,7 +58,7 @@ class ContactsHubViewModel(
 
             runCatching { getContactHubCountsUseCase(forceRefresh = force) }
                 .onSuccess { counts ->
-                    hasLoadedOnce = true
+                    loadedVersion = currentVersion
                     _uiState.value = ContactsHubUiState.Content(
                         counts = counts,
                         isRefreshing = false,
@@ -65,9 +71,5 @@ class ContactsHubViewModel(
                     )
                 }
         }
-    }
-
-    fun refresh(context: Context) {
-        loadHub(context, force = true)
     }
 }

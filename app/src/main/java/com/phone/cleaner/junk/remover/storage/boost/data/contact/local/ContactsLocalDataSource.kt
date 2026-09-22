@@ -28,9 +28,12 @@ class ContactsLocalDataSource(
 
     private companion object {
         const val CONTACT_BATCH_SIZE = 120
+        const val CHANGE_DEBOUNCE_MS = 700L
     }
 
     private val observerRegistered = AtomicBoolean(false)
+
+    private val changeHandler = Handler(Looper.getMainLooper())
 
     fun hasReadPermission(): Boolean = ContactPermissionHelper.hasReadContacts(appContext)
 
@@ -41,8 +44,12 @@ class ContactsLocalDataSource(
         if (!hasReadPermission()) return false
         if (!observerRegistered.compareAndSet(false, true)) return true
 
-        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
-            override fun onChange(selfChange: Boolean) = onChange()
+        val pendingChange = Runnable { onChange() }
+        val observer = object : ContentObserver(changeHandler) {
+            override fun onChange(selfChange: Boolean) {
+                changeHandler.removeCallbacks(pendingChange)
+                changeHandler.postDelayed(pendingChange, CHANGE_DEBOUNCE_MS)
+            }
         }
         return runCatching {
             appContext.contentResolver.registerContentObserver(

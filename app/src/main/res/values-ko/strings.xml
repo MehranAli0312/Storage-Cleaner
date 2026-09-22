@@ -125,6 +125,7 @@
 
     <string name="dup_photos">중복 사진</string>
     <string name="similar_photos">비슷한 사진</string>
+    <string name="blur_photos">흐릿한 사진</string>
     <string name="image_categories">스마트 카테고리</string>
     <string name="ai_smart_title">스마트 앨범</string>
     <string name="ai_smart_subtitle">장면, 사람 등을 AI로 분류한 사진</string>
@@ -134,14 +135,18 @@
     <string name="ai_smart_scanning">사진을 분류하는 중&#8230; %1$d / %2$d</string>
     <string name="home_section_photos">사진 정리</string>
     <string name="home_tile_similar">비슷한</string>
+    <string name="home_tile_blur">흐릿함</string>
     <string name="home_tile_duplicates">중복</string>
     <string name="home_tile_trash">휴지통</string>
+    <string name="home_tile_recordings">녹화</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">동영상 관리</string>
     <string name="no_image_categories">분류된 사진이 없습니다</string>
     <string name="category_photo_count">사진 %1$d장 · %2$s</string>
     <string name="dup_videos">중복 동영상</string>
     <string name="all_videos">모든 동영상</string>
+    <string name="screen_recordings">화면 녹화</string>
+    <string name="similar_videos">유사한 동영상</string>
     <string name="screenshot">스크린샷</string>
     <string name="trash_photos">휴지통 사진</string>
     <string name="no_videos_found">동영상이 없습니다</string>
@@ -151,7 +156,10 @@
     <string name="keep_best_shots">베스트 컷 남기기</string>
     <string name="no_duplicate_photos">중복 사진이 없습니다</string>
     <string name="no_similar_photos">비슷한 사진이 없습니다</string>
+    <string name="no_blur_photos">흐릿한 사진이 없습니다</string>
     <string name="no_screenshot_photos">스크린샷이 없습니다</string>
+    <string name="no_screen_recordings">화면 녹화를 찾을 수 없습니다</string>
+    <string name="no_similar_videos">유사한 동영상이 없습니다 — 모든 영상이 고유합니다</string>
     <string name="no_trash_photos">휴지통에 사진이 없습니다</string>
     <string name="no_duplicate_videos">중복 동영상이 없습니다</string>
     <string name="no_duplicate_audios">중복 오디오가 없습니다</string>

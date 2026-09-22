@@ -126,6 +126,7 @@
 
     <string name="dup_photos">डुप्लिकेट तस्वीरें</string>
     <string name="similar_photos">मिलती-जुलती तस्वीरें</string>
+    <string name="blur_photos">धुंधली तस्वीरें</string>
     <string name="image_categories">स्मार्ट श्रेणियां</string>
     <string name="ai_smart_title">स्मार्ट एल्बम</string>
     <string name="ai_smart_subtitle">सीन, लोगों और अन्य के अनुसार AI-सॉर्टेड फ़ोटो</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">आपकी फ़ोटो सॉर्ट हो रही हैं&#8230; %1$d में से %2$d</string>
     <string name="home_section_photos">फ़ोटो क्लीनअप</string>
     <string name="home_tile_similar">मिलती-जुलती</string>
+    <string name="home_tile_blur">धुंधली</string>
     <string name="home_tile_duplicates">डुप्लिकेट</string>
     <string name="home_tile_trash">ट्रैश</string>
+    <string name="home_tile_recordings">रिकॉर्डिंग</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">वीडियो मैनेजर</string>
     <string name="no_image_categories">कोई वर्गीकृत तस्वीर नहीं मिली</string>
     <string name="category_photo_count">%1$d तस्वीरें · %2$s</string>
     <string name="dup_videos">डुप्लिकेट वीडियो</string>
     <string name="all_videos">सभी वीडियो</string>
+    <string name="screen_recordings">स्क्रीन रिकॉर्डिंग</string>
+    <string name="similar_videos">समान वीडियो</string>
     <string name="screenshot">स्क्रीनशॉट</string>
     <string name="trash_photos">ट्रैश की तस्वीरें</string>
     <string name="no_videos_found">कोई वीडियो नहीं मिला</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">सर्वश्रेष्ठ तस्वीरें रखें</string>
     <string name="no_duplicate_photos">कोई डुप्लिकेट तस्वीर नहीं मिली</string>
     <string name="no_similar_photos">कोई मिलती-जुलती तस्वीर नहीं मिली</string>
+    <string name="no_blur_photos">कोई धुंधली तस्वीर नहीं मिली</string>
     <string name="no_screenshot_photos">कोई स्क्रीनशॉट नहीं मिला</string>
+    <string name="no_screen_recordings">कोई स्क्रीन रिकॉर्डिंग नहीं मिली</string>
+    <string name="no_similar_videos">कोई समान वीडियो नहीं — हर क्लिप अनोखी लगती है</string>
     <string name="no_trash_photos">ट्रैश में कोई तस्वीर नहीं है</string>
     <string name="no_duplicate_videos">कोई डुप्लिकेट वीडियो नहीं मिला</string>
     <string name="no_duplicate_audios">कोई डुप्लिकेट ऑडियो नहीं मिला</string>

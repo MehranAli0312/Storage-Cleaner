@@ -23,10 +23,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -34,6 +34,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.common.showToast
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.RateUsOutcome
 import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationPermissionRequest
 import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationPermissionStep
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
@@ -44,7 +45,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationCli
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomSheet.ExitPopUp
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.RateUsDialog
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.PremiumRateUsDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingDivider
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingGroupCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingItem
@@ -52,6 +53,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.componen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingToggleItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.ThemeModeSelector
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.NotificationConsentViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.RateUsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ThemeViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.PRIVACY_POLICY
 import com.phone.cleaner.junk.remover.storage.boost.util.contact
@@ -65,6 +67,7 @@ fun SettingScreen(
     navController: NavHostController,
     themeViewModel: ThemeViewModel = koinInject(),
     notificationViewModel: NotificationConsentViewModel = koinInject(),
+    rateUsViewModel: RateUsViewModel = koinInject(),
 ) {
     val context = LocalContext.current
     val activity = getActivity()
@@ -112,24 +115,30 @@ fun SettingScreen(
     val rateUsDialog = rememberSaveable {
         mutableStateOf(false)
     }
-    var rating by remember { mutableFloatStateOf(0f) }
+    var rating by remember { mutableFloatStateOf(5f) }
 
-    RateUsDialog(maxStars = 5, rating = rating, rateUsDialog, onRatingChanged = {
+    PremiumRateUsDialog(maxStars = 5, rating = rating, rateUsDialog, onRatingChanged = {
         rating = it
     }, onRatingCallback = {
-        if (rating >= 4f) {
-            val appLink = context.getAppLink()
-            if (appLink.isNotEmpty() && navController.acceptNavigationClick()) {
-                rateUsDialog.value = false
-                uriHandler.openUri(appLink)
+        when (rateUsViewModel.submitRating(rating)) {
+            RateUsOutcome.OpenStore -> {
+                val appLink = context.getAppLink()
+                if (appLink.isNotEmpty() && navController.acceptNavigationClick()) {
+                    rateUsDialog.value = false
+                    uriHandler.openUri(appLink)
+                }
             }
-        } else if (rating > 0f) {
-            if (navController.acceptNavigationClick()) {
-                rateUsDialog.value = false
-                context.contact()
+
+            RateUsOutcome.SendFeedback -> {
+                if (navController.acceptNavigationClick()) {
+                    rateUsDialog.value = false
+                    context.contact()
+                }
             }
-        } else {
-            context.showToast(context.resources.getString(R.string.please_rate))
+
+            RateUsOutcome.NotRated -> {
+                context.showToast(context.resources.getString(R.string.please_rate))
+            }
         }
     })
 

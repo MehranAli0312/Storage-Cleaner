@@ -13,6 +13,21 @@ object SpecialMediaFilters {
         "mp4", "mkv", "avi", "mov", "3gp", "webm", "flv", "wmv", "mpeg", "mpg", "m4v"
     )
 
+    private val markerSeparators = setOf(' ', '_', '-', '.')
+
+    private val screenRecordingMarkers = setOf(
+        "screenrecord",
+        "screencapture",
+        "screencast",
+        "screenvideo",
+        "azrecorder",
+        "xrecorder",
+        "durecorder",
+        "mobizen",
+        "recmaster",
+        "vidmarecorder",
+    )
+
     fun isVideoFile(file: File): Boolean {
         return file.extension.lowercase() in videoExtensions
     }
@@ -37,5 +52,16 @@ object SpecialMediaFilters {
         return false
     }
 
+    fun isScreenRecording(path: String): Boolean {
+        val marker = path
+            .replace('\\', '/')
+            .lowercase()
+            .filterNot { it in markerSeparators }
+
+        return screenRecordingMarkers.any { it in marker }
+    }
+
     fun MediaFile.isScreenshot(): Boolean = isScreenshot(path, name)
+
+    fun MediaFile.isScreenRecording(): Boolean = isScreenRecording(path)
 }

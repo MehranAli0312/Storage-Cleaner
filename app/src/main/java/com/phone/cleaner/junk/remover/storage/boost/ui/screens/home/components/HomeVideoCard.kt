@@ -29,6 +29,7 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeVideoCardAccent
+import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
 private val CardHeight = 62.dp
 private val CardShape = RoundedCornerShape(16.dp)
@@ -118,6 +119,7 @@ private data class HomeVideoCardColors(
 @Composable
 private fun HomeVideoCardAccent.toCardColors(): HomeVideoCardColors {
     val colorScheme = MaterialTheme.colorScheme
+    val extendedColors = AppTheme.extendedColors
     return when (this) {
         HomeVideoCardAccent.Primary -> HomeVideoCardColors(
             container = colorScheme.primaryContainer,
@@ -131,6 +133,20 @@ private fun HomeVideoCardAccent.toCardColors(): HomeVideoCardColors {
             content = colorScheme.onTertiaryContainer,
             accent = colorScheme.tertiary,
             onAccent = colorScheme.onTertiary,
+        )
+
+        HomeVideoCardAccent.Tertiary -> HomeVideoCardColors(
+            container = extendedColors.softAccentOrange,
+            content = extendedColors.onSoftAccentOrange,
+            accent = extendedColors.accentOrange,
+            onAccent = extendedColors.onAccentOrange,
+        )
+
+        HomeVideoCardAccent.Quaternary -> HomeVideoCardColors(
+            container = extendedColors.softAccentGreen,
+            content = extendedColors.onSoftAccentGreen,
+            accent = extendedColors.accentGreen,
+            onAccent = extendedColors.onAccentGreen,
         )
     }
 }

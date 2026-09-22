@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.first
@@ -22,6 +23,8 @@ class AppDataStore(private val context: Context) {
             booleanPreferencesKey("SKIP_PROCESS_MANAGER_START_INTRO")
         val NOTIFICATIONS_ENABLED = booleanPreferencesKey("NOTIFICATIONS_ENABLED")
         val NOTIFICATION_PERMISSION_ASKED = booleanPreferencesKey("NOTIFICATION_PERMISSION_ASKED")
+        val RATE_US_SUBMITTED = booleanPreferencesKey("RATE_US_SUBMITTED")
+        val RATE_US_PROMPT_COUNT = intPreferencesKey("RATE_US_PROMPT_COUNT")
     }
 
     fun readOnBoardStatus() = context.applicationContext.dataStore.data.map { preferences ->
@@ -85,6 +88,27 @@ class AppDataStore(private val context: Context) {
     suspend fun setNotificationPermissionAsked(asked: Boolean) {
         context.applicationContext.dataStore.edit { preferences ->
             preferences[AppPreferencesKeys.NOTIFICATION_PERMISSION_ASKED] = asked
+        }
+    }
+
+    fun getRateUsSubmitted() = context.applicationContext.dataStore.data.map { preferences ->
+        preferences[AppPreferencesKeys.RATE_US_SUBMITTED] ?: false
+    }
+
+    suspend fun setRateUsSubmitted(submitted: Boolean) {
+        context.applicationContext.dataStore.edit { preferences ->
+            preferences[AppPreferencesKeys.RATE_US_SUBMITTED] = submitted
+        }
+    }
+
+    fun getRateUsPromptCount() = context.applicationContext.dataStore.data.map { preferences ->
+        preferences[AppPreferencesKeys.RATE_US_PROMPT_COUNT] ?: 0
+    }
+
+    suspend fun incrementRateUsPromptCount() {
+        context.applicationContext.dataStore.edit { preferences ->
+            val current = preferences[AppPreferencesKeys.RATE_US_PROMPT_COUNT] ?: 0
+            preferences[AppPreferencesKeys.RATE_US_PROMPT_COUNT] = current + 1
         }
     }
 }

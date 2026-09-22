@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.White
+import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 
 @Composable
 fun FixMyPhoneCard(
@@ -67,15 +67,13 @@ fun FixMyPhoneCard(
                     Text(
                         text = stringResource(R.string.fix_my_phone),
                         style = MaterialTheme.typography.titleSmall.copy(
-                            fontSize = 18.sp,
-                            color = White,
+                            fontSize = 18.sp
                         ),
                     )
                     Text(
                         text = stringResource(R.string.fix_my_phone_home_desc),
                         style = MaterialTheme.typography.labelSmall.copy(
-                            fontWeight = FontWeight.Normal,
-                            color = White,
+                            fontWeight = FontWeight.Normal
                         ),
                     )
                 }
@@ -84,7 +82,7 @@ fun FixMyPhoneCard(
             Icon(
                 painter = painterResource(R.drawable.ic_arrow_forward),
                 contentDescription = null,
-                tint = White,
+                tint = AppMainColor,
                 modifier = Modifier.size(20.dp),
             )
         }

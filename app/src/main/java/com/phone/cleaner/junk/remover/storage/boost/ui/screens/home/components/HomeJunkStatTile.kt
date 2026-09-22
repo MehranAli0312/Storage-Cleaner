@@ -40,7 +40,7 @@ import com.valentinilk.shimmer.shimmer
 
 private val TileIconSize = 30.dp
 private val ValueSlotHeight = 18.dp
-private val WarningIconSize = 30.dp
+private val WarningIconSize = 16.dp
 private val ScanningPlaceholderWidth = 34.dp
 private val ScanningPlaceholderHeight = 9.dp
 

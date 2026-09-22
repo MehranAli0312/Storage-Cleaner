@@ -6,8 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.rememberCallerRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.PhotoGroupScreenContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoGroupViewModel
 
@@ -20,6 +20,7 @@ internal fun PhotoGroupScreenHost(
     showKeepBestShots: Boolean = true,
 ) {
     val context = LocalContext.current
+    val returnRoute = rememberCallerRoute(navController)
 
     OnResumeEffect {
         viewModel.loadGroups(context, force = false)
@@ -47,7 +48,7 @@ internal fun PhotoGroupScreenHost(
                     navController.navigateToSuccess(
                         deletedCount = result.deletedCount,
                         freedBytes = result.freedBytes,
-                        callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,
+                        callerRoute = returnRoute,
                     )
                 }
                 onDone()

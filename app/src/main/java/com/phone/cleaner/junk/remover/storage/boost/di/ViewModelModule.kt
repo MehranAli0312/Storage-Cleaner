@@ -15,8 +15,11 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewMode
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.FixMyPhoneViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProcessManagerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SortByAiViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BlurPhotoViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenRecordingsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarPhotoViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarVideoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.TrashPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateVideoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.ContactBackupDetailViewModel
@@ -36,6 +39,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoCompressViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.NotificationConsentViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.RateUsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ThemeViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.WhatsAppMediaVM
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProViewModel
@@ -52,6 +56,7 @@ val viewModelModule = module {
     viewModel { SplashViewModel(get()) }
     single { LanguageViewModel(get()) }
     single { ThemeViewModel(get()) }
+    single { RateUsViewModel(get()) }
     single { NotificationConsentViewModel(appDataStore = get(), scheduler = get(), poster = get()) }
 
     viewModel { WhatsAppMediaVM(whatsAppMediaUseCase = get()) }
@@ -70,11 +75,14 @@ val viewModelModule = module {
     }
     viewModel { SortByAiViewModel(sortByAiRepository = get()) }
     viewModel { SimilarPhotoViewModel(photoGroupScanRepository = get()) }
+    viewModel { BlurPhotoViewModel(photoGroupScanRepository = get()) }
     viewModel { DuplicatePhotoViewModel(photoGroupScanRepository = get()) }
     viewModel { AllVideosViewModel(photoGroupScanRepository = get()) }
     viewModel { ScreenshotPhotosViewModel(photoGroupScanRepository = get()) }
+    viewModel { ScreenRecordingsViewModel(photoGroupScanRepository = get()) }
     viewModel { TrashPhotosViewModel(photoGroupScanRepository = get()) }
     viewModel { DuplicateVideoViewModel(photoGroupScanRepository = get()) }
+    viewModel { SimilarVideoViewModel(photoGroupScanRepository = get()) }
     viewModel { DuplicateAudioViewModel(getMediaFilesUseCase = get(), mediaLibraryVersionTracker = get()) }
     viewModel { DuplicateFileViewModel(getAllDocumentsUseCase = get(), mediaLibraryVersionTracker = get()) }
     viewModel { ContactsHubViewModel(getContactHubCountsUseCase = get()) }

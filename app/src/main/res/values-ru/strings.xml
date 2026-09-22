@@ -128,6 +128,7 @@
 
     <string name="dup_photos">Дубликаты фото</string>
     <string name="similar_photos">Похожие фото</string>
+    <string name="blur_photos">Размытые фото</string>
     <string name="image_categories">Умные категории</string>
     <string name="ai_smart_title">Умные альбомы</string>
     <string name="ai_smart_subtitle">Фото, отсортированные ИИ по сценам, людям и не только</string>
@@ -137,14 +138,18 @@
     <string name="ai_smart_scanning">Сортировка фото&#8230; %1$d из %2$d</string>
     <string name="home_section_photos">Очистка фото</string>
     <string name="home_tile_similar">Похожие</string>
+    <string name="home_tile_blur">Размытые</string>
     <string name="home_tile_duplicates">Дубликаты</string>
     <string name="home_tile_trash">Корзина</string>
+    <string name="home_tile_recordings">Записи</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Менеджер видео</string>
     <string name="no_image_categories">Категоризированные фото не найдены</string>
     <string name="category_photo_count">%1$d фото · %2$s</string>
     <string name="dup_videos">Дубликаты видео</string>
     <string name="all_videos">Все видео</string>
+    <string name="screen_recordings">Записи экрана</string>
+    <string name="similar_videos">Похожие видео</string>
     <string name="screenshot">Скриншоты</string>
     <string name="trash_photos">Фото в корзине</string>
     <string name="no_videos_found">Видео не найдены</string>
@@ -154,7 +159,10 @@
     <string name="keep_best_shots">Оставить лучшие снимки</string>
     <string name="no_duplicate_photos">Дубликаты фото не найдены</string>
     <string name="no_similar_photos">Похожие фото не найдены</string>
+    <string name="no_blur_photos">Размытых фото не найдено</string>
     <string name="no_screenshot_photos">Скриншоты не найдены</string>
+    <string name="no_screen_recordings">Записи экрана не найдены</string>
+    <string name="no_similar_videos">Похожих видео нет — все ролики уникальны</string>
     <string name="no_trash_photos">В корзине нет фото</string>
     <string name="no_duplicate_videos">Дубликаты видео не найдены</string>
     <string name="no_duplicate_audios">Дубликаты аудио не найдены</string>

@@ -6,8 +6,14 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChec
 
 internal object ContactFeatureLoadPolicy {
 
-    fun shouldSkipReload(force: Boolean, hasLoadedData: Boolean, isScanning: Boolean): Boolean {
-        return !force && hasLoadedData && !isScanning
+    fun shouldSkipReload(
+        force: Boolean,
+        hasLoadedData: Boolean,
+        isScanning: Boolean,
+        loadedVersion: Long?,
+        currentVersion: Long,
+    ): Boolean {
+        return !force && hasLoadedData && !isScanning && loadedVersion == currentVersion
     }
 
     fun permissionDenied(context: Context): Boolean {

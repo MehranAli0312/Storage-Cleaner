@@ -126,6 +126,7 @@
 
     <string name="dup_photos">Doppelte Fotos</string>
     <string name="similar_photos">Ähnliche Fotos</string>
+    <string name="blur_photos">Unscharfe Fotos</string>
     <string name="image_categories">Intelligente Kategorien</string>
     <string name="ai_smart_title">Smarte Alben</string>
     <string name="ai_smart_subtitle">Von KI sortierte Fotos nach Szene, Personen &amp; mehr</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">Fotos werden sortiert&#8230; %1$d von %2$d</string>
     <string name="home_section_photos">Fotobereinigung</string>
     <string name="home_tile_similar">Ähnlich</string>
+    <string name="home_tile_blur">Unscharf</string>
     <string name="home_tile_duplicates">Duplikate</string>
     <string name="home_tile_trash">Papierkorb</string>
+    <string name="home_tile_recordings">Aufnahmen</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Video-Manager</string>
     <string name="no_image_categories">Keine kategorisierten Fotos gefunden</string>
     <string name="category_photo_count">%1$d Fotos · %2$s</string>
     <string name="dup_videos">Doppelte Videos</string>
     <string name="all_videos">Alle Videos</string>
+    <string name="screen_recordings">Bildschirmaufnahmen</string>
+    <string name="similar_videos">Ähnliche Videos</string>
     <string name="screenshot">Screenshots</string>
     <string name="trash_photos">Papierkorb-Fotos</string>
     <string name="no_videos_found">Keine Videos gefunden</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">Beste Aufnahmen behalten</string>
     <string name="no_duplicate_photos">Keine doppelten Fotos gefunden</string>
     <string name="no_similar_photos">Keine ähnlichen Fotos gefunden</string>
+    <string name="no_blur_photos">Keine unscharfen Fotos gefunden</string>
     <string name="no_screenshot_photos">Keine Screenshots gefunden</string>
+    <string name="no_screen_recordings">Keine Bildschirmaufnahmen gefunden</string>
+    <string name="no_similar_videos">Keine ähnlichen Videos — jeder Clip sieht einzigartig aus</string>
     <string name="no_trash_photos">Keine Fotos im Papierkorb</string>
     <string name="no_duplicate_videos">Keine doppelten Videos gefunden</string>
     <string name="no_duplicate_audios">Keine doppelten Audios gefunden</string>

@@ -8,6 +8,8 @@ import kotlinx.coroutines.flow.Flow
 class GetContactFeatureUseCase(
     private val contactsRepository: ContactsRepository,
 ) {
+    val dataVersion: Long get() = contactsRepository.dataVersion
+
     fun observe(
         filter: ContactFeatureFilter,
         forceRefresh: Boolean = false,

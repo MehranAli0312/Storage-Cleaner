@@ -88,6 +88,12 @@ class PhotoCompressViewModel(
         }
     }
 
+    fun cancelCompression() {
+        compressJob?.cancel()
+        compressJob = null
+        _compressUiState.value = PhotoCompressUiState.Idle
+    }
+
     fun saveCompressed(context: Context, deleteOriginal: Boolean = false) {
         val photo = (_compressUiState.value as? PhotoCompressUiState.Ready)?.photo ?: return
         if (_compressUiState.value is PhotoCompressUiState.Saving) return

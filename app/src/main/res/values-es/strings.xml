@@ -126,6 +126,7 @@
 
     <string name="dup_photos">Fotos duplicadas</string>
     <string name="similar_photos">Fotos similares</string>
+    <string name="blur_photos">Fotos borrosas</string>
     <string name="image_categories">Categorías inteligentes</string>
     <string name="ai_smart_title">Álbumes inteligentes</string>
     <string name="ai_smart_subtitle">Fotos ordenadas por IA según escena, personas y más</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">Ordenando tus fotos… %1$d de %2$d</string>
     <string name="home_section_photos">Limpieza de fotos</string>
     <string name="home_tile_similar">Similares</string>
+    <string name="home_tile_blur">Borrosas</string>
     <string name="home_tile_duplicates">Duplicadas</string>
     <string name="home_tile_trash">Papelera</string>
+    <string name="home_tile_recordings">Grabaciones</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Gestor de vídeos</string>
     <string name="no_image_categories">No se encontraron fotos categorizadas</string>
     <string name="category_photo_count">%1$d fotos · %2$s</string>
     <string name="dup_videos">Vídeos duplicados</string>
     <string name="all_videos">Todos los vídeos</string>
+    <string name="screen_recordings">Grabaciones de pantalla</string>
+    <string name="similar_videos">Vídeos similares</string>
     <string name="screenshot">Capturas de pantalla</string>
     <string name="trash_photos">Fotos de la papelera</string>
     <string name="no_videos_found">No se encontraron vídeos</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">Conservar las mejores fotos</string>
     <string name="no_duplicate_photos">No se encontraron fotos duplicadas</string>
     <string name="no_similar_photos">No se encontraron fotos similares</string>
+    <string name="no_blur_photos">No se encontraron fotos borrosas</string>
     <string name="no_screenshot_photos">No se encontraron capturas de pantalla</string>
+    <string name="no_screen_recordings">No se encontraron grabaciones de pantalla</string>
+    <string name="no_similar_videos">No hay vídeos similares — cada clip parece único</string>
     <string name="no_trash_photos">No hay fotos en la papelera</string>
     <string name="no_duplicate_videos">No se encontraron vídeos duplicados</string>
     <string name="no_duplicate_audios">No se encontraron audios duplicados</string>

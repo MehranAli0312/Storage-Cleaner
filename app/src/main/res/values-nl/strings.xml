@@ -126,6 +126,7 @@
 
     <string name="dup_photos">Dubbele foto\'s</string>
     <string name="similar_photos">Vergelijkbare foto\'s</string>
+    <string name="blur_photos">Wazige foto\'s</string>
     <string name="image_categories">Slimme categorieën</string>
     <string name="ai_smart_title">Slimme albums</string>
     <string name="ai_smart_subtitle">Foto\'s door AI gesorteerd op scène, personen &amp; meer</string>
@@ -135,14 +136,18 @@
     <string name="ai_smart_scanning">Je foto\'s sorteren&#8230; %1$d van %2$d</string>
     <string name="home_section_photos">Foto\'s opruimen</string>
     <string name="home_tile_similar">Vergelijkbaar</string>
+    <string name="home_tile_blur">Wazig</string>
     <string name="home_tile_duplicates">Duplicaten</string>
     <string name="home_tile_trash">Prullenbak</string>
+    <string name="home_tile_recordings">Opnamen</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
     <string name="home_section_videos">Video\'s beheren</string>
     <string name="no_image_categories">Geen gecategoriseerde foto\'s gevonden</string>
     <string name="category_photo_count">%1$d foto\'s · %2$s</string>
     <string name="dup_videos">Dubbele video\'s</string>
     <string name="all_videos">Alle video\'s</string>
+    <string name="screen_recordings">Schermopnamen</string>
+    <string name="similar_videos">Vergelijkbare video\'s</string>
     <string name="screenshot">Screenshots</string>
     <string name="trash_photos">Prullenbak</string>
     <string name="no_videos_found">Geen video\'s gevonden</string>
@@ -152,7 +157,10 @@
     <string name="keep_best_shots">Beste foto\'s behouden</string>
     <string name="no_duplicate_photos">Geen dubbele foto\'s gevonden</string>
     <string name="no_similar_photos">Geen vergelijkbare foto\'s gevonden</string>
+    <string name="no_blur_photos">Geen wazige foto\'s gevonden</string>
     <string name="no_screenshot_photos">Geen screenshots gevonden</string>
+    <string name="no_screen_recordings">Geen schermopnamen gevonden</string>
+    <string name="no_similar_videos">Geen vergelijkbare video\'s — elke clip ziet er uniek uit</string>
     <string name="no_trash_photos">Geen foto\'s in de prullenbak</string>
     <string name="no_duplicate_videos">Geen dubbele video\'s gevonden</string>
     <string name="no_duplicate_audios">Geen dubbele audiobestanden gevonden</string>

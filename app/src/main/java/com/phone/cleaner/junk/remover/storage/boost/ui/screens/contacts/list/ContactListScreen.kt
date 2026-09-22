@@ -32,6 +32,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactFeatureMessageState
@@ -49,7 +50,6 @@ fun ContactListScreen(
     viewModel: ContactSelectionViewModel,
     @StringRes screenTitleRes: Int,
     @StringRes emptyMessageRes: Int,
-    successCallerRoute: String,
 ) {
     val context = LocalContext.current
     val permissionManager = LocalAppPermissionManager.current
@@ -175,7 +175,7 @@ fun ContactListScreen(
                     navController.navigateToSuccess(
                         deletedCount = deletedCount,
                         freedBytes = 0L,
-                        callerRoute = successCallerRoute,
+                        callerRoute = NavRoute.ContactsScreenRoute.route,
                     )
                 }
             }

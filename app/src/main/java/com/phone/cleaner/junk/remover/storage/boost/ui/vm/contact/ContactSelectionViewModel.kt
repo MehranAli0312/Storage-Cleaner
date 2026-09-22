@@ -36,14 +36,18 @@ open class ContactSelectionViewModel(
     val selectedContactIds: StateFlow<Set<Long>> = _selectedContactIds.asStateFlow()
 
     private var loadJob: Job? = null
+    private var loadedVersion: Long? = null
 
     fun loadContacts(context: Context, force: Boolean = false) {
         val current = _uiState.value
         val content = current as? ContactListUiState.Content
+        val currentVersion = getContactFeatureUseCase.dataVersion
         if (ContactFeatureLoadPolicy.shouldSkipReload(
                 force = force,
                 hasLoadedData = content?.contacts?.isNotEmpty() == true,
                 isScanning = content?.isScanning == true,
+                loadedVersion = loadedVersion,
+                currentVersion = currentVersion,
             )
         ) {
             return
@@ -72,6 +76,7 @@ open class ContactSelectionViewModel(
                 .collect { progress ->
                     val contacts =
                         (progress.result as? ContactFeatureResult.Contacts)?.contacts.orEmpty()
+                    if (!progress.isScanning) loadedVersion = currentVersion
                     _uiState.value = ContactListUiState.Content(
                         contacts = contacts,
                         isScanning = progress.isScanning,
@@ -122,6 +127,8 @@ open class ContactSelectionViewModel(
                     isScanning = false,
                 )
             }
+
+            if (result.deletedCount > 0) loadedVersion = getContactFeatureUseCase.dataVersion
 
             _selectedContactIds.update { it - ids }
             onDone(result.deletedCount)

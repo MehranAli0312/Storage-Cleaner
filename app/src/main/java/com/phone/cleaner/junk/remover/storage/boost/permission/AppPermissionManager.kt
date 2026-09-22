@@ -19,17 +19,21 @@ data class AppPermissionUiState(
 class AppPermissionManager(
     private val appContext: Context,
 ) {
-    private val _uiState = MutableStateFlow(AppPermissionUiState())
+    private val _uiState = MutableStateFlow(
+        AppPermissionUiState(grantedPermissions = currentGrantedMap()),
+    )
     val uiState: StateFlow<AppPermissionUiState> = _uiState.asStateFlow()
 
     fun refresh() {
-        val grantedMap = AppPermission.allPermissions.associateWith { permission ->
-            AppPermissionChecker.isGranted(appContext, permission)
-        }
         _uiState.update { state ->
-            state.copy(grantedPermissions = grantedMap)
+            state.copy(grantedPermissions = currentGrantedMap())
         }
     }
+
+    private fun currentGrantedMap(): Map<AppPermission, Boolean> =
+        AppPermission.allPermissions.associateWith { permission ->
+            AppPermissionChecker.isGranted(appContext, permission)
+        }
 
     fun runWithPermissions(permissions: List<AppPermission>, onGranted: () -> Unit) {
         val missing = permissions.firstOrNull { !AppPermissionChecker.isGranted(appContext, it) }

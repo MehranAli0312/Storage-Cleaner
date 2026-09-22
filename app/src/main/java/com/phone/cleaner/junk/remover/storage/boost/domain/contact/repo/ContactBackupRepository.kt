@@ -5,6 +5,9 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.Contact
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.ContactBackupSummary
 
 interface ContactBackupRepository {
+
+    val dataVersion: Long
+
     suspend fun listBackups(): List<ContactBackupSummary>
     suspend fun getBackupCount(): Int
     suspend fun getBackupDetail(backupId: String): ContactBackupDetail?

@@ -7,12 +7,17 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.Contact
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.ContactBackupRestoreResult
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.ContactBackupSummary
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.ContactBackupRepository
+import java.util.concurrent.atomic.AtomicLong
 
 class ContactBackupRepositoryImpl(
     private val contactsLocalDataSource: ContactsLocalDataSource,
     private val backupFileStore: ContactBackupFileStore,
     private val backupRestoreDataSource: ContactBackupRestoreDataSource,
 ) : ContactBackupRepository {
+
+    private val version = AtomicLong(0L)
+
+    override val dataVersion: Long get() = version.get()
 
     override suspend fun listBackups(): List<ContactBackupSummary> {
         return backupFileStore.listSummaries()
@@ -28,11 +33,13 @@ class ContactBackupRepositoryImpl(
 
     override suspend fun createBackup(): ContactBackupSummary {
         val contacts = contactsLocalDataSource.exportContactsForBackup()
-        return backupFileStore.writeBackup(contacts)
+        return backupFileStore.writeBackup(contacts).also { version.incrementAndGet() }
     }
 
     override suspend fun deleteBackup(backupId: String): Boolean {
-        return backupFileStore.deleteBackup(backupId)
+        val deleted = backupFileStore.deleteBackup(backupId)
+        if (deleted) version.incrementAndGet()
+        return deleted
     }
 
     override suspend fun restoreBackup(backupId: String): ContactBackupRestoreResult {

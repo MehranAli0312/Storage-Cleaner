@@ -39,14 +39,18 @@ open class DuplicateContactsViewModel(
     val keepOnePerGroup: StateFlow<Boolean> = _keepOnePerGroup.asStateFlow()
 
     private var scanJob: Job? = null
+    private var loadedVersion: Long? = null
 
     fun loadDuplicates(context: Context, force: Boolean = false) {
         val current = _uiState.value
         val content = current as? DuplicateContactsUiState.Content
+        val currentVersion = getContactFeatureUseCase.dataVersion
         if (ContactFeatureLoadPolicy.shouldSkipReload(
                 force = force,
                 hasLoadedData = content?.groups?.isNotEmpty() == true,
                 isScanning = content?.isScanning == true,
+                loadedVersion = loadedVersion,
+                currentVersion = currentVersion,
             )
         ) {
             return
@@ -75,6 +79,7 @@ open class DuplicateContactsViewModel(
                 .collect { progress ->
                     val groups =
                         (progress.result as? ContactFeatureResult.DuplicateGroups)?.groups.orEmpty()
+                    if (!progress.isScanning) loadedVersion = currentVersion
                     _uiState.value = DuplicateContactsUiState.Content(
                         groups = groups,
                         isScanning = progress.isScanning,
@@ -146,6 +151,8 @@ open class DuplicateContactsViewModel(
                     isScanning = false,
                 )
             }
+
+            if (result.deletedCount > 0) loadedVersion = getContactFeatureUseCase.dataVersion
 
             _selectedContactIds.update { it - ids }
             onDone(result.deletedCount)

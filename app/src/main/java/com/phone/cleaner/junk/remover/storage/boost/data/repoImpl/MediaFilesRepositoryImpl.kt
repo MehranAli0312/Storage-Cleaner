@@ -2,9 +2,11 @@ package com.phone.cleaner.junk.remover.storage.boost.data.repoImpl
 
 import android.content.Context
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AudioDataSource
+import com.phone.cleaner.junk.remover.storage.boost.data.local.BlurImageScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.ImageDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.data.local.SimilarImageScanner
+import com.phone.cleaner.junk.remover.storage.boost.data.local.SimilarVideoScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.SnapshotCache
 import com.phone.cleaner.junk.remover.storage.boost.data.local.TrashMediaScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.VideoDataSource
@@ -26,6 +28,8 @@ class MediaFilesRepositoryImpl(
     private val audioDataSource: AudioDataSource,
     private val trashMediaScanner: TrashMediaScanner,
     private val similarImageScanner: SimilarImageScanner,
+    private val similarVideoScanner: SimilarVideoScanner,
+    private val blurImageScanner: BlurImageScanner,
     private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
 ) : MediaFilesRepository {
 
@@ -53,6 +57,14 @@ class MediaFilesRepositoryImpl(
 
     override fun similarImageGroups(): Flow<List<DuplicateGroup>> = flow {
         emitAll(similarImageScanner.scan(imagesSnapshot()))
+    }
+
+    override fun similarVideoGroups(): Flow<List<DuplicateGroup>> = flow {
+        emitAll(similarVideoScanner.scan(videosSnapshot()))
+    }
+
+    override fun blurImageGroups(): Flow<List<DuplicateGroup>> = flow {
+        emitAll(blurImageScanner.scan(imagesSnapshot()))
     }
 
     override suspend fun imagesSnapshot(): List<MediaFile> =

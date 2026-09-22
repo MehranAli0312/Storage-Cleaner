@@ -28,12 +28,12 @@ import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaCleanEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.rememberCallerRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateFileList
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateLoadingState
@@ -49,6 +49,7 @@ fun DuplicateFileScreen(
     vm: DuplicateFileViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
+    val returnRoute = rememberCallerRoute(navController)
 
     OnResumeEffect {
         vm.loadDuplicates(context)
@@ -117,7 +118,7 @@ fun DuplicateFileScreen(
 
             is DuplicateDocumentUiState.Content -> {
                 if (state.isEmpty) {
-                    MediaEmptyHint(
+                    MediaCleanEmptyHint(
                         modifier = Modifier.weight(1f),
                         message = stringResource(R.string.no_duplicate_files),
                     )
@@ -167,7 +168,7 @@ fun DuplicateFileScreen(
                     navController.navigateToSuccess(
                         deletedCount = result.deletedCount,
                         freedBytes = result.freedBytes,
-                        callerRoute = NavRoute.RemoveDuplicateScreenRoute.route,
+                        callerRoute = returnRoute,
                     )
                 }
             }

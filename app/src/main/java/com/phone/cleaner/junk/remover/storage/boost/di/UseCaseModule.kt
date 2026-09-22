@@ -29,6 +29,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CleanSelected
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.LanguageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.SplashStatusUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkTreeScanUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.RateUsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ThemeUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.WhatsAppMediaUseCase
 import org.koin.dsl.module
@@ -38,6 +39,7 @@ val useCaseModule = module {
     factory { SplashStatusUseCase(get()) }
     factory { LanguageUseCase(get()) }
     factory { ThemeUseCase(get()) }
+    factory { RateUsUseCase(get()) }
     factory { ProcessManagerPreferencesUseCase(get()) }
 
     factory { GetBatteryInfoUseCase(get()) }

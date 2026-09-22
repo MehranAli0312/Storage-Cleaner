@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.PhotoGroupScreenHost
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BlurPhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarPhotoViewModel
@@ -33,6 +34,19 @@ fun SimilarPhotoScreen(
         viewModel = vm,
         defaultTitleRes = R.string.similar_photos,
         emptyMessageRes = R.string.no_similar_photos,
+    )
+}
+
+@Composable
+fun BlurPhotosScreen(
+    navController: NavHostController,
+    vm: BlurPhotoViewModel = koinViewModel(),
+) {
+    PhotoFlatListScreen(
+        navController = navController,
+        viewModel = vm,
+        defaultTitleRes = R.string.blur_photos,
+        emptyMessageRes = R.string.no_blur_photos,
     )
 }
 
