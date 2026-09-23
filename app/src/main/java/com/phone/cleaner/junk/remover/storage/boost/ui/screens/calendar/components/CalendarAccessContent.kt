@@ -1,5 +1,8 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components
 
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.GradientHeroSurface
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.heroTextStyle
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.pressTilt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +22,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.InfoTipCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.pressTilt
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DGlyphFit
@@ -39,7 +44,7 @@ internal fun CalendarAccessContent(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         item(key = "calendar_access_hero", contentType = "hero") {
-            CalendarHeroSurface(gradient = CalendarHubGradient) {
+            GradientHeroSurface(gradient = CalendarHubGradient, modifier = Modifier.pressTilt()) {
                 Box(modifier = Modifier.padding(18.dp)) {
                     HeroHeadline(
                         caption = stringResource(R.string.calendar_access_caption),
@@ -71,7 +76,7 @@ internal fun CalendarAccessContent(
             )
         }
         item(key = "calendar_access_tip", contentType = "tip") {
-            CalendarTipCard(
+            InfoTipCard(
                 iconRes = R.drawable.ic_hero_glyph_lock,
                 title = stringResource(R.string.calendar_privacy_title),
                 body = stringResource(R.string.calendar_privacy_body),

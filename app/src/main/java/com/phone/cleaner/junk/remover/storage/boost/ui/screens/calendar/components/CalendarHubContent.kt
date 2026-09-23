@@ -33,6 +33,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.InfoTipCard
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
@@ -85,19 +86,19 @@ internal fun CalendarHubContent(
             }
             item(key = "calendar_hub_tip", contentType = "tip") {
                 when {
-                    uiState.isLoading -> CalendarTipCard(
+                    uiState.isLoading -> InfoTipCard(
                         iconRes = R.drawable.ic_hero_glyph_lock,
                         title = stringResource(R.string.calendar_tip_scan_title),
                         body = stringResource(R.string.calendar_tip_scan_body),
                     )
 
-                    isClean -> CalendarTipCard(
+                    isClean -> InfoTipCard(
                         iconRes = R.drawable.ic_hero_sparkle,
                         title = stringResource(R.string.calendar_clean_tip_title),
                         body = stringResource(R.string.calendar_clean_tip_body),
                     )
 
-                    else -> CalendarTipCard(
+                    else -> InfoTipCard(
                         iconRes = R.drawable.ic_hero_sparkle,
                         title = stringResource(R.string.calendar_tip_peek_title),
                         body = stringResource(R.string.calendar_tip_peek_body),

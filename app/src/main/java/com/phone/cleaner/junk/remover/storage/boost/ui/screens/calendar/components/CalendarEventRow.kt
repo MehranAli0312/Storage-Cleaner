@@ -1,14 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -36,11 +28,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectionMark
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceCombinedClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.CalendarRowPosition
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.cardShape
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.hasBottomEdge
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.hasTopEdge
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.ListCardPosition
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.cardShape
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.hasBottomEdge
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.hasTopEdge
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
 private val InnerRowShape = RoundedCornerShape(16.dp)
@@ -53,7 +46,7 @@ internal fun CalendarEventRow(
     event: CalendarEvent,
     accent: Color,
     isSelected: Boolean,
-    position: CalendarRowPosition,
+    position: ListCardPosition,
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -153,40 +146,5 @@ private fun RecurrenceChip(label: String, accent: Color) {
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
-    }
-}
-
-@Composable
-internal fun SelectionMark(isSelected: Boolean, modifier: Modifier = Modifier) {
-    AnimatedContent(
-        targetState = isSelected,
-        modifier = modifier,
-        transitionSpec = {
-            scaleIn(spring(dampingRatio = Spring.DampingRatioMediumBouncy)) togetherWith scaleOut()
-        },
-        label = "calendarSelectionMark",
-    ) { selected ->
-        if (selected) {
-            Box(
-                modifier = Modifier
-                    .size(22.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.ic_check_mark),
-                    contentDescription = null,
-                    tint = Color.White,
-                    modifier = Modifier.size(14.dp),
-                )
-            }
-        } else {
-            Box(
-                modifier = Modifier
-                    .size(22.dp)
-                    .border(1.8.dp, AppTheme.extendedColors.checkboxUnchecked, CircleShape),
-            )
-        }
     }
 }

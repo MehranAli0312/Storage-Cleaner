@@ -1,5 +1,11 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components
 
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.GradientHeroSurface
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.HERO_TRACK_ALPHA
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.HeroBodyText
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.HeroCaptionText
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.heroTextStyle
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.pressTilt
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -37,12 +43,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.pressTilt
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.CalendarEventSection
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.CalendarSectionHeader
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.calendarRowPosition
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.listCardPosition
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.descriptionRes
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.palette
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.titleRes
@@ -114,7 +121,7 @@ internal fun CalendarCategoryDetail(
                     event = event,
                     accent = accent,
                     isSelected = event.id in uiState.selectedIds,
-                    position = calendarRowPosition(index, section.events.size),
+                    position = listCardPosition(index, section.events.size),
                     onClick = { onEventClick(event.id) },
                     onLongClick = { onEventLongClick(event) },
                 )
@@ -134,7 +141,10 @@ private fun DetailHero(
         targetValue = if (total > 0) selected.toFloat() / total else 0f,
         label = "calendarDetailProgress",
     )
-    CalendarHeroSurface(gradient = listOf(category.palette.start, category.palette.end)) {
+    GradientHeroSurface(
+        gradient = listOf(category.palette.start, category.palette.end),
+        modifier = Modifier.pressTilt(),
+    ) {
         Row(
             modifier = Modifier.padding(18.dp),
             verticalAlignment = Alignment.CenterVertically,

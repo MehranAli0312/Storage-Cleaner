@@ -2,12 +2,6 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.compone
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -19,22 +13,17 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -42,11 +31,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.Icon3D
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.FloatingIcon3D
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.HERO_TRACK_ALPHA
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.HeroBodyText
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.HeroCaptionText
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.GradientHeroSurface
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.heroTextStyle
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DGlyphFit
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DPalette
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.legendRes
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.palette
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.pressTilt
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.CalendarCleanerUiState
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Green
@@ -57,11 +52,7 @@ import java.text.NumberFormat
 internal val CalendarHubGradient = listOf(AppMainColor, Icon3DVioletEnd)
 private val CalendarCleanGradient = listOf(GreenLight, Green)
 private val SegmentShape = RoundedCornerShape(5.dp)
-private val HeroIconBoxSize = 84.dp
 private const val UNIT_ALPHA = 0.9f
-private const val REST_TILT = -8f
-private const val SWAY_TILT = 4f
-private const val SWAY_DURATION_MS = 2400
 
 private enum class HubHeroMode { Scanning, Found, Clean }
 
@@ -75,9 +66,9 @@ internal fun CalendarHubHero(
         uiState.totalCount == 0 -> HubHeroMode.Clean
         else -> HubHeroMode.Found
     }
-    CalendarHeroSurface(
+    GradientHeroSurface(
         gradient = if (mode == HubHeroMode.Clean) CalendarCleanGradient else CalendarHubGradient,
-        modifier = modifier,
+        modifier = modifier.pressTilt(),
     ) {
         AnimatedContent(
             targetState = mode,
@@ -196,42 +187,7 @@ private fun FloatingCalendarIcon(
     palette: Icon3DPalette = Icon3DPalette.Indigo,
     glyphFit: Icon3DGlyphFit = Icon3DGlyphFit.FullFace,
 ) {
-    val sway = rememberInfiniteTransition(label = "calendarIconSway")
-    val tilt by sway.animateFloat(
-        initialValue = REST_TILT,
-        targetValue = REST_TILT + SWAY_TILT,
-        animationSpec = infiniteRepeatable(
-            animation = tween(SWAY_DURATION_MS, easing = FastOutSlowInEasing),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "calendarIconTilt",
-    )
-    Box(
-        modifier = Modifier.size(HeroIconBoxSize),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon3D(
-            iconRes = iconRes,
-            palette = palette,
-            size = 60.dp,
-            glyphFit = glyphFit,
-            modifier = Modifier.graphicsLayer { rotationZ = tilt },
-        )
-        Sparkle(modifier = Modifier.align(Alignment.TopStart), size = 14)
-        Sparkle(modifier = Modifier
-            .align(Alignment.CenterEnd)
-            .offset(x = 4.dp), size = 10)
-    }
-}
-
-@Composable
-private fun Sparkle(modifier: Modifier, size: Int) {
-    Icon(
-        painter = painterResource(R.drawable.ic_hero_sparkle),
-        contentDescription = null,
-        tint = Color.White.copy(alpha = HERO_SECONDARY_ALPHA),
-        modifier = modifier.size(size.dp),
-    )
+    FloatingIcon3D(iconRes = iconRes, palette = palette, glyphFit = glyphFit)
 }
 
 @Composable

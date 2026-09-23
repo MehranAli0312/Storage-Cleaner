@@ -1,12 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -14,12 +9,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -40,9 +35,9 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationCli
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkCategoryCard
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkSectionHeader
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkStorageIndicator
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkCleanerContent
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkItemPeekDialog
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkScanAgainButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -57,6 +52,8 @@ fun JunkCleanerScreen(
     val permissionManager = LocalAppPermissionManager.current
     var appCacheAccessStep by remember { mutableStateOf<AppCacheAccessStep?>(null) }
     var showBrowserDataWarning by remember { mutableStateOf(false) }
+    var peekTypeName by rememberSaveable { mutableStateOf<String?>(null) }
+    var peekItemId by rememberSaveable { mutableStateOf<String?>(null) }
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -70,10 +67,14 @@ fun JunkCleanerScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-    ) {
+    fun requestAutomationAccess() {
+        val nextStep = AppCacheAccessStep.next(context)
+        if (nextStep == null) viewModel.syncAutomationAccess() else appCacheAccessStep = nextStep
+    }
+
+    val isClean = !uiState.isScanning && uiState.categories.all { it.items.isEmpty() }
+
+    Column(modifier = Modifier.fillMaxSize()) {
         AppBar(
             text = stringResource(R.string.cleaner),
             navItem = {
@@ -87,93 +88,64 @@ fun JunkCleanerScreen(
             menuItems = {},
         )
 
-        Column(
-            modifier = Modifier
-                .weight(1f)
-        ) {
-            LazyColumn(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(15.dp),
-            ) {
-                if (uiState.hasSelectedItems) {
-                    item(key = "junk_storage_indicator") {
-                        JunkStorageIndicator(
-                            modifier = Modifier.fillMaxWidth(),
-                            selectedCount = uiState.totalSelectedCount,
-                            totalSizeBytes = uiState.totalSelectedSizeBytes,
-                        )
-                    }
+        JunkCleanerContent(
+            uiState = uiState,
+            modifier = Modifier.weight(1f),
+            onExpandClick = viewModel::toggleCategoryExpand,
+            onSelectAllClick = viewModel::toggleCategorySelectAll,
+            onGroupToggle = viewModel::toggleGroupSelection,
+            onLockedClick = { type ->
+                if (type.requiresAutomationAccess) {
+                    requestAutomationAccess()
+                } else {
+                    permissionManager.openPermissionSettings(context, AppPermission.AllFilesAccess)
                 }
+            },
+            onItemClick = { category, item ->
+                viewModel.toggleItemSelection(category.type, item.id, item.id !in category.selectedIds)
+            },
+            onItemLongClick = { category, item ->
+                peekTypeName = category.type.name
+                peekItemId = item.id
+            },
+            onEnableAutoClean = ::requestAutomationAccess,
+        )
 
-                uiState.sections.forEach { section ->
-                    item(
-                        key = "section_header_${section.group.name}",
-                        contentType = "junk_section_header",
-                    ) {
-                        JunkSectionHeader(group = section.group)
-                    }
-
-                    items(
-                        items = section.categories,
-                        key = { "category_card_${it.type.name}" },
-                        contentType = { "junk_category" },
-                    ) { category ->
-                        JunkCategoryCard(
-                            category = category,
-                            isLocked = if (category.type.requiresAutomationAccess) {
-                                !uiState.hasAutomationAccess
-                            } else {
-                                !uiState.hasStorageAccess
-                            },
-                            onExpandClick = { viewModel.toggleCategoryExpand(category.type) },
-                            onSelectAllClick = { viewModel.toggleCategorySelectAll(category.type) },
-                            onLockedClick = {
-                                if (!category.type.requiresAutomationAccess) {
-                                    permissionManager.openPermissionSettings(
-                                        context,
-                                        AppPermission.AllFilesAccess,
-                                    )
-                                    return@JunkCategoryCard
-                                }
-                                val nextStep = AppCacheAccessStep.next(context)
-                                if (nextStep == null) {
-                                    viewModel.syncAutomationAccess()
-                                } else {
-                                    appCacheAccessStep = nextStep
-                                }
-                            },
-                            onItemSelectionChange = { itemId, isSelected ->
-                                viewModel.toggleItemSelection(
-                                    type = category.type,
-                                    itemId = itemId,
-                                    isSelected = isSelected,
-                                )
-                            },
-                        )
-                    }
-                }
-            }
-
-            SelectionActionBar(
-                visible = uiState.hasSelectedItems,
-                title = selectedItemsTitle(uiState.totalSelectedCount),
-                subtitle = uiState.totalSelectedSizeBytes.takeIf { it > 0L }?.let { freesSizeLabel(it) },
-                actionLabel = stringResource(R.string.clean),
-                actionIcon = null,
-                actionColor = MaterialTheme.colorScheme.primary,
-                enabled = !uiState.isCleaning,
-                onAction = {
-                    if (uiState.hasSelectedBrowserData) {
-                        showBrowserDataWarning = true
-                    } else {
-                        navController.navigateOnClick(NavRoute.CleanerProcessingScreenRoute.route)
-                    }
-                },
-            )
+        if (isClean) {
+            JunkScanAgainButton(onClick = viewModel::scanAll)
         }
+
+        SelectionActionBar(
+            visible = uiState.hasSelectedItems && !uiState.isScanning,
+            title = selectedItemsTitle(uiState.totalSelectedCount),
+            subtitle = uiState.totalSelectedSizeBytes.takeIf { it > 0L }?.let { freesSizeLabel(it) },
+            actionLabel = stringResource(R.string.clean),
+            actionIcon = R.drawable.ic_hero_sparkle,
+            actionColor = MaterialTheme.colorScheme.primary,
+            enabled = !uiState.isCleaning,
+            onAction = {
+                if (uiState.hasSelectedBrowserData) {
+                    showBrowserDataWarning = true
+                } else {
+                    navController.navigateOnClick(NavRoute.CleanerProcessingScreenRoute.route)
+                }
+            },
+        )
+    }
+
+    val peekCategory = peekTypeName?.let { name -> uiState.categories.firstOrNull { it.type.name == name } }
+    val peekItem = peekCategory?.items?.firstOrNull { it.id == peekItemId }
+    if (peekCategory != null && peekItem != null) {
+        JunkItemPeekDialog(
+            item = peekItem,
+            type = peekCategory.type,
+            isSelected = peekItem.id in peekCategory.selectedIds,
+            onDismiss = { peekItemId = null },
+            onToggle = {
+                viewModel.toggleItemSelection(peekCategory.type, peekItem.id, peekItem.id !in peekCategory.selectedIds)
+                peekItemId = null
+            },
+        )
     }
 
     DeleteConfirmationDialog(
@@ -193,4 +165,3 @@ fun JunkCleanerScreen(
         canOpenSettings = { navController.acceptNavigationClick() },
     )
 }
-

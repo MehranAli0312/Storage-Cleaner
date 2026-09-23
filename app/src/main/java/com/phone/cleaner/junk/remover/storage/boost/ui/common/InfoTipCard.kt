@@ -1,4 +1,4 @@
-package com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components
+package com.phone.cleaner.junk.remover.storage.boost.ui.common
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
@@ -23,11 +23,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.tileCardSurface
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
 @Composable
-internal fun CalendarTipCard(
+fun InfoTipCard(
     @DrawableRes iconRes: Int,
     title: String,
     body: String,

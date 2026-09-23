@@ -1,4 +1,4 @@
-package com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components
+package com.phone.cleaner.junk.remover.storage.boost.ui.common
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -23,17 +23,16 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.pressTilt
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
 private val HeroShape = RoundedCornerShape(24.dp)
 private const val LARGE_BUBBLE_ALPHA = 0.08f
 private const val SMALL_BUBBLE_ALPHA = 0.06f
-internal const val HERO_SECONDARY_ALPHA = 0.85f
-internal const val HERO_TRACK_ALPHA = 0.22f
+const val HERO_SECONDARY_ALPHA = 0.85f
+const val HERO_TRACK_ALPHA = 0.22f
 
 @Composable
-internal fun CalendarHeroSurface(
+fun GradientHeroSurface(
     gradient: List<Color>,
     modifier: Modifier = Modifier,
     content: @Composable BoxScope.() -> Unit,
@@ -42,7 +41,6 @@ internal fun CalendarHeroSurface(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .pressTilt()
             .shadow(
                 elevation = 10.dp,
                 shape = HeroShape,
@@ -71,7 +69,7 @@ internal fun CalendarHeroSurface(
 }
 
 @Composable
-internal fun HeroCaptionText(text: String, modifier: Modifier = Modifier) {
+fun HeroCaptionText(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         modifier = modifier,
@@ -82,7 +80,7 @@ internal fun HeroCaptionText(text: String, modifier: Modifier = Modifier) {
 }
 
 @Composable
-internal fun HeroBodyText(text: String, modifier: Modifier = Modifier, maxLines: Int = 1) {
+fun HeroBodyText(text: String, modifier: Modifier = Modifier, maxLines: Int = 1) {
     Text(
         text = text,
         modifier = modifier,
@@ -93,7 +91,7 @@ internal fun HeroBodyText(text: String, modifier: Modifier = Modifier, maxLines:
 }
 
 @Composable
-internal fun heroTextStyle(
+fun heroTextStyle(
     fontSize: TextUnit,
     fontWeight: FontWeight,
     alpha: Float = 1f,
