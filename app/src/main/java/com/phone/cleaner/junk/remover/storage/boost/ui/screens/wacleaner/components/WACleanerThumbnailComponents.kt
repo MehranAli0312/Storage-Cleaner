@@ -3,15 +3,11 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.compon
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -19,166 +15,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.net.toUri
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaEntity
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.BoxCard
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.PlaceHolder
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.data.docIconRes
-import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
-import java.io.File
 
-private val ThumbShape = RoundedCornerShape(12.dp)
-private val ThumbSize = 96.dp
-
-internal fun placeholderResFor(mediaType: WhatsAppMediaType): Int = when (mediaType) {
-    WhatsAppMediaType.IMAGE -> R.drawable.place_image
-    WhatsAppMediaType.VIDEO -> R.drawable.place_video
-    WhatsAppMediaType.AUDIO -> R.drawable.ic_audio
-    WhatsAppMediaType.DOCUMENT -> R.drawable.no_data
-}
-
-@Composable
-internal fun ThumbnailRow(
-    items: List<WhatsAppMediaEntity>,
-    onPlay: (String) -> Unit,
-    onPreview: (String) -> Unit,
-) {
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(15.dp)) {
-        items(items = items.take(20), key = { it.path }) { entity ->
-            MediaThumbnail(entity = entity, onPlay = onPlay, onPreview = onPreview)
-        }
-    }
-}
-
-@Composable
-internal fun MediaThumbnail(
-    entity: WhatsAppMediaEntity,
-    onPlay: (String) -> Unit,
-    onPreview: (String) -> Unit,
-) {
-    val thumbSize = Modifier
-        .size(ThumbSize)
-        .clip(ThumbShape)
-
-    when (entity.mediaType) {
-        WhatsAppMediaType.IMAGE -> {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(File(entity.path))
-                    .crossfade(true)
-                    .build(),
-                contentDescription = entity.name,
-                contentScale = ContentScale.Crop,
-                modifier = thumbSize
-                    .background(
-                        MaterialTheme.colorScheme.secondaryContainer,
-                        ThumbShape
-                    )
-                    .bounceClick { onPreview(entity.path) },
-                error = painterResource(R.drawable.place_image),
-            )
-        }
-
-        WhatsAppMediaType.VIDEO -> {
-            Box(
-                modifier = thumbSize.background(
-                    MaterialTheme.colorScheme.secondaryContainer,
-                    ThumbShape
-                ),
-                contentAlignment = Alignment.Center,
-            ) {
-                val videoModel = entity.thumbnailPath
-                    ?.let { path -> if (path.startsWith("content://")) path.toUri() else File(path) }
-                    ?: File(entity.path)
-
-                AsyncImage(
-                    model = ImageRequest.Builder(LocalContext.current)
-                        .data(videoModel)
-                        .crossfade(true)
-                        .build(),
-                    contentDescription = entity.name,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize(),
-                    error = painterResource(R.drawable.place_video),
-                )
-
-                Image(
-                    painter = painterResource(R.drawable.ic_video_play),
-                    contentDescription = stringResource(R.string.video),
-                    modifier = Modifier
-                        .size(26.dp)
-                        .bounceClick { onPlay(entity.path) },
-                )
-            }
-        }
-
-        WhatsAppMediaType.AUDIO -> {
-            Box(
-                modifier = Modifier
-                    .clip(ThumbShape)
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .padding(13.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    painter = painterResource(R.drawable.ic_audio),
-                    contentDescription = stringResource(R.string.audio),
-                    modifier = Modifier.size(34.dp),
-                )
-            }
-        }
-
-        WhatsAppMediaType.DOCUMENT -> {
-            Box(
-                modifier = Modifier
-                    .clip(ThumbShape)
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .padding(13.dp),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    painter = painterResource(docIconRes(File(entity.path).extension.lowercase())),
-                    contentDescription = entity.name,
-                    modifier = Modifier.size(34.dp),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-internal fun ShimmerThumbnailRow(mediaType: WhatsAppMediaType) {
-    val placeholderRes = placeholderResFor(mediaType)
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(15.dp)) {
-        items(4) {
-            BoxCard(
-                modifier = Modifier
-                    .size(ThumbSize)
-                    .clip(ThumbShape),
-            ) {
-                PlaceHolder(placeholderRes)
-            }
-        }
-    }
-}
+private val HintShape = RoundedCornerShape(12.dp)
 
 @Composable
 internal fun EmptyMediaHint(type: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(ThumbShape)
+            .clip(HintShape)
             .background(MaterialTheme.colorScheme.secondaryContainer)
             .padding(13.dp),
         verticalAlignment = Alignment.CenterVertically,

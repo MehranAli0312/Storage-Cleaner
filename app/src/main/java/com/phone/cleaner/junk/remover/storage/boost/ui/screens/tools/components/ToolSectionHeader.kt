@@ -21,10 +21,10 @@ fun ToolSectionHeader(
         text = stringResource(titleRes),
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 4.dp, top = 8.dp),
+            .padding(start = 4.dp, top = 8.dp, bottom = 10.dp),
         style = MaterialTheme.typography.titleMedium.copy(
             fontWeight = FontWeight.Bold,
-            fontSize = 18.sp,
+            fontSize = 17.sp,
             color = MaterialTheme.colorScheme.onBackground,
         ),
     )

@@ -4,47 +4,44 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.OnResumeEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.OnResumeEffect
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeFeatures
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.duplicateDocumentCardState
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.duplicateGroupCardState
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureCardState
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureEmptyType
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateCategoryCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateHubHero
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateHubTipCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models.DuplicateCategory
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models.DuplicateCategoryItem
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models.toCategoryStatus
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateAudioViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateFileViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateVideoViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateDocumentUiState
-import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 import org.koin.androidx.compose.koinViewModel
-
-private data class DuplicateFeature(
-    val key: String,
-    val title: String,
-    val cardState: HomeFeatureCardState,
-    val route: String,
-)
 
 @Composable
 fun RemoveDuplicateScreen(
@@ -57,10 +54,10 @@ fun RemoveDuplicateScreen(
     val context = LocalContext.current
     val permissionManager = LocalAppPermissionManager.current
 
-    val duplicatePhotoUiState by duplicatePhotoViewModel.uiState.collectAsStateWithLifecycle()
-    val duplicateVideoUiState by duplicateVideoViewModel.uiState.collectAsStateWithLifecycle()
-    val duplicateAudioUiState by duplicateAudioViewModel.uiState.collectAsStateWithLifecycle()
-    val duplicateFileUiState by duplicateFileViewModel.uiState.collectAsStateWithLifecycle()
+    val photoState by duplicatePhotoViewModel.uiState.collectAsStateWithLifecycle()
+    val videoState by duplicateVideoViewModel.uiState.collectAsStateWithLifecycle()
+    val audioState by duplicateAudioViewModel.uiState.collectAsStateWithLifecycle()
+    val fileState by duplicateFileViewModel.uiState.collectAsStateWithLifecycle()
 
     OnResumeEffect {
         duplicatePhotoViewModel.loadGroups(context)
@@ -69,47 +66,15 @@ fun RemoveDuplicateScreen(
         duplicateFileViewModel.loadDuplicates(context)
     }
 
-    val features = listOf(
-        DuplicateFeature(
-            key = "duplicate_photos",
-            title = stringResource(R.string.dup_photos),
-            cardState = duplicateGroupCardState(
-                uiState = duplicatePhotoUiState,
-                groups = (duplicatePhotoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty(),
-                emptyType = HomeFeatureEmptyType.Photo,
-            ),
-            route = NavRoute.DuplicatePhotoScreenRoute.route,
-        ),
-        DuplicateFeature(
-            key = "duplicate_videos",
-            title = stringResource(R.string.dup_videos),
-            cardState = duplicateGroupCardState(
-                uiState = duplicateVideoUiState,
-                groups = (duplicateVideoUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty(),
-                emptyType = HomeFeatureEmptyType.Video,
-            ),
-            route = NavRoute.DuplicateVideoScreenRoute.route,
-        ),
-        DuplicateFeature(
-            key = "duplicate_audios",
-            title = stringResource(R.string.dup_audios),
-            cardState = duplicateGroupCardState(
-                uiState = duplicateAudioUiState,
-                groups = (duplicateAudioUiState as? DuplicateMediaUiState.Content)?.groups.orEmpty(),
-                emptyType = HomeFeatureEmptyType.Audio,
-            ),
-            route = NavRoute.DuplicateAudioScreenRoute.route,
-        ),
-        DuplicateFeature(
-            key = "duplicate_files",
-            title = stringResource(R.string.dup_files),
-            cardState = duplicateDocumentCardState(
-                uiState = duplicateFileUiState,
-                groups = (duplicateFileUiState as? DuplicateDocumentUiState.Content)?.groups.orEmpty(),
-            ),
-            route = NavRoute.DuplicateFileScreenRoute.route,
-        ),
-    )
+    val items = remember(photoState, videoState, audioState, fileState) {
+        listOf(
+            DuplicateCategoryItem(DuplicateCategory.PHOTOS, photoState.toCategoryStatus()),
+            DuplicateCategoryItem(DuplicateCategory.VIDEOS, videoState.toCategoryStatus()),
+            DuplicateCategoryItem(DuplicateCategory.AUDIO, audioState.toCategoryStatus()),
+            DuplicateCategoryItem(DuplicateCategory.FILES, fileState.toCategoryStatus()),
+        )
+    }
+    val totalReclaimableBytes = items.sumOf { it.reclaimableBytes }
 
     Column(modifier = Modifier.fillMaxSize()) {
         AppBar(
@@ -128,26 +93,39 @@ fun RemoveDuplicateScreen(
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
-            horizontalArrangement = Arrangement.spacedBy(15.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            items(
-                items = features,
-                key = { it.key },
-                contentType = { "duplicate_feature" },
-            ) { feature ->
-                HomeFeatures(
-                    title = feature.title,
-                    cardState = feature.cardState,
+            item(key = "hero", span = { GridItemSpan(maxLineSpan) }) {
+                DuplicateHubHero(items = items)
+            }
+            item(key = "categories_title", span = { GridItemSpan(maxLineSpan) }) {
+                Text(
+                    text = stringResource(R.string.dup_hub_categories),
+                    modifier = Modifier.padding(top = 4.dp),
+                    style = MaterialTheme.typography.titleMedium.copy(
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    ),
+                )
+            }
+            items(items = items, key = { it.category.name }) { item ->
+                DuplicateCategoryCard(
+                    item = item,
+                    totalReclaimableBytes = totalReclaimableBytes,
                     onClick = {
                         if (navController.acceptNavigationClick()) {
-                            permissionManager.runWithRoute(feature.route) {
-                                navController.navigate(feature.route)
+                            permissionManager.runWithRoute(item.category.route) {
+                                navController.navigate(item.category.route)
                             }
                         }
                     },
                 )
+            }
+            item(key = "tip", span = { GridItemSpan(maxLineSpan) }) {
+                DuplicateHubTipCard()
             }
         }
     }

@@ -179,6 +179,7 @@ fun HomeScreen(
                         appCacheAccessStep = nextStep
                     }
                 },
+                onRescanClick = viewModel::scanAll,
             ) {
                 if (navController.acceptNavigationClick()) {
                     permissionManager.runWithRoute(NavRoute.JunkCleanerScreenRoute.route) {

@@ -10,10 +10,11 @@ sealed interface HomeJunkTileValue {
 fun homeJunkTileValue(
     hasAccess: Boolean,
     isScanning: Boolean,
+    isGroupScanned: Boolean,
     sizeBytes: Long,
 ): HomeJunkTileValue = when {
     !hasAccess -> HomeJunkTileValue.PermissionRequired
+    isScanning && !isGroupScanned -> HomeJunkTileValue.Scanning
     sizeBytes > 0L -> HomeJunkTileValue.Size(sizeBytes)
-    isScanning -> HomeJunkTileValue.Scanning
     else -> HomeJunkTileValue.Empty
 }

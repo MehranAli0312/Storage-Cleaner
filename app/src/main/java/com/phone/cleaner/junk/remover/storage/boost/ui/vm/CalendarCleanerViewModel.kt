@@ -37,49 +37,49 @@ class CalendarCleanerViewModel(
         }
     }
 
-    fun toggleCategoryExpand(category: CalendarJunkCategory) {
-        _uiState.update { state ->
-            state.copy(
-                collapsedCategories = if (category in state.collapsedCategories) {
-                    state.collapsedCategories - category
-                } else {
-                    state.collapsedCategories + category
-                },
-            )
-        }
+    fun openCategory(category: CalendarJunkCategory) {
+        _uiState.update { it.copy(openCategory = category, accountFilter = null) }
     }
 
-    fun toggleEvent(eventId: Long, selected: Boolean) {
+    fun closeCategory() {
+        _uiState.update { it.copy(openCategory = null, accountFilter = null) }
+    }
+
+    fun selectAccount(accountName: String?) {
+        _uiState.update { it.copy(accountFilter = accountName) }
+    }
+
+    fun toggleEvent(eventId: Long) {
         _uiState.update { state ->
             state.copy(
-                selectedIds = if (selected) {
-                    state.selectedIds + eventId
-                } else {
+                selectedIds = if (eventId in state.selectedIds) {
                     state.selectedIds - eventId
+                } else {
+                    state.selectedIds + eventId
                 },
             )
         }
     }
 
-    fun toggleCategorySelectAll(category: CalendarJunkCategory) {
+    fun toggleEvents(eventIds: Collection<Long>) {
+        if (eventIds.isEmpty()) return
         _uiState.update { state ->
-            val ids = state.junk.events(category).mapTo(mutableSetOf()) { it.id }
-            if (ids.isEmpty()) {
-                state
-            } else {
-                state.copy(
-                    selectedIds = if (state.isCategoryFullySelected(category)) {
-                        state.selectedIds - ids
-                    } else {
-                        state.selectedIds + ids
-                    },
-                )
-            }
+            state.copy(
+                selectedIds = if (state.selectedIds.containsAll(eventIds)) {
+                    state.selectedIds - eventIds.toSet()
+                } else {
+                    state.selectedIds + eventIds
+                },
+            )
         }
     }
 
-    suspend fun deleteSelected(): Int {
-        val ids = _uiState.value.selectedIds.toList()
+    suspend fun deleteSelected(): Int = deleteEvents(_uiState.value.selectedIds.toList())
+
+    suspend fun deleteCategory(category: CalendarJunkCategory): Int =
+        deleteEvents(_uiState.value.junk.events(category).map { it.id })
+
+    private suspend fun deleteEvents(ids: List<Long>): Int {
         if (ids.isEmpty()) return 0
         val events = deleteCalendarEventsUseCase(ids)
         applyScan(events, clearSelection = true)
@@ -102,6 +102,7 @@ class CalendarCleanerViewModel(
                 } else {
                     state.selectedIds.intersect(junk.allEventIds)
                 },
+                openCategory = state.openCategory?.takeIf { junk.count(it) > 0 },
             )
         }
     }

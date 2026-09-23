@@ -129,6 +129,7 @@ class InstalledAppsScanner(
             versionName = packageInfo.versionName.orEmpty(),
             versionCode = versionCode,
             lastUpdateTimeMs = packageInfo.lastUpdateTime,
+            firstInstallTimeMs = packageInfo.firstInstallTime,
             isForceStopped = appInfo.flags and ApplicationInfo.FLAG_STOPPED != 0,
             isRecentlyActive = isRecentlyActive,
             isLauncherApp = isLauncherApp,

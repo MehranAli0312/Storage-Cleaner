@@ -177,7 +177,6 @@
     <string name="permission_notification_access_message">通知の読み取りとブロックには権限が必要です。</string>
     <string name="permission_calendar_title">カレンダーへのアクセスが必要です</string>
     <string name="permission_calendar_message">カレンダーを散らかしている古い予定、誕生日、リマインダーを見つけます。</string>
-    <string name="usage_access_permission_required">インストール済みアプリを一覧表示するには使用状況へのアクセスが必要です。</string>
     <string name="go">移動</string>
     <string name="allow">許可</string>
 
@@ -302,6 +301,10 @@
     <string name="contact_count_label">連絡先: %1$d</string>
     <string name="contact_group_count_label">グループ: %1$d</string>
     <string name="contact_backup_count_label">バックアップ: %1$d</string>
+    <string name="contact_summary_title">アドレス帳</string>
+    <string name="contact_summary_subtitle">この端末の連絡先</string>
+    <string name="contact_summary_duplicates">重複: %1$d</string>
+    <string name="contact_summary_incomplete">不完全: %1$d</string>
     <string name="unselect_all">選択をすべて解除</string>
     <string name="allow_access">アクセスを許可</string>
     <string name="contact_need_access_title">スキャンを開始するにはアクセス許可が必要です</string>
@@ -479,7 +482,6 @@
     <string name="app_usage_week_range">%1$s～%2$s</string>
     <string name="app_usage_week_day_format">M月d日</string>
     <string name="app_usage_this_week">今週</string>
-    <string name="app_usage_all_apps">すべてのアプリ (%1$d)</string>
     <string name="app_usage_app_details">アプリの詳細</string>
     <string name="app_usage_unavailable">—</string>
     <string name="app_usage_error">この端末では使用状況データを取得できません</string>
@@ -665,6 +667,24 @@
     <string name="fix_value_minutes">%1$d分</string>
     <string name="fix_value_seconds">%1$d秒</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">スマホをチェックしています</string>
+    <string name="fix_scan_subtitle">端末が実際に測定できる情報だけを読み取ります</string>
+    <string name="fix_scan_progress">%2$d件中%1$d件のチェック完了</string>
+    <string name="fix_check_storage">ストレージ容量</string>
+    <string name="fix_check_battery">バッテリーと温度</string>
+    <string name="fix_check_display">画面の明るさとスリープ</string>
+    <string name="fix_check_cpu">プロセッサの負荷</string>
+    <string name="fix_check_network">インターネット接続</string>
+    <string name="fix_check_running_apps">バックグラウンドで動作中のアプリ</string>
+    <string name="fix_check_installed_apps">最近使っていないアプリ</string>
+    <string name="fix_check_day_usage">今日のアプリの利用状況</string>
+    <string name="fix_check_mobile_data">今月のモバイルデータ</string>
+    <string name="fix_result_ready">診断完了</string>
+    <string name="fix_result_findings">検出結果</string>
+    <string name="fix_result_steps">解決のステップ</string>
+    <string name="fix_verify_subtitle">端末で変化したこと</string>
+    <string name="fix_verify_improved">改善</string>
+    <string name="fix_verify_unchanged">変化なし</string>
     <string name="app_notification">アプリの通知</string>
 
     <string name="notif_channel_storage">ストレージとクリーニング</string>
@@ -729,4 +749,26 @@
     <string name="permission_guide_app_details">[権限] &gt; [%1$s] &gt; [許可] をタップしてください。</string>
     <string name="permission_guide_storage">ストレージ</string>
     <string name="permission_guide_calendar">カレンダー</string>
+    <string name="onboard_continue">続ける</string>
+    <string name="onboard_clean_title">ディープクリーン、</string>
+    <string name="onboard_clean_highlight">ワンタップで</string>
+    <string name="onboard_clean_description">不要ファイルや残ったキャッシュ、隠れたゴミを一掃して、数GBの空き容量をすぐに取り戻しましょう。</string>
+    <string name="onboard_clean_stat_junk">不要ファイル</string>
+    <string name="onboard_clean_stat_junk_value">2.4 GB</string>
+    <string name="onboard_clean_stat_cache">アプリキャッシュ</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">速度アップ、</string>
+    <string name="onboard_boost_highlight">メモリを解放</string>
+    <string name="onboard_boost_description">メモリを消費するアプリを終了してRAMを解放し、購入初日のような速さと滑らかさを取り戻します。</string>
+    <string name="onboard_boost_stat_ram">解放したRAM</string>
+    <string name="onboard_boost_stat_ram_value">+1.2 GB</string>
+    <string name="onboard_boost_stat_performance">パフォーマンス</string>
+    <string name="onboard_boost_stat_performance_value">68%高速化</string>
+    <string name="onboard_privacy_title">安全・プライベート、</string>
+    <string name="onboard_privacy_highlight">いつも保護</string>
+    <string name="onboard_privacy_description">スキャンはすべて端末上で実行されます。写真、ファイル、データが端末の外に出ることはありません。</string>
+    <string name="onboard_privacy_stat_scan">端末内スキャン</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">共有データ</string>
+    <string name="onboard_privacy_stat_shared_value">0 バイト</string>
 </resources>

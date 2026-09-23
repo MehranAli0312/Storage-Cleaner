@@ -177,7 +177,6 @@
     <string name="permission_notification_access_message">Cần quyền để đọc và chặn thông báo.</string>
     <string name="permission_calendar_title">Cần quyền truy cập lịch</string>
     <string name="permission_calendar_message">Tìm sự kiện cũ, sinh nhật và lời nhắc đang làm đầy lịch.</string>
-    <string name="usage_access_permission_required">Cần quyền truy cập dữ liệu sử dụng để hiển thị các ứng dụng đã cài.</string>
     <string name="go">Đi tới</string>
     <string name="allow">Cho phép</string>
 
@@ -302,6 +301,10 @@
     <string name="contact_count_label">Liên hệ: %1$d</string>
     <string name="contact_group_count_label">Nhóm: %1$d</string>
     <string name="contact_backup_count_label">Bản sao lưu: %1$d</string>
+    <string name="contact_summary_title">Danh bạ của bạn</string>
+    <string name="contact_summary_subtitle">liên hệ trên thiết bị này</string>
+    <string name="contact_summary_duplicates">Trùng lặp: %1$d</string>
+    <string name="contact_summary_incomplete">Chưa đầy đủ: %1$d</string>
     <string name="unselect_all">Bỏ chọn tất cả</string>
     <string name="allow_access">Cho phép truy cập</string>
     <string name="contact_need_access_title">Chúng tôi cần quyền truy cập để bắt đầu quét</string>
@@ -479,7 +482,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d/M</string>
     <string name="app_usage_this_week">Tuần này</string>
-    <string name="app_usage_all_apps">Tất cả ứng dụng (%1$d)</string>
     <string name="app_usage_app_details">Chi tiết ứng dụng</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Dữ liệu sử dụng không có trên thiết bị này</string>
@@ -665,6 +667,24 @@
     <string name="fix_value_minutes">%1$d phút</string>
     <string name="fix_value_seconds">%1$d giây</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Đang kiểm tra điện thoại</string>
+    <string name="fix_scan_subtitle">Chúng tôi chỉ đọc những gì thiết bị thực sự đo được</string>
+    <string name="fix_scan_progress">Đã xong %1$d/%2$d mục kiểm tra</string>
+    <string name="fix_check_storage">Dung lượng lưu trữ</string>
+    <string name="fix_check_battery">Pin và nhiệt độ</string>
+    <string name="fix_check_display">Độ sáng và thời gian tắt màn hình</string>
+    <string name="fix_check_cpu">Tải bộ xử lý</string>
+    <string name="fix_check_network">Kết nối internet</string>
+    <string name="fix_check_running_apps">Ứng dụng chạy nền</string>
+    <string name="fix_check_installed_apps">Ứng dụng lâu không dùng</string>
+    <string name="fix_check_day_usage">Hoạt động ứng dụng hôm nay</string>
+    <string name="fix_check_mobile_data">Dữ liệu di động tháng này</string>
+    <string name="fix_result_ready">Đã có kết quả chẩn đoán</string>
+    <string name="fix_result_findings">Phát hiện</string>
+    <string name="fix_result_steps">Các bước khắc phục</string>
+    <string name="fix_verify_subtitle">Đây là những gì đã thay đổi trên thiết bị</string>
+    <string name="fix_verify_improved">Đã cải thiện</string>
+    <string name="fix_verify_unchanged">Không thay đổi</string>
     <string name="app_notification">Thông báo ứng dụng</string>
 
     <string name="notif_channel_storage">Bộ nhớ &amp; dọn dẹp</string>
@@ -734,4 +754,26 @@
     <string name="permission_guide_app_details">Nhấn Quyền &gt; %1$s &gt; Cho phép.</string>
     <string name="permission_guide_storage">Bộ nhớ</string>
     <string name="permission_guide_calendar">Lịch</string>
+    <string name="onboard_continue">Tiếp tục</string>
+    <string name="onboard_clean_title">Dọn sạch sâu,</string>
+    <string name="onboard_clean_highlight">chỉ một chạm</string>
+    <string name="onboard_clean_description">Quét sạch tệp rác, bộ nhớ đệm còn sót và rác ẩn để lấy lại hàng gigabyte dung lượng ngay lập tức.</string>
+    <string name="onboard_clean_stat_junk">Tệp rác</string>
+    <string name="onboard_clean_stat_junk_value">2,4 GB</string>
+    <string name="onboard_clean_stat_cache">Bộ nhớ đệm ứng dụng</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">Tăng tốc độ,</string>
+    <string name="onboard_boost_highlight">giải phóng bộ nhớ</string>
+    <string name="onboard_boost_description">Đóng các ứng dụng ngốn bộ nhớ và giải phóng RAM để điện thoại nhanh và mượt như ngày đầu.</string>
+    <string name="onboard_boost_stat_ram">RAM đã giải phóng</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 GB</string>
+    <string name="onboard_boost_stat_performance">Hiệu năng</string>
+    <string name="onboard_boost_stat_performance_value">Nhanh hơn 68%</string>
+    <string name="onboard_privacy_title">An toàn &amp; riêng tư,</string>
+    <string name="onboard_privacy_highlight">luôn được bảo vệ</string>
+    <string name="onboard_privacy_description">Mọi lần quét đều chạy ngay trên thiết bị của bạn. Ảnh, tệp và dữ liệu của bạn không bao giờ rời khỏi điện thoại.</string>
+    <string name="onboard_privacy_stat_scan">Quét trên thiết bị</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">Dữ liệu chia sẻ</string>
+    <string name="onboard_privacy_stat_shared_value">0 byte</string>
 </resources>

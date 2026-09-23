@@ -1,5 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.process
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,10 +18,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.SnapshotStateSet
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -27,31 +31,29 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
+import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectionActionBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListEmptyHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateClearingBackStack
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.components.UsageAccessRequiredHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerAccessibilitySheet
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerAppList
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerEmptyHint
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerListShimmer
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerPropertiesSheet
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerQuickActionsDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerAccessibility
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerAppActions
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerPropertyAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerSession
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProcessManagerViewModel
-import com.example.common.showToast
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import java.text.NumberFormat
 
 @Composable
 fun ProcessManagerScreen(
@@ -70,11 +72,9 @@ fun ProcessManagerScreen(
     val selectedPackages = remember { SnapshotStateSet<String>() }
     var pendingStopRequest by remember { mutableStateOf(false) }
     var showAccessibilitySheet by remember { mutableStateOf(false) }
-    var propertiesApp by remember { mutableStateOf<AppInfo?>(null) }
+    var peekPackage by remember { mutableStateOf<String?>(null) }
 
     val runningApps = uiState.apps
-
-    val selectAppsToast = stringResource(R.string.select_apps_to_stop)
 
     LaunchedEffect(Unit) { permissionManager.refresh() }
 
@@ -104,8 +104,9 @@ fun ProcessManagerScreen(
     }
 
     val skipStartIntro by vm.skipStartIntro.collectAsStateWithLifecycle()
-    val selectedCount = selectedPackages.size
-    val allSelected = runningApps.isNotEmpty() && selectedCount == runningApps.size
+    val selectedApps = runningApps.filter { it.packageName in selectedPackages }
+    val isSelectionMode = selectedApps.isNotEmpty()
+    val allSelected = runningApps.isNotEmpty() && selectedApps.size == runningApps.size
 
     val stopState by ProcessManagerSession.state.collectAsStateWithLifecycle()
     LaunchedEffect(stopState.isFinished) {
@@ -117,14 +118,18 @@ fun ProcessManagerScreen(
     }
 
     fun beginStopRun() {
-        val selectedApps = runningApps.filter { it.packageName in selectedPackages }
-        if (selectedApps.isEmpty()) return
-        ProcessManagerSession.prepare(selectedApps)
+        val appsToStop = runningApps.filter { it.packageName in selectedPackages }
+        if (appsToStop.isEmpty()) return
+        ProcessManagerSession.prepare(appsToStop)
         if (skipStartIntro) {
             ProcessManagerAppActions.startForceStopRun(context)
         } else {
             navController.navigate(NavRoute.ProcessManagerStartScreenRoute.route)
         }
+    }
+
+    fun toggleSelection(packageName: String) {
+        if (!selectedPackages.remove(packageName)) selectedPackages.add(packageName)
     }
 
     DisposableEffect(lifecycleOwner, skipStartIntro) {
@@ -144,19 +149,29 @@ fun ProcessManagerScreen(
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    BackHandler(enabled = isSelectionMode) {
+        selectedPackages.clear()
+    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
             .navigationBarsPadding(),
     ) {
         AppBar(
-            text = stringResource(R.string.process_manager),
+            text = if (isSelectionMode) {
+                stringResource(R.string.n_selected, selectedApps.size)
+            } else {
+                stringResource(R.string.process_manager)
+            },
             navItem = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_back),
-                    contentDescription = stringResource(R.string.back),
+                    painter = painterResource(if (isSelectionMode) R.drawable.ic_close else R.drawable.ic_back),
+                    contentDescription = stringResource(if (isSelectionMode) R.string.clear_selection else R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
+                    modifier = Modifier.bounceClick {
+                        if (isSelectionMode) selectedPackages.clear() else navController.popBackStackOnClick()
+                    },
                 )
             },
             menuItems = if (hasUsageAccess && runningApps.isNotEmpty()) {
@@ -177,52 +192,57 @@ fun ProcessManagerScreen(
             },
         )
 
-        when {
-            !hasUsageAccess -> UsageAccessRequiredHint(
-                modifier = Modifier.weight(1f),
-                onAllowClick = {
-                    if (navController.acceptNavigationClick()) {
-                        permissionManager.openPermissionSettings(context, AppPermission.UsageAccess)
-                    }
-                },
-            )
-
-            uiState.isLoading -> ProcessManagerListShimmer(modifier = Modifier.weight(1f))
-            uiState.isEmpty -> ProcessManagerEmptyHint(modifier = Modifier.weight(1f))
-            else -> {
-                ProcessManagerAppList(
-                    modifier = Modifier.weight(1f),
-                    apps = runningApps,
-                    selectedPackages = selectedPackages,
-                    onToggle = { pkg ->
-                        if (pkg in selectedPackages) {
-                            selectedPackages.remove(pkg)
-                        } else {
-                            selectedPackages.add(pkg)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .weight(1f),
+        ) {
+            when {
+                !hasUsageAccess -> PermissionNoticeCard(
+                    permission = AppPermission.UsageAccess,
+                    pulseTrigger = permissionUiState.pulseTrigger,
+                    onGoClick = {
+                        if (navController.acceptNavigationClick()) {
+                            permissionManager.openPermissionSettings(context, AppPermission.UsageAccess)
                         }
                     },
-                    onMenuClick = { propertiesApp = it },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+
+                uiState.isLoading -> AppListShimmer(modifier = Modifier.fillMaxSize())
+
+                uiState.isEmpty -> AppListEmptyHint(
+                    message = stringResource(R.string.no_apps_found),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+
+                else -> ProcessManagerAppList(
+                    modifier = Modifier.fillMaxSize(),
+                    apps = runningApps,
+                    selectedPackages = selectedPackages,
+                    onToggle = ::toggleSelection,
+                    onPeek = { peekPackage = it.packageName },
                 )
             }
-        }
 
-        if (hasUsageAccess) {
-            AppButton(
-                text = stringResource(R.string.stop),
-                onClick = {
-                    if (selectedCount == 0) {
-                        context.showToast(selectAppsToast)
-                        return@AppButton
-                    }
+            SelectionActionBar(
+                visible = hasUsageAccess && isSelectionMode,
+                title = pluralStringResource(
+                    R.plurals.am_apps_selected,
+                    selectedApps.size,
+                    NumberFormat.getIntegerInstance().format(selectedApps.size),
+                ),
+                actionLabel = stringResource(R.string.stop),
+                actionIcon = R.drawable.ic_app_action_stop,
+                actionColor = MaterialTheme.colorScheme.primary,
+                onAction = {
                     if (!ProcessManagerAccessibility.isForceStopServiceEnabled(context)) {
                         showAccessibilitySheet = true
-                        return@AppButton
+                    } else if (navController.acceptNavigationClick()) {
+                        beginStopRun()
                     }
-                    if (navController.acceptNavigationClick()) beginStopRun()
                 },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 15.dp),
+                modifier = Modifier.align(Alignment.BottomCenter),
             )
         }
     }
@@ -238,29 +258,21 @@ fun ProcessManagerScreen(
         },
     )
 
-    ProcessManagerPropertiesSheet(
-        app = propertiesApp,
-        onDismiss = { propertiesApp = null },
-        onAction = { action ->
-            val app = propertiesApp ?: return@ProcessManagerPropertiesSheet
-            if (navController.acceptNavigationClick()) {
-                when (action) {
-                    ProcessManagerPropertyAction.Settings ->
-                        ProcessManagerAppActions.openSettings(context, app.packageName)
-
-                    ProcessManagerPropertyAction.Uninstall ->
-                        ProcessManagerAppActions.uninstall(context, app.packageName)
-
-                    ProcessManagerPropertyAction.ShareApk ->
-                        scope.launch { ProcessManagerAppActions.shareApk(context, app) }
-
-                    ProcessManagerPropertyAction.GooglePlay ->
-                        ProcessManagerAppActions.openPlayStore(context, app.packageName)
-
-                    ProcessManagerPropertyAction.Open ->
-                        ProcessManagerAppActions.launchApp(context, app.packageName)
-                }
-            }
-        },
-    )
+    val peekApp = peekPackage?.let { packageName -> runningApps.find { it.packageName == packageName } }
+    if (peekApp != null) {
+        fun runAppAction(action: () -> Unit) {
+            if (navController.acceptNavigationClick()) action()
+        }
+        ProcessManagerQuickActionsDialog(
+            app = peekApp,
+            isSelected = peekApp.packageName in selectedPackages,
+            onDismiss = { peekPackage = null },
+            onToggleSelect = { toggleSelection(peekApp.packageName) },
+            onOpen = { runAppAction { ProcessManagerAppActions.launchApp(context, peekApp.packageName) } },
+            onAppInfo = { runAppAction { ProcessManagerAppActions.openSettings(context, peekApp.packageName) } },
+            onGooglePlay = { runAppAction { ProcessManagerAppActions.openPlayStore(context, peekApp.packageName) } },
+            onShareApk = { runAppAction { scope.launch { ProcessManagerAppActions.shareApk(context, peekApp) } } },
+            onUninstall = { runAppAction { ProcessManagerAppActions.uninstall(context, peekApp.packageName) } },
+        )
+    }
 }

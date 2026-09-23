@@ -180,7 +180,6 @@
     <string name="permission_notification_access_message">Нужно разрешение на чтение и блокировку уведомлений.</string>
     <string name="permission_calendar_title">Нужен доступ к календарю</string>
     <string name="permission_calendar_message">Найдите старые события, дни рождения и напоминания, загромождающие календарь.</string>
-    <string name="usage_access_permission_required">Для отображения установленных приложений требуется доступ к данным об использовании.</string>
     <string name="go">Перейти</string>
     <string name="allow">Разрешить</string>
 
@@ -305,6 +304,10 @@
     <string name="contact_count_label">Контакты: %1$d</string>
     <string name="contact_group_count_label">Группы: %1$d</string>
     <string name="contact_backup_count_label">Резервные копии: %1$d</string>
+    <string name="contact_summary_title">Ваша адресная книга</string>
+    <string name="contact_summary_subtitle">контактов на этом устройстве</string>
+    <string name="contact_summary_duplicates">Дубликаты: %1$d</string>
+    <string name="contact_summary_incomplete">Неполные: %1$d</string>
     <string name="unselect_all">Снять выделение со всех</string>
     <string name="allow_access">Разрешить доступ</string>
     <string name="contact_need_access_title">Для начала сканирования нужен доступ</string>
@@ -482,7 +485,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">Эта неделя</string>
-    <string name="app_usage_all_apps">Все приложения (%1$d)</string>
     <string name="app_usage_app_details">Сведения о приложении</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Данные использования недоступны на этом устройстве</string>
@@ -668,6 +670,24 @@
     <string name="fix_value_minutes">%1$d мин</string>
     <string name="fix_value_seconds">%1$d с</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Проверяем телефон</string>
+    <string name="fix_scan_subtitle">Мы читаем только то, что устройство действительно может измерить</string>
+    <string name="fix_scan_progress">Выполнено %1$d из %2$d проверок</string>
+    <string name="fix_check_storage">Место в хранилище</string>
+    <string name="fix_check_battery">Батарея и температура</string>
+    <string name="fix_check_display">Яркость и тайм-аут экрана</string>
+    <string name="fix_check_cpu">Нагрузка на процессор</string>
+    <string name="fix_check_network">Подключение к интернету</string>
+    <string name="fix_check_running_apps">Приложения в фоне</string>
+    <string name="fix_check_installed_apps">Давно не использованные приложения</string>
+    <string name="fix_check_day_usage">Активность приложений сегодня</string>
+    <string name="fix_check_mobile_data">Мобильные данные за месяц</string>
+    <string name="fix_result_ready">Диагноз готов</string>
+    <string name="fix_result_findings">Находки</string>
+    <string name="fix_result_steps">Шаги по исправлению</string>
+    <string name="fix_verify_subtitle">Вот что изменилось на устройстве</string>
+    <string name="fix_verify_improved">Улучшилось</string>
+    <string name="fix_verify_unchanged">Без изменений</string>
     <string name="app_notification">Уведомления приложений</string>
 
     <string name="notif_channel_storage">Память и очистка</string>
@@ -747,4 +767,26 @@
     <string name="permission_guide_app_details">Нажмите «Разрешения» &gt; «%1$s» &gt; «Разрешить».</string>
     <string name="permission_guide_storage">Хранилище</string>
     <string name="permission_guide_calendar">Календарь</string>
+    <string name="onboard_continue">Продолжить</string>
+    <string name="onboard_clean_title">Глубокая очистка</string>
+    <string name="onboard_clean_highlight">в одно касание</string>
+    <string name="onboard_clean_description">Удалите ненужные файлы, остатки кэша и скрытый мусор, чтобы мгновенно освободить гигабайты места.</string>
+    <string name="onboard_clean_stat_junk">Ненужные файлы</string>
+    <string name="onboard_clean_stat_junk_value">2,4 ГБ</string>
+    <string name="onboard_clean_stat_cache">Кэш приложений</string>
+    <string name="onboard_clean_stat_cache_value">860 МБ</string>
+    <string name="onboard_boost_title">Больше скорости,</string>
+    <string name="onboard_boost_highlight">больше свободной памяти</string>
+    <string name="onboard_boost_description">Закройте приложения, потребляющие память, и освободите ОЗУ, чтобы телефон работал так же быстро и плавно, как в первый день.</string>
+    <string name="onboard_boost_stat_ram">Освобождено ОЗУ</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 ГБ</string>
+    <string name="onboard_boost_stat_performance">Производительность</string>
+    <string name="onboard_boost_stat_performance_value">на 68% быстрее</string>
+    <string name="onboard_privacy_title">Безопасно и приватно,</string>
+    <string name="onboard_privacy_highlight">всегда под защитой</string>
+    <string name="onboard_privacy_description">Каждое сканирование выполняется прямо на устройстве. Ваши фото, файлы и данные никогда не покидают телефон.</string>
+    <string name="onboard_privacy_stat_scan">Сканирование на устройстве</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">Передано данных</string>
+    <string name="onboard_privacy_stat_shared_value">0 байт</string>
 </resources>

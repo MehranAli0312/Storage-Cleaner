@@ -1,43 +1,38 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.BatteryOptimizeStep
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatteryOptimizeSelectableRow
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatteryOptimizeButton
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.SectionTitle
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatterySelectableStepsCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatteryStatGrid
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatteryStatusHero
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components.BatteryTipsCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.models.detailStats
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryViewModel
 import org.koin.androidx.compose.koinViewModel
 
@@ -47,10 +42,10 @@ fun BatteryManagerScreen(
     viewModel: BatteryViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val allStepsSelected = state.selectedSteps.size == BatteryOptimizeStep.ordered.size
 
     Column(
-        modifier = Modifier
-            .fillMaxSize()
+        modifier = Modifier.fillMaxSize(),
     ) {
         AppBar(
             text = stringResource(R.string.tool_battery_manager),
@@ -65,16 +60,10 @@ fun BatteryManagerScreen(
                 )
             },
             menuItems = {
-                val allStepsSelected =
-                    state.selectedSteps.size == BatteryOptimizeStep.ordered.size
                 SelectAllAction(
                     allSelected = allStepsSelected,
                     onToggle = {
-                        if (allStepsSelected) {
-                            viewModel.clearStepSelection()
-                        } else {
-                            viewModel.selectAllSteps()
-                        }
+                        if (allStepsSelected) viewModel.clearStepSelection() else viewModel.selectAllSteps()
                     },
                 )
             },
@@ -83,68 +72,56 @@ fun BatteryManagerScreen(
         LazyColumn(
             modifier = Modifier.weight(1f),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item(key = "battery_hero") {
                 BatteryStatusHero(state = state)
             }
 
-            item(key = "section_header") {
-                Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    text = stringResource(R.string.battery_select_steps),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp,
-                    ),
-                )
-                Text(
-                    text = stringResource(R.string.battery_select_steps_desc),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
-                    ),
-                    modifier = Modifier.padding(top = 2.dp, bottom = 4.dp),
-                )
+            item(key = "battery_details") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SectionTitle(title = stringResource(R.string.battery_details_title))
+                    BatteryStatGrid(items = state.detailStats())
+                }
             }
 
-            items(
-                items = BatteryOptimizeStep.ordered,
-                key = { it.name },
-            ) { step ->
-                BatteryOptimizeSelectableRow(
-                    step = step,
-                    checked = step in state.selectedSteps,
-                    onToggle = { viewModel.toggleStep(step) },
-                )
+            item(key = "battery_steps") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SectionTitle(
+                        title = stringResource(R.string.battery_select_steps),
+                        trailing = stringResource(
+                            R.string.battery_selected_count,
+                            state.selectedSteps.size,
+                            BatteryOptimizeStep.ordered.size,
+                        ),
+                    )
+                    BatterySelectableStepsCard(
+                        steps = BatteryOptimizeStep.ordered,
+                        selected = state.selectedSteps,
+                        onToggle = viewModel::toggleStep,
+                    )
+                }
+            }
+
+            item(key = "battery_tips") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SectionTitle(title = stringResource(R.string.battery_tips_title))
+                    BatteryTipsCard(tips = state.tips)
+                }
             }
         }
 
-        AnimatedVisibility(
-            visible = true,
-            enter = slideInVertically(initialOffsetY = { it }),
-            exit = slideOutVertically(targetOffsetY = { it }),
-        ) {
-            AnimatedButton(
-                enabled = state.hasSelectedSteps,
-                onClick = {
-                    if (!state.hasSelectedSteps) return@AnimatedButton
-                    if (navController.acceptNavigationClick()) {
-                        viewModel.prepareForOptimization()
-                        navController.navigate(NavRoute.BatteryInfoScreenRoute.route)
-                    }
-                },
-            ) {
-                Text(
-                    text = stringResource(R.string.battery_optimize_now),
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                )
-            }
-        }
+        BatteryOptimizeButton(
+            selectedCount = state.selectedSteps.size,
+            enabled = state.hasSelectedSteps,
+            onClick = {
+                if (state.hasSelectedSteps && navController.acceptNavigationClick()) {
+                    viewModel.prepareForOptimization()
+                    navController.navigate(NavRoute.BatteryInfoScreenRoute.route)
+                }
+            },
+        )
 
         Spacer(modifier = Modifier.height(20.dp))
     }
 }
-

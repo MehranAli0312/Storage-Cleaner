@@ -1,39 +1,19 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.common
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
-import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.duplicate.commonShape
-import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import java.io.File
+
+private const val MILLIS_PER_SECOND = 1000L
 
 @Composable
 fun MediaGrid(
@@ -45,21 +25,21 @@ fun MediaGrid(
     onToggle: (String) -> Unit,
     onPlay: (String) -> Unit = {},
     onPreview: (String) -> Unit = {},
-    showCheckbox: Boolean = true,
 ) {
+    val isSelectionMode = selectedPaths.isNotEmpty()
     LazyVerticalGrid(
         columns = GridCells.Fixed(cell),
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         items(items = items, key = { it.path }) { file ->
-            MediaGridItem(
+            MediaFileTile(
                 file = file,
                 isVideo = isVideo,
                 isSelected = file.path in selectedPaths,
-                showCheckbox = showCheckbox,
+                isSelectionMode = isSelectionMode,
                 onToggle = { onToggle(file.path) },
                 onOpen = { if (isVideo) onPlay(file.path) else onPreview(file.path) },
             )
@@ -68,61 +48,28 @@ fun MediaGrid(
 }
 
 @Composable
-private fun MediaGridItem(
+fun MediaFileTile(
     file: MediaFile,
     isVideo: Boolean,
     isSelected: Boolean,
-    showCheckbox: Boolean,
+    isSelectionMode: Boolean,
     onToggle: () -> Unit,
     onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
-    Column(modifier = Modifier.clickable(onClick = onOpen)) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(1f)
-                .clip(commonShape())
-                .background(MaterialTheme.colorScheme.secondaryContainer),
-        ) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(File(file.path))
-                    .crossfade(true)
-                    .build(),
-                contentDescription = file.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
-            if (isVideo) {
-                Image(
-                    painter = painterResource(R.drawable.ic_video_play),
-                    contentDescription = null,
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .bounceClick(onClick = onOpen),
-                )
-            }
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = file.sizeInBytes.formatStorageSize(),
-                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Medium),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = if (showCheckbox) Modifier.weight(1f) else Modifier.fillMaxWidth(),
-            )
-            if (showCheckbox) {
-                AppCheckbox(
-                    checked = isSelected,
-                    onCheckedChange = onToggle,
-                )
-            }
-        }
-    }
+    SelectableMediaTile(
+        model = File(file.path),
+        name = file.name,
+        sizeInBytes = file.sizeInBytes,
+        isVideo = isVideo,
+        durationLabel = file.durationLabel,
+        isSelected = isSelected,
+        isSelectionMode = isSelectionMode,
+        onToggle = onToggle,
+        onOpen = onOpen,
+        modifier = modifier,
+    )
 }
+
+private val MediaFile.durationLabel: String?
+    get() = durationMs.takeIf { it > 0L }?.let { DateUtils.formatElapsedTime(it / MILLIS_PER_SECOND) }

@@ -177,7 +177,6 @@
     <string name="permission_notification_access_message">需要权限才能读取和拦截通知。</string>
     <string name="permission_calendar_title">需要日历访问权限</string>
     <string name="permission_calendar_message">查找占用日历的过期日程、生日和提醒。</string>
-    <string name="usage_access_permission_required">需要使用情况访问权限才能列出已安装的应用。</string>
     <string name="go">前往</string>
     <string name="allow">允许</string>
 
@@ -302,6 +301,10 @@
     <string name="contact_count_label">联系人：%1$d</string>
     <string name="contact_group_count_label">分组：%1$d</string>
     <string name="contact_backup_count_label">备份：%1$d</string>
+    <string name="contact_summary_title">你的通讯录</string>
+    <string name="contact_summary_subtitle">此设备上的联系人</string>
+    <string name="contact_summary_duplicates">重复项：%1$d</string>
+    <string name="contact_summary_incomplete">不完整：%1$d</string>
     <string name="unselect_all">取消全选</string>
     <string name="allow_access">允许访问</string>
     <string name="contact_need_access_title">需要权限才能开始扫描</string>
@@ -479,7 +482,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">M月d日</string>
     <string name="app_usage_this_week">本周</string>
-    <string name="app_usage_all_apps">全部应用（%1$d）</string>
     <string name="app_usage_app_details">应用详情</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">此设备无法提供使用数据</string>
@@ -665,6 +667,24 @@
     <string name="fix_value_minutes">%1$d 分钟</string>
     <string name="fix_value_seconds">%1$d 秒</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">正在检查您的手机</string>
+    <string name="fix_scan_subtitle">我们只读取设备真正能测量的数据</string>
+    <string name="fix_scan_progress">已完成 %1$d/%2$d 项检查</string>
+    <string name="fix_check_storage">存储空间</string>
+    <string name="fix_check_battery">电池和温度</string>
+    <string name="fix_check_display">屏幕亮度和休眠时间</string>
+    <string name="fix_check_cpu">处理器负载</string>
+    <string name="fix_check_network">网络连接</string>
+    <string name="fix_check_running_apps">后台运行的应用</string>
+    <string name="fix_check_installed_apps">最近未使用的应用</string>
+    <string name="fix_check_day_usage">今日应用活动</string>
+    <string name="fix_check_mobile_data">本月移动数据</string>
+    <string name="fix_result_ready">诊断完成</string>
+    <string name="fix_result_findings">发现</string>
+    <string name="fix_result_steps">修复步骤</string>
+    <string name="fix_verify_subtitle">设备上的变化</string>
+    <string name="fix_verify_improved">已改善</string>
+    <string name="fix_verify_unchanged">无变化</string>
     <string name="app_notification">应用通知</string>
 
     <string name="notif_channel_storage">存储与清理</string>
@@ -734,4 +754,26 @@
     <string name="permission_guide_app_details">点按“权限”&gt;“%1$s”&gt;“允许”。</string>
     <string name="permission_guide_storage">存储</string>
     <string name="permission_guide_calendar">日历</string>
+    <string name="onboard_continue">继续</string>
+    <string name="onboard_clean_title">深度清理，</string>
+    <string name="onboard_clean_highlight">一键完成</string>
+    <string name="onboard_clean_description">清除垃圾文件、残留缓存和隐藏杂物，立即释放数 GB 存储空间。</string>
+    <string name="onboard_clean_stat_junk">垃圾文件</string>
+    <string name="onboard_clean_stat_junk_value">2.4 GB</string>
+    <string name="onboard_clean_stat_cache">应用缓存</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">提升速度，</string>
+    <string name="onboard_boost_highlight">释放内存</string>
+    <string name="onboard_boost_description">关闭占用内存的应用并释放 RAM，让手机像第一天一样流畅快速。</string>
+    <string name="onboard_boost_stat_ram">已释放 RAM</string>
+    <string name="onboard_boost_stat_ram_value">+1.2 GB</string>
+    <string name="onboard_boost_stat_performance">性能</string>
+    <string name="onboard_boost_stat_performance_value">提升 68%</string>
+    <string name="onboard_privacy_title">安全私密，</string>
+    <string name="onboard_privacy_highlight">始终受保护</string>
+    <string name="onboard_privacy_description">所有扫描都在您的设备上进行。您的照片、文件和数据绝不会离开手机。</string>
+    <string name="onboard_privacy_stat_scan">本机扫描</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">共享数据</string>
+    <string name="onboard_privacy_stat_shared_value">0 字节</string>
 </resources>

@@ -5,6 +5,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.mapper.toCleanableIte
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanableItem
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategory
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategoryType
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkScanStage
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkTreeScan
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkCleanerRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AppCacheUseCase
@@ -32,6 +33,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.concurrent.atomic.AtomicInteger
+
+private typealias ScannedItems = Map<JunkCategoryType, List<CleanableItem>>
 
 class JunkCleanerRepositoryImpl(
     private val junkTreeScanUseCase: JunkTreeScanUseCase,
@@ -70,41 +73,53 @@ class JunkCleanerRepositoryImpl(
             val stepCount = if (canScanStorage) SCAN_STEP_COUNT else SCAN_STEP_COUNT - 1
 
             _uiState.update {
-                it.copy(isScanning = true, scanProgress = 0, hasStorageAccess = canScanStorage)
+                it.copy(
+                    isScanning = true,
+                    scanProgress = 0,
+                    completedScanStages = emptySet(),
+                    hasStorageAccess = canScanStorage,
+                )
             }
             val completedSteps = AtomicInteger(0)
             val progressTicker = launch { creepScanProgress(completedSteps, stepCount) }
 
-            suspend fun <T> scanStep(block: suspend () -> T): T =
-                block().also { reportScanProgress(completedSteps.incrementAndGet(), stepCount) }
+            suspend fun scanStage(stage: JunkScanStage, block: suspend () -> ScannedItems): ScannedItems =
+                block().also { items ->
+                    reportScanProgress(completedSteps.incrementAndGet(), stepCount)
+                    publishScanStage(stage, items)
+                }
 
             val scanResult = runCatching {
                 withContext(Dispatchers.IO) {
                     coroutineScope {
-                        val junkTree = if (canScanStorage) {
-                            async { scanStep { junkTreeScanUseCase.scanJunkTree() } }
+                        val storageItems = if (canScanStorage) {
+                            async {
+                                scanStage(JunkScanStage.STORAGE_FILES) {
+                                    junkTreeScanUseCase.scanJunkTree().toScannedItems()
+                                }
+                            }
                         } else {
                             null
                         }
-                        val appCaches = async { scanStep { appCacheUseCase.scanAppCaches() } }
-                        val browsers = async { scanStep { browserDataUseCase.scanBrowsers() } }
-
-                        val tree = junkTree?.await() ?: JunkTreeScan()
-                        val (installedApks, uninstalledApks) = tree.apkFiles
-                            .map { it.toCleanableItem() }
-                            .partition { it.isInstalledApk == true }
+                        val appCaches = async {
+                            scanStage(JunkScanStage.APP_CACHE) {
+                                mapOf(
+                                    JunkCategoryType.APP_CACHE to
+                                        appCacheUseCase.scanAppCaches().map { it.toCleanableItem() },
+                                )
+                            }
+                        }
+                        val browsers = async {
+                            scanStage(JunkScanStage.BROWSER_DATA) {
+                                mapOf(
+                                    JunkCategoryType.BROWSER_DATA to
+                                        browserDataUseCase.scanBrowsers().map { it.toCleanableItem() },
+                                )
+                            }
+                        }
 
                         ScanResult(
-                            installedApkFiles = installedApks,
-                            uninstalledApkFiles = uninstalledApks,
-                            residualFiles = tree.residualFiles.map { it.toCleanableItem() },
-                            leftoverFiles = tree.leftoverFiles.map { it.toCleanableItem() },
-                            tempFiles = tree.tempFiles.map { it.toCleanableItem() },
-                            thumbnailFiles = tree.thumbnailFiles.map { it.toCleanableItem() },
-                            cacheFiles = tree.cacheFiles.map { it.toCleanableItem() },
-                            emptyFolders = tree.emptyFolders.map { it.toCleanableItem() },
-                            appCaches = appCaches.await().map { it.toCleanableItem() },
-                            browsers = browsers.await().map { it.toCleanableItem() },
+                            items = storageItems?.await().orEmpty() + appCaches.await() + browsers.await(),
                             hasStorageAccess = canScanStorage,
                             canScanAutomation = canScanAutomation(),
                             hasAutomationAccess = hasAutomationAccess(),
@@ -126,22 +141,38 @@ class JunkCleanerRepositoryImpl(
                     canScanAutomation = scanResult.canScanAutomation,
                     hasAutomationAccess = scanResult.hasAutomationAccess,
                     categories = state.categories.map { category ->
-                        when (category.type) {
-                            JunkCategoryType.JUNK -> category.withScannedItems(scanResult.leftoverFiles)
-                            JunkCategoryType.TEMP -> category.withScannedItems(scanResult.tempFiles)
-                            JunkCategoryType.THUMBNAIL -> category.withScannedItems(scanResult.thumbnailFiles)
-                            JunkCategoryType.CACHE -> category.withScannedItems(scanResult.cacheFiles)
-                            JunkCategoryType.APP_CACHE -> category.withScannedItems(scanResult.appCaches)
-                            JunkCategoryType.BROWSER_DATA -> category.withScannedItems(scanResult.browsers)
-                            JunkCategoryType.INSTALLED_APK -> category.withScannedItems(scanResult.installedApkFiles)
-                            JunkCategoryType.UNINSTALLED_APK -> category.withScannedItems(scanResult.uninstalledApkFiles)
-                            JunkCategoryType.RESIDUAL -> category.withScannedItems(scanResult.residualFiles)
-                            JunkCategoryType.EMPTY_FOLDERS -> category.withScannedItems(scanResult.emptyFolders)
-                        }
+                        category.withScannedItems(scanResult.items[category.type].orEmpty())
                     },
                 )
             }
         }
+    }
+
+    private fun publishScanStage(stage: JunkScanStage, items: ScannedItems) {
+        _uiState.update { state ->
+            state.copy(
+                completedScanStages = state.completedScanStages + stage,
+                categories = state.categories.map { category ->
+                    items[category.type]?.let { category.withScannedItems(it) } ?: category
+                },
+            )
+        }
+    }
+
+    private fun JunkTreeScan.toScannedItems(): ScannedItems {
+        val (installedApks, uninstalledApks) = apkFiles
+            .map { it.toCleanableItem() }
+            .partition { it.isInstalledApk == true }
+        return mapOf(
+            JunkCategoryType.JUNK to leftoverFiles.map { it.toCleanableItem() },
+            JunkCategoryType.TEMP to tempFiles.map { it.toCleanableItem() },
+            JunkCategoryType.THUMBNAIL to thumbnailFiles.map { it.toCleanableItem() },
+            JunkCategoryType.CACHE to cacheFiles.map { it.toCleanableItem() },
+            JunkCategoryType.RESIDUAL to residualFiles.map { it.toCleanableItem() },
+            JunkCategoryType.EMPTY_FOLDERS to emptyFolders.map { it.toCleanableItem() },
+            JunkCategoryType.INSTALLED_APK to installedApks,
+            JunkCategoryType.UNINSTALLED_APK to uninstalledApks,
+        )
     }
 
     override fun syncStorageAccess() {
@@ -320,16 +351,7 @@ class JunkCleanerRepositoryImpl(
     )
 
     private data class ScanResult(
-        val installedApkFiles: List<CleanableItem> = emptyList(),
-        val uninstalledApkFiles: List<CleanableItem> = emptyList(),
-        val residualFiles: List<CleanableItem> = emptyList(),
-        val leftoverFiles: List<CleanableItem> = emptyList(),
-        val tempFiles: List<CleanableItem> = emptyList(),
-        val thumbnailFiles: List<CleanableItem> = emptyList(),
-        val cacheFiles: List<CleanableItem> = emptyList(),
-        val emptyFolders: List<CleanableItem> = emptyList(),
-        val appCaches: List<CleanableItem> = emptyList(),
-        val browsers: List<CleanableItem> = emptyList(),
+        val items: ScannedItems = emptyMap(),
         val hasStorageAccess: Boolean = false,
         val canScanAutomation: Boolean = false,
         val hasAutomationAccess: Boolean = false,

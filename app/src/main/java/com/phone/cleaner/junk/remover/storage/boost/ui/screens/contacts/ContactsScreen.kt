@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -39,9 +38,10 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactMenuCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactMenuSectionContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactPermissionRequiredContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactSectionHeader
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactSummaryCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactsHubMessage
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.model.buildContactMenuSections
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.contact.ContactsHubViewModel
@@ -142,25 +142,29 @@ fun ContactsScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
                     ) {
+                        item(key = "contact_summary") {
+                            ContactSummaryCard(
+                                counts = state.counts,
+                                isLoading = state.isRefreshing,
+                                modifier = Modifier.padding(bottom = 16.dp),
+                            )
+                        }
                         sections.forEach { section ->
                             item(key = "section_header_${section.titleRes}") {
                                 ContactSectionHeader(titleRes = section.titleRes)
                             }
-                            items(
-                                items = section.items,
-                                key = { item -> item.route },
-                            ) { item ->
-                                ContactMenuCard(
-                                    item = item,
+                            item(key = "section_content_${section.titleRes}") {
+                                ContactMenuSectionContent(
+                                    section = section,
                                     isCountLoading = state.isRefreshing,
-                                    onClick = {
+                                    onItemClick = { item ->
                                         if (navController.acceptNavigationClick()) {
                                             permissionManager.runWithRoute(item.route) {
                                                 navController.navigate(item.route)
                                             }
                                         }
                                     },
-                                    modifier = Modifier.padding(bottom = 8.dp),
+                                    modifier = Modifier.padding(bottom = 16.dp),
                                 )
                             }
                         }

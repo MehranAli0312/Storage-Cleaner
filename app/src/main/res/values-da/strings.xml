@@ -178,7 +178,6 @@
     <string name="permission_notification_access_message">Tilladelse kræves for at læse og blokere notifikationer.</string>
     <string name="permission_calendar_title">Adgang til kalender kræves</string>
     <string name="permission_calendar_message">Find gamle begivenheder, fødselsdage og påmindelser, der roder i din kalender.</string>
-    <string name="usage_access_permission_required">Adgang til brugsdata kræves for at vise installerede apps.</string>
     <string name="go">Gå til</string>
     <string name="allow">Tillad</string>
 
@@ -303,6 +302,10 @@
     <string name="contact_count_label">Kontakter: %1$d</string>
     <string name="contact_group_count_label">Grupper: %1$d</string>
     <string name="contact_backup_count_label">Sikkerhedskopier: %1$d</string>
+    <string name="contact_summary_title">Din adressebog</string>
+    <string name="contact_summary_subtitle">kontakter på denne enhed</string>
+    <string name="contact_summary_duplicates">Dubletter: %1$d</string>
+    <string name="contact_summary_incomplete">Ufuldstændige: %1$d</string>
     <string name="unselect_all">Fravælg alle</string>
     <string name="allow_access">Tillad adgang</string>
     <string name="contact_need_access_title">Adgang kræves for at starte scanningen</string>
@@ -480,7 +483,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d. MMM</string>
     <string name="app_usage_this_week">Denne uge</string>
-    <string name="app_usage_all_apps">Alle apps (%1$d)</string>
     <string name="app_usage_app_details">Appdetaljer</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Brugsdata er ikke tilgængelige på denne enhed</string>
@@ -666,6 +668,24 @@
     <string name="fix_value_minutes">%1$d min</string>
     <string name="fix_value_seconds">%1$d sek</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Tjekker din telefon</string>
+    <string name="fix_scan_subtitle">Vi læser kun det, din enhed faktisk kan måle</string>
+    <string name="fix_scan_progress">%1$d af %2$d tjek udført</string>
+    <string name="fix_check_storage">Lagerplads</string>
+    <string name="fix_check_battery">Batteri og temperatur</string>
+    <string name="fix_check_display">Skærmens lysstyrke og timeout</string>
+    <string name="fix_check_cpu">Processorbelastning</string>
+    <string name="fix_check_network">Internetforbindelse</string>
+    <string name="fix_check_running_apps">Apps, der kører i baggrunden</string>
+    <string name="fix_check_installed_apps">Apps, du ikke har brugt for nylig</string>
+    <string name="fix_check_day_usage">Dagens appaktivitet</string>
+    <string name="fix_check_mobile_data">Mobildata denne måned</string>
+    <string name="fix_result_ready">Diagnosen er klar</string>
+    <string name="fix_result_findings">Fund</string>
+    <string name="fix_result_steps">Trin til løsning</string>
+    <string name="fix_verify_subtitle">Her er, hvad der er ændret på din enhed</string>
+    <string name="fix_verify_improved">Forbedret</string>
+    <string name="fix_verify_unchanged">Ingen ændring</string>
     <string name="app_notification">Appnotifikationer</string>
 
     <string name="notif_channel_storage">Lager &amp; oprydning</string>
@@ -735,4 +755,26 @@
     <string name="permission_guide_app_details">Tryk på Tilladelser &gt; %1$s &gt; Tillad.</string>
     <string name="permission_guide_storage">Lagerplads</string>
     <string name="permission_guide_calendar">Kalender</string>
+    <string name="onboard_continue">Fortsæt</string>
+    <string name="onboard_clean_title">Dybderens,</string>
+    <string name="onboard_clean_highlight">med ét tryk</string>
+    <string name="onboard_clean_description">Fjern uønskede filer, cache-rester og skjult rod, og få gigabytes af plads tilbage med det samme.</string>
+    <string name="onboard_clean_stat_junk">Uønskede filer</string>
+    <string name="onboard_clean_stat_junk_value">2,4 GB</string>
+    <string name="onboard_clean_stat_cache">App-cache</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">Øg hastigheden,</string>
+    <string name="onboard_boost_highlight">frigør hukommelse</string>
+    <string name="onboard_boost_description">Luk hukommelseskrævende apps og frigør RAM, så din telefon føles lige så hurtig og glidende som på dag ét.</string>
+    <string name="onboard_boost_stat_ram">RAM frigjort</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 GB</string>
+    <string name="onboard_boost_stat_performance">Ydeevne</string>
+    <string name="onboard_boost_stat_performance_value">68 % hurtigere</string>
+    <string name="onboard_privacy_title">Sikker og privat,</string>
+    <string name="onboard_privacy_highlight">altid beskyttet</string>
+    <string name="onboard_privacy_description">Hver scanning kører direkte på din enhed. Dine billeder, filer og data forlader aldrig din telefon.</string>
+    <string name="onboard_privacy_stat_scan">Scanning på enheden</string>
+    <string name="onboard_privacy_stat_scan_value">100 %</string>
+    <string name="onboard_privacy_stat_shared">Delte data</string>
+    <string name="onboard_privacy_stat_shared_value">0 bytes</string>
 </resources>

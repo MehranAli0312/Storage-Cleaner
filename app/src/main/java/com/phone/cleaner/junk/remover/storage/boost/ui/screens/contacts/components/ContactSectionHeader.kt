@@ -21,7 +21,7 @@ fun ContactSectionHeader(
         text = stringResource(titleRes),
         modifier = modifier
             .fillMaxWidth()
-            .padding(start = 4.dp, top = 8.dp, bottom = 10.dp),
+            .padding(start = 4.dp, bottom = 5.dp),
         style = MaterialTheme.typography.titleSmall.copy(
             fontWeight = FontWeight.Bold,
             fontSize = 17.sp,

@@ -1,58 +1,45 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppDataUsage
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppButton
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIcon
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.openApp
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.openAppDetails
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageAppBody
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageFilterChip
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.sharePercentText
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.DataUsageContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DataUsageViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.openAppDataUsageSettings
 import org.koin.androidx.compose.koinViewModel
-
 
 @Composable
 fun DataUsageAppScreen(
@@ -126,16 +113,16 @@ fun DataUsageAppScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            content is DataUsageContent.Error -> DataUsageAppMessage(
-                messageRes = content.messageRes,
-                modifier = Modifier.weight(1f),
+            content is DataUsageContent.Error -> AppListEmptyHint(
+                message = stringResource(content.messageRes),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
 
             content is DataUsageContent.Loading -> Box(Modifier.weight(1f))
 
-            usage == null -> DataUsageAppMessage(
-                messageRes = R.string.data_usage_empty,
-                modifier = Modifier.weight(1f),
+            usage == null -> AppListEmptyHint(
+                message = stringResource(R.string.data_usage_empty),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
 
             else -> DataUsageAppBody(
@@ -146,104 +133,14 @@ fun DataUsageAppScreen(
                         context.openAppDataUsageSettings(packageName)
                     }
                 },
+                onOpenClick = {
+                    if (navController.acceptNavigationClick()) context.openApp(packageName)
+                },
+                onAppInfoClick = {
+                    if (navController.acceptNavigationClick()) context.openAppDetails(packageName)
+                },
                 modifier = Modifier.weight(1f),
             )
         }
-    }
-}
-
-@Composable
-private fun DataUsageAppBody(
-    usage: AppDataUsage,
-    totalBytes: Long,
-    onLimitClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Spacer(Modifier.height(28.dp))
-
-        Box(
-            modifier = Modifier
-                .size(64.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)),
-            contentAlignment = Alignment.Center,
-        ) {
-            AppIcon(
-                packageName = usage.app.packageName,
-                contentDescription = usage.app.appName,
-                modifier = Modifier
-                    .size(48.dp)
-                    .clip(RoundedCornerShape(12.dp)),
-            )
-        }
-
-        Spacer(Modifier.height(18.dp))
-
-        Text(
-            text = usage.app.appName,
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-
-        Spacer(Modifier.height(8.dp))
-
-        Text(
-            text = usage.bytes.formatStorageSize(),
-            style = MaterialTheme.typography.titleSmall.copy(
-                fontSize = 30.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-        )
-
-        val share = sharePercentText(bytes = usage.bytes, totalBytes = totalBytes)
-        if (share != null) {
-            Spacer(Modifier.height(6.dp))
-
-            Text(
-                text = share,
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontSize = 12.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-            )
-        }
-
-        Spacer(Modifier.height(32.dp))
-
-        AppButton(
-            text = stringResource(R.string.data_usage_limit_in_settings),
-            onClick = onLimitClick,
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
-
-@Composable
-private fun DataUsageAppMessage(
-    messageRes: Int,
-    modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier = modifier.fillMaxWidth(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = stringResource(messageRes),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 32.dp),
-        )
     }
 }

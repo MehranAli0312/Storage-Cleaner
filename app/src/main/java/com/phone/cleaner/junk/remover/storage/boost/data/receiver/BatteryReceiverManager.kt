@@ -109,12 +109,10 @@ class BatteryReceiverManager(
         val health = healthLabel(
             intent.getIntExtra(BatteryManager.EXTRA_HEALTH, BatteryManager.BATTERY_HEALTH_UNKNOWN),
         )
-        val powerStatus = powerStatusLabel(
-            intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0),
-        )
-        val chargeStatus = chargeStatusLabel(
-            intent.getIntExtra(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_UNKNOWN),
-        )
+        val plugged = intent.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0)
+        val status = intent.getIntExtra(BatteryManager.EXTRA_STATUS, BatteryManager.BATTERY_STATUS_UNKNOWN)
+        val powerStatus = powerStatusLabel(plugged)
+        val chargeStatus = chargeStatusLabel(status)
         val technology = intent.getStringExtra(BatteryManager.EXTRA_TECHNOLOGY)
             ?.takeIf { it.isNotBlank() }
             ?: context.getString(R.string.battery_unknown)
@@ -132,6 +130,9 @@ class BatteryReceiverManager(
             temperature = temperature,
             voltageMv = voltage,
             currentMa = currentMa,
+            isCharging = status == BatteryManager.BATTERY_STATUS_CHARGING ||
+                status == BatteryManager.BATTERY_STATUS_FULL,
+            isPluggedIn = plugged != 0,
         )
     }
 

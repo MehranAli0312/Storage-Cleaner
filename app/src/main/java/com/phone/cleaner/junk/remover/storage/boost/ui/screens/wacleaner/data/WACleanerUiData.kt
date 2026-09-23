@@ -22,20 +22,3 @@ internal fun WhatsAppMediaLoadingState.allItems(): List<WhatsAppMediaEntity> = w
 internal fun WhatsAppMediaLoadingState.isLoading(): Boolean =
     this is WhatsAppMediaLoadingState.Loading || this is WhatsAppMediaLoadingState.Idle
 
-internal fun List<WhatsAppMediaEntity>.totalBytes(): Long = sumOf { it.sizeInBytes }
-
-internal fun WhatsAppMediaLoadingState.tabItems(isSent: Boolean): List<WhatsAppMediaEntity> =
-    when (this) {
-        is WhatsAppMediaLoadingState.Success -> if (isSent) sent else received
-        is WhatsAppMediaLoadingState.Complete -> if (isSent) sent else received
-        else -> emptyList()
-    }
-
-internal fun WhatsAppMediaLoadingState.audioTabItems(isSent: Boolean): List<WhatsAppMediaEntity> =
-    tabItems(isSent)
-
-internal fun WhatsAppMediaLoadingState.docAllItems(): List<WhatsAppMediaEntity> = when (this) {
-    is WhatsAppMediaLoadingState.Success -> received + sent
-    is WhatsAppMediaLoadingState.Complete -> received + sent
-    else -> emptyList()
-}

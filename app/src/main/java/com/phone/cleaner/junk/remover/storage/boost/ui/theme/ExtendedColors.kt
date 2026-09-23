@@ -22,6 +22,15 @@ data class ExtendedColors(
     val onAccentGreen: Color,
     val softAccentGreen: Color,
     val onSoftAccentGreen: Color,
+    val pedestalHighlight: Color,
+    val pedestalShade: Color,
+    val pedestalEdge: Color,
+    val pedestalEdgeHighlight: Color,
+    val glassSurface: Color,
+    val glassBorder: Color,
+    val contactShadow: Color,
+    val glowPrimary: Color,
+    val glowSecondary: Color,
 )
 
 val LightExtendedColors = ExtendedColors(
@@ -41,6 +50,15 @@ val LightExtendedColors = ExtendedColors(
     onAccentGreen = White,
     softAccentGreen = SoftAccentGreenLight,
     onSoftAccentGreen = OnSoftAccentGreenLight,
+    pedestalHighlight = PedestalHighlightLight,
+    pedestalShade = PedestalShadeLight,
+    pedestalEdge = PedestalEdgeLight,
+    pedestalEdgeHighlight = PedestalEdgeHighlightLight,
+    glassSurface = GlassSurfaceLight,
+    glassBorder = GlassBorderLight,
+    contactShadow = ContactShadowLight,
+    glowPrimary = AppMainColor.copy(alpha = 0.28f),
+    glowSecondary = AppSecondaryColor.copy(alpha = 0.22f),
 )
 
 val DarkExtendedColors = ExtendedColors(
@@ -60,6 +78,15 @@ val DarkExtendedColors = ExtendedColors(
     onAccentGreen = White,
     softAccentGreen = SoftAccentGreenDark,
     onSoftAccentGreen = OnSoftAccentGreenDark,
+    pedestalHighlight = PedestalHighlightDark,
+    pedestalShade = PedestalShadeDark,
+    pedestalEdge = PedestalEdgeDark,
+    pedestalEdgeHighlight = PedestalEdgeHighlightDark,
+    glassSurface = GlassSurfaceDark,
+    glassBorder = GlassBorderDark,
+    contactShadow = ContactShadowDark,
+    glowPrimary = AppMainColor.copy(alpha = 0.34f),
+    glowSecondary = AppSecondaryColor.copy(alpha = 0.30f),
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }

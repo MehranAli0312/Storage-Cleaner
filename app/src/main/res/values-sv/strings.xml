@@ -178,7 +178,6 @@
     <string name="permission_notification_access_message">Behörighet krävs för att läsa och blockera aviseringar.</string>
     <string name="permission_calendar_title">Åtkomst till kalendern krävs</string>
     <string name="permission_calendar_message">Hitta gamla händelser, födelsedagar och påminnelser som skräpar ner kalendern.</string>
-    <string name="usage_access_permission_required">Åtkomst till användningsdata krävs för att visa dina installerade appar.</string>
     <string name="go">Gå</string>
     <string name="allow">Tillåt</string>
 
@@ -303,6 +302,10 @@
     <string name="contact_count_label">Kontakter: %1$d</string>
     <string name="contact_group_count_label">Grupper: %1$d</string>
     <string name="contact_backup_count_label">Säkerhetskopior: %1$d</string>
+    <string name="contact_summary_title">Din adressbok</string>
+    <string name="contact_summary_subtitle">kontakter på den här enheten</string>
+    <string name="contact_summary_duplicates">Dubbletter: %1$d</string>
+    <string name="contact_summary_incomplete">Ofullständiga: %1$d</string>
     <string name="unselect_all">Avmarkera alla</string>
     <string name="allow_access">Tillåt åtkomst</string>
     <string name="contact_need_access_title">Åtkomst krävs för att börja skanna</string>
@@ -480,7 +483,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">Den här veckan</string>
-    <string name="app_usage_all_apps">Alla appar (%1$d)</string>
     <string name="app_usage_app_details">Appinformation</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Användningsdata är inte tillgängliga på den här enheten</string>
@@ -666,6 +668,24 @@
     <string name="fix_value_minutes">%1$d min</string>
     <string name="fix_value_seconds">%1$d s</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Kontrollerar din telefon</string>
+    <string name="fix_scan_subtitle">Vi läser bara det din enhet faktiskt kan mäta</string>
+    <string name="fix_scan_progress">%1$d av %2$d kontroller klara</string>
+    <string name="fix_check_storage">Lagringsutrymme</string>
+    <string name="fix_check_battery">Batteri och temperatur</string>
+    <string name="fix_check_display">Skärmens ljusstyrka och tidsgräns</string>
+    <string name="fix_check_cpu">Processorbelastning</string>
+    <string name="fix_check_network">Internetanslutning</string>
+    <string name="fix_check_running_apps">Appar som körs i bakgrunden</string>
+    <string name="fix_check_installed_apps">Appar du inte använt på länge</string>
+    <string name="fix_check_day_usage">Dagens appaktivitet</string>
+    <string name="fix_check_mobile_data">Mobildata den här månaden</string>
+    <string name="fix_result_ready">Diagnosen är klar</string>
+    <string name="fix_result_findings">Upptäckter</string>
+    <string name="fix_result_steps">Steg för att åtgärda</string>
+    <string name="fix_verify_subtitle">Det här har ändrats på din enhet</string>
+    <string name="fix_verify_improved">Förbättrad</string>
+    <string name="fix_verify_unchanged">Ingen ändring</string>
     <string name="app_notification">Appaviseringar</string>
 
     <string name="notif_channel_storage">Lagring &amp; rensning</string>
@@ -735,4 +755,26 @@
     <string name="permission_guide_app_details">Tryck på Behörigheter &gt; %1$s &gt; Tillåt.</string>
     <string name="permission_guide_storage">Lagring</string>
     <string name="permission_guide_calendar">Kalender</string>
+    <string name="onboard_continue">Fortsätt</string>
+    <string name="onboard_clean_title">Djuprengöring,</string>
+    <string name="onboard_clean_highlight">med ett tryck</string>
+    <string name="onboard_clean_description">Rensa skräpfiler, cacherester och dolt skräp och få tillbaka gigabyte av utrymme direkt.</string>
+    <string name="onboard_clean_stat_junk">Skräpfiler</string>
+    <string name="onboard_clean_stat_junk_value">2,4 GB</string>
+    <string name="onboard_clean_stat_cache">App-cache</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">Öka hastigheten,</string>
+    <string name="onboard_boost_highlight">frigör minne</string>
+    <string name="onboard_boost_description">Stäng minneskrävande appar och frigör RAM så att telefonen känns lika snabb och smidig som dag ett.</string>
+    <string name="onboard_boost_stat_ram">Frigjort RAM</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 GB</string>
+    <string name="onboard_boost_stat_performance">Prestanda</string>
+    <string name="onboard_boost_stat_performance_value">68 % snabbare</string>
+    <string name="onboard_privacy_title">Säkert och privat,</string>
+    <string name="onboard_privacy_highlight">alltid skyddad</string>
+    <string name="onboard_privacy_description">Varje skanning körs direkt på din enhet. Dina foton, filer och data lämnar aldrig telefonen.</string>
+    <string name="onboard_privacy_stat_scan">Skanning på enheten</string>
+    <string name="onboard_privacy_stat_scan_value">100 %</string>
+    <string name="onboard_privacy_stat_shared">Delad data</string>
+    <string name="onboard_privacy_stat_shared_value">0 byte</string>
 </resources>

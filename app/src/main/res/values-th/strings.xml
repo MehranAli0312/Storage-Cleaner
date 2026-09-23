@@ -177,7 +177,6 @@
     <string name="permission_notification_access_message">ต้องได้รับอนุญาตเพื่ออ่านและบล็อกการแจ้งเตือน</string>
     <string name="permission_calendar_title">ต้องเข้าถึงปฏิทิน</string>
     <string name="permission_calendar_message">ค้นหาอีเวนต์เก่า วันเกิด และการเตือนที่รกปฏิทิน</string>
-    <string name="usage_access_permission_required">ต้องได้รับสิทธิ์เข้าถึงข้อมูลการใช้งานเพื่อแสดงแอปที่ติดตั้งไว้</string>
     <string name="go">ไป</string>
     <string name="allow">อนุญาต</string>
 
@@ -302,6 +301,10 @@
     <string name="contact_count_label">รายชื่อติดต่อ: %1$d</string>
     <string name="contact_group_count_label">กลุ่ม: %1$d</string>
     <string name="contact_backup_count_label">ข้อมูลสำรอง: %1$d</string>
+    <string name="contact_summary_title">สมุดรายชื่อของคุณ</string>
+    <string name="contact_summary_subtitle">รายชื่อติดต่อในอุปกรณ์นี้</string>
+    <string name="contact_summary_duplicates">รายการซ้ำ: %1$d</string>
+    <string name="contact_summary_incomplete">ไม่สมบูรณ์: %1$d</string>
     <string name="unselect_all">ยกเลิกการเลือกทั้งหมด</string>
     <string name="allow_access">อนุญาตการเข้าถึง</string>
     <string name="contact_need_access_title">เราต้องการสิทธิ์เข้าถึงเพื่อเริ่มสแกน</string>
@@ -479,7 +482,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">สัปดาห์นี้</string>
-    <string name="app_usage_all_apps">แอปทั้งหมด (%1$d)</string>
     <string name="app_usage_app_details">รายละเอียดแอป</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">ข้อมูลการใช้งานใช้ไม่ได้บนอุปกรณ์นี้</string>
@@ -665,6 +667,24 @@
     <string name="fix_value_minutes">%1$d นาที</string>
     <string name="fix_value_seconds">%1$d วินาที</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">กำลังตรวจสอบโทรศัพท์ของคุณ</string>
+    <string name="fix_scan_subtitle">เราอ่านเฉพาะสิ่งที่อุปกรณ์ของคุณวัดได้จริง</string>
+    <string name="fix_scan_progress">ตรวจแล้ว %1$d จาก %2$d รายการ</string>
+    <string name="fix_check_storage">พื้นที่จัดเก็บ</string>
+    <string name="fix_check_battery">แบตเตอรี่และอุณหภูมิ</string>
+    <string name="fix_check_display">ความสว่างและเวลาปิดหน้าจอ</string>
+    <string name="fix_check_cpu">ภาระของโปรเซสเซอร์</string>
+    <string name="fix_check_network">การเชื่อมต่ออินเทอร์เน็ต</string>
+    <string name="fix_check_running_apps">แอปที่ทำงานเบื้องหลัง</string>
+    <string name="fix_check_installed_apps">แอปที่ไม่ได้ใช้ระยะหนึ่ง</string>
+    <string name="fix_check_day_usage">กิจกรรมแอปวันนี้</string>
+    <string name="fix_check_mobile_data">ข้อมูลมือถือเดือนนี้</string>
+    <string name="fix_result_ready">การวินิจฉัยพร้อมแล้ว</string>
+    <string name="fix_result_findings">สิ่งที่พบ</string>
+    <string name="fix_result_steps">ขั้นตอนการแก้ไข</string>
+    <string name="fix_verify_subtitle">นี่คือสิ่งที่เปลี่ยนไปในอุปกรณ์ของคุณ</string>
+    <string name="fix_verify_improved">ดีขึ้น</string>
+    <string name="fix_verify_unchanged">ไม่มีการเปลี่ยนแปลง</string>
     <string name="app_notification">การแจ้งเตือนแอป</string>
 
     <string name="notif_channel_storage">พื้นที่และการทำความสะอาด</string>
@@ -734,4 +754,26 @@
     <string name="permission_guide_app_details">แตะ สิทธิ์ &gt; %1$s &gt; อนุญาต</string>
     <string name="permission_guide_storage">พื้นที่เก็บข้อมูล</string>
     <string name="permission_guide_calendar">ปฏิทิน</string>
+    <string name="onboard_continue">ดำเนินการต่อ</string>
+    <string name="onboard_clean_title">ล้างลึก</string>
+    <string name="onboard_clean_highlight">ในแตะเดียว</string>
+    <string name="onboard_clean_description">กำจัดไฟล์ขยะ แคชที่ค้างอยู่ และสิ่งรกที่ซ่อนอยู่ เพื่อเรียกคืนพื้นที่หลายกิกะไบต์ได้ทันที</string>
+    <string name="onboard_clean_stat_junk">ไฟล์ขยะ</string>
+    <string name="onboard_clean_stat_junk_value">2.4 GB</string>
+    <string name="onboard_clean_stat_cache">แคชแอป</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">เพิ่มความเร็ว</string>
+    <string name="onboard_boost_highlight">คืนหน่วยความจำ</string>
+    <string name="onboard_boost_description">ปิดแอปที่กินหน่วยความจำและคืนพื้นที่ RAM ให้โทรศัพท์เร็วและลื่นไหลเหมือนวันแรก</string>
+    <string name="onboard_boost_stat_ram">RAM ที่คืนได้</string>
+    <string name="onboard_boost_stat_ram_value">+1.2 GB</string>
+    <string name="onboard_boost_stat_performance">ประสิทธิภาพ</string>
+    <string name="onboard_boost_stat_performance_value">เร็วขึ้น 68%</string>
+    <string name="onboard_privacy_title">ปลอดภัยและเป็นส่วนตัว</string>
+    <string name="onboard_privacy_highlight">ปกป้องตลอดเวลา</string>
+    <string name="onboard_privacy_description">การสแกนทุกครั้งทำงานบนอุปกรณ์ของคุณ รูปภาพ ไฟล์ และข้อมูลของคุณไม่เคยออกจากโทรศัพท์</string>
+    <string name="onboard_privacy_stat_scan">สแกนบนอุปกรณ์</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">ข้อมูลที่แชร์</string>
+    <string name="onboard_privacy_stat_shared_value">0 ไบต์</string>
 </resources>

@@ -4,16 +4,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 
 internal const val HEAVY_APP_COUNT = 3
-
-@Composable
-internal fun dataUsageShareText(bytes: Long, totalBytes: Long): String {
-    val size = bytes.formatStorageSize()
-    val share = sharePercentText(bytes = bytes, totalBytes = totalBytes) ?: return size
-    return stringResource(R.string.data_usage_filter_label, size, share)
-}
 
 @Composable
 internal fun sharePercentText(bytes: Long, totalBytes: Long): String? {

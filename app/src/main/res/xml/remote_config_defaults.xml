@@ -5,4 +5,8 @@
         <key>cleaner_ads_config</key>
         <value>{"splashScreen":{"fullAd":0}}</value>
     </entry>
+    <entry>
+        <key>cleaner_app_update_config</key>
+        <value>{"versionCode":0,"forceUpdate":false}</value>
+    </entry>
 </defaultsMap>

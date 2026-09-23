@@ -8,16 +8,16 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.ContentModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.data.compressDashboardCardState
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardCardState
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoGroupViewModel
 
 @Composable
-fun CompressDashboardContent(
-    contentModel: ContentModel,
+fun rememberCompressDashboardCardState(
+    kind: CompressDashboardKind,
     viewModel: PhotoGroupViewModel,
-    onClick: () -> Unit = {},
-) {
+): CompressDashboardCardState {
     val context = LocalContext.current
     val permissionUiState by LocalAppPermissionManager.current.uiState
         .collectAsStateWithLifecycle()
@@ -29,17 +29,11 @@ fun CompressDashboardContent(
 
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val summary by viewModel.summary.collectAsStateWithLifecycle()
-    val cardState = remember(contentModel.kind, uiState, summary) {
+    return remember(kind, uiState, summary) {
         compressDashboardCardState(
-            kind = contentModel.kind,
+            kind = kind,
             uiState = uiState,
             cachedSummary = summary,
         )
     }
-
-    CompressDashboardContentBody(
-        contentModel = contentModel,
-        cardState = cardState,
-        onClick = onClick,
-    )
 }

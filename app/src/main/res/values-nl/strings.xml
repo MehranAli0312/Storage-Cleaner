@@ -178,7 +178,6 @@
     <string name="permission_notification_access_message">Toestemming nodig om meldingen te lezen en te blokkeren.</string>
     <string name="permission_calendar_title">Toegang tot agenda nodig</string>
     <string name="permission_calendar_message">Vind oude afspraken, verjaardagen en herinneringen die je agenda vol laten lopen.</string>
-    <string name="usage_access_permission_required">Toegang tot gebruiksgegevens is nodig om je geïnstalleerde apps te tonen.</string>
     <string name="go">Ga</string>
     <string name="allow">Toestaan</string>
 
@@ -303,6 +302,10 @@
     <string name="contact_count_label">Contacten: %1$d</string>
     <string name="contact_group_count_label">Groepen: %1$d</string>
     <string name="contact_backup_count_label">Back-ups: %1$d</string>
+    <string name="contact_summary_title">Je adresboek</string>
+    <string name="contact_summary_subtitle">contacten op dit apparaat</string>
+    <string name="contact_summary_duplicates">Dubbel: %1$d</string>
+    <string name="contact_summary_incomplete">Onvolledig: %1$d</string>
     <string name="unselect_all">Selectie opheffen</string>
     <string name="allow_access">Toegang toestaan</string>
     <string name="contact_need_access_title">We hebben toegang nodig om te scannen</string>
@@ -480,7 +483,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">Deze week</string>
-    <string name="app_usage_all_apps">Alle apps (%1$d)</string>
     <string name="app_usage_app_details">App-details</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Gebruiksgegevens zijn niet beschikbaar op dit apparaat</string>
@@ -666,6 +668,24 @@
     <string name="fix_value_minutes">%1$d min</string>
     <string name="fix_value_seconds">%1$d sec</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Je telefoon wordt gecontroleerd</string>
+    <string name="fix_scan_subtitle">We lezen alleen wat je apparaat echt kan meten</string>
+    <string name="fix_scan_progress">%1$d van %2$d controles klaar</string>
+    <string name="fix_check_storage">Opslagruimte</string>
+    <string name="fix_check_battery">Batterij en temperatuur</string>
+    <string name="fix_check_display">Schermhelderheid en time-out</string>
+    <string name="fix_check_cpu">Processorbelasting</string>
+    <string name="fix_check_network">Internetverbinding</string>
+    <string name="fix_check_running_apps">Apps op de achtergrond</string>
+    <string name="fix_check_installed_apps">Apps die je lang niet hebt gebruikt</string>
+    <string name="fix_check_day_usage">App-activiteit van vandaag</string>
+    <string name="fix_check_mobile_data">Mobiele data deze maand</string>
+    <string name="fix_result_ready">Diagnose klaar</string>
+    <string name="fix_result_findings">Bevindingen</string>
+    <string name="fix_result_steps">Stappen om het op te lossen</string>
+    <string name="fix_verify_subtitle">Dit is er veranderd op je apparaat</string>
+    <string name="fix_verify_improved">Verbeterd</string>
+    <string name="fix_verify_unchanged">Geen verandering</string>
     <string name="app_notification">App-meldingen</string>
 
     <string name="notif_channel_storage">Opslag &amp; opruimen</string>
@@ -735,4 +755,26 @@
     <string name="permission_guide_app_details">Tik op Rechten &gt; %1$s &gt; Toestaan.</string>
     <string name="permission_guide_storage">Opslag</string>
     <string name="permission_guide_calendar">Agenda</string>
+    <string name="onboard_continue">Doorgaan</string>
+    <string name="onboard_clean_title">Grondig opschonen,</string>
+    <string name="onboard_clean_highlight">met één tik</string>
+    <string name="onboard_clean_description">Verwijder ongewenste bestanden, achtergebleven cache en verborgen rommel en krijg direct gigabytes aan ruimte terug.</string>
+    <string name="onboard_clean_stat_junk">Ongewenste bestanden</string>
+    <string name="onboard_clean_stat_junk_value">2,4 GB</string>
+    <string name="onboard_clean_stat_cache">App-cache</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">Meer snelheid,</string>
+    <string name="onboard_boost_highlight">meer vrij geheugen</string>
+    <string name="onboard_boost_description">Sluit geheugenvretende apps en maak RAM vrij, zodat je telefoon net zo snel en soepel aanvoelt als op dag één.</string>
+    <string name="onboard_boost_stat_ram">RAM vrijgemaakt</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 GB</string>
+    <string name="onboard_boost_stat_performance">Prestaties</string>
+    <string name="onboard_boost_stat_performance_value">68% sneller</string>
+    <string name="onboard_privacy_title">Veilig en privé,</string>
+    <string name="onboard_privacy_highlight">altijd beschermd</string>
+    <string name="onboard_privacy_description">Elke scan draait direct op je apparaat. Je foto\'s, bestanden en gegevens verlaten nooit je telefoon.</string>
+    <string name="onboard_privacy_stat_scan">Scan op apparaat</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">Gedeelde gegevens</string>
+    <string name="onboard_privacy_stat_shared_value">0 bytes</string>
 </resources>

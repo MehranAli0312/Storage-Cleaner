@@ -18,6 +18,7 @@ data class AppInfo(
     val versionName: String = "",
     val versionCode: Long = 0L,
     val lastUpdateTimeMs: Long = 0L,
+    val firstInstallTimeMs: Long = 0L,
     val isForceStopped: Boolean = false,
     val isRecentlyActive: Boolean = true,
     val isLauncherApp: Boolean = false,

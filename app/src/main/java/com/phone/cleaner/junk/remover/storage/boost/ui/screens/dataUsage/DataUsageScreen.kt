@@ -1,61 +1,48 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.DataUsageReport
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListEmptyHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageAppRow
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageBreakdownHeader
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.chart.UsageTrendChart
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.openApp
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.openAppDetails
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageFilterChip
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageFilterSheet
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageShimmer
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.HEAVY_APP_COUNT
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.wholePercentText
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageQuickActionsDialog
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.DataUsageReportContent
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.isHeavy
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components.labelRes
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.DataUsageContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DataUsageViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.openAppDataUsageSettings
 import org.koin.androidx.compose.koinViewModel
 
@@ -70,10 +57,19 @@ fun DataUsageScreen(
     val permissionState by permissionManager.uiState.collectAsStateWithLifecycle()
 
     var showFilterSheet by remember { mutableStateOf(false) }
+    var peekPackage by remember { mutableStateOf<String?>(null) }
 
     LifecycleResumeEffect(Unit) {
         if (state.content is DataUsageContent.PermissionRequired) viewModel.refresh()
         onPauseOrDispose { }
+    }
+
+    fun openDetails(packageName: String) {
+        navController.navigateOnClick(NavRoute.DataUsageAppScreenRoute.createRoute(packageName))
+    }
+
+    fun openLimit(packageName: String) {
+        if (navController.acceptNavigationClick()) context.openAppDataUsageSettings(packageName)
     }
 
     Column(
@@ -103,7 +99,7 @@ fun DataUsageScreen(
         )
 
         when (val content = state.content) {
-            DataUsageContent.Loading -> DataUsageShimmer(
+            DataUsageContent.Loading -> AppListShimmer(
                 modifier = Modifier.weight(1f),
             )
 
@@ -119,28 +115,26 @@ fun DataUsageScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            DataUsageContent.Empty -> DataUsageMessage(
-                messageRes = R.string.data_usage_empty,
-                modifier = Modifier.weight(1f),
+            DataUsageContent.Empty -> AppListEmptyHint(
+                message = stringResource(R.string.data_usage_empty),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
 
-            is DataUsageContent.Error -> DataUsageMessage(
-                messageRes = content.messageRes,
-                modifier = Modifier.weight(1f),
+            is DataUsageContent.Error -> AppListEmptyHint(
+                message = stringResource(content.messageRes),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
 
             is DataUsageContent.Ready -> DataUsageReportContent(
                 report = content.report,
-                onAppClick = { packageName ->
-                    navController.navigateOnClick(
-                        NavRoute.DataUsageAppScreenRoute.createRoute(packageName),
-                    )
-                },
-                onLimitClick = { packageName ->
-                    if (navController.acceptNavigationClick()) {
-                        context.openAppDataUsageSettings(packageName)
-                    }
-                },
+                periodLabel = stringResource(
+                    R.string.data_usage_filter_label,
+                    stringResource(state.period.labelRes()),
+                    stringResource(state.networkType.labelRes()),
+                ),
+                onAppClick = ::openDetails,
+                onLimitClick = ::openLimit,
+                onAppPeek = { peekPackage = it.app.packageName },
                 modifier = Modifier.weight(1f),
             )
         }
@@ -154,122 +148,20 @@ fun DataUsageScreen(
         onPeriodSelected = viewModel::selectPeriod,
         onDismiss = { showFilterSheet = false },
     )
-}
 
-@Composable
-private fun DataUsageReportContent(
-    report: DataUsageReport,
-    onAppClick: (String) -> Unit,
-    onLimitClick: (String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    var breakdownExpanded by rememberSaveable { mutableStateOf(false) }
-
-    LazyColumn(
-        modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-    ) {
-        item(key = "hero") {
-            DataUsageHero(report = report)
-            Spacer(Modifier.height(18.dp))
-        }
-
-        itemsIndexed(report.apps, key = { _, item -> item.app.packageName }) { index, usage ->
-            DataUsageAppRow(
-                usage = usage,
-                totalBytes = report.totalBytes,
-                isHeavy = index < HEAVY_APP_COUNT && usage.bytes > 0L,
-                showDivider = index < report.apps.lastIndex,
-                onClick = { onAppClick(usage.app.packageName) },
-                onLimitClick = { onLimitClick(usage.app.packageName) },
-            )
-        }
-
-        item(key = "breakdown") {
-            Spacer(Modifier.height(10.dp))
-
-            DataUsageBreakdownHeader(
-                expanded = breakdownExpanded,
-                onToggle = { breakdownExpanded = !breakdownExpanded },
-            )
-
-            AnimatedVisibility(visible = breakdownExpanded) {
-                UsageTrendChart(
-                    values = report.dailyBytes,
-                    slotLabels = dayOfMonthLabels(report.dailyBytes.size),
-                    formatAxis = { bytes -> bytes.formatStorageSize() },
-                    modifier = Modifier.padding(
-                        start = 6.dp,
-                        end = 6.dp,
-                        top = 8.dp,
-                        bottom = 8.dp,
-                    ),
-                )
-            }
-        }
-    }
-}
-
-private fun dayOfMonthLabels(days: Int): List<String> {
-    if (days <= 0) return emptyList()
-
-    val middle = (days + 1) / 2
-    return List(days) { index ->
-        when (val day = index + 1) {
-            1, middle, days -> day.toString()
-            else -> ""
-        }
-    }
-}
-
-@Composable
-private fun DataUsageHero(report: DataUsageReport) {
-    val appBytes = remember(report.apps) { report.apps.sumOf { it.bytes } }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Text(
-            text = report.totalBytes.formatStorageSize(),
-            style = MaterialTheme.typography.titleSmall.copy(
-                fontSize = 26.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-        )
-
-        Text(
-            text = stringResource(
-                R.string.data_usage_hero_insight,
-                report.apps.size,
-                wholePercentText(bytes = appBytes, totalBytes = report.totalBytes),
-            ),
-            style = MaterialTheme.typography.labelMedium.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                fontSize = 12.sp,
-            ),
-        )
-    }
-}
-
-@Composable
-private fun DataUsageMessage(
-    messageRes: Int,
-    modifier: Modifier = Modifier,
-) {
-    Box(
-        modifier = modifier.fillMaxWidth(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = stringResource(messageRes),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 32.dp),
+    val report = (state.content as? DataUsageContent.Ready)?.report
+    val peekIndex = report?.apps?.indexOfFirst { it.app.packageName == peekPackage } ?: -1
+    if (report != null && peekIndex >= 0) {
+        val usage = report.apps[peekIndex]
+        DataUsageQuickActionsDialog(
+            usage = usage,
+            totalBytes = report.totalBytes,
+            isHeavy = usage.isHeavy(peekIndex),
+            onDismiss = { peekPackage = null },
+            onDetails = { openDetails(usage.app.packageName) },
+            onLimit = { openLimit(usage.app.packageName) },
+            onOpen = { if (navController.acceptNavigationClick()) context.openApp(usage.app.packageName) },
+            onAppInfo = { if (navController.acceptNavigationClick()) context.openAppDetails(usage.app.packageName) },
         )
     }
 }

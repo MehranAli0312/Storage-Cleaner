@@ -23,7 +23,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaGridShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressMediaItem
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressMediaGrid
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.data.compressFiles
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoCompressViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
@@ -77,11 +78,14 @@ fun PhotoCompressScreen(
             )
 
             is DuplicateMediaUiState.Content -> if (allItems.isEmpty()) {
-                MediaEmptyHint(modifier = Modifier.weight(1f))
-            } else {
-                CompressMediaItem(
+                MediaEmptyHint(
                     modifier = Modifier.weight(1f),
-                    cell = 2,
+                    message = stringResource(R.string.compress_empty_photos),
+                )
+            } else {
+                CompressMediaGrid(
+                    kind = CompressDashboardKind.Photos,
+                    modifier = Modifier.weight(1f),
                     items = allItems,
                     onItemClick = { photo ->
                         if (navController.acceptNavigationClick()) {

@@ -1,11 +1,21 @@
 package com.example.common
 
 import androidx.lifecycle.MutableLiveData
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 object Constants {
-    var splashEnd = false
+    private val _splashEnded = MutableStateFlow(false)
+    val splashEnded: StateFlow<Boolean> = _splashEnded.asStateFlow()
 
-    var SHOW_ONBOARD_AD_PAGE: Boolean = true
+    var splashEnd: Boolean
+        get() = _splashEnded.value
+        set(value) {
+            _splashEnded.value = value
+        }
+
+    var SHOW_ONBOARD_AD_PAGE: Boolean = false
 
     var isProVersion = MutableLiveData(false)
     fun isProVersion() = isProVersion.value ?: false

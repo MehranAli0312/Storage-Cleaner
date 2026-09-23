@@ -32,7 +32,6 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.duplicate.commonShape
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppSecondaryColor
-import com.phone.cleaner.junk.remover.storage.boost.util.AppManagerSortOption
 import com.phone.cleaner.junk.remover.storage.boost.util.CleanerSortOption
 import com.phone.cleaner.junk.remover.storage.boost.util.DocumentTypeFilterOption
 
@@ -122,109 +121,6 @@ fun SortByDropdown(
                 )
             }
         }
-    }
-}
-
-@Composable
-fun AppManagerSortDropdown(
-    selected: AppManagerSortOption,
-    onSelected: (AppManagerSortOption) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    var expanded by remember { mutableStateOf(false) }
-
-    val selectedLabel = when (selected) {
-        AppManagerSortOption.SIZE -> stringResource(R.string.sort_by_size)
-        AppManagerSortOption.USAGE -> stringResource(R.string.sort_by_usage)
-    }
-
-    Box(modifier = modifier) {
-        Row(
-            modifier = Modifier
-                .clip(RoundedCornerShape(40.dp))
-                .background(brush = FilterChipGradient, shape = RoundedCornerShape(40.dp))
-                .clickable { expanded = true }
-                .padding(horizontal = 18.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-        ) {
-            Text(
-                text = stringResource(R.string.sort_by, selectedLabel),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontWeight = FontWeight.Medium,
-                    fontSize = 10.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
-                ),
-            )
-            Icon(
-                painter = painterResource(R.drawable.ic_arrow_down),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.8f),
-                modifier = Modifier.size(20.dp),
-            )
-        }
-
-        DropdownMenu(
-            expanded = expanded,
-            onDismissRequest = { expanded = false },
-            modifier = Modifier
-                .background(
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    shape = commonShape(),
-                ),
-            shape = commonShape()
-        ) {
-            AppManagerSortOption.entries.forEach { option ->
-                val label = when (option) {
-                    AppManagerSortOption.SIZE -> stringResource(R.string.sort_by_size)
-                    AppManagerSortOption.USAGE -> stringResource(R.string.sort_by_usage)
-                }
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.bodyMedium.copy(
-                                color = MaterialTheme.colorScheme.onBackground,
-                            ),
-                        )
-                    },
-                    trailingIcon = if (selected == option) {
-                        {
-                            Icon(
-                                painter = painterResource(R.drawable.ic_check_mark),
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        }
-                    } else {
-                        null
-                    },
-                    onClick = {
-                        expanded = false
-                        onSelected(option)
-                    },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-fun AppManagerSortDropdownRow(
-    selected: AppManagerSortOption,
-    onSelected: (AppManagerSortOption) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(start = 20.dp, end = 20.dp, top = 20.dp),
-    ) {
-        AppManagerSortDropdown(
-            selected = selected,
-            onSelected = onSelected,
-        )
     }
 }
 

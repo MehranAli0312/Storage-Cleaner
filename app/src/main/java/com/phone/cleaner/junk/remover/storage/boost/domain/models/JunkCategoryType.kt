@@ -37,6 +37,13 @@ enum class JunkCategoryType(
     val isSelectedByDefault: Boolean
         get() = group.isSelectedByDefault
 
+    val scanStage: JunkScanStage
+        get() = when (this) {
+            APP_CACHE -> JunkScanStage.APP_CACHE
+            BROWSER_DATA -> JunkScanStage.BROWSER_DATA
+            else -> JunkScanStage.STORAGE_FILES
+        }
+
     companion object {
         val displayOrder = listOf(
             JUNK,

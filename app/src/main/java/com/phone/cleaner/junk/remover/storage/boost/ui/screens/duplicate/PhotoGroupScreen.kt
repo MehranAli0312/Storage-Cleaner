@@ -3,7 +3,8 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.PhotoGroupScreenHost
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.MediaGroupScreenHost
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models.MediaGroupKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BlurPhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
@@ -16,9 +17,10 @@ fun DuplicatePhotoScreen(
     navController: NavHostController,
     vm: DuplicatePhotoViewModel = koinViewModel(),
 ) {
-    PhotoGroupScreenHost(
+    MediaGroupScreenHost(
         navController = navController,
         viewModel = vm,
+        kind = MediaGroupKind.PHOTO,
         defaultTitleRes = R.string.dup_photos,
         emptyMessageRes = R.string.no_duplicate_photos,
     )
@@ -29,9 +31,10 @@ fun SimilarPhotoScreen(
     navController: NavHostController,
     vm: SimilarPhotoViewModel = koinViewModel(),
 ) {
-    PhotoGroupScreenHost(
+    MediaGroupScreenHost(
         navController = navController,
         viewModel = vm,
+        kind = MediaGroupKind.PHOTO,
         defaultTitleRes = R.string.similar_photos,
         emptyMessageRes = R.string.no_similar_photos,
     )

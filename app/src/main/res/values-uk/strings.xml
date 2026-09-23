@@ -180,7 +180,6 @@
     <string name="permission_notification_access_message">Потрібен дозвіл на читання й блокування сповіщень.</string>
     <string name="permission_calendar_title">Потрібен доступ до календаря</string>
     <string name="permission_calendar_message">Знайдіть старі події, дні народження й нагадування, що засмічують календар.</string>
-    <string name="usage_access_permission_required">Щоб показати встановлені додатки, потрібен доступ до даних використання.</string>
     <string name="go">Перейти</string>
     <string name="allow">Дозволити</string>
 
@@ -305,6 +304,10 @@
     <string name="contact_count_label">Контакти: %1$d</string>
     <string name="contact_group_count_label">Групи: %1$d</string>
     <string name="contact_backup_count_label">Копії: %1$d</string>
+    <string name="contact_summary_title">Ваша адресна книга</string>
+    <string name="contact_summary_subtitle">контактів на цьому пристрої</string>
+    <string name="contact_summary_duplicates">Дублікати: %1$d</string>
+    <string name="contact_summary_incomplete">Неповні: %1$d</string>
     <string name="unselect_all">Зняти вибір з усіх</string>
     <string name="allow_access">Надати доступ</string>
     <string name="contact_need_access_title">Нам потрібен доступ, щоб почати сканування</string>
@@ -482,7 +485,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">Цей тиждень</string>
-    <string name="app_usage_all_apps">Усі програми (%1$d)</string>
     <string name="app_usage_app_details">Відомості про програму</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Дані використання недоступні на цьому пристрої</string>
@@ -668,6 +670,24 @@
     <string name="fix_value_minutes">%1$d хв</string>
     <string name="fix_value_seconds">%1$d с</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Перевіряємо телефон</string>
+    <string name="fix_scan_subtitle">Ми читаємо лише те, що пристрій справді може виміряти</string>
+    <string name="fix_scan_progress">Виконано %1$d з %2$d перевірок</string>
+    <string name="fix_check_storage">Місце у сховищі</string>
+    <string name="fix_check_battery">Батарея і температура</string>
+    <string name="fix_check_display">Яскравість і тайм-аут екрана</string>
+    <string name="fix_check_cpu">Навантаження на процесор</string>
+    <string name="fix_check_network">Підключення до інтернету</string>
+    <string name="fix_check_running_apps">Застосунки у фоні</string>
+    <string name="fix_check_installed_apps">Давно не використані застосунки</string>
+    <string name="fix_check_day_usage">Активність застосунків сьогодні</string>
+    <string name="fix_check_mobile_data">Мобільні дані за місяць</string>
+    <string name="fix_result_ready">Діагноз готовий</string>
+    <string name="fix_result_findings">Знахідки</string>
+    <string name="fix_result_steps">Кроки для виправлення</string>
+    <string name="fix_verify_subtitle">Ось що змінилося на пристрої</string>
+    <string name="fix_verify_improved">Покращилося</string>
+    <string name="fix_verify_unchanged">Без змін</string>
     <string name="app_notification">Сповіщення програм</string>
 
     <string name="notif_channel_storage">Пам’ять і очищення</string>
@@ -747,4 +767,26 @@
     <string name="permission_guide_app_details">Натисніть «Дозволи» &gt; «%1$s» &gt; «Дозволити».</string>
     <string name="permission_guide_storage">Сховище</string>
     <string name="permission_guide_calendar">Календар</string>
+    <string name="onboard_continue">Продовжити</string>
+    <string name="onboard_clean_title">Глибоке очищення</string>
+    <string name="onboard_clean_highlight">одним дотиком</string>
+    <string name="onboard_clean_description">Видаліть непотрібні файли, залишки кешу та прихований мотлох, щоб миттєво звільнити гігабайти місця.</string>
+    <string name="onboard_clean_stat_junk">Непотрібні файли</string>
+    <string name="onboard_clean_stat_junk_value">2,4 ГБ</string>
+    <string name="onboard_clean_stat_cache">Кеш застосунків</string>
+    <string name="onboard_clean_stat_cache_value">860 МБ</string>
+    <string name="onboard_boost_title">Більше швидкості,</string>
+    <string name="onboard_boost_highlight">більше вільної пам\'яті</string>
+    <string name="onboard_boost_description">Закрийте застосунки, що споживають пам\'ять, і звільніть ОЗП, щоб телефон працював так само швидко й плавно, як першого дня.</string>
+    <string name="onboard_boost_stat_ram">Звільнено ОЗП</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 ГБ</string>
+    <string name="onboard_boost_stat_performance">Продуктивність</string>
+    <string name="onboard_boost_stat_performance_value">на 68% швидше</string>
+    <string name="onboard_privacy_title">Безпечно й приватно,</string>
+    <string name="onboard_privacy_highlight">завжди під захистом</string>
+    <string name="onboard_privacy_description">Кожне сканування виконується просто на пристрої. Ваші фото, файли й дані ніколи не залишають телефон.</string>
+    <string name="onboard_privacy_stat_scan">Сканування на пристрої</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">Передано даних</string>
+    <string name="onboard_privacy_stat_shared_value">0 байтів</string>
 </resources>

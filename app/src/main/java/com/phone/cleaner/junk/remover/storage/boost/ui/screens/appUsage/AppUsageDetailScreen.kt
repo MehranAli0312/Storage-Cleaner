@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,14 +29,16 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListEmptyHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageActivityShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageDetailBody
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageFilterChip
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageMessage
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.labelRes
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.openApp
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.openAppDetails
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppUsageDetailContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageDetailViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -87,7 +90,7 @@ fun AppUsageDetailScreen(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 10.dp),
+                .padding(start = 16.dp, end = 16.dp, bottom = 8.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -103,9 +106,10 @@ fun AppUsageDetailScreen(
         }
 
         when (content) {
-            AppUsageDetailContent.Loading -> AppUsageActivityShimmer(
+            AppUsageDetailContent.Loading -> AppListShimmer(
                 modifier = Modifier.weight(1f),
                 showRows = false,
+                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
             )
 
             AppUsageDetailContent.UsageAccessRequired -> PermissionNoticeCard(
@@ -132,9 +136,9 @@ fun AppUsageDetailScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            is AppUsageDetailContent.Error -> AppUsageMessage(
-                messageRes = content.messageRes,
-                modifier = Modifier.weight(1f),
+            is AppUsageDetailContent.Error -> AppListEmptyHint(
+                message = stringResource(content.messageRes),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
 
             is AppUsageDetailContent.Ready -> AppUsageDetailBody(
@@ -146,6 +150,12 @@ fun AppUsageDetailScreen(
                 onDaySelected = viewModel::selectDayInWeek,
                 onPreviousSpan = viewModel::previousSpan,
                 onNextSpan = viewModel::nextSpan,
+                onOpenClick = {
+                    if (navController.acceptNavigationClick()) context.openApp(packageName)
+                },
+                onAppInfoClick = {
+                    if (navController.acceptNavigationClick()) context.openAppDetails(packageName)
+                },
                 modifier = Modifier.weight(1f),
             )
         }

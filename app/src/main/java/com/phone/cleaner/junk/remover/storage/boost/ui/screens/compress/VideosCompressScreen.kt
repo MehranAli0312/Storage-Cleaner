@@ -23,7 +23,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaGridShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressMediaItem
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressMediaGrid
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.data.compressFiles
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
@@ -82,9 +83,9 @@ fun VideosCompressScreen(
                     message = stringResource(R.string.no_videos_found),
                 )
             } else {
-                CompressMediaItem(
+                CompressMediaGrid(
+                    kind = CompressDashboardKind.Videos,
                     modifier = Modifier.weight(1f),
-                    cell = 2,
                     items = allItems,
                     onItemClick = { video ->
                         if (navController.acceptNavigationClick()) {

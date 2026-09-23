@@ -1,8 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -11,6 +9,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -26,16 +27,18 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListEmptyHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageActivityBody
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageActivityShimmer
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageCountLabel
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageMessage
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.AppUsageQuickActionsDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components.toolTitleRes
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.openApp
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.openAppDetails
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppActivityContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppActivityViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -52,6 +55,7 @@ fun AppActivityDetailsScreen(
     val permissionManager = LocalAppPermissionManager.current
     val permissionState by permissionManager.uiState.collectAsStateWithLifecycle()
     val content = state.content
+    var peekPackage by remember { mutableStateOf<String?>(null) }
 
     LifecycleResumeEffect(Unit) {
         if (content is AppActivityContent.UsageAccessRequired ||
@@ -60,6 +64,15 @@ fun AppActivityDetailsScreen(
             viewModel.refresh()
         }
         onPauseOrDispose { }
+    }
+
+    fun openUsageDetails(packageName: String) {
+        navController.navigateOnClick(
+            NavRoute.AppUsageDetailScreenRoute.createRoute(
+                packageName = packageName,
+                metric = metric.name,
+            ),
+        )
     }
 
     Column(
@@ -81,19 +94,8 @@ fun AppActivityDetailsScreen(
             menuItems = null,
         )
 
-        if (content is AppActivityContent.Ready) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp),
-                horizontalArrangement = Arrangement.End,
-            ) {
-                AppUsageCountLabel(count = content.report.appsRankedBy(metric).size)
-            }
-        }
-
         when (content) {
-            AppActivityContent.Loading -> AppUsageActivityShimmer(
+            AppActivityContent.Loading -> AppListShimmer(
                 modifier = Modifier.weight(1f),
             )
 
@@ -121,9 +123,9 @@ fun AppActivityDetailsScreen(
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            is AppActivityContent.Error -> AppUsageMessage(
-                messageRes = content.messageRes,
-                modifier = Modifier.weight(1f),
+            is AppActivityContent.Error -> AppListEmptyHint(
+                message = stringResource(content.messageRes),
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
             )
 
             is AppActivityContent.Ready -> AppUsageActivityBody(
@@ -135,16 +137,25 @@ fun AppActivityDetailsScreen(
                 onDaySelected = viewModel::selectDayInWeek,
                 onPreviousWeek = viewModel::previousWeek,
                 onNextWeek = viewModel::nextWeek,
-                onAppClick = { packageName ->
-                    navController.navigateOnClick(
-                        NavRoute.AppUsageDetailScreenRoute.createRoute(
-                            packageName = packageName,
-                            metric = metric.name,
-                        ),
-                    )
-                },
+                onAppClick = ::openUsageDetails,
+                onAppPeek = { peekPackage = it.packageName },
                 modifier = Modifier.weight(1f),
             )
         }
+    }
+
+    val peekApp = (content as? AppActivityContent.Ready)
+        ?.report
+        ?.apps
+        ?.find { it.packageName == peekPackage }
+    if (peekApp != null) {
+        AppUsageQuickActionsDialog(
+            app = peekApp,
+            metric = metric,
+            onDismiss = { peekPackage = null },
+            onDetails = { openUsageDetails(peekApp.packageName) },
+            onOpen = { if (navController.acceptNavigationClick()) context.openApp(peekApp.packageName) },
+            onAppInfo = { if (navController.acceptNavigationClick()) context.openAppDetails(peekApp.packageName) },
+        )
     }
 }

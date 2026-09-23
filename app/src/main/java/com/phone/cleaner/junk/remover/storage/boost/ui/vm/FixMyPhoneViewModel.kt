@@ -6,6 +6,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneActi
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneMetric
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneProblem
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneSnapshot
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.checks
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.verifiableMetrics
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DiagnoseFixMyPhoneUseCase
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.FixMyPhoneUiState
@@ -13,6 +14,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.FixMyPhone
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class FixMyPhoneViewModel(
@@ -34,9 +36,17 @@ class FixMyPhoneViewModel(
         baseline = null
 
         diagnoseJob = viewModelScope.launch {
-            _uiState.value = FixMyPhoneUiState.Diagnosing(problem)
+            _uiState.value = FixMyPhoneUiState.Diagnosing(problem = problem, checks = problem.checks)
 
-            val diagnosis = diagnoseFixMyPhoneUseCase(problem)
+            val diagnosis = diagnoseFixMyPhoneUseCase(problem) { check ->
+                _uiState.update { state ->
+                    if (state is FixMyPhoneUiState.Diagnosing && state.problem == problem) {
+                        state.copy(completedChecks = state.completedChecks + check)
+                    } else {
+                        state
+                    }
+                }
+            }
             baseline = diagnosis.snapshot
             _uiState.value = FixMyPhoneUiState.Ready(diagnosis)
         }

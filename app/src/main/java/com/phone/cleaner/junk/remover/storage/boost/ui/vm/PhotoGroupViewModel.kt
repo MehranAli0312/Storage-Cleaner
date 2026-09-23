@@ -34,6 +34,10 @@ abstract class PhotoGroupViewModel(
         photoGroupScanRepository.toggleSelection(scanKind, path)
     }
 
+    fun setSelection(paths: Collection<String>, selected: Boolean) {
+        photoGroupScanRepository.setSelection(scanKind, paths, selected)
+    }
+
     fun selectAll() {
         photoGroupScanRepository.selectAll(scanKind)
     }

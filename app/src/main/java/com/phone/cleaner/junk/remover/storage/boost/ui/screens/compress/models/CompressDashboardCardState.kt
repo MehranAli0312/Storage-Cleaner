@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models
 
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.CompressDashboardKind
 
 sealed interface CompressDashboardCardState {
     val kind: CompressDashboardKind
@@ -23,6 +22,7 @@ sealed interface CompressDashboardCardState {
 
     data class Ready(
         override val kind: CompressDashboardKind,
+        val itemCount: Int,
         val totalSizeBytes: Long,
         val thumbnailPath: String?,
     ) : CompressDashboardCardState

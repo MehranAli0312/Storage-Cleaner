@@ -1,16 +1,10 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.video
 
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -18,19 +12,17 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AnimatedButton
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectionDeleteBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
@@ -42,7 +34,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.compone
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateMessageState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.components.AllVideosList
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoGroupViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 
 @Composable
@@ -152,27 +143,12 @@ fun VideoFlatListScreen(
             }
         }
 
-        AnimatedVisibility(
+        SelectionDeleteBar(
             visible = selectedCount > 0,
-            enter = slideInVertically(initialOffsetY = { it }),
-            exit = slideOutVertically(targetOffsetY = { it }),
-        ) {
-            AnimatedButton(
-                onClick = { showDeleteDialog = true },
-            ) {
-                Text(
-                    text = stringResource(
-                        R.string.delete_button,
-                        totalSelectedBytes.formatStorageSize(),
-                    ),
-                    style = MaterialTheme.typography.titleMedium.copy(
-                        color = Color.White,
-                        fontWeight = FontWeight.SemiBold,
-                    ),
-                )
-            }
-            Spacer(modifier = Modifier.height(20.dp))
-        }
+            count = selectedCount,
+            freedBytes = totalSelectedBytes,
+            onDelete = { showDeleteDialog = true },
+        )
     }
 
     DeleteConfirmationDialog(

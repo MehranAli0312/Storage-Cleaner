@@ -178,7 +178,6 @@
     <string name="permission_notification_access_message">सूचनाएँ पढ़ने और ब्लॉक करने की अनुमति चाहिए.</string>
     <string name="permission_calendar_title">कैलेंडर ऐक्सेस ज़रूरी</string>
     <string name="permission_calendar_message">पुराने इवेंट, जन्मदिन और रिमाइंडर खोजें जो कैलेंडर भर रहे हैं.</string>
-    <string name="usage_access_permission_required">इंस्टॉल किए गए ऐप्स दिखाने के लिए उपयोग एक्सेस आवश्यक है।</string>
     <string name="go">जाएं</string>
     <string name="allow">अनुमति दें</string>
 
@@ -303,6 +302,10 @@
     <string name="contact_count_label">संपर्क: %1$d</string>
     <string name="contact_group_count_label">समूह: %1$d</string>
     <string name="contact_backup_count_label">बैकअप: %1$d</string>
+    <string name="contact_summary_title">आपकी एड्रेस बुक</string>
+    <string name="contact_summary_subtitle">इस डिवाइस पर संपर्क</string>
+    <string name="contact_summary_duplicates">डुप्लिकेट: %1$d</string>
+    <string name="contact_summary_incomplete">अधूरे: %1$d</string>
     <string name="unselect_all">सभी अचयनित करें</string>
     <string name="allow_access">एक्सेस दें</string>
     <string name="contact_need_access_title">स्कैन शुरू करने के लिए अनुमति चाहिए</string>
@@ -480,7 +483,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">इस सप्ताह</string>
-    <string name="app_usage_all_apps">सभी ऐप (%1$d)</string>
     <string name="app_usage_app_details">ऐप विवरण</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">इस डिवाइस पर उपयोग डेटा उपलब्ध नहीं है</string>
@@ -666,6 +668,24 @@
     <string name="fix_value_minutes">%1$d मिन</string>
     <string name="fix_value_seconds">%1$d से</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">आपके फ़ोन की जाँच हो रही है</string>
+    <string name="fix_scan_subtitle">हम केवल वही पढ़ते हैं जो आपका डिवाइस वास्तव में माप सकता है</string>
+    <string name="fix_scan_progress">%2$d में से %1$d जाँच पूरी</string>
+    <string name="fix_check_storage">स्टोरेज स्पेस</string>
+    <string name="fix_check_battery">बैटरी और तापमान</string>
+    <string name="fix_check_display">स्क्रीन ब्राइटनेस और टाइमआउट</string>
+    <string name="fix_check_cpu">प्रोसेसर लोड</string>
+    <string name="fix_check_network">इंटरनेट कनेक्शन</string>
+    <string name="fix_check_running_apps">बैकग्राउंड में चल रहे ऐप्स</string>
+    <string name="fix_check_installed_apps">हाल में इस्तेमाल न किए गए ऐप्स</string>
+    <string name="fix_check_day_usage">आज की ऐप गतिविधि</string>
+    <string name="fix_check_mobile_data">इस महीने का मोबाइल डेटा</string>
+    <string name="fix_result_ready">निदान तैयार है</string>
+    <string name="fix_result_findings">निष्कर्ष</string>
+    <string name="fix_result_steps">ठीक करने के चरण</string>
+    <string name="fix_verify_subtitle">आपके डिवाइस पर यह बदला है</string>
+    <string name="fix_verify_improved">सुधार हुआ</string>
+    <string name="fix_verify_unchanged">कोई बदलाव नहीं</string>
     <string name="app_notification">ऐप सूचनाएँ</string>
 
     <string name="notif_channel_storage">स्टोरेज और क्लीनिंग</string>
@@ -735,4 +755,26 @@
     <string name="permission_guide_app_details">अनुमतियां &gt; %1$s &gt; अनुमति दें पर टैप करें।</string>
     <string name="permission_guide_storage">स्टोरेज</string>
     <string name="permission_guide_calendar">कैलेंडर</string>
+    <string name="onboard_continue">जारी रखें</string>
+    <string name="onboard_clean_title">डीप क्लीन,</string>
+    <string name="onboard_clean_highlight">एक टैप में</string>
+    <string name="onboard_clean_description">जंक फ़ाइलें, बचा हुआ कैश और छिपा कबाड़ हटाएँ और तुरंत गीगाबाइट्स जगह वापस पाएँ।</string>
+    <string name="onboard_clean_stat_junk">जंक फ़ाइलें</string>
+    <string name="onboard_clean_stat_junk_value">2.4 GB</string>
+    <string name="onboard_clean_stat_cache">ऐप कैश</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">स्पीड बढ़ाएँ,</string>
+    <string name="onboard_boost_highlight">मेमोरी खाली करें</string>
+    <string name="onboard_boost_description">ज़्यादा मेमोरी लेने वाले ऐप बंद करें और RAM खाली करें ताकि आपका फ़ोन पहले दिन जैसा तेज़ और स्मूथ लगे।</string>
+    <string name="onboard_boost_stat_ram">खाली हुई RAM</string>
+    <string name="onboard_boost_stat_ram_value">+1.2 GB</string>
+    <string name="onboard_boost_stat_performance">परफ़ॉर्मेंस</string>
+    <string name="onboard_boost_stat_performance_value">68% तेज़</string>
+    <string name="onboard_privacy_title">सुरक्षित और निजी,</string>
+    <string name="onboard_privacy_highlight">हमेशा सुरक्षित</string>
+    <string name="onboard_privacy_description">हर स्कैन सीधे आपके डिवाइस पर चलता है। आपकी फ़ोटो, फ़ाइलें और डेटा कभी आपके फ़ोन से बाहर नहीं जाते।</string>
+    <string name="onboard_privacy_stat_scan">डिवाइस पर स्कैन</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">शेयर किया गया डेटा</string>
+    <string name="onboard_privacy_stat_shared_value">0 बाइट</string>
 </resources>

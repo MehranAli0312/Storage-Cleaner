@@ -138,6 +138,14 @@ class PhotoGroupScanRepositoryImpl(
         }
     }
 
+    override fun setSelection(kind: PhotoGroupScanKind, paths: Collection<String>, selected: Boolean) {
+        val session = sessions.getValue(kind)
+        session.keepBestShots.value = false
+        session.selectedPaths.update { current ->
+            if (selected) current + paths else current - paths.toSet()
+        }
+    }
+
     override fun selectAll(kind: PhotoGroupScanKind) {
         val session = sessions.getValue(kind)
         val groups = (session.state.value as? DuplicateMediaUiState.Content)?.groups ?: return

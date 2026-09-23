@@ -178,7 +178,6 @@
     <string name="permission_notification_access_message">Απαιτείται άδεια για ανάγνωση και αποκλεισμό ειδοποιήσεων.</string>
     <string name="permission_calendar_title">Απαιτείται πρόσβαση ημερολογίου</string>
     <string name="permission_calendar_message">Βρείτε παλιά συμβάντα, γενέθλια και υπενθυμίσεις που γεμίζουν το ημερολόγιο.</string>
-    <string name="usage_access_permission_required">Απαιτείται άδεια πρόσβασης στη χρήση για την εμφάνιση των εγκατεστημένων εφαρμογών σας.</string>
     <string name="go">Μετάβαση</string>
     <string name="allow">Να επιτρέπεται</string>
 
@@ -303,6 +302,10 @@
     <string name="contact_count_label">Επαφές: %1$d</string>
     <string name="contact_group_count_label">Ομάδες: %1$d</string>
     <string name="contact_backup_count_label">Αντίγραφα: %1$d</string>
+    <string name="contact_summary_title">Το βιβλίο διευθύνσεών σας</string>
+    <string name="contact_summary_subtitle">επαφές σε αυτή τη συσκευή</string>
+    <string name="contact_summary_duplicates">Διπλότυπα: %1$d</string>
+    <string name="contact_summary_incomplete">Ελλιπή: %1$d</string>
     <string name="unselect_all">Αποεπιλογή όλων</string>
     <string name="allow_access">Παραχώρηση πρόσβασης</string>
     <string name="contact_need_access_title">Χρειαζόμαστε πρόσβαση για σάρωση</string>
@@ -480,7 +483,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">Αυτή την εβδομάδα</string>
-    <string name="app_usage_all_apps">Όλες οι εφαρμογές (%1$d)</string>
     <string name="app_usage_app_details">Λεπτομέρειες εφαρμογής</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Τα δεδομένα χρήσης δεν είναι διαθέσιμα σε αυτή τη συσκευή</string>
@@ -666,6 +668,24 @@
     <string name="fix_value_minutes">%1$d λεπ</string>
     <string name="fix_value_seconds">%1$d δευτ</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Έλεγχος του τηλεφώνου σας</string>
+    <string name="fix_scan_subtitle">Διαβάζουμε μόνο ό,τι μπορεί πραγματικά να μετρήσει η συσκευή σας</string>
+    <string name="fix_scan_progress">%1$d από %2$d έλεγχοι ολοκληρώθηκαν</string>
+    <string name="fix_check_storage">Αποθηκευτικός χώρος</string>
+    <string name="fix_check_battery">Μπαταρία και θερμοκρασία</string>
+    <string name="fix_check_display">Φωτεινότητα οθόνης και χρόνος λήξης</string>
+    <string name="fix_check_cpu">Φόρτος επεξεργαστή</string>
+    <string name="fix_check_network">Σύνδεση στο διαδίκτυο</string>
+    <string name="fix_check_running_apps">Εφαρμογές στο παρασκήνιο</string>
+    <string name="fix_check_installed_apps">Εφαρμογές που δεν χρησιμοποιήσατε πρόσφατα</string>
+    <string name="fix_check_day_usage">Σημερινή δραστηριότητα εφαρμογών</string>
+    <string name="fix_check_mobile_data">Δεδομένα κινητής αυτόν τον μήνα</string>
+    <string name="fix_result_ready">Η διάγνωση είναι έτοιμη</string>
+    <string name="fix_result_findings">Ευρήματα</string>
+    <string name="fix_result_steps">Βήματα επίλυσης</string>
+    <string name="fix_verify_subtitle">Δείτε τι άλλαξε στη συσκευή σας</string>
+    <string name="fix_verify_improved">Βελτιώθηκε</string>
+    <string name="fix_verify_unchanged">Καμία αλλαγή</string>
     <string name="app_notification">Ειδοποιήσεις εφαρμογής</string>
 
     <string name="notif_channel_storage">Αποθήκευση &amp; καθαρισμός</string>
@@ -735,4 +755,26 @@
     <string name="permission_guide_app_details">Πατήστε Άδειες &gt; %1$s &gt; Να επιτρέπεται.</string>
     <string name="permission_guide_storage">Αποθηκευτικός χώρος</string>
     <string name="permission_guide_calendar">Ημερολόγιο</string>
+    <string name="onboard_continue">Συνέχεια</string>
+    <string name="onboard_clean_title">Βαθύς καθαρισμός,</string>
+    <string name="onboard_clean_highlight">με ένα άγγιγμα</string>
+    <string name="onboard_clean_description">Αφαιρέστε άχρηστα αρχεία, υπολείμματα cache και κρυφή ακαταστασία και ανακτήστε αμέσως gigabyte χώρου.</string>
+    <string name="onboard_clean_stat_junk">Άχρηστα αρχεία</string>
+    <string name="onboard_clean_stat_junk_value">2,4 GB</string>
+    <string name="onboard_clean_stat_cache">Cache εφαρμογών</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">Αύξηση ταχύτητας,</string>
+    <string name="onboard_boost_highlight">απελευθέρωση μνήμης</string>
+    <string name="onboard_boost_description">Κλείστε εφαρμογές που καταναλώνουν μνήμη και ελευθερώστε RAM ώστε το τηλέφωνό σας να είναι γρήγορο και ομαλό όπως την πρώτη μέρα.</string>
+    <string name="onboard_boost_stat_ram">RAM που ελευθερώθηκε</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 GB</string>
+    <string name="onboard_boost_stat_performance">Απόδοση</string>
+    <string name="onboard_boost_stat_performance_value">68% ταχύτερο</string>
+    <string name="onboard_privacy_title">Ασφαλές &amp; ιδιωτικό,</string>
+    <string name="onboard_privacy_highlight">πάντα προστατευμένο</string>
+    <string name="onboard_privacy_description">Κάθε σάρωση γίνεται απευθείας στη συσκευή σας. Οι φωτογραφίες, τα αρχεία και τα δεδομένα σας δεν φεύγουν ποτέ από το τηλέφωνο.</string>
+    <string name="onboard_privacy_stat_scan">Σάρωση στη συσκευή</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">Κοινοποιημένα δεδομένα</string>
+    <string name="onboard_privacy_stat_shared_value">0 byte</string>
 </resources>

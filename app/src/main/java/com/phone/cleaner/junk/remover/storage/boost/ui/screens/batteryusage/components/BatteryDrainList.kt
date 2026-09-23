@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,178 +11,125 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.graphics.drawable.toBitmap
-import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageInfo
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.model.BatteryDrainGroup
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.model.BatteryDrainSeverity
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.shape
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.models.listPosition
 
-private const val ICON_BITMAP_SIZE = 128
-private val CardShape = RoundedCornerShape(16.dp)
+private val DrainBadgeShape = RoundedCornerShape(10.dp)
+private const val PERCENT_SCALE = 100f
+private const val BADGE_BACKGROUND_ALPHA = 0.12f
 
 internal fun LazyListScope.batteryDrainSections(
     groups: List<BatteryDrainGroup>,
     onAppClick: (AppUsageInfo, BatteryDrainSeverity) -> Unit,
+    onAppPeek: (AppUsageInfo) -> Unit,
 ) {
     groups.forEach { group ->
-        item(key = "header-${group.severity.name}") {
+        item(key = "header-${group.severity.name}", contentType = "drain_header") {
             BatteryDrainSectionHeader(severity = group.severity)
         }
 
-        item(key = "section-${group.severity.name}") {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(CardShape)
-                    .background(MaterialTheme.colorScheme.secondaryContainer)
-                    .padding(vertical = 4.dp),
+        itemsIndexed(
+            items = group.apps,
+            key = { _, app -> "${group.severity.name}-${app.packageName}" },
+            contentType = { _, _ -> "drain_app" },
+        ) { index, app ->
+            val accent = group.severity.accentColor()
+            AppListRow(
+                packageName = app.packageName,
+                title = app.appName.ifBlank { app.packageName },
+                subtitle = appScreenTimeText(app.foregroundTimeMs),
+                shape = listPosition(index, group.apps.size).shape(),
+                share = app.usagePercent / PERCENT_SCALE,
+                shareColor = accent,
+                onClick = { onAppClick(app, group.severity) },
+                onLongClick = { onAppPeek(app) },
             ) {
-                group.apps.forEachIndexed { index, app ->
-                    BatteryDrainAppRow(
-                        app = app,
-                        severity = group.severity,
-                        onClick = { onAppClick(app, group.severity) },
-                    )
-                    if (index < group.apps.lastIndex) {
-                        HorizontalDivider(
-                            modifier = Modifier.padding(horizontal = 12.dp),
-                            color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f),
-                            thickness = 0.5.dp,
-                        )
-                    }
-                }
+                DrainBadge(percent = app.usagePercent, accent = accent)
             }
         }
 
-        item(key = "spacer-${group.severity.name}") { Spacer(Modifier.height(18.dp)) }
+        item(key = "spacer-${group.severity.name}", contentType = "drain_spacer") {
+            Spacer(Modifier.height(18.dp))
+        }
     }
 }
 
 @Composable
 private fun BatteryDrainSectionHeader(severity: BatteryDrainSeverity) {
-    val accent = severity.accentColor()
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 4.dp, bottom = 8.dp),
+            .padding(start = 4.dp, end = 4.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(
             modifier = Modifier
-                .size(8.dp)
+                .size(9.dp)
                 .clip(CircleShape)
-                .background(accent),
+                .background(severity.accentColor()),
         )
 
         Spacer(Modifier.width(8.dp))
-
-        Text(
-            text = stringResource(severity.titleRes),
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontSize = 13.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-        )
-
-        Spacer(Modifier.width(8.dp))
-
-        Text(
-            text = stringResource(severity.hintRes),
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 10.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            ),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-@Composable
-private fun BatteryDrainAppRow(
-    app: AppUsageInfo,
-    severity: BatteryDrainSeverity,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(60.dp)
-            .bounceClick(onClick = onClick)
-            .padding(horizontal = 12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        AppIcon(app = app)
-
-        Spacer(Modifier.width(14.dp))
 
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = app.appName,
-                style = MaterialTheme.typography.labelLarge.copy(
-                    fontSize = 12.sp,
+                text = stringResource(severity.titleRes),
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontSize = 15.sp,
+                    fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = appScreenTimeText(app.foregroundTimeMs),
+                text = stringResource(severity.hintRes),
                 style = MaterialTheme.typography.labelSmall.copy(
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Medium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    fontSize = 10.sp,
                 ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
-
-        Spacer(Modifier.width(8.dp))
-
-        DrainBadge(percent = app.usagePercent, severity = severity)
     }
 }
 
 @Composable
 private fun DrainBadge(
     percent: Float,
-    severity: BatteryDrainSeverity,
+    accent: Color,
 ) {
-    val accent = severity.accentColor()
-
     Text(
         text = usagePercentText(percent),
         modifier = Modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(accent.copy(alpha = 0.12f))
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .clip(DrainBadgeShape)
+            .background(accent.copy(alpha = BADGE_BACKGROUND_ALPHA))
+            .padding(horizontal = 10.dp, vertical = 5.dp),
         style = MaterialTheme.typography.labelLarge.copy(
-            fontWeight = FontWeight.Medium,
-            fontSize = 11.sp,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 12.sp,
             color = accent,
         ),
+        maxLines = 1,
     )
 }
 
@@ -192,36 +138,4 @@ internal fun BatteryDrainSeverity.accentColor(): Color = when (this) {
     BatteryDrainSeverity.Heavy -> MaterialTheme.colorScheme.error
     BatteryDrainSeverity.Moderate -> MaterialTheme.colorScheme.primary
     BatteryDrainSeverity.Fine -> MaterialTheme.colorScheme.onSurfaceVariant
-}
-
-@Composable
-private fun AppIcon(app: AppUsageInfo) {
-    val iconBitmap = remember(app.icon) {
-        app.icon?.toBitmap(width = ICON_BITMAP_SIZE, height = ICON_BITMAP_SIZE)?.asImageBitmap()
-    }
-
-    Box(
-        modifier = Modifier
-            .size(42.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (iconBitmap != null) {
-            Image(
-                bitmap = iconBitmap,
-                contentDescription = app.appName,
-                modifier = Modifier
-                    .size(32.dp)
-                    .clip(RoundedCornerShape(7.dp)),
-            )
-        } else {
-            Icon(
-                painter = painterResource(R.drawable.ic_junk_installed_apk),
-                contentDescription = app.appName,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(32.dp),
-            )
-        }
-    }
 }

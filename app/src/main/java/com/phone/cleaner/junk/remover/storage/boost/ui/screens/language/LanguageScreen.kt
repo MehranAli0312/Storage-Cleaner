@@ -51,7 +51,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.allLanguageItems
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.resolveDefaultLanguageCode
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.components.LanguageItemCard
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToHome
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToOnboard
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.BrandGradient
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.LanguageViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SplashViewModel
@@ -121,7 +121,7 @@ fun LocalizeScreen(
                 splashViewModel.writeSplashStatus()
                 languageViewModel.changeLanguage(selectedLanguage)
                 languageViewModel.applyLanguage(selectedLanguage)
-                goToHome(navController)
+                goToOnboard(navController)
             }
         } else {
             languageViewModel.changeLanguage(selectedLanguage)

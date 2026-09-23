@@ -1,15 +1,11 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -27,17 +23,24 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.FixMyPhoneCard
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuRowContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolSectionHeader
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toRows
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuSections
-
-private const val TOOL_GRID_COLUMNS = 2
 
 @Composable
 fun ToolsScreen(
     navController: NavHostController,
 ) {
     val permissionManager = LocalAppPermissionManager.current
+
+    fun openRoute(route: String) {
+        if (route.isNotEmpty() && navController.acceptNavigationClick()) {
+            permissionManager.runWithRoute(route) {
+                navController.navigate(route)
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -59,51 +62,29 @@ fun ToolsScreen(
             menuItems = {},
         )
 
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(TOOL_GRID_COLUMNS),
+        LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(
-                key = "section_header_fix",
-                span = { GridItemSpan(maxLineSpan) },
-            ) {
+            item(key = "fix_my_phone") {
                 FixMyPhoneCard(
-                    onClick = {
-                        val route = NavRoute.FixMyPhoneScreenRoute.route
-                        if (navController.acceptNavigationClick()) {
-                            permissionManager.runWithRoute(route) {
-                                navController.navigate(route)
-                            }
-                        }
-                    },
+                    modifier = Modifier.padding(bottom = 16.dp),
+                    onClick = { openRoute(NavRoute.FixMyPhoneScreenRoute.route) },
                 )
-
-                Spacer(modifier = Modifier.size(20.dp))
             }
             toolMenuSections.forEach { section ->
-                item(
-                    key = "section_header_${section.titleRes}",
-                    span = { GridItemSpan(maxLineSpan) },
-                ) {
+                val rows = section.toRows()
+                item(key = "section_header_${section.titleRes}") {
                     ToolSectionHeader(titleRes = section.titleRes)
                 }
-
-                items(
-                    items = section.items,
-                    key = { item -> item.route },
-                ) { item ->
-                    ToolMenuCard(
-                        item = item,
-                        onClick = {
-                            if (item.route.isNotEmpty() && navController.acceptNavigationClick()) {
-                                permissionManager.runWithRoute(item.route) {
-                                    navController.navigate(item.route)
-                                }
-                            }
-                        },
+                itemsIndexed(
+                    items = rows,
+                    key = { _, row -> row.key },
+                ) { index, row ->
+                    ToolMenuRowContent(
+                        row = row,
+                        onItemClick = { item -> openRoute(item.route) },
+                        modifier = Modifier.padding(bottom = if (index == rows.lastIndex) 16.dp else 10.dp),
                     )
                 }
             }

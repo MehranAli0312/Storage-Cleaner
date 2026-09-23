@@ -15,6 +15,7 @@ interface PhotoGroupScanRepository {
 
     fun ensureScan(context: Context, kind: PhotoGroupScanKind, force: Boolean = false)
     fun toggleSelection(kind: PhotoGroupScanKind, path: String)
+    fun setSelection(kind: PhotoGroupScanKind, paths: Collection<String>, selected: Boolean)
     fun selectAll(kind: PhotoGroupScanKind)
     fun clearSelection(kind: PhotoGroupScanKind)
     fun setKeepBestShots(kind: PhotoGroupScanKind, enabled: Boolean)

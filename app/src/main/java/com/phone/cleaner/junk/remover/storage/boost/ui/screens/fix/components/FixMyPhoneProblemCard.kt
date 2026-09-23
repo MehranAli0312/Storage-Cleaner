@@ -1,31 +1,29 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.Icon3D
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.TileArrowBadge
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.tileCardSurface
+import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DGlyphFit
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.data.FixMyPhoneProblemItem
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
+
+private val ProblemCardShape = RoundedCornerShape(22.dp)
 
 @Composable
 fun FixMyPhoneProblemCard(
@@ -33,55 +31,43 @@ fun FixMyPhoneProblemCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(
+    Row(
         modifier = modifier
             .fillMaxWidth()
-            .bounceClick(onClick = onClick),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+            .bounceClick(onClick = onClick)
+            .tileCardSurface(ProblemCardShape)
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Image(
-                painter = painterResource(item.icon),
-                contentDescription = null,
-                modifier = Modifier.size(40.dp),
+        Icon3D(
+            iconRes = item.glyph,
+            palette = item.palette,
+            size = 48.dp,
+            glyphFit = Icon3DGlyphFit.FullFace,
+        )
+        Spacer(Modifier.width(12.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = stringResource(item.title),
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    lineHeight = 19.sp,
+                    color = MaterialTheme.colorScheme.onBackground,
+                ),
             )
-
-            Spacer(Modifier.width(14.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(item.title),
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    ),
-                )
-                Text(
-                    text = stringResource(item.subtitle),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.65f),
-                        fontSize = 13.sp,
-                    ),
-                    modifier = Modifier.padding(top = 4.dp),
-                )
-            }
-
-            Icon(
-                painter = painterResource(R.drawable.ic_arrow_forward),
-                contentDescription = null,
-                tint = AppMainColor,
-                modifier = Modifier.size(18.dp),
+            Text(
+                text = stringResource(item.subtitle),
+                modifier = Modifier.padding(top = 3.dp),
+                style = MaterialTheme.typography.labelSmall.copy(
+                    fontWeight = FontWeight.Normal,
+                    fontSize = 12.sp,
+                    lineHeight = 15.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
             )
         }
+        Spacer(Modifier.width(8.dp))
+        TileArrowBadge(tint = item.palette.end)
     }
 }

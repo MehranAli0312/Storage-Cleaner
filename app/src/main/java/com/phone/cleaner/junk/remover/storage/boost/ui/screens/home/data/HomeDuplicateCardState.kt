@@ -1,12 +1,10 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data
 
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateDocumentGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupSummary
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureEmptyType
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
-import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateDocumentUiState
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 
 fun duplicateGroupCardState(
@@ -29,26 +27,6 @@ fun duplicateGroupCardState(
         itemCount = groups.sumOf { it.count },
         totalSizeBytes = groups.sumOf { it.totalSizeInBytes },
         firstFilePath = groups.firstNotNullOfOrNull { it.files.firstOrNull() }?.path,
-    )
-}
-
-fun duplicateDocumentCardState(
-    uiState: DuplicateDocumentUiState,
-    groups: List<DuplicateDocumentGroup>,
-): HomeFeatureCardState = when (uiState) {
-    is DuplicateDocumentUiState.Loading ->
-        HomeFeatureCardState.Loading(type = HomeFeatureEmptyType.File)
-
-    is DuplicateDocumentUiState.PermissionRequired ->
-        HomeFeatureCardState.Locked(type = HomeFeatureEmptyType.File)
-
-    is DuplicateDocumentUiState.Error -> HomeFeatureCardState.Retry(type = HomeFeatureEmptyType.File)
-
-    is DuplicateDocumentUiState.Content -> scannedCardState(
-        type = HomeFeatureEmptyType.File,
-        itemCount = groups.sumOf { it.count },
-        totalSizeBytes = groups.sumOf { it.totalSizeInBytes },
-        firstFilePath = null,
     )
 }
 

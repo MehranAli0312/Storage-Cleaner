@@ -1,35 +1,28 @@
-﻿package com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress
+package com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress
 
 import androidx.activity.compose.BackHandler
-import androidx.annotation.OptIn
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.media3.common.util.UnstableApi
 import androidx.navigation.NavHostController
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
+import com.example.common.showToast
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressSuccessContent
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.VideoCompressPreviewPlayer
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.VideoCompressViewModel
-import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import com.phone.cleaner.junk.remover.storage.boost.util.states.VideoCompressUiState
 import com.phone.cleaner.junk.remover.storage.boost.util.states.activeCompressedVideo
-import com.example.common.showToast
+import java.io.File
 
-@OptIn(UnstableApi::class)
 @Composable
 fun VideoCompressSuccessScreen(
     navController: NavHostController,
@@ -40,9 +33,6 @@ fun VideoCompressSuccessScreen(
     val compressedVideo = uiState.activeCompressedVideo()
     val isSaving = uiState is VideoCompressUiState.Saving
 
-    val savedLabel = compressedVideo
-        ?.let { vm.savedBytes(it).formatStorageSize() }
-        .orEmpty()
     val previewPath = compressedVideo?.compressedPath
 
     fun navigateToCompressDashboard() {
@@ -90,33 +80,30 @@ fun VideoCompressSuccessScreen(
     }
 
     CompressSuccessContent(
-        savedLabel = savedLabel,
+        originalBytes = compressedVideo?.original?.sizeInBytes ?: 0L,
+        compressedBytes = compressedVideo?.compressedSizeBytes ?: 0L,
         isSaving = isSaving,
         deleteOriginalLabel = stringResource(R.string.delete_original_video),
-        preview = {
+        thumbnail = {
             if (previewPath != null) {
-                VideoCompressPreviewPlayer(
-                    path = previewPath,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(302.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(
-                            MaterialTheme.colorScheme.secondaryContainer,
-                            RoundedCornerShape(12.dp),
-                        ),
-                    playWhenReady = true,
-                    useControls = true,
+                AsyncImage(
+                    model = ImageRequest.Builder(context)
+                        .data(File(previewPath))
+                        .crossfade(true)
+                        .build(),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier.fillMaxSize(),
                 )
             }
         },
         onKeepBoth = { vm.saveCompressed(context, deleteOriginal = false) },
         onDeleteOriginal = { vm.saveCompressed(context, deleteOriginal = true) },
-        back = {
+        onClose = {
             if (navController.acceptNavigationClick()) {
                 navigateToCompressDashboard()
                 vm.clearCompressSelection()
             }
-        }
+        },
     )
 }

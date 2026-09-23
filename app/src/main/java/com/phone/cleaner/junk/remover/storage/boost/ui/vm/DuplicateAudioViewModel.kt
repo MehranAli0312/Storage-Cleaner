@@ -73,6 +73,13 @@ class DuplicateAudioViewModel(
         }
     }
 
+    fun setSelection(paths: Collection<String>, selected: Boolean) {
+        _keepBestShots.value = false
+        _selectedPaths.update { current ->
+            if (selected) current + paths else current - paths.toSet()
+        }
+    }
+
     fun selectAll() {
         val groups = (_uiState.value as? DuplicateMediaUiState.Content)?.groups ?: return
         _keepBestShots.value = false

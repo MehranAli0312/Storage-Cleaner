@@ -10,13 +10,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
@@ -33,17 +36,20 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissio
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.UsageDateSelector
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListEmptyHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListShimmer
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppPressHoldTip
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryDrainRibbon
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryDrainRibbonShimmer
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageMessage
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryUsageShimmer
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.data.openApp
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryDrainHero
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.BatteryDrainQuickActionsDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.batteryDrainSections
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.components.usageDayText
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.model.BatteryDrainSeverity
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.model.drainSeverity
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.model.groupedByDrain
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.BatteryUsageContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryUsageViewModel
@@ -61,6 +67,7 @@ fun BatteryUsageScreen(
     val state by vm.uiState.collectAsStateWithLifecycle()
     val content = state.content
     val usage = state.usage
+    var peekPackage by remember { mutableStateOf<String?>(null) }
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -75,18 +82,26 @@ fun BatteryUsageScreen(
 
     val drainGroups = remember(usage) { usage?.apps.orEmpty().groupedByDrain() }
 
+    fun openAppSettings(packageName: String) {
+        runCatching {
+            context.startActivity(
+                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                    data = Uri.fromParts("package", packageName, null)
+                },
+            )
+        }
+    }
+
+    fun openHibernate(packageName: String) {
+        navController.navigate(NavRoute.ProcessManagerScreenRoute.createRoute(packageName))
+    }
+
     fun openAppAction(packageName: String, severity: BatteryDrainSeverity) {
         if (navController.acceptNavigationClick()) {
             if (severity == BatteryDrainSeverity.Heavy) {
-                navController.navigate(NavRoute.ProcessManagerScreenRoute.createRoute(packageName))
-                return
-            }
-            runCatching {
-                context.startActivity(
-                    Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                        data = Uri.fromParts("package", packageName, null)
-                    },
-                )
+                openHibernate(packageName)
+            } else {
+                openAppSettings(packageName)
             }
         }
     }
@@ -113,26 +128,8 @@ fun BatteryUsageScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
         ) {
-            val showsRibbon = content is BatteryUsageContent.Ready ||
-                content is BatteryUsageContent.Empty ||
-                content is BatteryUsageContent.Loading
-
-            if (showsRibbon) {
-                item(key = "ribbon") {
-                    if (content is BatteryUsageContent.Loading) {
-                        BatteryDrainRibbonShimmer()
-                    } else {
-                        BatteryDrainRibbon(
-                            screenOnTimeMs = usage?.screenOnTimeMs ?: 0L,
-                            daySpanMs = state.daySpanMs,
-                        )
-                    }
-                    Spacer(Modifier.height(18.dp))
-                }
-            }
-
             item(key = "day-picker") {
                 UsageDateSelector(
                     label = usageDayText(state.day),
@@ -140,12 +137,22 @@ fun BatteryUsageScreen(
                     onPrevious = vm::selectPreviousDay,
                     onNext = vm::selectNextDay,
                 )
-                Spacer(Modifier.height(18.dp))
+                Spacer(Modifier.height(14.dp))
+            }
+
+            if (content is BatteryUsageContent.Ready || content is BatteryUsageContent.Empty) {
+                item(key = "hero") {
+                    BatteryDrainHero(
+                        screenOnTimeMs = usage?.screenOnTimeMs ?: 0L,
+                        daySpanMs = state.daySpanMs,
+                    )
+                    Spacer(Modifier.height(16.dp))
+                }
             }
 
             when (content) {
                 BatteryUsageContent.Loading -> item(key = "loading") {
-                    BatteryUsageShimmer()
+                    AppListShimmer(contentPadding = PaddingValues(0.dp))
                 }
 
                 BatteryUsageContent.PermissionRequired -> item(key = "permission") {
@@ -166,18 +173,36 @@ fun BatteryUsageScreen(
                 }
 
                 BatteryUsageContent.Empty -> item(key = "empty") {
-                    BatteryUsageMessage(messageRes = R.string.battery_usage_no_apps)
+                    AppListEmptyHint(message = stringResource(R.string.battery_usage_no_apps))
                 }
 
                 is BatteryUsageContent.Error -> item(key = "error") {
-                    BatteryUsageMessage(messageRes = content.messageRes)
+                    AppListEmptyHint(message = stringResource(content.messageRes))
                 }
 
-                is BatteryUsageContent.Ready -> batteryDrainSections(
-                    groups = drainGroups,
-                    onAppClick = { app, severity -> openAppAction(app.packageName, severity) },
-                )
+                is BatteryUsageContent.Ready -> {
+                    item(key = "press-hold-tip") {
+                        AppPressHoldTip(modifier = Modifier.padding(bottom = 14.dp))
+                    }
+                    batteryDrainSections(
+                        groups = drainGroups,
+                        onAppClick = { app, severity -> openAppAction(app.packageName, severity) },
+                        onAppPeek = { app -> peekPackage = app.packageName },
+                    )
+                }
             }
         }
+    }
+
+    val peekApp = peekPackage?.let { packageName -> usage?.apps?.find { it.packageName == packageName } }
+    if (peekApp != null) {
+        BatteryDrainQuickActionsDialog(
+            app = peekApp,
+            severity = peekApp.drainSeverity(),
+            onDismiss = { peekPackage = null },
+            onOpen = { if (navController.acceptNavigationClick()) context.openApp(peekApp.packageName) },
+            onAppInfo = { if (navController.acceptNavigationClick()) openAppSettings(peekApp.packageName) },
+            onHibernate = { if (navController.acceptNavigationClick()) openHibernate(peekApp.packageName) },
+        )
     }
 }

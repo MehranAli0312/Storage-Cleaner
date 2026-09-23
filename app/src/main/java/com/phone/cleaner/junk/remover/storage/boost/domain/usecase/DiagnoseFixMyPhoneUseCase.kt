@@ -6,6 +6,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.BatteryHealth
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneAction
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneActionTarget
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneApp
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneCheck
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneConfidence
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneDiagnosis
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneFinding
@@ -14,6 +15,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneMetr
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhonePlanStep
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneProblem
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneSnapshot
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.checks
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkSpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkTransport
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkType
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.UsagePeriod
@@ -37,8 +40,11 @@ class DiagnoseFixMyPhoneUseCase(
     private val checkInternetConnectivityUseCase: CheckInternetConnectivityUseCase,
 ) {
 
-    suspend operator fun invoke(problem: FixMyPhoneProblem): FixMyPhoneDiagnosis {
-        val snapshot = snapshot(readsFor(problem))
+    suspend operator fun invoke(
+        problem: FixMyPhoneProblem,
+        onCheckDone: (FixMyPhoneCheck) -> Unit = {},
+    ): FixMyPhoneDiagnosis {
+        val snapshot = snapshot(problem.checks.toSet(), onCheckDone)
         val findings = findingsFor(problem, snapshot).sortedBy { it.confidence.ordinal }
 
         return FixMyPhoneDiagnosis(
@@ -52,117 +58,73 @@ class DiagnoseFixMyPhoneUseCase(
     suspend fun measure(metrics: Set<FixMyPhoneMetric>): FixMyPhoneSnapshot =
         snapshot(metrics.flatMapTo(mutableSetOf()) { readsFor(it) })
 
-    private enum class DeviceRead {
-        STORAGE,
-        BATTERY,
-        DISPLAY,
-        CPU_LOAD,
-        NETWORK,
-        RUNNING_APPS,
-        INSTALLED_APPS,
-        DAY_USAGE,
-        MOBILE_DATA,
-    }
-
-    private fun readsFor(problem: FixMyPhoneProblem): Set<DeviceRead> = when (problem) {
-        FixMyPhoneProblem.FEELS_SLOW -> setOf(
-            DeviceRead.STORAGE,
-            DeviceRead.RUNNING_APPS,
-            DeviceRead.CPU_LOAD,
-            DeviceRead.INSTALLED_APPS,
-        )
-
-        FixMyPhoneProblem.BATTERY_DRAINS -> setOf(
-            DeviceRead.BATTERY,
-            DeviceRead.DISPLAY,
-            DeviceRead.RUNNING_APPS,
-            DeviceRead.DAY_USAGE,
-        )
-
-        FixMyPhoneProblem.GETTING_HOT -> setOf(
-            DeviceRead.BATTERY,
-            DeviceRead.CPU_LOAD,
-            DeviceRead.RUNNING_APPS,
-            DeviceRead.DISPLAY,
-        )
-
-        FixMyPhoneProblem.SLOW_INTERNET -> setOf(DeviceRead.NETWORK)
-
-        FixMyPhoneProblem.APP_KEEPS_CRASHING -> setOf(DeviceRead.STORAGE)
-
-        FixMyPhoneProblem.APPS_OPEN_SLOWLY -> setOf(
-            DeviceRead.STORAGE,
-            DeviceRead.RUNNING_APPS,
-            DeviceRead.CPU_LOAD,
-        )
-
-        FixMyPhoneProblem.TOO_MUCH_MOBILE_DATA -> setOf(DeviceRead.MOBILE_DATA)
-
-        FixMyPhoneProblem.TOO_MANY_NOTIFICATIONS -> setOf(DeviceRead.DAY_USAGE)
-
-        FixMyPhoneProblem.SOMETHING_ELSE -> setOf(
-            DeviceRead.STORAGE,
-            DeviceRead.BATTERY,
-            DeviceRead.NETWORK,
-            DeviceRead.RUNNING_APPS,
-            DeviceRead.DISPLAY,
-        )
-    }
-
-    private fun readsFor(metric: FixMyPhoneMetric): Set<DeviceRead> = when (metric) {
-        FixMyPhoneMetric.FREE_STORAGE -> setOf(DeviceRead.STORAGE)
+    private fun readsFor(metric: FixMyPhoneMetric): Set<FixMyPhoneCheck> = when (metric) {
+        FixMyPhoneMetric.FREE_STORAGE -> setOf(FixMyPhoneCheck.STORAGE)
 
         FixMyPhoneMetric.BRIGHTNESS,
         FixMyPhoneMetric.SCREEN_TIMEOUT,
-        -> setOf(DeviceRead.DISPLAY)
+        -> setOf(FixMyPhoneCheck.DISPLAY)
 
-        FixMyPhoneMetric.RUNNING_APPS -> setOf(DeviceRead.RUNNING_APPS)
+        FixMyPhoneMetric.RUNNING_APPS -> setOf(FixMyPhoneCheck.RUNNING_APPS)
     }
 
-    private suspend fun snapshot(reads: Set<DeviceRead>): FixMyPhoneSnapshot = coroutineScope {
+    private suspend fun snapshot(
+        reads: Set<FixMyPhoneCheck>,
+        onCheckDone: (FixMyPhoneCheck) -> Unit = {},
+    ): FixMyPhoneSnapshot = coroutineScope {
         val hasUsageAccess = getAppUsageUseCase.isUsageAccessGranted()
         val hasNotificationAccess = getAppUsageUseCase.isNotificationAccessGranted()
 
-        val storage = read(reads, DeviceRead.STORAGE) { getDeviceInfoUseCase.storageSpecs() }
-        val display = read(reads, DeviceRead.DISPLAY) { getDeviceInfoUseCase.displaySpecs() }
-        val network = read(reads, DeviceRead.NETWORK) { getDeviceInfoUseCase.networkSpecs() }
-        val internet = read(reads, DeviceRead.NETWORK) { checkInternetConnectivityUseCase() }
+        val storage = read(reads, FixMyPhoneCheck.STORAGE, onCheckDone) {
+            getDeviceInfoUseCase.storageSpecs()
+        }
+        val display = read(reads, FixMyPhoneCheck.DISPLAY, onCheckDone) {
+            getDeviceInfoUseCase.displaySpecs()
+        }
+        val network = read(reads, FixMyPhoneCheck.NETWORK, onCheckDone) {
+            coroutineScope {
+                val specs = async { readSafely { getDeviceInfoUseCase.networkSpecs() } }
+                val online = async { readSafely { checkInternetConnectivityUseCase() } }
+                NetworkRead(specs.await(), online.await())
+            }
+        }
 
-        val battery = read(reads, DeviceRead.BATTERY) {
+        val battery = read(reads, FixMyPhoneCheck.BATTERY, onCheckDone) {
             withTimeoutOrNull(BATTERY_TIMEOUT_MS) { getDeviceInfoUseCase.batterySpecs().first() }
         }
 
-        val processorLoad = read(reads, DeviceRead.CPU_LOAD) {
+        val processorLoad = read(reads, FixMyPhoneCheck.CPU_LOAD, onCheckDone) {
             withTimeoutOrNull(CPU_SAMPLE_TIMEOUT_MS) {
                 getDeviceInfoUseCase.processorLoad().drop(1).first()
             }
         }
 
-        val runningApps = read(reads, DeviceRead.RUNNING_APPS) {
+        val runningApps = read(reads, FixMyPhoneCheck.RUNNING_APPS, onCheckDone) {
             getAppsUseCase.getProcessManagerApps().installedApps.size
         }
 
-        val unusedApps = read(reads, DeviceRead.INSTALLED_APPS) {
+        val unusedApps = read(reads, FixMyPhoneCheck.INSTALLED_APPS, onCheckDone) {
             if (!hasUsageAccess) return@read null
             val cutoff = System.currentTimeMillis() - UNUSED_APP_AGE_MILLIS
             getAppsUseCase.getUserInstalledApps().count { it.lastUsedTimeMs in 1 until cutoff }
         }
 
-        val dayUsage = read(reads, DeviceRead.DAY_USAGE) {
+        val dayUsage = read(reads, FixMyPhoneCheck.DAY_USAGE, onCheckDone) {
             if (!hasUsageAccess) return@read null
             getAppUsageUseCase.dayReport(
                 UsageDayFactory.dayContaining(System.currentTimeMillis()),
             )
         }
 
-        val mobileData = read(reads, DeviceRead.MOBILE_DATA) {
+        val mobileData = read(reads, FixMyPhoneCheck.MOBILE_DATA, onCheckDone) {
             if (!hasUsageAccess) return@read null
             getDataUsageUseCase(NetworkType.MOBILE, UsagePeriod.THIS_MONTH)
         }
 
         val batterySpecs = battery.await()
         val displaySpecs = display.await()
-        val networkSpecs = network.await()
+        val networkRead = network.await()
+        val networkSpecs = networkRead?.specs
         val load = processorLoad.await()
         val report = dayUsage.await()
         val dataReport = mobileData.await()
@@ -181,7 +143,7 @@ class DiagnoseFixMyPhoneUseCase(
             brightnessPercent = displaySpecs?.brightnessPercent,
             screenTimeoutMs = displaySpecs?.screenTimeoutMs,
             cpuUtilizationPercent = load?.utilizationPercent,
-            hasInternet = internet.await(),
+            hasInternet = networkRead?.hasInternet,
             networkTransport = networkSpecs?.transport,
             linkSpeedMbps = networkSpecs?.linkSpeedMbps,
             runningAppCount = runningApps.await(),
@@ -203,18 +165,21 @@ class DiagnoseFixMyPhoneUseCase(
     }
 
     private fun <T> CoroutineScope.read(
-        reads: Set<DeviceRead>,
-        subject: DeviceRead,
+        reads: Set<FixMyPhoneCheck>,
+        subject: FixMyPhoneCheck,
+        onCheckDone: (FixMyPhoneCheck) -> Unit,
         block: suspend () -> T?,
     ): Deferred<T?> = async(Dispatchers.IO) {
         if (subject !in reads) return@async null
-        try {
+        val result = try {
             block()
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (_: Throwable) {
             null
         }
+        onCheckDone(subject)
+        result
     }
 
     private fun findingsFor(
@@ -580,6 +545,19 @@ class DiagnoseFixMyPhoneUseCase(
         id = FixMyPhoneFindingId.NOTHING_MEASURED,
         confidence = FixMyPhoneConfidence.INFO,
         actions = listOf(FixMyPhoneAction(FixMyPhoneActionTarget.GRANT_USAGE_ACCESS)),
+    )
+
+    private suspend fun <T> readSafely(block: suspend () -> T): T? = try {
+        block()
+    } catch (cancellation: CancellationException) {
+        throw cancellation
+    } catch (_: Throwable) {
+        null
+    }
+
+    private data class NetworkRead(
+        val specs: NetworkSpecs?,
+        val hasInternet: Boolean?,
     )
 
     private companion object {

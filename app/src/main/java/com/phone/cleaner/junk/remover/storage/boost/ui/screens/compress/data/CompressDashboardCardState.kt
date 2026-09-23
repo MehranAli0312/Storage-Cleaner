@@ -2,7 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.data
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupSummary
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.CompressDashboardKind
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardCardState
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 
@@ -50,6 +50,7 @@ private fun scannedCardState(
 } else {
     CompressDashboardCardState.Ready(
         kind = kind,
+        itemCount = itemCount,
         totalSizeBytes = totalSizeBytes,
         thumbnailPath = thumbnailPath,
     )

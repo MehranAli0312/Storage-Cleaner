@@ -214,13 +214,13 @@ internal fun DataUsageBreakdownHeader(
 }
 
 @StringRes
-private fun NetworkType.labelRes(): Int = when (this) {
+internal fun NetworkType.labelRes(): Int = when (this) {
     NetworkType.WIFI -> R.string.data_usage_wifi
     NetworkType.MOBILE -> R.string.data_usage_mobile
 }
 
 @StringRes
-private fun UsagePeriod.labelRes(): Int = when (this) {
+internal fun UsagePeriod.labelRes(): Int = when (this) {
     UsagePeriod.THIS_MONTH -> R.string.data_usage_this_month
     UsagePeriod.LAST_MONTH -> R.string.data_usage_last_month
 }

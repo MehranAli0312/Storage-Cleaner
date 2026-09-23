@@ -178,7 +178,6 @@
     <string name="permission_notification_access_message">Autorizzazione necessaria per leggere e bloccare le notifiche.</string>
     <string name="permission_calendar_title">Accesso al calendario necessario</string>
     <string name="permission_calendar_message">Trova vecchi eventi, compleanni e promemoria che affollano il calendario.</string>
-    <string name="usage_access_permission_required">L\'accesso all\'utilizzo è necessario per elencare le app installate.</string>
     <string name="go">Vai</string>
     <string name="allow">Consenti</string>
 
@@ -303,6 +302,10 @@
     <string name="contact_count_label">Contatti: %1$d</string>
     <string name="contact_group_count_label">Gruppi: %1$d</string>
     <string name="contact_backup_count_label">Backup: %1$d</string>
+    <string name="contact_summary_title">La tua rubrica</string>
+    <string name="contact_summary_subtitle">contatti su questo dispositivo</string>
+    <string name="contact_summary_duplicates">Duplicati: %1$d</string>
+    <string name="contact_summary_incomplete">Incompleti: %1$d</string>
     <string name="unselect_all">Deseleziona tutto</string>
     <string name="allow_access">Consenti accesso</string>
     <string name="contact_need_access_title">Serve l\'accesso per avviare la scansione</string>
@@ -480,7 +483,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">Questa settimana</string>
-    <string name="app_usage_all_apps">Tutte le app (%1$d)</string>
     <string name="app_usage_app_details">Dettagli app</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Dati di utilizzo non disponibili su questo dispositivo</string>
@@ -666,6 +668,24 @@
     <string name="fix_value_minutes">%1$d min</string>
     <string name="fix_value_seconds">%1$d s</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Controllo del telefono in corso</string>
+    <string name="fix_scan_subtitle">Leggiamo solo ciò che il tuo dispositivo può davvero misurare</string>
+    <string name="fix_scan_progress">%1$d di %2$d controlli completati</string>
+    <string name="fix_check_storage">Spazio di archiviazione</string>
+    <string name="fix_check_battery">Batteria e temperatura</string>
+    <string name="fix_check_display">Luminosità e spegnimento dello schermo</string>
+    <string name="fix_check_cpu">Carico del processore</string>
+    <string name="fix_check_network">Connessione a Internet</string>
+    <string name="fix_check_running_apps">App in background</string>
+    <string name="fix_check_installed_apps">App che non usi da un po\'</string>
+    <string name="fix_check_day_usage">Attività delle app di oggi</string>
+    <string name="fix_check_mobile_data">Dati mobili questo mese</string>
+    <string name="fix_result_ready">Diagnosi pronta</string>
+    <string name="fix_result_findings">Risultati</string>
+    <string name="fix_result_steps">Passi per risolvere</string>
+    <string name="fix_verify_subtitle">Ecco cosa è cambiato sul tuo dispositivo</string>
+    <string name="fix_verify_improved">Migliorato</string>
+    <string name="fix_verify_unchanged">Nessuna modifica</string>
     <string name="app_notification">Notifiche app</string>
 
     <string name="notif_channel_storage">Spazio e pulizia</string>
@@ -740,4 +760,26 @@
     <string name="permission_guide_app_details">Tocca Autorizzazioni &gt; %1$s &gt; Consenti.</string>
     <string name="permission_guide_storage">Spazio di archiviazione</string>
     <string name="permission_guide_calendar">Calendario</string>
+    <string name="onboard_continue">Continua</string>
+    <string name="onboard_clean_title">Pulizia profonda,</string>
+    <string name="onboard_clean_highlight">con un tocco</string>
+    <string name="onboard_clean_description">Elimina file spazzatura, cache residua e disordine nascosto per recuperare subito gigabyte di spazio.</string>
+    <string name="onboard_clean_stat_junk">File spazzatura</string>
+    <string name="onboard_clean_stat_junk_value">2,4 GB</string>
+    <string name="onboard_clean_stat_cache">Cache delle app</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">Più velocità,</string>
+    <string name="onboard_boost_highlight">più memoria libera</string>
+    <string name="onboard_boost_description">Chiudi le app che consumano memoria e libera la RAM per un telefono veloce e fluido come il primo giorno.</string>
+    <string name="onboard_boost_stat_ram">RAM liberata</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 GB</string>
+    <string name="onboard_boost_stat_performance">Prestazioni</string>
+    <string name="onboard_boost_stat_performance_value">68% più veloce</string>
+    <string name="onboard_privacy_title">Sicuro e privato,</string>
+    <string name="onboard_privacy_highlight">sempre protetto</string>
+    <string name="onboard_privacy_description">Ogni scansione avviene direttamente sul tuo dispositivo. Foto, file e dati non lasciano mai il telefono.</string>
+    <string name="onboard_privacy_stat_scan">Scansione sul dispositivo</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">Dati condivisi</string>
+    <string name="onboard_privacy_stat_shared_value">0 byte</string>
 </resources>

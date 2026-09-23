@@ -1,42 +1,28 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.components
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaFileTile
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
-import java.io.File
+
+private const val VIDEO_COLUMNS = 3
 
 @Composable
 internal fun AllVideosList(
@@ -47,7 +33,7 @@ internal fun AllVideosList(
     onPlay: (String) -> Unit,
 ) {
     val totalSize = remember(videos) { videos.sumOf { it.sizeInBytes } }
-    val rows = remember(videos) { videos.chunked(3) }
+    val rows = remember(videos) { videos.chunked(VIDEO_COLUMNS) }
 
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -75,7 +61,7 @@ internal fun AllVideosList(
                 onToggle = onToggle,
                 onPlay = onPlay,
             )
-            Spacer(Modifier.size(12.dp))
+            Spacer(Modifier.size(8.dp))
         }
     }
 }
@@ -87,76 +73,24 @@ internal fun AllVideosRow(
     onToggle: (String) -> Unit,
     onPlay: (String) -> Unit,
 ) {
+    val isSelectionMode = selectedPaths.isNotEmpty()
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         files.forEach { file ->
-            AllVideoThumbnail(
+            MediaFileTile(
                 modifier = Modifier.weight(1f),
                 file = file,
+                isVideo = true,
                 isSelected = file.path in selectedPaths,
+                isSelectionMode = isSelectionMode,
                 onToggle = { onToggle(file.path) },
-                onPlay = { onPlay(file.path) },
+                onOpen = { onPlay(file.path) },
             )
         }
-        repeat(3 - files.size) {
+        repeat(VIDEO_COLUMNS - files.size) {
             Spacer(Modifier.weight(1f))
-        }
-    }
-}
-
-@Composable
-internal fun AllVideoThumbnail(
-    modifier: Modifier = Modifier,
-    file: MediaFile,
-    isSelected: Boolean,
-    onToggle: () -> Unit,
-    onPlay: () -> Unit,
-) {
-    Column(modifier = modifier.bounceClick(onClick = onToggle)) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .aspectRatio(1f)
-                .clip(RoundedCornerShape(10.dp))
-                .background(MaterialTheme.colorScheme.secondaryContainer),
-        ) {
-            AsyncImage(
-                model = ImageRequest.Builder(LocalContext.current)
-                    .data(File(file.path))
-                    .crossfade(true)
-                    .build(),
-                contentDescription = file.name,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize(),
-            )
-            Image(
-                painter = painterResource(R.drawable.ic_video_play),
-                contentDescription = null,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .bounceClick { onPlay() },
-            )
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = file.sizeInBytes.formatStorageSize(),
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
-            )
-            AppCheckbox(
-                checked = isSelected,
-                onCheckedChange = onToggle,
-            )
         }
     }
 }

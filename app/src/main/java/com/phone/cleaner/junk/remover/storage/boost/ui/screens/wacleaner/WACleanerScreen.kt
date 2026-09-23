@@ -22,19 +22,24 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaEntity
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.SectionTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.MediaSection
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.StorageIndicatorCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.WaLargestFilesCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.WaMediaTypeGrid
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.WaStorageHero
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.data.allItems
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.data.isLoading
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.data.totalBytes
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.models.WaMediaGroup
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.WhatsAppMediaVM
 import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
 import org.koin.androidx.compose.koinViewModel
+
+private const val LARGEST_FILE_COUNT = 5
 
 @Composable
 fun WACleanerScreen(
@@ -55,29 +60,44 @@ fun WACleanerScreen(
     val audiosState by vm.audiosState.collectAsStateWithLifecycle()
     val documentsState by vm.documentsState.collectAsStateWithLifecycle()
 
-    val imageItems = imagesState.allItems()
-    val videoItems = videosState.allItems()
-    val audioItems = audiosState.allItems()
-    val documentItems = documentsState.allItems()
-
-    val totalWaSizeBytes = imageItems.totalBytes() + videoItems.totalBytes() +
-            audioItems.totalBytes() + documentItems.totalBytes()
-
-    val (totalDeviceBytes, _) = remember {
-        runCatching {
-            val stat = StatFs(Environment.getExternalStorageDirectory().path)
-            stat.totalBytes to stat.availableBytes
-        }.getOrDefault(128L * 1024 * 1024 * 1024 to 64L * 1024 * 1024 * 1024)
+    val groups = listOf(
+        WaMediaGroup(WhatsAppMediaType.IMAGE, imagesState.allItems(), imagesState.isLoading()),
+        WaMediaGroup(WhatsAppMediaType.VIDEO, videosState.allItems(), videosState.isLoading()),
+        WaMediaGroup(WhatsAppMediaType.AUDIO, audiosState.allItems(), audiosState.isLoading()),
+        WaMediaGroup(WhatsAppMediaType.DOCUMENT, documentsState.allItems(), documentsState.isLoading()),
+    )
+    val isLoading = groups.any { it.isLoading }
+    val largestFiles = remember(groups) {
+        groups.flatMap { it.items }.sortedByDescending { it.sizeInBytes }.take(LARGEST_FILE_COUNT)
     }
 
-    val waPercent = if (totalDeviceBytes > 0) {
-        ((totalWaSizeBytes.toFloat() / totalDeviceBytes.toFloat()) * 100f).coerceIn(0f, 100f)
-    } else 0f
+    val totalDeviceBytes = remember {
+        runCatching { StatFs(Environment.getExternalStorageDirectory().path).totalBytes }
+            .getOrDefault(0L)
+    }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-    ) {
+    fun openType(type: WhatsAppMediaType) {
+        val route = when (type) {
+            WhatsAppMediaType.IMAGE, WhatsAppMediaType.VIDEO -> NavRoute.WASeeAllScreenRoute.createRoute(type.name)
+            WhatsAppMediaType.AUDIO -> NavRoute.WAAudioSeeAllScreenRoute.route
+            WhatsAppMediaType.DOCUMENT -> NavRoute.WADocSeeAllScreenRoute.route
+        }
+        navController.navigateOnClick(route)
+    }
+
+    fun openEntity(entity: WhatsAppMediaEntity) {
+        when (entity.mediaType) {
+            WhatsAppMediaType.IMAGE ->
+                navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(entity.path))
+
+            WhatsAppMediaType.VIDEO, WhatsAppMediaType.AUDIO ->
+                navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(entity.path))
+
+            WhatsAppMediaType.DOCUMENT -> openType(WhatsAppMediaType.DOCUMENT)
+        }
+    }
+
+    Column(modifier = Modifier.fillMaxSize()) {
         AppBar(
             text = stringResource(R.string.wa_cleaner),
             navItem = {
@@ -85,96 +105,39 @@ fun WACleanerScreen(
                     painter = painterResource(id = R.drawable.ic_back),
                     contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onBackground,
-                    modifier = Modifier.bounceClick {
-                        navController.popBackStackOnClick()
-                    }
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = {},
         )
 
-        Column(
+        LazyColumn(
             modifier = Modifier
+                .fillMaxWidth()
                 .weight(1f),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f),
-                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp),
-            ) {
-                item(key = "wa_storage_card") {
-                    StorageIndicatorCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        waPercent = waPercent,
-                        waUsedBytes = totalWaSizeBytes,
-                        totalDeviceBytes = totalDeviceBytes,
-                    )
-                }
+            item(key = "wa_hero") {
+                WaStorageHero(groups = groups, totalDeviceBytes = totalDeviceBytes)
+            }
 
-                item {
-                    MediaSection(
-                        mediaType = WhatsAppMediaType.IMAGE,
-                        title = stringResource(R.string.images),
-                        items = imageItems,
-                        isLoading = imagesState.isLoading(),
-                        onSeeAll = {
-                            navController.navigateOnClick(
-                                NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.IMAGE.name)
-                            )
-                        },
-                        onPlay = { path ->
-                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                        },
-                        onPreview = { path ->
-                            navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(path))
-                        }
-                    )
+            item(key = "wa_types") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    SectionTitle(title = stringResource(R.string.wa_media_types))
+                    WaMediaTypeGrid(groups = groups, onOpen = ::openType)
                 }
-                item {
-                    MediaSection(
-                        mediaType = WhatsAppMediaType.VIDEO,
-                        title = stringResource(R.string.video),
-                        items = videoItems,
-                        isLoading = videosState.isLoading(),
-                        onSeeAll = {
-                            navController.navigateOnClick(
-                                NavRoute.WASeeAllScreenRoute.createRoute(WhatsAppMediaType.VIDEO.name)
-                            )
-                        },
-                        onPlay = { path ->
-                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                        }
-                    )
-                }
-                item {
-                    MediaSection(
-                        mediaType = WhatsAppMediaType.AUDIO,
-                        title = stringResource(R.string.audio),
-                        items = audioItems,
-                        isLoading = audiosState.isLoading(),
-                        onSeeAll = {
-                            navController.navigateOnClick(NavRoute.WAAudioSeeAllScreenRoute.route)
-                        },
-                        onPlay = { path ->
-                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                        }
-                    )
-                }
-                item {
-                    MediaSection(
-                        mediaType = WhatsAppMediaType.DOCUMENT,
-                        title = stringResource(R.string.files),
-                        items = documentItems,
-                        isLoading = documentsState.isLoading(),
-                        onSeeAll = {
-                            navController.navigateOnClick(NavRoute.WADocSeeAllScreenRoute.route)
-                        },
-                        onPlay = { path ->
-                            navController.navigateOnClick(NavRoute.VideoPlayerScreenRoute.createRoute(path))
-                        }
-                    )
+            }
+
+            if (!isLoading && largestFiles.isNotEmpty()) {
+                item(key = "wa_largest") {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        SectionTitle(
+                            title = stringResource(R.string.wa_largest_files),
+                            trailing = stringResource(R.string.wa_tap_to_preview),
+                        )
+                        WaLargestFilesCard(items = largestFiles, onOpen = ::openEntity)
+                    }
                 }
             }
         }

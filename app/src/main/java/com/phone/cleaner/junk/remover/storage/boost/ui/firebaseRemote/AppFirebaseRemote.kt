@@ -45,6 +45,9 @@ class AppFirebaseRemote(
     private val _resolution = MutableStateFlow(RemoteConfigResolution.Pending)
     val resolution: StateFlow<RemoteConfigResolution> = _resolution.asStateFlow()
 
+    private val _appUpdateConfig = MutableStateFlow(AppUpdateRemoteConfig())
+    val appUpdateConfig: StateFlow<AppUpdateRemoteConfig> = _appUpdateConfig.asStateFlow()
+
     @Volatile
     var hasEverActivatedRemoteConfig: Boolean = false
         private set
@@ -86,7 +89,16 @@ class AppFirebaseRemote(
             }
     }
 
+    private fun applyAppUpdateConfig() {
+        val raw = remoteConfig.getString(APP_UPDATE_CONFIG_KEY)
+        val parsed = raw.takeIf { it.isNotBlank() }?.let { json ->
+            runCatching { gson.fromJson(json, AppUpdateRemoteConfig::class.java) }.getOrNull()
+        } ?: return
+        _appUpdateConfig.value = parsed
+    }
+
     private fun applyConfig(target: RemoteConfigResolution): Boolean {
+        applyAppUpdateConfig()
         val raw = remoteConfig.getString(ADS_CONFIG_KEY)
         val parsed = raw.takeIf { it.isNotBlank() }?.let { json ->
             runCatching { gson.fromJson(json, AdsRemoteConfig::class.java) }.getOrNull()
@@ -107,6 +119,7 @@ class AppFirebaseRemote(
 
     companion object {
         const val ADS_CONFIG_KEY = "cleaner_ads_config"
+        const val APP_UPDATE_CONFIG_KEY = "cleaner_app_update_config"
 
         private const val RELEASE_MIN_FETCH_INTERVAL_SECONDS = 3600L
     }

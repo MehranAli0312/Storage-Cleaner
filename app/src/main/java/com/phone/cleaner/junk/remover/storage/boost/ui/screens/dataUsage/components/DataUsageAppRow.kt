@@ -1,139 +1,84 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.components
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppDataUsage
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIcon
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListBadge
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListRow
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListValue
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
+import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
+
+private val LimitShape = RoundedCornerShape(10.dp)
+private const val HEAVY_BADGE_ALPHA = 0.12f
 
 @Composable
 internal fun DataUsageAppRow(
     usage: AppDataUsage,
     totalBytes: Long,
     isHeavy: Boolean,
-    showDivider: Boolean,
+    shape: Shape,
     onClick: () -> Unit,
     onLimitClick: () -> Unit,
+    onPeek: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(modifier = modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .bounceClick(onClick = onClick)
-                .padding(horizontal = 6.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(42.dp)
-                    .clip(RoundedCornerShape(10.dp))
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                AppIcon(
-                    packageName = usage.app.packageName,
-                    contentDescription = usage.app.appName,
-                    modifier = Modifier
-                        .size(32.dp)
-                        .clip(RoundedCornerShape(7.dp)),
+    val colorScheme = MaterialTheme.colorScheme
+    AppListRow(
+        packageName = usage.app.packageName,
+        title = usage.app.appName.ifBlank { usage.app.packageName },
+        subtitle = sharePercentText(bytes = usage.bytes, totalBytes = totalBytes)
+            ?: usage.bytes.formatStorageSize(),
+        shape = shape,
+        share = if (totalBytes > 0L) usage.bytes.toFloat() / totalBytes else 0f,
+        shareColor = if (isHeavy) colorScheme.error else colorScheme.primary,
+        onClick = onClick,
+        onLongClick = onPeek,
+        modifier = modifier,
+        badge = if (isHeavy) {
+            {
+                AppListBadge(
+                    text = stringResource(R.string.data_usage_heavy),
+                    background = colorScheme.error.copy(alpha = HEAVY_BADGE_ALPHA),
+                    content = colorScheme.error,
                 )
             }
-
-            Spacer(Modifier.width(14.dp))
-
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(
-                        text = usage.app.appName,
-                        style = MaterialTheme.typography.labelMedium.copy(
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onBackground,
-                        ),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f, fill = false),
-                    )
-                    if (isHeavy) HeavyBadge()
-                }
-
-                Text(
-                    text = dataUsageShareText(bytes = usage.bytes, totalBytes = totalBytes),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 10.sp,
-                    ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-
-            Spacer(Modifier.width(8.dp))
-
+        } else {
+            null
+        },
+    ) {
+        Column(horizontalAlignment = Alignment.End) {
+            AppListValue(text = usage.bytes.formatStorageSize())
             Text(
                 text = stringResource(R.string.data_usage_app_details),
                 modifier = Modifier
-                    .clip(RoundedCornerShape(8.dp))
+                    .padding(top = 6.dp)
+                    .clip(LimitShape)
+                    .background(AppTheme.extendedColors.softAccent)
                     .bounceClick(onClick = onLimitClick)
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
                 style = MaterialTheme.typography.labelMedium.copy(
-                    color = MaterialTheme.colorScheme.primary,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = AppTheme.extendedColors.onSoftAccent,
                 ),
-            )
-        }
-
-        if (showDivider) {
-            HorizontalDivider(
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.06f),
-                thickness = 1.dp,
+                maxLines = 1,
             )
         }
     }
-}
-
-@Composable
-private fun HeavyBadge() {
-    Text(
-        text = stringResource(R.string.data_usage_heavy),
-        modifier = Modifier
-            .clip(RoundedCornerShape(6.dp))
-            .background(MaterialTheme.colorScheme.error.copy(alpha = 0.12f))
-            .padding(horizontal = 6.dp, vertical = 2.dp),
-        style = MaterialTheme.typography.labelSmall.copy(
-            color = MaterialTheme.colorScheme.error,
-            fontSize = 9.sp,
-            fontWeight = FontWeight.Medium,
-        ),
-    )
 }

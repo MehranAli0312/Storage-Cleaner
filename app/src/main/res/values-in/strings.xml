@@ -177,7 +177,6 @@
     <string name="permission_notification_access_message">Izin diperlukan untuk membaca dan memblokir notifikasi.</string>
     <string name="permission_calendar_title">Butuh Akses Kalender</string>
     <string name="permission_calendar_message">Temukan acara lama, ulang tahun, dan pengingat yang memenuhi kalender Anda.</string>
-    <string name="usage_access_permission_required">Izin akses penggunaan diperlukan untuk menampilkan aplikasi terpasang.</string>
     <string name="go">Buka</string>
     <string name="allow">Izinkan</string>
 
@@ -302,6 +301,10 @@
     <string name="contact_count_label">Kontak: %1$d</string>
     <string name="contact_group_count_label">Grup: %1$d</string>
     <string name="contact_backup_count_label">Cadangan: %1$d</string>
+    <string name="contact_summary_title">Buku alamat Anda</string>
+    <string name="contact_summary_subtitle">kontak di perangkat ini</string>
+    <string name="contact_summary_duplicates">Duplikat: %1$d</string>
+    <string name="contact_summary_incomplete">Tidak Lengkap: %1$d</string>
     <string name="unselect_all">Batalkan semua</string>
     <string name="allow_access">Izinkan Akses</string>
     <string name="contact_need_access_title">Kami butuh akses untuk memindai</string>
@@ -479,7 +482,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">Minggu ini</string>
-    <string name="app_usage_all_apps">Semua aplikasi (%1$d)</string>
     <string name="app_usage_app_details">Detail aplikasi</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Data penggunaan tidak tersedia di perangkat ini</string>
@@ -665,6 +667,24 @@
     <string name="fix_value_minutes">%1$d mnt</string>
     <string name="fix_value_seconds">%1$d dtk</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Memeriksa ponsel Anda</string>
+    <string name="fix_scan_subtitle">Kami hanya membaca apa yang benar-benar bisa diukur perangkat Anda</string>
+    <string name="fix_scan_progress">%1$d dari %2$d pemeriksaan selesai</string>
+    <string name="fix_check_storage">Ruang penyimpanan</string>
+    <string name="fix_check_battery">Baterai dan suhu</string>
+    <string name="fix_check_display">Kecerahan dan batas waktu layar</string>
+    <string name="fix_check_cpu">Beban prosesor</string>
+    <string name="fix_check_network">Koneksi internet</string>
+    <string name="fix_check_running_apps">Aplikasi yang berjalan di latar belakang</string>
+    <string name="fix_check_installed_apps">Aplikasi yang jarang Anda gunakan</string>
+    <string name="fix_check_day_usage">Aktivitas aplikasi hari ini</string>
+    <string name="fix_check_mobile_data">Data seluler bulan ini</string>
+    <string name="fix_result_ready">Diagnosis siap</string>
+    <string name="fix_result_findings">Temuan</string>
+    <string name="fix_result_steps">Langkah perbaikan</string>
+    <string name="fix_verify_subtitle">Inilah yang berubah di perangkat Anda</string>
+    <string name="fix_verify_improved">Membaik</string>
+    <string name="fix_verify_unchanged">Tidak ada perubahan</string>
     <string name="app_notification">Notifikasi Aplikasi</string>
 
     <string name="notif_channel_storage">Penyimpanan &amp; Pembersihan</string>
@@ -729,4 +749,26 @@
     <string name="permission_guide_app_details">Ketuk Izin &gt; %1$s &gt; Izinkan.</string>
     <string name="permission_guide_storage">Penyimpanan</string>
     <string name="permission_guide_calendar">Kalender</string>
+    <string name="onboard_continue">Lanjutkan</string>
+    <string name="onboard_clean_title">Bersihkan Tuntas,</string>
+    <string name="onboard_clean_highlight">dengan Satu Ketuk</string>
+    <string name="onboard_clean_description">Hapus file sampah, sisa cache, dan kekacauan tersembunyi untuk langsung mendapatkan kembali ruang bergigabyte.</string>
+    <string name="onboard_clean_stat_junk">File Sampah</string>
+    <string name="onboard_clean_stat_junk_value">2,4 GB</string>
+    <string name="onboard_clean_stat_cache">Cache Aplikasi</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">Tingkatkan Kecepatan,</string>
+    <string name="onboard_boost_highlight">Kosongkan Memori</string>
+    <string name="onboard_boost_description">Tutup aplikasi yang boros memori dan kosongkan RAM agar ponsel terasa cepat dan mulus seperti hari pertama.</string>
+    <string name="onboard_boost_stat_ram">RAM Dikosongkan</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 GB</string>
+    <string name="onboard_boost_stat_performance">Performa</string>
+    <string name="onboard_boost_stat_performance_value">68% lebih cepat</string>
+    <string name="onboard_privacy_title">Aman &amp; Privat,</string>
+    <string name="onboard_privacy_highlight">Selalu Terlindungi</string>
+    <string name="onboard_privacy_description">Setiap pemindaian berjalan langsung di perangkat Anda. Foto, file, dan data Anda tidak pernah keluar dari ponsel.</string>
+    <string name="onboard_privacy_stat_scan">Pindai di Perangkat</string>
+    <string name="onboard_privacy_stat_scan_value">100%</string>
+    <string name="onboard_privacy_stat_shared">Data Dibagikan</string>
+    <string name="onboard_privacy_stat_shared_value">0 byte</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.states
 
 import androidx.annotation.Keep
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneCheck
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneDiagnosis
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneMetric
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneProblem
@@ -29,7 +30,16 @@ sealed interface FixMyPhoneUiState {
     data object SelectingProblem : FixMyPhoneUiState
 
     @Keep
-    data class Diagnosing(val problem: FixMyPhoneProblem) : FixMyPhoneUiState
+    data class Diagnosing(
+        val problem: FixMyPhoneProblem,
+        val checks: List<FixMyPhoneCheck>,
+        val completedChecks: Set<FixMyPhoneCheck> = emptySet(),
+    ) : FixMyPhoneUiState {
+
+        val completedCount: Int get() = checks.count { it in completedChecks }
+
+        val progress: Float get() = if (checks.isEmpty()) 0f else completedCount.toFloat() / checks.size
+    }
 
     @Keep
     data class Ready(

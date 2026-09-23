@@ -8,7 +8,10 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import com.example.ads.AdsManager
+import com.example.common.Constants
+import com.example.common.update.InAppUpdateManager
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
 import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationStateStore
@@ -17,8 +20,10 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.applyAppImmersiveS
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.MainScreen
 import com.phone.cleaner.junk.remover.storage.boost.widget.WidgetNavigation
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 
@@ -28,6 +33,7 @@ class MainActivity : AppCompatActivity() {
     private val adsManager: AdsManager by inject()
     private val appFirebaseRemote: AppFirebaseRemote by inject()
     private val networkConnectivityChecker: NetworkConnectivityChecker by inject()
+    private val inAppUpdateManager = InAppUpdateManager(this)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,8 +46,26 @@ class MainActivity : AppCompatActivity() {
         handleLaunchIntent(intent)
 
         startAdsForFirstActivity()
+        observeAppUpdateConfig()
 
         goToNext()
+    }
+
+    private fun observeAppUpdateConfig() {
+        lifecycleScope.launch {
+            Constants.splashEnded.first { ended -> ended }
+            appFirebaseRemote.appUpdateConfig
+                .filter { config -> config.versionCode > 0 }
+                .distinctUntilChanged()
+                .collect { config ->
+                    withResumed {
+                        inAppUpdateManager.checkForUpdate(
+                            requiredVersionCode = config.versionCode,
+                            forceUpdate = config.forceUpdate,
+                        )
+                    }
+                }
+        }
     }
 
     private fun startAdsForFirstActivity() {

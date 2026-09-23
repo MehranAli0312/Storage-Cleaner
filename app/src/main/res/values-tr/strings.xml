@@ -178,7 +178,6 @@
     <string name="permission_notification_access_message">Bildirimleri okumak ve engellemek için izin gerekir.</string>
     <string name="permission_calendar_title">Takvim Erişimi Gerekli</string>
     <string name="permission_calendar_message">Takviminizi dolduran eski etkinlikleri, doğum günlerini ve hatırlatıcıları bulun.</string>
-    <string name="usage_access_permission_required">Yüklü uygulamalarınızı göstermek için kullanım erişimi izni gerekiyor.</string>
     <string name="go">Git</string>
     <string name="allow">İzin Ver</string>
 
@@ -303,6 +302,10 @@
     <string name="contact_count_label">Kişiler: %1$d</string>
     <string name="contact_group_count_label">Gruplar: %1$d</string>
     <string name="contact_backup_count_label">Yedekler: %1$d</string>
+    <string name="contact_summary_title">Adres defteriniz</string>
+    <string name="contact_summary_subtitle">bu cihazdaki kişi</string>
+    <string name="contact_summary_duplicates">Yinelenenler: %1$d</string>
+    <string name="contact_summary_incomplete">Eksik: %1$d</string>
     <string name="unselect_all">Seçimi kaldır</string>
     <string name="allow_access">Erişime İzin Ver</string>
     <string name="contact_need_access_title">Taramaya başlamak için erişim gerekiyor</string>
@@ -480,7 +483,6 @@
     <string name="app_usage_week_range">%1$s &#8211; %2$s</string>
     <string name="app_usage_week_day_format">d MMM</string>
     <string name="app_usage_this_week">Bu hafta</string>
-    <string name="app_usage_all_apps">Tüm uygulamalar (%1$d)</string>
     <string name="app_usage_app_details">Uygulama ayrıntıları</string>
     <string name="app_usage_unavailable">&#8212;</string>
     <string name="app_usage_error">Kullanım verileri bu cihazda kullanılamıyor</string>
@@ -666,6 +668,24 @@
     <string name="fix_value_minutes">%1$d dk</string>
     <string name="fix_value_seconds">%1$d sn</string>
     <string name="fix_value_count">%1$d</string>
+    <string name="fix_scan_title">Telefonunuz kontrol ediliyor</string>
+    <string name="fix_scan_subtitle">Yalnızca cihazınızın gerçekten ölçebildiklerini okuyoruz</string>
+    <string name="fix_scan_progress">%2$d kontrolden %1$d tanesi tamam</string>
+    <string name="fix_check_storage">Depolama alanı</string>
+    <string name="fix_check_battery">Pil ve sıcaklık</string>
+    <string name="fix_check_display">Ekran parlaklığı ve zaman aşımı</string>
+    <string name="fix_check_cpu">İşlemci yükü</string>
+    <string name="fix_check_network">İnternet bağlantısı</string>
+    <string name="fix_check_running_apps">Arka planda çalışan uygulamalar</string>
+    <string name="fix_check_installed_apps">Son zamanlarda kullanmadığınız uygulamalar</string>
+    <string name="fix_check_day_usage">Bugünkü uygulama etkinliği</string>
+    <string name="fix_check_mobile_data">Bu ayki mobil veri</string>
+    <string name="fix_result_ready">Teşhis hazır</string>
+    <string name="fix_result_findings">Bulgular</string>
+    <string name="fix_result_steps">Çözüm adımları</string>
+    <string name="fix_verify_subtitle">Cihazınızda değişenler</string>
+    <string name="fix_verify_improved">İyileşti</string>
+    <string name="fix_verify_unchanged">Değişiklik yok</string>
     <string name="app_notification">Uygulama Bildirimleri</string>
 
     <string name="notif_channel_storage">Depolama &amp; temizlik</string>
@@ -735,4 +755,26 @@
     <string name="permission_guide_app_details">İzinler &gt; %1$s &gt; İzin ver seçeneğine dokunun.</string>
     <string name="permission_guide_storage">Depolama</string>
     <string name="permission_guide_calendar">Takvim</string>
+    <string name="onboard_continue">Devam</string>
+    <string name="onboard_clean_title">Derin temizlik,</string>
+    <string name="onboard_clean_highlight">tek dokunuşla</string>
+    <string name="onboard_clean_description">Gereksiz dosyaları, artık önbelleği ve gizli dağınıklığı temizleyerek anında gigabaytlarca alan kazanın.</string>
+    <string name="onboard_clean_stat_junk">Gereksiz dosyalar</string>
+    <string name="onboard_clean_stat_junk_value">2,4 GB</string>
+    <string name="onboard_clean_stat_cache">Uygulama önbelleği</string>
+    <string name="onboard_clean_stat_cache_value">860 MB</string>
+    <string name="onboard_boost_title">Hızı artır,</string>
+    <string name="onboard_boost_highlight">belleği boşalt</string>
+    <string name="onboard_boost_description">Belleği yoran uygulamaları kapatın ve RAM\'i boşaltın; telefonunuz ilk günkü kadar hızlı ve akıcı olsun.</string>
+    <string name="onboard_boost_stat_ram">Boşaltılan RAM</string>
+    <string name="onboard_boost_stat_ram_value">+1,2 GB</string>
+    <string name="onboard_boost_stat_performance">Performans</string>
+    <string name="onboard_boost_stat_performance_value">%68 daha hızlı</string>
+    <string name="onboard_privacy_title">Güvenli ve gizli,</string>
+    <string name="onboard_privacy_highlight">her zaman korumalı</string>
+    <string name="onboard_privacy_description">Her tarama doğrudan cihazınızda çalışır. Fotoğraflarınız, dosyalarınız ve verileriniz telefonunuzdan asla çıkmaz.</string>
+    <string name="onboard_privacy_stat_scan">Cihaz içi tarama</string>
+    <string name="onboard_privacy_stat_scan_value">%100</string>
+    <string name="onboard_privacy_stat_shared">Paylaşılan veri</string>
+    <string name="onboard_privacy_stat_shared_value">0 bayt</string>
 </resources>
