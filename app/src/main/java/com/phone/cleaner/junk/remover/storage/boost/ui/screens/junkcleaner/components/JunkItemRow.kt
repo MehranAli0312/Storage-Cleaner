@@ -39,7 +39,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceCombinedClic
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.cardShape
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.hasBottomEdge
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.style
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 
 private val InnerShape = RoundedCornerShape(14.dp)
@@ -47,7 +46,7 @@ private val IconShape = RoundedCornerShape(10.dp)
 private val IconSize = 36.dp
 private const val ICON_PIXELS = 128
 private const val GLYPH_BADGE_ALPHA = 0.14f
-private const val SELECTED_ALPHA = 0.6f
+private const val SELECTED_ALPHA = 0.12f
 
 @Composable
 internal fun JunkItemRow(
@@ -61,7 +60,7 @@ internal fun JunkItemRow(
 ) {
     val background by animateColorAsState(
         targetValue = if (isSelected) {
-            AppTheme.extendedColors.softAccent.copy(alpha = SELECTED_ALPHA)
+            MaterialTheme.colorScheme.primary.copy(alpha = SELECTED_ALPHA)
         } else {
             MaterialTheme.colorScheme.background
         },

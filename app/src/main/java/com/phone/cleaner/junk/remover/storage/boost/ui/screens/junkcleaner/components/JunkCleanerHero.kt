@@ -9,6 +9,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -216,7 +217,7 @@ private fun GroupShareBar(
                     modifier = Modifier
                         .weight(uiState.groupSizeBytes(group).toFloat() / foundBytes)
                         .fillMaxHeight()
-                        .background(group.homeStyle.accent.copy(alpha = if (hasSelection) 1f else IDLE_SEGMENT_ALPHA)),
+                        .background(group.homeStyle.palette.start.copy(alpha = if (hasSelection) 1f else IDLE_SEGMENT_ALPHA)),
                 )
             }
     }
@@ -224,9 +225,10 @@ private fun GroupShareBar(
 
 @Composable
 private fun GroupLegend(uiState: JunkCleanerUiState, modifier: Modifier = Modifier) {
-    Row(
+    FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         JunkCategoryGroup.entries
             .filter { uiState.groupSizeBytes(it) > 0L }
@@ -236,7 +238,7 @@ private fun GroupLegend(uiState: JunkCleanerUiState, modifier: Modifier = Modifi
                         modifier = Modifier
                             .size(8.dp)
                             .clip(CircleShape)
-                            .background(group.homeStyle.accent),
+                            .background(group.homeStyle.palette.start),
                     )
                     Text(
                         text = stringResource(
