@@ -32,7 +32,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAcces
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.selectedItemsTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToCleanerProcessing
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components.JunkCleanerContent
@@ -70,6 +70,12 @@ fun JunkCleanerScreen(
     fun requestAutomationAccess() {
         val nextStep = AppCacheAccessStep.next(context)
         if (nextStep == null) viewModel.syncAutomationAccess() else appCacheAccessStep = nextStep
+    }
+
+    fun startCleaning() {
+        if (navController.acceptNavigationClick() && viewModel.startCleaning()) {
+            navController.navigateToCleanerProcessing(NavRoute.HomeScreenRoute.route)
+        }
     }
 
     val isClean = !uiState.isScanning && uiState.categories.all { it.items.isEmpty() }
@@ -127,7 +133,7 @@ fun JunkCleanerScreen(
                 if (uiState.hasSelectedBrowserData) {
                     showBrowserDataWarning = true
                 } else {
-                    navController.navigateOnClick(NavRoute.CleanerProcessingScreenRoute.route)
+                    startCleaning()
                 }
             },
         )
@@ -153,7 +159,7 @@ fun JunkCleanerScreen(
         onDismiss = { showBrowserDataWarning = false },
         onConfirm = {
             showBrowserDataWarning = false
-            navController.navigateOnClick(NavRoute.CleanerProcessingScreenRoute.route)
+            startCleaning()
         },
         title = stringResource(R.string.browser_data_warning_title),
         message = stringResource(R.string.browser_data_warning_message),

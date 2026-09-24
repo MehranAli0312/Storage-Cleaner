@@ -17,7 +17,7 @@ class BrowserDataCleaner(
         if (packageNames.isEmpty() || !browserAppsScanner.canClean()) return AutomationCleanResult()
 
         val beforeBytes = withContext(Dispatchers.IO) { browserAppsScanner.totalDataBytes(packageNames) }
-        val isStoppedByUser = automationRunner.run(
+        val automationState = automationRunner.run(
             task = CleanerAutomationTask.BrowserData,
             packageNames = packageNames,
             perAppTimeoutMs = PER_APP_TIMEOUT_MS,
@@ -27,7 +27,8 @@ class BrowserDataCleaner(
 
         return AutomationCleanResult(
             freedBytes = (beforeBytes - afterBytes).coerceAtLeast(0L),
-            isStoppedByUser = isStoppedByUser,
+            processedCount = automationState.processedCount,
+            isStoppedByUser = automationState.isStoppedByUser,
         )
     }
 

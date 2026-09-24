@@ -11,7 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToCleanerProcessing
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.WaSeeAllLayout
@@ -54,15 +54,9 @@ fun WADocSeeAllScreen(
         onDismiss = { showDeleteDialog = false },
         onConfirm = {
             showDeleteDialog = false
-            vm.deleteFiles(selectedPaths.toList()) { result ->
+            if (vm.deleteFiles(selectedPaths.toList())) {
                 selectedPaths.clear()
-                if (result.deletedCount > 0) {
-                    navController.navigateToSuccess(
-                        deletedCount = result.deletedCount,
-                        freedBytes = result.freedBytes,
-                        callerRoute = NavRoute.WACleanerScreenRoute.route,
-                    )
-                }
+                navController.navigateToCleanerProcessing(NavRoute.WACleanerScreenRoute.route)
             }
         },
     )

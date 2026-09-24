@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -132,7 +133,7 @@ fun BatteryStatusHero(
                     color = colorScheme.onSurfaceVariant,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee()
             )
         }
     }
@@ -180,7 +181,7 @@ internal fun HeroChip(
                 color = content,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.basicMarquee()
         )
     }
 }

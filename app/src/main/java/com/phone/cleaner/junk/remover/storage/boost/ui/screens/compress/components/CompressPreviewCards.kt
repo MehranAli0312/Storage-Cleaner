@@ -4,6 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -367,14 +368,13 @@ private fun QualityOption(
             )
             Text(
                 text = stringResource(level.descriptionRes),
-                modifier = Modifier.padding(top = 2.dp),
+                modifier = Modifier.padding(top = 2.dp).basicMarquee(),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Medium,
                     color = colorScheme.onSurfaceVariant,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
             Text(
                 text = stringResource(R.string.compress_percent_off, level.savingsPercent),

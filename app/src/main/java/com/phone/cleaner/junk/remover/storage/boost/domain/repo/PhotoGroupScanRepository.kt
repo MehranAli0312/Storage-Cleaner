@@ -19,6 +19,10 @@ interface PhotoGroupScanRepository {
     fun selectAll(kind: PhotoGroupScanKind)
     fun clearSelection(kind: PhotoGroupScanKind)
     fun setKeepBestShots(kind: PhotoGroupScanKind, enabled: Boolean)
-    fun deleteSelected(kind: PhotoGroupScanKind, onDone: (DeleteResult) -> Unit = {})
+    suspend fun deleteFiles(
+        kind: PhotoGroupScanKind,
+        paths: List<String>,
+        onProgress: (processed: Int) -> Unit,
+    ): DeleteResult
     fun dropDeletedPaths(kind: PhotoGroupScanKind, deleted: Set<String>)
 }

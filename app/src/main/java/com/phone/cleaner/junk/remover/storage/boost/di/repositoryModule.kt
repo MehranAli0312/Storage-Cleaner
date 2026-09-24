@@ -59,11 +59,14 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkTreeReposito
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.RateUsRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.ThemeRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.WhatsAppMediaRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
 
 
 val repositoryModule = module {
+
+    single { CleanerSession() }
 
     single<DeviceFilesRepository> {
         DeviceFilesRepositoryImpl(
@@ -149,6 +152,7 @@ val repositoryModule = module {
                 KeyValueTextStore.IMAGE_LABELS_FILE,
             ),
             mediaLibraryVersionTracker = get(),
+            deleteFilesUseCase = get(),
         )
     }
 

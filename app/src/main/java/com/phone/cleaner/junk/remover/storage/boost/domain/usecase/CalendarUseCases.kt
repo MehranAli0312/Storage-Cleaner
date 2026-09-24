@@ -18,6 +18,8 @@ class GetCalendarEventsUseCase(
 class DeleteCalendarEventsUseCase(
     private val calendarRepository: CalendarRepository,
 ) {
-    suspend operator fun invoke(eventIds: List<Long>): List<CalendarEvent> =
-        calendarRepository.deleteEvents(eventIds)
+    suspend operator fun invoke(
+        eventIds: List<Long>,
+        onProgress: (processed: Int) -> Unit = {},
+    ): List<CalendarEvent> = calendarRepository.deleteEvents(eventIds, onProgress)
 }

@@ -17,7 +17,10 @@ interface ContactsRepository {
         forceRefresh: Boolean = false,
     ): Flow<ContactFeatureProgress>
 
-    suspend fun deleteContacts(contactIds: Set<Long>): ContactDeleteResult
+    suspend fun deleteContacts(
+        contactIds: Set<Long>,
+        onProgress: (processed: Int) -> Unit,
+    ): ContactDeleteResult
 
     suspend fun invalidateCache()
 }

@@ -14,7 +14,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -39,7 +38,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToCleanerProcessing
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components.CalendarEventPeekDialog
@@ -49,7 +48,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.C
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.models.titleRes
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CalendarCleanerViewModel
-import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import java.text.NumberFormat
 
@@ -63,7 +61,6 @@ fun CalendarCleanerScreen(
     val permissionManager = LocalAppPermissionManager.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
     var deleteTarget by remember { mutableStateOf<CalendarDeleteTarget?>(null) }
     var peekEventId by rememberSaveable { mutableStateOf<Long?>(null) }
 
@@ -209,16 +206,12 @@ fun CalendarCleanerScreen(
         onConfirm = {
             val target = deleteTarget
             deleteTarget = null
-            scope.launch {
-                val deletedCount = when (target) {
-                    is CalendarDeleteTarget.WholeCategory -> viewModel.deleteCategory(target.category)
-                    CalendarDeleteTarget.Selection, null -> viewModel.deleteSelected()
-                }
-                navController.navigateToSuccess(
-                    deletedCount = deletedCount,
-                    freedBytes = 0L,
-                    callerRoute = NavRoute.CalendarCleanerScreenRoute.route,
-                )
+            val isStarted = when (target) {
+                is CalendarDeleteTarget.WholeCategory -> viewModel.deleteCategory(target.category)
+                CalendarDeleteTarget.Selection, null -> viewModel.deleteSelected()
+            }
+            if (isStarted) {
+                navController.navigateToCleanerProcessing(NavRoute.CalendarCleanerScreenRoute.route)
             }
         },
     )

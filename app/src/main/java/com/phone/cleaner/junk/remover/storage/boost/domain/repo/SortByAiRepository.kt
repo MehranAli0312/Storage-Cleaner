@@ -10,5 +10,5 @@ interface SortByAiRepository {
     fun uiState(): StateFlow<SortByAiUiState>
     fun ensureScan(context: Context, force: Boolean = false)
     fun getCategory(categoryId: String): SortByAiCategory?
-    suspend fun deleteFiles(paths: List<String>): DeleteResult
+    suspend fun deleteFiles(paths: List<String>, onProgress: (processed: Int) -> Unit): DeleteResult
 }

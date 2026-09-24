@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.common.applist
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -21,7 +22,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -97,7 +97,7 @@ private fun DetailAction(
                 color = MaterialTheme.colorScheme.onBackground,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.basicMarquee(),
         )
     }
 }

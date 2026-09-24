@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.permission
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -223,14 +224,15 @@ private fun PermissionGuideRow(
 
         Text(
             text = label,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
+            maxLines = 1,
             style = MaterialTheme.typography.labelMedium.copy(
                 color = GuideRowTextColor,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 13.sp,
             ),
-            modifier = Modifier.weight(1f),
+            modifier = Modifier
+                .weight(1f)
+                .basicMarquee(),
         )
 
         trailing()

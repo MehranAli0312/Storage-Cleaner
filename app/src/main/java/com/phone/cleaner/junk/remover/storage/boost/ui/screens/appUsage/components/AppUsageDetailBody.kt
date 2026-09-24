@@ -1,5 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.components
 
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -96,7 +97,7 @@ internal fun AppUsageDetailBody(
                             color = colorScheme.onSurfaceVariant,
                         ),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.basicMarquee()
                     )
                     Text(
                         text = appHeadlineText(metric, series.app.measure),
@@ -107,7 +108,7 @@ internal fun AppUsageDetailBody(
                             color = colorScheme.onBackground,
                         ),
                         maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.basicMarquee()
                     )
                 }
             }

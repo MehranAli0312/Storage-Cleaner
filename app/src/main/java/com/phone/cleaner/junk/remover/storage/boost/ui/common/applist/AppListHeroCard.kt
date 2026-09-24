@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.common.applist
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -31,7 +32,7 @@ private val ChipShape = RoundedCornerShape(14.dp)
 
 @Composable
 fun AppListHeroCard(
-    @DrawableRes iconRes: Int,
+    @DrawableRes iconRes: Int? = null,
     palette: Icon3DPalette,
     label: String,
     value: String,
@@ -47,13 +48,15 @@ fun AppListHeroCard(
             .padding(18.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon3D(
-                iconRes = iconRes,
-                palette = palette,
-                size = 56.dp,
-                glyphFit = Icon3DGlyphFit.FullFace,
-            )
-            Spacer(modifier = Modifier.width(14.dp))
+            iconRes?.let {
+                Icon3D(
+                    iconRes = iconRes,
+                    palette = palette,
+                    size = 56.dp,
+                    glyphFit = Icon3DGlyphFit.FullFace,
+                )
+                Spacer(modifier = Modifier.width(14.dp))
+            }
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = label,
@@ -63,7 +66,7 @@ fun AppListHeroCard(
                         color = colorScheme.onSurfaceVariant,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.basicMarquee()
                 )
                 Text(
                     text = value,
@@ -74,7 +77,7 @@ fun AppListHeroCard(
                         color = colorScheme.onBackground,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.basicMarquee()
                 )
                 if (caption != null) {
                     Text(
@@ -85,7 +88,7 @@ fun AppListHeroCard(
                             color = colorScheme.onSurfaceVariant,
                         ),
                         maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.basicMarquee()
                     )
                 }
             }

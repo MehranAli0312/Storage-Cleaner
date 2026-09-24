@@ -2,8 +2,10 @@ package com.phone.cleaner.junk.remover.storage.boost.util
 
 import android.content.ContentResolver
 import android.net.Uri
+import android.os.Build
 import android.provider.MediaStore
 import androidx.core.net.toUri
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -15,22 +17,29 @@ data class DeleteResult(
 ) {
     val deletedCount: Int get() = deletedPaths.size
     val failedCount: Int get() = failedPaths.size
+
+    fun toCleanResult(): CleanResult = CleanResult(
+        deletedCount = deletedCount,
+        failedCount = failedCount,
+        freedBytes = freedBytes,
+    )
 }
 
 object FileDeleter {
 
     private const val CONTENT_SCHEME_PREFIX = "content://"
+    private const val EXTERNAL_VOLUME = "external"
 
     suspend fun deleteFiles(
         paths: List<String>,
         contentResolver: ContentResolver? = null,
-        onEachDeleted: ((path: String) -> Unit)? = null,
+        onProgress: ((processed: Int) -> Unit)? = null,
     ): DeleteResult = withContext(Dispatchers.IO) {
         val deleted = mutableListOf<String>()
         val failed = mutableListOf<String>()
         var freedBytes = 0L
 
-        for (path in paths) {
+        paths.forEachIndexed { index, path ->
             val sizeBytes: Long
             val wasDeleted: Boolean
 
@@ -41,16 +50,17 @@ object FileDeleter {
             } else {
                 val file = File(path)
                 sizeBytes = if (file.exists() && file.isFile) file.length() else 0L
-                wasDeleted = file.exists() && file.delete()
+                wasDeleted = runCatching { file.exists() && file.delete() }.getOrDefault(false)
+                if (wasDeleted) contentResolver?.removeStaleMediaRow(path)
             }
 
             if (wasDeleted) {
                 deleted.add(path)
                 freedBytes += sizeBytes
-                onEachDeleted?.invoke(path)
             } else {
                 failed.add(path)
             }
+            onProgress?.invoke(index + 1)
         }
 
         DeleteResult(deletedPaths = deleted, failedPaths = failed, freedBytes = freedBytes)
@@ -60,6 +70,17 @@ object FileDeleter {
         delete(uri, null, null) > 0
     } catch (_: Exception) {
         false
+    }
+
+    private fun ContentResolver.removeStaleMediaRow(path: String) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) return
+        runCatching {
+            delete(
+                MediaStore.Files.getContentUri(EXTERNAL_VOLUME),
+                "${MediaStore.MediaColumns.DATA}=?",
+                arrayOf(path),
+            )
+        }
     }
 
     private fun ContentResolver.sizeOf(uri: Uri): Long = try {

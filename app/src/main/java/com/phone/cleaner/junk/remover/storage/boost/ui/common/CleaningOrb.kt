@@ -1,4 +1,4 @@
-package com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components
+package com.phone.cleaner.junk.remover.storage.boost.ui.common
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -41,20 +41,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.Icon3D
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DPalette
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.JunkCleaningStep
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Icon3DSkyStart
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Icon3DVioletEnd
-import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import java.text.NumberFormat
 import kotlin.math.cos
 import kotlin.math.roundToInt
@@ -76,16 +72,17 @@ private const val CHIP_ALPHA = 0.12f
 private const val DEGREES_TO_RADIANS = (Math.PI / 180.0).toFloat()
 
 private val OrbitGlyphs = listOf(
-    JunkCleaningStep.FILES.glyphRes to Icon3DPalette.Amber,
-    JunkCleaningStep.APP_CACHE.glyphRes to Icon3DPalette.Sky,
+    R.drawable.ic_hero_glyph_junk to Icon3DPalette.Amber,
+    R.drawable.ic_hero_glyph_cache to Icon3DPalette.Sky,
     R.drawable.ic_wa_glyph_image to Icon3DPalette.Rose,
     R.drawable.ic_junk_glyph_folder to Icon3DPalette.Indigo,
 )
 
 @Composable
-internal fun JunkCleaningOrb(
+fun CleaningOrb(
     progress: Float,
-    bytes: Long,
+    headline: String,
+    caption: String,
     isFinished: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -200,7 +197,7 @@ internal fun JunkCleaningOrb(
                 if (finished) {
                     Icon3D(iconRes = R.drawable.ic_hero_glyph_check, palette = Icon3DPalette.Mint, size = 64.dp)
                 } else {
-                    OrbReadout(bytes = bytes, progress = animatedProgress)
+                    OrbReadout(headline = headline, caption = caption, progress = animatedProgress)
                 }
             }
         }
@@ -208,10 +205,10 @@ internal fun JunkCleaningOrb(
 }
 
 @Composable
-private fun OrbReadout(bytes: Long, progress: Float) {
+private fun OrbReadout(headline: String, caption: String, progress: Float) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Text(
-            text = bytes.formatStorageSize(),
+            text = headline,
             style = MaterialTheme.typography.headlineSmall.copy(
                 fontSize = 24.sp,
                 fontWeight = FontWeight.Black,
@@ -220,7 +217,7 @@ private fun OrbReadout(bytes: Long, progress: Float) {
             maxLines = 1,
         )
         Text(
-            text = stringResource(R.string.junk_clean_being_cleaned),
+            text = caption,
             style = MaterialTheme.typography.labelSmall.copy(
                 fontSize = 11.sp,
                 fontWeight = FontWeight.SemiBold,

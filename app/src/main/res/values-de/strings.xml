@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">KI Telefon-Reiniger: Junk-Entferner</string>
     <string name="skip">Überspringen</string>
-    <string name="next">Weiter</string>
     <string name="get_started">Loslegen</string>
     <string name="item_home">Start</string>
     <string name="item_tool">Tools</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">Verlauf, Cookies, Anmeldungen und Websitedaten</string>
     <string name="browser_data_warning_title">Browserdaten löschen?</string>
     <string name="browser_data_warning_message">Alles, was die ausgewählten Browser gespeichert haben, wird dauerhaft gelöscht, einschließlich Verlauf, Cookies, gespeicherter Anmeldungen, offener Tabs und Einstellungen. Mit deinem Konto synchronisierte Daten bleiben erhalten.</string>
-    <string name="cleaning_junk_files">Junk-Dateien werden gelöscht…</string>
     <string name="cleaning_app_cache_progress">App-Cache wird geleert: %1$d von %2$d</string>
     <string name="cleaning_browser_data_progress">Browserdaten werden gelöscht: %1$d von %2$d</string>
     <string name="automation_keep_hands_off">Bitte berühre den Bildschirm nicht. Wir bringen dich zurück, sobald alles fertig ist.</string>
@@ -47,30 +45,19 @@
     <string name="junk_group_safe_to_clean">Sicher zu löschen</string>
     <string name="junk_group_auto_clean">Automatisch reinigen</string>
     <string name="junk_group_review_first">Zuerst prüfen</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="one">%1$d/%2$d Element</item>
-        <item quantity="other">%1$d/%2$d Elemente</item>
-    </plurals>
-    <string name="clean_button">%1$s bereinigen</string>
     <string name="never_used">Nie verwendet</string>
     <string name="installed_apk">Installiert</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">Audios</string>
     <string name="video">Videos</string>
 
-    <string name="apk_files">APK-Dateien</string>
     <string name="no_media_found">Keine %1$s gefunden</string>
 
     <string name="back">Zurück</string>
     <string name="images">Bilder</string>
     <string name="files">Dateien</string>
-    <string name="wa_memory_used">Von WhatsApp belegter Speicher</string>
-    <string name="wa_storage_of_device">von %1$s Gerätespeicher</string>
-    <string name="size_label">Größe %1$s</string>
     <string name="scanning">Wird gescannt…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">Bereinigen</string>
     <string name="home_junk_storage_usage">%1$s von %2$s</string>
     <string name="see_all">Alle ansehen</string>
     <string name="no_wa_media_found">Keine %1$s in WhatsApp gefunden</string>
@@ -80,14 +67,11 @@
     <string name="sent">Gesendet</string>
     <string name="select_all">Alle auswählen</string>
     <string name="n_selected">%1$d ausgewählt</string>
-    <string name="delete_button">Löschen (%1$s)</string>
-    <string name="compress_save">Komprimieren &amp; speichern (%1$s)</string>
     <string name="uninstall_button">Deinstallieren</string>
     <string name="clear_selection">Auswahl aufheben</string>
     <string name="sort_by">Sortieren nach: %1$s</string>
     <string name="sort_by_size">Größe</string>
     <string name="sort_by_date">Datum</string>
-    <string name="sort_by_usage">Nutzung</string>
     <string name="filter_by">Filtern nach: %1$s</string>
     <string name="filter_all_files">Alle Dateien</string>
     <string name="filter_pdf">PDF</string>
@@ -107,7 +91,6 @@
     <string name="delete_dialog_message">Möchten Sie diese Dateien wirklich endgültig löschen?</string>
     <string name="delete_dialog_confirm">Löschen</string>
     <string name="delete_dialog_confirm_countdown">Löschen (%1$d s)</string>
-    <string name="deletion_success_freed">Freigegeben</string>
 
     <string name="widget_phone_cleaner">Phone Cleaner</string>
     <string name="widget_phone_cleaner_desc">Leistungsstarkes Widget zum schnellen Freigeben von Speicher</string>
@@ -154,7 +137,6 @@
     <string name="n_videos_total">%1$d Videos · %2$s</string>
     <string name="dup_audios">Doppelte Audios</string>
     <string name="dup_files">Doppelte Dateien</string>
-    <string name="keep_best_shots">Beste Aufnahmen behalten</string>
     <string name="no_duplicate_photos">Keine doppelten Fotos gefunden</string>
     <string name="no_similar_photos">Keine ähnlichen Fotos gefunden</string>
     <string name="no_blur_photos">Keine unscharfen Fotos gefunden</string>
@@ -178,7 +160,6 @@
     <string name="permission_notification_access_message">Berechtigung zum Lesen und Blockieren von Benachrichtigungen erforderlich.</string>
     <string name="permission_calendar_title">Zugriff auf Kalender erforderlich</string>
     <string name="permission_calendar_message">Finden Sie alte Termine, Geburtstage und Erinnerungen, die Ihren Kalender überladen.</string>
-    <string name="go">Los</string>
     <string name="allow">Zulassen</string>
 
     <string name="tool_remove_duplicate">Duplikate entfernen</string>
@@ -218,7 +199,6 @@
     <string name="battery_optimize_now">Jetzt optimieren</string>
     <string name="battery_optimizing">Wird optimiert…</string>
     <string name="battery_select_steps">Optimierungen wählen</string>
-    <string name="battery_select_steps_desc">Wählen Sie aus, was angewendet werden soll, und fahren Sie fort</string>
     <string name="battery_tips_title">Akku-Tipps</string>
     <string name="battery_tip_low">Akku schwach — Einstellungen optimieren und Bildschirmnutzung reduzieren</string>
     <string name="battery_tip_high_temp">Gerät ist warm — Ladekabel abziehen, aufwendige Apps schließen und abkühlen lassen</string>
@@ -264,15 +244,12 @@
     <string name="speed_test_download">Download</string>
     <string name="speed_test_upload">Upload</string>
     <string name="speed_test_try_again">Erneut versuchen</string>
-    <string name="processing">Wird verarbeitet</string>
     <string name="wa_cleaner_desc">Speicher aus Chats, Fotos, Videos &amp; Dokumenten zurückgewinnen</string>
     <string name="file_cleaner_desc">Übergroße Dateien finden, die still Ihren Speicher belegen</string>
     <string name="clean">Bereinigen</string>
     <string name="clean_now">Jetzt bereinigen</string>
     <string name="app_cleaner_desc">Sehen Sie, welche Apps Speicher und Bildschirmzeit beanspruchen</string>
     <string name="compress">Komprimieren</string>
-    <string name="compress_level">%1$s%% Komprimierung</string>
-    <string name="save_size">%1$s sparen</string>
     <string name="save_photos_failed">Fotos konnten nicht gespeichert werden. Bitte erneut versuchen.</string>
     <string name="video_player">Videoplayer</string>
     <string name="image_viewer">Bildbetrachter</string>
@@ -322,25 +299,17 @@
     <string name="contact_keep_one_per_group">Einen Kontakt pro Gruppe behalten</string>
     <string name="contact_keep_one_per_group_desc">Wählt zusätzliche Duplikate automatisch aus und behält den ersten Kontakt jeder Gruppe.</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d Kontakte</string>
-    <string name="contact_delete_selected">Auswahl löschen (%1$d)</string>
     <string name="compressor">Komprimierung</string>
     <string name="video_compressor">Video-Komprimierung</string>
-    <string name="before">Vorher</string>
     <string name="original">Original</string>
-    <string name="pixel_perfect">Pixelgenau</string>
-    <string name="after">Nachher</string>
     <string name="compressed">Komprimiert</string>
     <string name="low">Niedrig</string>
     <string name="medium">Mittel</string>
     <string name="high">Hoch</string>
-    <string name="start_compress">Komprimierung starten</string>
-    <string name="great_save">Super! Sie können %1$s sparen</string>
     <string name="compression_complete">Komprimierung abgeschlossen!</string>
     <string name="compressing_video">Video wird komprimiert…</string>
     <string name="compressing_video_hint">Bitte lassen Sie die App geöffnet, bis der Vorgang abgeschlossen ist</string>
     <string name="compression_ready_hint">Ihr komprimiertes Video ist fertig</string>
-    <string name="save_now">Jetzt %1$s sparen</string>
-    <string name="compress_success_hint">Behalten Sie die neue Version und löschen Sie das Original, um Speicher freizugeben.</string>
     <string name="keep_both">Beide behalten</string>
     <string name="delete_original_photo">Originalfoto löschen</string>
     <string name="delete_original_video">Originalvideo löschen</string>
@@ -348,7 +317,6 @@
 
     <string name="upgrade_restore_success">Käufe wiederhergestellt</string>
     <string name="upgrade_restore_empty">Keine Käufe gefunden</string>
-    <string name="smart_cleaning_desc">Datenmüll gefunden – Elemente prüfen und bereinigen, um Speicher freizugeben</string>
     <string name="home_sub_title">Cleaner &amp; Booster</string>
     <string name="phone">Telefon</string>
     <string name="no_data">Keine Daten</string>
@@ -406,14 +374,11 @@
     <string name="accessibility_step_toggle">Schalter auf &lt;b&gt;Ein&lt;/b&gt; stellen</string>
     <string name="accessibility_step_allow">&lt;b&gt;Zulassen&lt;/b&gt; auswählen</string>
     <string name="go_to_settings">Zu den Einstellungen</string>
-    <string name="process_manager_success_message">%1$d Apps beendet</string>
     <string name="hibernating_app_progress">App wird stillgelegt: %1$d von %2$d</string>
     <string name="force_stop_accessibility_description">Erlaubt „Apps ruhen lassen“, auf „Beenden erzwingen“ zu tippen, und dem Junk Cleaner, während der automatischen Bereinigung in den App-Einstellungen auf „Cache leeren“ und „Speicher löschen“ zu tippen.</string>
 
-    <string name="property_settings">Einstellungen</string>
     <string name="share_apk">APK teilen</string>
     <string name="google_play">Google Play</string>
-    <string name="open">Öffnen</string>
     <string name="unable_to_share_apk">APK konnte nicht geteilt werden</string>
     <string name="unable_to_open_app">Diese App konnte nicht geöffnet werden</string>
 
@@ -447,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">Vergangene, wiederkehrende und unbenannte Termine entfernen</string>
     <string name="delete">Löschen</string>
     <string name="delete_dialog_calendar_message">Die ausgewählten Termine werden aus Ihrem Kalender entfernt und können nicht wiederhergestellt werden.</string>
-    <string name="calendar_permission_required">Erlauben Sie den Kalenderzugriff, damit wir die Termine auf diesem Gerät finden können.</string>
     <string name="calendar_event_untitled">Unbenannter Termin</string>
     <string name="calendar_category_untitled">Unbenannte Termine</string>
     <string name="calendar_category_untitled_desc">Ohne Namen gespeichert, der ihren Zweck beschreibt</string>
@@ -455,12 +419,6 @@
     <string name="calendar_category_repeating_desc">Serien, die jede Woche oder jeden Monat wiederkehren</string>
     <string name="calendar_category_past">Vergangene Termine</string>
     <string name="calendar_category_past_desc">Bereits vorbei und noch in Ihrem Kalender</string>
-    <string name="calendar_event_date_time_format">d. MMM yyyy · HH:mm</string>
-    <string name="calendar_event_date_format">d. MMM yyyy</string>
-    <string name="calendar_repeat_daily">Täglich wiederholen</string>
-    <string name="calendar_repeat_weekly">Wöchentlich wiederholen</string>
-    <string name="calendar_repeat_monthly">Monatlich wiederholen</string>
-    <string name="calendar_repeat_yearly">Jährlich wiederholen</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">", "</string>
     <string name="calendar_day_sun">So</string>

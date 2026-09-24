@@ -32,7 +32,7 @@ private object Routes {
     const val VIDEO_COMPRESS_PREVIEW_SCREEN = "VIDEO_COMPRESS_PREVIEW_SCREEN"
     const val VIDEO_COMPRESS_SUCCESS_SCREEN = "VIDEO_COMPRESS_SUCCESS_SCREEN"
     const val SUCCESS_SCREEN =
-        "DELETION_SUCCESS_SCREEN/{deletedCount}/{freedBytes}/{callerRoute}"
+        "DELETION_SUCCESS_SCREEN/{deletedCount}/{failedCount}/{freedBytes}/{callerRoute}"
 
     const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
@@ -40,7 +40,7 @@ private object Routes {
     const val WA_SEE_ALL_SCREEN = "WA_SEE_ALL_SCREEN/{mediaType}"
     const val WA_AUDIO_SEE_ALL_SCREEN = "WA_AUDIO_SEE_ALL_SCREEN"
     const val WA_DOC_SEE_ALL_SCREEN = "WA_DOC_SEE_ALL_SCREEN"
-    const val CLEANER_PROCESSING_SCREEN = "CLEANER_PROCESSING_SCREEN"
+    const val CLEANER_PROCESSING_SCREEN = "CLEANER_PROCESSING_SCREEN/{callerRoute}"
     const val FILE_CLEANER_SCREEN = "FILE_CLEANER_SCREEN"
     const val APP_CLEANER_SCREEN = "APP_CLEANER_SCREEN"
     const val REMOVE_DUPLICATE_SCREEN = "REMOVE_DUPLICATE_SCREEN"
@@ -114,8 +114,8 @@ sealed class NavRoute(val route: String) {
     data object VideoCompressSuccessScreenRoute : NavRoute(Routes.VIDEO_COMPRESS_SUCCESS_SCREEN)
 
     data object SuccessScreenRoute : NavRoute(Routes.SUCCESS_SCREEN) {
-        fun createRoute(deletedCount: Int, freedBytes: Long, callerRoute: String) =
-            "DELETION_SUCCESS_SCREEN/$deletedCount/$freedBytes/$callerRoute"
+        fun createRoute(deletedCount: Int, failedCount: Int, freedBytes: Long, callerRoute: String) =
+            "DELETION_SUCCESS_SCREEN/$deletedCount/$failedCount/$freedBytes/$callerRoute"
     }
 
     data object BatteryInfoScreenRoute : NavRoute(Routes.BATTERY_INFO_SCREEN)
@@ -127,7 +127,9 @@ sealed class NavRoute(val route: String) {
 
     data object WAAudioSeeAllScreenRoute : NavRoute(Routes.WA_AUDIO_SEE_ALL_SCREEN)
     data object WADocSeeAllScreenRoute : NavRoute(Routes.WA_DOC_SEE_ALL_SCREEN)
-    data object CleanerProcessingScreenRoute : NavRoute(Routes.CLEANER_PROCESSING_SCREEN)
+    data object CleanerProcessingScreenRoute : NavRoute(Routes.CLEANER_PROCESSING_SCREEN) {
+        fun createRoute(callerRoute: String) = "CLEANER_PROCESSING_SCREEN/$callerRoute"
+    }
     data object FileCleanerScreenRoute : NavRoute(Routes.FILE_CLEANER_SCREEN)
     data object AppCleanerScreenRoute : NavRoute(Routes.APP_CLEANER_SCREEN)
     data object RemoveDuplicateScreenRoute : NavRoute(Routes.REMOVE_DUPLICATE_SCREEN)

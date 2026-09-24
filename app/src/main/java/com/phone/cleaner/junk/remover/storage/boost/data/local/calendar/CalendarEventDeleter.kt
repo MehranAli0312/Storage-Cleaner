@@ -10,11 +10,14 @@ class CalendarEventDeleter(
     private val context: Context,
 ) {
 
-    suspend fun deleteEvents(eventIds: List<Long>): Int = withContext(Dispatchers.IO) {
+    suspend fun deleteEvents(
+        eventIds: List<Long>,
+        onProgress: (processed: Int) -> Unit,
+    ): Int = withContext(Dispatchers.IO) {
         if (eventIds.isEmpty()) return@withContext 0
 
         var deletedCount = 0
-        eventIds.distinct().forEach { eventId ->
+        eventIds.distinct().forEachIndexed { index, eventId ->
             runCatching {
                 val uri = ContentUris.withAppendedId(
                     CalendarContract.Events.CONTENT_URI,
@@ -23,6 +26,7 @@ class CalendarEventDeleter(
                 val rows = context.contentResolver.delete(uri, null, null)
                 if (rows > 0) deletedCount++
             }
+            onProgress(index + 1)
         }
         deletedCount
     }

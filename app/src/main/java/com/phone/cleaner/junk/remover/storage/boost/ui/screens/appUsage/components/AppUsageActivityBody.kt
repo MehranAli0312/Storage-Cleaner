@@ -59,7 +59,6 @@ internal fun AppUsageActivityBody(
     ) {
         item(key = "hero", contentType = "hero") {
             AppListHeroCard(
-                iconRes = metric.heroGlyphRes(),
                 palette = metric.heroPalette(),
                 label = relativeDayText(day),
                 value = metricHeadlineText(metric, report.totals.headlineValue(metric)),

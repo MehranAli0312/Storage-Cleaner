@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">AIスマホクリーナー：不要ファイル削除</string>
     <string name="skip">スキップ</string>
-    <string name="next">次へ</string>
     <string name="get_started">はじめる</string>
     <string name="item_home">ホーム</string>
     <string name="item_tool">ツール</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">履歴、Cookie、ログイン情報、サイトデータ</string>
     <string name="browser_data_warning_title">ブラウザデータを削除しますか？</string>
     <string name="browser_data_warning_message">選択したブラウザに保存されているすべてのデータが完全に削除されます（履歴、Cookie、保存したログイン情報、開いているタブ、設定を含む）。アカウントに同期されたデータには影響しません。</string>
-    <string name="cleaning_junk_files">不要なファイルを削除しています…</string>
     <string name="cleaning_app_cache_progress">アプリのキャッシュを削除中 %1$d / %2$d</string>
     <string name="cleaning_browser_data_progress">ブラウザデータを削除中 %1$d / %2$d</string>
     <string name="automation_keep_hands_off">画面に触れないでください。完了したら元の画面に戻ります。</string>
@@ -47,29 +45,19 @@
     <string name="junk_group_safe_to_clean">安全に削除</string>
     <string name="junk_group_auto_clean">自動クリーン</string>
     <string name="junk_group_review_first">先に確認</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="other">%1$d/%2$d 件</item>
-    </plurals>
-    <string name="clean_button">%1$s を削除</string>
     <string name="never_used">未使用</string>
     <string name="installed_apk">インストール済み</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">オーディオ</string>
     <string name="video">動画</string>
 
-    <string name="apk_files">APK ファイル</string>
     <string name="no_media_found">%1$s が見つかりません</string>
 
     <string name="back">戻る</string>
     <string name="images">画像</string>
     <string name="files">ファイル</string>
-    <string name="wa_memory_used">WhatsApp の使用容量</string>
-    <string name="wa_storage_of_device">デバイス容量 %1$s のうち</string>
-    <string name="size_label">サイズ %1$s</string>
     <string name="scanning">スキャン中…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">削除</string>
     <string name="home_junk_storage_usage">%1$s / %2$s</string>
     <string name="see_all">すべて表示</string>
     <string name="no_wa_media_found">WhatsApp に %1$s が見つかりません</string>
@@ -79,14 +67,11 @@
     <string name="sent">送信</string>
     <string name="select_all">すべて選択</string>
     <string name="n_selected">%1$d 件選択中</string>
-    <string name="delete_button">削除 (%1$s)</string>
-    <string name="compress_save">圧縮して保存 (%1$s)</string>
     <string name="uninstall_button">アンインストール</string>
     <string name="clear_selection">選択を解除</string>
     <string name="sort_by">並べ替え: %1$s</string>
     <string name="sort_by_size">サイズ</string>
     <string name="sort_by_date">日付</string>
-    <string name="sort_by_usage">使用状況</string>
     <string name="filter_by">絞り込み: %1$s</string>
     <string name="filter_all_files">すべてのファイル</string>
     <string name="filter_pdf">PDF</string>
@@ -106,7 +91,6 @@
     <string name="delete_dialog_message">これらのファイルを完全に削除してもよろしいですか？</string>
     <string name="delete_dialog_confirm">削除</string>
     <string name="delete_dialog_confirm_countdown">削除 (%1$d 秒)</string>
-    <string name="deletion_success_freed">解放した容量</string>
 
     <string name="widget_phone_cleaner">フォンクリーナー</string>
     <string name="widget_phone_cleaner_desc">空き容量をすばやく増やせる強力なウィジェット</string>
@@ -153,7 +137,6 @@
     <string name="n_videos_total">%1$d 本 · %2$s</string>
     <string name="dup_audios">重複したオーディオ</string>
     <string name="dup_files">重複したファイル</string>
-    <string name="keep_best_shots">ベストショットを残す</string>
     <string name="no_duplicate_photos">重複した写真は見つかりません</string>
     <string name="no_similar_photos">類似した写真は見つかりません</string>
     <string name="no_blur_photos">ぼやけた写真は見つかりません</string>
@@ -177,7 +160,6 @@
     <string name="permission_notification_access_message">通知の読み取りとブロックには権限が必要です。</string>
     <string name="permission_calendar_title">カレンダーへのアクセスが必要です</string>
     <string name="permission_calendar_message">カレンダーを散らかしている古い予定、誕生日、リマインダーを見つけます。</string>
-    <string name="go">移動</string>
     <string name="allow">許可</string>
 
     <string name="tool_remove_duplicate">重複を削除</string>
@@ -217,7 +199,6 @@
     <string name="battery_optimize_now">今すぐ最適化</string>
     <string name="battery_optimizing">最適化中…</string>
     <string name="battery_select_steps">最適化の項目を選択</string>
-    <string name="battery_select_steps_desc">適用する項目を選んで続行してください</string>
     <string name="battery_tips_title">バッテリーのヒント</string>
     <string name="battery_tip_low">残量が少なくなっています — 設定を最適化し、画面の使用を控えましょう</string>
     <string name="battery_tip_high_temp">本体が熱くなっています — 充電器を外し、重いアプリを閉じて冷ましてください</string>
@@ -263,15 +244,12 @@
     <string name="speed_test_download">ダウンロード</string>
     <string name="speed_test_upload">アップロード</string>
     <string name="speed_test_try_again">再試行</string>
-    <string name="processing">処理中</string>
     <string name="wa_cleaner_desc">チャット・写真・動画・書類から容量を取り戻す</string>
     <string name="file_cleaner_desc">気づかないうちに容量を圧迫している大きなファイルを検出</string>
     <string name="clean">削除</string>
     <string name="clean_now">今すぐ削除</string>
     <string name="app_cleaner_desc">容量と利用時間を多く使っているアプリを確認</string>
     <string name="compress">圧縮</string>
-    <string name="compress_level">%1$s%% 圧縮</string>
-    <string name="save_size">%1$s 節約</string>
     <string name="save_photos_failed">写真を保存できませんでした。もう一度お試しください。</string>
     <string name="video_player">動画プレーヤー</string>
     <string name="image_viewer">画像ビューア</string>
@@ -321,25 +299,17 @@
     <string name="contact_keep_one_per_group">グループごとに 1 件だけ残す</string>
     <string name="contact_keep_one_per_group_desc">余分な重複を自動的に選択し、各グループの最初の連絡先を残します。</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d 件の連絡先</string>
-    <string name="contact_delete_selected">選択した項目を削除 (%1$d)</string>
     <string name="compressor">圧縮ツール</string>
     <string name="video_compressor">動画圧縮</string>
-    <string name="before">圧縮前</string>
     <string name="original">オリジナル</string>
-    <string name="pixel_perfect">高画質のまま</string>
-    <string name="after">圧縮後</string>
     <string name="compressed">圧縮済み</string>
     <string name="low">低</string>
     <string name="medium">中</string>
     <string name="high">高</string>
-    <string name="start_compress">圧縮を開始</string>
-    <string name="great_save">すばらしい！%1$s を節約できます</string>
     <string name="compression_complete">圧縮が完了しました！</string>
     <string name="compressing_video">動画を圧縮しています…</string>
     <string name="compressing_video_hint">完了するまでアプリを開いたままにしてください</string>
     <string name="compression_ready_hint">圧縮した動画の準備ができました</string>
-    <string name="save_now">今すぐ %1$s 節約</string>
-    <string name="compress_success_hint">新しいバージョンを残し、オリジナルを削除すると容量を空けられます。</string>
     <string name="keep_both">両方を残す</string>
     <string name="delete_original_photo">元の写真を削除</string>
     <string name="delete_original_video">元の動画を削除</string>
@@ -347,7 +317,6 @@
 
     <string name="upgrade_restore_success">購入を復元しました</string>
     <string name="upgrade_restore_empty">購入履歴が見つかりません</string>
-    <string name="smart_cleaning_desc">不要データが見つかりました — 項目を確認して削除し、容量を空けましょう</string>
     <string name="home_sub_title">クリーナー &amp; ブースター</string>
     <string name="phone">スマートフォン</string>
     <string name="no_data">データなし</string>
@@ -405,14 +374,11 @@
     <string name="accessibility_step_toggle">スイッチをタップして&lt;b&gt;オン&lt;/b&gt;にする</string>
     <string name="accessibility_step_allow">&lt;b&gt;許可&lt;/b&gt;を選択</string>
     <string name="go_to_settings">設定に移動</string>
-    <string name="process_manager_success_message">%1$d 個のアプリを停止しました</string>
     <string name="hibernating_app_progress">アプリを休止中 %1$d / %2$d</string>
     <string name="force_stop_accessibility_description">自動クリーニング中に、アプリの休止が「強制停止」を、ジャンククリーナーが「キャッシュを削除」と「ストレージを消去」をアプリ設定でタップできるようにします。</string>
 
-    <string name="property_settings">設定</string>
     <string name="share_apk">APK を共有</string>
     <string name="google_play">Google Play</string>
-    <string name="open">開く</string>
     <string name="unable_to_share_apk">APK を共有できませんでした</string>
     <string name="unable_to_open_app">このアプリを開けませんでした</string>
 
@@ -446,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">過去の予定、繰り返しの予定、タイトルなしの予定を削除</string>
     <string name="delete">削除</string>
     <string name="delete_dialog_calendar_message">選択した予定はカレンダーから削除され、元に戻すことはできません。</string>
-    <string name="calendar_permission_required">この端末の予定を見つけるため、カレンダーへのアクセスを許可してください。</string>
     <string name="calendar_event_untitled">タイトルなしの予定</string>
     <string name="calendar_category_untitled">タイトルなしの予定</string>
     <string name="calendar_category_untitled_desc">何の予定かわかる名前がないまま保存されています</string>
@@ -454,12 +419,6 @@
     <string name="calendar_category_repeating_desc">毎週や毎月繰り返し表示される予定</string>
     <string name="calendar_category_past">過去の予定</string>
     <string name="calendar_category_past_desc">すでに終わったのにカレンダーに残っている予定</string>
-    <string name="calendar_event_date_time_format">yyyy年M月d日 · H:mm</string>
-    <string name="calendar_event_date_format">yyyy年M月d日</string>
-    <string name="calendar_repeat_daily">毎日繰り返す</string>
-    <string name="calendar_repeat_weekly">毎週繰り返す</string>
-    <string name="calendar_repeat_monthly">毎月繰り返す</string>
-    <string name="calendar_repeat_yearly">毎年繰り返す</string>
     <string name="calendar_repeat_with_days">%1$s（%2$s）</string>
     <string name="calendar_repeat_day_separator">、</string>
     <string name="calendar_day_sun">日</string>

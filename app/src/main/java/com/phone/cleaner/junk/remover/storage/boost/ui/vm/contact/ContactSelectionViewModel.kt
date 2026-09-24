@@ -8,6 +8,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.Contact
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.ContactRecord
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.usecase.DeleteContactsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.usecase.GetContactFeatureUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanerOperationKind
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChecker
 import com.phone.cleaner.junk.remover.storage.boost.util.states.contact.ContactListUiState
@@ -24,6 +26,7 @@ import kotlinx.coroutines.launch
 open class ContactSelectionViewModel(
     private val getContactFeatureUseCase: GetContactFeatureUseCase,
     private val deleteContactsUseCase: DeleteContactsUseCase,
+    private val cleanerSession: CleanerSession,
     private val featureFilter: ContactFeatureFilter,
 ) : ViewModel() {
 
@@ -104,24 +107,21 @@ open class ContactSelectionViewModel(
         }
     }
 
-    fun deleteSelected(
-        context: Context,
-        onDone: (deletedCount: Int) -> Unit = {},
-    ) {
+    fun deleteSelected(context: Context): Boolean {
         val ids = _selectedContactIds.value
-        if (ids.isEmpty()) return
+        if (ids.isEmpty()) return false
 
         if (!AppPermissionChecker.isGranted(context, AppPermission.ReadContacts)) {
             _uiState.value = ContactListUiState.PermissionRequired
-            return
+            return false
         }
 
-        viewModelScope.launch {
-            val result = deleteContactsUseCase(ids)
+        return cleanerSession.start(CleanerOperationKind.CONTACTS, ids.size) { onProgress ->
+            val result = deleteContactsUseCase(ids, onProgress)
 
             val content = _uiState.value as? ContactListUiState.Content
             if (content != null && result.deletedCount > 0) {
-                val remaining = content.contacts.filterNot { it.id in ids }
+                val remaining = content.contacts.filterNot { it.id in result.deletedIds }
                 _uiState.value = ContactListUiState.Content(
                     contacts = remaining,
                     isScanning = false,
@@ -130,8 +130,8 @@ open class ContactSelectionViewModel(
 
             if (result.deletedCount > 0) loadedVersion = getContactFeatureUseCase.dataVersion
 
-            _selectedContactIds.update { it - ids }
-            onDone(result.deletedCount)
+            _selectedContactIds.update { it - result.deletedIds }
+            result.toCleanResult()
         }
     }
 

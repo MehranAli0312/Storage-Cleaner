@@ -1,5 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.components
 
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -14,7 +15,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -40,8 +40,6 @@ internal fun JunkGroupHeader(
             .padding(top = 12.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon3D(iconRes = group.homeStyle.glyphRes, palette = group.homeStyle.palette, size = 30.dp)
-        Spacer(modifier = Modifier.width(10.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = stringResource(group.titleRes),
@@ -64,7 +62,7 @@ internal fun JunkGroupHeader(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee(),
             )
         }
         if (selection != null) {

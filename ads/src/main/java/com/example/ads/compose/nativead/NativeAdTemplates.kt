@@ -1,6 +1,7 @@
 package com.example.ads.compose.nativead
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,8 +19,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -33,7 +34,9 @@ import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 internal fun SmallNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifier) {
     NativeAdSurface(modifier) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
@@ -53,7 +56,7 @@ internal fun SmallNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.basicMarquee()
                     )
                 }
                 nativeAd.advertiser?.takeIf { it.isNotBlank() }?.let { advertiser ->
@@ -63,7 +66,7 @@ internal fun SmallNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.basicMarquee()
                         )
                     }
                 }
@@ -78,7 +81,9 @@ internal fun SmallNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
 internal fun MediumNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifier) {
     NativeAdSurface(modifier) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(
@@ -101,7 +106,7 @@ internal fun MediumNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modif
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.basicMarquee()
                         )
                     }
                     nativeAd.body?.takeIf { it.isNotBlank() }?.let { body ->
@@ -111,7 +116,7 @@ internal fun MediumNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modif
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.basicMarquee()
                             )
                         }
                     }
@@ -136,7 +141,9 @@ internal fun MediumNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modif
 internal fun LargeNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifier) {
     NativeAdSurface(modifier) {
         Column(
-            modifier = Modifier.fillMaxWidth().padding(8.dp),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Row(
@@ -169,7 +176,7 @@ internal fun LargeNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.basicMarquee()
                         )
                     }
                     nativeAd.body?.takeIf { it.isNotBlank() }?.let { body ->
@@ -179,7 +186,7 @@ internal fun LargeNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.basicMarquee()
                             )
                         }
                     }
@@ -227,7 +234,9 @@ private fun NativeAdIcon(nativeAd: NativeAd, size: androidx.compose.ui.unit.Dp) 
             painter = BitmapPainter(iconDrawable.toBitmap().asImageBitmap()),
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.size(size).clip(RoundedCornerShape(8.dp)),
+            modifier = Modifier
+                .size(size)
+                .clip(RoundedCornerShape(8.dp)),
         )
     }
 }
@@ -251,7 +260,7 @@ private fun NativeAdCta(nativeAd: NativeAd, fillWidth: Boolean = false) {
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onPrimary,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee()
             )
         }
     }

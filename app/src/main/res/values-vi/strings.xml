@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">AI Dọn Dẹp Điện Thoại: Xóa Rác</string>
     <string name="skip">Bỏ qua</string>
-    <string name="next">Tiếp theo</string>
     <string name="get_started">Bắt đầu</string>
     <string name="item_home">Trang chủ</string>
     <string name="item_tool">Công cụ</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">Lịch sử, cookie, thông tin đăng nhập và dữ liệu trang web</string>
     <string name="browser_data_warning_title">Xóa dữ liệu trình duyệt?</string>
     <string name="browser_data_warning_message">Mọi dữ liệu do các trình duyệt đã chọn lưu trữ sẽ bị xóa vĩnh viễn, bao gồm lịch sử, cookie, thông tin đăng nhập đã lưu, thẻ đang mở và cài đặt. Dữ liệu đã đồng bộ với tài khoản của bạn không bị ảnh hưởng.</string>
-    <string name="cleaning_junk_files">Đang xóa tệp rác…</string>
     <string name="cleaning_app_cache_progress">Đang xóa bộ nhớ đệm ứng dụng %1$d/%2$d</string>
     <string name="cleaning_browser_data_progress">Đang xóa dữ liệu trình duyệt %1$d/%2$d</string>
     <string name="automation_keep_hands_off">Vui lòng không chạm vào màn hình. Chúng tôi sẽ đưa bạn quay lại khi hoàn tất.</string>
@@ -47,29 +45,19 @@
     <string name="junk_group_safe_to_clean">An toàn để dọn</string>
     <string name="junk_group_auto_clean">Dọn tự động</string>
     <string name="junk_group_review_first">Xem lại trước</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="other">%1$d/%2$d mục</item>
-    </plurals>
-    <string name="clean_button">Dọn %1$s</string>
     <string name="never_used">Chưa từng dùng</string>
     <string name="installed_apk">Đã cài đặt</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">Âm thanh</string>
     <string name="video">Video</string>
 
-    <string name="apk_files">Tệp APK</string>
     <string name="no_media_found">Không tìm thấy %1$s</string>
 
     <string name="back">Quay lại</string>
     <string name="images">Hình ảnh</string>
     <string name="files">Tệp</string>
-    <string name="wa_memory_used">Bộ nhớ WhatsApp đã dùng</string>
-    <string name="wa_storage_of_device">trên %1$s bộ nhớ thiết bị</string>
-    <string name="size_label">Dung lượng %1$s</string>
     <string name="scanning">Đang quét…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">Dọn dẹp</string>
     <string name="home_junk_storage_usage">%1$s trên %2$s</string>
     <string name="see_all">Xem tất cả</string>
     <string name="no_wa_media_found">Không tìm thấy %1$s trong WhatsApp</string>
@@ -79,14 +67,11 @@
     <string name="sent">Đã gửi</string>
     <string name="select_all">Chọn tất cả</string>
     <string name="n_selected">Đã chọn %1$d</string>
-    <string name="delete_button">Xóa (%1$s)</string>
-    <string name="compress_save">Nén &amp; lưu (%1$s)</string>
     <string name="uninstall_button">Gỡ cài đặt</string>
     <string name="clear_selection">Bỏ chọn</string>
     <string name="sort_by">Sắp xếp theo %1$s</string>
     <string name="sort_by_size">Dung lượng</string>
     <string name="sort_by_date">Ngày</string>
-    <string name="sort_by_usage">Mức sử dụng</string>
     <string name="filter_by">Bộ lọc: %1$s</string>
     <string name="filter_all_files">Tất cả tệp</string>
     <string name="filter_pdf">PDF</string>
@@ -106,7 +91,6 @@
     <string name="delete_dialog_message">Bạn có chắc muốn xóa vĩnh viễn các tệp này không?</string>
     <string name="delete_dialog_confirm">Xóa</string>
     <string name="delete_dialog_confirm_countdown">Xóa (%1$d giây)</string>
-    <string name="deletion_success_freed">Dung lượng đã giải phóng</string>
 
     <string name="widget_phone_cleaner">Dọn dẹp điện thoại</string>
     <string name="widget_phone_cleaner_desc">Tiện ích mạnh mẽ giúp giải phóng bộ nhớ nhanh chóng</string>
@@ -153,7 +137,6 @@
     <string name="n_videos_total">%1$d video · %2$s</string>
     <string name="dup_audios">Âm thanh trùng lặp</string>
     <string name="dup_files">Tệp trùng lặp</string>
-    <string name="keep_best_shots">Giữ ảnh đẹp nhất</string>
     <string name="no_duplicate_photos">Không tìm thấy ảnh trùng lặp</string>
     <string name="no_similar_photos">Không tìm thấy ảnh tương tự</string>
     <string name="no_blur_photos">Không tìm thấy ảnh mờ</string>
@@ -177,7 +160,6 @@
     <string name="permission_notification_access_message">Cần quyền để đọc và chặn thông báo.</string>
     <string name="permission_calendar_title">Cần quyền truy cập lịch</string>
     <string name="permission_calendar_message">Tìm sự kiện cũ, sinh nhật và lời nhắc đang làm đầy lịch.</string>
-    <string name="go">Đi tới</string>
     <string name="allow">Cho phép</string>
 
     <string name="tool_remove_duplicate">Xóa trùng lặp</string>
@@ -217,7 +199,6 @@
     <string name="battery_optimize_now">Tối ưu ngay</string>
     <string name="battery_optimizing">Đang tối ưu…</string>
     <string name="battery_select_steps">Chọn các bước tối ưu</string>
-    <string name="battery_select_steps_desc">Chọn nội dung muốn áp dụng rồi tiếp tục</string>
     <string name="battery_tips_title">Mẹo về pin</string>
     <string name="battery_tip_low">Pin yếu — tối ưu cài đặt và giảm thời gian dùng màn hình</string>
     <string name="battery_tip_high_temp">Thiết bị đang nóng — rút sạc và đóng các ứng dụng nặng để làm mát</string>
@@ -263,15 +244,12 @@
     <string name="speed_test_download">Tải xuống</string>
     <string name="speed_test_upload">Tải lên</string>
     <string name="speed_test_try_again">Thử lại</string>
-    <string name="processing">Đang xử lý</string>
     <string name="wa_cleaner_desc">Lấy lại dung lượng từ tin nhắn, ảnh, video và tài liệu</string>
     <string name="file_cleaner_desc">Tìm những tệp lớn đang âm thầm chiếm bộ nhớ của bạn</string>
     <string name="clean">Dọn dẹp</string>
     <string name="clean_now">Dọn dẹp ngay</string>
     <string name="app_cleaner_desc">Xem ứng dụng nào chiếm nhiều bộ nhớ và thời gian sử dụng</string>
     <string name="compress">Nén</string>
-    <string name="compress_level">Nén %1$s%%</string>
-    <string name="save_size">Tiết kiệm %1$s</string>
     <string name="save_photos_failed">Không lưu được ảnh. Vui lòng thử lại.</string>
     <string name="video_player">Trình phát video</string>
     <string name="image_viewer">Trình xem ảnh</string>
@@ -321,25 +299,17 @@
     <string name="contact_keep_one_per_group">Giữ một liên hệ mỗi nhóm</string>
     <string name="contact_keep_one_per_group_desc">Tự động chọn các bản trùng lặp thừa và giữ lại liên hệ đầu tiên trong mỗi nhóm.</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d liên hệ</string>
-    <string name="contact_delete_selected">Xóa mục đã chọn (%1$d)</string>
     <string name="compressor">Trình nén</string>
     <string name="video_compressor">Nén video</string>
-    <string name="before">Trước</string>
     <string name="original">Bản gốc</string>
-    <string name="pixel_perfect">Sắc nét từng điểm ảnh</string>
-    <string name="after">Sau</string>
     <string name="compressed">Đã nén</string>
     <string name="low">Thấp</string>
     <string name="medium">Trung bình</string>
     <string name="high">Cao</string>
-    <string name="start_compress">Bắt đầu nén</string>
-    <string name="great_save">Tuyệt! Bạn có thể tiết kiệm %1$s</string>
     <string name="compression_complete">Đã nén xong!</string>
     <string name="compressing_video">Đang nén video…</string>
     <string name="compressing_video_hint">Vui lòng giữ ứng dụng mở cho đến khi hoàn tất</string>
     <string name="compression_ready_hint">Video đã nén của bạn đã sẵn sàng</string>
-    <string name="save_now">Tiết kiệm %1$s ngay</string>
-    <string name="compress_success_hint">Giữ bản mới và xóa bản gốc để giải phóng bộ nhớ.</string>
     <string name="keep_both">Giữ cả hai</string>
     <string name="delete_original_photo">Xóa ảnh gốc</string>
     <string name="delete_original_video">Xóa video gốc</string>
@@ -347,7 +317,6 @@
 
     <string name="upgrade_restore_success">Đã khôi phục giao dịch mua</string>
     <string name="upgrade_restore_empty">Không có giao dịch mua để khôi phục</string>
-    <string name="smart_cleaning_desc">Đã tìm thấy tệp rác - hãy xem lại và dọn dẹp để giải phóng dung lượng</string>
     <string name="home_sub_title"><![CDATA[Dọn dẹp và tăng tốc]]></string>
     <string name="phone">Điện thoại</string>
     <string name="no_data">Không có dữ liệu</string>
@@ -405,14 +374,11 @@
     <string name="accessibility_step_toggle">Nhấn công tắc &lt;b&gt;Bật&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Chọn &lt;b&gt;Cho phép&lt;/b&gt;</string>
     <string name="go_to_settings">Đi tới Cài đặt</string>
-    <string name="process_manager_success_message">Đã dừng %1$d ứng dụng</string>
     <string name="hibernating_app_progress">Đang ngủ đông ứng dụng %1$d trên %2$d</string>
     <string name="force_stop_accessibility_description">Cho phép Ngủ đông ứng dụng nhấn Buộc dừng, và Dọn rác nhấn Xóa bộ nhớ đệm và Xóa bộ nhớ trong cài đặt ứng dụng khi dọn dẹp tự động.</string>
 
-    <string name="property_settings">Cài đặt</string>
     <string name="share_apk">Chia sẻ APK</string>
     <string name="google_play">Google Play</string>
-    <string name="open">Mở</string>
     <string name="unable_to_share_apk">Không thể chia sẻ tệp APK</string>
     <string name="unable_to_open_app">Không thể mở ứng dụng này</string>
 
@@ -446,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">Xóa sự kiện cũ, lặp lại và không có tiêu đề</string>
     <string name="delete">Xóa</string>
     <string name="delete_dialog_calendar_message">Sự kiện đã chọn sẽ bị xóa khỏi lịch và không thể khôi phục.</string>
-    <string name="calendar_permission_required">Cho phép truy cập lịch để chúng tôi tìm sự kiện trên thiết bị này.</string>
     <string name="calendar_event_untitled">Sự kiện không tiêu đề</string>
     <string name="calendar_category_untitled">Sự kiện không tiêu đề</string>
     <string name="calendar_category_untitled_desc">Được lưu mà không có tên cho biết mục đích</string>
@@ -454,12 +419,6 @@
     <string name="calendar_category_repeating_desc">Chuỗi sự kiện lặp lại mỗi tuần hoặc tháng</string>
     <string name="calendar_category_past">Sự kiện đã qua</string>
     <string name="calendar_category_past_desc">Đã diễn ra nhưng vẫn còn trên lịch</string>
-    <string name="calendar_event_date_time_format">dd/MM/yyyy . h:mm a</string>
-    <string name="calendar_event_date_format">dd/MM/yyyy</string>
-    <string name="calendar_repeat_daily">Lặp hàng ngày</string>
-    <string name="calendar_repeat_weekly">Lặp hàng tuần</string>
-    <string name="calendar_repeat_monthly">Lặp hàng tháng</string>
-    <string name="calendar_repeat_yearly">Lặp hàng năm</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">, </string>
     <string name="calendar_day_sun">CN</string>

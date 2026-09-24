@@ -20,7 +20,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryMa
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.BatteryUsageScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBarHost
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCleanerScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.CleanerProcessingScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.processing.CleanerProcessingScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.FileCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.FixMyPhoneScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.HomeScreen
@@ -310,9 +310,14 @@ private fun addCleanerProcessingScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.CleanerProcessingScreenRoute.route
-    ) {
-        CleanerProcessingScreen(navController = navController)
+        route = NavRoute.CleanerProcessingScreenRoute.route,
+        arguments = listOf(navArgument("callerRoute") { type = NavType.StringType }),
+    ) { backStackEntry ->
+        val callerRoute = java.net.URLDecoder.decode(
+            backStackEntry.arguments?.getString("callerRoute").orEmpty(),
+            "UTF-8",
+        )
+        CleanerProcessingScreen(navController = navController, callerRoute = callerRoute)
     }
 }
 
@@ -660,11 +665,13 @@ private fun addDeletionSuccessScreen(
         route = NavRoute.SuccessScreenRoute.route,
         arguments = listOf(
             navArgument("deletedCount") { type = NavType.IntType },
+            navArgument("failedCount") { type = NavType.IntType },
             navArgument("freedBytes") { type = NavType.LongType },
             navArgument("callerRoute") { type = NavType.StringType },
         ),
     ) { backStackEntry ->
         val deletedCount = backStackEntry.arguments?.getInt("deletedCount") ?: 0
+        val failedCount = backStackEntry.arguments?.getInt("failedCount") ?: 0
         val freedBytes = backStackEntry.arguments?.getLong("freedBytes") ?: 0L
         val callerRoute = java.net.URLDecoder.decode(
             backStackEntry.arguments?.getString("callerRoute").orEmpty(),
@@ -673,6 +680,7 @@ private fun addDeletionSuccessScreen(
         SuccessScreen(
             navController = navController,
             deletedCount = deletedCount,
+            failedCount = failedCount,
             freedBytes = freedBytes,
             callerRoute = callerRoute,
         )

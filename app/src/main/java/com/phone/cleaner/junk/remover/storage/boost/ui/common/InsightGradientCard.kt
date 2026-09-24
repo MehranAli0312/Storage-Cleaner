@@ -3,6 +3,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.common
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -26,7 +27,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -73,7 +73,10 @@ fun InsightGradientCard(
             drawCircle(
                 color = Color.White.copy(alpha = LARGE_BUBBLE_ALPHA),
                 radius = 46.dp.toPx(),
-                center = Offset(if (isRtl) endX + 26.dp.toPx() else endX - 26.dp.toPx(), 14.dp.toPx()),
+                center = Offset(
+                    if (isRtl) endX + 26.dp.toPx() else endX - 26.dp.toPx(),
+                    14.dp.toPx()
+                ),
             )
             drawCircle(
                 color = Color.White.copy(alpha = SMALL_BUBBLE_ALPHA),
@@ -112,14 +115,15 @@ fun InsightGradientCard(
                 )
                 Text(
                     text = subtitle,
-                    modifier = Modifier.padding(top = 2.dp),
+                    modifier = Modifier
+                        .padding(top = 2.dp)
+                        .basicMarquee(),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                         color = Color.White.copy(alpha = SECONDARY_TEXT_ALPHA),
                     ),
                     maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
                 )
                 Row(
                     modifier = Modifier.padding(top = 10.dp),

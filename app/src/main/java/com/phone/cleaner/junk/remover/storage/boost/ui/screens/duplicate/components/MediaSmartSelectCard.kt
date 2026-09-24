@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.compon
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,7 +26,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -85,17 +85,16 @@ internal fun MediaSmartSelectCard(
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee(),
             )
             Text(
                 text = stringResource(R.string.media_group_keep_best_subtitle),
-                modifier = Modifier.padding(top = 2.dp),
+                modifier = Modifier.padding(top = 2.dp).basicMarquee(),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontSize = 11.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         AppSwitch(checked = checked, onCheckedChange = onCheckedChange)

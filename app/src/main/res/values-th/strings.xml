@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">AI ล้างโทรศัพท์: ลบไฟล์ขยะ</string>
     <string name="skip">ข้าม</string>
-    <string name="next">ถัดไป</string>
     <string name="get_started">เริ่มต้นใช้งาน</string>
     <string name="item_home">หน้าแรก</string>
     <string name="item_tool">เครื่องมือ</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">ประวัติ คุกกี้ การเข้าสู่ระบบ และข้อมูลเว็บไซต์</string>
     <string name="browser_data_warning_title">ล้างข้อมูลเบราว์เซอร์ไหม</string>
     <string name="browser_data_warning_message">ข้อมูลทั้งหมดที่เบราว์เซอร์ที่เลือกจัดเก็บไว้จะถูกลบอย่างถาวร รวมถึงประวัติ คุกกี้ การเข้าสู่ระบบที่บันทึกไว้ แท็บที่เปิดอยู่ และการตั้งค่า ข้อมูลที่ซิงค์กับบัญชีของคุณจะไม่ได้รับผลกระทบ</string>
-    <string name="cleaning_junk_files">กำลังลบไฟล์ขยะ…</string>
     <string name="cleaning_app_cache_progress">กำลังล้างแคชของแอป %1$d จาก %2$d</string>
     <string name="cleaning_browser_data_progress">กำลังล้างข้อมูลเบราว์เซอร์ %1$d จาก %2$d</string>
     <string name="automation_keep_hands_off">โปรดอย่าแตะหน้าจอ เราจะพาคุณกลับมาเมื่อเสร็จ</string>
@@ -47,29 +45,19 @@
     <string name="junk_group_safe_to_clean">ล้างได้อย่างปลอดภัย</string>
     <string name="junk_group_auto_clean">ล้างอัตโนมัติ</string>
     <string name="junk_group_review_first">ตรวจสอบก่อน</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="other">%1$d/%2$d รายการ</item>
-    </plurals>
-    <string name="clean_button">ล้าง %1$s</string>
     <string name="never_used">ไม่เคยใช้</string>
     <string name="installed_apk">ติดตั้งแล้ว</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">เสียง</string>
     <string name="video">วิดีโอ</string>
 
-    <string name="apk_files">ไฟล์ APK</string>
     <string name="no_media_found">ไม่พบ%1$s</string>
 
     <string name="back">ย้อนกลับ</string>
     <string name="images">รูปภาพ</string>
     <string name="files">ไฟล์</string>
-    <string name="wa_memory_used">หน่วยความจำที่ WhatsApp ใช้</string>
-    <string name="wa_storage_of_device">จากพื้นที่เก็บข้อมูล %1$s ของอุปกรณ์</string>
-    <string name="size_label">ขนาด %1$s</string>
     <string name="scanning">กำลังสแกน…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">ล้าง</string>
     <string name="home_junk_storage_usage">%1$s จาก %2$s</string>
     <string name="see_all">ดูทั้งหมด</string>
     <string name="no_wa_media_found">ไม่พบ%1$sใน WhatsApp</string>
@@ -79,14 +67,11 @@
     <string name="sent">ที่ส่ง</string>
     <string name="select_all">เลือกทั้งหมด</string>
     <string name="n_selected">เลือกแล้ว %1$d รายการ</string>
-    <string name="delete_button">ลบ (%1$s)</string>
-    <string name="compress_save">บีบอัดและบันทึก (%1$s)</string>
     <string name="uninstall_button">ถอนการติดตั้ง</string>
     <string name="clear_selection">ล้างการเลือก</string>
     <string name="sort_by">เรียงตาม %1$s</string>
     <string name="sort_by_size">ขนาด</string>
     <string name="sort_by_date">วันที่</string>
-    <string name="sort_by_usage">การใช้งาน</string>
     <string name="filter_by">ตัวกรอง: %1$s</string>
     <string name="filter_all_files">ไฟล์ทั้งหมด</string>
     <string name="filter_pdf">PDF</string>
@@ -106,7 +91,6 @@
     <string name="delete_dialog_message">คุณแน่ใจหรือไม่ว่าต้องการลบไฟล์เหล่านี้อย่างถาวร</string>
     <string name="delete_dialog_confirm">ลบ</string>
     <string name="delete_dialog_confirm_countdown">ลบ (%1$d วิ)</string>
-    <string name="deletion_success_freed">พื้นที่ที่คืนมา</string>
 
     <string name="widget_phone_cleaner">ตัวล้างโทรศัพท์</string>
     <string name="widget_phone_cleaner_desc">วิดเจ็ตทรงพลังสำหรับคืนพื้นที่อย่างรวดเร็ว</string>
@@ -153,7 +137,6 @@
     <string name="n_videos_total">%1$d วิดีโอ · %2$s</string>
     <string name="dup_audios">ไฟล์เสียงซ้ำ</string>
     <string name="dup_files">ไฟล์ซ้ำ</string>
-    <string name="keep_best_shots">เก็บภาพที่ดีที่สุด</string>
     <string name="no_duplicate_photos">ไม่พบรูปภาพซ้ำ</string>
     <string name="no_similar_photos">ไม่พบรูปภาพที่คล้ายกัน</string>
     <string name="no_blur_photos">ไม่พบภาพเบลอ</string>
@@ -177,7 +160,6 @@
     <string name="permission_notification_access_message">ต้องได้รับอนุญาตเพื่ออ่านและบล็อกการแจ้งเตือน</string>
     <string name="permission_calendar_title">ต้องเข้าถึงปฏิทิน</string>
     <string name="permission_calendar_message">ค้นหาอีเวนต์เก่า วันเกิด และการเตือนที่รกปฏิทิน</string>
-    <string name="go">ไป</string>
     <string name="allow">อนุญาต</string>
 
     <string name="tool_remove_duplicate">ลบรายการซ้ำ</string>
@@ -217,7 +199,6 @@
     <string name="battery_optimize_now">ปรับแต่งตอนนี้</string>
     <string name="battery_optimizing">กำลังปรับแต่ง…</string>
     <string name="battery_select_steps">เลือกขั้นตอนการปรับแต่ง</string>
-    <string name="battery_select_steps_desc">เลือกสิ่งที่ต้องการใช้แล้วดำเนินการต่อ</string>
     <string name="battery_tips_title">เคล็ดลับแบตเตอรี่</string>
     <string name="battery_tip_low">แบตเตอรี่เหลือน้อย — ปรับการตั้งค่าและลดการใช้หน้าจอ</string>
     <string name="battery_tip_high_temp">อุปกรณ์ร้อน — ถอดที่ชาร์จและปิดแอปที่ใช้ทรัพยากรมากเพื่อให้เย็นลง</string>
@@ -263,15 +244,12 @@
     <string name="speed_test_download">ดาวน์โหลด</string>
     <string name="speed_test_upload">อัปโหลด</string>
     <string name="speed_test_try_again">ลองอีกครั้ง</string>
-    <string name="processing">กำลังประมวลผล</string>
     <string name="wa_cleaner_desc">คืนพื้นที่จากแชท รูปภาพ วิดีโอ และเอกสาร</string>
     <string name="file_cleaner_desc">ค้นหาไฟล์ขนาดใหญ่ที่แอบกินพื้นที่จัดเก็บของคุณ</string>
     <string name="clean">ล้าง</string>
     <string name="clean_now">ล้างตอนนี้</string>
     <string name="app_cleaner_desc">ดูว่าแอปใดใช้พื้นที่จัดเก็บและเวลาหน้าจอมากที่สุด</string>
     <string name="compress">บีบอัด</string>
-    <string name="compress_level">บีบอัด %1$s%%</string>
-    <string name="save_size">ประหยัด %1$s</string>
     <string name="save_photos_failed">บันทึกรูปภาพไม่สำเร็จ โปรดลองอีกครั้ง</string>
     <string name="video_player">โปรแกรมเล่นวิดีโอ</string>
     <string name="image_viewer">ตัวดูรูปภาพ</string>
@@ -321,25 +299,17 @@
     <string name="contact_keep_one_per_group">เก็บรายชื่อติดต่อหนึ่งรายการต่อกลุ่ม</string>
     <string name="contact_keep_one_per_group_desc">เลือกรายการที่ซ้ำส่วนเกินโดยอัตโนมัติและเก็บรายชื่อแรกของแต่ละกลุ่มไว้</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d รายชื่อ</string>
-    <string name="contact_delete_selected">ลบรายการที่เลือก (%1$d)</string>
     <string name="compressor">ตัวบีบอัด</string>
     <string name="video_compressor">บีบอัดวิดีโอ</string>
-    <string name="before">ก่อน</string>
     <string name="original">ต้นฉบับ</string>
-    <string name="pixel_perfect">คมชัดทุกพิกเซล</string>
-    <string name="after">หลัง</string>
     <string name="compressed">บีบอัดแล้ว</string>
     <string name="low">ต่ำ</string>
     <string name="medium">ปานกลาง</string>
     <string name="high">สูง</string>
-    <string name="start_compress">เริ่มบีบอัด</string>
-    <string name="great_save">เยี่ยม! คุณประหยัดได้ %1$s</string>
     <string name="compression_complete">บีบอัดเสร็จสมบูรณ์!</string>
     <string name="compressing_video">กำลังบีบอัดวิดีโอ…</string>
     <string name="compressing_video_hint">โปรดเปิดแอปไว้จนกว่าจะเสร็จ</string>
     <string name="compression_ready_hint">วิดีโอที่บีบอัดพร้อมแล้ว</string>
-    <string name="save_now">ประหยัด %1$s ตอนนี้</string>
-    <string name="compress_success_hint">เก็บเวอร์ชันใหม่และลบต้นฉบับเพื่อคืนพื้นที่จัดเก็บ</string>
     <string name="keep_both">เก็บทั้งสองไฟล์</string>
     <string name="delete_original_photo">ลบรูปภาพต้นฉบับ</string>
     <string name="delete_original_video">ลบวิดีโอต้นฉบับ</string>
@@ -347,7 +317,6 @@
 
     <string name="upgrade_restore_success">กู้คืนการซื้อแล้ว</string>
     <string name="upgrade_restore_empty">ไม่มีการซื้อให้กู้คืน</string>
-    <string name="smart_cleaning_desc">พบไฟล์ขยะ - ตรวจสอบและล้างเพื่อคืนพื้นที่</string>
     <string name="home_sub_title"><![CDATA[ทำความสะอาดและเพิ่มความเร็ว]]></string>
     <string name="phone">โทรศัพท์</string>
     <string name="no_data">ไม่มีข้อมูล</string>
@@ -405,14 +374,11 @@
     <string name="accessibility_step_toggle">แตะสวิตช์ &lt;b&gt;เปิด&lt;/b&gt;</string>
     <string name="accessibility_step_allow">เลือก &lt;b&gt;อนุญาต&lt;/b&gt;</string>
     <string name="go_to_settings">ไปที่การตั้งค่า</string>
-    <string name="process_manager_success_message">หยุดแล้ว %1$d แอป</string>
     <string name="hibernating_app_progress">กำลังไฮเบอร์เนตแอป %1$d จาก %2$d</string>
     <string name="force_stop_accessibility_description">อนุญาตให้ไฮเบอร์เนตแอปแตะบังคับหยุด และตัวล้างไฟล์ขยะแตะล้างแคชและล้างพื้นที่เก็บข้อมูลในการตั้งค่าแอประหว่างการล้างอัตโนมัติ</string>
 
-    <string name="property_settings">การตั้งค่า</string>
     <string name="share_apk">แชร์ APK</string>
     <string name="google_play">Google Play</string>
-    <string name="open">เปิด</string>
     <string name="unable_to_share_apk">ไม่สามารถแชร์ APK ได้</string>
     <string name="unable_to_open_app">ไม่สามารถเปิดแอปนี้ได้</string>
 
@@ -446,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">ล้างอีเวนต์ที่ผ่านมา ซ้ำ และไม่มีชื่อ</string>
     <string name="delete">ลบ</string>
     <string name="delete_dialog_calendar_message">อีเวนต์ที่เลือกจะถูกลบจากปฏิทินและกู้คืนไม่ได้</string>
-    <string name="calendar_permission_required">อนุญาตเข้าถึงปฏิทินเพื่อค้นหาอีเวนต์บนอุปกรณ์นี้</string>
     <string name="calendar_event_untitled">อีเวนต์ไม่มีชื่อ</string>
     <string name="calendar_category_untitled">อีเวนต์ไม่มีชื่อ</string>
     <string name="calendar_category_untitled_desc">บันทึกโดยไม่มีชื่อบอกว่าเกี่ยวกับอะไร</string>
@@ -454,12 +419,6 @@
     <string name="calendar_category_repeating_desc">ชุดที่กลับมาทุกสัปดาห์หรือทุกเดือน</string>
     <string name="calendar_category_past">อีเวนต์ที่ผ่านมา</string>
     <string name="calendar_category_past_desc">เกิดขึ้นแล้วแต่ยังอยู่ในปฏิทิน</string>
-    <string name="calendar_event_date_time_format">d MMM yyyy . h:mm a</string>
-    <string name="calendar_event_date_format">d MMM yyyy</string>
-    <string name="calendar_repeat_daily">ซ้ำทุกวัน</string>
-    <string name="calendar_repeat_weekly">ซ้ำทุกสัปดาห์</string>
-    <string name="calendar_repeat_monthly">ซ้ำทุกเดือน</string>
-    <string name="calendar_repeat_yearly">ซ้ำทุกปี</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">, </string>
     <string name="calendar_day_sun">อา.</string>

@@ -3,6 +3,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.compo
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -42,7 +43,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -116,14 +116,13 @@ internal fun AppUninstallQueueSheet(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = stringResource(R.string.am_uninstalling_title),
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).basicMarquee(),
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontSize = 18.sp,
                         fontWeight = FontWeight.ExtraBold,
                         color = colorScheme.onBackground,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     text = stringResource(
@@ -242,7 +241,7 @@ private fun QueueRow(
                     color = if (isDone) colorScheme.onSurfaceVariant else colorScheme.onBackground,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee(),
             )
             Text(
                 text = when (state) {
@@ -257,7 +256,7 @@ private fun QueueRow(
                         app.sizeBytes.formatStorageSize(),
                     )
                 },
-                modifier = Modifier.padding(top = 3.dp),
+                modifier = Modifier.padding(top = 3.dp).basicMarquee(),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.SemiBold,
@@ -268,7 +267,6 @@ private fun QueueRow(
                     },
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         Spacer(modifier = Modifier.width(10.dp))

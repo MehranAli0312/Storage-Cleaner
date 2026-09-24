@@ -1,20 +1,14 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.process
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,18 +20,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppButton
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.SectionTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessDontShowAgainRow
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessHandsOffTip
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessStartHero
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessStartStepsCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerAppActions
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerSession
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProcessManagerViewModel
@@ -59,74 +55,44 @@ fun ProcessManagerStartScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .statusBarsPadding()
-            .navigationBarsPadding()
-            .padding(horizontal = 20.dp),
+            .navigationBarsPadding(),
     ) {
-        Icon(
-            painter = painterResource(R.drawable.ic_close),
-            contentDescription = stringResource(R.string.close),
-            tint = MaterialTheme.colorScheme.onBackground,
-            modifier = Modifier
-                .padding(top = 16.dp)
-                .size(24.dp)
-                .bounceClick { navController.popBackStackOnClick() },
+        AppBar(
+            text = stringResource(R.string.process_manager),
+            navItem = {
+                Icon(
+                    painter = painterResource(R.drawable.ic_close),
+                    contentDescription = stringResource(R.string.close),
+                    tint = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
+                )
+            },
         )
 
-        Spacer(modifier = Modifier.height(40.dp))
-
         Column(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Image(
-                painter = painterResource(R.drawable.process_manager_feature),
-                contentDescription = null,
-                modifier = Modifier.size(140.dp),
+            ProcessStartHero(apps = state.apps)
+            SectionTitle(
+                title = stringResource(R.string.compress_how_it_works),
+                modifier = Modifier.padding(top = 10.dp, bottom = 8.dp),
             )
-
-            Text(
-                text = stringResource(R.string.automatic_mode),
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 20.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
-                ),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 32.dp),
-            )
-
-            Text(
-                text = stringResource(R.string.automatic_mode_message),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 16.dp, start = 8.dp, end = 8.dp),
-            )
-
-            Text(
-                text = stringResource(R.string.automatic_mode_detail),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
-                textAlign = TextAlign.Center,
-                modifier = Modifier.padding(top = 12.dp, start = 8.dp, end = 8.dp),
-            )
-
-            ProcessManagerDontShowAgainRow(
+            ProcessStartStepsCard()
+            ProcessHandsOffTip(modifier = Modifier.padding(top = 16.dp))
+            ProcessDontShowAgainRow(
                 checked = dontShowAgain,
                 onToggle = { dontShowAgain = !dontShowAgain },
-                modifier = Modifier.padding(top = 28.dp),
+                modifier = Modifier.padding(top = 18.dp),
             )
         }
 
-        Spacer(modifier = Modifier.weight(1f))
-
         AppButton(
             text = stringResource(R.string.proceed),
+            iconRes = R.drawable.ic_battery_bolt_small,
             onClick = {
                 if (navController.acceptNavigationClick()) {
                     if (dontShowAgain) vm.setSkipStartIntro()
@@ -136,34 +102,7 @@ fun ProcessManagerStartScreen(
             },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(top = 20.dp, bottom = 16.dp),
-        )
-    }
-}
-
-@Composable
-private fun ProcessManagerDontShowAgainRow(
-    checked: Boolean,
-    onToggle: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier.bounceClick(onClick = onToggle),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        AppCheckbox(
-            checked = checked,
-            onCheckedChange = onToggle,
-            enabled = false,
-        )
-        Text(
-            text = stringResource(R.string.dont_show_this_again),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-            modifier = Modifier.padding(start = 10.dp),
+                .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
         )
     }
 }

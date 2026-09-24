@@ -2,11 +2,15 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanerOperationKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategoryGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategoryType
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.StorageSpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkCleanerRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDeviceInfoUseCase
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.JunkCleaningPlan
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.cleaningPlan
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleanerUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,9 +20,12 @@ import kotlinx.coroutines.launch
 class JunkCleanerViewModel(
     private val junkCleanerRepository: JunkCleanerRepository,
     private val getDeviceInfoUseCase: GetDeviceInfoUseCase,
+    private val cleanerSession: CleanerSession,
 ) : ViewModel() {
 
     val uiState: StateFlow<JunkCleanerUiState> = junkCleanerRepository.uiState
+
+    val cleaningPlan: JunkCleaningPlan = uiState.value.cleaningPlan()
 
     private val _storageSpecs = MutableStateFlow<StorageSpecs?>(null)
     val storageSpecs = _storageSpecs.asStateFlow()
@@ -35,7 +42,13 @@ class JunkCleanerViewModel(
 
     fun syncAutomationAccess() = junkCleanerRepository.syncAutomationAccess()
 
-    suspend fun cleanSelected(): Long = junkCleanerRepository.cleanSelected()
+    fun startCleaning(): Boolean {
+        val state = uiState.value
+        if (!state.hasSelectedItems || state.isCleaning) return false
+        return cleanerSession.start(CleanerOperationKind.JUNK, state.totalSelectedCount) {
+            junkCleanerRepository.cleanSelected()
+        }
+    }
 
     fun toggleCategoryExpand(type: JunkCategoryType) =
         junkCleanerRepository.toggleCategoryExpand(type)

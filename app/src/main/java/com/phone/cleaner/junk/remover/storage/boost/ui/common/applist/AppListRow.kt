@@ -4,6 +4,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -122,27 +123,27 @@ fun AppListRow(
                 ) {
                     Text(
                         text = title,
-                        modifier = Modifier.weight(1f, fill = false),
+                        modifier = Modifier
+                            .weight(1f, fill = false)
+                            .basicMarquee(),
                         style = MaterialTheme.typography.bodyMedium.copy(
                             fontSize = 13.5.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onBackground,
                         ),
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                     badge?.invoke()
                 }
                 Text(
                     text = subtitle,
-                    modifier = Modifier.padding(top = 3.dp),
+                    modifier = Modifier.padding(top = 3.dp).basicMarquee(),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Medium,
                         color = subtitleColor,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
                 if (share != null) {
                     ShareBar(

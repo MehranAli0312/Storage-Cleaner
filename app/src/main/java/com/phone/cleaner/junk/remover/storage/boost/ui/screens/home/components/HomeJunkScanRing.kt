@@ -6,11 +6,11 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -36,7 +36,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -221,7 +220,7 @@ private fun GaugeLabel(
     ) {
         Text(
             text = value,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.basicMarquee(),
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = valueSize.sp,
                 lineHeight = (valueSize + 2).sp,
@@ -230,11 +229,10 @@ private fun GaugeLabel(
                 color = MaterialTheme.colorScheme.onBackground,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
         Text(
             text = caption,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.basicMarquee(),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontSize = 10.sp,
                 lineHeight = 12.sp,
@@ -243,7 +241,6 @@ private fun GaugeLabel(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }

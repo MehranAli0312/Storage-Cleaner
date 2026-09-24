@@ -19,6 +19,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetCalendarEv
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDailyUsageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.OptimizeBatteryStepsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ProcessManagerPreferencesUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AppCacheUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.BrowserDataUseCase
@@ -53,6 +54,7 @@ val useCaseModule = module {
     factory { CleanSelectedJunkUseCase(get()) }
     factory { JunkTreeScanUseCase(get()) }
     factory { GetMediaFilesUseCase(get()) }
+    factory { DeleteFilesUseCase(get()) }
     factory { WhatsAppMediaUseCase(get()) }
 
     factory { GetAppsUseCase(repository = get()) }

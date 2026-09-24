@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.common
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -72,10 +73,9 @@ fun GradientHeroSurface(
 fun HeroCaptionText(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
-        modifier = modifier,
+        modifier = modifier.basicMarquee(),
         style = heroTextStyle(fontSize = 12.5.sp, fontWeight = FontWeight.Bold, alpha = HERO_SECONDARY_ALPHA),
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
     )
 }
 
@@ -83,7 +83,7 @@ fun HeroCaptionText(text: String, modifier: Modifier = Modifier) {
 fun HeroBodyText(text: String, modifier: Modifier = Modifier, maxLines: Int = 1) {
     Text(
         text = text,
-        modifier = modifier,
+        modifier = if (maxLines == 1) modifier.basicMarquee() else modifier,
         style = heroTextStyle(fontSize = 12.5.sp, fontWeight = FontWeight.Normal, alpha = HERO_SECONDARY_ALPHA),
         maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,

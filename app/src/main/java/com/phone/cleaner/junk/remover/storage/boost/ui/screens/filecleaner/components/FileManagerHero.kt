@@ -4,6 +4,7 @@ import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,13 +29,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.Icon3D
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.tileCardSurface
-import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DPalette
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.models.FileTypeGroup
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.models.style
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components.storagePercentLabel
@@ -68,12 +66,6 @@ internal fun FileManagerHero(
             .padding(18.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon3D(
-                iconRes = R.drawable.ic_tool_glyph_file_cleaner,
-                palette = Icon3DPalette.Sky,
-                size = 56.dp,
-            )
-            Spacer(modifier = Modifier.width(14.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.fm_documents_label),
@@ -83,7 +75,7 @@ internal fun FileManagerHero(
                         color = colorScheme.onSurfaceVariant,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.basicMarquee(),
                 )
                 Text(
                     text = totalBytes.formatStorageSize(),
@@ -107,7 +99,7 @@ internal fun FileManagerHero(
                         color = colorScheme.onSurfaceVariant,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.basicMarquee(),
                 )
             }
         }
@@ -135,7 +127,11 @@ internal fun FileManagerHero(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             HeroChip(
-                text = pluralStringResource(R.plurals.wa_file_count, fileCount, numberFormat.format(fileCount)),
+                text = pluralStringResource(
+                    R.plurals.wa_file_count,
+                    fileCount,
+                    numberFormat.format(fileCount)
+                ),
                 background = colorScheme.primaryContainer,
                 content = colorScheme.onPrimaryContainer,
             )
@@ -175,7 +171,8 @@ private fun TypeSegmentedBar(
     ) {
         if (reveal > 0f) {
             groups.filter { it.totalBytes > 0L }.forEach { group ->
-                val fraction = (group.totalBytes / total).coerceAtLeast(MIN_SEGMENT_FRACTION) * reveal
+                val fraction =
+                    (group.totalBytes / total).coerceAtLeast(MIN_SEGMENT_FRACTION) * reveal
                 Box(
                     modifier = Modifier
                         .weight(fraction)

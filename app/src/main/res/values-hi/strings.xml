@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">AI फ़ोन क्लीनर: जंक रिमूवर</string>
     <string name="skip">छोड़ें</string>
-    <string name="next">आगे</string>
     <string name="get_started">शुरू करें</string>
     <string name="item_home">होम</string>
     <string name="item_tool">टूल</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">इतिहास, कुकी, लॉगिन और साइट डेटा</string>
     <string name="browser_data_warning_title">ब्राउज़र डेटा साफ़ करें?</string>
     <string name="browser_data_warning_message">चुने गए ब्राउज़र का सारा डेटा हमेशा के लिए मिट जाएगा, जिसमें इतिहास, कुकी, सेव किए गए लॉगिन, खुले टैब और सेटिंग शामिल हैं। आपके खाते से सिंक किया गया डेटा प्रभावित नहीं होगा।</string>
-    <string name="cleaning_junk_files">जंक फ़ाइलें हटाई जा रही हैं…</string>
     <string name="cleaning_app_cache_progress">ऐप कैश साफ़ हो रहा है %1$d / %2$d</string>
     <string name="cleaning_browser_data_progress">ब्राउज़र डेटा साफ़ हो रहा है %1$d / %2$d</string>
     <string name="automation_keep_hands_off">कृपया स्क्रीन को न छुएँ। पूरा होने पर हम आपको वापस ले आएँगे।</string>
@@ -47,30 +45,19 @@
     <string name="junk_group_safe_to_clean">साफ़ करना सुरक्षित</string>
     <string name="junk_group_auto_clean">ऑटो क्लीन</string>
     <string name="junk_group_review_first">पहले जाँचें</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="one">%1$d/%2$d आइटम</item>
-        <item quantity="other">%1$d/%2$d आइटम</item>
-    </plurals>
-    <string name="clean_button">%1$s साफ़ करें</string>
     <string name="never_used">कभी उपयोग नहीं हुआ</string>
     <string name="installed_apk">इंस्टॉल किया गया</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">ऑडियो</string>
     <string name="video">वीडियो</string>
 
-    <string name="apk_files">APK फ़ाइलें</string>
     <string name="no_media_found">कोई %1$s नहीं मिला</string>
 
     <string name="back">वापस</string>
     <string name="images">तस्वीरें</string>
     <string name="files">फ़ाइलें</string>
-    <string name="wa_memory_used">WhatsApp द्वारा उपयोग की गई मेमोरी</string>
-    <string name="wa_storage_of_device">डिवाइस स्टोरेज %1$s में से</string>
-    <string name="size_label">आकार %1$s</string>
     <string name="scanning">स्कैन हो रहा है…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">साफ़ करें</string>
     <string name="home_junk_storage_usage">%1$s में से %2$s</string>
     <string name="see_all">सभी देखें</string>
     <string name="no_wa_media_found">WhatsApp में कोई %1$s नहीं मिला</string>
@@ -80,14 +67,11 @@
     <string name="sent">भेजे गए</string>
     <string name="select_all">सभी चुनें</string>
     <string name="n_selected">%1$d चयनित</string>
-    <string name="delete_button">हटाएं (%1$s)</string>
-    <string name="compress_save">कंप्रेस करें और सेव करें (%1$s)</string>
     <string name="uninstall_button">अनइंस्टॉल करें</string>
     <string name="clear_selection">चयन हटाएं</string>
     <string name="sort_by">क्रमबद्ध करें: %1$s</string>
     <string name="sort_by_size">आकार</string>
     <string name="sort_by_date">तारीख</string>
-    <string name="sort_by_usage">उपयोग</string>
     <string name="filter_by">फ़िल्टर करें: %1$s</string>
     <string name="filter_all_files">सभी फ़ाइलें</string>
     <string name="filter_pdf">PDF</string>
@@ -107,7 +91,6 @@
     <string name="delete_dialog_message">क्या आप वाकई इन फ़ाइलों को स्थायी रूप से हटाना चाहते हैं?</string>
     <string name="delete_dialog_confirm">हटाएं</string>
     <string name="delete_dialog_confirm_countdown">हटाएं (%1$d से.)</string>
-    <string name="deletion_success_freed">खाली किया गया</string>
 
     <string name="widget_phone_cleaner">फ़ोन क्लीनर</string>
     <string name="widget_phone_cleaner_desc">जगह जल्दी खाली करने के लिए शक्तिशाली विजेट</string>
@@ -154,7 +137,6 @@
     <string name="n_videos_total">%1$d वीडियो · %2$s</string>
     <string name="dup_audios">डुप्लिकेट ऑडियो</string>
     <string name="dup_files">डुप्लिकेट फ़ाइलें</string>
-    <string name="keep_best_shots">सर्वश्रेष्ठ तस्वीरें रखें</string>
     <string name="no_duplicate_photos">कोई डुप्लिकेट तस्वीर नहीं मिली</string>
     <string name="no_similar_photos">कोई मिलती-जुलती तस्वीर नहीं मिली</string>
     <string name="no_blur_photos">कोई धुंधली तस्वीर नहीं मिली</string>
@@ -178,7 +160,6 @@
     <string name="permission_notification_access_message">सूचनाएँ पढ़ने और ब्लॉक करने की अनुमति चाहिए.</string>
     <string name="permission_calendar_title">कैलेंडर ऐक्सेस ज़रूरी</string>
     <string name="permission_calendar_message">पुराने इवेंट, जन्मदिन और रिमाइंडर खोजें जो कैलेंडर भर रहे हैं.</string>
-    <string name="go">जाएं</string>
     <string name="allow">अनुमति दें</string>
 
     <string name="tool_remove_duplicate">डुप्लिकेट हटाएं</string>
@@ -218,7 +199,6 @@
     <string name="battery_optimize_now">अभी ऑप्टिमाइज़ करें</string>
     <string name="battery_optimizing">ऑप्टिमाइज़ हो रहा है…</string>
     <string name="battery_select_steps">ऑप्टिमाइज़ेशन चुनें</string>
-    <string name="battery_select_steps_desc">जो लागू करना है उसे चुनें, फिर आगे बढ़ें</string>
     <string name="battery_tips_title">बैटरी टिप्स</string>
     <string name="battery_tip_low">बैटरी कम है — सेटिंग्स ऑप्टिमाइज़ करें और स्क्रीन कम इस्तेमाल करें</string>
     <string name="battery_tip_high_temp">डिवाइस गर्म है — चार्जर हटाएं, भारी ऐप्स बंद करें और ठंडा होने दें</string>
@@ -264,15 +244,12 @@
     <string name="speed_test_download">डाउनलोड</string>
     <string name="speed_test_upload">अपलोड</string>
     <string name="speed_test_try_again">फिर से प्रयास करें</string>
-    <string name="processing">प्रोसेस हो रहा है</string>
     <string name="wa_cleaner_desc">चैट, तस्वीरों, वीडियो और दस्तावेज़ों से जगह वापस पाएं</string>
     <string name="file_cleaner_desc">बड़ी फ़ाइलें ढूंढें जो चुपचाप आपका स्टोरेज भर रही हैं</string>
     <string name="clean">साफ़ करें</string>
     <string name="clean_now">अभी साफ़ करें</string>
     <string name="app_cleaner_desc">देखें कौन से ऐप्स स्टोरेज और स्क्रीन टाइम ले रहे हैं</string>
     <string name="compress">कंप्रेस करें</string>
-    <string name="compress_level">%1$s%% कंप्रेस</string>
-    <string name="save_size">%1$s बचाएं</string>
     <string name="save_photos_failed">तस्वीरें सेव नहीं हो सकीं। कृपया फिर से प्रयास करें।</string>
     <string name="video_player">वीडियो प्लेयर</string>
     <string name="image_viewer">इमेज व्यूअर</string>
@@ -322,25 +299,17 @@
     <string name="contact_keep_one_per_group">प्रति समूह एक संपर्क रखें</string>
     <string name="contact_keep_one_per_group_desc">अतिरिक्त डुप्लिकेट अपने आप चुनता है और हर समूह का पहला संपर्क रखता है।</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d संपर्क</string>
-    <string name="contact_delete_selected">चयनित हटाएं (%1$d)</string>
     <string name="compressor">कंप्रेसर</string>
     <string name="video_compressor">वीडियो कंप्रेसर</string>
-    <string name="before">पहले</string>
     <string name="original">मूल</string>
-    <string name="pixel_perfect">पिक्सल परफेक्ट</string>
-    <string name="after">बाद में</string>
     <string name="compressed">कंप्रेस किया गया</string>
     <string name="low">कम</string>
     <string name="medium">मध्यम</string>
     <string name="high">अधिक</string>
-    <string name="start_compress">कंप्रेस शुरू करें</string>
-    <string name="great_save">बढ़िया! आप %1$s बचा सकते हैं</string>
     <string name="compression_complete">कंप्रेशन पूरा हुआ!</string>
     <string name="compressing_video">वीडियो कंप्रेस हो रहा है…</string>
     <string name="compressing_video_hint">पूरा होने तक ऐप खुला रखें</string>
     <string name="compression_ready_hint">आपका कंप्रेस्ड वीडियो तैयार है</string>
-    <string name="save_now">अभी %1$s बचाएं</string>
-    <string name="compress_success_hint">जगह खाली करने के लिए नया वर्शन रखें और मूल हटा दें।</string>
     <string name="keep_both">दोनों रखें</string>
     <string name="delete_original_photo">मूल तस्वीर हटाएं</string>
     <string name="delete_original_video">मूल वीडियो हटाएं</string>
@@ -348,7 +317,6 @@
 
     <string name="upgrade_restore_success">खरीदारी पुनर्स्थापित हुई</string>
     <string name="upgrade_restore_empty">कोई खरीदारी नहीं मिली</string>
-    <string name="smart_cleaning_desc">जंक मिला - आइटम देखें और जगह खाली करने के लिए साफ़ करें</string>
     <string name="home_sub_title"><![CDATA[क्लीनर और बूस्टर]]></string>
     <string name="phone">फ़ोन</string>
     <string name="no_data">कोई डेटा नहीं</string>
@@ -406,14 +374,11 @@
     <string name="accessibility_step_toggle">&lt;b&gt;चालू&lt;/b&gt; टॉगल पर टैप करें</string>
     <string name="accessibility_step_allow">&lt;b&gt;अनुमति दें&lt;/b&gt; चुनें</string>
     <string name="go_to_settings">सेटिंग्स पर जाएँ</string>
-    <string name="process_manager_success_message">%1$d ऐप्स बंद किए गए</string>
     <string name="hibernating_app_progress">ऐप हाइबरनेट हो रहा है %1$d / %2$d</string>
     <string name="force_stop_accessibility_description">स्वचालित सफ़ाई के दौरान ऐप हाइबरनेट को ऐप सेटिंग में फ़ोर्स स्टॉप, और जंक क्लीनर को कैश साफ़ करें और स्टोरेज साफ़ करें पर टैप करने देता है।</string>
 
-    <string name="property_settings">सेटिंग</string>
     <string name="share_apk">APK शेयर करें</string>
     <string name="google_play">Google Play</string>
-    <string name="open">खोलें</string>
     <string name="unable_to_share_apk">APK शेयर नहीं किया जा सका</string>
     <string name="unable_to_open_app">यह ऐप नहीं खोला जा सका</string>
 
@@ -447,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">पिछले, दोहराए जाने वाले और बिना शीर्षक वाले इवेंट साफ़ करें</string>
     <string name="delete">हटाएँ</string>
     <string name="delete_dialog_calendar_message">चुने गए इवेंट आपके कैलेंडर से हट जाएँगे और वापस नहीं आएँगे.</string>
-    <string name="calendar_permission_required">इस डिवाइस पर इवेंट खोजने के लिए कैलेंडर ऐक्सेस दें.</string>
     <string name="calendar_event_untitled">बिना शीर्षक इवेंट</string>
     <string name="calendar_category_untitled">बिना शीर्षक इवेंट</string>
     <string name="calendar_category_untitled_desc">बिना नाम के सेव, पता नहीं किस लिए थे</string>
@@ -455,12 +419,6 @@
     <string name="calendar_category_repeating_desc">सीरीज़ जो हर सप्ताह या महीने वापस आती हैं</string>
     <string name="calendar_category_past">पिछले इवेंट</string>
     <string name="calendar_category_past_desc">हो चुके हैं और अभी भी कैलेंडर पर हैं</string>
-    <string name="calendar_event_date_time_format">d MMM yyyy . h:mm a</string>
-    <string name="calendar_event_date_format">d MMM yyyy</string>
-    <string name="calendar_repeat_daily">रोज़ दोहराएँ</string>
-    <string name="calendar_repeat_weekly">साप्ताहिक दोहराएँ</string>
-    <string name="calendar_repeat_monthly">मासिक दोहराएँ</string>
-    <string name="calendar_repeat_yearly">वार्षिक दोहराएँ</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">, </string>
     <string name="calendar_day_sun">रवि</string>

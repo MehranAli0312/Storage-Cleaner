@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">AI 폰 클리너: 정크 파일 제거</string>
     <string name="skip">건너뛰기</string>
-    <string name="next">다음</string>
     <string name="get_started">시작하기</string>
     <string name="item_home">홈</string>
     <string name="item_tool">도구</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">방문 기록, 쿠키, 로그인 정보, 사이트 데이터</string>
     <string name="browser_data_warning_title">브라우저 데이터를 삭제할까요?</string>
     <string name="browser_data_warning_message">선택한 브라우저에 저장된 모든 데이터가 영구적으로 삭제됩니다. 방문 기록, 쿠키, 저장된 로그인 정보, 열린 탭, 설정이 포함됩니다. 계정에 동기화된 데이터는 영향을 받지 않습니다.</string>
-    <string name="cleaning_junk_files">정크 파일 삭제 중…</string>
     <string name="cleaning_app_cache_progress">앱 캐시 삭제 중 %1$d/%2$d</string>
     <string name="cleaning_browser_data_progress">브라우저 데이터 삭제 중 %1$d/%2$d</string>
     <string name="automation_keep_hands_off">화면을 터치하지 마세요. 완료되면 다시 돌아옵니다.</string>
@@ -47,29 +45,19 @@
     <string name="junk_group_safe_to_clean">안전하게 정리</string>
     <string name="junk_group_auto_clean">자동 정리</string>
     <string name="junk_group_review_first">먼저 확인</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="other">%1$d/%2$d개</item>
-    </plurals>
-    <string name="clean_button">%1$s 정리</string>
     <string name="never_used">사용한 적 없음</string>
     <string name="installed_apk">설치됨</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">오디오</string>
     <string name="video">동영상</string>
 
-    <string name="apk_files">APK 파일</string>
     <string name="no_media_found">%1$s을(를) 찾을 수 없습니다</string>
 
     <string name="back">뒤로</string>
     <string name="images">이미지</string>
     <string name="files">파일</string>
-    <string name="wa_memory_used">WhatsApp 사용 용량</string>
-    <string name="wa_storage_of_device">기기 저장공간 %1$s 중</string>
-    <string name="size_label">크기 %1$s</string>
     <string name="scanning">검사 중…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">정리</string>
     <string name="home_junk_storage_usage">%1$s / %2$s</string>
     <string name="see_all">모두 보기</string>
     <string name="no_wa_media_found">WhatsApp에서 %1$s을(를) 찾을 수 없습니다</string>
@@ -79,14 +67,11 @@
     <string name="sent">보낸 항목</string>
     <string name="select_all">전체 선택</string>
     <string name="n_selected">%1$d개 선택됨</string>
-    <string name="delete_button">삭제 (%1$s)</string>
-    <string name="compress_save">압축 후 저장 (%1$s)</string>
     <string name="uninstall_button">삭제</string>
     <string name="clear_selection">선택 해제</string>
     <string name="sort_by">정렬: %1$s</string>
     <string name="sort_by_size">크기</string>
     <string name="sort_by_date">날짜</string>
-    <string name="sort_by_usage">사용량</string>
     <string name="filter_by">필터: %1$s</string>
     <string name="filter_all_files">모든 파일</string>
     <string name="filter_pdf">PDF</string>
@@ -106,7 +91,6 @@
     <string name="delete_dialog_message">이 파일들을 영구적으로 삭제하시겠습니까?</string>
     <string name="delete_dialog_confirm">삭제</string>
     <string name="delete_dialog_confirm_countdown">삭제 (%1$d초)</string>
-    <string name="deletion_success_freed">확보한 용량</string>
 
     <string name="widget_phone_cleaner">폰 클리너</string>
     <string name="widget_phone_cleaner_desc">저장공간을 빠르게 확보하는 강력한 위젯</string>
@@ -153,7 +137,6 @@
     <string name="n_videos_total">동영상 %1$d개 · %2$s</string>
     <string name="dup_audios">중복 오디오</string>
     <string name="dup_files">중복 파일</string>
-    <string name="keep_best_shots">베스트 컷 남기기</string>
     <string name="no_duplicate_photos">중복 사진이 없습니다</string>
     <string name="no_similar_photos">비슷한 사진이 없습니다</string>
     <string name="no_blur_photos">흐릿한 사진이 없습니다</string>
@@ -177,7 +160,6 @@
     <string name="permission_notification_access_message">알림을 읽고 차단하려면 권한이 필요합니다.</string>
     <string name="permission_calendar_title">캘린더 접근 필요</string>
     <string name="permission_calendar_message">캘린더를 어지럽히는 지난 일정, 생일, 알림을 찾습니다.</string>
-    <string name="go">이동</string>
     <string name="allow">허용</string>
 
     <string name="tool_remove_duplicate">중복 삭제</string>
@@ -217,7 +199,6 @@
     <string name="battery_optimize_now">지금 최적화</string>
     <string name="battery_optimizing">최적화 중…</string>
     <string name="battery_select_steps">최적화 항목 선택</string>
-    <string name="battery_select_steps_desc">적용할 항목을 선택한 후 계속하세요</string>
     <string name="battery_tips_title">배터리 팁</string>
     <string name="battery_tip_low">배터리가 부족합니다 — 설정을 최적화하고 화면 사용을 줄이세요</string>
     <string name="battery_tip_high_temp">기기가 뜨겁습니다 — 충전기를 분리하고 무거운 앱을 종료해 식히세요</string>
@@ -263,15 +244,12 @@
     <string name="speed_test_download">다운로드</string>
     <string name="speed_test_upload">업로드</string>
     <string name="speed_test_try_again">다시 시도</string>
-    <string name="processing">처리 중</string>
     <string name="wa_cleaner_desc">채팅, 사진, 동영상, 문서에서 저장공간을 되찾으세요</string>
     <string name="file_cleaner_desc">저장공간을 조용히 차지하는 대용량 파일을 찾으세요</string>
     <string name="clean">정리</string>
     <string name="clean_now">지금 정리</string>
     <string name="app_cleaner_desc">어떤 앱이 저장공간과 사용 시간을 차지하는지 확인하세요</string>
     <string name="compress">압축</string>
-    <string name="compress_level">%1$s%% 압축</string>
-    <string name="save_size">%1$s 절약</string>
     <string name="save_photos_failed">사진을 저장하지 못했습니다. 다시 시도해 주세요.</string>
     <string name="video_player">동영상 플레이어</string>
     <string name="image_viewer">이미지 뷰어</string>
@@ -321,25 +299,17 @@
     <string name="contact_keep_one_per_group">그룹당 연락처 하나만 남기기</string>
     <string name="contact_keep_one_per_group_desc">추가 중복 항목을 자동으로 선택하고 각 그룹의 첫 번째 연락처를 남깁니다.</string>
     <string name="contact_duplicate_group_header">%1$s · 연락처 %2$d개</string>
-    <string name="contact_delete_selected">선택 항목 삭제 (%1$d)</string>
     <string name="compressor">압축 도구</string>
     <string name="video_compressor">동영상 압축</string>
-    <string name="before">이전</string>
     <string name="original">원본</string>
-    <string name="pixel_perfect">화질 그대로</string>
-    <string name="after">이후</string>
     <string name="compressed">압축됨</string>
     <string name="low">낮음</string>
     <string name="medium">중간</string>
     <string name="high">높음</string>
-    <string name="start_compress">압축 시작</string>
-    <string name="great_save">좋아요! %1$s을(를) 절약할 수 있습니다</string>
     <string name="compression_complete">압축 완료!</string>
     <string name="compressing_video">동영상 압축 중…</string>
     <string name="compressing_video_hint">완료될 때까지 앱을 열어 두세요</string>
     <string name="compression_ready_hint">압축된 동영상이 준비되었습니다</string>
-    <string name="save_now">지금 %1$s 절약</string>
-    <string name="compress_success_hint">새 버전을 남기고 원본을 삭제하면 저장공간을 확보할 수 있습니다.</string>
     <string name="keep_both">둘 다 유지</string>
     <string name="delete_original_photo">원본 사진 삭제</string>
     <string name="delete_original_video">원본 동영상 삭제</string>
@@ -347,7 +317,6 @@
 
     <string name="upgrade_restore_success">구매가 복원되었습니다</string>
     <string name="upgrade_restore_empty">구매 내역이 없습니다</string>
-    <string name="smart_cleaning_desc">불필요한 파일 발견 - 항목을 확인하고 정리해 저장공간을 확보하세요</string>
     <string name="home_sub_title"><![CDATA[클리너 & 부스터]]></string>
     <string name="phone">휴대폰</string>
     <string name="no_data">데이터 없음</string>
@@ -405,14 +374,11 @@
     <string name="accessibility_step_toggle">&lt;b&gt;사용&lt;/b&gt; 스위치를 탭하세요</string>
     <string name="accessibility_step_allow">&lt;b&gt;허용&lt;/b&gt;을 선택하세요</string>
     <string name="go_to_settings">설정으로 이동</string>
-    <string name="process_manager_success_message">앱 %1$d개를 중지했습니다</string>
     <string name="hibernating_app_progress">앱 절전 중 %1$d/%2$d</string>
     <string name="force_stop_accessibility_description">자동 정리 중에 앱 절전이 강제 중지를, 정크 클리너가 캐시 지우기와 저장공간 지우기를 앱 설정에서 탭할 수 있도록 허용합니다.</string>
 
-    <string name="property_settings">설정</string>
     <string name="share_apk">APK 공유</string>
     <string name="google_play">Google Play</string>
-    <string name="open">열기</string>
     <string name="unable_to_share_apk">APK를 공유할 수 없습니다</string>
     <string name="unable_to_open_app">이 앱을 열 수 없습니다</string>
 
@@ -446,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">지난·반복·제목 없는 일정을 지웁니다</string>
     <string name="delete">삭제</string>
     <string name="delete_dialog_calendar_message">선택한 일정이 캘린더에서 삭제되며 복구할 수 없습니다.</string>
-    <string name="calendar_permission_required">이 기기의 일정을 찾으려면 캘린더 접근을 허용하세요.</string>
     <string name="calendar_event_untitled">제목 없는 일정</string>
     <string name="calendar_category_untitled">제목 없는 일정</string>
     <string name="calendar_category_untitled_desc">용도를 알 수 있게 이름이 없는 일정</string>
@@ -454,12 +419,6 @@
     <string name="calendar_category_repeating_desc">매주 또는 매월 다시 나타나는 일정</string>
     <string name="calendar_category_past">지난 일정</string>
     <string name="calendar_category_past_desc">이미 지났지만 캘린더에 남아 있음</string>
-    <string name="calendar_event_date_time_format">yyyy년 M월 d일 . a h:mm</string>
-    <string name="calendar_event_date_format">yyyy년 M월 d일</string>
-    <string name="calendar_repeat_daily">매일 반복</string>
-    <string name="calendar_repeat_weekly">매주 반복</string>
-    <string name="calendar_repeat_monthly">매월 반복</string>
-    <string name="calendar_repeat_yearly">매년 반복</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">, </string>
     <string name="calendar_day_sun">일</string>

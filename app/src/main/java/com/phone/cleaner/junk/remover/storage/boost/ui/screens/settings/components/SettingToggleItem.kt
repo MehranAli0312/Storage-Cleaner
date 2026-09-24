@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.compone
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -72,7 +73,7 @@ internal fun SettingToggleItem(
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee(),
             )
             Text(
                 text = subtitle,

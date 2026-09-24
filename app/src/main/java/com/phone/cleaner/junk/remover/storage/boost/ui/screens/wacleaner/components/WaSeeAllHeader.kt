@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.compon
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -32,7 +32,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -74,14 +73,18 @@ internal fun WaSeeAllSummaryCard(
         Spacer(modifier = Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                text = pluralStringResource(style.countRes, items.size, numberFormat.format(items.size)),
+                text = pluralStringResource(
+                    style.countRes,
+                    items.size,
+                    numberFormat.format(items.size)
+                ),
                 style = MaterialTheme.typography.titleMedium.copy(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = colorScheme.onBackground,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee(),
             )
             Text(
                 text = stringResource(
@@ -89,14 +92,13 @@ internal fun WaSeeAllSummaryCard(
                     numberFormat.format(items.size - sentCount),
                     numberFormat.format(sentCount),
                 ),
-                modifier = Modifier.padding(top = 3.dp),
+                modifier = Modifier.padding(top = 3.dp).basicMarquee(),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                     color = colorScheme.onSurfaceVariant,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         Spacer(modifier = Modifier.width(10.dp))
@@ -186,8 +188,7 @@ private fun DirectionTab(
                 color = content,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 8.dp),
+            modifier = Modifier.padding(horizontal = 8.dp).basicMarquee(),
         )
     }
 }
@@ -229,7 +230,11 @@ internal fun SortChip(
             .clip(ChipShape)
             .background(background)
             .then(
-                if (isSelected) Modifier else Modifier.border(1.dp, AppTheme.extendedColors.cardBorder, ChipShape),
+                if (isSelected) Modifier else Modifier.border(
+                    1.dp,
+                    AppTheme.extendedColors.cardBorder,
+                    ChipShape
+                ),
             )
             .bounceClick(onClick = onClick)
             .padding(horizontal = 14.dp),
@@ -301,17 +306,5 @@ internal fun WaGroupHeader(
                 maxLines = 1,
             )
         }
-        Text(
-            text = stringResource(if (allSelected) R.string.wa_deselect else R.string.wa_select),
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontSize = 12.5.sp,
-                fontWeight = FontWeight.Bold,
-                color = colorScheme.primary,
-            ),
-            modifier = Modifier
-                .clip(ChipShape)
-                .clickable(onClick = onToggle)
-                .padding(horizontal = 8.dp, vertical = 6.dp),
-        )
     }
 }

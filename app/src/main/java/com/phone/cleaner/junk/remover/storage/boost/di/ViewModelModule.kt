@@ -7,6 +7,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageDetailViewMode
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryUsageViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CalendarCleanerViewModel
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CleanerProcessingViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DataUsageViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateAudioViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateFileViewModel
@@ -51,6 +52,8 @@ val viewModelModule = module {
         AllDocumentViewModel(
             getAllDocumentsUseCase = get(),
             mediaLibraryVersionTracker = get(),
+            deleteFilesUseCase = get(),
+            cleanerSession = get(),
         )
     }
     viewModel { SplashViewModel(get()) }
@@ -59,7 +62,13 @@ val viewModelModule = module {
     single { RateUsViewModel(get()) }
     single { NotificationConsentViewModel(appDataStore = get(), scheduler = get(), poster = get()) }
 
-    viewModel { WhatsAppMediaVM(whatsAppMediaUseCase = get()) }
+    viewModel {
+        WhatsAppMediaVM(
+            whatsAppMediaUseCase = get(),
+            deleteFilesUseCase = get(),
+            cleanerSession = get(),
+        )
+    }
     viewModel {
         BatteryViewModel(
             getBatteryInfoUseCase = get(),
@@ -71,61 +80,83 @@ val viewModelModule = module {
         CalendarCleanerViewModel(
             getCalendarEventsUseCase = get(),
             deleteCalendarEventsUseCase = get(),
+            cleanerSession = get(),
         )
     }
-    viewModel { SortByAiViewModel(sortByAiRepository = get()) }
-    viewModel { SimilarPhotoViewModel(photoGroupScanRepository = get()) }
-    viewModel { BlurPhotoViewModel(photoGroupScanRepository = get()) }
-    viewModel { DuplicatePhotoViewModel(photoGroupScanRepository = get()) }
-    viewModel { AllVideosViewModel(photoGroupScanRepository = get()) }
-    viewModel { ScreenshotPhotosViewModel(photoGroupScanRepository = get()) }
-    viewModel { ScreenRecordingsViewModel(photoGroupScanRepository = get()) }
-    viewModel { TrashPhotosViewModel(photoGroupScanRepository = get()) }
-    viewModel { DuplicateVideoViewModel(photoGroupScanRepository = get()) }
-    viewModel { SimilarVideoViewModel(photoGroupScanRepository = get()) }
-    viewModel { DuplicateAudioViewModel(getMediaFilesUseCase = get(), mediaLibraryVersionTracker = get()) }
-    viewModel { DuplicateFileViewModel(getAllDocumentsUseCase = get(), mediaLibraryVersionTracker = get()) }
+    viewModel { SortByAiViewModel(sortByAiRepository = get(), cleanerSession = get()) }
+    viewModel { SimilarPhotoViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel { BlurPhotoViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel { DuplicatePhotoViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel { AllVideosViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel { ScreenshotPhotosViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel { ScreenRecordingsViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel { TrashPhotosViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel { DuplicateVideoViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel { SimilarVideoViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel {
+        DuplicateAudioViewModel(
+            getMediaFilesUseCase = get(),
+            mediaLibraryVersionTracker = get(),
+            deleteFilesUseCase = get(),
+            cleanerSession = get(),
+        )
+    }
+    viewModel {
+        DuplicateFileViewModel(
+            getAllDocumentsUseCase = get(),
+            mediaLibraryVersionTracker = get(),
+            deleteFilesUseCase = get(),
+            cleanerSession = get(),
+        )
+    }
     viewModel { ContactsHubViewModel(getContactHubCountsUseCase = get()) }
     viewModel {
         DuplicateContactNamesViewModel(
             getContactFeatureUseCase = get(),
             deleteContactsUseCase = get(),
+            cleanerSession = get(),
         )
     }
     viewModel {
         DuplicateContactNumbersViewModel(
             getContactFeatureUseCase = get(),
             deleteContactsUseCase = get(),
+            cleanerSession = get(),
         )
     }
     viewModel {
         DuplicateContactEmailsViewModel(
             getContactFeatureUseCase = get(),
             deleteContactsUseCase = get(),
+            cleanerSession = get(),
         )
     }
     viewModel {
         IncompleteContactNamesViewModel(
             getContactFeatureUseCase = get(),
             deleteContactsUseCase = get(),
+            cleanerSession = get(),
         )
     }
     viewModel {
         IncompleteContactNumbersViewModel(
             getContactFeatureUseCase = get(),
             deleteContactsUseCase = get(),
+            cleanerSession = get(),
         )
     }
     viewModel {
         ContactsWithoutNameViewModel(
             getContactFeatureUseCase = get(),
             deleteContactsUseCase = get(),
+            cleanerSession = get(),
         )
     }
     viewModel {
         AllContactsViewModel(
             getContactFeatureUseCase = get(),
             deleteContactsUseCase = get(),
+            cleanerSession = get(),
         )
     }
     viewModel {
@@ -172,12 +203,14 @@ val viewModelModule = module {
         JunkCleanerViewModel(
             junkCleanerRepository = get(),
             getDeviceInfoUseCase = get(),
+            cleanerSession = get(),
         )
     }
+    viewModel { CleanerProcessingViewModel(cleanerSession = get()) }
 
     viewModel { InternetSpeedTestViewModel(get(), get()) }
-    viewModel { PhotoCompressViewModel(photoGroupScanRepository = get()) }
-    viewModel { VideoCompressViewModel(photoGroupScanRepository = get()) }
+    viewModel { PhotoCompressViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
+    viewModel { VideoCompressViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
     viewModel { ProViewModel(proPlanConfig = get(), billingManager = get(), proStatusStore = get()) }
 
 }

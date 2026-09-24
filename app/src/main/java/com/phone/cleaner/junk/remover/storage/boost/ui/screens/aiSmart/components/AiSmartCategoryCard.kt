@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.aiSmart.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Column
@@ -100,7 +101,7 @@ internal fun AiSmartCategoryCard(
                     fontSize = 14.sp,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee()
             )
             Text(
                 text = stringResource(
@@ -113,7 +114,7 @@ internal fun AiSmartCategoryCard(
                     fontSize = 11.sp,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee()
             )
         }
     }

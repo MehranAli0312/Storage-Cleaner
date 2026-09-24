@@ -6,10 +6,13 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.contact.repo.Contacts
 class DeleteContactsUseCase(
     private val contactsRepository: ContactsRepository,
 ) {
-    suspend operator fun invoke(contactIds: Set<Long>): ContactDeleteResult {
+    suspend operator fun invoke(
+        contactIds: Set<Long>,
+        onProgress: (processed: Int) -> Unit = {},
+    ): ContactDeleteResult {
         if (contactIds.isEmpty()) {
-            return ContactDeleteResult(deletedCount = 0, failedCount = 0)
+            return ContactDeleteResult(deletedIds = emptySet(), failedCount = 0)
         }
-        return contactsRepository.deleteContacts(contactIds)
+        return contactsRepository.deleteContacts(contactIds, onProgress)
     }
 }

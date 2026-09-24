@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.compon
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,7 +29,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -41,7 +41,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Icon3DVioletEnd
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import java.text.NumberFormat
 
-private val HubHeroHeight = 190.dp
 private val HubGradient = listOf(AppMainColor, Icon3DVioletEnd)
 private val SegmentShape = RoundedCornerShape(5.dp)
 private const val GHOST_ALPHA = 0.35f
@@ -63,7 +62,7 @@ internal fun DuplicateHubHero(
         label = "hubProgress",
     )
 
-    DuplicateHeroSurface(gradient = HubGradient, height = HubHeroHeight, modifier = modifier) {
+    DuplicateHeroSurface(gradient = HubGradient, modifier = modifier) {
         Column(modifier = Modifier.weight(1f)) {
             HeroCaption(
                 text = stringResource(if (isScanning) R.string.dup_hub_scanning else R.string.dup_hub_caption),
@@ -85,7 +84,7 @@ internal fun DuplicateHubHero(
                 },
                 style = heroSecondaryStyle(),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee(),
             )
             if (isScanning) {
                 HeroProgressTrack(

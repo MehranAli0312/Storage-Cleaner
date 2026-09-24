@@ -1,11 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plurals name="deletion_success_deleted_items">
-        <item quantity="one">Удалённый элемент</item>
-        <item quantity="few">Удалённые элементы</item>
-        <item quantity="many">Удалённых элементов</item>
-        <item quantity="other">Удалённые элементы</item>
-    </plurals>
     <plurals name="contact_backup_count_header">
         <item quantity="one">%1$d резервная копия</item>
         <item quantity="few">%1$d резервные копии</item>

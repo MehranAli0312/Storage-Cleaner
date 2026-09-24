@@ -42,6 +42,7 @@ fun NavController.navigateToSuccess(
     deletedCount: Int,
     freedBytes: Long,
     callerRoute: String? = null,
+    failedCount: Int = 0,
 ) {
     NotificationTapTracker.onCleanCompleted(freedBytes)
 
@@ -52,11 +53,20 @@ fun NavController.navigateToSuccess(
     navigate(
         NavRoute.SuccessScreenRoute.createRoute(
             deletedCount = deletedCount,
+            failedCount = failedCount,
             freedBytes = freedBytes,
             callerRoute = finalCallerRoute,
         ),
     ) {
         popUpTo(graph.id) { inclusive = true }
+        launchSingleTop = true
+    }
+}
+
+fun NavController.navigateToCleanerProcessing(callerRoute: String) {
+    navigate(
+        NavRoute.CleanerProcessingScreenRoute.createRoute(URLEncoder.encode(callerRoute, "UTF-8")),
+    ) {
         launchSingleTop = true
     }
 }

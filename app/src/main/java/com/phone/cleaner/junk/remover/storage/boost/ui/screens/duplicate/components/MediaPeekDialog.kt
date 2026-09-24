@@ -5,6 +5,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,7 +36,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -188,7 +188,7 @@ private fun PeekCard(
                         color = MaterialTheme.colorScheme.onBackground,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.basicMarquee(),
                 )
                 Text(
                     text = stringResource(
@@ -312,14 +312,13 @@ private fun PeekActionRow(
         }
         Text(
             text = label,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).basicMarquee(),
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 color = labelColor,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
         if (trailing != null) {
             Text(

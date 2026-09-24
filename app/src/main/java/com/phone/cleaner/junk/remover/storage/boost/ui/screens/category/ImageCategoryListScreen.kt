@@ -27,7 +27,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectionDeleteBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToCleanerProcessing
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SortByAiViewModel
@@ -43,7 +43,8 @@ fun ImageCategoryListScreen(
     val categoryId = remember(categoryIdArg) {
         URLDecoder.decode(categoryIdArg, Charsets.UTF_8.name())
     }
-    val category = remember(categoryId) { viewModel.getCategory(categoryId) }
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val category = remember(categoryId, uiState) { viewModel.getCategory(categoryId) }
 
     val selectedPaths by viewModel.selectedPaths.collectAsStateWithLifecycle()
     val allFiles = category?.files.orEmpty()
@@ -140,14 +141,8 @@ fun ImageCategoryListScreen(
         onDismiss = { showDeleteDialog = false },
         onConfirm = {
             showDeleteDialog = false
-            viewModel.deleteSelected { result ->
-                if (result.deletedCount > 0) {
-                    navController.navigateToSuccess(
-                        deletedCount = result.deletedCount,
-                        freedBytes = result.freedBytes,
-                        callerRoute = NavRoute.AiSmartScreenRoute.route,
-                    )
-                }
+            if (viewModel.deleteSelected()) {
+                navController.navigateToCleanerProcessing(NavRoute.AiSmartScreenRoute.route)
             }
         },
     )

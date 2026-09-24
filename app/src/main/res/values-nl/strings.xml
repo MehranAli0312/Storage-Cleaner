@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">AI Telefoon Cleaner: Junk Verwijderaar</string>
     <string name="skip">Overslaan</string>
-    <string name="next">Volgende</string>
     <string name="get_started">Aan de slag</string>
     <string name="item_home">Start</string>
     <string name="item_tool">Tools</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">Geschiedenis, cookies, inloggegevens en sitegegevens</string>
     <string name="browser_data_warning_title">Browsergegevens wissen?</string>
     <string name="browser_data_warning_message">Alles wat de geselecteerde browsers hebben opgeslagen, wordt definitief verwijderd, inclusief geschiedenis, cookies, opgeslagen inloggegevens, open tabbladen en instellingen. Gegevens die met je account zijn gesynchroniseerd, blijven behouden.</string>
-    <string name="cleaning_junk_files">Ongewenste bestanden verwijderen…</string>
     <string name="cleaning_app_cache_progress">App-cache wissen %1$d van %2$d</string>
     <string name="cleaning_browser_data_progress">Browsergegevens wissen %1$d van %2$d</string>
     <string name="automation_keep_hands_off">Raak het scherm niet aan. We brengen je terug zodra het klaar is.</string>
@@ -47,30 +45,19 @@
     <string name="junk_group_safe_to_clean">Veilig op te schonen</string>
     <string name="junk_group_auto_clean">Automatisch opschonen</string>
     <string name="junk_group_review_first">Eerst bekijken</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="one">%1$d/%2$d item</item>
-        <item quantity="other">%1$d/%2$d items</item>
-    </plurals>
-    <string name="clean_button">%1$s opruimen</string>
     <string name="never_used">Nooit gebruikt</string>
     <string name="installed_apk">Geïnstalleerd</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
 
-    <string name="apk_files">APK-bestanden</string>
     <string name="no_media_found">Geen %1$s gevonden</string>
 
     <string name="back">Terug</string>
     <string name="images">Afbeeldingen</string>
     <string name="files">Bestanden</string>
-    <string name="wa_memory_used">WhatsApp-gebruik</string>
-    <string name="wa_storage_of_device">van %1$s apparaatopslag</string>
-    <string name="size_label">Grootte %1$s</string>
     <string name="scanning">Scannen…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">Opruimen</string>
     <string name="home_junk_storage_usage">%1$s van %2$s</string>
     <string name="see_all">Alles bekijken</string>
     <string name="no_wa_media_found">Geen %1$s gevonden in WhatsApp</string>
@@ -80,14 +67,11 @@
     <string name="sent">Verzonden</string>
     <string name="select_all">Alles selecteren</string>
     <string name="n_selected">%1$d geselecteerd</string>
-    <string name="delete_button">Verwijderen (%1$s)</string>
-    <string name="compress_save">Comprimeren &amp; opslaan (%1$s)</string>
     <string name="uninstall_button">Verwijderen</string>
     <string name="clear_selection">Selectie wissen</string>
     <string name="sort_by">Sorteren op %1$s</string>
     <string name="sort_by_size">Grootte</string>
     <string name="sort_by_date">Datum</string>
-    <string name="sort_by_usage">Gebruik</string>
     <string name="filter_by">Filter: %1$s</string>
     <string name="filter_all_files">Alle bestanden</string>
     <string name="filter_pdf">PDF</string>
@@ -107,7 +91,6 @@
     <string name="delete_dialog_message">Weet je zeker dat je deze bestanden definitief wilt verwijderen?</string>
     <string name="delete_dialog_confirm">Verwijderen</string>
     <string name="delete_dialog_confirm_countdown">Verwijderen (%1$d s)</string>
-    <string name="deletion_success_freed">Vrijgemaakte ruimte</string>
 
     <string name="widget_phone_cleaner">Telefoon Cleaner</string>
     <string name="widget_phone_cleaner_desc">Krachtige widget om snel opslag vrij te maken</string>
@@ -154,7 +137,6 @@
     <string name="n_videos_total">%1$d video\'s · %2$s</string>
     <string name="dup_audios">Dubbele audio</string>
     <string name="dup_files">Dubbele bestanden</string>
-    <string name="keep_best_shots">Beste foto\'s behouden</string>
     <string name="no_duplicate_photos">Geen dubbele foto\'s gevonden</string>
     <string name="no_similar_photos">Geen vergelijkbare foto\'s gevonden</string>
     <string name="no_blur_photos">Geen wazige foto\'s gevonden</string>
@@ -178,7 +160,6 @@
     <string name="permission_notification_access_message">Toestemming nodig om meldingen te lezen en te blokkeren.</string>
     <string name="permission_calendar_title">Toegang tot agenda nodig</string>
     <string name="permission_calendar_message">Vind oude afspraken, verjaardagen en herinneringen die je agenda vol laten lopen.</string>
-    <string name="go">Ga</string>
     <string name="allow">Toestaan</string>
 
     <string name="tool_remove_duplicate">Dubbele verwijderen</string>
@@ -218,7 +199,6 @@
     <string name="battery_optimize_now">Nu optimaliseren</string>
     <string name="battery_optimizing">Optimaliseren…</string>
     <string name="battery_select_steps">Optimalisatiestappen kiezen</string>
-    <string name="battery_select_steps_desc">Kies wat je wilt toepassen en ga verder</string>
     <string name="battery_tips_title">Batterijtips</string>
     <string name="battery_tip_low">Batterij bijna leeg — optimaliseer je instellingen en gebruik het scherm minder</string>
     <string name="battery_tip_high_temp">Je apparaat is warm — koppel de lader los en sluit zware apps om af te koelen</string>
@@ -264,15 +244,12 @@
     <string name="speed_test_download">Download</string>
     <string name="speed_test_upload">Upload</string>
     <string name="speed_test_try_again">Opnieuw proberen</string>
-    <string name="processing">Bezig</string>
     <string name="wa_cleaner_desc">Win opslag terug van chats, foto\'s, video\'s en documenten</string>
     <string name="file_cleaner_desc">Vind grote bestanden die stilletjes je opslag vullen</string>
     <string name="clean">Opruimen</string>
     <string name="clean_now">Nu opruimen</string>
     <string name="app_cleaner_desc">Zie welke apps je opslag en schermtijd opslokken</string>
     <string name="compress">Comprimeren</string>
-    <string name="compress_level">%1$s%% compressie</string>
-    <string name="save_size">%1$s besparen</string>
     <string name="save_photos_failed">Foto\'s opslaan mislukt. Probeer het opnieuw.</string>
     <string name="video_player">Videospeler</string>
     <string name="image_viewer">Afbeeldingsviewer</string>
@@ -322,25 +299,17 @@
     <string name="contact_keep_one_per_group">Eén contact per groep behouden</string>
     <string name="contact_keep_one_per_group_desc">Selecteert automatisch de extra duplicaten en behoudt het eerste contact van elke groep.</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d contacten</string>
-    <string name="contact_delete_selected">Geselecteerde verwijderen (%1$d)</string>
     <string name="compressor">Compressor</string>
     <string name="video_compressor">Videocompressor</string>
-    <string name="before">Voor</string>
     <string name="original">Origineel</string>
-    <string name="pixel_perfect">Pixelperfect</string>
-    <string name="after">Na</string>
     <string name="compressed">Gecomprimeerd</string>
     <string name="low">Laag</string>
     <string name="medium">Gemiddeld</string>
     <string name="high">Hoog</string>
-    <string name="start_compress">Comprimeren starten</string>
-    <string name="great_save">Mooi! Je kunt %1$s besparen</string>
     <string name="compression_complete">Compressie voltooid!</string>
     <string name="compressing_video">Video comprimeren…</string>
     <string name="compressing_video_hint">Houd de app open tot het klaar is</string>
     <string name="compression_ready_hint">Je gecomprimeerde video is klaar</string>
-    <string name="save_now">Bespaar nu %1$s</string>
-    <string name="compress_success_hint">Behoud de nieuwe versie en verwijder het origineel om opslag vrij te maken.</string>
     <string name="keep_both">Beide behouden</string>
     <string name="delete_original_photo">Originele foto verwijderen</string>
     <string name="delete_original_video">Originele video verwijderen</string>
@@ -348,7 +317,6 @@
 
     <string name="upgrade_restore_success">Aankopen hersteld</string>
     <string name="upgrade_restore_empty">Geen aankopen om te herstellen</string>
-    <string name="smart_cleaning_desc">Rommelbestanden gevonden - bekijk en ruim ze op om ruimte vrij te maken</string>
     <string name="home_sub_title">Cleaner &amp; Booster</string>
     <string name="phone">Telefoon</string>
     <string name="no_data">Geen gegevens</string>
@@ -406,14 +374,11 @@
     <string name="accessibility_step_toggle">Zet de schakelaar &lt;b&gt;Aan&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Selecteer &lt;b&gt;Toestaan&lt;/b&gt;</string>
     <string name="go_to_settings">Naar instellingen</string>
-    <string name="process_manager_success_message">%1$d apps gestopt</string>
     <string name="hibernating_app_progress">App in slaapstand zetten %1$d van %2$d</string>
     <string name="force_stop_accessibility_description">Laat Apps in slaapstand op Gedwongen stoppen tikken, en Junk Cleaner op Cache wissen en Opslag wissen in app-instellingen tijdens automatisch opschonen.</string>
 
-    <string name="property_settings">Instellingen</string>
     <string name="share_apk">APK delen</string>
     <string name="google_play">Google Play</string>
-    <string name="open">Openen</string>
     <string name="unable_to_share_apk">Kan APK niet delen</string>
     <string name="unable_to_open_app">Kan deze app niet openen</string>
 
@@ -447,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">Wis oude, terugkerende en naamloze afspraken</string>
     <string name="delete">Verwijderen</string>
     <string name="delete_dialog_calendar_message">De geselecteerde afspraken worden uit je agenda verwijderd en kunnen niet worden hersteld.</string>
-    <string name="calendar_permission_required">Geef toegang tot je agenda zodat we de afspraken op dit apparaat kunnen vinden.</string>
     <string name="calendar_event_untitled">Naamloze afspraak</string>
     <string name="calendar_category_untitled">Naamloze afspraken</string>
     <string name="calendar_category_untitled_desc">Opgeslagen zonder naam die zegt waarvoor ze waren</string>
@@ -455,12 +419,6 @@
     <string name="calendar_category_repeating_desc">Reeksen die elke week of maand terugkomen</string>
     <string name="calendar_category_past">Afgelopen afspraken</string>
     <string name="calendar_category_past_desc">Al voorbij en nog steeds in je agenda</string>
-    <string name="calendar_event_date_time_format">d MMM yyyy · HH:mm</string>
-    <string name="calendar_event_date_format">d MMM yyyy</string>
-    <string name="calendar_repeat_daily">Dagelijks herhalen</string>
-    <string name="calendar_repeat_weekly">Wekelijks herhalen</string>
-    <string name="calendar_repeat_monthly">Maandelijks herhalen</string>
-    <string name="calendar_repeat_yearly">Jaarlijks herhalen</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">", "</string>
     <string name="calendar_day_sun">Zo</string>

@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupScanKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.ImageCompressor
 import com.phone.cleaner.junk.remover.storage.boost.util.refreshMediaStore
@@ -24,7 +25,8 @@ import java.io.File
 
 class PhotoCompressViewModel(
     photoGroupScanRepository: PhotoGroupScanRepository,
-) : PhotoGroupViewModel(photoGroupScanRepository, PhotoGroupScanKind.ALL_PHOTOS) {
+    cleanerSession: CleanerSession,
+) : PhotoGroupViewModel(photoGroupScanRepository, PhotoGroupScanKind.ALL_PHOTOS, cleanerSession) {
 
     companion object {
         const val DEFAULT_COMPRESSION_LEVEL = 50

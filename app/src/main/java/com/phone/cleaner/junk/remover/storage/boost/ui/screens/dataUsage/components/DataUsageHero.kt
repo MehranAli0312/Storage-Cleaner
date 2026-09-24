@@ -29,7 +29,6 @@ internal fun DataUsageHero(
     val appBytes = remember(report.apps) { report.apps.sumOf { it.bytes } }
 
     AppListHeroCard(
-        iconRes = R.drawable.ic_tool_glyph_data_usage,
         palette = Icon3DPalette.Violet,
         label = periodLabel,
         value = report.totalBytes.formatStorageSize(),

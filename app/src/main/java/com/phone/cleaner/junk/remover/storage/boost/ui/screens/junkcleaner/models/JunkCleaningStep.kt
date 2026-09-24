@@ -54,7 +54,7 @@ fun JunkCleanerUiState.cleaningPlan(): JunkCleaningPlan {
 
 private val JunkCleaningStage.step: JunkCleaningStep
     get() = when (this) {
-        JunkCleaningStage.DeletingFiles -> JunkCleaningStep.FILES
+        is JunkCleaningStage.DeletingFiles -> JunkCleaningStep.FILES
         is JunkCleaningStage.ClearingAppCache -> JunkCleaningStep.APP_CACHE
         is JunkCleaningStage.ClearingBrowserData -> JunkCleaningStep.BROWSER_DATA
     }
@@ -72,6 +72,7 @@ fun JunkCleaningPlan.statusOf(
     return when {
         stepIndex < activeIndex -> JunkStepStatus.Done
         stepIndex > activeIndex -> JunkStepStatus.Waiting
+        stage is JunkCleaningStage.DeletingFiles -> JunkStepStatus.Running(stage.current, stage.total)
         stage is JunkCleaningStage.ClearingAppCache -> JunkStepStatus.Running(stage.current, stage.total)
         stage is JunkCleaningStage.ClearingBrowserData -> JunkStepStatus.Running(stage.current, stage.total)
         else -> JunkStepStatus.Running(0, 0)

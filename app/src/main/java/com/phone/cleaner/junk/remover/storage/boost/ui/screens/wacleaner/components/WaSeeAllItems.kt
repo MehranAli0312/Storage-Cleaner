@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
@@ -135,14 +136,13 @@ internal fun WaFileRow(
                 )
                 Text(
                     text = meta,
-                    modifier = Modifier.padding(top = 3.dp),
+                    modifier = Modifier.padding(top = 3.dp).basicMarquee(),
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontSize = 11.5.sp,
                         fontWeight = FontWeight.Medium,
                         color = colorScheme.onSurfaceVariant,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Spacer(modifier = Modifier.width(10.dp))

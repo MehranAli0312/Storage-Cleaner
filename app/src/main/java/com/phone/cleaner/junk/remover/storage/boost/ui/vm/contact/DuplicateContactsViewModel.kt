@@ -8,6 +8,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.Contact
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.model.DuplicateContactGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.usecase.DeleteContactsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.usecase.GetContactFeatureUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanerOperationKind
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChecker
 import com.phone.cleaner.junk.remover.storage.boost.util.states.contact.DuplicateContactsUiState
@@ -24,6 +26,7 @@ import kotlinx.coroutines.launch
 open class DuplicateContactsViewModel(
     private val getContactFeatureUseCase: GetContactFeatureUseCase,
     private val deleteContactsUseCase: DeleteContactsUseCase,
+    private val cleanerSession: CleanerSession,
     private val featureFilter: ContactFeatureFilter,
 ) : ViewModel() {
 
@@ -120,20 +123,17 @@ open class DuplicateContactsViewModel(
         }
     }
 
-    fun deleteSelected(
-        context: Context,
-        onDone: (deletedCount: Int) -> Unit = {},
-    ) {
+    fun deleteSelected(context: Context): Boolean {
         val ids = _selectedContactIds.value
-        if (ids.isEmpty()) return
+        if (ids.isEmpty()) return false
 
         if (!AppPermissionChecker.isGranted(context, AppPermission.ReadContacts)) {
             _uiState.value = DuplicateContactsUiState.PermissionRequired
-            return
+            return false
         }
 
-        viewModelScope.launch {
-            val result = deleteContactsUseCase(ids)
+        return cleanerSession.start(CleanerOperationKind.CONTACTS, ids.size) { onProgress ->
+            val result = deleteContactsUseCase(ids, onProgress)
 
             val content = _uiState.value as? DuplicateContactsUiState.Content
             if (content != null && result.deletedCount > 0) {
@@ -142,7 +142,7 @@ open class DuplicateContactsViewModel(
                         DuplicateContactGroup(
                             groupKey = group.groupKey,
                             displayLabel = group.displayLabel,
-                            contacts = group.contacts.filterNot { it.id in ids },
+                            contacts = group.contacts.filterNot { it.id in result.deletedIds },
                         )
                     }
                     .filter { it.count > 1 }
@@ -154,8 +154,8 @@ open class DuplicateContactsViewModel(
 
             if (result.deletedCount > 0) loadedVersion = getContactFeatureUseCase.dataVersion
 
-            _selectedContactIds.update { it - ids }
-            onDone(result.deletedCount)
+            _selectedContactIds.update { it - result.deletedIds }
+            result.toCleanResult()
         }
     }
 

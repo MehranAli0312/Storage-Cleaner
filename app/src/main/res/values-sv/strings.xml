@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">AI Telefonrensare: Skräprensare</string>
     <string name="skip">Hoppa över</string>
-    <string name="next">Nästa</string>
     <string name="get_started">Kom igång</string>
     <string name="item_home">Hem</string>
     <string name="item_tool">Verktyg</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">Historik, cookies, inloggningar och webbplatsdata</string>
     <string name="browser_data_warning_title">Rensa webbläsardata?</string>
     <string name="browser_data_warning_message">Allt som de valda webbläsarna har sparat raderas permanent, inklusive historik, cookies, sparade inloggningar, öppna flikar och inställningar. Data som synkroniseras med ditt konto påverkas inte.</string>
-    <string name="cleaning_junk_files">Raderar skräpfiler…</string>
     <string name="cleaning_app_cache_progress">Rensar appcache %1$d av %2$d</string>
     <string name="cleaning_browser_data_progress">Rensar webbläsardata %1$d av %2$d</string>
     <string name="automation_keep_hands_off">Rör inte skärmen. Vi tar dig tillbaka när det är klart.</string>
@@ -47,30 +45,19 @@
     <string name="junk_group_safe_to_clean">Säkert att rensa</string>
     <string name="junk_group_auto_clean">Automatisk rensning</string>
     <string name="junk_group_review_first">Granska först</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="one">%1$d/%2$d objekt</item>
-        <item quantity="other">%1$d/%2$d objekt</item>
-    </plurals>
-    <string name="clean_button">Rensa %1$s</string>
     <string name="never_used">Aldrig använd</string>
     <string name="installed_apk">Installerad</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">Ljud</string>
     <string name="video">Videor</string>
 
-    <string name="apk_files">APK-filer</string>
     <string name="no_media_found">Inga %1$s hittades</string>
 
     <string name="back">Tillbaka</string>
     <string name="images">Bilder</string>
     <string name="files">Filer</string>
-    <string name="wa_memory_used">WhatsApp-minne som används</string>
-    <string name="wa_storage_of_device">av %1$s enhetslagring</string>
-    <string name="size_label">Storlek %1$s</string>
     <string name="scanning">Skannar…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">Rensa</string>
     <string name="home_junk_storage_usage">%1$s av %2$s</string>
     <string name="see_all">Visa alla</string>
     <string name="no_wa_media_found">Inga %1$s hittades i WhatsApp</string>
@@ -80,14 +67,11 @@
     <string name="sent">Skickade</string>
     <string name="select_all">Markera alla</string>
     <string name="n_selected">%1$d markerade</string>
-    <string name="delete_button">Ta bort (%1$s)</string>
-    <string name="compress_save">Komprimera &amp; spara (%1$s)</string>
     <string name="uninstall_button">Avinstallera</string>
     <string name="clear_selection">Rensa markering</string>
     <string name="sort_by">Sortera efter: %1$s</string>
     <string name="sort_by_size">Storlek</string>
     <string name="sort_by_date">Datum</string>
-    <string name="sort_by_usage">Användning</string>
     <string name="filter_by">Filtrera efter: %1$s</string>
     <string name="filter_all_files">Alla filer</string>
     <string name="filter_pdf">PDF</string>
@@ -107,7 +91,6 @@
     <string name="delete_dialog_message">Är du säker på att du vill ta bort dessa filer permanent?</string>
     <string name="delete_dialog_confirm">Ta bort</string>
     <string name="delete_dialog_confirm_countdown">Ta bort (%1$d s)</string>
-    <string name="deletion_success_freed">Frigjort</string>
 
     <string name="widget_phone_cleaner">Telefonrensare</string>
     <string name="widget_phone_cleaner_desc">Kraftfull widget för att snabbt frigöra utrymme</string>
@@ -154,7 +137,6 @@
     <string name="n_videos_total">%1$d videor · %2$s</string>
     <string name="dup_audios">Dubbletter av ljudfiler</string>
     <string name="dup_files">Dubbletter av filer</string>
-    <string name="keep_best_shots">Behåll de bästa bilderna</string>
     <string name="no_duplicate_photos">Inga dubbletter av foton hittades</string>
     <string name="no_similar_photos">Inga liknande foton hittades</string>
     <string name="no_blur_photos">Inga suddiga foton hittades</string>
@@ -178,7 +160,6 @@
     <string name="permission_notification_access_message">Behörighet krävs för att läsa och blockera aviseringar.</string>
     <string name="permission_calendar_title">Åtkomst till kalendern krävs</string>
     <string name="permission_calendar_message">Hitta gamla händelser, födelsedagar och påminnelser som skräpar ner kalendern.</string>
-    <string name="go">Gå</string>
     <string name="allow">Tillåt</string>
 
     <string name="tool_remove_duplicate">Ta bort dubbletter</string>
@@ -218,7 +199,6 @@
     <string name="battery_optimize_now">Optimera nu</string>
     <string name="battery_optimizing">Optimerar…</string>
     <string name="battery_select_steps">Välj optimeringar</string>
-    <string name="battery_select_steps_desc">Välj vad du vill tillämpa och fortsätt</string>
     <string name="battery_tips_title">Batteritips</string>
     <string name="battery_tip_low">Lågt batteri — optimera inställningarna och minska skärmanvändningen</string>
     <string name="battery_tip_high_temp">Enheten är varm — koppla ur laddaren, stäng krävande appar och låt den svalna</string>
@@ -264,15 +244,12 @@
     <string name="speed_test_download">Nedladdning</string>
     <string name="speed_test_upload">Uppladdning</string>
     <string name="speed_test_try_again">Försök igen</string>
-    <string name="processing">Bearbetar</string>
     <string name="wa_cleaner_desc">Återta utrymme från chattar, foton, videor och dokument</string>
     <string name="file_cleaner_desc">Hitta stora filer som i tysthet fyller din lagring</string>
     <string name="clean">Rensa</string>
     <string name="clean_now">Rensa nu</string>
     <string name="app_cleaner_desc">Se vilka appar som tar upp lagring och skärmtid</string>
     <string name="compress">Komprimera</string>
-    <string name="compress_level">Komprimera %1$s%%</string>
-    <string name="save_size">Spara %1$s</string>
     <string name="save_photos_failed">Det gick inte att spara foton. Försök igen.</string>
     <string name="video_player">Videospelare</string>
     <string name="image_viewer">Bildvisare</string>
@@ -322,25 +299,17 @@
     <string name="contact_keep_one_per_group">Behåll en kontakt per grupp</string>
     <string name="contact_keep_one_per_group_desc">Markerar automatiskt de extra dubbletterna och behåller den första kontakten i varje grupp.</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d kontakter</string>
-    <string name="contact_delete_selected">Ta bort markerade (%1$d)</string>
     <string name="compressor">Komprimering</string>
     <string name="video_compressor">Videokomprimering</string>
-    <string name="before">Före</string>
     <string name="original">Original</string>
-    <string name="pixel_perfect">Pixelperfekt</string>
-    <string name="after">Efter</string>
     <string name="compressed">Komprimerad</string>
     <string name="low">Låg</string>
     <string name="medium">Medel</string>
     <string name="high">Hög</string>
-    <string name="start_compress">Starta komprimering</string>
-    <string name="great_save">Toppen! Du kan spara %1$s</string>
     <string name="compression_complete">Komprimeringen är klar!</string>
     <string name="compressing_video">Komprimerar video…</string>
     <string name="compressing_video_hint">Håll appen öppen tills den är klar</string>
     <string name="compression_ready_hint">Din komprimerade video är klar</string>
-    <string name="save_now">Spara %1$s nu</string>
-    <string name="compress_success_hint">Behåll den nya versionen och ta bort originalet för att frigöra utrymme.</string>
     <string name="keep_both">Behåll båda</string>
     <string name="delete_original_photo">Ta bort originalfotot</string>
     <string name="delete_original_video">Ta bort originalvideon</string>
@@ -348,7 +317,6 @@
 
     <string name="upgrade_restore_success">Köpen har återställts</string>
     <string name="upgrade_restore_empty">Inga köp hittades</string>
-    <string name="smart_cleaning_desc">Skräp hittades – granska objekten och rensa för att frigöra utrymme</string>
     <string name="home_sub_title">Rensa &amp; optimera</string>
     <string name="phone">Telefon</string>
     <string name="no_data">Inga data</string>
@@ -406,14 +374,11 @@
     <string name="accessibility_step_toggle">Slå &lt;b&gt;På&lt;/b&gt; reglaget</string>
     <string name="accessibility_step_allow">Välj &lt;b&gt;Tillåt&lt;/b&gt;</string>
     <string name="go_to_settings">Gå till inställningar</string>
-    <string name="process_manager_success_message">%1$d appar stoppade</string>
     <string name="hibernating_app_progress">Försätter app i viloläge %1$d av %2$d</string>
     <string name="force_stop_accessibility_description">Låter Viloläge för appar trycka på Tvinga stopp, och Skräprensaren trycka på Rensa cacheminne och Rensa lagringsutrymme i appinställningar under automatisk rensning.</string>
 
-    <string name="property_settings">Inställningar</string>
     <string name="share_apk">Dela APK</string>
     <string name="google_play">Google Play</string>
-    <string name="open">Öppna</string>
     <string name="unable_to_share_apk">Det gick inte att dela APK-filen</string>
     <string name="unable_to_open_app">Det gick inte att öppna appen</string>
 
@@ -447,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">Rensa gamla, återkommande och namnlösa händelser</string>
     <string name="delete">Ta bort</string>
     <string name="delete_dialog_calendar_message">De valda händelserna tas bort från kalendern och kan inte återställas.</string>
-    <string name="calendar_permission_required">Ge åtkomst till kalendern så att vi kan hitta händelserna på enheten.</string>
     <string name="calendar_event_untitled">Namnlös händelse</string>
     <string name="calendar_category_untitled">Namnlösa händelser</string>
     <string name="calendar_category_untitled_desc">Sparade utan ett namn som visar vad de gällde</string>
@@ -455,12 +419,6 @@
     <string name="calendar_category_repeating_desc">Serier som återkommer varje vecka eller månad</string>
     <string name="calendar_category_past">Tidigare händelser</string>
     <string name="calendar_category_past_desc">Har redan hänt men finns kvar i kalendern</string>
-    <string name="calendar_event_date_time_format">d MMM yyyy · HH:mm</string>
-    <string name="calendar_event_date_format">d MMM yyyy</string>
-    <string name="calendar_repeat_daily">Upprepas dagligen</string>
-    <string name="calendar_repeat_weekly">Upprepas varje vecka</string>
-    <string name="calendar_repeat_monthly">Upprepas varje månad</string>
-    <string name="calendar_repeat_yearly">Upprepas varje år</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">", "</string>
     <string name="calendar_day_sun">Sön</string>

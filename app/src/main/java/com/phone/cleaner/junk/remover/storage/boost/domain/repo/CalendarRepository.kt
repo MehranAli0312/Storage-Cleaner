@@ -6,5 +6,8 @@ interface CalendarRepository {
 
     suspend fun scanEvents(): List<CalendarEvent>
 
-    suspend fun deleteEvents(eventIds: List<Long>): List<CalendarEvent>
+    suspend fun deleteEvents(
+        eventIds: List<Long>,
+        onProgress: (processed: Int) -> Unit,
+    ): List<CalendarEvent>
 }

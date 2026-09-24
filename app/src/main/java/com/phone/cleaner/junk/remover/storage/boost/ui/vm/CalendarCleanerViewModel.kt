@@ -4,7 +4,10 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarEvent
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CalendarJunkCategory
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanResult
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanerOperationKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.toCalendarJunk
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteCalendarEventsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetCalendarEventsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.CalendarCleanerUiState
@@ -19,6 +22,7 @@ import kotlinx.coroutines.launch
 class CalendarCleanerViewModel(
     private val getCalendarEventsUseCase: GetCalendarEventsUseCase,
     private val deleteCalendarEventsUseCase: DeleteCalendarEventsUseCase,
+    private val cleanerSession: CleanerSession,
     private val nowProvider: () -> Long = System::currentTimeMillis,
 ) : ViewModel() {
 
@@ -74,17 +78,20 @@ class CalendarCleanerViewModel(
         }
     }
 
-    suspend fun deleteSelected(): Int = deleteEvents(_uiState.value.selectedIds.toList())
+    fun deleteSelected(): Boolean = deleteEvents(_uiState.value.selectedIds.toList())
 
-    suspend fun deleteCategory(category: CalendarJunkCategory): Int =
+    fun deleteCategory(category: CalendarJunkCategory): Boolean =
         deleteEvents(_uiState.value.junk.events(category).map { it.id })
 
-    private suspend fun deleteEvents(ids: List<Long>): Int {
-        if (ids.isEmpty()) return 0
-        val events = deleteCalendarEventsUseCase(ids)
-        applyScan(events, clearSelection = true)
-        val remainingIds = events.mapTo(mutableSetOf()) { it.id }
-        return ids.count { it !in remainingIds }
+    private fun deleteEvents(ids: List<Long>): Boolean {
+        val eventIds = ids.distinct()
+        return cleanerSession.start(CleanerOperationKind.CALENDAR_EVENTS, eventIds.size) { onProgress ->
+            val events = deleteCalendarEventsUseCase(eventIds, onProgress)
+            applyScan(events, clearSelection = true)
+            val remainingIds = events.mapTo(mutableSetOf()) { it.id }
+            val deletedCount = eventIds.count { it !in remainingIds }
+            CleanResult(deletedCount = deletedCount, failedCount = eventIds.size - deletedCount)
+        }
     }
 
     private fun applyScan(

@@ -1,5 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.components
 
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -86,14 +87,13 @@ private fun LargestFileRow(
                     stringResource(if (entity.isSent) R.string.wa_sent else R.string.wa_received),
                     entity.readableDate,
                 ),
-                modifier = Modifier.padding(top = 3.dp),
+                modifier = Modifier.padding(top = 3.dp).basicMarquee(),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontSize = 11.5.sp,
                     fontWeight = FontWeight.Medium,
                     color = colorScheme.onSurfaceVariant,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
         Spacer(modifier = Modifier.width(10.dp))

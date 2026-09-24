@@ -27,7 +27,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class PhotoGroupScanRepositoryImpl(
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
@@ -170,29 +169,26 @@ class PhotoGroupScanRepositoryImpl(
         }
     }
 
-    override fun deleteSelected(kind: PhotoGroupScanKind, onDone: (DeleteResult) -> Unit) {
+    override suspend fun deleteFiles(
+        kind: PhotoGroupScanKind,
+        paths: List<String>,
+        onProgress: (processed: Int) -> Unit,
+    ): DeleteResult {
         val session = sessions.getValue(kind)
-        val paths = session.selectedPaths.value.toList()
-        if (paths.isEmpty()) return
+        val result = FileDeleter.deleteFiles(paths, contentResolver, onProgress)
+        val deleted = result.deletedPaths.toHashSet()
 
-        scope.launch {
-            val result = withContext(Dispatchers.IO) {
-                FileDeleter.deleteFiles(paths, contentResolver)
-            }
-            val deleted = result.deletedPaths.toHashSet()
-
-            val content = session.state.value as? DuplicateMediaUiState.Content
-            if (content != null && deleted.isNotEmpty()) {
-                publishGroups(
-                    kind = kind,
-                    session = session,
-                    groups = remainingGroupsAfterDelete(kind, content.groups, deleted),
-                    persistSummary = true,
-                )
-            }
-            session.selectedPaths.update { it - deleted }
-            onDone(result)
+        val content = session.state.value as? DuplicateMediaUiState.Content
+        if (content != null && deleted.isNotEmpty()) {
+            publishGroups(
+                kind = kind,
+                session = session,
+                groups = remainingGroupsAfterDelete(kind, content.groups, deleted),
+                persistSummary = true,
+            )
         }
+        session.selectedPaths.update { it - deleted }
+        return result
     }
 
     override fun dropDeletedPaths(kind: PhotoGroupScanKind, deleted: Set<String>) {

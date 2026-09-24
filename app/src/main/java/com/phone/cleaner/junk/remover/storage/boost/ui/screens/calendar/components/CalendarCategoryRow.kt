@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -28,7 +29,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -83,7 +83,7 @@ internal fun CalendarCategoryRow(
                     color = MaterialTheme.colorScheme.onBackground,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee(),
             )
             Text(
                 text = when (status) {
@@ -91,13 +91,12 @@ internal fun CalendarCategoryRow(
                     CalendarRowStatus.Clean -> stringResource(R.string.calendar_row_clean)
                     else -> stringResource(category.descriptionRes)
                 },
-                modifier = Modifier.padding(top = 2.dp),
+                modifier = Modifier.padding(top = 2.dp).basicMarquee(),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontSize = 11.5.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
             RowChip(status = status, accent = accent)
         }
@@ -137,14 +136,13 @@ private fun RowChip(status: CalendarRowStatus, accent: Color) {
             .padding(top = 8.dp)
             .clip(ChipShape)
             .background(accent.copy(alpha = CHIP_ALPHA))
-            .padding(horizontal = 9.dp, vertical = 3.dp),
+            .padding(horizontal = 9.dp, vertical = 3.dp).basicMarquee(),
         style = MaterialTheme.typography.labelSmall.copy(
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
             color = accent,
         ),
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
     )
 }
 

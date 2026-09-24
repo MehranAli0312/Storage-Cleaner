@@ -14,6 +14,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.MediaFilesRepository
+import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
+import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
@@ -86,6 +88,11 @@ class MediaFilesRepositoryImpl(
         trashedMedia.get(mediaLibraryVersionTracker.version) {
             trashMediaScanner.scan(context.contentResolver)
         }
+
+    override suspend fun deleteFiles(
+        paths: List<String>,
+        onProgress: (processed: Int) -> Unit,
+    ): DeleteResult = FileDeleter.deleteFiles(paths, context.contentResolver, onProgress)
 
     private fun versionOf(kind: MediaLibraryKind): Long = mediaLibraryVersionTracker.version(kind)
 }

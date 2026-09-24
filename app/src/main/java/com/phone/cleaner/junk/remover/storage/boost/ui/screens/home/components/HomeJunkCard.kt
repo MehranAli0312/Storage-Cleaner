@@ -9,6 +9,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -182,7 +183,7 @@ private fun HeroHeader(
                         color = colorScheme.onBackground,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.basicMarquee(),
                 )
             }
             Spacer(modifier = Modifier.height(3.dp))
@@ -195,7 +196,7 @@ private fun HeroHeader(
                     color = colorScheme.onSurfaceVariant,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee(),
             )
         }
         Spacer(modifier = Modifier.width(8.dp))
@@ -348,7 +349,7 @@ private fun SummaryText(
             color = colorScheme.onSurfaceVariant,
         ),
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.basicMarquee(),
     )
     Spacer(modifier = Modifier.height(4.dp))
     Text(
@@ -360,7 +361,7 @@ private fun SummaryText(
             color = valueColor,
         ),
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.basicMarquee(),
     )
     Spacer(modifier = Modifier.height(2.dp))
     Text(
@@ -445,7 +446,7 @@ private fun SummaryAction(
                 color = contentColor,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.basicMarquee(),
         )
         if (showArrow) {
             Spacer(modifier = Modifier.width(8.dp))

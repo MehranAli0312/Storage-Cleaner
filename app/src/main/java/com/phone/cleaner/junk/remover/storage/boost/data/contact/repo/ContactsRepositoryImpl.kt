@@ -92,21 +92,24 @@ class ContactsRepositoryImpl(
         emit(ContactFeatureProgress(result = accumulator.snapshot(), isScanning = false))
     }.flowOn(Dispatchers.Default)
 
-    override suspend fun deleteContacts(contactIds: Set<Long>): ContactDeleteResult {
+    override suspend fun deleteContacts(
+        contactIds: Set<Long>,
+        onProgress: (processed: Int) -> Unit,
+    ): ContactDeleteResult {
         if (!localDataSource.hasWritePermission()) {
-            return ContactDeleteResult(deletedCount = 0, failedCount = contactIds.size)
+            return ContactDeleteResult(deletedIds = emptySet(), failedCount = contactIds.size)
         }
         ignoreNextProviderChange = true
-        val deletedCount = localDataSource.deleteContacts(contactIds)
-        if (deletedCount > 0) {
+        val deletedIds = localDataSource.deleteContacts(contactIds, onProgress)
+        if (deletedIds.isNotEmpty()) {
             cacheLock.withLock {
-                cachedContacts = cachedContacts?.filterNot { it.id in contactIds }
+                cachedContacts = cachedContacts?.filterNot { it.id in deletedIds }
             }
             version.incrementAndGet()
         }
         return ContactDeleteResult(
-            deletedCount = deletedCount,
-            failedCount = contactIds.size - deletedCount,
+            deletedIds = deletedIds,
+            failedCount = contactIds.size - deletedIds.size,
         )
     }
 

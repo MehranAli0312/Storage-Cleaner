@@ -1,10 +1,11 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.repo
 
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanJunkResult
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanResult
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanableItem
 
 interface CleanJunkFilesRepository {
     fun deleteFiles(
-        paths: List<String>,
-        emptyContentOnlyPaths: Set<String> = emptySet(),
-    ): CleanJunkResult
+        items: List<CleanableItem>,
+        onProgress: (current: Int, total: Int) -> Unit,
+    ): CleanResult
 }

@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">Pembersih Ponsel AI: Penghapus Sampah</string>
     <string name="skip">Lewati</string>
-    <string name="next">Berikutnya</string>
     <string name="get_started">Mulai</string>
     <string name="item_home">Beranda</string>
     <string name="item_tool">Alat</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">Riwayat, cookie, info masuk, dan data situs</string>
     <string name="browser_data_warning_title">Hapus data browser?</string>
     <string name="browser_data_warning_message">Semua yang disimpan browser yang dipilih akan dihapus permanen, termasuk riwayat, cookie, info masuk tersimpan, tab terbuka, dan setelan. Data yang disinkronkan ke akun Anda tidak terpengaruh.</string>
-    <string name="cleaning_junk_files">Menghapus file sampah…</string>
     <string name="cleaning_app_cache_progress">Menghapus cache aplikasi %1$d dari %2$d</string>
     <string name="cleaning_browser_data_progress">Menghapus data browser %1$d dari %2$d</string>
     <string name="automation_keep_hands_off">Jangan sentuh layar. Kami akan membawa Anda kembali setelah selesai.</string>
@@ -47,29 +45,19 @@
     <string name="junk_group_safe_to_clean">Aman dibersihkan</string>
     <string name="junk_group_auto_clean">Pembersihan otomatis</string>
     <string name="junk_group_review_first">Tinjau dulu</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="other">%1$d/%2$d item</item>
-    </plurals>
-    <string name="clean_button">Bersihkan %1$s</string>
     <string name="never_used">Belum pernah dipakai</string>
     <string name="installed_apk">Terpasang</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">Audio</string>
     <string name="video">Video</string>
 
-    <string name="apk_files">File APK</string>
     <string name="no_media_found">%1$s tidak ditemukan</string>
 
     <string name="back">Kembali</string>
     <string name="images">Gambar</string>
     <string name="files">File</string>
-    <string name="wa_memory_used">Memori WhatsApp Terpakai</string>
-    <string name="wa_storage_of_device">dari %1$s penyimpanan perangkat</string>
-    <string name="size_label">Ukuran %1$s</string>
     <string name="scanning">Memindai…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">Bersihkan</string>
     <string name="home_junk_storage_usage">%1$s dari %2$s</string>
     <string name="see_all">Lihat semua</string>
     <string name="no_wa_media_found">%1$s tidak ditemukan di WhatsApp</string>
@@ -79,14 +67,11 @@
     <string name="sent">Terkirim</string>
     <string name="select_all">Pilih semua</string>
     <string name="n_selected">%1$d dipilih</string>
-    <string name="delete_button">Hapus (%1$s)</string>
-    <string name="compress_save">Kompres &amp; Simpan (%1$s)</string>
     <string name="uninstall_button">Copot</string>
     <string name="clear_selection">Batalkan pilihan</string>
     <string name="sort_by">Urutkan menurut %1$s</string>
     <string name="sort_by_size">Ukuran</string>
     <string name="sort_by_date">Tanggal</string>
-    <string name="sort_by_usage">Penggunaan</string>
     <string name="filter_by">Filter: %1$s</string>
     <string name="filter_all_files">Semua file</string>
     <string name="filter_pdf">PDF</string>
@@ -106,7 +91,6 @@
     <string name="delete_dialog_message">Yakin ingin menghapus file ini secara permanen?</string>
     <string name="delete_dialog_confirm">Hapus</string>
     <string name="delete_dialog_confirm_countdown">Hapus (%1$d dtk)</string>
-    <string name="deletion_success_freed">Ruang Dibebaskan</string>
 
     <string name="widget_phone_cleaner">Pembersih Ponsel</string>
     <string name="widget_phone_cleaner_desc">Widget ampuh untuk cepat membebaskan penyimpanan</string>
@@ -153,7 +137,6 @@
     <string name="n_videos_total">%1$d video · %2$s</string>
     <string name="dup_audios">Audio Duplikat</string>
     <string name="dup_files">File Duplikat</string>
-    <string name="keep_best_shots">Simpan Foto Terbaik</string>
     <string name="no_duplicate_photos">Tidak ada foto duplikat</string>
     <string name="no_similar_photos">Tidak ada foto serupa</string>
     <string name="no_blur_photos">Tidak ada foto buram ditemukan</string>
@@ -177,7 +160,6 @@
     <string name="permission_notification_access_message">Izin diperlukan untuk membaca dan memblokir notifikasi.</string>
     <string name="permission_calendar_title">Butuh Akses Kalender</string>
     <string name="permission_calendar_message">Temukan acara lama, ulang tahun, dan pengingat yang memenuhi kalender Anda.</string>
-    <string name="go">Buka</string>
     <string name="allow">Izinkan</string>
 
     <string name="tool_remove_duplicate">Hapus Duplikat</string>
@@ -217,7 +199,6 @@
     <string name="battery_optimize_now">Optimalkan Sekarang</string>
     <string name="battery_optimizing">Mengoptimalkan…</string>
     <string name="battery_select_steps">Pilih Langkah Optimalisasi</string>
-    <string name="battery_select_steps_desc">Pilih yang ingin diterapkan lalu lanjutkan</string>
     <string name="battery_tips_title">Tips Baterai</string>
     <string name="battery_tip_low">Baterai lemah — optimalkan setelan dan kurangi penggunaan layar</string>
     <string name="battery_tip_high_temp">Perangkat panas — cabut pengisi daya dan tutup aplikasi berat agar mendingin</string>
@@ -263,15 +244,12 @@
     <string name="speed_test_download">Unduh</string>
     <string name="speed_test_upload">Unggah</string>
     <string name="speed_test_try_again">Coba Lagi</string>
-    <string name="processing">Memproses</string>
     <string name="wa_cleaner_desc">Dapatkan kembali ruang dari obrolan, foto, video, dan dokumen</string>
     <string name="file_cleaner_desc">Temukan file besar yang diam-diam memenuhi penyimpanan</string>
     <string name="clean">Bersihkan</string>
     <string name="clean_now">Bersihkan Sekarang</string>
     <string name="app_cleaner_desc">Lihat aplikasi mana yang menghabiskan penyimpanan dan waktu layar</string>
     <string name="compress">Kompres</string>
-    <string name="compress_level">Kompres %1$s%%</string>
-    <string name="save_size">Hemat %1$s</string>
     <string name="save_photos_failed">Gagal menyimpan foto. Silakan coba lagi.</string>
     <string name="video_player">Pemutar Video</string>
     <string name="image_viewer">Penampil Gambar</string>
@@ -321,25 +299,17 @@
     <string name="contact_keep_one_per_group">Simpan satu kontak per grup</string>
     <string name="contact_keep_one_per_group_desc">Otomatis memilih duplikat tambahan dan menyimpan kontak pertama di setiap grup.</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d kontak</string>
-    <string name="contact_delete_selected">Hapus Terpilih (%1$d)</string>
     <string name="compressor">Kompresor</string>
     <string name="video_compressor">Kompresor Video</string>
-    <string name="before">Sebelum</string>
     <string name="original">Asli</string>
-    <string name="pixel_perfect">Kualitas Sempurna</string>
-    <string name="after">Sesudah</string>
     <string name="compressed">Terkompres</string>
     <string name="low">Rendah</string>
     <string name="medium">Sedang</string>
     <string name="high">Tinggi</string>
-    <string name="start_compress">Mulai Kompres</string>
-    <string name="great_save">Bagus! Anda bisa menghemat %1$s</string>
     <string name="compression_complete">Kompresi selesai!</string>
     <string name="compressing_video">Mengompresi video…</string>
     <string name="compressing_video_hint">Biarkan aplikasi tetap terbuka hingga selesai</string>
     <string name="compression_ready_hint">Video terkompresi Anda sudah siap</string>
-    <string name="save_now">Hemat %1$s Sekarang</string>
-    <string name="compress_success_hint">Simpan versi baru dan hapus yang asli untuk membebaskan penyimpanan.</string>
     <string name="keep_both">Simpan Keduanya</string>
     <string name="delete_original_photo">Hapus Foto Asli</string>
     <string name="delete_original_video">Hapus Video Asli</string>
@@ -347,7 +317,6 @@
 
     <string name="upgrade_restore_success">Pembelian dipulihkan</string>
     <string name="upgrade_restore_empty">Tidak ada pembelian untuk dipulihkan</string>
-    <string name="smart_cleaning_desc">File sampah ditemukan - tinjau dan bersihkan untuk membebaskan ruang</string>
     <string name="home_sub_title">Pembersih &amp; Booster</string>
     <string name="phone">Ponsel</string>
     <string name="no_data">Tidak ada data</string>
@@ -405,14 +374,11 @@
     <string name="accessibility_step_toggle">Ketuk tombol untuk &lt;b&gt;mengaktifkan&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Pilih &lt;b&gt;Izinkan&lt;/b&gt;</string>
     <string name="go_to_settings">Buka Setelan</string>
-    <string name="process_manager_success_message">%1$d aplikasi dihentikan</string>
     <string name="hibernating_app_progress">Menghibernasi aplikasi %1$d dari %2$d</string>
     <string name="force_stop_accessibility_description">Mengizinkan Hibernasi Aplikasi mengetuk Paksa berhenti, dan Pembersih Sampah mengetuk Hapus cache dan Hapus penyimpanan di setelan aplikasi selama pembersihan otomatis.</string>
 
-    <string name="property_settings">Setelan</string>
     <string name="share_apk">Bagikan APK</string>
     <string name="google_play">Google Play</string>
-    <string name="open">Buka</string>
     <string name="unable_to_share_apk">Tidak dapat membagikan APK</string>
     <string name="unable_to_open_app">Tidak dapat membuka aplikasi ini</string>
 
@@ -446,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">Hapus acara lampau, berulang, dan tanpa judul</string>
     <string name="delete">Hapus</string>
     <string name="delete_dialog_calendar_message">Acara yang dipilih akan dihapus dari kalender Anda dan tidak dapat dipulihkan.</string>
-    <string name="calendar_permission_required">Izinkan akses kalender agar kami dapat menemukan acara di perangkat ini.</string>
     <string name="calendar_event_untitled">Acara tanpa judul</string>
     <string name="calendar_category_untitled">Acara tanpa judul</string>
     <string name="calendar_category_untitled_desc">Disimpan tanpa nama yang menjelaskan tujuannya</string>
@@ -454,12 +419,6 @@
     <string name="calendar_category_repeating_desc">Rangkaian acara yang terus berulang setiap minggu atau bulan</string>
     <string name="calendar_category_past">Acara lampau</string>
     <string name="calendar_category_past_desc">Sudah lewat dan masih ada di kalender Anda</string>
-    <string name="calendar_event_date_time_format">d MMM yyyy · HH:mm</string>
-    <string name="calendar_event_date_format">d MMM yyyy</string>
-    <string name="calendar_repeat_daily">Ulangi setiap hari</string>
-    <string name="calendar_repeat_weekly">Ulangi setiap minggu</string>
-    <string name="calendar_repeat_monthly">Ulangi setiap bulan</string>
-    <string name="calendar_repeat_yearly">Ulangi setiap tahun</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">", "</string>
     <string name="calendar_day_sun">Min</string>

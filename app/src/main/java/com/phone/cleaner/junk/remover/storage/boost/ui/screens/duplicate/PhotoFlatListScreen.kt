@@ -28,7 +28,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectionDeleteBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToCleanerProcessing
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.rememberCallerRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
@@ -153,15 +153,7 @@ fun PhotoFlatListScreen(
         onDismiss = { showDeleteDialog = false },
         onConfirm = {
             showDeleteDialog = false
-            viewModel.deleteSelected { result ->
-                if (result.deletedCount > 0) {
-                    navController.navigateToSuccess(
-                        deletedCount = result.deletedCount,
-                        freedBytes = result.freedBytes,
-                        callerRoute = returnRoute,
-                    )
-                }
-            }
+            if (viewModel.deleteSelected()) navController.navigateToCleanerProcessing(returnRoute)
         },
     )
 }

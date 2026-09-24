@@ -1,5 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.components
 
+import androidx.compose.foundation.basicMarquee
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.GradientHeroSurface
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.HERO_TRACK_ALPHA
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.HeroBodyText
@@ -39,7 +40,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -257,14 +257,13 @@ private fun FilterChip(
                 shape = ChipShape,
             )
             .bounceClick(onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 14.dp, vertical = 8.dp).basicMarquee(),
         style = MaterialTheme.typography.labelMedium.copy(
             fontSize = 12.sp,
             fontWeight = FontWeight.Bold,
             color = if (selected) colorScheme.background else colorScheme.onBackground,
         ),
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
     )
 }
 

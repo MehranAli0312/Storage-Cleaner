@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">ШІ Очищення телефона: видалення сміття</string>
     <string name="skip">Пропустити</string>
-    <string name="next">Далі</string>
     <string name="get_started">Почати</string>
     <string name="item_home">Головна</string>
     <string name="item_tool">Інструменти</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">Історія, файли cookie, дані для входу та дані сайтів</string>
     <string name="browser_data_warning_title">Очистити дані браузера?</string>
     <string name="browser_data_warning_message">Усе, що зберегли вибрані браузери, буде остаточно видалено, зокрема історію, файли cookie, збережені дані для входу, відкриті вкладки й налаштування. Дані, синхронізовані з обліковим записом, не зміняться.</string>
-    <string name="cleaning_junk_files">Видалення непотрібних файлів…</string>
     <string name="cleaning_app_cache_progress">Очищення кешу застосунків %1$d з %2$d</string>
     <string name="cleaning_browser_data_progress">Очищення даних браузера %1$d з %2$d</string>
     <string name="automation_keep_hands_off">Не торкайтеся екрана. Ми повернемо вас, щойно все буде готово.</string>
@@ -47,32 +45,19 @@
     <string name="junk_group_safe_to_clean">Безпечно очистити</string>
     <string name="junk_group_auto_clean">Автоочищення</string>
     <string name="junk_group_review_first">Спершу перевірте</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="one">%1$d/%2$d елемент</item>
-        <item quantity="few">%1$d/%2$d елементи</item>
-        <item quantity="many">%1$d/%2$d елементів</item>
-        <item quantity="other">%1$d/%2$d елемента</item>
-    </plurals>
-    <string name="clean_button">Очистити %1$s</string>
     <string name="never_used">Ніколи не використовувався</string>
     <string name="installed_apk">Установлено</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">Аудіо</string>
     <string name="video">Відео</string>
 
-    <string name="apk_files">Файли APK</string>
     <string name="no_media_found">%1$s не знайдено</string>
 
     <string name="back">Назад</string>
     <string name="images">Зображення</string>
     <string name="files">Файли</string>
-    <string name="wa_memory_used">Пам\'ять, зайнята WhatsApp</string>
-    <string name="wa_storage_of_device">із %1$s пам\'яті пристрою</string>
-    <string name="size_label">Розмір %1$s</string>
     <string name="scanning">Сканування…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">Очистити</string>
     <string name="home_junk_storage_usage">%1$s із %2$s</string>
     <string name="see_all">Показати все</string>
     <string name="no_wa_media_found">%1$s не знайдено у WhatsApp</string>
@@ -82,14 +67,11 @@
     <string name="sent">Надіслані</string>
     <string name="select_all">Вибрати все</string>
     <string name="n_selected">Вибрано: %1$d</string>
-    <string name="delete_button">Видалити (%1$s)</string>
-    <string name="compress_save">Стиснути й зберегти (%1$s)</string>
     <string name="uninstall_button">Видалити</string>
     <string name="clear_selection">Зняти вибір</string>
     <string name="sort_by">Сортувати за: %1$s</string>
     <string name="sort_by_size">Розміром</string>
     <string name="sort_by_date">Датою</string>
-    <string name="sort_by_usage">Використанням</string>
     <string name="filter_by">Фільтр: %1$s</string>
     <string name="filter_all_files">Усі файли</string>
     <string name="filter_pdf">PDF</string>
@@ -109,7 +91,6 @@
     <string name="delete_dialog_message">Ви впевнені, що хочете назавжди видалити ці файли?</string>
     <string name="delete_dialog_confirm">Видалити</string>
     <string name="delete_dialog_confirm_countdown">Видалити (%1$d с)</string>
-    <string name="deletion_success_freed">Звільнено місця</string>
 
     <string name="widget_phone_cleaner">Очищення телефона</string>
     <string name="widget_phone_cleaner_desc">Потужний віджет для швидкого звільнення пам\'яті</string>
@@ -156,7 +137,6 @@
     <string name="n_videos_total">Відео: %1$d · %2$s</string>
     <string name="dup_audios">Дублікати аудіо</string>
     <string name="dup_files">Дублікати файлів</string>
-    <string name="keep_best_shots">Залишити найкращі кадри</string>
     <string name="no_duplicate_photos">Дублікатів фото не знайдено</string>
     <string name="no_similar_photos">Схожих фото не знайдено</string>
     <string name="no_blur_photos">Розмитих фото не знайдено</string>
@@ -180,7 +160,6 @@
     <string name="permission_notification_access_message">Потрібен дозвіл на читання й блокування сповіщень.</string>
     <string name="permission_calendar_title">Потрібен доступ до календаря</string>
     <string name="permission_calendar_message">Знайдіть старі події, дні народження й нагадування, що засмічують календар.</string>
-    <string name="go">Перейти</string>
     <string name="allow">Дозволити</string>
 
     <string name="tool_remove_duplicate">Видалити дублікати</string>
@@ -220,7 +199,6 @@
     <string name="battery_optimize_now">Оптимізувати зараз</string>
     <string name="battery_optimizing">Оптимізація…</string>
     <string name="battery_select_steps">Виберіть кроки оптимізації</string>
-    <string name="battery_select_steps_desc">Виберіть, що застосувати, і продовжуйте</string>
     <string name="battery_tips_title">Поради щодо батареї</string>
     <string name="battery_tip_low">Низький заряд — оптимізуйте налаштування та менше користуйтеся екраном</string>
     <string name="battery_tip_high_temp">Пристрій гарячий — від\'єднайте зарядний пристрій і закрийте важкі додатки, щоб він охолонув</string>
@@ -266,15 +244,12 @@
     <string name="speed_test_download">Завантаження</string>
     <string name="speed_test_upload">Передавання</string>
     <string name="speed_test_try_again">Спробувати ще раз</string>
-    <string name="processing">Обробка</string>
     <string name="wa_cleaner_desc">Поверніть місце, зайняте чатами, фото, відео та документами</string>
     <string name="file_cleaner_desc">Знайдіть великі файли, які непомітно заповнюють пам\'ять</string>
     <string name="clean">Очистити</string>
     <string name="clean_now">Очистити зараз</string>
     <string name="app_cleaner_desc">Дізнайтеся, які додатки займають пам\'ять і час використання</string>
     <string name="compress">Стиснути</string>
-    <string name="compress_level">Стиснути %1$s%%</string>
-    <string name="save_size">Заощадити %1$s</string>
     <string name="save_photos_failed">Не вдалося зберегти фото. Спробуйте ще раз.</string>
     <string name="video_player">Відеоплеєр</string>
     <string name="image_viewer">Перегляд зображень</string>
@@ -324,25 +299,17 @@
     <string name="contact_keep_one_per_group">Залишати один контакт у групі</string>
     <string name="contact_keep_one_per_group_desc">Автоматично вибирає зайві дублікати та залишає перший контакт у кожній групі.</string>
     <string name="contact_duplicate_group_header">%1$s · контактів: %2$d</string>
-    <string name="contact_delete_selected">Видалити вибрані (%1$d)</string>
     <string name="compressor">Стиснення</string>
     <string name="video_compressor">Стиснення відео</string>
-    <string name="before">До</string>
     <string name="original">Оригінал</string>
-    <string name="pixel_perfect">Ідеальна якість</string>
-    <string name="after">Після</string>
     <string name="compressed">Стиснуто</string>
     <string name="low">Низька</string>
     <string name="medium">Середня</string>
     <string name="high">Висока</string>
-    <string name="start_compress">Почати стиснення</string>
-    <string name="great_save">Чудово! Ви можете заощадити %1$s</string>
     <string name="compression_complete">Стиснення завершено!</string>
     <string name="compressing_video">Стиснення відео…</string>
     <string name="compressing_video_hint">Не закривайте застосунок до завершення</string>
     <string name="compression_ready_hint">Стиснене відео готове</string>
-    <string name="save_now">Заощадити %1$s зараз</string>
-    <string name="compress_success_hint">Залиште нову версію та видаліть оригінал, щоб звільнити місце.</string>
     <string name="keep_both">Залишити обидва</string>
     <string name="delete_original_photo">Видалити оригінальне фото</string>
     <string name="delete_original_video">Видалити оригінальне відео</string>
@@ -350,7 +317,6 @@
 
     <string name="upgrade_restore_success">Покупки відновлено</string>
     <string name="upgrade_restore_empty">Немає покупок для відновлення</string>
-    <string name="smart_cleaning_desc">Знайдено непотрібні файли - перегляньте та очистіть їх, щоб звільнити місце</string>
     <string name="home_sub_title"><![CDATA[Очищення та прискорення]]></string>
     <string name="phone">Телефон</string>
     <string name="no_data">Немає даних</string>
@@ -408,14 +374,11 @@
     <string name="accessibility_step_toggle">Увімкніть перемикач &lt;b&gt;Увімк.&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Виберіть &lt;b&gt;Дозволити&lt;/b&gt;</string>
     <string name="go_to_settings">Перейти до налаштувань</string>
-    <string name="process_manager_success_message">Зупинено застосунків: %1$d</string>
     <string name="hibernating_app_progress">Зупинка застосунку %1$d з %2$d</string>
     <string name="force_stop_accessibility_description">Дозволяє функції «Присипляння застосунків» натискати «Примусово зупинити», а «Очищенню» — «Очистити кеш» і «Очистити пам’ять» у налаштуваннях застосунків під час автоматичного очищення.</string>
 
-    <string name="property_settings">Налаштування</string>
     <string name="share_apk">Поділитися APK</string>
     <string name="google_play">Google Play</string>
-    <string name="open">Відкрити</string>
     <string name="unable_to_share_apk">Не вдалося поділитися APK</string>
     <string name="unable_to_open_app">Не вдалося відкрити цей застосунок</string>
 
@@ -449,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">Видаліть минулі, повторювані та без назви події</string>
     <string name="delete">Видалити</string>
     <string name="delete_dialog_calendar_message">Вибрані події буде видалено з календаря, і їх не можна буде відновити.</string>
-    <string name="calendar_permission_required">Дозвольте доступ до календаря, щоб ми знайшли події на цьому пристрої.</string>
     <string name="calendar_event_untitled">Подія без назви</string>
     <string name="calendar_category_untitled">Події без назви</string>
     <string name="calendar_category_untitled_desc">Збережені без назви, яка б пояснювала призначення</string>
@@ -457,12 +419,6 @@
     <string name="calendar_category_repeating_desc">Серії, що повторюються щотижня або щомісяця</string>
     <string name="calendar_category_past">Минулі події</string>
     <string name="calendar_category_past_desc">Уже відбулися, але досі в календарі</string>
-    <string name="calendar_event_date_time_format">d MMM yyyy, HH:mm</string>
-    <string name="calendar_event_date_format">d MMM yyyy</string>
-    <string name="calendar_repeat_daily">Повторювати щодня</string>
-    <string name="calendar_repeat_weekly">Повторювати щотижня</string>
-    <string name="calendar_repeat_monthly">Повторювати щомісяця</string>
-    <string name="calendar_repeat_yearly">Повторювати щороку</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">", "</string>
     <string name="calendar_day_sun">нд</string>

@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">AI Telefonrenser: Junk-fjerner</string>
     <string name="skip">Spring over</string>
-    <string name="next">Næste</string>
     <string name="get_started">Kom i gang</string>
     <string name="item_home">Hjem</string>
     <string name="item_tool">Værktøjer</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">Historik, cookies, logins og webstedsdata</string>
     <string name="browser_data_warning_title">Vil du rydde browserdata?</string>
     <string name="browser_data_warning_message">Alt, der er gemt af de valgte browsere, slettes permanent, herunder historik, cookies, gemte logins, åbne faner og indstillinger. Data, der er synkroniseret med din konto, påvirkes ikke.</string>
-    <string name="cleaning_junk_files">Sletter uønskede filer…</string>
     <string name="cleaning_app_cache_progress">Rydder app-cache %1$d af %2$d</string>
     <string name="cleaning_browser_data_progress">Rydder browserdata %1$d af %2$d</string>
     <string name="automation_keep_hands_off">Rør ikke skærmen. Vi bringer dig tilbage, når det er færdigt.</string>
@@ -47,30 +45,19 @@
     <string name="junk_group_safe_to_clean">Sikkert at rense</string>
     <string name="junk_group_auto_clean">Automatisk rensning</string>
     <string name="junk_group_review_first">Gennemgå først</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="one">%1$d/%2$d element</item>
-        <item quantity="other">%1$d/%2$d elementer</item>
-    </plurals>
-    <string name="clean_button">Ryd %1$s op</string>
     <string name="never_used">Aldrig brugt</string>
     <string name="installed_apk">Installeret</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">Lydfiler</string>
     <string name="video">Videoer</string>
 
-    <string name="apk_files">APK-filer</string>
     <string name="no_media_found">Ingen %1$s fundet</string>
 
     <string name="back">Tilbage</string>
     <string name="images">Billeder</string>
     <string name="files">Filer</string>
-    <string name="wa_memory_used">Lager brugt af WhatsApp</string>
-    <string name="wa_storage_of_device">af %1$s enhedslager</string>
-    <string name="size_label">Størrelse %1$s</string>
     <string name="scanning">Scanner…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">Ryd op</string>
     <string name="home_junk_storage_usage">%1$s af %2$s</string>
     <string name="see_all">Se alle</string>
     <string name="no_wa_media_found">Ingen %1$s fundet i WhatsApp</string>
@@ -80,14 +67,11 @@
     <string name="sent">Sendt</string>
     <string name="select_all">Vælg alle</string>
     <string name="n_selected">%1$d valgt</string>
-    <string name="delete_button">Slet (%1$s)</string>
-    <string name="compress_save">Komprimer og gem (%1$s)</string>
     <string name="uninstall_button">Afinstaller</string>
     <string name="clear_selection">Ryd markering</string>
     <string name="sort_by">Sortér efter: %1$s</string>
     <string name="sort_by_size">Størrelse</string>
     <string name="sort_by_date">Dato</string>
-    <string name="sort_by_usage">Forbrug</string>
     <string name="filter_by">Filtrér efter: %1$s</string>
     <string name="filter_all_files">Alle filer</string>
     <string name="filter_pdf">PDF</string>
@@ -107,7 +91,6 @@
     <string name="delete_dialog_message">Er du sikker på, at du vil slette disse filer permanent?</string>
     <string name="delete_dialog_confirm">Slet</string>
     <string name="delete_dialog_confirm_countdown">Slet (%1$d s)</string>
-    <string name="deletion_success_freed">Frigjort</string>
 
     <string name="widget_phone_cleaner">Phone Cleaner</string>
     <string name="widget_phone_cleaner_desc">Effektiv widget til hurtigt at frigøre plads</string>
@@ -154,7 +137,6 @@
     <string name="n_videos_total">%1$d videoer · %2$s</string>
     <string name="dup_audios">Dublerede lydfiler</string>
     <string name="dup_files">Dublerede filer</string>
-    <string name="keep_best_shots">Behold de bedste billeder</string>
     <string name="no_duplicate_photos">Ingen dublerede billeder fundet</string>
     <string name="no_similar_photos">Ingen lignende billeder fundet</string>
     <string name="no_blur_photos">Ingen slørede billeder fundet</string>
@@ -178,7 +160,6 @@
     <string name="permission_notification_access_message">Tilladelse kræves for at læse og blokere notifikationer.</string>
     <string name="permission_calendar_title">Adgang til kalender kræves</string>
     <string name="permission_calendar_message">Find gamle begivenheder, fødselsdage og påmindelser, der roder i din kalender.</string>
-    <string name="go">Gå til</string>
     <string name="allow">Tillad</string>
 
     <string name="tool_remove_duplicate">Fjern dubletter</string>
@@ -218,7 +199,6 @@
     <string name="battery_optimize_now">Optimer nu</string>
     <string name="battery_optimizing">Optimerer…</string>
     <string name="battery_select_steps">Vælg optimeringer</string>
-    <string name="battery_select_steps_desc">Vælg, hvad der skal anvendes, og fortsæt</string>
     <string name="battery_tips_title">Batteritips</string>
     <string name="battery_tip_low">Lavt batteri — optimer indstillinger, og brug skærmen mindre</string>
     <string name="battery_tip_high_temp">Enheden er varm — tag opladeren ud, luk tunge apps, og lad den køle af</string>
@@ -264,15 +244,12 @@
     <string name="speed_test_download">Download</string>
     <string name="speed_test_upload">Upload</string>
     <string name="speed_test_try_again">Prøv igen</string>
-    <string name="processing">Behandler</string>
     <string name="wa_cleaner_desc">Frigør plads fra chats, billeder, videoer &amp; dokumenter</string>
     <string name="file_cleaner_desc">Find store filer, der stille fylder dit lager op</string>
     <string name="clean">Ryd op</string>
     <string name="clean_now">Ryd op nu</string>
     <string name="app_cleaner_desc">Se, hvilke apps der bruger mest lager og skærmtid</string>
     <string name="compress">Komprimer</string>
-    <string name="compress_level">%1$s%% komprimering</string>
-    <string name="save_size">Spar %1$s</string>
     <string name="save_photos_failed">Billederne kunne ikke gemmes. Prøv igen.</string>
     <string name="video_player">Videoafspiller</string>
     <string name="image_viewer">Billedviser</string>
@@ -322,25 +299,17 @@
     <string name="contact_keep_one_per_group">Behold én kontakt pr. gruppe</string>
     <string name="contact_keep_one_per_group_desc">Vælger automatisk de ekstra dubletter og beholder den første kontakt i hver gruppe.</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d kontakter</string>
-    <string name="contact_delete_selected">Slet valgte (%1$d)</string>
     <string name="compressor">Komprimering</string>
     <string name="video_compressor">Videokomprimering</string>
-    <string name="before">Før</string>
     <string name="original">Original</string>
-    <string name="pixel_perfect">Pixelperfekt</string>
-    <string name="after">Efter</string>
     <string name="compressed">Komprimeret</string>
     <string name="low">Lav</string>
     <string name="medium">Middel</string>
     <string name="high">Høj</string>
-    <string name="start_compress">Start komprimering</string>
-    <string name="great_save">Fedt! Du kan spare %1$s</string>
     <string name="compression_complete">Komprimering fuldført!</string>
     <string name="compressing_video">Komprimerer video…</string>
     <string name="compressing_video_hint">Hold appen åben, indtil den er færdig</string>
     <string name="compression_ready_hint">Din komprimerede video er klar</string>
-    <string name="save_now">Spar %1$s nu</string>
-    <string name="compress_success_hint">Behold den nye version, og slet originalen for at frigøre plads.</string>
     <string name="keep_both">Behold begge</string>
     <string name="delete_original_photo">Slet originalbilledet</string>
     <string name="delete_original_video">Slet originalvideoen</string>
@@ -348,7 +317,6 @@
 
     <string name="upgrade_restore_success">Køb gendannet</string>
     <string name="upgrade_restore_empty">Ingen køb fundet</string>
-    <string name="smart_cleaning_desc">Skrald fundet – gennemgå elementerne, og ryd op for at frigøre plads</string>
     <string name="home_sub_title">Cleaner &amp; Booster</string>
     <string name="phone">Telefon</string>
     <string name="no_data">Ingen data</string>
@@ -406,14 +374,11 @@
     <string name="accessibility_step_toggle">Slå kontakten &lt;b&gt;Til&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Vælg &lt;b&gt;Tillad&lt;/b&gt;</string>
     <string name="go_to_settings">Gå til Indstillinger</string>
-    <string name="process_manager_success_message">%1$d apps stoppet</string>
     <string name="hibernating_app_progress">Sætter app i dvale %1$d af %2$d</string>
     <string name="force_stop_accessibility_description">Lader Dvale-apps trykke på Tving stop, og Junk Cleaner trykke på Ryd cache og Ryd lagerplads i appindstillinger under automatisk rengøring.</string>
 
-    <string name="property_settings">Indstillinger</string>
     <string name="share_apk">Del APK</string>
     <string name="google_play">Google Play</string>
-    <string name="open">Åbn</string>
     <string name="unable_to_share_apk">APK-filen kunne ikke deles</string>
     <string name="unable_to_open_app">Denne app kunne ikke åbnes</string>
 
@@ -447,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">Ryd tidligere, gentagne og unavngivne begivenheder</string>
     <string name="delete">Slet</string>
     <string name="delete_dialog_calendar_message">De valgte begivenheder fjernes fra din kalender og kan ikke gendannes.</string>
-    <string name="calendar_permission_required">Giv adgang til kalenderen, så vi kan finde begivenhederne på denne enhed.</string>
     <string name="calendar_event_untitled">Unavngiven begivenhed</string>
     <string name="calendar_category_untitled">Unavngivne begivenheder</string>
     <string name="calendar_category_untitled_desc">Gemt uden et navn, der fortæller, hvad de var til</string>
@@ -455,12 +419,6 @@
     <string name="calendar_category_repeating_desc">Serier, der vender tilbage hver uge eller måned</string>
     <string name="calendar_category_past">Tidligere begivenheder</string>
     <string name="calendar_category_past_desc">Allerede overstået og stadig i din kalender</string>
-    <string name="calendar_event_date_time_format">d. MMM yyyy · HH:mm</string>
-    <string name="calendar_event_date_format">d. MMM yyyy</string>
-    <string name="calendar_repeat_daily">Gentag dagligt</string>
-    <string name="calendar_repeat_weekly">Gentag ugentligt</string>
-    <string name="calendar_repeat_monthly">Gentag månedligt</string>
-    <string name="calendar_repeat_yearly">Gentag årligt</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">", "</string>
     <string name="calendar_day_sun">Søn</string>

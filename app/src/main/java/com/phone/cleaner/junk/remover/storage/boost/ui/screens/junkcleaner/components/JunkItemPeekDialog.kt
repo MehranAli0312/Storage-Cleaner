@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -238,7 +239,7 @@ private fun InfoBlock(label: String, value: String, maxLines: Int = 1) {
         )
         Text(
             text = value,
-            modifier = Modifier.padding(top = 2.dp),
+            modifier = Modifier.padding(top = 2.dp).then(if (maxLines == 1) Modifier.basicMarquee() else Modifier),
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontSize = 12.5.sp,
                 fontWeight = FontWeight.SemiBold,

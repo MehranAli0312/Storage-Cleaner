@@ -1,5 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.data.contact.local
 
+import android.content.ContentProviderOperation
+import android.content.ContentResolver
 import android.content.ContentUris
 import android.content.Context
 import android.database.ContentObserver
@@ -28,6 +30,7 @@ class ContactsLocalDataSource(
 
     private companion object {
         const val CONTACT_BATCH_SIZE = 120
+        const val DELETE_BATCH_SIZE = 100
         const val CHANGE_DEBOUNCE_MS = 700L
     }
 
@@ -124,25 +127,39 @@ class ContactsLocalDataSource(
         }
     }.flowOn(Dispatchers.IO)
 
-    suspend fun deleteContacts(contactIds: Set<Long>): Int = withContext(Dispatchers.IO) {
-        if (contactIds.isEmpty()) return@withContext 0
-        if (!hasWritePermission()) return@withContext 0
+    suspend fun deleteContacts(
+        contactIds: Set<Long>,
+        onProgress: (processed: Int) -> Unit,
+    ): Set<Long> = withContext(Dispatchers.IO) {
+        if (contactIds.isEmpty()) return@withContext emptySet()
+        if (!hasWritePermission()) return@withContext emptySet()
 
-        var deleted = 0
         val resolver = appContext.contentResolver
-        contactIds.forEach { contactId ->
-            val uri = ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId)
-            val removed = try {
-                resolver.delete(uri, null, null)
-            } catch (_: SecurityException) {
-                0
-            }
-            if (removed > 0) {
-                deleted++
-            }
+        val deletedIds = mutableSetOf<Long>()
+        var processed = 0
+        contactIds.chunked(DELETE_BATCH_SIZE).forEach { batch ->
+            deletedIds += deleteContactBatch(resolver, batch)
+            processed += batch.size
+            onProgress(processed)
         }
-        deleted
+        deletedIds
     }
+
+    private fun deleteContactBatch(resolver: ContentResolver, contactIds: List<Long>): List<Long> {
+        val operations = contactIds.mapTo(ArrayList(contactIds.size)) { contactId ->
+            ContentProviderOperation.newDelete(contactUri(contactId)).build()
+        }
+        val results = runCatching { resolver.applyBatch(ContactsContract.AUTHORITY, operations) }
+            .getOrNull()
+            ?: return contactIds.filter { deleteContact(resolver, it) }
+        return contactIds.filterIndexed { index, _ -> (results.getOrNull(index)?.count ?: 0) > 0 }
+    }
+
+    private fun deleteContact(resolver: ContentResolver, contactId: Long): Boolean =
+        runCatching { resolver.delete(contactUri(contactId), null, null) > 0 }.getOrDefault(false)
+
+    private fun contactUri(contactId: Long): Uri =
+        ContentUris.withAppendedId(ContactsContract.Contacts.CONTENT_URI, contactId)
 
     private data class ContactLookupMaps(
         val phones: Map<Long, String>,

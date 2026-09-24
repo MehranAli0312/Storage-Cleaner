@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -25,7 +26,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -85,7 +85,7 @@ fun HomeJunkStatTile(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.basicMarquee(),
         )
 
         Spacer(modifier = Modifier.height(4.dp))
@@ -163,7 +163,7 @@ private fun TileValueText(
             color = color,
         ),
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.basicMarquee(),
     )
 }
 

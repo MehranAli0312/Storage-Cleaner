@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,7 +28,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -113,10 +113,9 @@ private fun ScanningSummary(uiState: JunkCleanerUiState) {
                 stringResource(R.string.home_hero_stage_progress, currentIndex + 1, stages.size),
                 stringResource(currentStage.homeStyle.titleRes),
             ),
-            modifier = Modifier.padding(top = 10.dp),
+            modifier = Modifier.padding(top = 10.dp).basicMarquee(),
             style = heroTextStyle(fontSize = 11.sp, fontWeight = FontWeight.Bold),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }

@@ -7,13 +7,14 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -34,8 +35,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,7 +44,7 @@ import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 
 private val HeroShape = RoundedCornerShape(24.dp)
 private val ChipShape = RoundedCornerShape(10.dp)
-private val DefaultHeroHeight = 140.dp
+private val HeroVerticalPadding = 18.dp
 private val TrailingWidth = 118.dp
 private const val SECONDARY_TEXT_ALPHA = 0.85f
 private const val CHIP_ALPHA = 0.18f
@@ -56,14 +55,12 @@ private const val BUBBLE_ALPHA = 0.08f
 internal fun DuplicateHeroSurface(
     gradient: List<Color>,
     modifier: Modifier = Modifier,
-    height: Dp = DefaultHeroHeight,
     content: @Composable RowScope.() -> Unit,
 ) {
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .height(height)
             .pressTilt()
             .shadow(
                 elevation = 10.dp,
@@ -84,8 +81,9 @@ internal fun DuplicateHeroSurface(
         }
         Row(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(start = 18.dp, end = 10.dp),
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .padding(start = 18.dp, end = 10.dp, top = HeroVerticalPadding, bottom = HeroVerticalPadding),
             verticalAlignment = Alignment.CenterVertically,
             content = content,
         )
@@ -134,7 +132,7 @@ private fun HeroIdleSummary(reclaimableBytes: Long, summary: String) {
             text = summary,
             style = heroSecondaryStyle(),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.basicMarquee(),
         )
         Text(
             text = stringResource(R.string.media_group_best_kept_safe),

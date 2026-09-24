@@ -4,6 +4,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -171,7 +172,7 @@ private fun AppPeekCard(
                         color = colorScheme.onBackground,
                     ),
                     maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.basicMarquee()
                 )
                 Text(
                     text = packageName,
@@ -233,30 +234,32 @@ private fun PeekStat(
                 color = colorScheme.onSurfaceVariant,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.basicMarquee()
         )
         Text(
             text = stat.value,
-            modifier = Modifier.padding(top = 6.dp),
+            modifier = Modifier
+                .padding(top = 6.dp)
+                .basicMarquee(),
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Black,
                 color = colorScheme.onBackground,
             ),
             maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
         )
         if (stat.caption != null) {
             Text(
                 text = stat.caption,
-                modifier = Modifier.padding(top = 2.dp),
+                modifier = Modifier
+                    .padding(top = 2.dp)
+                    .basicMarquee(),
                 style = MaterialTheme.typography.labelSmall.copy(
                     fontSize = 10.5.sp,
                     fontWeight = FontWeight.SemiBold,
                     color = colorScheme.onSurfaceVariant,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -278,7 +281,10 @@ private fun AppPeekActionsCard(
     ) {
         actions.forEachIndexed { index, action ->
             if (index > 0) {
-                HorizontalDivider(modifier = Modifier.padding(start = 66.dp, end = 16.dp), color = dividerColor)
+                HorizontalDivider(
+                    modifier = Modifier.padding(start = 66.dp, end = 16.dp),
+                    color = dividerColor
+                )
             }
             PeekActionRow(
                 action = action,
@@ -320,14 +326,13 @@ private fun PeekActionRow(
         Spacer(modifier = Modifier.width(14.dp))
         Text(
             text = action.label,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).basicMarquee(),
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
                 color = action.labelColor ?: MaterialTheme.colorScheme.onBackground,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
         if (action.trailing != null) {
             Text(

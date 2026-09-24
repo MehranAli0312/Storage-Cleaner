@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.comp
 
 import android.os.Environment
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -171,14 +172,13 @@ private fun FileTexts(
         )
         Text(
             text = meta,
-            modifier = Modifier.padding(top = 3.dp),
+            modifier = Modifier.padding(top = 3.dp).basicMarquee(),
             style = MaterialTheme.typography.labelSmall.copy(
                 fontSize = 11.5.sp,
                 fontWeight = FontWeight.Medium,
                 color = colorScheme.onSurfaceVariant,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
     }
 }

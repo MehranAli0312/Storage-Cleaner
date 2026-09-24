@@ -3,10 +3,11 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanerOperationKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaEntity
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.WhatsAppMediaUseCase
-import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
-import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.states.WhatsAppMediaLoadingState
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import kotlinx.coroutines.Dispatchers
@@ -20,7 +21,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class WhatsAppMediaVM(
-    private val whatsAppMediaUseCase: WhatsAppMediaUseCase
+    private val whatsAppMediaUseCase: WhatsAppMediaUseCase,
+    private val deleteFilesUseCase: DeleteFilesUseCase,
+    private val cleanerSession: CleanerSession,
 ) : ViewModel() {
 
     private var loadingImagesJob: Job? = null
@@ -331,12 +334,9 @@ class WhatsAppMediaVM(
         }
     }
 
-    fun deleteFiles(
-        paths: List<String>,
-        onResult: (DeleteResult) -> Unit = {},
-    ) {
-        viewModelScope.launch {
-            val result = FileDeleter.deleteFiles(paths)
+    fun deleteFiles(paths: List<String>): Boolean =
+        cleanerSession.start(CleanerOperationKind.WHATSAPP_MEDIA, paths.size) { onProgress ->
+            val result = deleteFilesUseCase(paths, onProgress)
             val deletedSet = result.deletedPaths.toHashSet()
 
             receivedImagesCache.removeAll { it.path in deletedSet }
@@ -367,9 +367,8 @@ class WhatsAppMediaVM(
                 )
             }
 
-            onResult(result)
+            result.toCleanResult()
         }
-    }
 
     fun isPermissionGranted(context: Context): Boolean {
         return StoragePermissionCompat.hasStorageAccess(context)

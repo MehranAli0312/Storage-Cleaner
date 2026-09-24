@@ -2,6 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.data.repoImpl
 
 import android.content.Context
 import com.phone.cleaner.junk.remover.storage.boost.domain.mapper.toCleanableItem
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanResult
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanableItem
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategory
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategoryType
@@ -208,57 +209,65 @@ class JunkCleanerRepositoryImpl(
         }
     }
 
-    override suspend fun cleanSelected(): Long {
+    override suspend fun cleanSelected(): CleanResult {
         val categories = _uiState.value.categories
         val selectedFileItems = categories
             .filterNot { it.type.requiresAutomationAccess }
             .flatMap { category -> category.items.filter { it.id in category.selectedIds } }
-        val selectedPaths = selectedFileItems.map { it.id }
-        val emptyContentOnlyPaths = selectedFileItems
-            .filter { it.cleanEmptyDescendantsOnly }
-            .map { it.id }
-            .toSet()
         val selectedAppCaches = categories.filter { it.type == JunkCategoryType.APP_CACHE }.selectedItemIds()
         val selectedBrowsers = categories.filter { it.type == JunkCategoryType.BROWSER_DATA }.selectedItemIds()
+        val selectedCount = selectedFileItems.size + selectedAppCaches.size + selectedBrowsers.size
 
-        val hasNothingSelected = selectedPaths.isEmpty() &&
-            selectedAppCaches.isEmpty() &&
-            selectedBrowsers.isEmpty()
-        if (hasNothingSelected || _uiState.value.isCleaning) return 0L
+        if (selectedCount == 0 || _uiState.value.isCleaning) return CleanResult()
 
-        _uiState.update { it.copy(isCleaning = true, cleaningStage = JunkCleaningStage.DeletingFiles) }
+        _uiState.update {
+            it.copy(
+                isCleaning = true,
+                cleaningStage = JunkCleaningStage.DeletingFiles(current = 0, total = selectedFileItems.size),
+            )
+        }
 
-        val freedBytes = try {
-            var freed = withContext(Dispatchers.IO) {
-                cleanSelectedJunkUseCase.deleteFiles(selectedPaths, emptyContentOnlyPaths)
-            }.freedBytes
+        val result = try {
+            val filesResult = withContext(Dispatchers.IO) {
+                cleanSelectedJunkUseCase.deleteFiles(selectedFileItems) { current, total ->
+                    updateCleaningStage(JunkCleaningStage.DeletingFiles(current, total))
+                }
+            }
+            var freed = filesResult.freedBytes
+            var cleaned = filesResult.deletedCount
             var isStoppedByUser = false
 
             if (selectedAppCaches.isNotEmpty()) {
-                val result = appCacheUseCase.clearCaches(selectedAppCaches) { current, total ->
+                val cacheResult = appCacheUseCase.clearCaches(selectedAppCaches) { current, total ->
                     updateCleaningStage(JunkCleaningStage.ClearingAppCache(current, total))
                 }
-                freed += result.freedBytes
-                isStoppedByUser = result.isStoppedByUser
+                freed += cacheResult.freedBytes
+                cleaned += cacheResult.processedCount
+                isStoppedByUser = cacheResult.isStoppedByUser
             }
 
             if (selectedBrowsers.isNotEmpty() && !isStoppedByUser) {
-                val result = browserDataUseCase.clearData(selectedBrowsers) { current, total ->
+                val browserResult = browserDataUseCase.clearData(selectedBrowsers) { current, total ->
                     updateCleaningStage(JunkCleaningStage.ClearingBrowserData(current, total))
                 }
-                freed += result.freedBytes
+                freed += browserResult.freedBytes
+                cleaned += browserResult.processedCount
             }
-            freed
+            CleanResult(
+                deletedCount = cleaned,
+                failedCount = selectedCount - cleaned,
+                freedBytes = freed,
+            )
         } finally {
             _uiState.update { it.copy(isCleaning = false, cleaningStage = null) }
         }
 
-        _uiState.update { it.copy(lastFreedBytes = freedBytes) }
+        _uiState.update { it.copy(lastFreedBytes = result.freedBytes) }
         junkTreeScanUseCase.invalidate()
         appCacheUseCase.invalidate()
         browserDataUseCase.invalidate()
         scanAll()
-        return freedBytes
+        return result
     }
 
     private fun updateCleaningStage(stage: JunkCleaningStage) {

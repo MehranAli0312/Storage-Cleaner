@@ -4,12 +4,13 @@ import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanerOperationKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DuplicateDocumentGroup
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AllDocumentsUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
-import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
-import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateDocumentUiState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -22,6 +23,8 @@ import kotlinx.coroutines.launch
 class DuplicateFileViewModel(
     private val getAllDocumentsUseCase: AllDocumentsUseCase,
     private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
+    private val deleteFilesUseCase: DeleteFilesUseCase,
+    private val cleanerSession: CleanerSession,
 ) : ViewModel() {
 
     private val _uiState =
@@ -105,12 +108,10 @@ class DuplicateFileViewModel(
         }.toSet()
     }
 
-    fun deleteSelected(onDone: (DeleteResult) -> Unit = {}) {
+    fun deleteSelected(): Boolean {
         val paths = _selectedPaths.value.toList()
-        if (paths.isEmpty()) return
-
-        viewModelScope.launch {
-            val result = FileDeleter.deleteFiles(paths)
+        return cleanerSession.start(CleanerOperationKind.FILES, paths.size) { onProgress ->
+            val result = deleteFilesUseCase(paths, onProgress)
             val deleted = result.deletedPaths.toHashSet()
 
             val content = _uiState.value as? DuplicateDocumentUiState.Content
@@ -123,7 +124,7 @@ class DuplicateFileViewModel(
                 _uiState.value = DuplicateDocumentUiState.Content(remainingGroups)
             }
             _selectedPaths.update { it - deleted }
-            onDone(result)
+            result.toCleanResult()
         }
     }
 

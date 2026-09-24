@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,7 +28,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -70,14 +70,13 @@ internal fun DuplicateCategoryCard(
         }
         Text(
             text = stringResource(item.category.titleRes),
-            modifier = Modifier.padding(top = 10.dp),
+            modifier = Modifier.padding(top = 10.dp).basicMarquee(),
             style = MaterialTheme.typography.titleSmall.copy(
                 fontSize = 13.5.sp,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
             ),
             maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
         )
         AnimatedContent(
             targetState = item.status,
@@ -151,9 +150,8 @@ private fun StatusHeadline(text: String, color: Color, large: Boolean = false) {
             fontWeight = if (large) FontWeight.Black else FontWeight.ExtraBold,
             color = color,
         ),
-        modifier = Modifier.padding(vertical = if (large) 0.dp else 4.dp),
+        modifier = Modifier.padding(vertical = if (large) 0.dp else 4.dp).basicMarquee(),
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
     )
 }
 
@@ -166,7 +164,7 @@ private fun StatusCaption(text: String) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
         maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.basicMarquee(),
     )
 }
 

@@ -24,7 +24,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectAllAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectionDeleteBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToCleanerProcessing
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactFeatureMessageState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactListShimmer
@@ -147,14 +147,8 @@ fun DuplicateContactsScreen(
         onDismiss = { showDeleteDialog = false },
         onConfirm = {
             showDeleteDialog = false
-            viewModel.deleteSelected(context) { deletedCount ->
-                if (deletedCount > 0) {
-                    navController.navigateToSuccess(
-                        deletedCount = deletedCount,
-                        freedBytes = 0L,
-                        callerRoute = NavRoute.ContactsScreenRoute.route,
-                    )
-                }
+            if (viewModel.deleteSelected(context)) {
+                navController.navigateToCleanerProcessing(NavRoute.ContactsScreenRoute.route)
             }
         },
     )

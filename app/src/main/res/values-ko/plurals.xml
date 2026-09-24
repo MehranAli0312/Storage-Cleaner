@@ -1,9 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <plurals name="deletion_success_deleted_items">
-        <item quantity="one">삭제된 항목</item>
-        <item quantity="other">삭제된 항목</item>
-    </plurals>
     <plurals name="contact_backup_count_header">
         <item quantity="one">백업 %1$d개</item>
         <item quantity="other">백업 %1$d개</item>

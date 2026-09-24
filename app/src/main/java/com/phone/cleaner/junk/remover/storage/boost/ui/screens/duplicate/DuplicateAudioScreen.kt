@@ -8,7 +8,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.OnResumeEffect
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToCleanerProcessing
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.rememberCallerRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models.DuplicateCopyKind
@@ -47,15 +47,7 @@ fun DuplicateAudioScreen(
         onSelectAll = vm::selectAll,
         onClearSelection = vm::clearSelection,
         onDelete = {
-            vm.deleteSelected { result ->
-                if (result.deletedCount > 0) {
-                    navController.navigateToSuccess(
-                        deletedCount = result.deletedCount,
-                        freedBytes = result.freedBytes,
-                        callerRoute = returnRoute,
-                    )
-                }
-            }
+            if (vm.deleteSelected()) navController.navigateToCleanerProcessing(returnRoute)
         },
     )
 }

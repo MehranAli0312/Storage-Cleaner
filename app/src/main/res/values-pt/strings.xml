@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">Limpador de Telemóvel com IA: Remove Lixo</string>
     <string name="skip">Ignorar</string>
-    <string name="next">Seguinte</string>
     <string name="get_started">Começar</string>
     <string name="item_home">Início</string>
     <string name="item_tool">Ferramentas</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">Histórico, cookies, logins e dados de sites</string>
     <string name="browser_data_warning_title">Limpar dados do navegador?</string>
     <string name="browser_data_warning_message">Tudo o que os navegadores selecionados armazenaram será excluído permanentemente, incluindo histórico, cookies, logins salvos, guias abertas e configurações. Os dados sincronizados com sua conta não são afetados.</string>
-    <string name="cleaning_junk_files">Excluindo arquivos inúteis…</string>
     <string name="cleaning_app_cache_progress">Limpando cache de apps %1$d de %2$d</string>
     <string name="cleaning_browser_data_progress">Limpando dados do navegador %1$d de %2$d</string>
     <string name="automation_keep_hands_off">Não toque na tela. Vamos trazer você de volta quando terminar.</string>
@@ -47,30 +45,19 @@
     <string name="junk_group_safe_to_clean">Seguro para limpar</string>
     <string name="junk_group_auto_clean">Limpeza automática</string>
     <string name="junk_group_review_first">Rever primeiro</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="one">%1$d/%2$d item</item>
-        <item quantity="other">%1$d/%2$d itens</item>
-    </plurals>
-    <string name="clean_button">Limpar %1$s</string>
     <string name="never_used">Nunca usada</string>
     <string name="installed_apk">Instalada</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">Áudios</string>
     <string name="video">Vídeos</string>
 
-    <string name="apk_files">Ficheiros APK</string>
     <string name="no_media_found">Nenhum %1$s encontrado</string>
 
     <string name="back">Voltar</string>
     <string name="images">Imagens</string>
     <string name="files">Ficheiros</string>
-    <string name="wa_memory_used">Memória utilizada pelo WhatsApp</string>
-    <string name="wa_storage_of_device">de %1$s do armazenamento do dispositivo</string>
-    <string name="size_label">Tamanho %1$s</string>
     <string name="scanning">A analisar…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">Limpar</string>
     <string name="home_junk_storage_usage">%1$s de %2$s</string>
     <string name="see_all">Ver tudo</string>
     <string name="no_wa_media_found">Nenhum %1$s encontrado no WhatsApp</string>
@@ -80,14 +67,11 @@
     <string name="sent">Enviados</string>
     <string name="select_all">Selecionar tudo</string>
     <string name="n_selected">%1$d selecionados</string>
-    <string name="delete_button">Eliminar (%1$s)</string>
-    <string name="compress_save">Comprimir e guardar (%1$s)</string>
     <string name="uninstall_button">Desinstalar</string>
     <string name="clear_selection">Limpar seleção</string>
     <string name="sort_by">Ordenar por: %1$s</string>
     <string name="sort_by_size">Tamanho</string>
     <string name="sort_by_date">Data</string>
-    <string name="sort_by_usage">Utilização</string>
     <string name="filter_by">Filtrar por: %1$s</string>
     <string name="filter_all_files">Todos os ficheiros</string>
     <string name="filter_pdf">PDF</string>
@@ -107,7 +91,6 @@
     <string name="delete_dialog_message">Tem a certeza de que quer eliminar permanentemente estes ficheiros?</string>
     <string name="delete_dialog_confirm">Eliminar</string>
     <string name="delete_dialog_confirm_countdown">Eliminar (%1$d s)</string>
-    <string name="deletion_success_freed">Libertado</string>
 
     <string name="widget_phone_cleaner">Limpador de telemóvel</string>
     <string name="widget_phone_cleaner_desc">Widget poderoso para libertar espaço rapidamente</string>
@@ -154,7 +137,6 @@
     <string name="n_videos_total">%1$d vídeos · %2$s</string>
     <string name="dup_audios">Áudios duplicados</string>
     <string name="dup_files">Ficheiros duplicados</string>
-    <string name="keep_best_shots">Manter as melhores fotos</string>
     <string name="no_duplicate_photos">Nenhuma foto duplicada encontrada</string>
     <string name="no_similar_photos">Nenhuma foto semelhante encontrada</string>
     <string name="no_blur_photos">Nenhuma foto desfocada encontrada</string>
@@ -178,7 +160,6 @@
     <string name="permission_notification_access_message">Permissão necessária para ler e bloquear notificações.</string>
     <string name="permission_calendar_title">Acesso ao calendário necessário</string>
     <string name="permission_calendar_message">Encontre eventos antigos, aniversários e lembretes que enchem o seu calendário.</string>
-    <string name="go">Ir</string>
     <string name="allow">Permitir</string>
 
     <string name="tool_remove_duplicate">Remover duplicados</string>
@@ -218,7 +199,6 @@
     <string name="battery_optimize_now">Otimizar agora</string>
     <string name="battery_optimizing">A otimizar…</string>
     <string name="battery_select_steps">Escolher otimizações</string>
-    <string name="battery_select_steps_desc">Selecione o que aplicar e continue</string>
     <string name="battery_tips_title">Dicas de bateria</string>
     <string name="battery_tip_low">Bateria fraca — otimize as definições e reduza o uso do ecrã</string>
     <string name="battery_tip_high_temp">O dispositivo está quente — desligue o carregador, feche apps pesadas e deixe arrefecer</string>
@@ -264,15 +244,12 @@
     <string name="speed_test_download">Transferência</string>
     <string name="speed_test_upload">Envio</string>
     <string name="speed_test_try_again">Tentar novamente</string>
-    <string name="processing">A processar</string>
     <string name="wa_cleaner_desc">Recupere espaço de conversas, fotos, vídeos e documentos</string>
     <string name="file_cleaner_desc">Encontre ficheiros enormes que ocupam o seu armazenamento</string>
     <string name="clean">Limpar</string>
     <string name="clean_now">Limpar agora</string>
     <string name="app_cleaner_desc">Veja que apps ocupam armazenamento e tempo de ecrã</string>
     <string name="compress">Comprimir</string>
-    <string name="compress_level">compressão de %1$s%%</string>
-    <string name="save_size">Poupar %1$s</string>
     <string name="save_photos_failed">Não foi possível guardar as fotos. Tente novamente.</string>
     <string name="video_player">Leitor de vídeo</string>
     <string name="image_viewer">Visualizador de imagens</string>
@@ -322,25 +299,17 @@
     <string name="contact_keep_one_per_group">Manter um contacto por grupo</string>
     <string name="contact_keep_one_per_group_desc">Seleciona automaticamente os duplicados extra e mantém o primeiro contacto de cada grupo.</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d contactos</string>
-    <string name="contact_delete_selected">Eliminar selecionados (%1$d)</string>
     <string name="compressor">Compressor</string>
     <string name="video_compressor">Compressor de vídeo</string>
-    <string name="before">Antes</string>
     <string name="original">Original</string>
-    <string name="pixel_perfect">Qualidade perfeita</string>
-    <string name="after">Depois</string>
     <string name="compressed">Comprimido</string>
     <string name="low">Baixa</string>
     <string name="medium">Média</string>
     <string name="high">Alta</string>
-    <string name="start_compress">Iniciar compressão</string>
-    <string name="great_save">Ótimo! Pode poupar %1$s</string>
     <string name="compression_complete">Compressão concluída!</string>
     <string name="compressing_video">A comprimir vídeo…</string>
     <string name="compressing_video_hint">Mantenha a app aberta até terminar</string>
     <string name="compression_ready_hint">O seu vídeo comprimido está pronto</string>
-    <string name="save_now">Poupe %1$s agora</string>
-    <string name="compress_success_hint">Mantenha a nova versão e elimine a original para libertar espaço.</string>
     <string name="keep_both">Manter ambos</string>
     <string name="delete_original_photo">Eliminar a foto original</string>
     <string name="delete_original_video">Eliminar o vídeo original</string>
@@ -348,7 +317,6 @@
 
     <string name="upgrade_restore_success">Compras restauradas</string>
     <string name="upgrade_restore_empty">Nenhuma compra encontrada</string>
-    <string name="smart_cleaning_desc">Lixo encontrado — reveja os itens e limpe para libertar espaço</string>
     <string name="home_sub_title">Limpador &amp; Otimizador</string>
     <string name="phone">Telemóvel</string>
     <string name="no_data">Sem dados</string>
@@ -406,14 +374,11 @@
     <string name="accessibility_step_toggle">Toque no interruptor para &lt;b&gt;Ativar&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Selecione &lt;b&gt;Permitir&lt;/b&gt;</string>
     <string name="go_to_settings">Ir para Definições</string>
-    <string name="process_manager_success_message">%1$d apps paradas</string>
     <string name="hibernating_app_progress">A hibernar app %1$d de %2$d</string>
     <string name="force_stop_accessibility_description">Permite que Hibernar apps toque em Forçar parada, e que o Limpador toque em Limpar cache e Limpar armazenamento nas configurações dos apps durante a limpeza automática.</string>
 
-    <string name="property_settings">Definições</string>
     <string name="share_apk">Partilhar APK</string>
     <string name="google_play">Google Play</string>
-    <string name="open">Abrir</string>
     <string name="unable_to_share_apk">Não foi possível partilhar o APK</string>
     <string name="unable_to_open_app">Não foi possível abrir esta app</string>
 
@@ -447,7 +412,6 @@
     <string name="tool_calendar_cleaner_desc">Limpe eventos passados, repetidos e sem título</string>
     <string name="delete">Eliminar</string>
     <string name="delete_dialog_calendar_message">Os eventos selecionados serão removidos do calendário e não poderão ser restaurados.</string>
-    <string name="calendar_permission_required">Permita o acesso ao calendário para podermos encontrar os eventos neste dispositivo.</string>
     <string name="calendar_event_untitled">Evento sem título</string>
     <string name="calendar_category_untitled">Eventos sem título</string>
     <string name="calendar_category_untitled_desc">Guardados sem um nome que indique para que serviam</string>
@@ -455,12 +419,6 @@
     <string name="calendar_category_repeating_desc">Séries que se repetem todas as semanas ou meses</string>
     <string name="calendar_category_past">Eventos passados</string>
     <string name="calendar_category_past_desc">Já aconteceram e continuam no calendário</string>
-    <string name="calendar_event_date_time_format">d MMM yyyy · HH:mm</string>
-    <string name="calendar_event_date_format">d MMM yyyy</string>
-    <string name="calendar_repeat_daily">Repetir diariamente</string>
-    <string name="calendar_repeat_weekly">Repetir semanalmente</string>
-    <string name="calendar_repeat_monthly">Repetir mensalmente</string>
-    <string name="calendar_repeat_yearly">Repetir anualmente</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">", "</string>
     <string name="calendar_day_sun">Dom</string>

@@ -2,16 +2,18 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 
 import android.content.Context
 import androidx.lifecycle.ViewModel
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanerOperationKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupScanKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.PhotoGroupSummary
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRepository
-import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import com.phone.cleaner.junk.remover.storage.boost.util.states.DuplicateMediaUiState
 import kotlinx.coroutines.flow.StateFlow
 
 abstract class PhotoGroupViewModel(
     private val photoGroupScanRepository: PhotoGroupScanRepository,
     private val scanKind: PhotoGroupScanKind,
+    private val cleanerSession: CleanerSession,
 ) : ViewModel() {
 
     val uiState: StateFlow<DuplicateMediaUiState> =
@@ -50,11 +52,31 @@ abstract class PhotoGroupViewModel(
         photoGroupScanRepository.setKeepBestShots(scanKind, enabled)
     }
 
-    fun deleteSelected(onDone: (DeleteResult) -> Unit = {}) {
-        photoGroupScanRepository.deleteSelected(scanKind, onDone)
+    fun deleteSelected(): Boolean {
+        val paths = selectedPaths.value.toList()
+        return cleanerSession.start(scanKind.operationKind, paths.size) { onProgress ->
+            photoGroupScanRepository.deleteFiles(scanKind, paths, onProgress).toCleanResult()
+        }
     }
 
     fun dropDeletedPaths(paths: Set<String>) {
         photoGroupScanRepository.dropDeletedPaths(scanKind, paths)
     }
 }
+
+private val PhotoGroupScanKind.operationKind: CleanerOperationKind
+    get() = when (this) {
+        PhotoGroupScanKind.SIMILAR,
+        PhotoGroupScanKind.BLUR_PHOTOS,
+        PhotoGroupScanKind.DUPLICATE,
+        PhotoGroupScanKind.ALL_PHOTOS,
+        PhotoGroupScanKind.SCREENSHOT_PHOTOS,
+        PhotoGroupScanKind.TRASH_PHOTOS,
+        -> CleanerOperationKind.PHOTOS
+
+        PhotoGroupScanKind.DUPLICATE_VIDEO,
+        PhotoGroupScanKind.SIMILAR_VIDEO,
+        PhotoGroupScanKind.ALL_VIDEOS,
+        PhotoGroupScanKind.SCREEN_RECORDINGS,
+        -> CleanerOperationKind.VIDEOS
+    }

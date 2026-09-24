@@ -1,5 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.success.components
 
+import androidx.annotation.PluralsRes
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -70,6 +72,10 @@ internal fun SuccessCelebration(
     deletedCount: Int,
     freedBytes: Long,
     modifier: Modifier = Modifier,
+    @StringRes titleRes: Int = R.string.success_title,
+    @StringRes countCaptionRes: Int = R.string.success_removed_caption,
+    @PluralsRes countRes: Int = R.plurals.success_items_removed_count,
+    @StringRes bodyRes: Int = R.string.success_body,
 ) {
     val accent = AppTheme.extendedColors.accentGreen
     val entry = remember { Animatable(ENTRY_SCALE) }
@@ -110,7 +116,7 @@ internal fun SuccessCelebration(
             )
         }
         Text(
-            text = stringResource(R.string.success_title),
+            text = stringResource(titleRes),
             style = MaterialTheme.typography.headlineMedium.copy(
                 fontSize = 30.sp,
                 fontWeight = FontWeight.Black,
@@ -118,7 +124,7 @@ internal fun SuccessCelebration(
             ),
         )
         Text(
-            text = stringResource(if (showsBytes) R.string.success_freed_caption else R.string.success_removed_caption),
+            text = stringResource(if (showsBytes) R.string.success_freed_caption else countCaptionRes),
             modifier = Modifier.padding(top = 14.dp),
             style = MaterialTheme.typography.labelLarge.copy(
                 fontSize = 13.sp,
@@ -131,7 +137,7 @@ internal fun SuccessCelebration(
                 (freedBytes * countUp.value).toLong().formatStorageSize()
             } else {
                 pluralStringResource(
-                    R.plurals.success_items_removed_count,
+                    countRes,
                     deletedCount,
                     NumberFormat.getIntegerInstance().format((deletedCount * countUp.value).toInt()),
                 )
@@ -145,7 +151,7 @@ internal fun SuccessCelebration(
             maxLines = 1,
         )
         Text(
-            text = stringResource(R.string.success_body),
+            text = stringResource(bodyRes),
             modifier = Modifier.padding(top = 6.dp),
             style = MaterialTheme.typography.bodyMedium.copy(
                 fontSize = 12.5.sp,

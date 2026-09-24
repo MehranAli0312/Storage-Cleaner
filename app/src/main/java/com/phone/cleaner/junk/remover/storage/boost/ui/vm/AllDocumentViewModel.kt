@@ -5,11 +5,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.data.local.MediaLibraryVersionTracker
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AllDocumentEntity
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanerOperationKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
+import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AllDocumentsUseCase
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
-import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
-import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.states.AllDocumentsExtractionState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -21,6 +22,8 @@ import kotlinx.coroutines.launch
 class AllDocumentViewModel(
     private val getAllDocumentsUseCase: AllDocumentsUseCase,
     private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
+    private val deleteFilesUseCase: DeleteFilesUseCase,
+    private val cleanerSession: CleanerSession,
 ) : ViewModel() {
 
     private var loadingJobDocuments: Job? = null
@@ -37,12 +40,9 @@ class AllDocumentViewModel(
         return StoragePermissionCompat.hasStorageAccess(activity)
     }
 
-    fun deleteFiles(
-        paths: List<String>,
-        onResult: (DeleteResult) -> Unit = {},
-    ) {
-        viewModelScope.launch {
-            val result = FileDeleter.deleteFiles(paths)
+    fun deleteFiles(paths: List<String>): Boolean =
+        cleanerSession.start(CleanerOperationKind.FILES, paths.size) { onProgress ->
+            val result = deleteFilesUseCase(paths, onProgress)
             val deletedSet = result.deletedPaths.toHashSet()
 
             if (deletedSet.isNotEmpty()) {
@@ -50,9 +50,8 @@ class AllDocumentViewModel(
                 publishCachedDocuments()
             }
 
-            onResult(result)
+            result.toCleanResult()
         }
-    }
 
     fun cancelDocumentsLoading() {
         loadingJobDocuments?.cancel()

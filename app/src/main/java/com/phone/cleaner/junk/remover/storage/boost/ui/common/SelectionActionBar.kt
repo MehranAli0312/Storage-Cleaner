@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -35,7 +36,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
@@ -151,19 +151,20 @@ private fun SelectionActionBarContent(
                     color = colorScheme.onBackground,
                 ),
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.basicMarquee()
             )
             if (subtitle != null) {
                 Text(
                     text = subtitle,
-                    modifier = Modifier.padding(top = 3.dp),
+                    modifier = Modifier
+                        .padding(top = 3.dp)
+                        .basicMarquee(),
                     style = MaterialTheme.typography.labelMedium.copy(
                         fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold,
                         color = colors.accentGreen,
                     ),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+                    maxLines = 1
                 )
             }
         }
@@ -172,7 +173,12 @@ private fun SelectionActionBarContent(
             modifier = Modifier
                 .height(50.dp)
                 .alpha(if (enabled) 1f else DISABLED_ALPHA)
-                .shadow(elevation = 8.dp, shape = CircleShape, spotColor = actionColor, ambientColor = actionColor)
+                .shadow(
+                    elevation = 8.dp,
+                    shape = CircleShape,
+                    spotColor = actionColor,
+                    ambientColor = actionColor
+                )
                 .clip(CircleShape)
                 .background(actionColor)
                 .then(if (enabled) Modifier.bounceClick(onClick = throttledAction) else Modifier)

@@ -17,7 +17,7 @@ class AppCacheCleaner(
         if (packageNames.isEmpty() || !appCacheScanner.canClean()) return AutomationCleanResult()
 
         val beforeBytes = withContext(Dispatchers.IO) { appCacheScanner.totalCacheBytes(packageNames) }
-        val isStoppedByUser = automationRunner.run(
+        val automationState = automationRunner.run(
             task = CleanerAutomationTask.AppCache,
             packageNames = packageNames,
             perAppTimeoutMs = PER_APP_TIMEOUT_MS,
@@ -27,7 +27,8 @@ class AppCacheCleaner(
 
         return AutomationCleanResult(
             freedBytes = (beforeBytes - afterBytes).coerceAtLeast(0L),
-            isStoppedByUser = isStoppedByUser,
+            processedCount = automationState.processedCount,
+            isStoppedByUser = automationState.isStoppedByUser,
         )
     }
 

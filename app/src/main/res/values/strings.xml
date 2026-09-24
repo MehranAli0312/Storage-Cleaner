@@ -1,7 +1,6 @@
 ﻿<resources>
     <string name="app_name">AI Phone Cleaner: Junk Remover</string>
     <string name="skip">Skip</string>
-    <string name="next">Next</string>
     <string name="get_started">Get Started</string>
     <string name="item_home">Home</string>
     <string name="item_tool">Tools</string>
@@ -36,7 +35,6 @@
     <string name="browser_data_subtitle">History, cookies, logins and site data</string>
     <string name="browser_data_warning_title">Clear browser data?</string>
     <string name="browser_data_warning_message">Everything stored by the selected browsers will be permanently deleted, including history, cookies, saved logins, open tabs and settings. Data synced to your account is not affected.</string>
-    <string name="cleaning_junk_files">Deleting junk files…</string>
     <string name="cleaning_app_cache_progress">Clearing app cache %1$d of %2$d</string>
     <string name="cleaning_browser_data_progress">Clearing browser data %1$d of %2$d</string>
     <string name="automation_keep_hands_off">Please don’t touch the screen. We’ll bring you back when it’s done.</string>
@@ -47,30 +45,19 @@
     <string name="junk_group_safe_to_clean">Safe to Clean</string>
     <string name="junk_group_auto_clean">Auto Clean</string>
     <string name="junk_group_review_first">Review First</string>
-    <string name="junk_category_summary">%1$s/%2$s · %3$s</string>
-    <plurals name="junk_category_item_count">
-        <item quantity="one">%1$d/%2$d item</item>
-        <item quantity="other">%1$d/%2$d items</item>
-    </plurals>
-    <string name="clean_button">Clean %1$s</string>
     <string name="never_used">Never Used</string>
     <string name="installed_apk">Installed</string>
     <string name="apk_file_status">%1$s (%2$s)</string>
     <string name="audio">Audios</string>
     <string name="video">Videos</string>
 
-    <string name="apk_files">APK Files</string>
     <string name="no_media_found">No %1$s found</string>
 
     <string name="back">Back</string>
     <string name="images">Images</string>
     <string name="files">Files</string>
-    <string name="wa_memory_used">WhatsApp Memory Used</string>
-    <string name="wa_storage_of_device">of %1$s device storage</string>
-    <string name="size_label">Size %1$s</string>
     <string name="scanning">Scanning…</string>
     <string name="junk_scan_percent">%1$d%%</string>
-    <string name="home_junk_clean">Clean</string>
     <string name="home_junk_storage_usage">%1$s of %2$s</string>
     <string name="see_all">See All</string>
     <string name="no_wa_media_found">No %1$s found in WhatsApp</string>
@@ -80,15 +67,11 @@
     <string name="sent">Sent</string>
     <string name="select_all">Select All</string>
     <string name="n_selected">%1$d Selected</string>
-    <string name="selected_with_size" translatable="false">%1$s (%2$s)</string>
-    <string name="delete_button">Delete (%1$s)</string>
-    <string name="compress_save">Compress &amp; Save (%1$s)</string>
     <string name="uninstall_button">Uninstall</string>
     <string name="clear_selection">Clear selection</string>
     <string name="sort_by">Sort by: %1$s</string>
     <string name="sort_by_size">Size</string>
     <string name="sort_by_date">Date</string>
-    <string name="sort_by_usage">Usage</string>
     <string name="filter_by">Filter by: %1$s</string>
     <string name="filter_all_files">All Files</string>
     <string name="filter_pdf">PDF</string>
@@ -108,7 +91,6 @@
     <string name="delete_dialog_message">Are you sure you want to permanently delete these files?</string>
     <string name="delete_dialog_confirm">Delete</string>
     <string name="delete_dialog_confirm_countdown">Delete (%1$ds)</string>
-    <string name="deletion_success_freed">Freed up</string>
 
     <string name="widget_phone_cleaner">Phone Cleaner</string>
     <string name="widget_phone_cleaner_desc">Powerful widget to quickly free up space</string>
@@ -155,7 +137,6 @@
     <string name="n_videos_total">%1$d videos · %2$s</string>
     <string name="dup_audios">Duplicate Audios</string>
     <string name="dup_files">Duplicate Files</string>
-    <string name="keep_best_shots">Keep Best Shots</string>
     <string name="looking_good">Looking Good!</string>
     <string name="no_duplicate_photos">No duplicate photos — your gallery looks clean</string>
     <string name="no_similar_photos">No similar photos — everything looks unique</string>
@@ -181,7 +162,6 @@
     <string name="permission_notification_access_message">Permission required to read and block notifications.</string>
     <string name="permission_calendar_title">Calendar Access Needed</string>
     <string name="permission_calendar_message">Find old events, birthdays and reminders cluttering your calendar.</string>
-    <string name="go">Go</string>
     <string name="allow">Allow</string>
 
     <string name="tool_remove_duplicate">Remove Duplicate</string>
@@ -221,7 +201,6 @@
     <string name="battery_optimize_now">Optimize Now</string>
     <string name="battery_optimizing">Optimizing…</string>
     <string name="battery_select_steps">Choose optimizations</string>
-    <string name="battery_select_steps_desc">Pick what to apply, then continue</string>
     <string name="battery_tips_title">Battery Tips</string>
     <string name="battery_tip_low">Battery is low — optimize settings and reduce screen use</string>
     <string name="battery_tip_high_temp">Device is warm — unplug, close heavy apps, and cool down</string>
@@ -275,15 +254,12 @@
     <string name="speed_test_download">Download</string>
     <string name="speed_test_upload">Upload</string>
     <string name="speed_test_try_again">Try Again</string>
-    <string name="processing">Processing</string>
     <string name="wa_cleaner_desc">Reclaim space from chats, photos, videos &amp; docs</string>
     <string name="file_cleaner_desc">Find oversized files quietly draining your storage</string>
     <string name="clean">Clean</string>
     <string name="clean_now">Clean Now</string>
     <string name="app_cleaner_desc">See which apps hog storage and screen time</string>
     <string name="compress">Compress</string>
-    <string name="compress_level">%1$s%% compress</string>
-    <string name="save_size">Save %1$s</string>
     <string name="save_photos_failed">Failed to save photos. Please try again.</string>
     <string name="video_player">Video Player</string>
     <string name="image_viewer">Image Viewer</string>
@@ -333,25 +309,17 @@
     <string name="contact_keep_one_per_group">Keep one contact per group</string>
     <string name="contact_keep_one_per_group_desc">Automatically selects extra duplicates and keeps the first contact in each group.</string>
     <string name="contact_duplicate_group_header">%1$s · %2$d contacts</string>
-    <string name="contact_delete_selected">Delete selected (%1$d)</string>
     <string name="compressor">Compressor</string>
     <string name="video_compressor">Video Compressor</string>
-    <string name="before">Before</string>
     <string name="original">Original</string>
-    <string name="pixel_perfect">Pixel Perfect</string>
-    <string name="after">After</string>
     <string name="compressed">Compressed</string>
     <string name="low">Low</string>
     <string name="medium">Medium</string>
     <string name="high">High</string>
-    <string name="start_compress">Start Compress</string>
-    <string name="great_save">Great! You can save %1$s</string>
     <string name="compression_complete">Compression complete!</string>
     <string name="compressing_video">Compressing video…</string>
     <string name="compressing_video_hint">Please keep the app open until it finishes</string>
     <string name="compression_ready_hint">Your compressed video is ready</string>
-    <string name="save_now">Save %1$s now</string>
-    <string name="compress_success_hint">Keep the new version and delete the original to free up space.</string>
     <string name="keep_both">Keep both</string>
     <string name="delete_original_photo">Delete original photo</string>
     <string name="delete_original_video">Delete original video</string>
@@ -359,7 +327,6 @@
 
     <string name="upgrade_restore_success">Purchases restored</string>
     <string name="upgrade_restore_empty">No purchases found</string>
-    <string name="smart_cleaning_desc">Junk found- Review Items and clean to free up space</string>
     <string name="home_sub_title"><![CDATA[Cleaner & Booster]]></string>
     <string name="phone">Phone</string>
     <string name="no_data">No Data</string>
@@ -406,6 +373,12 @@
     <string name="automatic_mode_message">After you tap Proceed, please do not use your device until the result screen appears.</string>
     <string name="automatic_mode_detail">Selected apps will be force stopped automatically from system settings, one after another.</string>
     <string name="dont_show_this_again">Don\'t show this again</string>
+    <string name="pm_start_step_open_title">Opens app settings</string>
+    <string name="pm_start_step_open_body">App info opens for each selected app</string>
+    <string name="pm_start_step_stop_title">Taps Force stop for you</string>
+    <string name="pm_start_step_stop_body">Done automatically, one app after another</string>
+    <string name="pm_start_step_result_title">Shows your result</string>
+    <string name="pm_start_step_result_body">See how many apps were put to rest</string>
     <string name="stop">Stop</string>
     <string name="proceed">Proceed</string>
     <string name="no_apps_found">No apps found</string>
@@ -417,14 +390,11 @@
     <string name="accessibility_step_toggle">Tap the toggle &lt;b&gt;On&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Select &lt;b&gt;Allow&lt;/b&gt;</string>
     <string name="go_to_settings">Go to Settings</string>
-    <string name="process_manager_success_message">Stopped %1$d Apps</string>
     <string name="hibernating_app_progress">Hibernating app %1$d of %2$d</string>
     <string name="force_stop_accessibility_description">Allows Hibernate Apps to tap Force Stop, and Junk Cleaner to tap Clear cache and Clear storage, in app settings during automatic cleaning.</string>
 
-    <string name="property_settings">Settings</string>
     <string name="share_apk">Share Apk</string>
     <string name="google_play">Google Play</string>
-    <string name="open">Open</string>
     <string name="unable_to_share_apk">Unable to share APK</string>
     <string name="unable_to_open_app">Unable to open this app</string>
 
@@ -458,7 +428,6 @@
     <string name="tool_calendar_cleaner_desc">Clear past, repeating, and untitled events</string>
     <string name="delete">Delete</string>
     <string name="delete_dialog_calendar_message">The selected events will be removed from your calendar and cannot be restored.</string>
-    <string name="calendar_permission_required">Allow calendar access so we can find the events on this device.</string>
     <string name="calendar_event_untitled">Untitled event</string>
     <string name="calendar_category_untitled">Untitled events</string>
     <string name="calendar_category_untitled_desc">Saved with no name to say what they were for</string>
@@ -466,12 +435,6 @@
     <string name="calendar_category_repeating_desc">Series that keep coming back every week or month</string>
     <string name="calendar_category_past">Past events</string>
     <string name="calendar_category_past_desc">Already happened and still on your calendar</string>
-    <string name="calendar_event_date_time_format">MMM d,yyyy . h:mm a</string>
-    <string name="calendar_event_date_format">MMM d,yyyy</string>
-    <string name="calendar_repeat_daily">Repeat daily</string>
-    <string name="calendar_repeat_weekly">Repeat weekly</string>
-    <string name="calendar_repeat_monthly">Repeat monthly</string>
-    <string name="calendar_repeat_yearly">Repeat yearly</string>
     <string name="calendar_repeat_with_days">%1$s. %2$s</string>
     <string name="calendar_repeat_day_separator">", "</string>
     <string name="calendar_day_sun">Sun</string>
@@ -512,7 +475,6 @@
     <string name="junk_scan_again">Scan again</string>
     <string name="junk_stage_waiting">Waiting</string>
     <string name="junk_peek_location">Location</string>
-    <string name="junk_peek_size">Size</string>
     <string name="junk_peek_category">Category</string>
     <string name="junk_peek_keep">Keep</string>
     <string name="junk_peek_select">Select</string>
@@ -537,6 +499,39 @@
     <string name="success_body">Your phone has more room to breathe</string>
     <string name="success_space_freed">space freed</string>
     <string name="success_next_title">Keep your phone fresh</string>
+    <string name="success_hibernate_title">Apps hibernated</string>
+    <string name="success_hibernate_caption">You hibernated</string>
+    <string name="success_hibernate_body">They stay asleep until you open them again</string>
+    <plurals name="success_hibernate_count">
+        <item quantity="one">%1$s app</item>
+        <item quantity="other">%1$s apps</item>
+    </plurals>
+    <plurals name="success_apps_hibernated">
+        <item quantity="one">app hibernated</item>
+        <item quantity="other">apps hibernated</item>
+    </plurals>
+    <plurals name="success_apps_skipped">
+        <item quantity="one">app skipped</item>
+        <item quantity="other">apps skipped</item>
+    </plurals>
+    <string name="success_items_not_removed_body">They may be protected, in use or already gone</string>
+    <plurals name="success_items_not_removed">
+        <item quantity="one">%1$s item couldn\'t be removed</item>
+        <item quantity="other">%1$s items couldn\'t be removed</item>
+    </plurals>
+    <string name="processing_title_photos">Deleting photos</string>
+    <string name="processing_title_videos">Deleting videos</string>
+    <string name="processing_title_audios">Deleting audio files</string>
+    <string name="processing_title_files">Deleting files</string>
+    <string name="processing_title_whatsapp">Cleaning WhatsApp media</string>
+    <string name="processing_title_contacts">Deleting contacts</string>
+    <string name="processing_title_calendar">Deleting calendar events</string>
+    <string name="processing_subtitle">Please wait and keep the app open</string>
+    <string name="processing_count">%1$s of %2$s</string>
+    <string name="processing_count_caption">processed</string>
+    <string name="processing_error_title">Couldn\'t remove the selected items</string>
+    <string name="processing_error_body">Check that the app still has the needed permission, then try again</string>
+    <string name="processing_try_again">Try again</string>
     <plurals name="success_items_removed_count">
         <item quantity="one">%1$s item removed</item>
         <item quantity="other">%1$s items removed</item>
@@ -1007,8 +1002,6 @@
     <string name="wa_tab_label">%1$s · %2$s</string>
     <string name="wa_received_sent_count">Received %1$s · Sent %2$s</string>
     <string name="wa_group_meta">%1$s · %2$s</string>
-    <string name="wa_select">Select</string>
-    <string name="wa_deselect">Deselect</string>
     <string name="selection_frees_size">Frees %1$s</string>
     <plurals name="selection_items_selected">
         <item quantity="one">%1$s item selected</item>

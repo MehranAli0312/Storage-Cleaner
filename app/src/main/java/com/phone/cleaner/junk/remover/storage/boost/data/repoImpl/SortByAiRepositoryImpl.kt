@@ -8,10 +8,10 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.SortByAiCatego
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaLibraryKind
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.SortByAiRepository
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.util.DeleteResult
-import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.states.SortByAiUiState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -34,6 +34,7 @@ class SortByAiRepositoryImpl(
     private val mlKitImageLabeler: MlKitImageLabeler,
     private val imageLabelStore: KeyValueTextStore,
     private val mediaLibraryVersionTracker: MediaLibraryVersionTracker,
+    private val deleteFilesUseCase: DeleteFilesUseCase,
 ) : SortByAiRepository {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -51,8 +52,11 @@ class SortByAiRepositoryImpl(
         return content.categories.firstOrNull { it.id == categoryId }
     }
 
-    override suspend fun deleteFiles(paths: List<String>): DeleteResult {
-        val result = FileDeleter.deleteFiles(paths)
+    override suspend fun deleteFiles(
+        paths: List<String>,
+        onProgress: (processed: Int) -> Unit,
+    ): DeleteResult {
+        val result = deleteFilesUseCase(paths, onProgress)
         val deleted = result.deletedPaths.toHashSet()
         if (deleted.isNotEmpty()) {
             _uiState.update { current ->
