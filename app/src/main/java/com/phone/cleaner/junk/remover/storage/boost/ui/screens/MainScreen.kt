@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.navigation.compose.rememberNavController
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppSystemBars
@@ -30,7 +31,7 @@ fun MainScreen(
         val isLanguageLoaded = languageChangeViewModel.isLanguageLoaded
 
         if (isLanguageLoaded) {
-            androidx.compose.runtime.remember(currentLanguageCode) {
+            remember(currentLanguageCode) {
                 if (currentLanguageCode.isNotBlank()) {
                     languageChangeViewModel.applyLanguage(currentLanguageCode)
                 }
