@@ -1227,4 +1227,13 @@
     <string name="pro_restore_success">Purchase restored</string>
     <string name="pro_restore_nothing_found">No active purchase found for this Google account</string>
     <string name="pro_restore_failed">Couldn\'t reach Google Play. Try again</string>
+    <string name="premium_feature_tag">PRO Feature</string>
+    <string name="premium_feature_title">Premium Feature</string>
+    <string name="premium_feature_message">Subscribe to premium feature or watch an ad</string>
+    <string name="premium_feature_free_access_title">Get Free Access</string>
+    <string name="premium_feature_free_access_subtitle">Watch a short ad</string>
+    <string name="premium_feature_free_access_loading">Loading ad…</string>
+    <string name="premium_feature_go_premium_title">Go Premium</string>
+    <string name="premium_feature_go_premium_subtitle">Unlock all features, no ads</string>
+    <string name="premium_feature_maybe_later">Maybe later</string>
 </resources>
