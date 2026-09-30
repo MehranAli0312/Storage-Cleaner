@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.provider.Settings
 import android.text.TextUtils
 import com.phone.cleaner.junk.remover.storage.boost.accessibility.ForceStopAccessibilityService
-import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionGuide
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionSettingsLauncher
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionSettingsRequest
 
@@ -43,7 +42,6 @@ object ProcessManagerAccessibility {
                     putExtra(EXTRA_FRAGMENT_ARG_KEY, component)
                     putExtra(EXTRA_SHOW_FRAGMENT_ARGUMENTS, args)
                 },
-                guide = PermissionGuide.AccessibilityServiceDetails,
             )
         }
         requests += PermissionSettingsRequest(
@@ -51,11 +49,9 @@ object ProcessManagerAccessibility {
                 putExtra(EXTRA_FRAGMENT_ARG_KEY, component)
                 putExtra(EXTRA_SHOW_FRAGMENT_ARGUMENTS, args)
             },
-            guide = PermissionGuide.AccessibilityServiceList,
         )
         requests += PermissionSettingsRequest(
             intent = Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS),
-            guide = PermissionGuide.AccessibilityServiceList,
         )
 
         PermissionSettingsLauncher.open(context, requests)

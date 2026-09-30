@@ -19,19 +19,24 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
+import com.example.ads.NativeAdColors
 import com.example.ads.R
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 
 @Composable
-internal fun SmallNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifier) {
+internal fun SmallNativeTemplate(
+    nativeAd: NativeAd,
+    colors: NativeAdColors,
+    modifier: Modifier = Modifier,
+) {
     NativeAdSurface(modifier) {
         Row(
             modifier = Modifier
@@ -47,7 +52,7 @@ internal fun SmallNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    AdAttributionBadge()
+                    AdAttributionBadge(colors)
                     NativeAdChoicesView()
                 }
                 NativeAdHeadlineView {
@@ -72,13 +77,17 @@ internal fun SmallNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
                 }
             }
 
-            NativeAdCta(nativeAd)
+            NativeAdCta(nativeAd, colors)
         }
     }
 }
 
 @Composable
-internal fun MediumNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifier) {
+internal fun MediumNativeTemplate(
+    nativeAd: NativeAd,
+    colors: NativeAdColors,
+    modifier: Modifier = Modifier,
+) {
     NativeAdSurface(modifier) {
         Column(
             modifier = Modifier
@@ -97,7 +106,7 @@ internal fun MediumNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modif
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
-                        AdAttributionBadge()
+                        AdAttributionBadge(colors)
                         NativeAdChoicesView()
                     }
                     NativeAdHeadlineView {
@@ -132,13 +141,17 @@ internal fun MediumNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modif
                 )
             }
 
-            NativeAdCta(nativeAd, fillWidth = true)
+            NativeAdCta(nativeAd, colors, fillWidth = true)
         }
     }
 }
 
 @Composable
-internal fun LargeNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifier) {
+internal fun LargeNativeTemplate(
+    nativeAd: NativeAd,
+    colors: NativeAdColors,
+    modifier: Modifier = Modifier,
+) {
     NativeAdSurface(modifier) {
         Column(
             modifier = Modifier
@@ -150,7 +163,7 @@ internal fun LargeNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                AdAttributionBadge()
+                AdAttributionBadge(colors)
                 NativeAdChoicesView()
             }
 
@@ -193,7 +206,7 @@ internal fun LargeNativeTemplate(nativeAd: NativeAd, modifier: Modifier = Modifi
                 }
             }
 
-            NativeAdCta(nativeAd, fillWidth = true)
+            NativeAdCta(nativeAd, colors, fillWidth = true)
         }
     }
 }
@@ -203,25 +216,25 @@ private fun NativeAdSurface(modifier: Modifier = Modifier, content: @Composable 
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = SURFACE_ALPHA)),
+            .clip(RoundedCornerShape(8.dp))
+            .background(NativeAdSurfaceColor),
     ) {
         content()
     }
 }
 
 @Composable
-private fun AdAttributionBadge() {
+private fun AdAttributionBadge(colors: NativeAdColors) {
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(3.dp))
-            .background(MaterialTheme.colorScheme.primary)
+            .background(colors.labelBackground.orThemeColor(MaterialTheme.colorScheme.primary))
             .padding(horizontal = 4.dp, vertical = 1.dp),
     ) {
         Text(
             text = stringResource(R.string.ads_attribution_label),
             style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onPrimary,
+            color = colors.labelText.orThemeColor(MaterialTheme.colorScheme.onPrimary),
         )
     }
 }
@@ -242,7 +255,11 @@ private fun NativeAdIcon(nativeAd: NativeAd, size: androidx.compose.ui.unit.Dp) 
 }
 
 @Composable
-private fun NativeAdCta(nativeAd: NativeAd, fillWidth: Boolean = false) {
+private fun NativeAdCta(
+    nativeAd: NativeAd,
+    colors: NativeAdColors,
+    fillWidth: Boolean = false,
+) {
     val callToAction = nativeAd.callToAction?.takeIf { it.isNotBlank() } ?: return
     NativeAdCallToActionView(
         modifier = if (fillWidth) Modifier.fillMaxWidth() else Modifier.width(CtaWidth),
@@ -251,14 +268,14 @@ private fun NativeAdCta(nativeAd: NativeAd, fillWidth: Boolean = false) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(8.dp))
-                .background(MaterialTheme.colorScheme.primary)
+                .background(colors.ctaBackground.orThemeColor(MaterialTheme.colorScheme.primary))
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = callToAction,
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onPrimary,
+                color = colors.ctaText.orThemeColor(MaterialTheme.colorScheme.onPrimary),
                 maxLines = 1,
                 modifier = Modifier.basicMarquee()
             )
@@ -266,9 +283,11 @@ private fun NativeAdCta(nativeAd: NativeAd, fillWidth: Boolean = false) {
     }
 }
 
-private const val SURFACE_ALPHA = 0.4f
+private val NativeAdSurfaceColor = Color(0xFFF5F5F7)
 private const val MEDIA_ASPECT_RATIO = 1.78f
 private val CtaWidth = 96.dp
+
+private fun Int?.orThemeColor(themeColor: Color): Color = this?.let(::Color) ?: themeColor
 
 private fun NativeAd.hasMedia(): Boolean =
     mediaContent.hasVideoContent || mediaContent.mainImage != null

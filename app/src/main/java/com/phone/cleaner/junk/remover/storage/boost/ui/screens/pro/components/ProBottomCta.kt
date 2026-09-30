@@ -40,30 +40,27 @@ internal fun ProBottomCta(
         Text(
             text = proFooterText(state),
             style = MaterialTheme.typography.labelMedium.copy(
-                fontSize = 11.sp,
-                lineHeight = 15.sp,
-                color = MaterialTheme.colorScheme.onSurface,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
             textAlign = TextAlign.Center,
         )
 
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(10.dp))
 
         AppButton(
             text = proCtaText(state.plan),
             onClick = { if (state.canPurchase) onContinue() },
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 30.dp)
-                .height(48.dp),
-            containerColor = if (state.isPlanUnavailable) {
-                MaterialTheme.colorScheme.onSurface
-            } else {
-                MaterialTheme.colorScheme.primary
-            },
-            cornerRadius = 12.dp,
+                .padding(horizontal = 24.dp),
+            useGradient = !state.isPlanUnavailable,
+            containerColor = MaterialTheme.colorScheme.onSurfaceVariant,
+            cornerRadius = 28.dp,
             horizontalPadding = 16.dp,
-            verticalPadding = 0.dp,
+            verticalPadding = 14.dp,
             textStyle = MaterialTheme.typography.titleMedium.copy(
                 fontWeight = FontWeight.SemiBold,
                 fontSize = 16.sp,
@@ -77,7 +74,7 @@ internal fun ProBottomCta(
             },
         )
 
-        Spacer(Modifier.height(16.dp))
+        Spacer(Modifier.height(12.dp))
 
         ProBottomNote(plan = state.plan)
     }
@@ -99,6 +96,12 @@ private fun ProBottomNote(plan: ProPlan) {
         ProPlan.WEEKLY, ProPlan.YEARLY -> ProNoteText(
             text = stringResource(R.string.pro_auto_renewal_note),
         )
+
+        ProPlan.LIFETIME -> ProNoteText(
+            text = stringResource(R.string.pro_lifetime_note),
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Medium,
+        )
     }
 }
 
@@ -114,7 +117,7 @@ private fun ProNoteText(
             fontSize = fontSize,
             fontWeight = fontWeight,
             lineHeight = 16.sp,
-            color = MaterialTheme.colorScheme.onSurface,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         ),
         textAlign = TextAlign.Center,
     )

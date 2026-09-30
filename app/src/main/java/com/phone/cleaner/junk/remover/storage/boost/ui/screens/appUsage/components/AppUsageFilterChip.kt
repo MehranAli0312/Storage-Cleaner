@@ -33,9 +33,6 @@ import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 
-private val ChipBackground = Color(0x1A0075FD)
-private val ChipTextColor = Color(0xFF222B45)
-
 @Composable
 internal fun <T> AppUsageFilterChip(
     @StringRes labelRes: Int,

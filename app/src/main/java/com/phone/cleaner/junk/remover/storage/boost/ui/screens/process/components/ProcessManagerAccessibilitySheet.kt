@@ -1,16 +1,10 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -20,18 +14,18 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.fromHtml
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppButton
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.PrivacyNote
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.StatusHero
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.StatusTag
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.models.ProcessPermissionSheetType
+import com.phone.cleaner.junk.remover.storage.boost.ui.theme.BrandGradient
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.topRound
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -40,11 +34,13 @@ internal fun ProcessManagerAccessibilitySheet(
     visible: Boolean,
     onDismiss: () -> Unit,
     onOpenSettings: () -> Unit,
+    type: ProcessPermissionSheetType = ProcessPermissionSheetType.ACCESSIBILITY,
+    message: String = stringResource(R.string.accessibility_permission_message),
+    privacyNote: String? = stringResource(R.string.accessibility_privacy_note),
 ) {
     if (!visible) return
 
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val appName = stringResource(R.string.app_name)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -61,52 +57,49 @@ internal fun ProcessManagerAccessibilitySheet(
                 .padding(bottom = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Image(
-                painter = painterResource(R.drawable.permission_generic),
-                contentDescription = null,
-                modifier = Modifier.size(130.dp),
+            StatusHero(
+                iconRes = type.iconRes,
+                badgeIconRes = R.drawable.ic_hero_glyph_check,
+                badgeBrush = BrandGradient.brush,
+            )
+
+            StatusTag(
+                iconRes = type.iconRes,
+                text = stringResource(type.labelRes),
+                modifier = Modifier.padding(top = 12.dp),
             )
 
             Text(
                 text = stringResource(R.string.permission_needed),
-                style = MaterialTheme.typography.titleMedium.copy(
+                style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Bold,
-                    fontSize = 19.sp,
+                    fontSize = 20.sp,
                     color = MaterialTheme.colorScheme.onBackground,
-                ),
-                modifier = Modifier.padding(top = 20.dp),
-            )
-
-            Text(
-                text = stringResource(R.string.accessibility),
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 15.sp,
-                    color = MaterialTheme.colorScheme.error,
-                ),
-                modifier = Modifier.padding(top = 6.dp),
-            )
-
-            Text(
-                text = stringResource(R.string.accessibility_permission_message),
-                style = MaterialTheme.typography.bodyMedium.copy(
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(top = 12.dp),
             )
 
-            val steps = listOf(
-                stringResource(R.string.accessibility_step_find_app, appName),
-                stringResource(R.string.accessibility_step_toggle),
-                stringResource(R.string.accessibility_step_allow),
+            Text(
+                text = message,
+                style = MaterialTheme.typography.bodyMedium.copy(
+                    fontSize = 14.sp,
+                    lineHeight = 20.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                ),
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 8.dp, start = 12.dp, end = 12.dp),
             )
-            steps.forEachIndexed { index, step ->
-                ProcessManagerAccessibilityStep(
-                    number = index + 1,
-                    text = step,
-                    modifier = Modifier.padding(top = if (index == 0) 24.dp else 16.dp),
+
+            ProcessAccessibilityStepsCard(
+                steps = type.steps,
+                modifier = Modifier.padding(top = 20.dp),
+            )
+
+            if (privacyNote != null) {
+                PrivacyNote(
+                    text = privacyNote,
+                    modifier = Modifier.padding(top = 16.dp),
                 )
             }
 
@@ -115,45 +108,10 @@ internal fun ProcessManagerAccessibilitySheet(
                 onClick = onOpenSettings,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 32.dp),
+                    .padding(top = 16.dp),
+                cornerRadius = 28.dp,
+                verticalPadding = 16.dp,
             )
         }
-    }
-}
-
-@Composable
-private fun ProcessManagerAccessibilityStep(
-    number: Int,
-    text: String,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.Top,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(24.dp)
-                .background(AppMainColor, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = number.toString(),
-                style = MaterialTheme.typography.labelMedium.copy(
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 12.sp,
-                    color = Color.White,
-                ),
-            )
-        }
-
-        Text(
-            text = AnnotatedString.fromHtml(text),
-            style = MaterialTheme.typography.bodyMedium.copy(
-                fontSize = 14.sp,
-                color = MaterialTheme.colorScheme.onBackground,
-            ),
-            modifier = Modifier.padding(start = 14.dp),
-        )
     }
 }

@@ -30,14 +30,10 @@ class DataUsageViewModel(
         load(_uiState.value.networkType, _uiState.value.period)
     }
 
-    fun selectNetworkType(networkType: NetworkType) {
-        if (networkType == _uiState.value.networkType) return
-        load(networkType, _uiState.value.period)
-    }
-
-    fun selectPeriod(period: UsagePeriod) {
-        if (period == _uiState.value.period) return
-        load(_uiState.value.networkType, period)
+    fun applyFilter(networkType: NetworkType, period: UsagePeriod) {
+        val current = _uiState.value
+        if (networkType == current.networkType && period == current.period) return
+        load(networkType, period)
     }
 
     fun refresh() {

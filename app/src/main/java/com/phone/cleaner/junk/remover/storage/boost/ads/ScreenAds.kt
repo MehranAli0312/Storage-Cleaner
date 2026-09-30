@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.lifecycleScope
 import com.example.ads.AdPlacement
+import com.example.ads.AdResult
 import com.example.ads.AdsManager
 import com.example.ads.FullscreenAdStyle
 import java.util.concurrent.atomic.AtomicBoolean
@@ -35,9 +36,12 @@ class ScreenAds internal constructor(
         return adsManager.isAvailable(format, placement)
     }
 
+    fun isAdsAllowedNow(): Boolean = adsManager.proStatus.value.isEligibleForAds
+
     fun fullscreen(
         placement: AdPlacement,
         continueWhenShown: Boolean = false,
+        onResult: (AdResult) -> Unit = {},
         onDone: () -> Unit,
     ) {
         val activity = activity
@@ -54,7 +58,9 @@ class ScreenAds internal constructor(
             }
 
             val onShown = if (continueWhenShown) ({ doneOnce() }) else null
-            runCatching { adsManager.showFullscreen(activity, placement, onShown) }
+            val result = runCatching { adsManager.showFullscreen(activity, placement, onShown) }
+                .getOrElse { error -> AdResult.Failed(error.message.orEmpty()) }
+            onResult(result)
             doneOnce()
         }
     }
@@ -70,7 +76,7 @@ fun rememberScreenAds(): ScreenAds {
     }
 }
 
-private tailrec fun Context.findComponentActivity(): ComponentActivity? = when (this) {
+internal tailrec fun Context.findComponentActivity(): ComponentActivity? = when (this) {
     is ComponentActivity -> this
     is ContextWrapper -> baseContext.findComponentActivity()
     else -> null

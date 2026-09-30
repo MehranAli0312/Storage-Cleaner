@@ -2,11 +2,14 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.BottomAppBar
+import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -27,9 +30,15 @@ fun DashboardBottomBar(
     permissionUiState: AppPermissionUiState,
     onPermissionGoClick: () -> Unit,
     onBeforeNavigate: (BottomNavItem) -> Boolean,
+    applyNavigationBarInsets: Boolean = true,
 ) {
     val showPermissionNotice = permissionUiState.showNotice &&
             !AppPermissionRoutes.hasInScreenPermissionUi(destination?.route)
+    val windowInsets = if (applyNavigationBarInsets) {
+        BottomAppBarDefaults.windowInsets
+    } else {
+        BottomAppBarDefaults.windowInsets.only(WindowInsetsSides.Horizontal)
+    }
 
     Column(modifier = Modifier.fillMaxWidth()) {
         if (showPermissionNotice) {
@@ -51,7 +60,8 @@ fun DashboardBottomBar(
                     spotColor = GrayGeneric,
                 )
                 .clip(RoundedCornerShape(10.dp)),
-            containerColor = MaterialTheme.colorScheme.surface
+            containerColor = MaterialTheme.colorScheme.surface,
+            windowInsets = windowInsets,
         ) {
             BottomNavigationBar(
                 navController = navController,

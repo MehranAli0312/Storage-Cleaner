@@ -7,7 +7,8 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.accessibility.CleanerAccessibilitySettings
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.PermissionRequestSheet
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.components.ProcessManagerAccessibilitySheet
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.models.ProcessPermissionSheetType
 
 @Composable
 fun AppCacheAccessSheet(
@@ -19,7 +20,6 @@ fun AppCacheAccessSheet(
 
     val context = LocalContext.current
     val permissionManager = LocalAppPermissionManager.current
-    val appName = stringResource(R.string.app_name)
 
     val openSettings: () -> Unit = {
         if (canOpenSettings()) {
@@ -36,26 +36,22 @@ fun AppCacheAccessSheet(
     }
 
     when (step) {
-        AppCacheAccessStep.UsageAccess -> PermissionRequestSheet(
+        AppCacheAccessStep.UsageAccess -> ProcessManagerAccessibilitySheet(
             visible = true,
-            permissionName = stringResource(R.string.usage_access),
-            message = stringResource(R.string.app_cache_usage_access_message),
-            steps = listOf(stringResource(R.string.accessibility_step_toggle)),
             onDismiss = onDismiss,
             onOpenSettings = openSettings,
+            type = ProcessPermissionSheetType.USAGE_ACCESS,
+            message = stringResource(R.string.app_cache_usage_access_message),
+            privacyNote = null,
         )
 
-        AppCacheAccessStep.Accessibility -> PermissionRequestSheet(
+        AppCacheAccessStep.Accessibility -> ProcessManagerAccessibilitySheet(
             visible = true,
-            permissionName = stringResource(R.string.accessibility),
-            message = stringResource(R.string.app_cache_accessibility_message),
-            steps = listOf(
-                stringResource(R.string.accessibility_step_find_app, appName),
-                stringResource(R.string.accessibility_step_toggle),
-                stringResource(R.string.accessibility_step_allow),
-            ),
             onDismiss = onDismiss,
             onOpenSettings = openSettings,
+            type = ProcessPermissionSheetType.ACCESSIBILITY,
+            message = stringResource(R.string.app_cache_accessibility_message),
+            privacyNote = null,
         )
     }
 }

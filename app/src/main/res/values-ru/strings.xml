@@ -69,10 +69,6 @@
     <string name="n_selected">Выбрано: %1$d</string>
     <string name="uninstall_button">Удалить</string>
     <string name="clear_selection">Снять выделение</string>
-    <string name="sort_by">Сортировка: %1$s</string>
-    <string name="sort_by_size">Размер</string>
-    <string name="sort_by_date">Дата</string>
-    <string name="filter_by">Фильтр: %1$s</string>
     <string name="filter_all_files">Все файлы</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">Нет</string>
     <string name="yes">Да</string>
     <string name="please_rate">Пожалуйста, оцените</string>
-    <string name="rate_us_description">"Если вам нравится наше приложение,\nпожалуйста, оцените нас "</string>
     <string name="done">Готово</string>
 
     <string name="no_network_connection">Нет подключения к сети</string>
     <string name="no_network_connection_subtitle">Включите Wi-Fi или мобильные данные, чтобы измерить скорость загрузки и отдачи.</string>
+    <string name="status_offline">Не в сети</string>
     <string name="later">Позже</string>
     <string name="connect_to_internet">Подключиться к интернету</string>
     <string name="speed_test_preparing">Подготовка теста скорости…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">Снять выделение со всех</string>
     <string name="allow_access">Разрешить доступ</string>
     <string name="contact_need_access_title">Для начала сканирования нужен доступ</string>
-    <string name="contact_need_access_message">Для очистки нужен доступ к вашим контактам.</string>
+    <string name="contact_need_access_message">Очистке нужен доступ к контактам, чтобы найти дубликаты, заполнить пробелы и сохранить надёжную резервную копию.</string>
+    <string name="contact_access_benefit_duplicates_title">Поиск дубликатов</string>
+    <string name="contact_access_benefit_duplicates_body">Найдите повторяющиеся имена, номера и email</string>
+    <string name="contact_access_benefit_gaps_title">Заполнение пробелов</string>
+    <string name="contact_access_benefit_gaps_body">Исправьте контакты без имени или номера</string>
+    <string name="contact_access_benefit_backup_title">Резервная копия</string>
+    <string name="contact_access_benefit_backup_body">Сохраните копию перед очисткой</string>
+    <string name="contact_access_chip_backup">Бэкап</string>
+    <string name="contact_access_privacy_note">Сканирование на устройстве. Ничего не загружается.</string>
     <string name="contact_permission_required">Для поиска и управления дубликатами контактов требуется разрешение на доступ к контактам.</string>
     <string name="contact_access_illustration_cd">Иллюстрация доступа к контактам</string>
     <string name="no_duplicate_contact_names">Дубликаты имён не найдены</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">Нажмите &lt;b&gt;Установленные приложения&lt;/b&gt;, затем выберите &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">Включите переключатель &lt;b&gt;Вкл.&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Выберите &lt;b&gt;Разрешить&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">Используется только для остановки выбранных приложений.</string>
     <string name="go_to_settings">Перейти в настройки</string>
     <string name="hibernating_app_progress">Остановка приложения %1$d из %2$d</string>
     <string name="force_stop_accessibility_description">Позволяет функции «Усыпление приложений» нажимать «Остановить», а «Очистке мусора» — «Очистить кеш» и «Очистить хранилище» в настройках приложений во время автоматической очистки.</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">Лимит</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">Показать данные за</string>
+    <string name="data_usage_filter_sheet_subtitle">Выберите сеть и период</string>
+    <string name="data_usage_filter_network">Сеть</string>
+    <string name="data_usage_filter_period">Период</string>
+    <string name="data_usage_filter_apply">Применить</string>
     <string name="data_usage_hero_insight">%1$d прил. использовали %2$s%%</string>
     <string name="data_usage_heavy">Большой расход</string>
     <string name="data_usage_percent_of_total">%1$s%% от всего</string>
@@ -745,4 +754,24 @@
     <string name="onboard_privacy_stat_scan_value">100%</string>
     <string name="onboard_privacy_stat_shared">Передано данных</string>
     <string name="onboard_privacy_stat_shared_value">0 байт</string>
+    <string name="storage_access_greeting">Привет!</string>
+    <string name="storage_access_message">Я помогу вам с первой очисткой. Разрешите доступ к фото, медиа и файлам, чтобы освободить место.</string>
+    <string name="storage_access_chip_photos">Фото</string>
+    <string name="storage_access_chip_videos">Видео</string>
+    <string name="storage_access_benefit_media_title">Фото и видео</string>
+    <string name="storage_access_benefit_media_body">Найдите размытые, похожие и большие медиафайлы</string>
+    <string name="storage_access_benefit_files_title">Документы и файлы</string>
+    <string name="storage_access_benefit_files_body">Найдите старые загрузки, APK и большие файлы</string>
+    <string name="storage_access_benefit_junk_title">Мусор и кэш</string>
+    <string name="storage_access_benefit_junk_body">Удалите остатки, чтобы освободить память</string>
+    <string name="storage_access_illustration_cd">Иллюстрация доступа к хранилищу</string>
+    <string name="pro_lifetime_note">Единовременный платёж • Пожизненный доступ</string>
+    <string name="pro_summary_lifetime">Получите все Premium-функции навсегда\nза единовременный платёж %1$s.</string>
+    <string name="pro_footer_lifetime">Единовременный платёж %1$s</string>
+    <string name="pro_one_time_payment">Единовременный платёж</string>
+    <string name="pro_lifetime">навсегда</string>
+    <string name="pro_purchase_pending">Платёж ожидает подтверждения. Pro откроется после подтверждения</string>
+    <string name="pro_restore_success">Покупка восстановлена</string>
+    <string name="pro_restore_nothing_found">Активные покупки для этого аккаунта Google не найдены</string>
+    <string name="pro_restore_failed">Не удалось подключиться к Google Play. Повторите попытку</string>
 </resources>

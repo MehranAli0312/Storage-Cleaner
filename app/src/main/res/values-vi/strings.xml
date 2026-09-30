@@ -69,10 +69,6 @@
     <string name="n_selected">Đã chọn %1$d</string>
     <string name="uninstall_button">Gỡ cài đặt</string>
     <string name="clear_selection">Bỏ chọn</string>
-    <string name="sort_by">Sắp xếp theo %1$s</string>
-    <string name="sort_by_size">Dung lượng</string>
-    <string name="sort_by_date">Ngày</string>
-    <string name="filter_by">Bộ lọc: %1$s</string>
     <string name="filter_all_files">Tất cả tệp</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">Không</string>
     <string name="yes">Có</string>
     <string name="please_rate">Đánh giá</string>
-    <string name="rate_us_description">"Nếu bạn thích ứng dụng của chúng tôi,\nhãy để lại đánh giá "</string>
     <string name="done">Xong</string>
 
     <string name="no_network_connection">Không có kết nối mạng</string>
     <string name="no_network_connection_subtitle">Hãy bật Wi-Fi hoặc dữ liệu di động để đo tốc độ tải xuống và tải lên.</string>
+    <string name="status_offline">Ngoại tuyến</string>
     <string name="later">Để sau</string>
     <string name="connect_to_internet">Kết nối Internet</string>
     <string name="speed_test_preparing">Đang chuẩn bị kiểm tra tốc độ…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">Bỏ chọn tất cả</string>
     <string name="allow_access">Cho phép truy cập</string>
     <string name="contact_need_access_title">Chúng tôi cần quyền truy cập để bắt đầu quét</string>
-    <string name="contact_need_access_message">Chúng tôi cần quyền truy cập danh bạ để dọn dẹp.</string>
+    <string name="contact_need_access_message">Dọn dẹp cần quyền truy cập danh bạ để tìm liên hệ trùng lặp, bổ sung thông tin còn thiếu và giữ bản sao lưu an toàn.</string>
+    <string name="contact_access_benefit_duplicates_title">Tìm trùng lặp</string>
+    <string name="contact_access_benefit_duplicates_body">Phát hiện tên, số và email bị lặp</string>
+    <string name="contact_access_benefit_gaps_title">Bổ sung thông tin</string>
+    <string name="contact_access_benefit_gaps_body">Sửa liên hệ thiếu tên hoặc số</string>
+    <string name="contact_access_benefit_backup_title">Giữ bản sao lưu</string>
+    <string name="contact_access_benefit_backup_body">Lưu một bản sao trước khi dọn dẹp</string>
+    <string name="contact_access_chip_backup">Sao lưu</string>
+    <string name="contact_access_privacy_note">Quét trên thiết bị của bạn. Không tải lên bất cứ thứ gì.</string>
     <string name="contact_permission_required">Cần quyền truy cập danh bạ để tìm và quản lý các liên hệ trùng lặp.</string>
     <string name="contact_access_illustration_cd">Hình minh họa truy cập danh bạ</string>
     <string name="no_duplicate_contact_names">Không tìm thấy tên trùng lặp</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">Nhấn &lt;b&gt;Ứng dụng đã cài&lt;/b&gt;, rồi chọn &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">Nhấn công tắc &lt;b&gt;Bật&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Chọn &lt;b&gt;Cho phép&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">Chỉ dùng để dừng các ứng dụng bạn chọn.</string>
     <string name="go_to_settings">Đi tới Cài đặt</string>
     <string name="hibernating_app_progress">Đang ngủ đông ứng dụng %1$d trên %2$d</string>
     <string name="force_stop_accessibility_description">Cho phép Ngủ đông ứng dụng nhấn Buộc dừng, và Dọn rác nhấn Xóa bộ nhớ đệm và Xóa bộ nhớ trong cài đặt ứng dụng khi dọn dẹp tự động.</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">Giới hạn</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">Hiện dữ liệu cho</string>
+    <string name="data_usage_filter_sheet_subtitle">Chọn mạng và khoảng thời gian</string>
+    <string name="data_usage_filter_network">Mạng</string>
+    <string name="data_usage_filter_period">Khoảng thời gian</string>
+    <string name="data_usage_filter_apply">Áp dụng</string>
     <string name="data_usage_hero_insight">%1$d ứng dụng đã dùng %2$s%%</string>
     <string name="data_usage_heavy">Nhiều</string>
     <string name="data_usage_percent_of_total">%1$s%% tổng</string>
@@ -735,4 +744,24 @@
     <string name="onboard_privacy_stat_scan_value">100%</string>
     <string name="onboard_privacy_stat_shared">Dữ liệu chia sẻ</string>
     <string name="onboard_privacy_stat_shared_value">0 byte</string>
+    <string name="storage_access_greeting">Xin chào!</string>
+    <string name="storage_access_message">Hãy để tôi hướng dẫn bạn lần dọn dẹp đầu tiên. Cho phép truy cập ảnh, phương tiện và tệp để giải phóng dung lượng.</string>
+    <string name="storage_access_chip_photos">Ảnh</string>
+    <string name="storage_access_chip_videos">Video</string>
+    <string name="storage_access_benefit_media_title">Ảnh &amp; video</string>
+    <string name="storage_access_benefit_media_body">Tìm ảnh mờ, tương tự và tệp phương tiện lớn</string>
+    <string name="storage_access_benefit_files_title">Tài liệu &amp; tệp</string>
+    <string name="storage_access_benefit_files_body">Tìm tệp tải xuống cũ, APK và tệp lớn</string>
+    <string name="storage_access_benefit_junk_title">Rác &amp; bộ nhớ đệm</string>
+    <string name="storage_access_benefit_junk_body">Xóa phần còn sót để giải phóng bộ nhớ</string>
+    <string name="storage_access_illustration_cd">Hình minh họa quyền truy cập bộ nhớ</string>
+    <string name="pro_lifetime_note">Thanh toán một lần • Truy cập trọn đời</string>
+    <string name="pro_summary_lifetime">Nhận tất cả tính năng Premium trọn đời chỉ với\nmột lần thanh toán %1$s.</string>
+    <string name="pro_footer_lifetime">Thanh toán một lần %1$s</string>
+    <string name="pro_one_time_payment">Thanh toán một lần</string>
+    <string name="pro_lifetime">trọn đời</string>
+    <string name="pro_purchase_pending">Thanh toán đang chờ xử lý. Pro sẽ được mở khóa sau khi xác nhận</string>
+    <string name="pro_restore_success">Đã khôi phục giao dịch mua</string>
+    <string name="pro_restore_nothing_found">Không tìm thấy giao dịch mua nào đang hoạt động cho tài khoản Google này</string>
+    <string name="pro_restore_failed">Không thể kết nối với Google Play. Hãy thử lại</string>
 </resources>

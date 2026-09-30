@@ -24,9 +24,3 @@ sealed class MediaLoadingState {
     data class Error(val message: String) : MediaLoadingState()
 
 }
-
-fun MediaLoadingState.mediaItems(): List<MediaFile> = when (this) {
-    is MediaLoadingState.Success -> mediaFiles
-    is MediaLoadingState.Complete -> mediaFiles
-    else -> emptyList()
-}

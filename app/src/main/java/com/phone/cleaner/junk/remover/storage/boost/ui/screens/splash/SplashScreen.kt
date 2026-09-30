@@ -34,13 +34,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.example.ads.AdPlacement
+import com.example.ads.AdsManager
 import com.example.common.Constants.splashEnd
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ads.ScreenAds
+import com.phone.cleaner.junk.remover.storage.boost.ads.MissedSplashAd
+import com.phone.cleaner.junk.remover.storage.boost.ads.prepareSplashAd
 import com.phone.cleaner.junk.remover.storage.boost.ads.SplashAdTiming
 import com.phone.cleaner.junk.remover.storage.boost.ads.SplashFullscreen
 import com.phone.cleaner.junk.remover.storage.boost.ads.rememberScreenAds
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AdsRemoteConfigStore
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.components.SplashAmbientBackground
@@ -65,6 +68,9 @@ fun SplashScreen(
     val ads = rememberScreenAds()
     val appFirebaseRemote: AppFirebaseRemote = koinInject()
     val network: NetworkConnectivityChecker = koinInject()
+    val remoteConfigStore: AdsRemoteConfigStore = koinInject()
+    val adsManager: AdsManager = koinInject()
+    val missedSplashAd: MissedSplashAd = koinInject()
 
     LaunchedEffect(Unit) {
         val skipSplash = WidgetNavigation.hasPendingDestination()
@@ -100,11 +106,16 @@ fun SplashScreen(
         creep.cancel()
         progress.animateTo(1f, tween(SplashAdTiming.PROGRESS_FINISH_MS))
 
-        ads.fullscreen(AdPlacement.SplashFullscreen, continueWhenShown = true) {
-            if (isFirstSession) {
-                goToLanguage(navParentController)
-            } else {
-                goToHome(navParentController)
+        ads.fullscreen(
+            placement = AdPlacement.SplashFullscreen,
+            continueWhenShown = true,
+            onResult = missedSplashAd::onSplashAdResult,
+        ) {
+            when {
+                isFirstSession -> goToLanguage(navParentController)
+                remoteConfigStore.current.splashToPremium && !adsManager.isPro.value ->
+                    goToSplashPremium(navParentController)
+                else -> goToHome(navParentController)
             }
         }
     }
@@ -179,32 +190,18 @@ fun SplashScreen(
     }
 }
 
-private suspend fun prepareSplashAd(
-    ads: ScreenAds,
-    appFirebaseRemote: AppFirebaseRemote,
-    network: NetworkConnectivityChecker,
-) {
-    if (!ads.awaitAdsAllowed()) return
-
-    if (!network.hasActiveInternet()) return
-
-    appFirebaseRemote.resolution.first { resolution ->
-        resolution.isEnoughToDecide(appFirebaseRemote.hasEverActivatedRemoteConfig)
-    }
-
-    if (ads.styleFor(AdPlacement.SplashFullscreen).format == null) return
-
-    ads.awaitReady()
-
-    while (!ads.isAvailable(AdPlacement.SplashFullscreen)) {
-        delay(SplashAdTiming.AD_READY_POLL_INTERVAL_MS)
-    }
-}
-
 fun goToLanguage(navController: NavHostController) {
     splashEnd = true
     navController.navigate(NavRoute.LanguageScreenRoute.route) {
         popUpTo(NavRoute.SplashScreenRoute.route) { inclusive = true }
+    }
+}
+
+fun goToSplashPremium(navController: NavHostController) {
+    splashEnd = true
+    navController.navigate(NavRoute.SplashProScreenRoute.route) {
+        popUpTo(NavRoute.SplashScreenRoute.route) { inclusive = true }
+        launchSingleTop = true
     }
 }
 
@@ -213,6 +210,25 @@ fun goToHome(navController: NavHostController) {
     navController.navigate(NavRoute.DashboardScreenRoute.route) {
         popUpTo(navController.graph.id) { inclusive = true }
         launchSingleTop = true
+    }
+}
+
+fun goToStoragePermission(navController: NavHostController) {
+    navController.navigate(NavRoute.StoragePermissionScreenRoute.route) {
+        popUpTo(navController.graph.id) { inclusive = true }
+        launchSingleTop = true
+    }
+}
+
+fun goToOnboardOrNext(
+    navController: NavHostController,
+    showOnboarding: Boolean,
+    hasStorageAccess: Boolean,
+) {
+    when {
+        showOnboarding -> goToOnboard(navController)
+        hasStorageAccess -> goToHome(navController)
+        else -> goToStoragePermission(navController)
     }
 }
 

@@ -14,26 +14,11 @@ import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import kotlin.math.log10
-import kotlin.math.pow
 
 fun Long.toReadableDate(isInMilliseconds: Boolean = false): String {
     val date = if (isInMilliseconds) Date(this) else Date(this * 1000)
     val format = SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
     return format.format(date)
-}
-
-fun Long.toReadableSize(): String {
-    if (this <= 0) return "0B"
-
-    val units = arrayOf("B", "KB", "MB", "GB", "TB")
-    val digitGroups = (log10(this.toDouble()) / log10(1024.0)).toInt()
-    return String.format(
-        Locale.getDefault(),
-        "(%.0f %s)",
-        this / 1024.0.pow(digitGroups.toDouble()),
-        units[digitGroups]
-    )
 }
 
 fun File.contentHash(bufferSize: Int = 8 * 1024): String? {
@@ -215,21 +200,6 @@ enum class DocumentType {
     PDF, WORD, EXCEL, POWERPOINT, TEXT, HTML
 }
 
-fun getDocumentExtensions() = listOf(
-    ".pdf",
-    ".doc",
-    ".docx",
-    ".xls",
-    ".xlsx",
-    ".ppt",
-    ".pptx",
-    ".txt",
-    ".xml",
-    ".html",
-    ".htm",
-    ".xhtml"
-)
-
 fun resolveDocumentType(fileName: String, mimeType: String?): DocumentType? {
     mimeType?.mimeTypeToDocumentType()?.let { return it }
     return fileName.extensionToDocumentType()
@@ -257,24 +227,3 @@ fun String.extensionToDocumentType(): DocumentType? {
         else -> null
     }
 }
-
-fun getDocumentMimeTypes() = arrayOf(
-    "application/pdf",
-
-    "application/msword",
-    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-
-    "application/vnd.ms-excel",
-    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-
-    "application/vnd.ms-powerpoint",
-    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-
-    "text/plain",
-    "text/xml",
-    "application/xml",
-
-    "text/html",
-    "application/xhtml+xml",
-    "application/html",
-)

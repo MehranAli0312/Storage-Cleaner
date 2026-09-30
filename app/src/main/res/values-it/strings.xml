@@ -69,10 +69,6 @@
     <string name="n_selected">%1$d selezionati</string>
     <string name="uninstall_button">Disinstalla</string>
     <string name="clear_selection">Annulla selezione</string>
-    <string name="sort_by">Ordina per: %1$s</string>
-    <string name="sort_by_size">Dimensione</string>
-    <string name="sort_by_date">Data</string>
-    <string name="filter_by">Filtra per: %1$s</string>
     <string name="filter_all_files">Tutti i file</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">No</string>
     <string name="yes">Sì</string>
     <string name="please_rate">Lascia una valutazione</string>
-    <string name="rate_us_description">"Se ti piace la nostra app,\nlascia una valutazione "</string>
     <string name="done">Fatto</string>
 
     <string name="no_network_connection">Nessuna connessione di rete</string>
     <string name="no_network_connection_subtitle">Attiva il Wi-Fi o i dati mobili per misurare la velocità di download e upload.</string>
+    <string name="status_offline">Offline</string>
     <string name="later">Più tardi</string>
     <string name="connect_to_internet">Connettiti a Internet</string>
     <string name="speed_test_preparing">Preparazione del test di velocità…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">Deseleziona tutto</string>
     <string name="allow_access">Consenti accesso</string>
     <string name="contact_need_access_title">Serve l\'accesso per avviare la scansione</string>
-    <string name="contact_need_access_message">La pulizia ha bisogno di accedere ai tuoi contatti.</string>
+    <string name="contact_need_access_message">La pulizia ha bisogno di accedere ai tuoi contatti per trovare i duplicati, completare i dati mancanti e conservare un backup sicuro.</string>
+    <string name="contact_access_benefit_duplicates_title">Trova duplicati</string>
+    <string name="contact_access_benefit_duplicates_body">Individua nomi, numeri ed email ripetuti</string>
+    <string name="contact_access_benefit_gaps_title">Completa i dati</string>
+    <string name="contact_access_benefit_gaps_body">Correggi i contatti senza nome o numero</string>
+    <string name="contact_access_benefit_backup_title">Conserva un backup</string>
+    <string name="contact_access_benefit_backup_body">Salva una copia prima di pulire qualsiasi cosa</string>
+    <string name="contact_access_chip_backup">Backup</string>
+    <string name="contact_access_privacy_note">Scansione sul tuo dispositivo. Nulla viene caricato.</string>
     <string name="contact_permission_required">L\'autorizzazione ai contatti è necessaria per trovare e gestire i contatti duplicati.</string>
     <string name="contact_access_illustration_cd">Illustrazione dell\'accesso ai contatti</string>
     <string name="no_duplicate_contact_names">Nessun nome duplicato trovato</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">Tocca &lt;b&gt;App installate&lt;/b&gt;, poi seleziona &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">Tocca l\'interruttore per &lt;b&gt;attivarlo&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Seleziona &lt;b&gt;Consenti&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">Usato solo per arrestare le app che selezioni.</string>
     <string name="go_to_settings">Vai alle impostazioni</string>
     <string name="hibernating_app_progress">Ibernazione app %1$d di %2$d</string>
     <string name="force_stop_accessibility_description">Consente a Iberna app di toccare Termina, e al Pulitore di toccare Svuota cache e Cancella spazio di archiviazione nelle impostazioni delle app durante la pulizia automatica.</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">Limita</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">Mostra dati per</string>
+    <string name="data_usage_filter_sheet_subtitle">Scegli rete e periodo</string>
+    <string name="data_usage_filter_network">Rete</string>
+    <string name="data_usage_filter_period">Periodo</string>
+    <string name="data_usage_filter_apply">Applica</string>
     <string name="data_usage_hero_insight">%1$d app ne hanno usato il %2$s%%</string>
     <string name="data_usage_heavy">Elevato</string>
     <string name="data_usage_percent_of_total">%1$s%% del totale</string>
@@ -740,4 +749,24 @@
     <string name="onboard_privacy_stat_scan_value">100%</string>
     <string name="onboard_privacy_stat_shared">Dati condivisi</string>
     <string name="onboard_privacy_stat_shared_value">0 byte</string>
+    <string name="storage_access_greeting">Ciao!</string>
+    <string name="storage_access_message">Ti guiderò nella tua prima pulizia. Consenti l\'accesso a foto, contenuti multimediali e file per liberare spazio.</string>
+    <string name="storage_access_chip_photos">Foto</string>
+    <string name="storage_access_chip_videos">Video</string>
+    <string name="storage_access_benefit_media_title">Foto e video</string>
+    <string name="storage_access_benefit_media_body">Trova contenuti sfocati, simili e pesanti</string>
+    <string name="storage_access_benefit_files_title">Documenti e file</string>
+    <string name="storage_access_benefit_files_body">Individua vecchi download, APK e file grandi</string>
+    <string name="storage_access_benefit_junk_title">File spazzatura e cache</string>
+    <string name="storage_access_benefit_junk_body">Elimina i residui per liberare memoria</string>
+    <string name="storage_access_illustration_cd">Illustrazione dell\'accesso alla memoria</string>
+    <string name="pro_lifetime_note">Pagamento unico • Accesso a vita</string>
+    <string name="pro_summary_lifetime">Ottieni tutte le funzionalità Premium a vita con un\npagamento unico di %1$s.</string>
+    <string name="pro_footer_lifetime">Pagamento Unico %1$s</string>
+    <string name="pro_one_time_payment">Pagamento unico</string>
+    <string name="pro_lifetime">a vita</string>
+    <string name="pro_purchase_pending">Pagamento in sospeso. Pro verrà sbloccato dopo la conferma</string>
+    <string name="pro_restore_success">Acquisto ripristinato</string>
+    <string name="pro_restore_nothing_found">Nessun acquisto attivo trovato per questo account Google</string>
+    <string name="pro_restore_failed">Impossibile raggiungere Google Play. Riprova</string>
 </resources>

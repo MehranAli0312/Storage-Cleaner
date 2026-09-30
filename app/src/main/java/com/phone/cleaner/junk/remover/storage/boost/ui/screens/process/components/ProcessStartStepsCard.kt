@@ -76,7 +76,7 @@ private fun StepRow(step: ProcessStartStep) {
 }
 
 @Composable
-private fun StepConnector(modifier: Modifier = Modifier) {
+internal fun StepConnector(modifier: Modifier = Modifier) {
     val color = MaterialTheme.colorScheme.primary.copy(alpha = CONNECTOR_ALPHA)
     Canvas(modifier = modifier.size(width = 2.dp, height = 12.dp)) {
         val dash = DASH_ON.dp.toPx()

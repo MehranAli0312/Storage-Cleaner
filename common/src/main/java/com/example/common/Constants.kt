@@ -1,6 +1,5 @@
 package com.example.common
 
-import androidx.lifecycle.MutableLiveData
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,7 +15,4 @@ object Constants {
         }
 
     var SHOW_ONBOARD_AD_PAGE: Boolean = false
-
-    var isProVersion = MutableLiveData(false)
-    fun isProVersion() = isProVersion.value ?: false
 }

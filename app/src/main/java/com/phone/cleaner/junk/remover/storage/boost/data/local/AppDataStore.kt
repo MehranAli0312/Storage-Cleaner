@@ -6,8 +6,10 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProEntitlement
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
@@ -25,6 +27,26 @@ class AppDataStore(private val context: Context) {
         val NOTIFICATION_PERMISSION_ASKED = booleanPreferencesKey("NOTIFICATION_PERMISSION_ASKED")
         val RATE_US_SUBMITTED = booleanPreferencesKey("RATE_US_SUBMITTED")
         val RATE_US_PROMPT_COUNT = intPreferencesKey("RATE_US_PROMPT_COUNT")
+        val PRO_ENTITLED = booleanPreferencesKey("pro_entitled")
+        val PRO_LIFETIME = booleanPreferencesKey("pro_lifetime")
+        val PRO_VERIFIED_AT = longPreferencesKey("pro_verified_at")
+    }
+
+    suspend fun getProEntitlement(): ProEntitlement =
+        context.applicationContext.dataStore.data.map { preferences ->
+            ProEntitlement(
+                isPro = preferences[AppPreferencesKeys.PRO_ENTITLED] ?: false,
+                isLifetime = preferences[AppPreferencesKeys.PRO_LIFETIME] ?: false,
+                verifiedAtMillis = preferences[AppPreferencesKeys.PRO_VERIFIED_AT] ?: 0L,
+            )
+        }.first()
+
+    suspend fun setProEntitlement(entitlement: ProEntitlement) {
+        context.applicationContext.dataStore.edit { preferences ->
+            preferences[AppPreferencesKeys.PRO_ENTITLED] = entitlement.isPro
+            preferences[AppPreferencesKeys.PRO_LIFETIME] = entitlement.isLifetime
+            preferences[AppPreferencesKeys.PRO_VERIFIED_AT] = entitlement.verifiedAtMillis
+        }
     }
 
     fun readOnBoardStatus() = context.applicationContext.dataStore.data.map { preferences ->

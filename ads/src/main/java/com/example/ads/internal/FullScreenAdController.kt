@@ -1,6 +1,7 @@
 package com.example.ads.internal
 
 import android.app.Activity
+import android.os.SystemClock
 import com.example.ads.AdFormat
 import com.example.ads.AdPlacement
 import com.example.ads.AdResult
@@ -32,6 +33,10 @@ internal class FullScreenAdController(
 ) {
 
     private val preloadingUnits = ConcurrentHashMap.newKeySet<String>()
+
+    private val onDemandAds = ConcurrentHashMap<String, OnDemandAd>()
+
+    private val onDemandLoading = ConcurrentHashMap.newKeySet<String>()
 
     fun startPreloading(format: AdFormat, placement: AdPlacement) {
         val adUnitId = gate.resolveRequestableUnit(format, placement) ?: return
@@ -74,7 +79,58 @@ internal class FullScreenAdController(
         }.getOrDefault(false)
     }
 
+    suspend fun loadOnDemand(format: AdFormat, placement: AdPlacement) {
+        val adUnitId = gate.resolveRequestableUnit(format, placement) ?: return
+        val key = key(format, placement.id)
+        if (freshOnDemandAd(key) != null) return
+        if (!onDemandLoading.add(key)) return
+        try {
+            val ad = loadDirect(format, adUnitId) ?: return
+            onDemandAds[key] = OnDemandAd(ad, SystemClock.elapsedRealtime())
+            log.d("$format loaded on demand for ${placement.id}")
+        } catch (error: Throwable) {
+            log.w("$format on-demand load failed for ${placement.id}", error)
+        } finally {
+            onDemandLoading.remove(key)
+        }
+    }
+
+    fun isLoadedOnDemand(format: AdFormat, placement: AdPlacement): Boolean {
+        gate.resolveRequestableUnit(format, placement) ?: return false
+        return freshOnDemandAd(key(format, placement.id)) != null
+    }
+
+    suspend fun showOnDemand(
+        activity: Activity,
+        format: AdFormat,
+        placement: AdPlacement,
+        onShown: (() -> Unit)? = null,
+    ): AdResult {
+        gate.resolveRequestableUnit(format, placement) ?: return AdResult.NotEligible
+
+        val key = key(format, placement.id)
+        if (freshOnDemandAd(key) == null) return AdResult.NotAvailable
+
+        if (format == AdFormat.INTERSTITIAL && !gate.passesInterstitialFrequency()) {
+            return AdResult.NotEligible
+        }
+
+        if (!gate.tryAcquireFullScreen(format)) return AdResult.NotEligible
+
+        return try {
+            val ad = onDemandAds.remove(key)?.ad ?: return AdResult.NotAvailable
+            present(ad, activity, format, onShown)
+        } catch (error: Throwable) {
+            log.w("Showing on-demand $format failed", error)
+            AdResult.Failed(error.message ?: "unknown error")
+        } finally {
+            state.releaseFullScreen()
+        }
+    }
+
     fun destroy() {
+        onDemandAds.clear()
+        onDemandLoading.clear()
         runCatching { InterstitialAdPreloader.destroyAll() }
         runCatching { RewardedAdPreloader.destroyAll() }
         runCatching { RewardedInterstitialAdPreloader.destroyAll() }
@@ -112,7 +168,10 @@ internal class FullScreenAdController(
 
     private suspend fun obtainAd(format: AdFormat, adUnitId: String): Any? {
         pollPreloaded(format, adUnitId)?.let { return it }
+        return loadDirect(format, adUnitId)
+    }
 
+    private suspend fun loadDirect(format: AdFormat, adUnitId: String): Any? {
         val request = AdRequests.fullScreen(adUnitId)
         val result: AdLoadResult<*> = when (format) {
             AdFormat.INTERSTITIAL -> InterstitialAd.load(request)
@@ -211,5 +270,19 @@ internal class FullScreenAdController(
         return result
     }
 
-    private fun key(format: AdFormat, adUnitId: String) = "${format.name}:$adUnitId"
+    private fun freshOnDemandAd(key: String): OnDemandAd? {
+        val loaded = onDemandAds[key] ?: return null
+        if (SystemClock.elapsedRealtime() - loaded.loadedAt < ON_DEMAND_AD_TTL_MS) return loaded
+        onDemandAds.remove(key, loaded)
+        log.d("On-demand ad expired for $key")
+        return null
+    }
+
+    private fun key(format: AdFormat, id: String) = "${format.name}:$id"
+
+    private class OnDemandAd(val ad: Any, val loadedAt: Long)
+
+    private companion object {
+        const val ON_DEMAND_AD_TTL_MS = 55L * 60L * 1000L
+    }
 }

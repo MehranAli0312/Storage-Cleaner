@@ -34,6 +34,11 @@ internal class NativeAdController(
         return loadDirect(adUnitId, placement)
     }
 
+    suspend fun loadOnce(placement: AdPlacement): NativeAd? {
+        val adUnitId = gate.resolveRequestableUnit(AdFormat.NATIVE, placement) ?: return null
+        return loadDirect(adUnitId, placement)
+    }
+
     fun preload(placement: AdPlacement) {
         val adUnitId = gate.resolveRequestableUnit(AdFormat.NATIVE, placement) ?: return
         startPreloadingIfNeeded(adUnitId)
@@ -63,6 +68,8 @@ internal class NativeAdController(
                 if (!settled && continuation.isActive) {
                     settled = true
                     continuation.resume(ad)
+                } else {
+                    ad?.destroy()
                 }
             }
 

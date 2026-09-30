@@ -69,10 +69,6 @@
     <string name="n_selected">%1$d चयनित</string>
     <string name="uninstall_button">अनइंस्टॉल करें</string>
     <string name="clear_selection">चयन हटाएं</string>
-    <string name="sort_by">क्रमबद्ध करें: %1$s</string>
-    <string name="sort_by_size">आकार</string>
-    <string name="sort_by_date">तारीख</string>
-    <string name="filter_by">फ़िल्टर करें: %1$s</string>
     <string name="filter_all_files">सभी फ़ाइलें</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">नहीं</string>
     <string name="yes">हां</string>
     <string name="please_rate">कृपया रेट करें</string>
-    <string name="rate_us_description">"अगर आपको हमारा ऐप पसंद आया,\nतो कृपया हमें रेट करें "</string>
     <string name="done">हो गया</string>
 
     <string name="no_network_connection">कोई नेटवर्क कनेक्शन नहीं</string>
     <string name="no_network_connection_subtitle">डाउनलोड और अपलोड स्पीड मापने के लिए Wi-Fi या मोबाइल डेटा चालू करें।</string>
+    <string name="status_offline">ऑफ़लाइन</string>
     <string name="later">बाद में</string>
     <string name="connect_to_internet">इंटरनेट से कनेक्ट करें</string>
     <string name="speed_test_preparing">स्पीड टेस्ट तैयार हो रहा है…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">सभी अचयनित करें</string>
     <string name="allow_access">एक्सेस दें</string>
     <string name="contact_need_access_title">स्कैन शुरू करने के लिए अनुमति चाहिए</string>
-    <string name="contact_need_access_message">क्लीनअप को आपके संपर्कों तक पहुंच चाहिए।</string>
+    <string name="contact_need_access_message">क्लीनअप को डुप्लिकेट खोजने, कमी पूरी करने और सुरक्षित बैकअप रखने के लिए आपके संपर्कों तक पहुंच चाहिए।</string>
+    <string name="contact_access_benefit_duplicates_title">डुप्लिकेट खोजें</string>
+    <string name="contact_access_benefit_duplicates_body">दोहराए गए नाम, नंबर और ईमेल पहचानें</string>
+    <string name="contact_access_benefit_gaps_title">कमी पूरी करें</string>
+    <string name="contact_access_benefit_gaps_body">बिना नाम या नंबर वाले संपर्क ठीक करें</string>
+    <string name="contact_access_benefit_backup_title">बैकअप रखें</string>
+    <string name="contact_access_benefit_backup_body">कुछ भी साफ़ करने से पहले एक कॉपी सहेजें</string>
+    <string name="contact_access_chip_backup">बैकअप</string>
+    <string name="contact_access_privacy_note">आपके डिवाइस पर स्कैन होता है। कुछ भी अपलोड नहीं होता।</string>
     <string name="contact_permission_required">डुप्लिकेट संपर्क ढूंढने और प्रबंधित करने के लिए संपर्क अनुमति आवश्यक है।</string>
     <string name="contact_access_illustration_cd">संपर्क एक्सेस चित्रण</string>
     <string name="no_duplicate_contact_names">कोई डुप्लिकेट नाम नहीं मिला</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">&lt;b&gt;इंस्टॉल किए गए ऐप&lt;/b&gt; पर टैप करें, फिर &lt;b&gt;%1$s&lt;/b&gt; चुनें</string>
     <string name="accessibility_step_toggle">&lt;b&gt;चालू&lt;/b&gt; टॉगल पर टैप करें</string>
     <string name="accessibility_step_allow">&lt;b&gt;अनुमति दें&lt;/b&gt; चुनें</string>
+    <string name="accessibility_privacy_note">केवल आपके चुने हुए ऐप्स को बंद करने के लिए उपयोग होता है।</string>
     <string name="go_to_settings">सेटिंग्स पर जाएँ</string>
     <string name="hibernating_app_progress">ऐप हाइबरनेट हो रहा है %1$d / %2$d</string>
     <string name="force_stop_accessibility_description">स्वचालित सफ़ाई के दौरान ऐप हाइबरनेट को ऐप सेटिंग में फ़ोर्स स्टॉप, और जंक क्लीनर को कैश साफ़ करें और स्टोरेज साफ़ करें पर टैप करने देता है।</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">सीमा</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">डेटा दिखाएँ</string>
+    <string name="data_usage_filter_sheet_subtitle">नेटवर्क और समय अवधि चुनें</string>
+    <string name="data_usage_filter_network">नेटवर्क</string>
+    <string name="data_usage_filter_period">समय अवधि</string>
+    <string name="data_usage_filter_apply">लागू करें</string>
     <string name="data_usage_hero_insight">%1$d ऐप ने इसका %2$s%% इस्तेमाल किया</string>
     <string name="data_usage_heavy">भारी</string>
     <string name="data_usage_percent_of_total">कुल का %1$s%%</string>
@@ -735,4 +744,24 @@
     <string name="onboard_privacy_stat_scan_value">100%</string>
     <string name="onboard_privacy_stat_shared">शेयर किया गया डेटा</string>
     <string name="onboard_privacy_stat_shared_value">0 बाइट</string>
+    <string name="storage_access_greeting">नमस्ते!</string>
+    <string name="storage_access_message">मैं आपकी पहली सफ़ाई में मदद करूँगा। जगह खाली करने के लिए अपनी फ़ोटो, मीडिया और फ़ाइलों तक पहुँच दें।</string>
+    <string name="storage_access_chip_photos">फ़ोटो</string>
+    <string name="storage_access_chip_videos">वीडियो</string>
+    <string name="storage_access_benefit_media_title">फ़ोटो और वीडियो</string>
+    <string name="storage_access_benefit_media_body">धुंधली, मिलती-जुलती और बड़ी मीडिया ढूँढें</string>
+    <string name="storage_access_benefit_files_title">दस्तावेज़ और फ़ाइलें</string>
+    <string name="storage_access_benefit_files_body">पुराने डाउनलोड, APK और बड़ी फ़ाइलें पहचानें</string>
+    <string name="storage_access_benefit_junk_title">जंक और कैश</string>
+    <string name="storage_access_benefit_junk_body">स्टोरेज खाली करने के लिए बची हुई फ़ाइलें साफ़ करें</string>
+    <string name="storage_access_illustration_cd">स्टोरेज एक्सेस चित्र</string>
+    <string name="pro_lifetime_note">एक बार का भुगतान • जीवन भर एक्सेस</string>
+    <string name="pro_summary_lifetime">जीवन भर के लिए सभी प्रीमियम फ़ीचर पाएं\nएक बार में %1$s का भुगतान करके।</string>
+    <string name="pro_footer_lifetime">एक बार का भुगतान %1$s</string>
+    <string name="pro_one_time_payment">एक बार का भुगतान</string>
+    <string name="pro_lifetime">जीवन भर</string>
+    <string name="pro_purchase_pending">भुगतान लंबित है। पुष्टि होते ही Pro अनलॉक हो जाएगा</string>
+    <string name="pro_restore_success">खरीद बहाल कर दी गई</string>
+    <string name="pro_restore_nothing_found">इस Google खाते के लिए कोई सक्रिय खरीद नहीं मिली</string>
+    <string name="pro_restore_failed">Google Play से कनेक्ट नहीं हो सका। फिर से कोशिश करें</string>
 </resources>

@@ -96,12 +96,6 @@ enum class NotificationCandidate(
         defaultWeight = 0.5,
         route = NavRoute.DataUsageScreenRoute.route,
     ),
-    ;
-
-    companion object {
-
-        fun byId(id: String): NotificationCandidate? = entries.firstOrNull { it.id == id }
-    }
 }
 
 private const val BYTES_PER_MB = 1024.0 * 1024.0

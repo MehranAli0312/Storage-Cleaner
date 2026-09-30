@@ -27,9 +27,23 @@ interface AdsManager {
 
     fun isAvailable(format: AdFormat, placement: AdPlacement = AdPlacement.Default): Boolean
 
+    fun prepareSlot(placement: AdPlacement)
+
+    fun loadOnDemand(placement: AdPlacement)
+
+    fun isLoadedOnDemand(placement: AdPlacement): Boolean
+
+    suspend fun showOnDemand(
+        activity: Activity,
+        placement: AdPlacement,
+        onShown: (() -> Unit)? = null,
+    ): AdResult
+
     fun styleFor(placement: AdPlacement): AdSlotStyle
 
     fun fullscreenStyleFor(placement: AdPlacement): FullscreenAdStyle
+
+    fun nativeAdColors(): NativeAdColors
 
     suspend fun showFullscreen(
         activity: Activity,

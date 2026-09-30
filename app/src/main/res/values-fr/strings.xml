@@ -69,10 +69,6 @@
     <string name="n_selected">%1$d sélectionné(s)</string>
     <string name="uninstall_button">Désinstaller</string>
     <string name="clear_selection">Effacer la sélection</string>
-    <string name="sort_by">Trier par : %1$s</string>
-    <string name="sort_by_size">Taille</string>
-    <string name="sort_by_date">Date</string>
-    <string name="filter_by">Filtrer par : %1$s</string>
     <string name="filter_all_files">Tous les fichiers</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">Non</string>
     <string name="yes">Oui</string>
     <string name="please_rate">Merci de nous noter</string>
-    <string name="rate_us_description">"Si vous aimez notre application,\nmerci de nous noter "</string>
     <string name="done">Terminé</string>
 
     <string name="no_network_connection">Aucune connexion réseau</string>
     <string name="no_network_connection_subtitle">Activez le Wi-Fi ou les données mobiles pour mesurer vos débits descendant et montant.</string>
+    <string name="status_offline">Hors ligne</string>
     <string name="later">Plus tard</string>
     <string name="connect_to_internet">Se connecter à Internet</string>
     <string name="speed_test_preparing">Préparation du test de débit…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">Tout désélectionner</string>
     <string name="allow_access">Autoriser l\'accès</string>
     <string name="contact_need_access_title">Accès requis pour lancer l\'analyse</string>
-    <string name="contact_need_access_message">Le nettoyage a besoin d\'accéder à vos contacts.</string>
+    <string name="contact_need_access_message">Le nettoyage a besoin d\'accéder à vos contacts pour trouver les doublons, compléter les informations manquantes et conserver une sauvegarde sûre.</string>
+    <string name="contact_access_benefit_duplicates_title">Trouver les doublons</string>
+    <string name="contact_access_benefit_duplicates_body">Repérez les noms, numéros et e-mails répétés</string>
+    <string name="contact_access_benefit_gaps_title">Compléter les manques</string>
+    <string name="contact_access_benefit_gaps_body">Corrigez les contacts sans nom ou sans numéro</string>
+    <string name="contact_access_benefit_backup_title">Garder une sauvegarde</string>
+    <string name="contact_access_benefit_backup_body">Enregistrez une copie avant tout nettoyage</string>
+    <string name="contact_access_chip_backup">Sauvegarde</string>
+    <string name="contact_access_privacy_note">Analysé sur votre appareil. Rien n\'est envoyé.</string>
     <string name="contact_permission_required">L\'autorisation Contacts est requise pour trouver et gérer les contacts en double.</string>
     <string name="contact_access_illustration_cd">Illustration d\'accès aux contacts</string>
     <string name="no_duplicate_contact_names">Aucun nom en double trouvé</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">Appuyez sur &lt;b&gt;Applications installées&lt;/b&gt;, puis sélectionnez &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">Placez l\'interrupteur sur &lt;b&gt;Activé&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Sélectionnez &lt;b&gt;Autoriser&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">Utilisé uniquement pour arrêter les applis que vous sélectionnez.</string>
     <string name="go_to_settings">Accéder aux paramètres</string>
     <string name="hibernating_app_progress">Mise en veille de l’appli %1$d sur %2$d</string>
     <string name="force_stop_accessibility_description">Permet à Mise en veille des applis d’appuyer sur Forcer l’arrêt, et au Nettoyeur d’appuyer sur Vider le cache et Effacer le stockage dans les paramètres des applis pendant le nettoyage automatique.</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">Limiter</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">Afficher les données pour</string>
+    <string name="data_usage_filter_sheet_subtitle">Choisissez un réseau et une période</string>
+    <string name="data_usage_filter_network">Réseau</string>
+    <string name="data_usage_filter_period">Période</string>
+    <string name="data_usage_filter_apply">Appliquer</string>
     <string name="data_usage_hero_insight">%1$d applis ont utilisé %2$s%% du total</string>
     <string name="data_usage_heavy">Gourmande</string>
     <string name="data_usage_percent_of_total">%1$s%% du total</string>
@@ -740,4 +749,24 @@
     <string name="onboard_privacy_stat_scan_value">100 %</string>
     <string name="onboard_privacy_stat_shared">Données partagées</string>
     <string name="onboard_privacy_stat_shared_value">0 octet</string>
+    <string name="storage_access_greeting">Bonjour !</string>
+    <string name="storage_access_message">Je vais vous guider pour votre premier nettoyage. Autorisez l\'accès à vos photos, médias et fichiers pour libérer de l\'espace.</string>
+    <string name="storage_access_chip_photos">Photos</string>
+    <string name="storage_access_chip_videos">Vidéos</string>
+    <string name="storage_access_benefit_media_title">Photos et vidéos</string>
+    <string name="storage_access_benefit_media_body">Trouvez les médias flous, similaires et volumineux</string>
+    <string name="storage_access_benefit_files_title">Documents et fichiers</string>
+    <string name="storage_access_benefit_files_body">Repérez les anciens téléchargements, APK et gros fichiers</string>
+    <string name="storage_access_benefit_junk_title">Fichiers inutiles et cache</string>
+    <string name="storage_access_benefit_junk_body">Effacez les restes pour libérer du stockage</string>
+    <string name="storage_access_illustration_cd">Illustration de l\'accès au stockage</string>
+    <string name="pro_lifetime_note">Paiement unique • Accès à vie</string>
+    <string name="pro_summary_lifetime">Profitez de toutes les fonctionnalités Premium à vie avec un\npaiement unique de %1$s.</string>
+    <string name="pro_footer_lifetime">Paiement unique de %1$s</string>
+    <string name="pro_one_time_payment">Paiement unique</string>
+    <string name="pro_lifetime">à vie</string>
+    <string name="pro_purchase_pending">Paiement en attente. Pro sera activé une fois le paiement confirmé</string>
+    <string name="pro_restore_success">Achat restauré</string>
+    <string name="pro_restore_nothing_found">Aucun achat actif trouvé pour ce compte Google</string>
+    <string name="pro_restore_failed">Impossible de joindre Google Play. Réessayez</string>
 </resources>

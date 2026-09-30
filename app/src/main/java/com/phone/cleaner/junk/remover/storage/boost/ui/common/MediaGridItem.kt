@@ -26,7 +26,6 @@ fun MediaGrid(
     onPlay: (String) -> Unit = {},
     onPreview: (String) -> Unit = {},
 ) {
-    val isSelectionMode = selectedPaths.isNotEmpty()
     LazyVerticalGrid(
         columns = GridCells.Fixed(cell),
         modifier = modifier.fillMaxWidth(),
@@ -39,7 +38,6 @@ fun MediaGrid(
                 file = file,
                 isVideo = isVideo,
                 isSelected = file.path in selectedPaths,
-                isSelectionMode = isSelectionMode,
                 onToggle = { onToggle(file.path) },
                 onOpen = { if (isVideo) onPlay(file.path) else onPreview(file.path) },
             )
@@ -52,7 +50,6 @@ fun MediaFileTile(
     file: MediaFile,
     isVideo: Boolean,
     isSelected: Boolean,
-    isSelectionMode: Boolean,
     onToggle: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
@@ -64,7 +61,6 @@ fun MediaFileTile(
         isVideo = isVideo,
         durationLabel = file.durationLabel,
         isSelected = isSelected,
-        isSelectionMode = isSelectionMode,
         onToggle = onToggle,
         onOpen = onOpen,
         modifier = modifier,

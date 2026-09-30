@@ -3,6 +3,9 @@ package com.example.ads.compose
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.example.ads.AdPlacement
 import com.example.ads.AdSlotStyle
@@ -36,5 +39,25 @@ fun AdsSlot(
             design = resolved.design,
             showPlaceholderWhileLoading = showPlaceholderWhileLoading,
         )
+
+        is AdSlotStyle.BannerWithNativeBackfill -> {
+            var bannerFailed by remember(placement, resolved) { mutableStateOf(false) }
+            if (bannerFailed) {
+                AdsNative(
+                    placement = placement,
+                    modifier = modifier,
+                    design = resolved.backfill,
+                    showPlaceholderWhileLoading = showPlaceholderWhileLoading,
+                )
+            } else {
+                AdsBanner(
+                    placement = placement,
+                    modifier = modifier,
+                    style = resolved.style,
+                    showPlaceholderWhileLoading = showPlaceholderWhileLoading,
+                    onFailed = { bannerFailed = true },
+                )
+            }
+        }
     }
 }

@@ -73,7 +73,6 @@ internal fun AllVideosRow(
     onToggle: (String) -> Unit,
     onPlay: (String) -> Unit,
 ) {
-    val isSelectionMode = selectedPaths.isNotEmpty()
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -84,7 +83,6 @@ internal fun AllVideosRow(
                 file = file,
                 isVideo = true,
                 isSelected = file.path in selectedPaths,
-                isSelectionMode = isSelectionMode,
                 onToggle = { onToggle(file.path) },
                 onOpen = { onPlay(file.path) },
             )

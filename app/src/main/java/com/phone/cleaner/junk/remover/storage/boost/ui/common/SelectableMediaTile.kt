@@ -49,7 +49,6 @@ fun SelectableMediaTile(
     isVideo: Boolean,
     durationLabel: String?,
     isSelected: Boolean,
-    isSelectionMode: Boolean,
     onToggle: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
@@ -62,7 +61,7 @@ fun SelectableMediaTile(
             .clip(TileShape)
             .background(AppTheme.extendedColors.mediaPlaceholder)
             .combinedClickable(
-                onClick = if (isSelectionMode) onToggle else onOpen,
+                onClick = onOpen,
                 onLongClick = onToggle,
             ),
     ) {
@@ -96,9 +95,7 @@ fun SelectableMediaTile(
         MediaSelectionDot(
             checked = isSelected,
             onClick = onToggle,
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(6.dp),
+            modifier = Modifier.align(Alignment.TopEnd),
         )
         Row(
             modifier = Modifier
@@ -139,20 +136,27 @@ private fun MediaSelectionDot(
 ) {
     Box(
         modifier = modifier
-            .size(22.dp)
+            .size(36.dp)
             .clip(CircleShape)
-            .background(if (checked) MaterialTheme.colorScheme.primary else DotScrim)
-            .border(2.dp, Color.White, CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        if (checked) {
-            Icon(
-                painter = painterResource(R.drawable.ic_check_mark),
-                contentDescription = null,
-                tint = Color.White,
-                modifier = Modifier.size(11.dp),
-            )
+        Box(
+            modifier = Modifier
+                .size(22.dp)
+                .clip(CircleShape)
+                .background(if (checked) MaterialTheme.colorScheme.primary else DotScrim)
+                .border(2.dp, Color.White, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (checked) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_check_mark),
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(11.dp),
+                )
+            }
         }
     }
 }

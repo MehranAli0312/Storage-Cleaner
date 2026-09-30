@@ -30,11 +30,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.Icon3D
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.ShimmerBlock
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberAppShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.tileCardSurface
-import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DPalette
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.models.WaMediaGroup
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.models.style
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme

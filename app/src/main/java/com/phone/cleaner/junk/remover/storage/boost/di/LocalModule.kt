@@ -38,7 +38,8 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.whatsAppMedia.Wha
 import com.phone.cleaner.junk.remover.storage.boost.data.local.ProPlanConfig
 import com.phone.cleaner.junk.remover.storage.boost.data.receiver.BatteryReceiverManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionManager
-import com.phone.cleaner.junk.remover.storage.boost.upgrade.Constants
+import com.phone.cleaner.junk.remover.storage.boost.data.local.AdsRemoteDataStore
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
 import com.pdfutility.billing.BillingManager
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
@@ -46,7 +47,12 @@ import org.koin.dsl.module
 val localModule = module {
     single { androidContext().contentResolver }
     single { ProPlanConfig() }
-    single { BillingManager(androidContext()).setSubscriptions(Constants.skuList) }
+    single { AdsRemoteDataStore(androidContext()) }
+    single {
+        BillingManager(androidContext())
+            .setSubscriptions(ProPlan.subscriptionProductIds)
+            .setNonConsumables(ProPlan.oneTimeProductIds)
+    }
     single { DeviceFilesDataSource() }
 
     single { AppDataStore(get()) }

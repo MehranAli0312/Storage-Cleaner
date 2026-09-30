@@ -14,19 +14,12 @@ android {
         applicationId = "com.phone.cleaner.junk.remover.storage.boost"
         minSdk = 24
         targetSdk = 37
-//        versionCode = 9
-//        versionName = "1.0.9"
 
         versionCode = 100
         versionName = "1.0.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
-        debug {
-        }
-
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -34,7 +27,6 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-
         }
     }
     compileOptions {
@@ -43,7 +35,6 @@ android {
     }
     buildFeatures {
         buildConfig = true
-        resValues = true
     }
     bundle {
         language {
@@ -62,21 +53,13 @@ dependencies {
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.process)
     implementation(libs.androidx.activity.compose)
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
-    implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.material)
-
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(platform(libs.androidx.compose.bom))
-    androidTestImplementation(libs.androidx.ui.test.junit4)
-    debugImplementation(libs.androidx.ui.tooling)
-    debugImplementation(libs.androidx.ui.test.manifest)
 
     implementation(libs.koin)
     implementation(libs.koin.android)
@@ -91,7 +74,6 @@ dependencies {
     implementation(libs.androidx.lottie)
 
     implementation(libs.glance.appwidget)
-    implementation(libs.glance.material3)
 
     implementation(libs.work.runtime.ktx)
 
@@ -114,5 +96,4 @@ dependencies {
     implementation(libs.androidx.media3.effect)
 
     implementation(libs.play.services.mlkit.image.labeling)
-
 }

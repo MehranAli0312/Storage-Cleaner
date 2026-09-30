@@ -29,6 +29,7 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
         subscriptionIds: List<String>
     ): QueryResponse<List<ProductDetail>> = withContext(Dispatchers.Default) {
 
+        /* ─── Guard clauses ─────────────────────────── */
         if (!repository.isBillingClientReady) {
             repository.currentState = BillingState.CONNECTION_INVALID
             return@withContext QueryResponse.Error("Play Billing not ready. Try again.")
@@ -39,6 +40,7 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
             return@withContext QueryResponse.Error("No product IDs provided.")
         }
 
+        /* ─── Ensure single flight using mutex ───────── */
         if (!mutex.tryLock()) return@withContext QueryResponse.Loading
         repository.currentState = BillingState.FETCHING_PRODUCTS
         isQueried = true
@@ -46,6 +48,7 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
         val result = runCatching {
             coroutineScope {
 
+                /* Fire Play queries in parallel */
                 val inAppNonDeferred = nonConsumableIds
                     .takeIf { it.isNotEmpty() }
                     ?.let { async { repository.queryInAppProductDetails(it) } }
@@ -106,6 +109,8 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
         }
     }
 
+    /* ─── mapping helpers ─────────────────────────────────── */
+
     private fun ProductDetails.toDomain(type: ProductType) = ProductDetail(
         productId = productId,
         planId = "",
@@ -125,19 +130,21 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
         )
     )
 
+    /** Subscriptions may contain multiple offers (weekly, monthly, etc.). */
     private fun ProductDetails.toDomainList(): List<ProductDetail> = subscriptionOfferDetails?.map { offer ->
         ProductDetail(
             productId = productId,
             planId = offer.basePlanId,
             productTitle = title,
             productType = ProductType.subs,
-            pricingDetails = offer.pricingPhases.pricingPhaseList.map { it.toPhase() }
+            pricingDetails = offer.pricingPhases.pricingPhaseList.map { it.toPhase() },
+            offerId = offer.offerId,
         )
     }.orEmpty()
 
     private fun ProductDetails.PricingPhase.toPhase() = PricingPhase(
         recurringMode = when {
-            formattedPrice.equals("Free", true) -> RecurringMode.FREE
+            priceAmountMicros == 0L -> RecurringMode.FREE
             recurrenceMode == 2 -> RecurringMode.DISCOUNTED
             else -> RecurringMode.ORIGINAL
         },
@@ -147,8 +154,10 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
         billingCycleCount = if (recurrenceMode == 2) billingCycleCount else 0,
         billingPeriod = billingPeriod,
         priceAmountMicros = priceAmountMicros,
-        freeTrialPeriod = if (formattedPrice.equals("Free", true)) billingPeriod.toTrialDays() else 0
+        freeTrialPeriod = if (priceAmountMicros == 0L) billingPeriod.toTrialDays() else 0
     )
+
+    /* ─── small extension helpers ─────────────────────────── */
 
     private fun String?.clean(): String = this?.removeSuffix(".00").orEmpty()
 

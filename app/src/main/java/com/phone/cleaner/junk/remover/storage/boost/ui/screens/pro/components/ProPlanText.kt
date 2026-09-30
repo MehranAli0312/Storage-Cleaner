@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ads.ProRestoreResult
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProUiState
 import com.pdfutility.billing.presentation.states.PurchaseResult
@@ -23,6 +24,7 @@ internal fun proSummaryText(state: ProUiState): String {
 
         ProPlan.WEEKLY -> stringResource(R.string.pro_summary_weekly, price)
         ProPlan.YEARLY -> stringResource(R.string.pro_summary_yearly, price)
+        ProPlan.LIFETIME -> stringResource(R.string.pro_summary_lifetime, price)
     }
 }
 
@@ -40,6 +42,7 @@ internal fun proFooterText(state: ProUiState): String {
 
         ProPlan.WEEKLY -> stringResource(R.string.pro_footer_weekly, price)
         ProPlan.YEARLY -> stringResource(R.string.pro_footer_yearly, price)
+        ProPlan.LIFETIME -> stringResource(R.string.pro_footer_lifetime, price)
     }
 }
 
@@ -54,6 +57,7 @@ internal fun proPlanRowTitle(plan: ProPlan): String = stringResource(
         ProPlan.WEEKLY_TRIAL -> R.string.pro_from_today
         ProPlan.WEEKLY -> R.string.pro_weekly_access
         ProPlan.YEARLY -> R.string.pro_annual
+        ProPlan.LIFETIME -> R.string.pro_one_time_payment
     },
 )
 
@@ -66,14 +70,23 @@ internal fun proPlanRowSubtitle(state: ProUiState): String = when (state.plan) {
 
     ProPlan.WEEKLY -> stringResource(R.string.pro_one_week)
     ProPlan.YEARLY -> stringResource(R.string.pro_one_year)
+    ProPlan.LIFETIME -> stringResource(R.string.pro_lifetime)
 }
 
 @Composable
 internal fun proPurchaseMessage(result: PurchaseResult): String = when (result) {
     is PurchaseResult.Success -> stringResource(R.string.pro_purchase_success)
     PurchaseResult.AlreadyOwned -> stringResource(R.string.pro_purchase_already_owned)
+    PurchaseResult.Pending -> stringResource(R.string.pro_purchase_pending)
     PurchaseResult.Cancelled -> stringResource(R.string.pro_purchase_cancelled)
     is PurchaseResult.Error -> stringResource(R.string.pro_purchase_failed, result.message)
+}
+
+@Composable
+internal fun proRestoreMessage(result: ProRestoreResult): String = when (result) {
+    ProRestoreResult.Restored -> stringResource(R.string.pro_restore_success)
+    ProRestoreResult.NothingFound -> stringResource(R.string.pro_restore_nothing_found)
+    ProRestoreResult.Failed -> stringResource(R.string.pro_restore_failed)
 }
 
 @Composable

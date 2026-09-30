@@ -73,20 +73,6 @@ internal object AccessibilityNodeActions {
             }
         }
 
-    fun findExactText(root: AccessibilityNodeInfo, texts: List<String>): AccessibilityNodeInfo? {
-        return texts.asSequence()
-            .flatMap { text ->
-                root.findAccessibilityNodeInfosByText(text).orEmpty().asSequence()
-                    .filter { node -> nodeLabel(node).equals(text, ignoreCase = true) }
-            }
-            .firstOrNull()
-    }
-
-    fun findInRoots(
-        roots: List<AccessibilityNodeInfo>,
-        texts: List<String>,
-    ): AccessibilityNodeInfo? = roots.firstNotNullOfOrNull { findExactText(it, texts) }
-
     fun findActionNode(
         root: AccessibilityNodeInfo,
         dedicatedViewIds: List<String>,

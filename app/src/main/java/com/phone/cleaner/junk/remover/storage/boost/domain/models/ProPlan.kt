@@ -1,17 +1,21 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.models
 
-import com.phone.cleaner.junk.remover.storage.boost.upgrade.Constants
-
 enum class ProPlan(
     val productId: String,
+    val basePlanId: String? = null,
+    val offerId: String? = null,
     val isSubscription: Boolean = true,
 ) {
-    WEEKLY(Constants.WEEKLY_BASE_PLAN),
-    WEEKLY_TRIAL(Constants.WEEKLY_BASE_PLAN),
-    YEARLY(Constants.YEARLY_BASE_PLAN);
+    WEEKLY("weekly_package_sku", basePlanId = "week-trial"),
+    WEEKLY_TRIAL("weekly_package_sku", basePlanId = "week-trial", offerId = "3d-trial"),
+    YEARLY("annual_package_sku", basePlanId = "annual-package"),
+    LIFETIME("lifetime_sku", isSubscription = false);
 
     companion object {
         val subscriptionProductIds: List<String>
-            get() = Constants.skuList
+            get() = entries.filter { it.isSubscription }.map { it.productId }.distinct()
+
+        val oneTimeProductIds: List<String>
+            get() = entries.filterNot { it.isSubscription }.map { it.productId }.distinct()
     }
 }

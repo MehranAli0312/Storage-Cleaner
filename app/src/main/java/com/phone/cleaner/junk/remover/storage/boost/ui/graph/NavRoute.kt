@@ -8,6 +8,7 @@ private object Routes {
     const val DASH_BOARD_SCREEN = "DASH_BOARD_SCREEN"
     const val LANGUAGE_SCREEN = "LANGUAGE_SCREEN"
     const val ONBOARD_SCREEN = "ONBOARD_SCREEN"
+    const val STORAGE_PERMISSION_SCREEN = "STORAGE_PERMISSION_SCREEN"
     const val SETTING_SCREEN = "SETTING_SCREEN"
     const val HOME_SCREEN = "HOME_SCREEN"
     const val CONTACTS_SCREEN = "CONTACTS_SCREEN"
@@ -23,6 +24,7 @@ private object Routes {
     const val TOOLS_SCREEN = "TOOLS_SCREEN"
     const val AI_SMART_SCREEN = "AI_SMART_SCREEN"
     const val PRO_SCREEN = "UPGRADE_SCREEN"
+    const val SPLASH_PRO_SCREEN = "SPLASH_UPGRADE_SCREEN"
     const val COMPRESS_GRAPH = "PHOTO_COMPRESS_GRAPH"
     const val COMPRESS_DASHBOARD_SCREEN = "COMPRESS_DASHBOARD_SCREEN"
     const val PHOTO_COMPRESS_SCREEN = "PHOTO_COMPRESS_SCREEN"
@@ -102,7 +104,9 @@ sealed class NavRoute(val route: String) {
 
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
     data object OnboardScreenRoute : NavRoute(Routes.ONBOARD_SCREEN)
+    data object StoragePermissionScreenRoute : NavRoute(Routes.STORAGE_PERMISSION_SCREEN)
     data object ProScreenRoute : NavRoute(Routes.PRO_SCREEN)
+    data object SplashProScreenRoute : NavRoute(Routes.SPLASH_PRO_SCREEN)
 
     data object CompressGraphRoute : NavRoute(Routes.COMPRESS_GRAPH)
     data object CompressDashboardScreenRoute : NavRoute(Routes.COMPRESS_DASHBOARD_SCREEN)

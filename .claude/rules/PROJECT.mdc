@@ -67,6 +67,14 @@ Follow existing splits: `ui/screens/whatsapp/components/`, `ui/screens/home/mode
 
 **Scans:** off main thread, cancellable, lifecycle-aware. No heavy work in Composables.
 
+**Remote Config keys:** every new key follows the same path as the existing ones. Never read `remoteConfig.getX(...)` directly outside `readRemoteConfig()`, and never add a one-off getter on `AppFirebaseRemote`.
+1. `const val <NAME>_KEY` in `AppFirebaseRemote` companion.
+2. Default `<entry>` in `res/xml/remote_config_defaults.xml`.
+3. Field with the same default in `AdsRemoteConfig` (use a `fromRemote` enum/value class for multi-value `Long` keys, like `BottomAdPosition`).
+4. Read it in `AppFirebaseRemote.readRemoteConfig()`.
+5. Persist in `AdsRemoteConfigStore`: `getX(KEY, defaults.field)` in `restore()` and `putX(KEY, config.field)` in `update()`.
+6. Consumers inject `AdsRemoteConfigStore` (Koin) and read `store.current.<field>` (or collect `store.config` when the UI must react to changes).
+
 ---
 
 ## Comments (mandatory)

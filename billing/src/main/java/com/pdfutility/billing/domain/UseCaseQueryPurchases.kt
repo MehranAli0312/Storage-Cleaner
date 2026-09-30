@@ -1,14 +1,17 @@
 package com.pdfutility.billing.domain
 
+import android.util.Log
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.ProductDetails.PricingPhase
 import com.android.billingclient.api.ProductDetails.PricingPhases
 import com.android.billingclient.api.Purchase
+import com.pdfutility.billing.utilities.constants.Constants.TAG
 import com.pdfutility.billing.data.repository.BillingRepository
 import com.pdfutility.billing.data.entities.purchase.PurchaseDetail
 import com.pdfutility.billing.presentation.enums.ProductType
 import com.pdfutility.billing.presentation.states.BillingState
 import com.pdfutility.billing.presentation.states.QueryResponse
+import com.pdfutility.billing.utilities.extensions.needsAcknowledgement
 import com.pdfutility.billing.utilities.extensions.toFormattedDate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -20,6 +23,7 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
 
     private val mutex = Mutex()
 
+    /** Active subs + non‑consumed one‑time purchases (cache‑only). */
     suspend fun queryPurchases(): QueryResponse<List<PurchaseDetail>> = withContext(Dispatchers.Default) {
 
         if (!repository.isBillingClientReady) {
@@ -33,15 +37,18 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
         val result = runCatching {
             coroutineScope {
 
+                /* ── 1. get raw purchases (parallel) ─────────────────── */
                 val inAppAsync = async { repository.queryInAppPurchases() }
                 val subsAsync = async { repository.querySubsPurchases() }
 
                 val inApp = inAppAsync.await()
                 val subs = subsAsync.await()
 
+                /* ── 2. fetch product details (parallel) ─────────────── */
                 val inAppIds = inApp.flatMap { it.products }
                 val subsIds = subs.flatMap { it.products }
 
+                /* ── 3. Conditionally query product details ─ */
                 val inAppPdDeferred = inAppIds
                     .takeIf { it.isNotEmpty() }
                     ?.let { async { repository.queryInAppProductDetails(it) } }
@@ -53,8 +60,10 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
                 val inAppPd = inAppPdDeferred?.await().orEmpty()
                 val subsPd = subsPdDeferred?.await().orEmpty()
 
+                /* ── 4. check for Acknowledgments ───────────────────────── */
                 checkForAcknowledgedPurchases(inApp, subs)
 
+                /* ── 5. map to domain objects ───────────────────────── */
                 inApp.flatMap { it.toDomainList(inAppPd, ProductType.inapp) } +
                         subs.flatMap { it.toDomainList(subsPd, ProductType.subs) }
             }
@@ -68,6 +77,7 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
                 QueryResponse.Success(it)
             },
             onFailure = {
+                Log.e(TAG, "UseCaseQueryPurchases: queryPurchases: ", it)
                 repository.currentState = BillingState.CONSOLE_PURCHASE_FAILED
                 QueryResponse.Error(it.localizedMessage ?: "Unknown error")
             }
@@ -75,13 +85,16 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
     }
 
     private suspend fun checkForAcknowledgedPurchases(inApp: List<Purchase>, subs: List<Purchase>) {
-        val list = inApp + subs
-        val unAcknowledgeList = list.filter { it.isAcknowledged.not() }
+        val unAcknowledgeList = (inApp + subs).filter { it.needsAcknowledgement() }
+        Log.i(TAG, "BillingService: checkForAcknowledgements: ${unAcknowledgeList.size} purchase(s) needs to be acknowledge")
+
         if (unAcknowledgeList.isNotEmpty()) {
             repository.currentState = BillingState.CONSOLE_PURCHASE_ACKNOWLEDGEMENT_CHECK
             repository.acknowledgePurchases(unAcknowledgeList)
         }
     }
+
+    /* ───────────────────── mapping helpers ───────────────────────────── */
 
     private fun Purchase.toDomainList(details: List<ProductDetails>, type: ProductType): List<PurchaseDetail> = products.mapNotNull { id ->
 
@@ -99,10 +112,12 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
             purchaseTime = purchaseTime.toFormattedDate(),
             purchaseTimeMillis = purchaseTime,
             isAutoRenewing = isAutoRenewing,
-            isAcknowledged = isAcknowledged
+            isAcknowledged = isAcknowledged,
+            isPurchased = purchaseState == Purchase.PurchaseState.PURCHASED,
         )
     }
 
+    /* PricingPhases helpers */
     private fun PricingPhases.originalPhase(): PricingPhase? =
         pricingPhaseList.firstOrNull { it.priceAmountMicros > 0 && it.billingPeriod != "P0D" }
 

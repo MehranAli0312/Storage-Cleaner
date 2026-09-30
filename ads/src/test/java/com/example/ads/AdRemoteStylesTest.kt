@@ -36,6 +36,14 @@ class AdRemoteStylesTest {
     }
 
     @Test
+    fun `banner or small native scale maps off banner and small native`() {
+        assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.bannerOrSmallNative(0))
+        assertEquals(AdSlotStyle.Banner(BannerStyle.ADAPTIVE), AdRemoteStyles.bannerOrSmallNative(1))
+        assertEquals(AdSlotStyle.Native(NativeAdDesign.SMALL), AdRemoteStyles.bannerOrSmallNative(2))
+        assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.bannerOrSmallNative(3))
+    }
+
+    @Test
     fun `native scale maps off and every shipped design`() {
         assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.native(0))
         assertEquals(AdSlotStyle.Native(NativeAdDesign.SMALL), AdRemoteStyles.native(1))

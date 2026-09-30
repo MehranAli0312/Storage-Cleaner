@@ -69,10 +69,6 @@
     <string name="n_selected">%1$d valgt</string>
     <string name="uninstall_button">Afinstaller</string>
     <string name="clear_selection">Ryd markering</string>
-    <string name="sort_by">Sortér efter: %1$s</string>
-    <string name="sort_by_size">Størrelse</string>
-    <string name="sort_by_date">Dato</string>
-    <string name="filter_by">Filtrér efter: %1$s</string>
     <string name="filter_all_files">Alle filer</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">Nej</string>
     <string name="yes">Ja</string>
     <string name="please_rate">Bedøm venligst</string>
-    <string name="rate_us_description">"Hvis du kan lide vores app,\nså bedøm os venligst "</string>
     <string name="done">Færdig</string>
 
     <string name="no_network_connection">Ingen netværksforbindelse</string>
     <string name="no_network_connection_subtitle">Slå Wi-Fi eller mobildata til for at måle din download- og uploadhastighed.</string>
+    <string name="status_offline">Offline</string>
     <string name="later">Senere</string>
     <string name="connect_to_internet">Opret forbindelse til internettet</string>
     <string name="speed_test_preparing">Forbereder hastighedstest…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">Fravælg alle</string>
     <string name="allow_access">Tillad adgang</string>
     <string name="contact_need_access_title">Adgang kræves for at starte scanningen</string>
-    <string name="contact_need_access_message">Oprydning kræver adgang til dine kontakter.</string>
+    <string name="contact_need_access_message">Oprydning skal have adgang til dine kontakter for at finde dubletter, udfylde hullerne og gemme en sikker backup.</string>
+    <string name="contact_access_benefit_duplicates_title">Find dubletter</string>
+    <string name="contact_access_benefit_duplicates_body">Find gentagne navne, numre og e-mails</string>
+    <string name="contact_access_benefit_gaps_title">Udfyld hullerne</string>
+    <string name="contact_access_benefit_gaps_body">Ret kontakter, der mangler et navn eller nummer</string>
+    <string name="contact_access_benefit_backup_title">Gem en backup</string>
+    <string name="contact_access_benefit_backup_body">Gem en kopi, før du rydder noget op</string>
+    <string name="contact_access_chip_backup">Backup</string>
+    <string name="contact_access_privacy_note">Scannes på din enhed. Intet uploades.</string>
     <string name="contact_permission_required">Kontakttilladelse kræves for at finde og håndtere dublerede kontakter.</string>
     <string name="contact_access_illustration_cd">Illustration af kontaktadgang</string>
     <string name="no_duplicate_contact_names">Ingen dublerede navne fundet</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">Tryk på &lt;b&gt;Installerede apps&lt;/b&gt;, og vælg derefter &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">Slå kontakten &lt;b&gt;Til&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Vælg &lt;b&gt;Tillad&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">Bruges kun til at stoppe de apps, du vælger.</string>
     <string name="go_to_settings">Gå til Indstillinger</string>
     <string name="hibernating_app_progress">Sætter app i dvale %1$d af %2$d</string>
     <string name="force_stop_accessibility_description">Lader Dvale-apps trykke på Tving stop, og Junk Cleaner trykke på Ryd cache og Ryd lagerplads i appindstillinger under automatisk rengøring.</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">Begræns</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">Vis data for</string>
+    <string name="data_usage_filter_sheet_subtitle">Vælg netværk og tidsperiode</string>
+    <string name="data_usage_filter_network">Netværk</string>
+    <string name="data_usage_filter_period">Tidsperiode</string>
+    <string name="data_usage_filter_apply">Anvend</string>
     <string name="data_usage_hero_insight">%1$d apps brugte %2$s%% af det</string>
     <string name="data_usage_heavy">Højt</string>
     <string name="data_usage_percent_of_total">%1$s%% af det samlede</string>
@@ -735,4 +744,24 @@
     <string name="onboard_privacy_stat_scan_value">100 %</string>
     <string name="onboard_privacy_stat_shared">Delte data</string>
     <string name="onboard_privacy_stat_shared_value">0 bytes</string>
+    <string name="storage_access_greeting">Hej!</string>
+    <string name="storage_access_message">Lad mig guide dig gennem din første oprydning. Giv adgang til dine billeder, medier og filer for at frigøre plads.</string>
+    <string name="storage_access_chip_photos">Billeder</string>
+    <string name="storage_access_chip_videos">Videoer</string>
+    <string name="storage_access_benefit_media_title">Billeder og videoer</string>
+    <string name="storage_access_benefit_media_body">Find slørede, ens og store medier</string>
+    <string name="storage_access_benefit_files_title">Dokumenter og filer</string>
+    <string name="storage_access_benefit_files_body">Find gamle downloads, APK\'er og store filer</string>
+    <string name="storage_access_benefit_junk_title">Skrald og cache</string>
+    <string name="storage_access_benefit_junk_body">Ryd rester for at frigøre lagerplads</string>
+    <string name="storage_access_illustration_cd">Illustration af lageradgang</string>
+    <string name="pro_lifetime_note">Engangsbetaling • Livstidsadgang</string>
+    <string name="pro_summary_lifetime">Få alle premiumfunktioner for livstid med en\nengangsbetaling på %1$s.</string>
+    <string name="pro_footer_lifetime">Engangsbetaling %1$s</string>
+    <string name="pro_one_time_payment">Engangsbetaling</string>
+    <string name="pro_lifetime">livstid</string>
+    <string name="pro_purchase_pending">Betalingen afventer. Pro låses op, når den er bekræftet</string>
+    <string name="pro_restore_success">Købet er gendannet</string>
+    <string name="pro_restore_nothing_found">Der blev ikke fundet noget aktivt køb for denne Google-konto</string>
+    <string name="pro_restore_failed">Kunne ikke oprette forbindelse til Google Play. Prøv igen</string>
 </resources>

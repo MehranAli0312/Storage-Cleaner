@@ -9,6 +9,7 @@ import com.example.ads.AdSlotStyleProvider
 import com.example.ads.AdsManager
 import com.example.ads.ConsentResult
 import com.example.ads.FullscreenAdStyle
+import com.example.ads.NativeAdColors
 import com.example.ads.ProStatus
 import com.example.ads.ProStatusProvider
 import kotlinx.coroutines.CoroutineScope
@@ -17,6 +18,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -30,6 +32,7 @@ internal class DefaultAdsManager(
     private val consentManager: ConsentManager,
     private val fullScreenAds: FullScreenAdController,
     private val nativeAds: NativeAdController,
+    private val preparedSlots: PreparedSlotController,
     private val slotStyles: AdSlotStyleProvider,
     proStatusProvider: ProStatusProvider,
     private val log: AdsLog,
@@ -120,11 +123,39 @@ internal class DefaultAdsManager(
     override fun isAvailable(format: AdFormat, placement: AdPlacement): Boolean =
         fullScreenAds.isAvailable(format, placement)
 
+    override fun prepareSlot(placement: AdPlacement) {
+        scope.launch {
+            isReady.first { it }
+            preparedSlots.prepare(placement, styleFor(placement))
+        }
+    }
+
+    override fun loadOnDemand(placement: AdPlacement) {
+        val format = fullscreenStyleFor(placement).format ?: return
+        scope.launch { fullScreenAds.loadOnDemand(format, placement) }
+    }
+
+    override fun isLoadedOnDemand(placement: AdPlacement): Boolean {
+        val format = fullscreenStyleFor(placement).format ?: return false
+        return fullScreenAds.isLoadedOnDemand(format, placement)
+    }
+
+    override suspend fun showOnDemand(
+        activity: Activity,
+        placement: AdPlacement,
+        onShown: (() -> Unit)?,
+    ): AdResult {
+        val format = fullscreenStyleFor(placement).format ?: return AdResult.NotEligible
+        return fullScreenAds.showOnDemand(activity, format, placement, onShown)
+    }
+
     override fun styleFor(placement: AdPlacement): AdSlotStyle =
         if (isPro.value) AdSlotStyle.Hidden else slotStyles.styleFor(placement)
 
     override fun fullscreenStyleFor(placement: AdPlacement): FullscreenAdStyle =
         if (isPro.value) FullscreenAdStyle.Hidden else slotStyles.fullscreenStyleFor(placement)
+
+    override fun nativeAdColors(): NativeAdColors = slotStyles.nativeAdColors()
 
     override suspend fun showFullscreen(
         activity: Activity,
@@ -152,5 +183,6 @@ internal class DefaultAdsManager(
     override fun destroy() {
         fullScreenAds.destroy()
         nativeAds.destroy()
+        preparedSlots.destroy()
     }
 }

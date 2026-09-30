@@ -177,7 +177,6 @@ internal fun WaSeeAllLayout(
                                     WaMediaTile(
                                         entity = entity,
                                         isSelected = entity.path in selectedPaths,
-                                        isSelectionMode = isSelectionMode,
                                         onToggle = { toggle(entity.path) },
                                         onOpen = { onOpen?.invoke(entity) ?: toggle(entity.path) },
                                     )

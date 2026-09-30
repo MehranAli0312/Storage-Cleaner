@@ -8,6 +8,8 @@ enum class BannerStyle {
     COLLAPSIBLE_TOP,
 
     COLLAPSIBLE_BOTTOM,
+
+    MEDIUM_RECTANGLE,
 }
 
 enum class NativeAdDesign {
@@ -25,6 +27,11 @@ sealed interface AdSlotStyle {
     data class Banner(val style: BannerStyle) : AdSlotStyle
 
     data class Native(val design: NativeAdDesign) : AdSlotStyle
+
+    data class BannerWithNativeBackfill(
+        val style: BannerStyle,
+        val backfill: NativeAdDesign,
+    ) : AdSlotStyle
 }
 
 internal fun AdSlotStyle.bannerStyleOr(explicit: BannerStyle?): BannerStyle? =

@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.common.applist
 
 import androidx.annotation.DrawableRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -16,10 +15,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.Icon3D
@@ -28,7 +24,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DGlyphFit
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DPalette
 
 private val HeroShape = RoundedCornerShape(28.dp)
-private val ChipShape = RoundedCornerShape(14.dp)
 
 @Composable
 fun AppListHeroCard(
@@ -95,26 +90,4 @@ fun AppListHeroCard(
         }
         content()
     }
-}
-
-@Composable
-fun AppListHeroChip(
-    text: String,
-    background: Color,
-    content: Color,
-    modifier: Modifier = Modifier,
-) {
-    Text(
-        text = text,
-        modifier = modifier
-            .clip(ChipShape)
-            .background(background)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        style = MaterialTheme.typography.labelSmall.copy(
-            fontSize = 11.5.sp,
-            fontWeight = FontWeight.Bold,
-            color = content,
-        ),
-        maxLines = 1,
-    )
 }

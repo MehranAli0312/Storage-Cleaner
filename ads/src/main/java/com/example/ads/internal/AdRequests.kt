@@ -24,7 +24,7 @@ internal object AdRequests {
             BannerStyle.COLLAPSIBLE_BOTTOM ->
                 builder.setGoogleExtrasBundle(Bundle().apply { putString(COLLAPSIBLE_KEY, "bottom") })
 
-            BannerStyle.ADAPTIVE, BannerStyle.INLINE -> Unit
+            BannerStyle.ADAPTIVE, BannerStyle.INLINE, BannerStyle.MEDIUM_RECTANGLE -> Unit
         }
         return builder.build()
     }

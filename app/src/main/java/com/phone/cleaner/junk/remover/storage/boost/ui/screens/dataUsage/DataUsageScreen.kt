@@ -144,8 +144,7 @@ fun DataUsageScreen(
         visible = showFilterSheet,
         networkType = state.networkType,
         period = state.period,
-        onNetworkTypeSelected = viewModel::selectNetworkType,
-        onPeriodSelected = viewModel::selectPeriod,
+        onApply = viewModel::applyFilter,
         onDismiss = { showFilterSheet = false },
     )
 

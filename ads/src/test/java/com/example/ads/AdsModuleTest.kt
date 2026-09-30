@@ -22,6 +22,7 @@ class AdsModuleTest {
                 AdsConfig::class,
                 ProStatusProvider::class,
                 AdSlotStyleProvider::class,
+                AdUnitProvider::class,
             ),
         )
     }

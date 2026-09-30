@@ -69,10 +69,6 @@
     <string name="n_selected">%1$d markerade</string>
     <string name="uninstall_button">Avinstallera</string>
     <string name="clear_selection">Rensa markering</string>
-    <string name="sort_by">Sortera efter: %1$s</string>
-    <string name="sort_by_size">Storlek</string>
-    <string name="sort_by_date">Datum</string>
-    <string name="filter_by">Filtrera efter: %1$s</string>
     <string name="filter_all_files">Alla filer</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">Nej</string>
     <string name="yes">Ja</string>
     <string name="please_rate">Betygsätt oss</string>
-    <string name="rate_us_description">"Om du gillar vår app,\nlämna gärna ett betyg "</string>
     <string name="done">Klart</string>
 
     <string name="no_network_connection">Ingen nätverksanslutning</string>
     <string name="no_network_connection_subtitle">Slå på Wi-Fi eller mobildata för att mäta din ned- och uppladdningshastighet.</string>
+    <string name="status_offline">Offline</string>
     <string name="later">Senare</string>
     <string name="connect_to_internet">Anslut till internet</string>
     <string name="speed_test_preparing">Förbereder hastighetstest…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">Avmarkera alla</string>
     <string name="allow_access">Tillåt åtkomst</string>
     <string name="contact_need_access_title">Åtkomst krävs för att börja skanna</string>
-    <string name="contact_need_access_message">Rensningen behöver åtkomst till dina kontakter.</string>
+    <string name="contact_need_access_message">Rensning behöver åtkomst till dina kontakter för att hitta dubbletter, fylla i luckor och spara en säker säkerhetskopia.</string>
+    <string name="contact_access_benefit_duplicates_title">Hitta dubbletter</string>
+    <string name="contact_access_benefit_duplicates_body">Hitta upprepade namn, nummer och e-post</string>
+    <string name="contact_access_benefit_gaps_title">Fyll i luckor</string>
+    <string name="contact_access_benefit_gaps_body">Åtgärda kontakter som saknar namn eller nummer</string>
+    <string name="contact_access_benefit_backup_title">Spara en säkerhetskopia</string>
+    <string name="contact_access_benefit_backup_body">Spara en kopia innan du rensar något</string>
+    <string name="contact_access_chip_backup">Säkerhetskopia</string>
+    <string name="contact_access_privacy_note">Skannas på din enhet. Inget laddas upp.</string>
     <string name="contact_permission_required">Behörighet till kontakter krävs för att hitta och hantera dubbletter av kontakter.</string>
     <string name="contact_access_illustration_cd">Illustration av kontaktåtkomst</string>
     <string name="no_duplicate_contact_names">Inga dubbletter av namn hittades</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">Tryck på &lt;b&gt;Installerade appar&lt;/b&gt; och välj sedan &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">Slå &lt;b&gt;På&lt;/b&gt; reglaget</string>
     <string name="accessibility_step_allow">Välj &lt;b&gt;Tillåt&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">Används endast för att stoppa de appar du väljer.</string>
     <string name="go_to_settings">Gå till inställningar</string>
     <string name="hibernating_app_progress">Försätter app i viloläge %1$d av %2$d</string>
     <string name="force_stop_accessibility_description">Låter Viloläge för appar trycka på Tvinga stopp, och Skräprensaren trycka på Rensa cacheminne och Rensa lagringsutrymme i appinställningar under automatisk rensning.</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">Begränsa</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">Visa data för</string>
+    <string name="data_usage_filter_sheet_subtitle">Välj nätverk och tidsperiod</string>
+    <string name="data_usage_filter_network">Nätverk</string>
+    <string name="data_usage_filter_period">Tidsperiod</string>
+    <string name="data_usage_filter_apply">Tillämpa</string>
     <string name="data_usage_hero_insight">%1$d appar stod för %2$s%% av den</string>
     <string name="data_usage_heavy">Hög</string>
     <string name="data_usage_percent_of_total">%1$s%% av totalen</string>
@@ -735,4 +744,24 @@
     <string name="onboard_privacy_stat_scan_value">100 %</string>
     <string name="onboard_privacy_stat_shared">Delad data</string>
     <string name="onboard_privacy_stat_shared_value">0 byte</string>
+    <string name="storage_access_greeting">Hej!</string>
+    <string name="storage_access_message">Jag guidar dig genom din första rensning. Ge åtkomst till dina foton, media och filer för att frigöra utrymme.</string>
+    <string name="storage_access_chip_photos">Foton</string>
+    <string name="storage_access_chip_videos">Videor</string>
+    <string name="storage_access_benefit_media_title">Foton och videor</string>
+    <string name="storage_access_benefit_media_body">Hitta suddiga, liknande och stora medier</string>
+    <string name="storage_access_benefit_files_title">Dokument och filer</string>
+    <string name="storage_access_benefit_files_body">Hitta gamla nedladdningar, APK-filer och stora filer</string>
+    <string name="storage_access_benefit_junk_title">Skräp och cache</string>
+    <string name="storage_access_benefit_junk_body">Rensa rester för att frigöra lagring</string>
+    <string name="storage_access_illustration_cd">Illustration av lagringsåtkomst</string>
+    <string name="pro_lifetime_note">Engångsbetalning • Livstidsåtkomst</string>
+    <string name="pro_summary_lifetime">Få alla Premium-funktioner för livet med en\nengångsbetalning på %1$s.</string>
+    <string name="pro_footer_lifetime">Engångsbetalning %1$s</string>
+    <string name="pro_one_time_payment">Engångsbetalning</string>
+    <string name="pro_lifetime">livstid</string>
+    <string name="pro_purchase_pending">Betalningen väntar. Pro låses upp när den har bekräftats</string>
+    <string name="pro_restore_success">Köpet har återställts</string>
+    <string name="pro_restore_nothing_found">Inget aktivt köp hittades för detta Google-konto</string>
+    <string name="pro_restore_failed">Det gick inte att nå Google Play. Försök igen</string>
 </resources>

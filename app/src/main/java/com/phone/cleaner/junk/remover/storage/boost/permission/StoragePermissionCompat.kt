@@ -23,9 +23,4 @@ object StoragePermissionCompat {
             }
         }
     }
-
-    fun isManagerModeEnabled(): Boolean {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
-            Environment.isExternalStorageManager()
-    }
 }

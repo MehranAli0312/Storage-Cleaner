@@ -69,10 +69,6 @@
     <string name="n_selected">%1$d dipilih</string>
     <string name="uninstall_button">Copot</string>
     <string name="clear_selection">Batalkan pilihan</string>
-    <string name="sort_by">Urutkan menurut %1$s</string>
-    <string name="sort_by_size">Ukuran</string>
-    <string name="sort_by_date">Tanggal</string>
-    <string name="filter_by">Filter: %1$s</string>
     <string name="filter_all_files">Semua file</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">Tidak</string>
     <string name="yes">Ya</string>
     <string name="please_rate">Beri Nilai</string>
-    <string name="rate_us_description">"Jika Anda menyukai aplikasi kami,\nmohon beri penilaian "</string>
     <string name="done">Selesai</string>
 
     <string name="no_network_connection">Tidak Ada Koneksi Jaringan</string>
     <string name="no_network_connection_subtitle">Aktifkan Wi-Fi atau data seluler untuk mengukur kecepatan unduh dan unggah.</string>
+    <string name="status_offline">Offline</string>
     <string name="later">Nanti</string>
     <string name="connect_to_internet">Sambungkan ke Internet</string>
     <string name="speed_test_preparing">Menyiapkan tes kecepatan…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">Batalkan semua</string>
     <string name="allow_access">Izinkan Akses</string>
     <string name="contact_need_access_title">Kami butuh akses untuk memindai</string>
-    <string name="contact_need_access_message">Kami memerlukan akses ke kontak Anda untuk membersihkannya.</string>
+    <string name="contact_need_access_message">Pembersihan memerlukan akses ke kontak Anda untuk menemukan duplikat, melengkapi data yang kurang, dan menyimpan cadangan yang aman.</string>
+    <string name="contact_access_benefit_duplicates_title">Temukan duplikat</string>
+    <string name="contact_access_benefit_duplicates_body">Temukan nama, nomor, dan email yang berulang</string>
+    <string name="contact_access_benefit_gaps_title">Lengkapi data</string>
+    <string name="contact_access_benefit_gaps_body">Perbaiki kontak tanpa nama atau nomor</string>
+    <string name="contact_access_benefit_backup_title">Simpan cadangan</string>
+    <string name="contact_access_benefit_backup_body">Simpan salinan sebelum membersihkan apa pun</string>
+    <string name="contact_access_chip_backup">Cadangan</string>
+    <string name="contact_access_privacy_note">Dipindai di perangkat Anda. Tidak ada yang diunggah.</string>
     <string name="contact_permission_required">Izin kontak diperlukan untuk menemukan dan mengelola kontak duplikat.</string>
     <string name="contact_access_illustration_cd">Ilustrasi akses kontak</string>
     <string name="no_duplicate_contact_names">Tidak ada nama duplikat</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">Ketuk &lt;b&gt;Aplikasi terinstal&lt;/b&gt;, lalu pilih &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">Ketuk tombol untuk &lt;b&gt;mengaktifkan&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Pilih &lt;b&gt;Izinkan&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">Hanya digunakan untuk menghentikan aplikasi yang Anda pilih.</string>
     <string name="go_to_settings">Buka Setelan</string>
     <string name="hibernating_app_progress">Menghibernasi aplikasi %1$d dari %2$d</string>
     <string name="force_stop_accessibility_description">Mengizinkan Hibernasi Aplikasi mengetuk Paksa berhenti, dan Pembersih Sampah mengetuk Hapus cache dan Hapus penyimpanan di setelan aplikasi selama pembersihan otomatis.</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">Batasi</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">Tampilkan data untuk</string>
+    <string name="data_usage_filter_sheet_subtitle">Pilih jaringan dan rentang waktu</string>
+    <string name="data_usage_filter_network">Jaringan</string>
+    <string name="data_usage_filter_period">Periode waktu</string>
+    <string name="data_usage_filter_apply">Terapkan</string>
     <string name="data_usage_hero_insight">%1$d aplikasi memakai %2$s%% di antaranya</string>
     <string name="data_usage_heavy">Boros</string>
     <string name="data_usage_percent_of_total">%1$s%% dari total</string>
@@ -730,4 +739,24 @@
     <string name="onboard_privacy_stat_scan_value">100%</string>
     <string name="onboard_privacy_stat_shared">Data Dibagikan</string>
     <string name="onboard_privacy_stat_shared_value">0 byte</string>
+    <string name="storage_access_greeting">Halo!</string>
+    <string name="storage_access_message">Saya akan memandu pembersihan pertama Anda. Izinkan akses ke foto, media, dan file untuk mengosongkan ruang.</string>
+    <string name="storage_access_chip_photos">Foto</string>
+    <string name="storage_access_chip_videos">Video</string>
+    <string name="storage_access_benefit_media_title">Foto &amp; video</string>
+    <string name="storage_access_benefit_media_body">Temukan media buram, mirip, dan besar</string>
+    <string name="storage_access_benefit_files_title">Dokumen &amp; file</string>
+    <string name="storage_access_benefit_files_body">Temukan unduhan lama, APK, dan file besar</string>
+    <string name="storage_access_benefit_junk_title">Sampah &amp; cache</string>
+    <string name="storage_access_benefit_junk_body">Hapus sisa file untuk mengosongkan penyimpanan</string>
+    <string name="storage_access_illustration_cd">Ilustrasi akses penyimpanan</string>
+    <string name="pro_lifetime_note">Pembayaran sekali • Akses seumur hidup</string>
+    <string name="pro_summary_lifetime">Dapatkan semua fitur Premium seumur hidup dengan\npembayaran sekali sebesar %1$s.</string>
+    <string name="pro_footer_lifetime">Pembayaran Sekali %1$s</string>
+    <string name="pro_one_time_payment">Pembayaran sekali</string>
+    <string name="pro_lifetime">seumur hidup</string>
+    <string name="pro_purchase_pending">Pembayaran tertunda. Pro akan terbuka setelah dikonfirmasi</string>
+    <string name="pro_restore_success">Pembelian dipulihkan</string>
+    <string name="pro_restore_nothing_found">Tidak ada pembelian aktif untuk akun Google ini</string>
+    <string name="pro_restore_failed">Tidak dapat terhubung ke Google Play. Coba lagi</string>
 </resources>

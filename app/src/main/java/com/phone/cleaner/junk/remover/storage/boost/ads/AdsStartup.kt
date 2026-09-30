@@ -1,12 +1,31 @@
 package com.phone.cleaner.junk.remover.storage.boost.ads
 
 import com.example.ads.AdPlacement
+import com.example.ads.AdResult
 import com.example.ads.AdsManager
+import com.example.ads.lifecycle.AdsAppLifecycleObserver
+import com.example.common.Constants
 
 private val STARTUP_PLACEMENTS = listOf(AdPlacement.SplashFullscreen)
 
 fun splashAdsLoads(adsManager: AdsManager) {
     adsManager.keepWarm(STARTUP_PLACEMENTS)
+}
+
+fun AdsAppLifecycleObserver.enableAppOpenOnResume(
+    adsManager: AdsManager,
+    innerInterstitialAds: InnerInterstitialAds,
+    paywallVisibility: PaywallVisibility,
+) {
+    appOpenPlacement = AdPlacement.AppOpenResume
+    appOpenEnabled = {
+        Constants.splashEnd &&
+            !paywallVisibility.isVisible &&
+            adsManager.fullscreenStyleFor(AdPlacement.AppOpenResume).isVisible
+    }
+    onAppOpenFinished = { result ->
+        if (result == AdResult.Shown) innerInterstitialAds.onOtherFullScreenAdShown()
+    }
 }
 
 fun onPlacementConfigChanged(adsManager: AdsManager) {

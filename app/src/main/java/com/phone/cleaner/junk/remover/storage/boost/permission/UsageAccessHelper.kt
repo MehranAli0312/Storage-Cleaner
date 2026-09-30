@@ -33,9 +33,6 @@ object UsageAccessHelper {
         return getUsageStatsByPackage(context, lookbackDays)
     }
 
-    fun getVisiblePackageNames(context: Context, lookbackDays: Long = 365L): Set<String> =
-        getUsageStatsByPackage(context, lookbackDays).keys
-
     fun getRecentlyActivePackages(context: Context, lookbackHours: Long = 24L): Set<String> {
         if (!isGranted(context)) return emptySet()
 

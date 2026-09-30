@@ -55,7 +55,6 @@ internal const val MAX_EXTENSION_LENGTH = 4
 internal fun WaMediaTile(
     entity: WhatsAppMediaEntity,
     isSelected: Boolean,
-    isSelectionMode: Boolean,
     onToggle: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
@@ -67,7 +66,6 @@ internal fun WaMediaTile(
         isVideo = entity.mediaType == WhatsAppMediaType.VIDEO,
         durationLabel = entity.durationLabel,
         isSelected = isSelected,
-        isSelectionMode = isSelectionMode,
         onToggle = onToggle,
         onOpen = onOpen,
         modifier = modifier,

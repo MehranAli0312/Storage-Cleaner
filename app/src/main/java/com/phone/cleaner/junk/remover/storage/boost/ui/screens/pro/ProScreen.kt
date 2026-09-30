@@ -1,5 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -20,7 +21,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
-import com.phone.cleaner.junk.remover.storage.boost.R
+import com.example.common.showToast
+import com.pdfutility.billing.presentation.states.PurchaseResult
+import com.phone.cleaner.junk.remover.storage.boost.ads.ProRestoreResult
+import com.phone.cleaner.junk.remover.storage.boost.ads.TrackPaywallVisibility
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProBottomCta
@@ -29,28 +33,45 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.Pr
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProPlanCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProTopBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.proPurchaseMessage
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.proRestoreMessage
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProViewModel
-import com.example.common.showToast
-import com.pdfutility.billing.presentation.states.PurchaseResult
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun ProScreen(
     navController: NavHostController,
     viewModel: ProViewModel = koinViewModel(),
+    onClose: () -> Unit = { navController.popBackStackOnClick() },
+    onPurchased: () -> Unit = onClose,
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val activity = getActivity()
     val purchaseMessage = state.purchaseResult?.let { proPurchaseMessage(it) }
+    val restoreMessage = state.restoreResult?.let { proRestoreMessage(it) }
+
+    TrackPaywallVisibility()
 
     LaunchedEffect(state.purchaseResult) {
         val result = state.purchaseResult ?: return@LaunchedEffect
         purchaseMessage?.let(context::showToast)
         viewModel.consumePurchaseResult()
-        if (result is PurchaseResult.Success) {
-            navController.popBackStack()
+        if (result is PurchaseResult.Success || result is PurchaseResult.Pending) {
+            onPurchased()
         }
+    }
+
+    LaunchedEffect(state.restoreResult) {
+        val result = state.restoreResult ?: return@LaunchedEffect
+        restoreMessage?.let(context::showToast)
+        viewModel.consumeRestoreResult()
+        if (result == ProRestoreResult.Restored) {
+            onPurchased()
+        }
+    }
+
+    BackHandler {
+        if (state.canClose) onClose()
     }
 
     Column(
@@ -61,35 +82,29 @@ fun ProScreen(
             .navigationBarsPadding(),
     ) {
         ProTopBar(
-            onRestore = {
-                viewModel.restorePurchase { restored ->
-                    context.showToast(
-                        context.getString(
-                            if (restored) R.string.upgrade_restore_success
-                            else R.string.upgrade_restore_empty
-                        )
-                    )
-                }
-            },
-            onClose = { navController.popBackStackOnClick() },
+            closeSecondsRemaining = state.closeSecondsRemaining,
+            closePosition = state.closePosition,
+            onClose = onClose,
+            canRestore = state.canRestore,
+            onRestore = viewModel::restorePurchases,
         )
 
         Column(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 15.dp),
+                .padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(4.dp))
 
             ProHeader(state = state)
 
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
 
             ProIncludedFeatures()
 
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(20.dp))
 
             ProPlanCard(
                 state = state,

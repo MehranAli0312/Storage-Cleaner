@@ -1,17 +1,16 @@
 package com.example.ads.di
 
-import com.example.ads.AdUnitProvider
 import com.example.ads.AdsManager
 import com.example.ads.internal.AdGate
 import com.example.ads.internal.AdsLog
 import com.example.ads.internal.AdsRuntimeState
 import com.example.ads.internal.BannerAdController
-import com.example.ads.internal.BuildConfigAdUnitProvider
 import com.example.ads.internal.ConsentManager
 import com.example.ads.internal.DefaultAdsManager
 import com.example.ads.internal.FullScreenAdController
 import com.example.ads.internal.NativeAdController
 import com.example.ads.internal.NetworkChecker
+import com.example.ads.internal.PreparedSlotController
 import com.example.ads.internal.SdkInitializer
 import com.example.ads.lifecycle.AdsAppLifecycleObserver
 import kotlinx.coroutines.CoroutineScope
@@ -32,8 +31,6 @@ val adsModule = module {
     single { AdsRuntimeState() }
     single { NetworkChecker(androidContext()) }
 
-    single<AdUnitProvider> { BuildConfigAdUnitProvider() }
-
     single { AdGate(get(), get(), get(), get(), get(), get()) }
 
     single { ConsentManager(androidContext(), get()) }
@@ -42,6 +39,7 @@ val adsModule = module {
     single { BannerAdController(androidContext(), get(), get()) }
     single { NativeAdController(get(), get(), get()) }
     single { FullScreenAdController(get(), get(), get(), get()) }
+    single { PreparedSlotController(get(AdsScopeQualifier), get(), get(), get()) }
 
     single<AdsManager> {
         DefaultAdsManager(
@@ -51,6 +49,7 @@ val adsModule = module {
             consentManager = get(),
             fullScreenAds = get(),
             nativeAds = get(),
+            preparedSlots = get(),
             slotStyles = get(),
             proStatusProvider = get(),
             log = get(),
@@ -61,6 +60,7 @@ val adsModule = module {
         AdsAppLifecycleObserver(
             adsManager = get(),
             state = get(),
+            config = get(),
             scope = get(AdsScopeQualifier),
         )
     }

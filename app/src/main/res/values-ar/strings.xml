@@ -69,10 +69,6 @@
     <string name="n_selected">%1$d محدد</string>
     <string name="uninstall_button">إلغاء التثبيت</string>
     <string name="clear_selection">إلغاء التحديد</string>
-    <string name="sort_by">الترتيب حسب: %1$s</string>
-    <string name="sort_by_size">الحجم</string>
-    <string name="sort_by_date">التاريخ</string>
-    <string name="filter_by">التصفية حسب: %1$s</string>
     <string name="filter_all_files">كل الملفات</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">لا</string>
     <string name="yes">نعم</string>
     <string name="please_rate">يرجى التقييم</string>
-    <string name="rate_us_description">"إذا أعجبك استخدام تطبيقنا،\nيرجى تقييمنا "</string>
     <string name="done">تم</string>
 
     <string name="no_network_connection">لا يوجد اتصال بالشبكة</string>
     <string name="no_network_connection_subtitle">فعّل Wi-Fi أو بيانات الجوال لقياس سرعة التنزيل والرفع.</string>
+    <string name="status_offline">غير متصل</string>
     <string name="later">لاحقاً</string>
     <string name="connect_to_internet">الاتصال بالإنترنت</string>
     <string name="speed_test_preparing">جارٍ تجهيز اختبار السرعة…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">إلغاء تحديد الكل</string>
     <string name="allow_access">السماح بالوصول</string>
     <string name="contact_need_access_title">نحتاج إلى الإذن لبدء الفحص</string>
-    <string name="contact_need_access_message">يحتاج التنظيف إلى الوصول إلى جهات اتصالك.</string>
+    <string name="contact_need_access_message">يحتاج التنظيف إلى الوصول إلى جهات اتصالك للعثور على المكررات وإكمال البيانات الناقصة والاحتفاظ بنسخة احتياطية آمنة.</string>
+    <string name="contact_access_benefit_duplicates_title">العثور على المكررات</string>
+    <string name="contact_access_benefit_duplicates_body">اكتشف الأسماء والأرقام ورسائل البريد المكررة</string>
+    <string name="contact_access_benefit_gaps_title">إكمال البيانات الناقصة</string>
+    <string name="contact_access_benefit_gaps_body">أصلح جهات الاتصال التي ينقصها اسم أو رقم</string>
+    <string name="contact_access_benefit_backup_title">الاحتفاظ بنسخة احتياطية</string>
+    <string name="contact_access_benefit_backup_body">احفظ نسخة قبل تنظيف أي شيء</string>
+    <string name="contact_access_chip_backup">نسخ احتياطي</string>
+    <string name="contact_access_privacy_note">يتم الفحص على جهازك. لا يتم رفع أي شيء.</string>
     <string name="contact_permission_required">إذن جهات الاتصال مطلوب للعثور على جهات الاتصال المكررة وإدارتها.</string>
     <string name="contact_access_illustration_cd">رسم توضيحي للوصول إلى جهات الاتصال</string>
     <string name="no_duplicate_contact_names">لا توجد أسماء مكررة</string>
@@ -380,6 +384,7 @@
     <string name="accessibility_step_find_app">اضغط &lt;b&gt;التطبيقات المثبّتة&lt;/b&gt;، ثم اختر &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">اضغط المفتاح &lt;b&gt;تشغيل&lt;/b&gt;</string>
     <string name="accessibility_step_allow">اختر &lt;b&gt;السماح&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">يُستخدم فقط لإيقاف التطبيقات التي تختارها.</string>
     <string name="go_to_settings">الانتقال إلى الإعدادات</string>
     <string name="hibernating_app_progress">إسبات التطبيق %1$d من %2$d</string>
     <string name="force_stop_accessibility_description">يسمح لإسبات التطبيقات بالضغط على «فرض الإيقاف»، ولمنظف الملفات غير المرغوب فيها بالضغط على «محو ذاكرة التخزين المؤقت» و«محو مساحة التخزين» في إعدادات التطبيقات أثناء التنظيف التلقائي.</string>
@@ -703,6 +708,10 @@
     <string name="data_usage_app_details">حد</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">عرض البيانات لـ</string>
+    <string name="data_usage_filter_sheet_subtitle">اختر الشبكة والفترة الزمنية</string>
+    <string name="data_usage_filter_network">الشبكة</string>
+    <string name="data_usage_filter_period">الفترة الزمنية</string>
+    <string name="data_usage_filter_apply">تطبيق</string>
     <string name="data_usage_hero_insight">%1$d تطبيقاً استخدمت %2$s%% منها</string>
     <string name="data_usage_heavy">ثقيل</string>
     <string name="data_usage_percent_of_total">%1$s%% من الإجمالي</string>
@@ -1346,4 +1355,24 @@
     </plurals>
     <string name="dup_keep_badge">احتفظ</string>
     <string name="dup_folder_root">وحدة التخزين الداخلية</string>
+    <string name="storage_access_greeting">مرحبًا!</string>
+    <string name="storage_access_message">دعني أرشدك خلال أول عملية تنظيف. اسمح بالوصول إلى صورك ووسائطك وملفاتك لتحرير المساحة.</string>
+    <string name="storage_access_chip_photos">الصور</string>
+    <string name="storage_access_chip_videos">الفيديوهات</string>
+    <string name="storage_access_benefit_media_title">الصور والفيديوهات</string>
+    <string name="storage_access_benefit_media_body">اعثر على الوسائط الضبابية والمتشابهة والكبيرة</string>
+    <string name="storage_access_benefit_files_title">المستندات والملفات</string>
+    <string name="storage_access_benefit_files_body">اكتشف التنزيلات القديمة وملفات APK والملفات الكبيرة</string>
+    <string name="storage_access_benefit_junk_title">الملفات غير المرغوبة وذاكرة التخزين المؤقت</string>
+    <string name="storage_access_benefit_junk_body">امسح البقايا لتحرير مساحة التخزين</string>
+    <string name="storage_access_illustration_cd">رسم توضيحي للوصول إلى التخزين</string>
+    <string name="pro_lifetime_note">دفعة لمرة واحدة • وصول مدى الحياة</string>
+    <string name="pro_summary_lifetime">احصل على جميع ميزات Premium مدى الحياة بدفعة واحدة\nقدرها %1$s.</string>
+    <string name="pro_footer_lifetime">دفعة لمرة واحدة %1$s</string>
+    <string name="pro_one_time_payment">دفعة لمرة واحدة</string>
+    <string name="pro_lifetime">مدى الحياة</string>
+    <string name="pro_purchase_pending">الدفع قيد الانتظار. سيتم تفعيل Pro بعد تأكيده</string>
+    <string name="pro_restore_success">تمت استعادة الشراء</string>
+    <string name="pro_restore_nothing_found">لم يتم العثور على عملية شراء نشطة لحساب Google هذا</string>
+    <string name="pro_restore_failed">تعذر الاتصال بـ Google Play. حاول مرة أخرى</string>
 </resources>

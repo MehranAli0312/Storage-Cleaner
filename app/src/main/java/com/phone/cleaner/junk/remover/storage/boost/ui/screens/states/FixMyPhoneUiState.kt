@@ -49,9 +49,6 @@ sealed interface FixMyPhoneUiState {
         val checkedAfterFix: Boolean = false,
     ) : FixMyPhoneUiState {
 
-        val confirmedChanges: List<FixMyPhoneVerification>
-            get() = verifications.filter { it.changed }
-
         val hasVerifySection: Boolean get() = isVerifying || checkedAfterFix
     }
 }

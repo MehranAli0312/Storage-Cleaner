@@ -4,5 +4,5 @@ import android.content.Intent
 
 data class PermissionSettingsRequest(
     val intent: Intent,
-    val guide: PermissionGuide,
+    val guide: PermissionGuide? = null,
 )

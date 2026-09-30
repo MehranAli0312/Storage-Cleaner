@@ -2,6 +2,7 @@ package com.pdfutility.billing
 
 import android.app.Activity
 import android.content.Context
+import android.util.Log
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.PendingPurchasesParams
@@ -22,6 +23,9 @@ import com.pdfutility.billing.presentation.interfaces.BillingPurchaseListener
 import com.pdfutility.billing.presentation.states.BillingState
 import com.pdfutility.billing.presentation.states.PurchaseResult
 import com.pdfutility.billing.presentation.states.QueryResponse
+import com.pdfutility.billing.utilities.constants.Constants.TAG
+import com.pdfutility.billing.utilities.extensions.isCompleted
+import com.pdfutility.billing.utilities.extensions.isPending
 import com.pdfutility.billing.utilities.extensions.setAll
 import com.pdfutility.billing.utilities.responses.BillingResponse
 import kotlinx.coroutines.CoroutineScope
@@ -42,6 +46,7 @@ class BillingManager(
 ) {
 
     private val purchasesUpdatedListener = PurchasesUpdatedListener { billingResult, purchases: List<Purchase>? ->
+        Log.d(TAG, "BillingManager: purchasesUpdatedListener: ${billingResult.responseCode} -- ${billingResult.debugMessage}")
         purchaseUpdateListener(billingResult, purchases)
     }
 
@@ -102,7 +107,7 @@ class BillingManager(
     suspend fun queryPurchases(): QueryResponse<List<PurchaseDetail>> =
         useCaseQueryPurchases.queryPurchases()
 
-    fun purchase(activity: Activity?, productId: String, planId: String? = null) {
+    fun purchase(activity: Activity?, productId: String, planId: String? = null, offerId: String? = null) {
         val preflightError = startPurchaseFlow()
         if (preflightError != null) {
             _purchaseResults.tryEmit(PurchaseResult.Error(preflightError))
@@ -113,7 +118,7 @@ class BillingManager(
         scope.launch {
             val isSubscription = planId != null || productId in subscriptionIds
             val launchError = if (isSubscription) {
-                launchSubscriptionFlow(activity, productId, planId.orEmpty())
+                launchSubscriptionFlow(activity, productId, planId.orEmpty(), offerId)
             } else {
                 launchInAppFlow(activity, productId)
             }
@@ -202,8 +207,8 @@ class BillingManager(
     private suspend fun launchInAppFlow(activity: Activity?, productId: String): String? =
         launchFlow { useCasePurchase.purchaseInApp(activity, productId) }
 
-    private suspend fun launchSubscriptionFlow(activity: Activity?, productId: String, planId: String): String? =
-        launchFlow { useCasePurchase.purchaseSubs(activity, productId, planId) }
+    private suspend fun launchSubscriptionFlow(activity: Activity?, productId: String, planId: String, offerId: String? = null): String? =
+        launchFlow { useCasePurchase.purchaseSubs(activity, productId, planId, offerId) }
 
     private suspend fun launchFlow(launch: suspend () -> QueryResponse<String>): String? = try {
         when (val response = launch()) {
@@ -263,9 +268,18 @@ class BillingManager(
     }
 
     private fun BillingResponse.toPurchaseResult(purchases: List<Purchase>?): PurchaseResult = when {
-        isOk -> PurchaseResult.Success(purchases.orEmpty().flatMap { it.products })
+        isOk -> purchases.orEmpty().toPurchaseResult()
         isAlreadyOwned -> PurchaseResult.AlreadyOwned
         isUserCancelled -> PurchaseResult.Cancelled
         else -> PurchaseResult.Error(BillingState.PURCHASE_FAILED.message)
+    }
+
+    private fun List<Purchase>.toPurchaseResult(): PurchaseResult {
+        val completed = filter { it.isCompleted() }
+        return when {
+            completed.isNotEmpty() -> PurchaseResult.Success(completed.flatMap { it.products })
+            any { it.isPending() } -> PurchaseResult.Pending
+            else -> PurchaseResult.Error(BillingState.PURCHASE_FAILED.message)
+        }
     }
 }

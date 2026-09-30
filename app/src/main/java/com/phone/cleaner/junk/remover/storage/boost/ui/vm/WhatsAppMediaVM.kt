@@ -1,6 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.vm
 
 import android.content.Context
+import androidx.compose.runtime.snapshots.SnapshotStateSet
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.CleanerOperationKind
@@ -25,6 +26,8 @@ class WhatsAppMediaVM(
     private val deleteFilesUseCase: DeleteFilesUseCase,
     private val cleanerSession: CleanerSession,
 ) : ViewModel() {
+
+    val selectedPaths = SnapshotStateSet<String>()
 
     private var loadingImagesJob: Job? = null
     private val _imagesState =

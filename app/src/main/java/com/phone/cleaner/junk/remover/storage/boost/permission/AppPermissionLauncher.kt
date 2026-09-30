@@ -13,11 +13,9 @@ object AppPermissionLauncher {
             AppPermission.AllFilesAccess -> createStorageRequest(context)
             AppPermission.ModifySystemSettings -> PermissionSettingsRequest(
                 intent = createModifySettingsIntent(context),
-                guide = PermissionGuide.ModifySystemSettings,
             )
             AppPermission.ReadContacts -> PermissionSettingsRequest(
                 intent = createAppDetailsSettingsIntent(context),
-                guide = PermissionGuide.ContactsAppDetails,
             )
             AppPermission.UsageAccess -> createUsageAccessRequest(context)
             AppPermission.NotificationAccess -> PermissionSettingsRequest(
@@ -44,13 +42,13 @@ object AppPermissionLauncher {
         }
 
         if (directIntent.resolveActivity(context.packageManager) != null) {
-            return PermissionSettingsRequest(directIntent, PermissionGuide.UsageAccessDirect)
+            return PermissionSettingsRequest(directIntent)
         }
 
         val listIntent = Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        return PermissionSettingsRequest(listIntent, PermissionGuide.UsageAccessList)
+        return PermissionSettingsRequest(listIntent)
     }
 
     private fun createAppDetailsSettingsIntent(context: Context): Intent {

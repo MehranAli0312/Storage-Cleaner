@@ -31,6 +31,7 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.OnResumeEffect
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.ProAppBarAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessSheet
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessStep
@@ -155,7 +156,11 @@ fun HomeScreen(
                     },
                 )
             },
-            menuItems = {},
+            menuItems = {
+                ProAppBarAction {
+                    navController.navigate(NavRoute.ProScreenRoute.route)
+                }
+            },
         )
 
         Column(

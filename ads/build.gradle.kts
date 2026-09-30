@@ -1,5 +1,5 @@
 plugins {
-    alias(libs.plugins.android.library)
+    id("com.android.library")
     alias(libs.plugins.compose.compiler)
 }
 
@@ -64,21 +64,21 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            resValue("string", "admob_app_id", "ca-app-pub-6854526007331629~5911058336")
+            resValue("string", "admob_app_id", "ca-app-pub-6629349704657590~2567749704")
             buildConfigField(
                 "String",
                 "AD_UNIT_BANNER",
-                "\"ca-app-pub-6854526007331629/6649424934\""
+                "\"ca-app-pub-3940256099942544/9214589741\""
             )
             buildConfigField(
                 "String",
                 "AD_UNIT_NATIVE",
-                "\"ca-app-pub-6854526007331629/1045744460\""
+                "\"ca-app-pub-3940256099942544/2247696110\""
             )
             buildConfigField(
                 "String",
                 "AD_UNIT_INTERSTITIAL",
-                "\"ca-app-pub-6854526007331629/1269105741\""
+                "\"ca-app-pub-3940256099942544/1033173712\""
             )
             buildConfigField(
                 "String",
@@ -93,7 +93,7 @@ android {
             buildConfigField(
                 "String",
                 "AD_UNIT_APP_OPEN",
-                "\"ca-app-pub-6854526007331629/9742492136\""
+                "\"ca-app-pub-3940256099942544/9257395921\""
             )
         }
     }
@@ -116,6 +116,13 @@ kotlin {
     }
 }
 
+// The mediation adapters pull in the legacy play-services-ads SDK, whose classes clash with the
+// GMA Next-Gen SDK. Google's Next-Gen mediation guide requires excluding it.
+configurations.configureEach {
+    exclude(group = "com.google.android.gms", module = "play-services-ads")
+    exclude(group = "com.google.android.gms", module = "play-services-ads-lite")
+}
+
 dependencies {
 
     implementation(libs.androidx.core.ktx)
@@ -127,7 +134,6 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.foundation)
     implementation(libs.androidx.material3)
-    debugImplementation(libs.androidx.ui.tooling)
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin)
@@ -139,10 +145,4 @@ dependencies {
     api(libs.admob.ads.next.gen)
 
     api(libs.user.messaging)
-
-    testImplementation(libs.junit)
-    testImplementation(platform(libs.koin.bom))
-    testImplementation(libs.koin.test)
-    androidTestImplementation(libs.androidx.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
 }

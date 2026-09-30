@@ -211,6 +211,13 @@ val viewModelModule = module {
     viewModel { InternetSpeedTestViewModel(get(), get()) }
     viewModel { PhotoCompressViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
     viewModel { VideoCompressViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
-    viewModel { ProViewModel(proPlanConfig = get(), billingManager = get(), proStatusStore = get()) }
+    viewModel {
+        ProViewModel(
+            proPlanConfig = get(),
+            billingManager = get(),
+            remoteConfigStore = get(),
+            proStatusRefresher = get(),
+        )
+    }
 
 }

@@ -42,6 +42,7 @@ fun AdsNative(
 
     var nativeAd by remember(placement, resolvedDesign) { mutableStateOf<NativeAd?>(null) }
     var loadRequested by remember(placement, resolvedDesign) { mutableStateOf(false) }
+    var loadFailed by remember(placement, resolvedDesign) { mutableStateOf(false) }
     val currentAd by rememberUpdatedState(nativeAd)
 
     LaunchedEffect(placement, resolvedDesign, isReady) {
@@ -49,6 +50,7 @@ fun AdsNative(
         if (currentAd != null || loadRequested) return@LaunchedEffect
         loadRequested = true
         nativeAd = controller.load(placement)
+        loadFailed = nativeAd == null
     }
 
     DisposableEffect(placement, resolvedDesign) {
@@ -63,9 +65,10 @@ fun AdsNative(
         NativeAdTemplateRegistry.Render(
             design = resolvedDesign,
             nativeAd = ad,
+            colors = adsManager.nativeAdColors(),
             modifier = modifier.fillMaxWidth(),
         )
-    } else if (showPlaceholderWhileLoading) {
+    } else if (showPlaceholderWhileLoading && !loadFailed) {
         AdSlotPlaceholder(
             height = NativeAdTemplateRegistry.placeholderHeightDp(resolvedDesign).dp,
             modifier = modifier,

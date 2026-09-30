@@ -69,10 +69,6 @@
     <string name="n_selected">%1$d 件選択中</string>
     <string name="uninstall_button">アンインストール</string>
     <string name="clear_selection">選択を解除</string>
-    <string name="sort_by">並べ替え: %1$s</string>
-    <string name="sort_by_size">サイズ</string>
-    <string name="sort_by_date">日付</string>
-    <string name="filter_by">絞り込み: %1$s</string>
     <string name="filter_all_files">すべてのファイル</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">いいえ</string>
     <string name="yes">はい</string>
     <string name="please_rate">評価をお願いします</string>
-    <string name="rate_us_description">"アプリをお気に入りいただけましたら、\nぜひ評価をお願いします "</string>
     <string name="done">完了</string>
 
     <string name="no_network_connection">ネットワーク接続がありません</string>
     <string name="no_network_connection_subtitle">Wi-Fi またはモバイルデータをオンにして、ダウンロードとアップロードの速度を測定してください。</string>
+    <string name="status_offline">オフライン</string>
     <string name="later">あとで</string>
     <string name="connect_to_internet">インターネットに接続</string>
     <string name="speed_test_preparing">速度テストを準備中…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">選択をすべて解除</string>
     <string name="allow_access">アクセスを許可</string>
     <string name="contact_need_access_title">スキャンを開始するにはアクセス許可が必要です</string>
-    <string name="contact_need_access_message">整理するには連絡先へのアクセスが必要です。</string>
+    <string name="contact_need_access_message">重複の検出、不足情報の補完、安全なバックアップのために、クリーンアップは連絡先へのアクセスが必要です。</string>
+    <string name="contact_access_benefit_duplicates_title">重複を検出</string>
+    <string name="contact_access_benefit_duplicates_body">重複した名前・番号・メールを見つけます</string>
+    <string name="contact_access_benefit_gaps_title">不足を補完</string>
+    <string name="contact_access_benefit_gaps_body">名前や番号がない連絡先を修正します</string>
+    <string name="contact_access_benefit_backup_title">バックアップを保持</string>
+    <string name="contact_access_benefit_backup_body">削除する前にコピーを保存します</string>
+    <string name="contact_access_chip_backup">バックアップ</string>
+    <string name="contact_access_privacy_note">スキャンは端末内で行われ、何もアップロードされません。</string>
     <string name="contact_permission_required">重複した連絡先を検出・管理するには連絡先の権限が必要です。</string>
     <string name="contact_access_illustration_cd">連絡先アクセスのイラスト</string>
     <string name="no_duplicate_contact_names">重複した名前は見つかりません</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">&lt;b&gt;インストール済みアプリ&lt;/b&gt;をタップし、&lt;b&gt;%1$s&lt;/b&gt;を選択</string>
     <string name="accessibility_step_toggle">スイッチをタップして&lt;b&gt;オン&lt;/b&gt;にする</string>
     <string name="accessibility_step_allow">&lt;b&gt;許可&lt;/b&gt;を選択</string>
+    <string name="accessibility_privacy_note">選択したアプリを停止するためだけに使用されます。</string>
     <string name="go_to_settings">設定に移動</string>
     <string name="hibernating_app_progress">アプリを休止中 %1$d / %2$d</string>
     <string name="force_stop_accessibility_description">自動クリーニング中に、アプリの休止が「強制停止」を、ジャンククリーナーが「キャッシュを削除」と「ストレージを消去」をアプリ設定でタップできるようにします。</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">制限</string>
     <string name="data_usage_filter_label">%1$s · %2$s</string>
     <string name="data_usage_filter_sheet_title">表示するデータ</string>
+    <string name="data_usage_filter_sheet_subtitle">ネットワークと期間を選択</string>
+    <string name="data_usage_filter_network">ネットワーク</string>
+    <string name="data_usage_filter_period">期間</string>
+    <string name="data_usage_filter_apply">適用</string>
     <string name="data_usage_hero_insight">%1$d 個のアプリが全体の %2$s%% を使用</string>
     <string name="data_usage_heavy">多い</string>
     <string name="data_usage_percent_of_total">全体の %1$s%%</string>
@@ -730,4 +739,24 @@
     <string name="onboard_privacy_stat_scan_value">100%</string>
     <string name="onboard_privacy_stat_shared">共有データ</string>
     <string name="onboard_privacy_stat_shared_value">0 バイト</string>
+    <string name="storage_access_greeting">こんにちは！</string>
+    <string name="storage_access_message">初めてのクリーンアップをご案内します。空き容量を増やすため、写真・メディア・ファイルへのアクセスを許可してください。</string>
+    <string name="storage_access_chip_photos">写真</string>
+    <string name="storage_access_chip_videos">動画</string>
+    <string name="storage_access_benefit_media_title">写真と動画</string>
+    <string name="storage_access_benefit_media_body">ぼやけた写真や類似・大容量のメディアを検出</string>
+    <string name="storage_access_benefit_files_title">ドキュメントとファイル</string>
+    <string name="storage_access_benefit_files_body">古いダウンロード、APK、大きなファイルを検出</string>
+    <string name="storage_access_benefit_junk_title">ジャンクとキャッシュ</string>
+    <string name="storage_access_benefit_junk_body">残りファイルを削除してストレージを解放</string>
+    <string name="storage_access_illustration_cd">ストレージアクセスのイラスト</string>
+    <string name="pro_lifetime_note">一回払い • 永久利用</string>
+    <string name="pro_summary_lifetime">%1$sの一回払いで、すべてのプレミアム機能を\n永久にご利用いただけます。</string>
+    <string name="pro_footer_lifetime">一回払い %1$s</string>
+    <string name="pro_one_time_payment">1回払い</string>
+    <string name="pro_lifetime">永久</string>
+    <string name="pro_purchase_pending">支払いは保留中です。確認後に Pro が有効になります</string>
+    <string name="pro_restore_success">購入を復元しました</string>
+    <string name="pro_restore_nothing_found">この Google アカウントで有効な購入が見つかりません</string>
+    <string name="pro_restore_failed">Google Play に接続できませんでした。もう一度お試しください</string>
 </resources>

@@ -6,7 +6,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshots.SnapshotStateSet
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -36,7 +35,7 @@ fun WAAudioSeeAllScreen(
 
     val state by vm.audiosState.collectAsStateWithLifecycle()
 
-    val selectedPaths = remember { SnapshotStateSet<String>() }
+    val selectedPaths = vm.selectedPaths
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     WaSeeAllLayout(

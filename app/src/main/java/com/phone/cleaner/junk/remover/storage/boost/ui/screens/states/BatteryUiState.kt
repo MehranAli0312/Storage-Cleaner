@@ -34,9 +34,6 @@ data class BatteryUiState(
     val currentLabel: String
         get() = if (currentMa != 0) "${kotlin.math.abs(currentMa)} mA".bidiIsolate() else "—"
 
-    val visibleOptimizeSteps: List<BatteryOptimizeStepUi>
-        get() = optimizeSteps.filter { it.isVisible }
-
     val hasSelectedSteps: Boolean
         get() = selectedSteps.isNotEmpty()
 

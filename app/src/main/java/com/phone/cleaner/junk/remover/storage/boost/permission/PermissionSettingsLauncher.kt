@@ -18,10 +18,11 @@ object PermissionSettingsLauncher {
     }
 
     private fun startWithGuide(activity: Activity, request: PermissionSettingsRequest): Boolean {
+        val guide = request.guide ?: return false
         val settingsIntent = Intent(request.intent).apply {
             removeFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
-        val guideIntent = PermissionGuideActivity.createIntent(activity, request.guide.key)
+        val guideIntent = PermissionGuideActivity.createIntent(activity, guide.key)
         return try {
             activity.startActivities(arrayOf(settingsIntent, guideIntent))
             true

@@ -35,6 +35,7 @@ fun AdsBanner(
     modifier: Modifier = Modifier,
     style: BannerStyle? = null,
     showPlaceholderWhileLoading: Boolean = true,
+    onFailed: () -> Unit = {},
 ) {
     val adsManager: AdsManager = koinInject()
     val controller: BannerAdController = koinInject()
@@ -51,6 +52,7 @@ fun AdsBanner(
 
         var request by remember(placement, resolvedStyle) { mutableStateOf<BannerAdRequest?>(null) }
         var failed by remember(placement, resolvedStyle) { mutableStateOf(false) }
+        var loaded by remember(placement, resolvedStyle) { mutableStateOf(false) }
 
         LaunchedEffect(placement, resolvedStyle, widthDp, isReady) {
             if (!isReady || widthDp <= 0) return@LaunchedEffect
@@ -79,12 +81,15 @@ fun AdsBanner(
                                 loadAd(
                                     currentRequest,
                                     object : AdLoadCallback<BannerAd> {
-                                        override fun onAdLoaded(ad: BannerAd) =
+                                        override fun onAdLoaded(ad: BannerAd) {
                                             controller.onLoaded(placement)
+                                            loaded = true
+                                        }
 
                                         override fun onAdFailedToLoad(adError: LoadAdError) {
                                             controller.onFailed(placement, adError.message)
                                             failed = true
+                                            onFailed()
                                         }
                                     },
                                 )
@@ -92,6 +97,9 @@ fun AdsBanner(
                         },
                         onRelease = { adView -> adView.destroy() },
                     )
+                }
+                if (!loaded && showPlaceholderWhileLoading) {
+                    AdSlotPlaceholder(height = slotHeight)
                 }
             }
 

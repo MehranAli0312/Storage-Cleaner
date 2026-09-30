@@ -1,37 +1,20 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote
 
-import com.example.ads.AdsManager
 import com.google.firebase.Firebase
 import com.google.firebase.remoteconfig.remoteConfig
 import com.google.firebase.remoteconfig.remoteConfigSettings
-import com.google.gson.Gson
 import com.phone.cleaner.junk.remover.storage.boost.BuildConfig
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ads.onPlacementConfigChanged
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import com.example.ads.AdsManager
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
-
-enum class RemoteConfigResolution {
-
-    Pending,
-
-    DefaultsOrPreviouslyActivatedApplied,
-
-    FetchResolved,
-
-    FetchUnusable,
-
-    FetchFailed,
-    ;
-
-    val isTerminal: Boolean
-        get() = this == FetchResolved || this == FetchUnusable || this == FetchFailed
-
-    fun isEnoughToDecide(hasEverActivated: Boolean): Boolean =
-        if (hasEverActivated) this != Pending else isTerminal
-}
 
 class AppFirebaseRemote(
     private val store: AdsRemoteConfigStore,
@@ -39,8 +22,8 @@ class AppFirebaseRemote(
 ) {
 
     private val remoteConfig = Firebase.remoteConfig
-    private val gson = Gson()
     private val started = AtomicBoolean(false)
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val _resolution = MutableStateFlow(RemoteConfigResolution.Pending)
     val resolution: StateFlow<RemoteConfigResolution> = _resolution.asStateFlow()
@@ -66,8 +49,12 @@ class AppFirebaseRemote(
 
         remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults)
             .addOnCompleteListener {
-                applyConfig(RemoteConfigResolution.DefaultsOrPreviouslyActivatedApplied)
-                fetch()
+                scope.launch {
+                    store.restore()
+                    _appUpdateConfig.value = readAppUpdateConfig()
+                    publish(RemoteConfigResolution.DefaultsOrPreviouslyActivatedApplied)
+                    fetch()
+                }
             }
     }
 
@@ -79,47 +66,80 @@ class AppFirebaseRemote(
     private fun fetch() {
         remoteConfig.fetchAndActivate()
             .addOnSuccessListener {
-                val usable = applyConfig(RemoteConfigResolution.FetchResolved)
-                if (!usable) {
-                    _resolution.value = RemoteConfigResolution.FetchUnusable
+                scope.launch {
+                    store.update(readRemoteConfig())
+                    _appUpdateConfig.value = readAppUpdateConfig()
+                    publish(RemoteConfigResolution.FetchResolved)
                 }
             }
-            .addOnFailureListener {
-                _resolution.value = RemoteConfigResolution.FetchFailed
-            }
+            .addOnFailureListener { _resolution.value = RemoteConfigResolution.FetchFailed }
     }
 
-    private fun applyAppUpdateConfig() {
-        val raw = remoteConfig.getString(APP_UPDATE_CONFIG_KEY)
-        val parsed = raw.takeIf { it.isNotBlank() }?.let { json ->
-            runCatching { gson.fromJson(json, AppUpdateRemoteConfig::class.java) }.getOrNull()
-        } ?: return
-        _appUpdateConfig.value = parsed
-    }
+    private fun readRemoteConfig() = AdsRemoteConfig(
+        splashInterstitial = remoteConfig.getBoolean(SPLASH_INTERSTITIAL_AD_KEY),
+        homeScreenBottomAd = remoteConfig.getLong(HOME_SCREEN_BOTTOM_AD_KEY).toInt(),
+        homeScreenBottomAdPosition = BottomAdPosition.fromRemote(
+            remoteConfig.getLong(HOME_SCREEN_BOTTOM_AD_POSITION_KEY),
+        ),
+        appOpenOnResume = remoteConfig.getBoolean(APP_OPEN_ON_RESUME_AD_KEY),
+        innerInterstitial = remoteConfig.getBoolean(INNER_INTERSTITIAL_AD_KEY),
+        innerInterstitialCappingSeconds = remoteConfig.getLong(INNER_INTERSTITIAL_CAPPING_KEY),
+        premiumFeatureDialog = PremiumFeatureDialogMode.fromRemote(
+            remoteConfig.getLong(PREMIUM_FEATURE_DIALOG_KEY),
+        ),
+        premiumCloseDelaySeconds = remoteConfig.getLong(PREMIUM_CLOSE_DELAY_SECONDS_KEY),
+        premiumClosePosition = PremiumCloseButtonPosition.fromRemote(
+            remoteConfig.getLong(PREMIUM_CLOSE_POSITION_KEY),
+        ),
+        premiumAnnualPlan = remoteConfig.getBoolean(PREMIUM_ANNUAL_PLAN_KEY),
+        showOnboardingScreen = remoteConfig.getBoolean(SHOW_ONBOARDING_SCREEN_KEY),
+        splashToPremium = remoteConfig.getBoolean(SPLASH_TO_PREMIUM_KEY),
+        adUnits = AdUnitIds.read(remoteConfig::getString),
+        nativeAdColors = NativeAdColorHexes.read(remoteConfig::getString),
+    )
 
-    private fun applyConfig(target: RemoteConfigResolution): Boolean {
-        applyAppUpdateConfig()
-        val raw = remoteConfig.getString(ADS_CONFIG_KEY)
-        val parsed = raw.takeIf { it.isNotBlank() }?.let { json ->
-            runCatching { gson.fromJson(json, AdsRemoteConfig::class.java) }.getOrNull()
-        }
+    private fun readAppUpdateConfig() = AppUpdateRemoteConfig(
+        versionCode = remoteConfig.getLong(APP_UPDATE_VERSION_CODE_KEY),
+        forceUpdate = remoteConfig.getBoolean(APP_UPDATE_FORCE_KEY),
+    )
 
-        if (parsed == null) {
-            if (target == RemoteConfigResolution.DefaultsOrPreviouslyActivatedApplied) {
-                _resolution.value = target
-            }
-            return false
-        }
-
-        store.update(parsed)
+    private fun publish(target: RemoteConfigResolution) {
         _resolution.value = target
         onPlacementConfigChanged(adsManager)
-        return true
     }
 
     companion object {
-        const val ADS_CONFIG_KEY = "cleaner_ads_config"
-        const val APP_UPDATE_CONFIG_KEY = "cleaner_app_update_config"
+
+        const val SHOW_ONBOARDING_SCREEN_KEY = "show_onboarding_screen"
+        const val SPLASH_TO_PREMIUM_KEY = "splash_to_premium"
+
+        const val SPLASH_INTERSTITIAL_AD_KEY = "splash_interstitial_ad_key"
+        const val INNER_INTERSTITIAL_AD_KEY = "inner_interstitial_ad_key"
+        const val INNER_INTERSTITIAL_CAPPING_KEY = "inner_interstitial_capping_sec"
+
+        const val APP_OPEN_ON_RESUME_AD_KEY = "app_open_on_resume_ad_key"
+
+        const val HOME_SCREEN_BOTTOM_AD_KEY = "home_screen_bottom_ad_key"
+        const val HOME_SCREEN_BOTTOM_AD_POSITION_KEY = "home_screen_bottom_ad_position_key"
+
+        const val PREMIUM_FEATURE_DIALOG_KEY = "premium_feature_dialog_key"
+        const val PREMIUM_CLOSE_DELAY_SECONDS_KEY = "premium_close_delay_sec"
+        const val PREMIUM_CLOSE_POSITION_KEY = "premium_close_position_key"
+        const val PREMIUM_ANNUAL_PLAN_KEY = "premium_annual_plan_key"
+
+        const val NATIVE_AD_CTA_BG_COLOR = "native_ad_cta_bg_color"
+        const val NATIVE_AD_CTA_TEXT_COLOR = "native_ad_cta_text_color"
+        const val NATIVE_AD_LABEL_BG_COLOR = "native_ad_label_bg_color"
+        const val NATIVE_AD_LABEL_TEXT_COLOR = "native_ad_label_text_color"
+
+        const val SPLASH_INTER_AD_UNIT = "splash_inter_ad_unit"
+        const val ACTIVITY_INTER_AD_UNIT = "activity_inter_ad_unit"
+        const val ACTIVITY_BANNER_AD_UNIT = "activity_banner_ad_unit"
+        const val ACTIVITY_NATIVE_AD_UNIT = "activity_native_ad_unit"
+        const val APP_OPEN_ON_RESUME_AD_UNIT = "app_open_on_resume_ad_unit"
+
+        const val APP_UPDATE_VERSION_CODE_KEY = "app_update_version_code"
+        const val APP_UPDATE_FORCE_KEY = "app_update_force"
 
         private const val RELEASE_MIN_FETCH_INTERVAL_SECONDS = 3600L
     }

@@ -69,10 +69,6 @@
     <string name="n_selected">已选 %1$d 项</string>
     <string name="uninstall_button">卸载</string>
     <string name="clear_selection">清除选择</string>
-    <string name="sort_by">排序：%1$s</string>
-    <string name="sort_by_size">大小</string>
-    <string name="sort_by_date">日期</string>
-    <string name="filter_by">筛选：%1$s</string>
     <string name="filter_all_files">全部文件</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -228,11 +224,11 @@
     <string name="no">否</string>
     <string name="yes">是</string>
     <string name="please_rate">请评分</string>
-    <string name="rate_us_description">"如果您喜欢我们的应用，\n请给我们评分 "</string>
     <string name="done">完成</string>
 
     <string name="no_network_connection">无网络连接</string>
     <string name="no_network_connection_subtitle">请打开 Wi-Fi 或移动数据以测量下载和上传速度。</string>
+    <string name="status_offline">离线</string>
     <string name="later">稍后</string>
     <string name="connect_to_internet">连接到互联网</string>
     <string name="speed_test_preparing">正在准备测速…</string>
@@ -286,7 +282,15 @@
     <string name="unselect_all">取消全选</string>
     <string name="allow_access">允许访问</string>
     <string name="contact_need_access_title">需要权限才能开始扫描</string>
-    <string name="contact_need_access_message">清理功能需要访问您的通讯录。</string>
+    <string name="contact_need_access_message">清理需要访问您的联系人，以查找重复项、补全缺失信息并保留安全备份。</string>
+    <string name="contact_access_benefit_duplicates_title">查找重复项</string>
+    <string name="contact_access_benefit_duplicates_body">找出重复的姓名、号码和邮箱</string>
+    <string name="contact_access_benefit_gaps_title">补全缺失信息</string>
+    <string name="contact_access_benefit_gaps_body">修复缺少姓名或号码的联系人</string>
+    <string name="contact_access_benefit_backup_title">保留备份</string>
+    <string name="contact_access_benefit_backup_body">清理前先保存一份副本</string>
+    <string name="contact_access_chip_backup">备份</string>
+    <string name="contact_access_privacy_note">仅在您的设备上扫描，不会上传任何内容。</string>
     <string name="contact_permission_required">需要通讯录权限才能查找和管理重复联系人。</string>
     <string name="contact_access_illustration_cd">通讯录访问插图</string>
     <string name="no_duplicate_contact_names">未找到重复姓名</string>
@@ -373,6 +377,7 @@
     <string name="accessibility_step_find_app">点按&lt;b&gt;已安装的应用&lt;/b&gt;，然后选择&lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">点按&lt;b&gt;开启&lt;/b&gt;开关</string>
     <string name="accessibility_step_allow">选择&lt;b&gt;允许&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">仅用于停止您选择的应用。</string>
     <string name="go_to_settings">前往设置</string>
     <string name="hibernating_app_progress">正在休眠应用 %1$d/%2$d</string>
     <string name="force_stop_accessibility_description">允许“应用休眠”点按“强行停止”，并允许“垃圾清理”在自动清理期间于应用设置中点按“清除缓存”和“清除存储空间”。</string>
@@ -473,6 +478,10 @@
     <string name="data_usage_app_details">限制</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">显示以下流量</string>
+    <string name="data_usage_filter_sheet_subtitle">选择网络和时间范围</string>
+    <string name="data_usage_filter_network">网络</string>
+    <string name="data_usage_filter_period">时间段</string>
+    <string name="data_usage_filter_apply">应用</string>
     <string name="data_usage_hero_insight">%1$d 个应用占用了其中的 %2$s%%</string>
     <string name="data_usage_heavy">偏高</string>
     <string name="data_usage_percent_of_total">占总用量的 %1$s%%</string>
@@ -735,4 +744,15 @@
     <string name="onboard_privacy_stat_scan_value">100%</string>
     <string name="onboard_privacy_stat_shared">共享数据</string>
     <string name="onboard_privacy_stat_shared_value">0 字节</string>
+    <string name="storage_access_greeting">你好！</string>
+    <string name="storage_access_message">我来引导你完成首次清理。请允许访问你的照片、媒体和文件以释放空间。</string>
+    <string name="storage_access_chip_photos">照片</string>
+    <string name="storage_access_chip_videos">视频</string>
+    <string name="storage_access_benefit_media_title">照片和视频</string>
+    <string name="storage_access_benefit_media_body">查找模糊、相似和大体积的媒体</string>
+    <string name="storage_access_benefit_files_title">文档和文件</string>
+    <string name="storage_access_benefit_files_body">找出旧下载、APK 和大文件</string>
+    <string name="storage_access_benefit_junk_title">垃圾和缓存</string>
+    <string name="storage_access_benefit_junk_body">清除残留文件以释放存储空间</string>
+    <string name="storage_access_illustration_cd">存储访问插图</string>
 </resources>

@@ -16,6 +16,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.ads.rememberInnerInterstitial
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
@@ -33,11 +34,12 @@ fun ToolsScreen(
     navController: NavHostController,
 ) {
     val permissionManager = LocalAppPermissionManager.current
+    val innerInterstitial = rememberInnerInterstitial()
 
     fun openRoute(route: String) {
         if (route.isNotEmpty() && navController.acceptNavigationClick()) {
             permissionManager.runWithRoute(route) {
-                navController.navigate(route)
+                innerInterstitial.showThen { navController.navigate(route) }
             }
         }
     }

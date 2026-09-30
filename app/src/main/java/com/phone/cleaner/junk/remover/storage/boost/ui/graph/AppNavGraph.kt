@@ -7,11 +7,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import com.phone.cleaner.junk.remover.storage.boost.ads.rememberMissedSplashAd
+import com.phone.cleaner.junk.remover.storage.boost.permission.storage.StoragePermissionScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.addScreenWithTransitions
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.DashboardScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.LocalizeScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.OnboardScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.ProScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.SplashScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToHome
 
 @Composable
 fun AppNavGraph(
@@ -26,6 +30,8 @@ fun AppNavGraph(
         addSplashScreen(navParentController, this)
         addFirstSessionLanguageScreen(navParentController, this)
         addOnboardScreen(navParentController, this)
+        addStoragePermissionScreen(navParentController, this)
+        addSplashProScreen(navParentController, this)
         addDashboardScreen(navParentController, this)
     }
 }
@@ -54,6 +60,30 @@ private fun addOnboardScreen(
 ) {
     navGraphBuilder.addScreenWithTransitions(route = NavRoute.OnboardScreenRoute.route) {
         OnboardScreen(navController = navParentController)
+    }
+}
+
+private fun addStoragePermissionScreen(
+    navParentController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(route = NavRoute.StoragePermissionScreenRoute.route) {
+        StoragePermissionScreen(navController = navParentController)
+    }
+}
+
+private fun addSplashProScreen(
+    navParentController: NavHostController, navGraphBuilder: NavGraphBuilder
+) {
+    navGraphBuilder.addScreenWithTransitions(route = NavRoute.SplashProScreenRoute.route) {
+        val missedSplashAd = rememberMissedSplashAd()
+        ProScreen(
+            navController = navParentController,
+            onClose = { missedSplashAd.showThen { goToHome(navParentController) } },
+            onPurchased = {
+                missedSplashAd.clear()
+                goToHome(navParentController)
+            },
+        )
     }
 }
 

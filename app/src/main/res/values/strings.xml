@@ -69,10 +69,6 @@
     <string name="n_selected">%1$d Selected</string>
     <string name="uninstall_button">Uninstall</string>
     <string name="clear_selection">Clear selection</string>
-    <string name="sort_by">Sort by: %1$s</string>
-    <string name="sort_by_size">Size</string>
-    <string name="sort_by_date">Date</string>
-    <string name="filter_by">Filter by: %1$s</string>
     <string name="filter_all_files">All Files</string>
     <string name="filter_pdf">PDF</string>
     <string name="filter_word">Word</string>
@@ -230,7 +226,6 @@
     <string name="no">No</string>
     <string name="yes">Yes</string>
     <string name="please_rate">Please Rate</string>
-    <string name="rate_us_description">"If you Enjoy using our app,\nPlease rate us "</string>
     <string name="rate_us_premium_title">Enjoying the app?</string>
     <string name="rate_us_premium_subtitle">Tap a star to rate us. Your feedback keeps the app getting better.</string>
     <string name="rate_us_premium_action">Rate Now</string>
@@ -243,6 +238,7 @@
 
     <string name="no_network_connection">No Network Connection</string>
     <string name="no_network_connection_subtitle">Turn on Wi-Fi or mobile data to measure your download and upload speeds.</string>
+    <string name="status_offline">Offline</string>
     <string name="later">Later</string>
     <string name="connect_to_internet">Connect to Internet</string>
     <string name="speed_test_preparing">Preparing speed test…</string>
@@ -296,7 +292,15 @@
     <string name="unselect_all">Unselect All</string>
     <string name="allow_access">Allow Access</string>
     <string name="contact_need_access_title">Need Access To Start Scanning</string>
-    <string name="contact_need_access_message">Cleanup needs access to your contacts.</string>
+    <string name="contact_need_access_message">Cleanup needs access to your contacts to find duplicates, fill the gaps and keep a safe backup.</string>
+    <string name="contact_access_benefit_duplicates_title">Find duplicates</string>
+    <string name="contact_access_benefit_duplicates_body">Spot repeated names, numbers &amp; emails</string>
+    <string name="contact_access_benefit_gaps_title">Fill the gaps</string>
+    <string name="contact_access_benefit_gaps_body">Fix contacts missing a name or number</string>
+    <string name="contact_access_benefit_backup_title">Keep a backup</string>
+    <string name="contact_access_benefit_backup_body">Save a copy before you clean anything</string>
+    <string name="contact_access_chip_backup">Backup</string>
+    <string name="contact_access_privacy_note">Scanned on your device. Nothing is uploaded.</string>
     <string name="contact_permission_required">Contacts permission is required to find and manage duplicate contacts.</string>
     <string name="contact_access_illustration_cd">Contacts access illustration</string>
     <string name="no_duplicate_contact_names">No duplicate names found</string>
@@ -386,9 +390,10 @@
     <string name="permission_needed">Permission needed</string>
     <string name="accessibility">Accessibility</string>
     <string name="accessibility_permission_message">This allows us to automatically navigate through your system settings and force stop the selected apps.</string>
-    <string name="accessibility_step_find_app">Tap &lt;b&gt;Installed apps&lt;/b&gt;, then select &lt;b&gt;%1$s&lt;/b&gt;</string>
+    <string name="accessibility_step_find_app">Tap &lt;b&gt;Installed / Download apps&lt;/b&gt;, then select &lt;b&gt;%1$s&lt;/b&gt;</string>
     <string name="accessibility_step_toggle">Tap the toggle &lt;b&gt;On&lt;/b&gt;</string>
     <string name="accessibility_step_allow">Select &lt;b&gt;Allow&lt;/b&gt;</string>
+    <string name="accessibility_privacy_note">Only used to stop the apps you select.</string>
     <string name="go_to_settings">Go to Settings</string>
     <string name="hibernating_app_progress">Hibernating app %1$d of %2$d</string>
     <string name="force_stop_accessibility_description">Allows Hibernate Apps to tap Force Stop, and Junk Cleaner to tap Clear cache and Clear storage, in app settings during automatic cleaning.</string>
@@ -668,6 +673,10 @@
     <string name="data_usage_app_details">Limit</string>
     <string name="data_usage_filter_label">%1$s &#183; %2$s</string>
     <string name="data_usage_filter_sheet_title">Show data for</string>
+    <string name="data_usage_filter_sheet_subtitle">Pick a network and time range</string>
+    <string name="data_usage_filter_network">Network</string>
+    <string name="data_usage_filter_period">Time period</string>
+    <string name="data_usage_filter_apply">Apply</string>
     <string name="data_usage_hero_insight">%1$d apps used %2$s%% of it</string>
     <string name="data_usage_heavy">Heavy</string>
     <string name="data_usage_percent_of_total">%1$s%% of total</string>
@@ -1200,4 +1209,24 @@
     </plurals>
     <string name="dup_keep_badge">KEEP</string>
     <string name="dup_folder_root">Internal storage</string>
+    <string name="storage_access_greeting">Hi there!</string>
+    <string name="storage_access_message">Let me guide you through your first cleanup. Allow access to your photos, media and files to free up space.</string>
+    <string name="storage_access_chip_photos">Photos</string>
+    <string name="storage_access_chip_videos">Videos</string>
+    <string name="storage_access_benefit_media_title">Photos &amp; videos</string>
+    <string name="storage_access_benefit_media_body">Find blurry, similar and large media</string>
+    <string name="storage_access_benefit_files_title">Documents &amp; files</string>
+    <string name="storage_access_benefit_files_body">Spot old downloads, APKs and big files</string>
+    <string name="storage_access_benefit_junk_title">Junk &amp; cache</string>
+    <string name="storage_access_benefit_junk_body">Clear leftovers to free up storage</string>
+    <string name="storage_access_illustration_cd">Storage access illustration</string>
+    <string name="pro_lifetime_note">One-time payment • Lifetime access</string>
+    <string name="pro_summary_lifetime">Get all Premium features for life with a\none-time payment of %1$s.</string>
+    <string name="pro_footer_lifetime">One-Time Payment %1$s</string>
+    <string name="pro_one_time_payment">One-time payment</string>
+    <string name="pro_lifetime">lifetime</string>
+    <string name="pro_purchase_pending">Payment is pending. Pro will unlock once it is confirmed</string>
+    <string name="pro_restore_success">Purchase restored</string>
+    <string name="pro_restore_nothing_found">No active purchase found for this Google account</string>
+    <string name="pro_restore_failed">Couldn\'t reach Google Play. Try again</string>
 </resources>

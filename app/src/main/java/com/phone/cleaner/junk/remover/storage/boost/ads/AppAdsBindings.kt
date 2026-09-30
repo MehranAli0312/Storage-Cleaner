@@ -1,11 +1,12 @@
 package com.phone.cleaner.junk.remover.storage.boost.ads
 
 import com.example.ads.AdPlacement
-import com.example.ads.AdRemoteStyles
 import com.example.ads.AdSlotStyle
 import com.example.ads.AdSlotStyleProvider
+import com.example.ads.AdUnitProvider
 import com.example.ads.AdsConfig
 import com.example.ads.FullscreenAdStyle
+import com.example.ads.NativeAdColors
 import com.example.ads.ProStatusProvider
 import com.phone.cleaner.junk.remover.storage.boost.BuildConfig
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AdsRemoteConfigStore
@@ -15,7 +16,10 @@ import org.koin.dsl.module
 val appAdsModule = module {
 
     single { ProStatusStore() }
-    single { AdsRemoteConfigStore() }
+    single { PaywallVisibility() }
+    single { MissedSplashAd() }
+    single { ProStatusRefresher(billingManager = get(), proStatusStore = get(), appDataStore = get()) }
+    single { AdsRemoteConfigStore(get()) }
 
     single { AppFirebaseRemote(store = get(), adsManager = get()) }
 
@@ -33,17 +37,32 @@ val appAdsModule = module {
     }
 
     single<AdSlotStyleProvider> { AppAdSlotStyleProvider(get()) }
+
+    single<AdUnitProvider> { RemoteAdUnitProvider(get()) }
+
+    single { InnerInterstitialAds(adsManager = get(), store = get()) }
 }
 
 internal class AppAdSlotStyleProvider(
     private val store: AdsRemoteConfigStore,
 ) : AdSlotStyleProvider {
 
-    override fun styleFor(placement: AdPlacement): AdSlotStyle = AdSlotStyle.Hidden
+    override fun styleFor(placement: AdPlacement): AdSlotStyle =
+        store.current.slotStyleFor(placement)
 
     override fun fullscreenStyleFor(placement: AdPlacement): FullscreenAdStyle =
         when (placement) {
-            AdPlacement.SplashFullscreen -> AdRemoteStyles.fullscreen(store.current.splashFullAd)
+            AdPlacement.SplashFullscreen -> store.current.splashInterstitial.toInterstitialStyle()
+            AdPlacement.AppOpenResume -> store.current.appOpenOnResume.toAppOpenStyle()
+            AdPlacement.InnerInterstitial -> store.current.innerInterstitial.toInterstitialStyle()
             else -> FullscreenAdStyle.Hidden
         }
+
+    override fun nativeAdColors(): NativeAdColors = store.current.nativeAdColors.toNativeAdColors()
+
+    private fun Boolean.toInterstitialStyle(): FullscreenAdStyle =
+        if (this) FullscreenAdStyle.Interstitial else FullscreenAdStyle.Hidden
+
+    private fun Boolean.toAppOpenStyle(): FullscreenAdStyle =
+        if (this) FullscreenAdStyle.AppOpen else FullscreenAdStyle.Hidden
 }
