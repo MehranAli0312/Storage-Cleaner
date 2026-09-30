@@ -7,6 +7,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebas
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.ACTIVITY_INTER_AD_UNIT
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.ACTIVITY_NATIVE_AD_UNIT
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.APP_OPEN_ON_RESUME_AD_UNIT
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.REWARD_AD_UNIT
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.REWARD_INTER_AD_UNIT
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.SPLASH_INTER_AD_UNIT
 
 data class AdUnitIds(
@@ -15,6 +17,8 @@ data class AdUnitIds(
     val activityBanner: String = "",
     val activityNative: String = "",
     val appOpenOnResume: String = "",
+    val reward: String = "",
+    val rewardInter: String = "",
 ) {
     fun unitFor(format: AdFormat, placement: AdPlacement): String = when (format) {
         AdFormat.INTERSTITIAL ->
@@ -22,7 +26,8 @@ data class AdUnitIds(
         AdFormat.BANNER -> activityBanner
         AdFormat.NATIVE -> activityNative
         AdFormat.APP_OPEN -> appOpenOnResume
-        AdFormat.REWARDED, AdFormat.REWARDED_INTERSTITIAL -> ""
+        AdFormat.REWARDED -> reward
+        AdFormat.REWARDED_INTERSTITIAL -> rewardInter
     }
 
     fun byKey(): Map<String, String> = mapOf(
@@ -31,6 +36,8 @@ data class AdUnitIds(
         ACTIVITY_BANNER_AD_UNIT to activityBanner,
         ACTIVITY_NATIVE_AD_UNIT to activityNative,
         APP_OPEN_ON_RESUME_AD_UNIT to appOpenOnResume,
+        REWARD_AD_UNIT to reward,
+        REWARD_INTER_AD_UNIT to rewardInter,
     )
 
     companion object {
@@ -40,6 +47,8 @@ data class AdUnitIds(
             activityBanner = valueOf(ACTIVITY_BANNER_AD_UNIT).trim(),
             activityNative = valueOf(ACTIVITY_NATIVE_AD_UNIT).trim(),
             appOpenOnResume = valueOf(APP_OPEN_ON_RESUME_AD_UNIT).trim(),
+            reward = valueOf(REWARD_AD_UNIT).trim(),
+            rewardInter = valueOf(REWARD_INTER_AD_UNIT).trim(),
         )
     }
 }

@@ -64,7 +64,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            resValue("string", "admob_app_id", "ca-app-pub-6629349704657590~2567749704")
+            resValue("string", "admob_app_id", "ca-app-pub-6854526007331629~5911058336")
             buildConfigField(
                 "String",
                 "AD_UNIT_BANNER",

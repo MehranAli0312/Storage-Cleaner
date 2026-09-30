@@ -52,7 +52,7 @@ fun DashboardBottomBar(
         BottomAppBar(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 16.dp, horizontal = 12.dp)
+                .padding(vertical = 5.dp, horizontal = 12.dp)
                 .shadow(
                     elevation = 15.dp,
                     shape = RoundedCornerShape(10.dp),

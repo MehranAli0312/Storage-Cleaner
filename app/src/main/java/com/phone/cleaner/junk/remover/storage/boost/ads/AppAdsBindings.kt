@@ -55,6 +55,7 @@ internal class AppAdSlotStyleProvider(
             AdPlacement.SplashFullscreen -> store.current.splashInterstitial.toInterstitialStyle()
             AdPlacement.AppOpenResume -> store.current.appOpenOnResume.toAppOpenStyle()
             AdPlacement.InnerInterstitial -> store.current.innerInterstitial.toInterstitialStyle()
+            AdPlacement.PremiumFeatureReward -> store.current.premiumFeatureDialog.toRewardedStyle()
             else -> FullscreenAdStyle.Hidden
         }
 
@@ -62,6 +63,9 @@ internal class AppAdSlotStyleProvider(
 
     private fun Boolean.toInterstitialStyle(): FullscreenAdStyle =
         if (this) FullscreenAdStyle.Interstitial else FullscreenAdStyle.Hidden
+
+    private fun Boolean.toRewardedStyle(): FullscreenAdStyle =
+        if (this) FullscreenAdStyle.Rewarded else FullscreenAdStyle.Hidden
 
     private fun Boolean.toAppOpenStyle(): FullscreenAdStyle =
         if (this) FullscreenAdStyle.AppOpen else FullscreenAdStyle.Hidden

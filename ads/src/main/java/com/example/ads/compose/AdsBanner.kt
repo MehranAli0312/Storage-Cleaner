@@ -1,5 +1,6 @@
 package com.example.ads.compose
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +15,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -35,6 +38,7 @@ fun AdsBanner(
     modifier: Modifier = Modifier,
     style: BannerStyle? = null,
     showPlaceholderWhileLoading: Boolean = true,
+    containerColor: Color = Color.Unspecified,
     onFailed: () -> Unit = {},
 ) {
     val adsManager: AdsManager = koinInject()
@@ -46,6 +50,7 @@ fun AdsBanner(
     if (isPro || LocalInspectionMode.current) return
 
     val resolvedStyle = adsManager.styleFor(placement).bannerStyleOr(style) ?: return
+    val slotColor = containerColor.takeOrElse { AdSlotDefaults.colors.container }
 
     BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
         val widthDp = maxWidth.value.toInt()
@@ -70,7 +75,10 @@ fun AdsBanner(
             failed -> Unit
 
             currentRequest != null -> Box(
-                modifier = Modifier.fillMaxWidth().height(slotHeight),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(slotHeight)
+                    .background(slotColor),
                 contentAlignment = Alignment.Center,
             ) {
                 key(currentRequest) {

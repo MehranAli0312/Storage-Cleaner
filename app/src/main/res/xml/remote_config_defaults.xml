@@ -38,7 +38,7 @@
     </entry>
     <entry>
         <key>premium_feature_dialog_key</key>
-        <value>0</value>
+        <value>false</value>
     </entry>
     <entry>
         <key>premium_close_delay_sec</key>
@@ -70,6 +70,14 @@
     </entry>
     <entry>
         <key>app_open_on_resume_ad_unit</key>
+        <value></value>
+    </entry>
+    <entry>
+        <key>reward_ad_unit</key>
+        <value></value>
+    </entry>
+    <entry>
+        <key>reward_inter_ad_unit</key>
         <value></value>
     </entry>
     <entry>

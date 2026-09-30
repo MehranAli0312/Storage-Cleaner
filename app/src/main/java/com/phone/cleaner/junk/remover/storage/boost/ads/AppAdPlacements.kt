@@ -13,3 +13,6 @@ val AdPlacement.Companion.AppOpenResume: AdPlacement
 
 val AdPlacement.Companion.InnerInterstitial: AdPlacement
     get() = AdPlacement("inner_interstitial")
+
+val AdPlacement.Companion.PremiumFeatureReward: AdPlacement
+    get() = AdPlacement("premium_feature_reward")

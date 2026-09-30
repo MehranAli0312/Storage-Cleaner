@@ -46,6 +46,12 @@ interface AdsManager {
         onShown: (() -> Unit)? = null,
     ): AdResult
 
+    suspend fun loadAndShow(
+        activity: Activity,
+        placement: AdPlacement,
+        onShown: (() -> Unit)? = null,
+    ): AdResult
+
     fun styleFor(placement: AdPlacement): AdSlotStyle
 
     fun fullscreenStyleFor(placement: AdPlacement): FullscreenAdStyle

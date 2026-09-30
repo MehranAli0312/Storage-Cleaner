@@ -170,6 +170,15 @@ internal class DefaultAdsManager(
         return fullScreenAds.showPreloaded(activity, format, placement, onShown)
     }
 
+    override suspend fun loadAndShow(
+        activity: Activity,
+        placement: AdPlacement,
+        onShown: (() -> Unit)?,
+    ): AdResult {
+        val format = fullscreenStyleFor(placement).format ?: return AdResult.NotEligible
+        return fullScreenAds.loadAndShow(activity, format, placement, onShown)
+    }
+
     override fun styleFor(placement: AdPlacement): AdSlotStyle =
         if (isPro.value) AdSlotStyle.Hidden else slotStyles.styleFor(placement)
 

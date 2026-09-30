@@ -31,7 +31,7 @@ data class AdsRemoteConfig(
     val innerInterstitial: Boolean = false,
     val innerInterstitialCappingSeconds: Long = DEFAULT_INNER_INTERSTITIAL_CAPPING_SECONDS,
     val innerInterstitialSplashFallback: Boolean = true,
-    val premiumFeatureDialog: PremiumFeatureDialogMode = PremiumFeatureDialogMode.Off,
+    val premiumFeatureDialog: Boolean = false,
     val premiumCloseDelaySeconds: Long = DEFAULT_PREMIUM_CLOSE_DELAY_SECONDS,
     val premiumClosePosition: PremiumCloseButtonPosition = PremiumCloseButtonPosition.Right,
     val premiumAnnualPlan: Boolean = true,
@@ -107,11 +107,9 @@ class AdsRemoteConfigStore(
                 INNER_INTERSTITIAL_SPLASH_FALLBACK_KEY,
                 defaults.innerInterstitialSplashFallback,
             ),
-            premiumFeatureDialog = PremiumFeatureDialogMode.fromRemote(
-                dataStore.getLong(
-                    PREMIUM_FEATURE_DIALOG_KEY,
-                    defaults.premiumFeatureDialog.remoteValue,
-                ),
+            premiumFeatureDialog = dataStore.getBoolean(
+                PREMIUM_FEATURE_DIALOG_KEY,
+                defaults.premiumFeatureDialog,
             ),
             premiumCloseDelaySeconds = dataStore.getLong(
                 PREMIUM_CLOSE_DELAY_SECONDS_KEY,
@@ -155,7 +153,7 @@ class AdsRemoteConfigStore(
             INNER_INTERSTITIAL_SPLASH_FALLBACK_KEY,
             config.innerInterstitialSplashFallback,
         )
-        dataStore.putLong(PREMIUM_FEATURE_DIALOG_KEY, config.premiumFeatureDialog.remoteValue)
+        dataStore.putBoolean(PREMIUM_FEATURE_DIALOG_KEY, config.premiumFeatureDialog)
         dataStore.putLong(PREMIUM_CLOSE_DELAY_SECONDS_KEY, config.premiumCloseDelaySeconds)
         dataStore.putLong(PREMIUM_CLOSE_POSITION_KEY, config.premiumClosePosition.remoteValue)
         dataStore.putBoolean(PREMIUM_ANNUAL_PLAN_KEY, config.premiumAnnualPlan)

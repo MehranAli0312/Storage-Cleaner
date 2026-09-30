@@ -18,9 +18,13 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -57,16 +61,18 @@ fun PremiumFeatureDialog(
     onGoPremiumClick: () -> Unit,
     onDismissRequest: () -> Unit,
 ) {
+    val currentIsAdLoading by rememberUpdatedState(isAdLoading)
+    val confirmValueChange = remember { { _: SheetValue -> !currentIsAdLoading } }
     val sheetState = rememberModalBottomSheetState(
         skipPartiallyExpanded = true,
-        confirmValueChange = { !isAdLoading },
+        confirmValueChange = confirmValueChange,
     )
 
     ModalBottomSheet(
         onDismissRequest = { if (!isAdLoading) onDismissRequest() },
         sheetState = sheetState,
         shape = topRound,
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = MaterialTheme.colorScheme.secondaryContainer,
     ) {
         Column(
             modifier = Modifier

@@ -190,6 +190,29 @@ internal class FullScreenAdController(
         }
     }
 
+    suspend fun loadAndShow(
+        activity: Activity,
+        format: AdFormat,
+        placement: AdPlacement,
+        onShown: (() -> Unit)? = null,
+    ): AdResult {
+        val adUnitId = gate.resolveRequestableUnit(format, placement) ?: return AdResult.NotEligible
+        val ad = runCatching { loadDirect(format, adUnitId) }
+            .onFailure { error -> log.w("$format load failed for ${placement.id}", error) }
+            .getOrNull() ?: return AdResult.NotAvailable
+
+        if (!gate.tryAcquireFullScreen(format)) return AdResult.NotEligible
+
+        return try {
+            present(ad, activity, format, onShown)
+        } catch (error: Throwable) {
+            log.w("Showing freshly loaded $format failed", error)
+            AdResult.Failed(error.message ?: "unknown error")
+        } finally {
+            state.releaseFullScreen()
+        }
+    }
+
     fun destroy() {
         onDemandAds.clear()
         onDemandLoading.clear()

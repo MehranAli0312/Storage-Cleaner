@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.withResumed
 import com.example.ads.AdPlacement
 import com.example.ads.AdResult
 import com.example.ads.AdsManager
@@ -62,6 +63,26 @@ class ScreenAds internal constructor(
                 .getOrElse { error -> AdResult.Failed(error.message.orEmpty()) }
             onResult(result)
             doneOnce()
+        }
+    }
+
+    fun loadAndShow(
+        placement: AdPlacement,
+        onShown: () -> Unit = {},
+        onResult: (AdResult) -> Unit,
+    ) {
+        val activity = activity
+        if (activity == null) {
+            onResult(AdResult.NotAvailable)
+            return
+        }
+
+        activity.lifecycleScope.launch {
+            val result = runCatching {
+                adsManager.loadAndShow(activity, placement) { activity.runOnUiThread(onShown) }
+            }
+                .getOrElse { error -> AdResult.Failed(error.message.orEmpty()) }
+            activity.lifecycle.withResumed { onResult(result) }
         }
     }
 }

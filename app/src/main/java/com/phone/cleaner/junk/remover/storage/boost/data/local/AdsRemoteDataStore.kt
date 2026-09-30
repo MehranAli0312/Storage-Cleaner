@@ -39,7 +39,8 @@ class AdsRemoteDataStore(context: Context) {
         write(stringPreferencesKey(key), value)
     }
 
-    private suspend fun <T> read(key: Preferences.Key<T>): T? = dataStore.data.first()[key]
+    private suspend inline fun <reified T> read(key: Preferences.Key<T>): T? =
+        dataStore.data.first().asMap()[key] as? T
 
     private suspend fun <T> write(key: Preferences.Key<T>, value: T) {
         dataStore.edit { preferences -> preferences[key] = value }

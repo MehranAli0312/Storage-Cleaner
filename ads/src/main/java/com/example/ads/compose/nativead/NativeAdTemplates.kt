@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
@@ -29,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import com.example.ads.NativeAdColors
 import com.example.ads.R
+import com.example.ads.compose.AdSlotDefaults
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 
 @Composable
@@ -60,6 +62,7 @@ internal fun SmallNativeTemplate(
                         text = nativeAd.headline.orEmpty(),
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
+                        color = AdSlotDefaults.colors.headline,
                         maxLines = 1,
                         modifier = Modifier.basicMarquee()
                     )
@@ -69,7 +72,7 @@ internal fun SmallNativeTemplate(
                         Text(
                             text = advertiser,
                             style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = AdSlotDefaults.colors.body,
                             maxLines = 1,
                             modifier = Modifier.basicMarquee()
                         )
@@ -114,6 +117,7 @@ internal fun MediumNativeTemplate(
                             text = nativeAd.headline.orEmpty(),
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.SemiBold,
+                            color = AdSlotDefaults.colors.headline,
                             maxLines = 1,
                             modifier = Modifier.basicMarquee()
                         )
@@ -123,7 +127,7 @@ internal fun MediumNativeTemplate(
                             Text(
                                 text = body,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = AdSlotDefaults.colors.body,
                                 maxLines = 2,
                                 modifier = Modifier.basicMarquee()
                             )
@@ -188,6 +192,7 @@ internal fun LargeNativeTemplate(
                             text = nativeAd.headline.orEmpty(),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.SemiBold,
+                            color = AdSlotDefaults.colors.headline,
                             maxLines = 1,
                             modifier = Modifier.basicMarquee()
                         )
@@ -197,7 +202,7 @@ internal fun LargeNativeTemplate(
                             Text(
                                 text = body,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = AdSlotDefaults.colors.body,
                                 maxLines = 2,
                                 modifier = Modifier.basicMarquee()
                             )
@@ -217,7 +222,8 @@ private fun NativeAdSurface(modifier: Modifier = Modifier, content: @Composable 
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(NativeAdSurfaceColor),
+            .background(AdSlotDefaults.colors.container)
+            .consumeNonAssetTouches(),
     ) {
         content()
     }
@@ -283,9 +289,21 @@ private fun NativeAdCta(
     }
 }
 
-private val NativeAdSurfaceColor = Color(0xFFF5F5F7)
 private const val MEDIA_ASPECT_RATIO = 1.78f
 private val CtaWidth = 96.dp
+
+/**
+ * Claims touches on the template background so they never reach the enclosing NativeAdView,
+ * keeping only the registered asset views clickable. Asset views sit deeper in the hierarchy
+ * and receive their events first.
+ */
+private fun Modifier.consumeNonAssetTouches(): Modifier = pointerInput(Unit) {
+    awaitPointerEventScope {
+        while (true) {
+            awaitPointerEvent().changes.forEach { it.consume() }
+        }
+    }
+}
 
 private fun Int?.orThemeColor(themeColor: Color): Color = this?.let(::Color) ?: themeColor
 

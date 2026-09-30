@@ -57,7 +57,12 @@ fun ScreenBottomAd(
         modifier = modifier
             .fillMaxWidth()
             .background(MaterialTheme.colorScheme.background)
-            .padding(4.dp)
+            .padding(EdgePadding)
+            // Keep the ad clear of the bottom navigation buttons to avoid accidental clicks.
+            .padding(
+                top = if (slot.position == BottomAdPosition.BelowBottomBar) BottomBarExtraGap else 0.dp,
+                bottom = if (slot.position == BottomAdPosition.AboveBottomBar) BottomBarExtraGap else 0.dp,
+            )
             .then(insetsModifier),
     ) {
         AdsSlot(
@@ -66,3 +71,6 @@ fun ScreenBottomAd(
         )
     }
 }
+
+private val EdgePadding = 4.dp
+private val BottomBarExtraGap = 12.dp

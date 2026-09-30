@@ -49,7 +49,7 @@ fun NoInternetBottomSheet(
         onDismissRequest = onDismissRequest,
         sheetState = sheetState,
         shape = topRound,
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = MaterialTheme.colorScheme.secondaryContainer,
     ) {
         Column(
             modifier = Modifier
