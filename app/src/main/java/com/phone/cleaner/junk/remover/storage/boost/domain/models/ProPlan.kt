@@ -1,21 +1,19 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.models
 
 enum class ProPlan(
-    val productId: String,
-    val basePlanId: String? = null,
-    val offerId: String? = null,
-    val isSubscription: Boolean = true,
+    val basePlanId: String,
+    val billingMonths: Int,
 ) {
-    WEEKLY("weekly_package_sku", basePlanId = "week-trial"),
-    WEEKLY_TRIAL("weekly_package_sku", basePlanId = "week-trial", offerId = "3d-trial"),
-    YEARLY("annual_package_sku", basePlanId = "annual-package"),
-    LIFETIME("lifetime_sku", isSubscription = false);
+    YEARLY(basePlanId = "yearly", billingMonths = 12),
+    MONTHLY(basePlanId = "monthly", billingMonths = 1);
+
+    val productId: String get() = PRODUCT_ID
 
     companion object {
-        val subscriptionProductIds: List<String>
-            get() = entries.filter { it.isSubscription }.map { it.productId }.distinct()
+        const val PRODUCT_ID = "premium"
 
-        val oneTimeProductIds: List<String>
-            get() = entries.filterNot { it.isSubscription }.map { it.productId }.distinct()
+        val subscriptionProductIds: List<String> = listOf(PRODUCT_ID)
+
+        fun fromRemote(isAnnual: Boolean): ProPlan = if (isAnnual) YEARLY else MONTHLY
     }
 }

@@ -3,28 +3,22 @@ package com.example.ads.lifecycle
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.example.ads.AdPlacement
 import com.example.ads.AdResult
-import com.example.ads.AdsConfig
 import com.example.ads.AdsManager
 import com.example.ads.internal.AdsRuntimeState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import kotlin.time.Duration.Companion.milliseconds
 
 class AdsAppLifecycleObserver internal constructor(
     private val adsManager: AdsManager,
     private val state: AdsRuntimeState,
-    private val config: AdsConfig,
     private val scope: CoroutineScope,
 ) : DefaultLifecycleObserver, Application.ActivityLifecycleCallbacks {
 
@@ -34,8 +28,9 @@ class AdsAppLifecycleObserver internal constructor(
 
     private var appOpenJob: Job? = null
 
-    private val _isAppOpenLoading = MutableStateFlow(false)
-    val isAppOpenLoading: StateFlow<Boolean> = _isAppOpenLoading.asStateFlow()
+    private var externalScreenLaunchedAt = NOT_LAUNCHED
+
+    private var skipNextAppOpen = false
 
     var appOpenEnabled: () -> Boolean = { false }
 
@@ -54,40 +49,47 @@ class AdsAppLifecycleObserver internal constructor(
         currentActivity = null
     }
 
+    /**
+     * Call right before the app itself opens another app's screen (system settings, share sheet,
+     * store page, ...). Returning from that screen is part of the user's task, so the next
+     * app-open is skipped. The mark only counts if the app goes to background shortly after,
+     * so a launch that never leaves the app cannot swallow a later genuine return.
+     */
+    fun onExternalScreenLaunched() {
+        externalScreenLaunchedAt = SystemClock.elapsedRealtime()
+        if (wentToBackground) skipNextAppOpen = true
+    }
+
     override fun onStart(owner: LifecycleOwner) {
         state.setForeground(true)
         val returningFromBackground = wentToBackground
+        val skip = skipNextAppOpen
         wentToBackground = false
-        if (returningFromBackground) showAppOpenOnResume()
+        skipNextAppOpen = false
+        externalScreenLaunchedAt = NOT_LAUNCHED
+        if (returningFromBackground && !skip) showAppOpenOnResume()
     }
 
     override fun onStop(owner: LifecycleOwner) {
         state.setForeground(false)
         wentToBackground = true
+        if (externalScreenLaunchedAt != NOT_LAUNCHED &&
+            SystemClock.elapsedRealtime() - externalScreenLaunchedAt <= EXTERNAL_LAUNCH_WINDOW_MS
+        ) {
+            skipNextAppOpen = true
+        }
     }
 
+    // Only an ad that is already loaded is shown: waiting on a network load would drop the ad
+    // on the user seconds after they are back in the app.
     private fun showAppOpenOnResume() {
         if (appOpenJob?.isActive == true) return
         if (!appOpenEnabled() || !adsManager.isReady.value || adsManager.isPro.value) return
         val activity = currentActivity ?: return
 
         appOpenJob = scope.launch(Dispatchers.Main.immediate) {
-            _isAppOpenLoading.value = true
-            val timeout = launch {
-                delay(config.appOpenLoadTimeoutMs.milliseconds)
-                if (!_isAppOpenLoading.value) return@launch
-                _isAppOpenLoading.value = false
-                appOpenJob?.cancel()
-            }
-            try {
-                val result = adsManager.showFullscreen(activity, appOpenPlacement) {
-                    _isAppOpenLoading.value = false
-                }
-                onAppOpenFinished(result)
-            } finally {
-                timeout.cancel()
-                _isAppOpenLoading.value = false
-            }
+            val result = adsManager.showPreloaded(activity, appOpenPlacement)
+            onAppOpenFinished(result)
         }
     }
 
@@ -104,4 +106,9 @@ class AdsAppLifecycleObserver internal constructor(
     override fun onActivityPaused(activity: Activity) = Unit
     override fun onActivityStopped(activity: Activity) = Unit
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
+
+    private companion object {
+        const val NOT_LAUNCHED = -1L
+        const val EXTERNAL_LAUNCH_WINDOW_MS = 10_000L
+    }
 }

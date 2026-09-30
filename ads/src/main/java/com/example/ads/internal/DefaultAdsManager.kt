@@ -110,10 +110,22 @@ internal class DefaultAdsManager(
     override fun keepWarm(placements: List<AdPlacement>) {
         if (placements.isEmpty()) return
         scope.launch {
-            combine(isReady, warmUpGeneration) { ready, _ -> ready }
-                .collect { ready -> if (ready) preloadFor(placements) }
+            combine(isReady, isPro, warmUpGeneration) { ready, _, _ -> ready }
+                .collect { ready ->
+                    if (!ready) return@collect
+                    stopHiddenPreloads(placements)
+                    preloadFor(placements)
+                }
         }
         log.d("Warm-up registered for ${placements.joinToString { it.id }}")
+    }
+
+    // A placement turned off remotely, or a user who went pro, should not keep a preloader
+    // refilling ads that will never be shown.
+    private fun stopHiddenPreloads(placements: List<AdPlacement>) {
+        placements
+            .filter { placement -> fullscreenStyleFor(placement).format == null }
+            .forEach(fullScreenAds::stopPreloading)
     }
 
     override fun revalidateWarmUp() {
@@ -147,6 +159,15 @@ internal class DefaultAdsManager(
     ): AdResult {
         val format = fullscreenStyleFor(placement).format ?: return AdResult.NotEligible
         return fullScreenAds.showOnDemand(activity, format, placement, onShown)
+    }
+
+    override suspend fun showPreloaded(
+        activity: Activity,
+        placement: AdPlacement,
+        onShown: (() -> Unit)?,
+    ): AdResult {
+        val format = fullscreenStyleFor(placement).format ?: return AdResult.NotEligible
+        return fullScreenAds.showPreloaded(activity, format, placement, onShown)
     }
 
     override fun styleFor(placement: AdPlacement): AdSlotStyle =

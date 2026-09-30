@@ -9,6 +9,10 @@
         <value>false</value>
     </entry>
     <entry>
+        <key>inner_inter_splash_fallback</key>
+        <value>true</value>
+    </entry>
+    <entry>
         <key>splash_interstitial_ad_key</key>
         <value>false</value>
     </entry>

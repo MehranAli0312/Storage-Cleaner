@@ -6,7 +6,8 @@ import com.example.ads.AdsManager
 import com.example.ads.lifecycle.AdsAppLifecycleObserver
 import com.example.common.Constants
 
-private val STARTUP_PLACEMENTS = listOf(AdPlacement.SplashFullscreen)
+// App-open is warmed up front because it is only ever shown from an already-loaded ad.
+private val STARTUP_PLACEMENTS = listOf(AdPlacement.SplashFullscreen, AdPlacement.AppOpenResume)
 
 fun splashAdsLoads(adsManager: AdsManager) {
     adsManager.keepWarm(STARTUP_PLACEMENTS)

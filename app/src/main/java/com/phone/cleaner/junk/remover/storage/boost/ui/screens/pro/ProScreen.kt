@@ -18,6 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
@@ -30,11 +31,13 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProBottomCta
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProIncludedFeatures
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProPlanCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProPlanSelector
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProTopBar
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.proAmbientGlow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.proPurchaseMessage
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.proRestoreMessage
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProViewModel
+import com.phone.cleaner.junk.remover.storage.boost.util.PRIVACY_POLICY
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -46,6 +49,7 @@ fun ProScreen(
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val activity = getActivity()
     val purchaseMessage = state.purchaseResult?.let { proPurchaseMessage(it) }
     val restoreMessage = state.restoreResult?.let { proRestoreMessage(it) }
@@ -78,6 +82,7 @@ fun ProScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .proAmbientGlow()
             .statusBarsPadding()
             .navigationBarsPadding(),
     ) {
@@ -96,19 +101,17 @@ fun ProScreen(
                 .padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Spacer(Modifier.height(4.dp))
+            ProHeader()
 
-            ProHeader(state = state)
-
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(20.dp))
 
             ProIncludedFeatures()
 
             Spacer(Modifier.height(20.dp))
 
-            ProPlanCard(
+            ProPlanSelector(
                 state = state,
-                onFreeTrialEnabledChange = viewModel::setFreeTrialEnabled,
+                onSelectPlan = viewModel::selectPlan,
             )
 
             Spacer(Modifier.height(16.dp))
@@ -117,7 +120,9 @@ fun ProScreen(
         ProBottomCta(
             state = state,
             onContinue = { viewModel.purchaseSelectedPlan(activity) },
-            modifier = Modifier.padding(top = 8.dp, bottom = 24.dp),
+            onRetry = viewModel::retryLoadProducts,
+            onPrivacyPolicy = { uriHandler.openUri(PRIVACY_POLICY) },
+            modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
         )
     }
 }

@@ -35,7 +35,6 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.VideoDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
 import com.phone.cleaner.junk.remover.storage.boost.data.local.whatsAppMedia.WhatsAppMediaDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.whatsAppMedia.WhatsAppMediaDataSourceImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.local.ProPlanConfig
 import com.phone.cleaner.junk.remover.storage.boost.data.receiver.BatteryReceiverManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AdsRemoteDataStore
@@ -46,12 +45,10 @@ import org.koin.dsl.module
 
 val localModule = module {
     single { androidContext().contentResolver }
-    single { ProPlanConfig() }
     single { AdsRemoteDataStore(androidContext()) }
     single {
         BillingManager(androidContext())
             .setSubscriptions(ProPlan.subscriptionProductIds)
-            .setNonConsumables(ProPlan.oneTimeProductIds)
     }
     single { DeviceFilesDataSource() }
 

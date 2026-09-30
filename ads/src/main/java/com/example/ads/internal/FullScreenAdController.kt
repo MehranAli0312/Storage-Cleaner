@@ -38,8 +38,14 @@ internal class FullScreenAdController(
 
     private val onDemandLoading = ConcurrentHashMap.newKeySet<String>()
 
+    // Which preloader each placement relies on, so it can be released when the placement turns off.
+    private val preloadTargets = ConcurrentHashMap<String, PreloadTarget>()
+
     fun startPreloading(format: AdFormat, placement: AdPlacement) {
         val adUnitId = gate.resolveRequestableUnit(format, placement) ?: return
+        val target = PreloadTarget(format, adUnitId)
+        val previous = preloadTargets.put(placement.id, target)
+        if (previous != null && previous != target) releasePreloader(previous)
         if (!preloadingUnits.add(key(format, adUnitId))) return
 
         val configuration =
@@ -60,8 +66,37 @@ internal class FullScreenAdController(
             false
         }
 
-        if (!started) preloadingUnits.remove(key(format, adUnitId))
+        if (!started) {
+            preloadingUnits.remove(key(format, adUnitId))
+            preloadTargets.remove(placement.id, target)
+        }
         log.d("Preloading $format on $adUnitId: $started")
+    }
+
+    fun stopPreloading(placement: AdPlacement) {
+        val target = preloadTargets.remove(placement.id) ?: return
+        releasePreloader(target)
+    }
+
+    // Destroying a preloader drops its buffered ads, so it only happens once no placement uses it.
+    private fun releasePreloader(target: PreloadTarget) {
+        if (preloadTargets.containsValue(target)) return
+        if (!preloadingUnits.remove(key(target.format, target.adUnitId))) return
+        val destroyed = runCatching {
+            when (target.format) {
+                AdFormat.INTERSTITIAL -> InterstitialAdPreloader.destroy(target.adUnitId)
+                AdFormat.REWARDED -> RewardedAdPreloader.destroy(target.adUnitId)
+                AdFormat.REWARDED_INTERSTITIAL ->
+                    RewardedInterstitialAdPreloader.destroy(target.adUnitId)
+
+                AdFormat.APP_OPEN -> AppOpenAdPreloader.destroy(target.adUnitId)
+                AdFormat.BANNER, AdFormat.NATIVE -> false
+            }
+        }.getOrElse { error ->
+            log.w("Preload failed to stop for ${target.format}", error)
+            false
+        }
+        log.d("Stopped preloading ${target.format} on ${target.adUnitId}: $destroyed")
     }
 
     fun isAvailable(format: AdFormat, placement: AdPlacement): Boolean {
@@ -81,7 +116,8 @@ internal class FullScreenAdController(
 
     suspend fun loadOnDemand(format: AdFormat, placement: AdPlacement) {
         val adUnitId = gate.resolveRequestableUnit(format, placement) ?: return
-        val key = key(format, placement.id)
+        // Keyed by ad unit so placements sharing a unit share one loaded ad.
+        val key = key(format, adUnitId)
         if (freshOnDemandAd(key) != null) return
         if (!onDemandLoading.add(key)) return
         try {
@@ -96,8 +132,8 @@ internal class FullScreenAdController(
     }
 
     fun isLoadedOnDemand(format: AdFormat, placement: AdPlacement): Boolean {
-        gate.resolveRequestableUnit(format, placement) ?: return false
-        return freshOnDemandAd(key(format, placement.id)) != null
+        val adUnitId = gate.resolveRequestableUnit(format, placement) ?: return false
+        return freshOnDemandAd(key(format, adUnitId)) != null
     }
 
     suspend fun showOnDemand(
@@ -106,9 +142,9 @@ internal class FullScreenAdController(
         placement: AdPlacement,
         onShown: (() -> Unit)? = null,
     ): AdResult {
-        gate.resolveRequestableUnit(format, placement) ?: return AdResult.NotEligible
+        val adUnitId = gate.resolveRequestableUnit(format, placement) ?: return AdResult.NotEligible
 
-        val key = key(format, placement.id)
+        val key = key(format, adUnitId)
         if (freshOnDemandAd(key) == null) return AdResult.NotAvailable
 
         if (format == AdFormat.INTERSTITIAL && !gate.passesInterstitialFrequency()) {
@@ -128,6 +164,32 @@ internal class FullScreenAdController(
         }
     }
 
+    suspend fun showPreloaded(
+        activity: Activity,
+        format: AdFormat,
+        placement: AdPlacement,
+        onShown: (() -> Unit)? = null,
+    ): AdResult {
+        val adUnitId = gate.resolveRequestableUnit(format, placement) ?: return AdResult.NotEligible
+        if (!isAvailable(format, placement)) return AdResult.NotAvailable
+
+        if (format == AdFormat.INTERSTITIAL && !gate.passesInterstitialFrequency()) {
+            return AdResult.NotEligible
+        }
+
+        if (!gate.tryAcquireFullScreen(format)) return AdResult.NotEligible
+
+        return try {
+            val ad = pollPreloaded(format, adUnitId) ?: return AdResult.NotAvailable
+            present(ad, activity, format, onShown)
+        } catch (error: Throwable) {
+            log.w("Showing preloaded $format failed", error)
+            AdResult.Failed(error.message ?: "unknown error")
+        } finally {
+            state.releaseFullScreen()
+        }
+    }
+
     fun destroy() {
         onDemandAds.clear()
         onDemandLoading.clear()
@@ -136,6 +198,7 @@ internal class FullScreenAdController(
         runCatching { RewardedInterstitialAdPreloader.destroyAll() }
         runCatching { AppOpenAdPreloader.destroyAll() }
         preloadingUnits.clear()
+        preloadTargets.clear()
     }
 
     suspend fun show(
@@ -281,6 +344,8 @@ internal class FullScreenAdController(
     private fun key(format: AdFormat, id: String) = "${format.name}:$id"
 
     private class OnDemandAd(val ad: Any, val loadedAt: Long)
+
+    private data class PreloadTarget(val format: AdFormat, val adUnitId: String)
 
     private companion object {
         const val ON_DEMAND_AD_TTL_MS = 55L * 60L * 1000L

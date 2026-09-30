@@ -3,7 +3,9 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.models
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
+import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppSecondaryColor
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.BlueLight
+import com.phone.cleaner.junk.remover.storage.boost.ui.theme.FixStepDepth
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Green
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.GreenLight
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Icon3DAmberDepth
@@ -37,6 +39,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Icon3DVioletEnd
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Icon3DVioletShade
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Icon3DVioletStart
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.Orange
+import com.phone.cleaner.junk.remover.storage.boost.ui.theme.ShieldCheckShadow
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.SoftAccentDark
 
 @Immutable
@@ -56,5 +59,6 @@ data class Icon3DPalette(
         val Ocean = Icon3DPalette(BlueLight, AppMainColor, SoftAccentDark, Icon3DOceanShade)
         val Mint = Icon3DPalette(GreenLight, Green, Icon3DMintDepth, Icon3DMintShade)
         val Coral = Icon3DPalette(Icon3DCoralStart, Orange, Icon3DCoralDepth, Icon3DCoralShade)
+        val Brand = Icon3DPalette(AppMainColor, AppSecondaryColor, FixStepDepth, ShieldCheckShadow)
     }
 }

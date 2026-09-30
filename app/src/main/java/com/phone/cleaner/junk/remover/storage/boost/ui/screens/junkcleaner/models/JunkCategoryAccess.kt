@@ -5,3 +5,5 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleane
 
 fun JunkCleanerUiState.isLocked(type: JunkCategoryType): Boolean =
     if (type.requiresAutomationAccess) !hasAutomationAccess else !hasStorageAccess
+
+fun JunkCategoryType.isProLocked(isPro: Boolean): Boolean = requiresPro && !isPro

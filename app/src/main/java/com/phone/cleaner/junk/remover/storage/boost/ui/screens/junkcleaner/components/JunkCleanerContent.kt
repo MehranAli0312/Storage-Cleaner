@@ -23,16 +23,19 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.listCardPosition
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.JunkListEntry
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.entriesFor
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.isLocked
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.isProLocked
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.models.selectionState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleanerUiState
 
 @Composable
 internal fun JunkCleanerContent(
     uiState: JunkCleanerUiState,
+    isPro: Boolean,
     onExpandClick: (JunkCategoryType) -> Unit,
     onSelectAllClick: (JunkCategoryType) -> Unit,
     onGroupToggle: (JunkCategoryGroup) -> Unit,
     onLockedClick: (JunkCategoryType) -> Unit,
+    onProLockedClick: () -> Unit,
     onItemClick: (JunkCategory, CleanableItem) -> Unit,
     onItemLongClick: (JunkCategory, CleanableItem) -> Unit,
     onEnableAutoClean: () -> Unit,
@@ -56,7 +59,9 @@ internal fun JunkCleanerContent(
         }
         uiState.sections.forEach { section ->
             val group = section.group
-            val unlocked = section.categories.filterNot { uiState.isLocked(it.type) }
+            val unlocked = section.categories.filterNot {
+                uiState.isLocked(it.type) || it.type.isProLocked(isPro)
+            }
             val canToggleGroup = !uiState.isScanning && unlocked.any { it.items.isNotEmpty() }
             item(key = "junk_group_${group.name}", contentType = "group_header") {
                 JunkGroupHeader(
@@ -71,15 +76,21 @@ internal fun JunkCleanerContent(
                     JunkAutoCleanCard(onEnableClick = onEnableAutoClean)
                 }
             } else {
-                val entries = uiState.entriesFor(section.categories)
+                val entries = uiState.entriesFor(section.categories, isPro)
                 itemsIndexed(
                     items = entries,
                     key = { _, entry -> entry.key },
                     contentType = { _, entry -> entry::class },
                 ) { index, entry ->
                     val position = listCardPosition(index, entries.size)
-                    when (entry) {
-                        is JunkListEntry.Category -> JunkCategoryRow(
+                    when {
+                        entry is JunkListEntry.Category && entry.category.type.isProLocked(isPro) -> JunkProLockedRow(
+                            category = entry.category,
+                            position = position,
+                            onUnlockClick = onProLockedClick,
+                        )
+
+                        entry is JunkListEntry.Category -> JunkCategoryRow(
                             category = entry.category,
                             position = position,
                             isLocked = uiState.isLocked(entry.category.type),
@@ -89,7 +100,7 @@ internal fun JunkCleanerContent(
                             onLockedClick = { onLockedClick(entry.category.type) },
                         )
 
-                        is JunkListEntry.Item -> JunkItemRow(
+                        entry is JunkListEntry.Item -> JunkItemRow(
                             item = entry.item,
                             type = entry.category.type,
                             isSelected = entry.item.id in entry.category.selectedIds,

@@ -59,15 +59,37 @@ class InnerInterstitialAds(
             onContinue()
             return
         }
-        if (!adsManager.isLoadedOnDemand(placement)) {
-            requestLoad()
-            onContinue()
+        if (adsManager.isLoadedOnDemand(placement)) {
+            present(activity, onContinue) { adsManager.showOnDemand(activity, placement) }
             return
         }
+        requestLoad()
+        if (canUseSplashFallback()) {
+            present(activity, onContinue) {
+                adsManager.showPreloaded(activity, AdPlacement.SplashFullscreen)
+            }
+            return
+        }
+        onContinue()
+    }
+
+    // An already-loaded splash ad would otherwise sit unused until it expires.
+    private fun canUseSplashFallback(): Boolean {
+        if (!store.current.innerInterstitialSplashFallback) return false
+        val format = adsManager.fullscreenStyleFor(AdPlacement.SplashFullscreen).format
+            ?: return false
+        return adsManager.isAvailable(format, AdPlacement.SplashFullscreen)
+    }
+
+    private fun present(
+        activity: ComponentActivity,
+        onContinue: () -> Unit,
+        show: suspend () -> AdResult,
+    ) {
         if (!isShowing.compareAndSet(false, true)) return
         activity.lifecycleScope.launch {
             try {
-                val result = runCatching { adsManager.showOnDemand(activity, placement) }
+                val result = runCatching { show() }
                     .getOrElse { error -> AdResult.Failed(error.message.orEmpty()) }
                 if (result == AdResult.Shown) restartCapping() else requestLoad()
             } finally {

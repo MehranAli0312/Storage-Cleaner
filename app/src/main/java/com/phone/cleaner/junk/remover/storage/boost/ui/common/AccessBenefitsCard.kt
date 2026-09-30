@@ -26,11 +26,13 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.models.AccessBenefit
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
 private val CardShape = RoundedCornerShape(24.dp)
+private val TagShape = RoundedCornerShape(8.dp)
 
 @Composable
 fun AccessBenefitsCard(
     benefits: List<AccessBenefit>,
     modifier: Modifier = Modifier,
+    trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val colors = AppTheme.extendedColors
     Column(
@@ -49,13 +51,16 @@ fun AccessBenefitsCard(
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         benefits.forEach { benefit ->
-            AccessBenefitRow(benefit = benefit)
+            AccessBenefitRow(benefit = benefit, trailingContent = trailingContent)
         }
     }
 }
 
 @Composable
-private fun AccessBenefitRow(benefit: AccessBenefit) {
+private fun AccessBenefitRow(
+    benefit: AccessBenefit,
+    trailingContent: (@Composable () -> Unit)?,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -68,17 +73,27 @@ private fun AccessBenefitRow(benefit: AccessBenefit) {
             size = 40.dp,
         )
         Spacer(modifier = Modifier.width(14.dp))
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(
-                text = stringResource(benefit.titleRes),
-                style = MaterialTheme.typography.titleSmall.copy(
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onBackground,
-                ),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+        Column(
+            modifier = Modifier.weight(1f, fill = trailingContent != null),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(benefit.titleRes),
+                    style = MaterialTheme.typography.titleSmall.copy(
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    ),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                benefit.tagRes?.let { tagRes ->
+                    Spacer(modifier = Modifier.width(6.dp))
+                    BenefitTag(text = stringResource(tagRes))
+                }
+            }
             benefit.bodyRes?.let { bodyRes ->
                 Text(
                     text = stringResource(bodyRes),
@@ -91,5 +106,29 @@ private fun AccessBenefitRow(benefit: AccessBenefit) {
                 )
             }
         }
+        trailingContent?.let { trailing ->
+            Spacer(modifier = Modifier.width(10.dp))
+            trailing()
+        }
     }
+}
+
+@Composable
+private fun BenefitTag(text: String) {
+    val colors = AppTheme.extendedColors
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelSmall.copy(
+            fontSize = 9.sp,
+            lineHeight = 12.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 0.4.sp,
+            color = colors.onSoftAccent,
+        ),
+        maxLines = 1,
+        modifier = Modifier
+            .clip(TagShape)
+            .background(colors.softAccent)
+            .padding(horizontal = 7.dp, vertical = 2.dp),
+    )
 }

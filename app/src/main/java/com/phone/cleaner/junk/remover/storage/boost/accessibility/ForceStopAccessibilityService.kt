@@ -8,6 +8,7 @@ import android.os.Looper
 import android.provider.Settings
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import com.phone.cleaner.junk.remover.storage.boost.ads.ExternalScreenLaunch
 import com.phone.cleaner.junk.remover.storage.boost.ui.activity.MainActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerAccessibility
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.data.ProcessManagerAppActions
@@ -179,6 +180,7 @@ class ForceStopAccessibilityService : AccessibilityService() {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
         }
+        ExternalScreenLaunch.mark()
         runCatching { startActivity(intent) }
             .onSuccess { beginTarget(packageName) }
             .onFailure {
@@ -193,6 +195,7 @@ class ForceStopAccessibilityService : AccessibilityService() {
             addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
+        ExternalScreenLaunch.mark()
         startActivity(intent)
     }
 

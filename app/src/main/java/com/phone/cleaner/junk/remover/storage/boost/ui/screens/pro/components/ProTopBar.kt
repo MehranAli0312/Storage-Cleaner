@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -12,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,6 +31,7 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.rememberThrottledClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.PremiumCloseButtonPosition
+import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
 @Composable
 internal fun ProTopBar(
@@ -65,17 +68,21 @@ private fun ProRestoreText(
     enabled: Boolean,
     onClick: () -> Unit,
 ) {
+    val colors = AppTheme.extendedColors
     Text(
         text = stringResource(R.string.pro_restore),
         modifier = Modifier
             .alpha(if (enabled) ENABLED_ALPHA else DISABLED_ALPHA)
+            .clip(PillShape)
+            .background(colors.glassSurface)
+            .border(1.dp, colors.glassBorder, PillShape)
             .bounceClick(enabled = enabled, onClick = rememberThrottledClick(onClick))
-            .padding(horizontal = 4.dp, vertical = 6.dp),
+            .padding(horizontal = 16.dp, vertical = 8.dp),
         style = MaterialTheme.typography.labelLarge.copy(
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             fontWeight = FontWeight.SemiBold,
-            lineHeight = 16.sp,
-            color = MaterialTheme.colorScheme.primary,
+            lineHeight = 18.sp,
+            color = MaterialTheme.colorScheme.onBackground,
         ),
     )
 }
@@ -88,9 +95,10 @@ private fun ProCloseButton(
     val canClose = closeSecondsRemaining <= 0
     Box(
         modifier = Modifier
-            .size(32.dp)
+            .size(34.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .background(AppTheme.extendedColors.glassSurface)
+            .border(1.dp, AppTheme.extendedColors.glassBorder, CircleShape)
             .then(if (canClose) Modifier.bounceClick(onClick = onClose) else Modifier),
         contentAlignment = Alignment.Center,
     ) {
@@ -120,5 +128,6 @@ private fun ProCloseButton(
     }
 }
 
+private val PillShape = RoundedCornerShape(17.dp)
 private const val ENABLED_ALPHA = 1f
 private const val DISABLED_ALPHA = 0.5f

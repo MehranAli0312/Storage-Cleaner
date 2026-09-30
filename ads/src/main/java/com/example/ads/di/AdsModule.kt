@@ -60,7 +60,6 @@ val adsModule = module {
         AdsAppLifecycleObserver(
             adsManager = get(),
             state = get(),
-            config = get(),
             scope = get(AdsScopeQualifier),
         )
     }

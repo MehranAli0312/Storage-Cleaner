@@ -213,7 +213,6 @@ val viewModelModule = module {
     viewModel { VideoCompressViewModel(photoGroupScanRepository = get(), cleanerSession = get()) }
     viewModel {
         ProViewModel(
-            proPlanConfig = get(),
             billingManager = get(),
             remoteConfigStore = get(),
             proStatusRefresher = get(),

@@ -56,11 +56,12 @@ class JunkCleanerViewModel(
     fun toggleCategorySelectAll(type: JunkCategoryType) =
         junkCleanerRepository.toggleCategorySelectAll(type)
 
-    fun toggleGroupSelection(group: JunkCategoryGroup) {
+    fun toggleGroupSelection(group: JunkCategoryGroup, isPro: Boolean) {
         val state = uiState.value
         val categories = state.categories.filter { category ->
             category.type.group == group &&
                 category.items.isNotEmpty() &&
+                (isPro || !category.type.requiresPro) &&
                 if (category.type.requiresAutomationAccess) state.hasAutomationAccess else state.hasStorageAccess
         }
         val selectAll = !categories.all { it.isAllSelected }

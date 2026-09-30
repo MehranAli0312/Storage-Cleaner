@@ -5,12 +5,13 @@ import com.example.ads.AdRemoteStyles
 import com.example.ads.AdSlotStyle
 import com.phone.cleaner.junk.remover.storage.boost.ads.HomeScreenBottom
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AdsRemoteDataStore
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlanType
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.APP_OPEN_ON_RESUME_AD_KEY
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.HOME_SCREEN_BOTTOM_AD_KEY
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.HOME_SCREEN_BOTTOM_AD_POSITION_KEY
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.INNER_INTERSTITIAL_AD_KEY
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.INNER_INTERSTITIAL_CAPPING_KEY
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.INNER_INTERSTITIAL_SPLASH_FALLBACK_KEY
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.PREMIUM_ANNUAL_PLAN_KEY
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.PREMIUM_CLOSE_DELAY_SECONDS_KEY
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote.Companion.PREMIUM_CLOSE_POSITION_KEY
@@ -29,6 +30,7 @@ data class AdsRemoteConfig(
     val appOpenOnResume: Boolean = false,
     val innerInterstitial: Boolean = false,
     val innerInterstitialCappingSeconds: Long = DEFAULT_INNER_INTERSTITIAL_CAPPING_SECONDS,
+    val innerInterstitialSplashFallback: Boolean = true,
     val premiumFeatureDialog: PremiumFeatureDialogMode = PremiumFeatureDialogMode.Off,
     val premiumCloseDelaySeconds: Long = DEFAULT_PREMIUM_CLOSE_DELAY_SECONDS,
     val premiumClosePosition: PremiumCloseButtonPosition = PremiumCloseButtonPosition.Right,
@@ -51,8 +53,8 @@ data class AdsRemoteConfig(
     val premiumCloseDelay: Int
         get() = premiumCloseDelaySeconds.coerceIn(0L, MAX_PREMIUM_CLOSE_DELAY_SECONDS).toInt()
 
-    val premiumPlanType: ProPlanType
-        get() = ProPlanType.fromRemote(premiumAnnualPlan)
+    val premiumDefaultPlan: ProPlan
+        get() = ProPlan.fromRemote(premiumAnnualPlan)
 
     companion object {
         const val DEFAULT_INNER_INTERSTITIAL_CAPPING_SECONDS = 45L
@@ -101,6 +103,10 @@ class AdsRemoteConfigStore(
                 INNER_INTERSTITIAL_CAPPING_KEY,
                 defaults.innerInterstitialCappingSeconds,
             ),
+            innerInterstitialSplashFallback = dataStore.getBoolean(
+                INNER_INTERSTITIAL_SPLASH_FALLBACK_KEY,
+                defaults.innerInterstitialSplashFallback,
+            ),
             premiumFeatureDialog = PremiumFeatureDialogMode.fromRemote(
                 dataStore.getLong(
                     PREMIUM_FEATURE_DIALOG_KEY,
@@ -145,6 +151,10 @@ class AdsRemoteConfigStore(
         dataStore.putBoolean(APP_OPEN_ON_RESUME_AD_KEY, config.appOpenOnResume)
         dataStore.putBoolean(INNER_INTERSTITIAL_AD_KEY, config.innerInterstitial)
         dataStore.putLong(INNER_INTERSTITIAL_CAPPING_KEY, config.innerInterstitialCappingSeconds)
+        dataStore.putBoolean(
+            INNER_INTERSTITIAL_SPLASH_FALLBACK_KEY,
+            config.innerInterstitialSplashFallback,
+        )
         dataStore.putLong(PREMIUM_FEATURE_DIALOG_KEY, config.premiumFeatureDialog.remoteValue)
         dataStore.putLong(PREMIUM_CLOSE_DELAY_SECONDS_KEY, config.premiumCloseDelaySeconds)
         dataStore.putLong(PREMIUM_CLOSE_POSITION_KEY, config.premiumClosePosition.remoteValue)

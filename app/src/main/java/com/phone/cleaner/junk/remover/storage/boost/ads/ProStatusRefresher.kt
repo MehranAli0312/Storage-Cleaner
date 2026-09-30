@@ -2,9 +2,9 @@ package com.phone.cleaner.junk.remover.storage.boost.ads
 
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AppDataStore
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProEntitlement
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
 import com.pdfutility.billing.BillingManager
 import com.pdfutility.billing.data.entities.purchase.PurchaseDetail
+import com.pdfutility.billing.presentation.enums.ProductType
 import com.pdfutility.billing.presentation.states.BillingState
 import com.pdfutility.billing.presentation.states.QueryResponse
 import kotlinx.coroutines.flow.first
@@ -68,7 +68,7 @@ class ProStatusRefresher(
         val owned = filter { it.isPurchased }
         return ProEntitlement(
             isPro = owned.isNotEmpty(),
-            isLifetime = owned.any { it.productId in ProPlan.oneTimeProductIds },
+            isLifetime = owned.any { it.productType == ProductType.inapp },
             verifiedAtMillis = System.currentTimeMillis(),
         )
     }

@@ -7,6 +7,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import com.phone.cleaner.junk.remover.storage.boost.ads.ExternalScreenLaunch
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionGuide
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionGuideOverlay
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.MyAppTheme
@@ -32,6 +33,12 @@ class PermissionGuideActivity : ComponentActivity() {
                 )
             }
         }
+    }
+
+    // The settings screen underneath takes over once the guide closes (button or back).
+    override fun finish() {
+        ExternalScreenLaunch.mark()
+        super.finish()
     }
 
     companion object {

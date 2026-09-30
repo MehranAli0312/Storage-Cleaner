@@ -2,76 +2,63 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import com.pdfutility.billing.presentation.states.PurchaseResult
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ads.ProRestoreResult
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.models.ProPlanOption
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProUiState
-import com.pdfutility.billing.presentation.states.PurchaseResult
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import com.phone.cleaner.junk.remover.storage.boost.util.bidiIsolate
+import java.text.NumberFormat
+
+private const val MICROS_PER_UNIT = 1_000_000.0
+private const val MAX_PRICE_FRACTION_DIGITS = 2
+private val PlayPriceAmount = Regex("""\d(?:[\d.,'\s  ]*\d)?""")
 
 @Composable
-internal fun proSummaryText(state: ProUiState): String {
-    val price = state.planPrice ?: return stringResource(R.string.pro_summary_generic)
-    return when (state.plan) {
-        ProPlan.WEEKLY_TRIAL -> stringResource(
-            R.string.pro_summary_free_trial,
-            state.freeTrialDays,
-            price,
-        )
-
-        ProPlan.WEEKLY -> stringResource(R.string.pro_summary_weekly, price)
-        ProPlan.YEARLY -> stringResource(R.string.pro_summary_yearly, price)
-        ProPlan.LIFETIME -> stringResource(R.string.pro_summary_lifetime, price)
-    }
-}
-
-@Composable
-internal fun proFooterText(state: ProUiState): String {
-    val price = state.planPrice ?: return stringResource(
-        if (state.isLoadingProducts) R.string.pro_price_loading else R.string.pro_plan_unavailable,
-    )
-    return when (state.plan) {
-        ProPlan.WEEKLY_TRIAL -> stringResource(
-            R.string.pro_footer_free_trial,
-            state.freeTrialDays,
-            price,
-        )
-
-        ProPlan.WEEKLY -> stringResource(R.string.pro_footer_weekly, price)
-        ProPlan.YEARLY -> stringResource(R.string.pro_footer_yearly, price)
-        ProPlan.LIFETIME -> stringResource(R.string.pro_footer_lifetime, price)
-    }
-}
-
-@Composable
-internal fun proCtaText(plan: ProPlan): String = stringResource(
-    if (plan == ProPlan.WEEKLY_TRIAL) R.string.pro_try_for_free else R.string.pro_continue,
-)
-
-@Composable
-internal fun proPlanRowTitle(plan: ProPlan): String = stringResource(
+internal fun proPlanTitle(plan: ProPlan): String = stringResource(
     when (plan) {
-        ProPlan.WEEKLY_TRIAL -> R.string.pro_from_today
-        ProPlan.WEEKLY -> R.string.pro_weekly_access
-        ProPlan.YEARLY -> R.string.pro_annual
-        ProPlan.LIFETIME -> R.string.pro_one_time_payment
+        ProPlan.YEARLY -> R.string.pro_plan_yearly
+        ProPlan.MONTHLY -> R.string.pro_plan_monthly
     },
 )
 
 @Composable
-internal fun proPlanRowSubtitle(state: ProUiState): String = when (state.plan) {
-    ProPlan.WEEKLY_TRIAL -> stringResource(
-        R.string.pro_trial_until,
-        rememberFreeTrialEndLabel(state.freeTrialEndMillis),
-    )
+internal fun proPlanSubtitle(option: ProPlanOption): String {
+    val price = option.price?.bidiIsolate() ?: return stringResource(R.string.pro_plan_unavailable)
+    val trialDays = option.freeTrialDays
+    return when {
+        trialDays != null -> pluralStringResource(
+            R.plurals.pro_trial_then_price,
+            trialDays,
+            trialDays,
+            price,
+        )
 
-    ProPlan.WEEKLY -> stringResource(R.string.pro_one_week)
-    ProPlan.YEARLY -> stringResource(R.string.pro_one_year)
-    ProPlan.LIFETIME -> stringResource(R.string.pro_lifetime)
+        option.plan == ProPlan.YEARLY -> stringResource(R.string.pro_billed_yearly, price)
+        else -> stringResource(R.string.pro_billed_monthly)
+    }
 }
+
+@Composable
+internal fun rememberMonthlyPrice(option: ProPlanOption): String? = remember(option) {
+    val price = when (option.plan.billingMonths) {
+        1 -> option.price
+        else -> formatLikePlayPrice(option.price, option.monthlyPriceMicros)
+    }
+    price?.bidiIsolate()
+}
+
+@Composable
+internal fun proCtaText(state: ProUiState): String = stringResource(
+    when {
+        state.isStoreUnavailable -> R.string.pro_retry
+        state.selectedOption.freeTrialDays != null -> R.string.pro_try_for_free
+        else -> R.string.pro_upgrade_title
+    },
+)
 
 @Composable
 internal fun proPurchaseMessage(result: PurchaseResult): String = when (result) {
@@ -89,10 +76,11 @@ internal fun proRestoreMessage(result: ProRestoreResult): String = when (result)
     ProRestoreResult.Failed -> stringResource(R.string.pro_restore_failed)
 }
 
-@Composable
-private fun rememberFreeTrialEndLabel(endMillis: Long): String {
-    val pattern = stringResource(R.string.pro_trial_end_date_format)
-    return remember(pattern, endMillis) {
-        SimpleDateFormat(pattern, Locale.getDefault()).format(Date(endMillis))
-    }
+private fun formatLikePlayPrice(playPrice: String?, micros: Long?): String? {
+    if (playPrice == null || micros == null) return null
+    val amountRange = PlayPriceAmount.find(playPrice)?.range ?: return null
+    val amount = NumberFormat.getNumberInstance().apply {
+        maximumFractionDigits = MAX_PRICE_FRACTION_DIGITS
+    }.format(micros / MICROS_PER_UNIT)
+    return playPrice.replaceRange(amountRange, amount)
 }

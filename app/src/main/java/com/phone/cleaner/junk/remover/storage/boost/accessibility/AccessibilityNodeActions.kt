@@ -6,6 +6,7 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import android.view.accessibility.AccessibilityNodeInfo
+import com.phone.cleaner.junk.remover.storage.boost.ads.ExternalScreenLaunch
 import com.phone.cleaner.junk.remover.storage.boost.ui.activity.MainActivity
 
 internal object AccessibilityNodeActions {
@@ -243,6 +244,7 @@ internal object AccessibilityNodeActions {
             addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK)
             addFlags(Intent.FLAG_ACTIVITY_NO_HISTORY)
         }
+        ExternalScreenLaunch.mark()
         return runCatching { context.startActivity(intent) }.isSuccess
     }
 
@@ -252,6 +254,7 @@ internal object AccessibilityNodeActions {
             addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
+        ExternalScreenLaunch.mark()
         runCatching { context.startActivity(intent) }
     }
 

@@ -84,6 +84,9 @@ class AppFirebaseRemote(
         appOpenOnResume = remoteConfig.getBoolean(APP_OPEN_ON_RESUME_AD_KEY),
         innerInterstitial = remoteConfig.getBoolean(INNER_INTERSTITIAL_AD_KEY),
         innerInterstitialCappingSeconds = remoteConfig.getLong(INNER_INTERSTITIAL_CAPPING_KEY),
+        innerInterstitialSplashFallback = remoteConfig.getBoolean(
+            INNER_INTERSTITIAL_SPLASH_FALLBACK_KEY,
+        ),
         premiumFeatureDialog = PremiumFeatureDialogMode.fromRemote(
             remoteConfig.getLong(PREMIUM_FEATURE_DIALOG_KEY),
         ),
@@ -116,6 +119,7 @@ class AppFirebaseRemote(
         const val SPLASH_INTERSTITIAL_AD_KEY = "splash_interstitial_ad_key"
         const val INNER_INTERSTITIAL_AD_KEY = "inner_interstitial_ad_key"
         const val INNER_INTERSTITIAL_CAPPING_KEY = "inner_interstitial_capping_sec"
+        const val INNER_INTERSTITIAL_SPLASH_FALLBACK_KEY = "inner_inter_splash_fallback"
 
         const val APP_OPEN_ON_RESUME_AD_KEY = "app_open_on_resume_ad_key"
 

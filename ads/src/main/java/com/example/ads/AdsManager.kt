@@ -39,6 +39,13 @@ interface AdsManager {
         onShown: (() -> Unit)? = null,
     ): AdResult
 
+    // Shows an ad already held by the placement's preloader; never waits on a network load.
+    suspend fun showPreloaded(
+        activity: Activity,
+        placement: AdPlacement,
+        onShown: (() -> Unit)? = null,
+    ): AdResult
+
     fun styleFor(placement: AdPlacement): AdSlotStyle
 
     fun fullscreenStyleFor(placement: AdPlacement): FullscreenAdStyle

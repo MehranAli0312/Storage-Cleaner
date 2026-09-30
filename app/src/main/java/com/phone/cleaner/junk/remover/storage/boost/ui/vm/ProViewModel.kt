@@ -4,34 +4,25 @@ import android.app.Activity
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.pdfutility.billing.BillingManager
-import com.pdfutility.billing.data.entities.product.PricingPhase
 import com.pdfutility.billing.data.entities.product.ProductDetail
 import com.pdfutility.billing.presentation.states.BillingState
 import com.pdfutility.billing.presentation.states.PurchaseResult
 import com.pdfutility.billing.presentation.states.QueryResponse
-import com.pdfutility.billing.utilities.extensions.freeTrialPhase
-import com.pdfutility.billing.utilities.extensions.freeTrialPrice
-import com.pdfutility.billing.utilities.extensions.regularPrice
 import com.phone.cleaner.junk.remover.storage.boost.ads.ProRestoreResult
 import com.phone.cleaner.junk.remover.storage.boost.ads.ProStatusRefresher
-import com.phone.cleaner.junk.remover.storage.boost.data.local.ProPlanConfig
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlanType
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AdsRemoteConfigStore
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.PremiumCloseButtonPosition
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.models.ProPlanOption
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.concurrent.TimeUnit
 
 data class ProUiState(
-    val freeTrialEnabled: Boolean,
-    val planType: ProPlanType,
-    val defaultFreeTrialDays: Int,
-    val openedAtMillis: Long,
+    val selectedPlan: ProPlan,
     val isLoadingProducts: Boolean = true,
     val products: List<ProductDetail> = emptyList(),
     val isPurchasing: Boolean = false,
@@ -41,45 +32,40 @@ data class ProUiState(
     val closeSecondsRemaining: Int = 0,
     val closePosition: PremiumCloseButtonPosition = PremiumCloseButtonPosition.Right,
 ) {
-    val plan: ProPlan
-        get() = when {
-            freeTrialEnabled && freeTrialAvailable -> ProPlan.WEEKLY_TRIAL
-            freeTrialEnabled -> ProPlan.WEEKLY
-            else -> planType.plan
+    val planOptions: List<ProPlanOption>
+        get() = ProPlan.entries.map { ProPlanOption.from(it, products) }
+
+    val selectedOption: ProPlanOption
+        get() = ProPlanOption.from(selectedPlan, products)
+
+    val yearlySavePercent: Int?
+        get() {
+            val yearly = ProPlanOption.from(ProPlan.YEARLY, products)
+            val monthly = ProPlanOption.from(ProPlan.MONTHLY, products)
+            val yearlyMicros = yearly.priceMicros ?: return null
+            val monthlyMicros = monthly.priceMicros ?: return null
+            if (yearly.currencyCode != monthly.currencyCode) return null
+            val fullYearMicros = monthlyMicros * ProPlan.YEARLY.billingMonths
+            val percent = ((fullYearMicros - yearlyMicros) * PERCENT / fullYearMicros).toInt()
+            return percent.takeIf { it >= MIN_SAVE_PERCENT }
         }
 
-    private val freeTrialPhase: PricingPhase?
-        get() = productFor(ProPlan.WEEKLY_TRIAL)?.freeTrialPhase
+    val isStoreUnavailable: Boolean
+        get() = !isLoadingProducts && planOptions.none { it.isAvailable }
 
-    val freeTrialAvailable: Boolean
-        get() = isLoadingProducts || freeTrialPhase != null
+    val canPurchase: Boolean
+        get() = selectedOption.isAvailable && !isPurchasing && !isRestoring
 
-    val freeTrialDays: Int
-        get() = freeTrialPhase?.freeTrialPeriod?.takeIf { it > 0 } ?: defaultFreeTrialDays
-
-    val freeTrialEndMillis: Long
-        get() = openedAtMillis + TimeUnit.DAYS.toMillis(freeTrialDays.toLong())
-
-    val selectedProduct: ProductDetail?
-        get() = productFor(plan)
-
-    private fun productFor(plan: ProPlan): ProductDetail? =
-        products.firstOrNull { product ->
-            product.productId == plan.productId &&
-                (plan.basePlanId == null || product.planId == plan.basePlanId) &&
-                product.offerId == plan.offerId
-        }
-
-    val planPrice: String? get() = selectedProduct?.regularPrice
-    val freeTrialPrice: String? get() = selectedProduct?.freeTrialPrice
-    val isPlanUnavailable: Boolean get() = !isLoadingProducts && planPrice == null
-    val canPurchase: Boolean get() = planPrice != null && !isPurchasing && !isRestoring
     val canRestore: Boolean get() = !isPurchasing && !isRestoring
     val canClose: Boolean get() = closeSecondsRemaining <= 0
+
+    private companion object {
+        const val PERCENT = 100
+        const val MIN_SAVE_PERCENT = 5
+    }
 }
 
 class ProViewModel(
-    private val proPlanConfig: ProPlanConfig,
     private val billingManager: BillingManager,
     private val remoteConfigStore: AdsRemoteConfigStore,
     private val proStatusRefresher: ProStatusRefresher,
@@ -95,22 +81,35 @@ class ProViewModel(
         billingManager.startConnection()
     }
 
-    fun setFreeTrialEnabled(enabled: Boolean) {
-        _uiState.update { it.copy(freeTrialEnabled = enabled) }
+    fun selectPlan(plan: ProPlan) {
+        val state = _uiState.value
+        if (state.isPurchasing) return
+        val option = ProPlanOption.from(plan, state.products)
+        if (!state.isLoadingProducts && !option.isAvailable) return
+        _uiState.update { it.copy(selectedPlan = plan) }
     }
 
     fun purchaseSelectedPlan(activity: Activity?) {
         val state = _uiState.value
-        val product = state.selectedProduct ?: return
         if (!state.canPurchase) return
-        val plan = state.plan
+        val option = state.selectedOption
         _uiState.update { it.copy(isPurchasing = true) }
         billingManager.purchase(
             activity = activity,
-            productId = plan.productId,
-            planId = if (plan.isSubscription) plan.basePlanId ?: product.planId else null,
-            offerId = plan.offerId,
+            productId = option.plan.productId,
+            planId = option.plan.basePlanId,
+            offerId = option.offerId,
         )
+    }
+
+    fun retryLoadProducts() {
+        if (_uiState.value.isLoadingProducts) return
+        _uiState.update { it.copy(isLoadingProducts = true) }
+        if (billingManager.isBillingConnected) {
+            viewModelScope.launch { loadProducts() }
+        } else {
+            billingManager.startConnection()
+        }
     }
 
     fun consumePurchaseResult() {
@@ -158,7 +157,12 @@ class ProViewModel(
     private fun observePurchaseResults() {
         viewModelScope.launch {
             billingManager.purchaseResults.collect { result ->
-                _uiState.update { it.copy(isPurchasing = false, purchaseResult = result) }
+                _uiState.update { it.copy(isPurchasing = false) }
+                if (result == PurchaseResult.AlreadyOwned) {
+                    restorePurchases()
+                } else {
+                    _uiState.update { it.copy(purchaseResult = result) }
+                }
             }
         }
     }
@@ -168,7 +172,11 @@ class ProViewModel(
         when (val response = billingManager.queryProducts()) {
             is QueryResponse.Loading -> Unit
             is QueryResponse.Success -> _uiState.update {
-                it.copy(isLoadingProducts = false, products = response.data)
+                it.copy(
+                    isLoadingProducts = false,
+                    products = response.data,
+                    selectedPlan = availablePlan(it.selectedPlan, response.data),
+                )
             }
 
             is QueryResponse.Error -> _uiState.update {
@@ -177,11 +185,13 @@ class ProViewModel(
         }
     }
 
+    private fun availablePlan(preferred: ProPlan, products: List<ProductDetail>): ProPlan {
+        if (ProPlanOption.from(preferred, products).isAvailable) return preferred
+        return ProPlan.entries.firstOrNull { ProPlanOption.from(it, products).isAvailable } ?: preferred
+    }
+
     private fun initialState() = ProUiState(
-        freeTrialEnabled = true,
-        planType = remoteConfigStore.current.premiumPlanType,
-        defaultFreeTrialDays = proPlanConfig.freeTrialDays,
-        openedAtMillis = System.currentTimeMillis(),
+        selectedPlan = remoteConfigStore.current.premiumDefaultPlan,
         closeSecondsRemaining = remoteConfigStore.current.premiumCloseDelay,
         closePosition = remoteConfigStore.current.premiumClosePosition,
     )

@@ -18,12 +18,16 @@ sealed interface JunkListEntry {
     }
 }
 
-fun JunkCleanerUiState.entriesFor(categories: List<JunkCategory>): List<JunkListEntry> =
+fun JunkCleanerUiState.entriesFor(
+    categories: List<JunkCategory>,
+    isPro: Boolean,
+): List<JunkListEntry> =
     categories.flatMap { category ->
         val showItems = category.isExpanded &&
             category.type.isExpandable &&
             category.items.isNotEmpty() &&
-            !isLocked(category.type)
+            !isLocked(category.type) &&
+            !category.type.isProLocked(isPro)
         buildList {
             add(JunkListEntry.Category(category))
             if (showItems) category.items.forEach { add(JunkListEntry.Item(category, it)) }

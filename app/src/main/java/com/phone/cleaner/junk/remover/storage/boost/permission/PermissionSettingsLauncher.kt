@@ -5,6 +5,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import com.phone.cleaner.junk.remover.storage.boost.ads.ExternalScreenLaunch
 import com.phone.cleaner.junk.remover.storage.boost.ui.activity.PermissionGuideActivity
 
 object PermissionSettingsLauncher {
@@ -34,6 +35,7 @@ object PermissionSettingsLauncher {
     }
 
     private fun startWithoutGuide(context: Context, intent: Intent): Boolean = runCatching {
+        ExternalScreenLaunch.mark()
         context.startActivity(Intent(intent).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     }.isSuccess
 

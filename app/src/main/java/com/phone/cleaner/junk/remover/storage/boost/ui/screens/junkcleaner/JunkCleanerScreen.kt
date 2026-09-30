@@ -27,11 +27,13 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectionActionBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.freesSizeLabel
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.isProUser
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessSheet
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessStep
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.selectedItemsTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToCleanerProcessing
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dialog.DeleteConfirmationDialog
@@ -47,6 +49,7 @@ fun JunkCleanerScreen(
     viewModel: JunkCleanerViewModel = koinViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val isPro = isProUser()
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val permissionManager = LocalAppPermissionManager.current
@@ -96,10 +99,11 @@ fun JunkCleanerScreen(
 
         JunkCleanerContent(
             uiState = uiState,
+            isPro = isPro,
             modifier = Modifier.weight(1f),
             onExpandClick = viewModel::toggleCategoryExpand,
             onSelectAllClick = viewModel::toggleCategorySelectAll,
-            onGroupToggle = viewModel::toggleGroupSelection,
+            onGroupToggle = { group -> viewModel.toggleGroupSelection(group, isPro) },
             onLockedClick = { type ->
                 if (type.requiresAutomationAccess) {
                     requestAutomationAccess()
@@ -107,6 +111,7 @@ fun JunkCleanerScreen(
                     permissionManager.openPermissionSettings(context, AppPermission.AllFilesAccess)
                 }
             },
+            onProLockedClick = { navController.navigateOnClick(NavRoute.ProScreenRoute.route) },
             onItemClick = { category, item ->
                 viewModel.toggleItemSelection(category.type, item.id, item.id !in category.selectedIds)
             },

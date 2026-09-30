@@ -8,4 +8,5 @@ data class AccessBenefit(
     val palette: Icon3DPalette,
     @param:StringRes @get:StringRes val titleRes: Int,
     @param:StringRes @get:StringRes val bodyRes: Int? = null,
+    @param:StringRes @get:StringRes val tagRes: Int? = null,
 )
