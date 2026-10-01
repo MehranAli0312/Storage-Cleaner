@@ -24,6 +24,7 @@ import com.example.ads.AdPlacement
 import com.example.ads.bannerStyleOr
 import com.example.ads.AdsManager
 import com.example.ads.BannerStyle
+import com.example.ads.internal.AdRetryState
 import com.example.ads.internal.BannerAdController
 import com.google.android.libraries.ads.mobile.sdk.banner.AdView
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAd
@@ -58,11 +59,24 @@ fun AdsBanner(
         var request by remember(placement, resolvedStyle) { mutableStateOf<BannerAdRequest?>(null) }
         var failed by remember(placement, resolvedStyle) { mutableStateOf(false) }
         var loaded by remember(placement, resolvedStyle) { mutableStateOf(false) }
+        val retryState = remember(placement, resolvedStyle) { AdRetryState() }
 
-        LaunchedEffect(placement, resolvedStyle, widthDp, isReady) {
+        AdRetryEffect(failed = failed, retryState = retryState) {
+            request = null
+            loaded = false
+            failed = false
+        }
+
+        LaunchedEffect(placement, resolvedStyle, widthDp, isReady, retryState.attempt) {
             if (!isReady || widthDp <= 0) return@LaunchedEffect
-            if (request == null) {
-                request = controller.buildRequest(placement, resolvedStyle, widthDp)
+            if (request != null || failed) return@LaunchedEffect
+            val builtRequest = controller.buildRequest(placement, resolvedStyle, widthDp)
+            if (builtRequest == null) {
+                retryState.markFailed()
+                failed = true
+                onFailed()
+            } else {
+                request = builtRequest
             }
         }
 
@@ -96,6 +110,7 @@ fun AdsBanner(
 
                                         override fun onAdFailedToLoad(adError: LoadAdError) {
                                             controller.onFailed(placement, adError.message)
+                                            retryState.markFailed()
                                             failed = true
                                             onFailed()
                                         }

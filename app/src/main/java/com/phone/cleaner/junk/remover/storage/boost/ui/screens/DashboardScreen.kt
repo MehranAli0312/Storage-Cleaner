@@ -14,7 +14,9 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -26,6 +28,7 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.phone.cleaner.junk.remover.storage.boost.ads.BottomAdSlot
 import com.phone.cleaner.junk.remover.storage.boost.ads.InnerInterstitialAds
 import com.phone.cleaner.junk.remover.storage.boost.ads.ScreenBottomAd
 import com.phone.cleaner.junk.remover.storage.boost.ads.rememberBottomAdSlot
@@ -224,6 +227,11 @@ fun DashboardScreen(
 
     val bottomAdSlot = rememberBottomAdSlot(isBottomBarVisible = shouldShowBottomBar)
     val adBelowBottomBar = bottomAdSlot?.position == BottomAdPosition.BelowBottomBar
+    val bottomAd = remember {
+        movableContentOf { slot: BottomAdSlot, applyNavigationBarInsets: Boolean ->
+            ScreenBottomAd(slot = slot, applyNavigationBarInsets = applyNavigationBarInsets)
+        }
+    }
 
     val onPermissionGoClick: () -> Unit = {
         if (navController.acceptNavigationClick()) {
@@ -327,10 +335,7 @@ fun DashboardScreen(
             }
 
             if (bottomAdSlot != null && !adBelowBottomBar) {
-                ScreenBottomAd(
-                    slot = bottomAdSlot,
-                    applyNavigationBarInsets = false,
-                )
+                bottomAd(bottomAdSlot, false)
             }
 
             if (shouldShowBottomBar) {
@@ -345,10 +350,7 @@ fun DashboardScreen(
             }
 
             if (bottomAdSlot != null && adBelowBottomBar) {
-                ScreenBottomAd(
-                    slot = bottomAdSlot,
-                    applyNavigationBarInsets = true,
-                )
+                bottomAd(bottomAdSlot, true)
             }
         }
     }
