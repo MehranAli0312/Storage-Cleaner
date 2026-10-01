@@ -38,6 +38,9 @@ class AdsAppLifecycleObserver internal constructor(
 
     var onAppOpenFinished: (AdResult) -> Unit = {}
 
+    var appOpenInterlude: suspend (showAd: suspend () -> AdResult) -> AdResult? =
+        { showAd -> showAd() }
+
     fun register(application: Application) {
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
         application.registerActivityLifecycleCallbacks(this)
@@ -88,9 +91,17 @@ class AdsAppLifecycleObserver internal constructor(
         val activity = currentActivity ?: return
 
         appOpenJob = scope.launch(Dispatchers.Main.immediate) {
-            val result = adsManager.showPreloaded(activity, appOpenPlacement)
-            onAppOpenFinished(result)
+            val showAd: suspend () -> AdResult = {
+                adsManager.showPreloaded(currentActivity ?: activity, appOpenPlacement)
+            }
+            val result = if (isAppOpenLoaded()) appOpenInterlude(showAd) else showAd()
+            result?.let(onAppOpenFinished)
         }
+    }
+
+    private fun isAppOpenLoaded(): Boolean {
+        val format = adsManager.fullscreenStyleFor(appOpenPlacement).format ?: return false
+        return adsManager.isAvailable(format, appOpenPlacement)
     }
 
     override fun onActivityStarted(activity: Activity) {

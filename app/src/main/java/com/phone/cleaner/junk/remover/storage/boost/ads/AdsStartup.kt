@@ -17,8 +17,10 @@ fun AdsAppLifecycleObserver.enableAppOpenOnResume(
     adsManager: AdsManager,
     innerInterstitialAds: InnerInterstitialAds,
     paywallVisibility: PaywallVisibility,
+    adBreakCountdown: AdBreakCountdown,
 ) {
     appOpenPlacement = AdPlacement.AppOpenResume
+    appOpenInterlude = adBreakCountdown::showAfterCountdown
     appOpenEnabled = {
         Constants.splashEnd &&
             !paywallVisibility.isVisible &&

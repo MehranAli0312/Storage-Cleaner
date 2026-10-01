@@ -2,12 +2,16 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.graph
 
 import android.content.Context
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.phone.cleaner.junk.remover.storage.boost.ads.rememberMissedSplashAd
+import com.phone.cleaner.junk.remover.storage.boost.analytics.AnalyticsScreen
+import com.phone.cleaner.junk.remover.storage.boost.analytics.AppAnalytics
 import com.phone.cleaner.junk.remover.storage.boost.permission.storage.StoragePermissionScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.addScreenWithTransitions
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.DashboardScreen
@@ -22,6 +26,16 @@ fun AppNavGraph(
     navParentController: NavHostController,
     context: Context = LocalContext.current
 ) {
+    DisposableEffect(navParentController) {
+        val listener = NavController.OnDestinationChangedListener { _, destination, _ ->
+            AnalyticsScreen.fromRoute(destination.route)
+                ?.takeIf { it != AnalyticsScreen.SPLASH }
+                ?.let(AppAnalytics::screen)
+        }
+        navParentController.addOnDestinationChangedListener(listener)
+        onDispose { navParentController.removeOnDestinationChangedListener(listener) }
+    }
+
     NavHost(
         modifier = Modifier,
         navController = navParentController,

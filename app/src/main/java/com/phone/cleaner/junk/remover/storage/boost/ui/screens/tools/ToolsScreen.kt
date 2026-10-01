@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ads.rememberInnerInterstitial
+import com.phone.cleaner.junk.remover.storage.boost.analytics.AppAnalytics
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
@@ -29,6 +30,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toRows
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuSections
 
+private const val FIX_MY_PHONE_FEATURE = "fix_my_phone"
+
 @Composable
 fun ToolsScreen(
     navController: NavHostController,
@@ -36,8 +39,9 @@ fun ToolsScreen(
     val permissionManager = LocalAppPermissionManager.current
     val innerInterstitial = rememberInnerInterstitial()
 
-    fun openRoute(route: String) {
+    fun openFeature(route: String, featureName: String) {
         if (route.isNotEmpty() && navController.acceptNavigationClick()) {
+            AppAnalytics.feature(featureName)
             permissionManager.runWithRoute(route) {
                 innerInterstitial.showThen { navController.navigate(route) }
             }
@@ -71,7 +75,9 @@ fun ToolsScreen(
             item(key = "fix_my_phone") {
                 FixMyPhoneCard(
                     modifier = Modifier.padding(bottom = 16.dp),
-                    onClick = { openRoute(NavRoute.FixMyPhoneScreenRoute.route) },
+                    onClick = {
+                        openFeature(NavRoute.FixMyPhoneScreenRoute.route, FIX_MY_PHONE_FEATURE)
+                    },
                 )
             }
             toolMenuSections.forEach { section ->
@@ -85,7 +91,7 @@ fun ToolsScreen(
                 ) { index, row ->
                     ToolMenuRowContent(
                         row = row,
-                        onItemClick = { item -> openRoute(item.route) },
+                        onItemClick = { item -> openFeature(item.route, item.featureName) },
                         modifier = Modifier.padding(bottom = if (index == rows.lastIndex) 16.dp else 10.dp),
                     )
                 }

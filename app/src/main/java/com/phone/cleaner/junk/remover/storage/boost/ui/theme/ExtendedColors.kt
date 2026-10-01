@@ -31,6 +31,7 @@ data class ExtendedColors(
     val contactShadow: Color,
     val glowPrimary: Color,
     val glowSecondary: Color,
+    val countdownHalo: Color,
 )
 
 val LightExtendedColors = ExtendedColors(
@@ -59,6 +60,7 @@ val LightExtendedColors = ExtendedColors(
     contactShadow = ContactShadowLight,
     glowPrimary = AppMainColor.copy(alpha = 0.28f),
     glowSecondary = AppSecondaryColor.copy(alpha = 0.22f),
+    countdownHalo = SoftAccentLight,
 )
 
 val DarkExtendedColors = ExtendedColors(
@@ -87,6 +89,7 @@ val DarkExtendedColors = ExtendedColors(
     contactShadow = ContactShadowDark,
     glowPrimary = AppMainColor.copy(alpha = 0.34f),
     glowSecondary = AppSecondaryColor.copy(alpha = 0.30f),
+    countdownHalo = SoftAccentDark.copy(alpha = 0.30f),
 )
 
 val LocalExtendedColors = staticCompositionLocalOf { LightExtendedColors }

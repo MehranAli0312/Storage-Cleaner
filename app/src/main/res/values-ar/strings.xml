@@ -319,8 +319,6 @@
     <string name="delete_original_video">حذف الفيديو الأصلي</string>
     <string name="save_videos_failed">تعذّر حفظ الفيديو المضغوط</string>
 
-    <string name="upgrade_restore_success">تمت استعادة المشتريات</string>
-    <string name="upgrade_restore_empty">لم يتم العثور على مشتريات</string>
     <string name="home_sub_title"><![CDATA[منظف ومسرّع]]></string>
     <string name="phone">الهاتف</string>
     <string name="no_data">لا توجد بيانات</string>
@@ -992,7 +990,7 @@
     <string name="onboard_boost_stat_ram">ذاكرة RAM المحرَّرة</string>
     <string name="onboard_boost_stat_ram_value">+1.2 GB</string>
     <string name="onboard_boost_stat_performance">الأداء</string>
-    <string name="onboard_boost_stat_performance_value">أسرع بنسبة 68%</string>
+    <string name="onboard_boost_stat_performance_value" formatted="false">أسرع بنسبة 68%</string>
     <string name="onboard_privacy_title">آمن وخاص،</string>
     <string name="onboard_privacy_highlight">محمي دائمًا</string>
     <string name="onboard_privacy_description">يتم كل فحص على جهازك مباشرة. صورك وملفاتك وبياناتك لا تغادر هاتفك أبدًا.</string>
@@ -1376,4 +1374,29 @@
     <string name="pro_restore_success">تمت استعادة الشراء</string>
     <string name="pro_restore_nothing_found">لم يتم العثور على عملية شراء نشطة لحساب Google هذا</string>
     <string name="pro_restore_failed">تعذر الاتصال بـ Google Play. حاول مرة أخرى</string>
+    <string name="storage_permission_required_files">إذن التخزين مطلوب لفحص الملفات</string>
+    <string name="rate_us_premium_title">هل يعجبك التطبيق؟</string>
+    <string name="rate_us_premium_subtitle">اضغط على نجمة لتقييمنا. ملاحظاتك تساعدنا على تحسين التطبيق.</string>
+    <string name="rate_us_premium_action">قيّم الآن</string>
+    <string name="rate_us_premium_dismiss">ربما لاحقًا</string>
+    <plurals name="rate_us_premium_star">
+        <item quantity="zero">%1$d نجمة</item>
+        <item quantity="one">نجمة واحدة (%1$d)</item>
+        <item quantity="two">نجمتان (%1$d)</item>
+        <item quantity="few">%1$d نجوم</item>
+        <item quantity="many">%1$d نجمة</item>
+        <item quantity="other">%1$d نجمة</item>
+    </plurals>
+    <string name="premium_feature_tag">ميزة PRO</string>
+    <string name="premium_feature_title">ميزة مميزة</string>
+    <string name="premium_feature_message">اشترك في النسخة المميزة أو شاهد إعلانًا</string>
+    <string name="premium_feature_free_access_title">احصل على وصول مجاني</string>
+    <string name="premium_feature_free_access_subtitle">شاهد إعلانًا قصيرًا</string>
+    <string name="premium_feature_free_access_loading">جارٍ تحميل الإعلان…</string>
+    <string name="premium_feature_go_premium_title">اشترك في النسخة المميزة</string>
+    <string name="premium_feature_go_premium_subtitle">افتح جميع الميزات، بدون إعلانات</string>
+    <string name="premium_feature_maybe_later">ربما لاحقًا</string>
+    <string name="ad_break_title">سيبدأ الإعلان بعد قليل</string>
+    <string name="ad_break_message">الإعلانات تساعد على إبقاء هذا التطبيق مجانيًا للجميع.</string>
+    <string name="ad_break_premium_hint">هل تريد تجربة بدون إعلانات؟</string>
 </resources>

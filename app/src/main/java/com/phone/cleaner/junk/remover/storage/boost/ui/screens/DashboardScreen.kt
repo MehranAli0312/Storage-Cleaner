@@ -48,6 +48,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.DashboardNavGraph
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.bottomBarRoutes
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.adbreak.AdBreakScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.BottomNavItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.DashboardBottomBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBar
@@ -193,6 +194,14 @@ fun DashboardScreen(
         showExitDialog.value = false
         activity?.finishAffinity()
     }
+
+    AdBreakScreen(
+        onRemoveAdsClick = {
+            navController.navigate(NavRoute.ProScreenRoute.route) {
+                launchSingleTop = true
+            }
+        },
+    )
 
     BackHandler {
         when {

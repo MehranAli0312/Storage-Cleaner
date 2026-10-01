@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 class InnerInterstitialAds(
     private val adsManager: AdsManager,
     private val store: AdsRemoteConfigStore,
+    private val adBreakCountdown: AdBreakCountdown,
 ) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -60,13 +61,15 @@ class InnerInterstitialAds(
             return
         }
         if (adsManager.isLoadedOnDemand(placement)) {
-            present(activity, onContinue) { adsManager.showOnDemand(activity, placement) }
+            present(activity, onContinue) { onShown ->
+                adsManager.showOnDemand(activity, placement, onShown)
+            }
             return
         }
         requestLoad()
         if (canUseSplashFallback()) {
-            present(activity, onContinue) {
-                adsManager.showPreloaded(activity, AdPlacement.SplashFullscreen)
+            present(activity, onContinue) { onShown ->
+                adsManager.showPreloaded(activity, AdPlacement.SplashFullscreen, onShown)
             }
             return
         }
@@ -84,18 +87,26 @@ class InnerInterstitialAds(
     private fun present(
         activity: ComponentActivity,
         onContinue: () -> Unit,
-        show: suspend () -> AdResult,
+        show: suspend (onShown: () -> Unit) -> AdResult,
     ) {
         if (!isShowing.compareAndSet(false, true)) return
         activity.lifecycleScope.launch {
-            try {
-                val result = runCatching { show() }
-                    .getOrElse { error -> AdResult.Failed(error.message.orEmpty()) }
-                if (result == AdResult.Shown) restartCapping() else requestLoad()
+            val continued = AtomicBoolean(false)
+            fun continueOnce() {
+                if (!continued.compareAndSet(false, true)) return
+                activity.runOnUiThread(onContinue)
+            }
+
+            val result = try {
+                runCatching {
+                    adBreakCountdown.showAfterCountdown { show { continueOnce() } }
+                }.getOrElse { error -> AdResult.Failed(error.message.orEmpty()) }
             } finally {
                 isShowing.set(false)
             }
-            activity.lifecycle.withResumed { onContinue() }
+            if (result == null) return@launch
+            if (result == AdResult.Shown) restartCapping() else requestLoad()
+            activity.lifecycle.withResumed { continueOnce() }
         }
     }
 

@@ -329,8 +329,6 @@
     <string name="delete_original_video">Delete original video</string>
     <string name="save_videos_failed">Could not save compressed video</string>
 
-    <string name="upgrade_restore_success">Purchases restored</string>
-    <string name="upgrade_restore_empty">No purchases found</string>
     <string name="home_sub_title"><![CDATA[Cleaner & Booster]]></string>
     <string name="phone">Phone</string>
     <string name="no_data">No Data</string>
@@ -935,7 +933,7 @@
     <string name="onboard_boost_stat_ram">RAM Freed</string>
     <string name="onboard_boost_stat_ram_value">+1.2 GB</string>
     <string name="onboard_boost_stat_performance">Performance</string>
-    <string name="onboard_boost_stat_performance_value">68% faster</string>
+    <string name="onboard_boost_stat_performance_value" formatted="false">68% faster</string>
     <string name="onboard_privacy_title">Safe &amp; Private,</string>
     <string name="onboard_privacy_highlight">Always Protected</string>
     <string name="onboard_privacy_description">Every scan runs right on your device. Your photos, files and data never leave your phone.</string>
@@ -1236,4 +1234,7 @@
     <string name="premium_feature_go_premium_title">Go Premium</string>
     <string name="premium_feature_go_premium_subtitle">Unlock all features, no ads</string>
     <string name="premium_feature_maybe_later">Maybe later</string>
+    <string name="ad_break_title">Your ad starts shortly</string>
+    <string name="ad_break_message">Ads help keep this app free for everyone.</string>
+    <string name="ad_break_premium_hint">Want an ad-free experience?</string>
 </resources>

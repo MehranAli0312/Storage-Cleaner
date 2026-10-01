@@ -90,6 +90,7 @@ class MyApp : Application() {
                     adsManager = adsManager,
                     innerInterstitialAds = koin.get(),
                     paywallVisibility = koin.get(),
+                    adBreakCountdown = koin.get(),
                 )
                 register(this@MyApp)
             }

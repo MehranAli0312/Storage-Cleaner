@@ -40,7 +40,11 @@ val appAdsModule = module {
 
     single<AdUnitProvider> { RemoteAdUnitProvider(get()) }
 
-    single { InnerInterstitialAds(adsManager = get(), store = get()) }
+    single { AdBreakCountdown(adsManager = get()) }
+
+    single {
+        InnerInterstitialAds(adsManager = get(), store = get(), adBreakCountdown = get())
+    }
 }
 
 internal class AppAdSlotStyleProvider(

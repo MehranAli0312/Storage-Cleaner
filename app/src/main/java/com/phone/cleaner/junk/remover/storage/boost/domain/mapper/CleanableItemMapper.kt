@@ -34,5 +34,3 @@ fun BrowserApp.toCleanableItem(): CleanableItem = CleanableItem(
     sizeBytes = 0L,
     icon = icon,
 )
-
-fun List<CleanableItem>.totalSizeBytes(): Long = sumOf { it.sizeBytes }

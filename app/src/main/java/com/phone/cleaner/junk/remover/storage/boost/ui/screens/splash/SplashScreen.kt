@@ -37,6 +37,7 @@ import com.example.ads.AdPlacement
 import com.example.ads.AdsManager
 import com.example.common.Constants.splashEnd
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.analytics.AppAnalytics
 import com.phone.cleaner.junk.remover.storage.boost.ads.MissedSplashAd
 import com.phone.cleaner.junk.remover.storage.boost.ads.prepareSplashAd
 import com.phone.cleaner.junk.remover.storage.boost.ads.SplashAdTiming
@@ -73,6 +74,9 @@ fun SplashScreen(
     val missedSplashAd: MissedSplashAd = koinInject()
 
     LaunchedEffect(Unit) {
+        val isFirstSession = viewModel.getSplashStatus().first()
+        AppAnalytics.splash(isFirstSession)
+
         val skipSplash = WidgetNavigation.hasPendingDestination()
         if (skipSplash) {
             progress.snapTo(1f)
@@ -91,8 +95,6 @@ fun SplashScreen(
                 ),
             )
         }
-
-        val isFirstSession = viewModel.getSplashStatus().first()
 
         withTimeoutOrNull(SplashAdTiming.MAX_TOTAL_WAIT_MS.milliseconds) {
             prepareSplashAd(ads, appFirebaseRemote, network)
