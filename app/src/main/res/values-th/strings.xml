@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">ลบรายการซ้ำ</string>
     <string name="tool_remove_duplicate_desc">ค้นหารูปภาพ วิดีโอ และไฟล์ที่ซ้ำ</string>
-    <string name="tool_battery_manager">จัดการแบตเตอรี่</string>
-    <string name="tool_battery_manager_desc">ตรวจสอบสถานะและปรับการใช้แบตเตอรี่ให้เหมาะสม</string>
     <string name="tool_internet_speed">ทดสอบความเร็วอินเทอร์เน็ต</string>
     <string name="tool_internet_speed_desc">วัดความเร็วดาวน์โหลดและอัปโหลดของคุณ</string>
     <string name="tools_section_media_files">สื่อและไฟล์</string>
     <string name="tools_section_apps">แอป</string>
-    <string name="tools_section_battery">แบตเตอรี่</string>
     <string name="tools_section_activity">กิจกรรม</string>
     <string name="tools_section_network">เครือข่าย</string>
     <string name="tools_section_calendar">ปฏิทิน</string>
     <string name="photo_compressor">บีบอัดรูปภาพ</string>
-    <string name="screen_time_out">เวลาปิดหน้าจอ</string>
-    <string name="screen_time_out_desc">หน้าจอจะปิดโดยอัตโนมัติหลังจาก 15 วินาที</string>
-    <string name="sound">เสียง</string>
-    <string name="sound_desc">ลดระดับเสียงเพื่อประหยัดแบตเตอรี่</string>
-    <string name="brightness">ความสว่าง</string>
-    <string name="brightness_desc">ปรับความสว่างหน้าจอโดยอัตโนมัติ</string>
-    <string name="vibration">การสั่น</string>
-    <string name="vibration_desc">ปิดการสั่นเพื่อยืดอายุแบตเตอรี่</string>
 
-    <string name="battery_successful">ปรับแต่งเสร็จสมบูรณ์</string>
-    <string name="battery_successful_desc">ใช้การตั้งค่าแบตเตอรี่ที่คุณเลือกแล้ว</string>
-    <string name="battery_information">ข้อมูลแบตเตอรี่</string>
-    <string name="battery_health">สุขภาพแบตเตอรี่</string>
-    <string name="battery_temperature">อุณหภูมิ</string>
-    <string name="battery_voltage">แรงดันไฟฟ้า</string>
-    <string name="battery_capacity">ความจุ</string>
-    <string name="battery_level">ระดับแบตเตอรี่</string>
-    <string name="battery_status">สถานะ</string>
-    <string name="battery_power">แหล่งจ่ายไฟ</string>
-    <string name="battery_technology">เทคโนโลยี</string>
-    <string name="battery_current">กระแสไฟ</string>
-    <string name="battery_optimize_now">ปรับแต่งตอนนี้</string>
-    <string name="battery_optimizing">กำลังปรับแต่ง…</string>
-    <string name="battery_select_steps">เลือกขั้นตอนการปรับแต่ง</string>
-    <string name="battery_tips_title">เคล็ดลับแบตเตอรี่</string>
-    <string name="battery_tip_low">แบตเตอรี่เหลือน้อย — ปรับการตั้งค่าและลดการใช้หน้าจอ</string>
-    <string name="battery_tip_high_temp">อุปกรณ์ร้อน — ถอดที่ชาร์จและปิดแอปที่ใช้ทรัพยากรมากเพื่อให้เย็นลง</string>
-    <string name="battery_tip_low_temp">แบตเตอรี่เย็น — ใช้อุปกรณ์ที่อุณหภูมิห้อง</string>
-    <string name="battery_tip_power_saving">ใช้พลังงานจากแบตเตอรี่ — เปิดการปรับแต่งเพื่อประหยัดพลังงาน</string>
-    <string name="battery_tip_brightness">ลดความสว่างหรือใช้ความสว่างอัตโนมัติเพื่อประหยัดพลังงาน</string>
-    <string name="battery_tip_background">จำกัดแอปที่ทำงานเบื้องหลังและการซิงค์</string>
-    <string name="battery_step_skipped">ข้ามแล้ว (ต้องได้รับสิทธิ์)</string>
-    <string name="battery_health_cold">เย็น</string>
-    <string name="battery_health_dead">เสื่อมสภาพ</string>
-    <string name="battery_health_good">ดี</string>
-    <string name="battery_health_overheat">ร้อนเกินไป</string>
-    <string name="battery_health_over_voltage">แรงดันไฟเกิน</string>
-    <string name="battery_health_failure">ขัดข้อง</string>
-    <string name="battery_power_unplugged">ไม่ได้เสียบปลั๊ก</string>
-    <string name="battery_power_ac">กำลังชาร์จ (AC)</string>
-    <string name="battery_power_usb">กำลังชาร์จ (USB)</string>
-    <string name="battery_power_wireless">กำลังชาร์จ (ไร้สาย)</string>
-    <string name="battery_power_plugged">เสียบปลั๊กอยู่</string>
-    <string name="battery_status_charging">กำลังชาร์จ</string>
-    <string name="battery_status_discharging">กำลังใช้พลังงาน</string>
-    <string name="battery_status_full">เต็ม</string>
-    <string name="battery_status_not_charging">ไม่ได้ชาร์จ</string>
-    <string name="battery_unknown">ไม่ทราบ</string>
     <string name="exitApp">ออกจากแอป</string>
     <string name="exitAppDescription">คุณแน่ใจหรือไม่ว่าต้องการออกจากแอป</string>
     <string name="no">ไม่</string>
@@ -386,31 +336,10 @@
     <string name="unable_to_share_apk">ไม่สามารถแชร์ APK ได้</string>
     <string name="unable_to_open_app">ไม่สามารถเปิดแอปนี้ได้</string>
 
-    <string name="tool_battery_usage_desc">หาแอปที่แอบกินแบตเตอรี่</string>
-    <string name="battery_usage">แบตหมดเร็ว</string>
-    <string name="battery_drain_screen_on">หน้าจอเปิด</string>
-    <string name="battery_usage_no_apps">ไม่มีอะไรกินแบตในวันนี้</string>
-    <string name="battery_usage_error">ข้อมูลการกินแบตใช้ไม่ได้บนอุปกรณ์นี้</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE dd MMM</string>
     <string name="usage_previous_day">วันก่อนหน้า</string>
     <string name="usage_next_day">วันถัดไป</string>
-    <string name="battery_usage_app_time_hours">เปิดหน้าจอ %1$d ชม. %2$d นาที</string>
-    <string name="battery_usage_app_time_minutes">เปิดหน้าจอ %1$d นาที</string>
-    <string name="battery_usage_app_time_less_than_minute">เปิดหน้าจอน้อยกว่า 1 นาที</string>
-    <string name="battery_usage_duration_hours">%1$d ชม. %2$d นาที</string>
-    <string name="battery_usage_duration_minutes">%1$d นาที</string>
-    <string name="battery_usage_duration_less_than_minute">น้อยกว่า 1 นาที</string>
 
-    <string name="battery_drain_heavy">กินแบตมาก</string>
-    <string name="battery_drain_moderate">กินแบตปานกลาง</string>
-    <string name="battery_drain_fine">กินแบตน้อยมาก</string>
-    <string name="battery_drain_heavy_hint">แตะเพื่อไฮเบอร์เนต</string>
-    <string name="battery_drain_other_hint">แตะเพื่อตั้งค่าแอป</string>
 
-    <string name="battery_drain_ribbon_title">ใช้เวลาในวันนี้อย่างไร</string>
-    <string name="battery_drain_standby">สแตนด์บาย</string>
 
     <string name="tool_calendar_cleaner">ทำความสะอาดปฏิทิน</string>
     <string name="tool_calendar_cleaner_desc">ล้างอีเวนต์ที่ผ่านมา ซ้ำ และไม่มีชื่อ</string>
@@ -595,8 +524,6 @@
     <string name="fix_action_compress">บีบอัดรูปและวิดีโอ</string>
     <string name="fix_action_app_cleaner">ตรวจแอปของคุณ</string>
     <string name="fix_action_process_manager">หยุดแอปพื้นหลัง</string>
-    <string name="fix_action_battery_manager">ปรับตั้งค่าแบตเตอรี่</string>
-    <string name="fix_action_battery_usage">ดูว่าอะไรกินแบต</string>
     <string name="fix_action_app_usage">ดูเวลาหน้าจอ</string>
     <string name="fix_action_app_activity">ดูกิจกรรมการแจ้งเตือน</string>
     <string name="fix_action_data_usage">ดูการใช้เน็ตตามแอป</string>
@@ -613,8 +540,6 @@
     <string name="fix_feature_compress">ตัวบีบอัด</string>
     <string name="fix_feature_app_cleaner">ตัวจัดการแอป</string>
     <string name="fix_feature_process_manager">แอปที่กำลังทำงาน</string>
-    <string name="fix_feature_battery_manager">ตั้งค่าแบตเตอรี่</string>
-    <string name="fix_feature_battery_usage">แบตหมดเร็ว</string>
     <string name="fix_feature_app_usage">เวลาหน้าจอ</string>
     <string name="fix_feature_app_activity">กิจกรรมแอป</string>
     <string name="fix_feature_data_usage">การใช้เน็ต</string>
@@ -974,20 +899,6 @@
     <string name="home_hero_clean_desc">ที่จัดเก็บข้อมูลของคุณไม่มีไฟล์ขยะ</string>
     <string name="home_hero_scan_again">สแกนอีกครั้ง</string>
     <string name="home_hero_allow">อนุญาต</string>
-    <string name="battery_details_title">รายละเอียดแบตเตอรี่</string>
-    <string name="battery_selected_count">เลือก %1$d จาก %2$d</string>
-    <string name="battery_health_value">สุขภาพ · %1$s</string>
-    <string name="battery_power_source_value">แหล่งพลังงาน · %1$s</string>
-    <string name="battery_applying_progress">กำลังใช้การตั้งค่า %1$d จาก %2$d</string>
-    <string name="battery_step_applied">ใช้แล้ว</string>
-    <string name="battery_step_applying">กำลังใช้…</string>
-    <string name="battery_step_waiting">กำลังรอ</string>
-    <plurals name="battery_applied_count">
-        <item quantity="other">ใช้แล้ว %1$d</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="other">ข้ามไป %1$d</item>
-    </plurals>
     <string name="wa_media_label">สื่อ WhatsApp</string>
     <string name="wa_storage_share">%1$s จากที่จัดเก็บ %2$s</string>
     <string name="wa_received_size">ได้รับ %1$s</string>
@@ -1132,8 +1043,6 @@
     <string name="am_benefit_sort">เรียงแอปตามขนาดและการใช้ล่าสุด</string>
     <string name="am_benefit_batch">ถอนการติดตั้งหลายแอปพร้อมกัน</string>
     <string name="pm_running_apps">ทำงานอยู่เบื้องหลัง</string>
-    <string name="bu_stat_battery_used">แบตเตอรี่ที่ใช้</string>
-    <string name="bu_action_hibernate">จำศีลแอป</string>
     <string name="du_stat_data_used">ข้อมูลที่ใช้</string>
     <string name="du_stat_share">สัดส่วนจากทั้งหมด</string>
     <string name="au_stat_notifications">การแจ้งเตือน</string>

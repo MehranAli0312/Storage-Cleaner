@@ -37,13 +37,10 @@ object AppPermissionRoutes {
         NavRoute.AppCleanerScreenRoute.route,
         NavRoute.ProcessManagerScreenRoute.createRoute(),
         NavRoute.ProcessManagerStartScreenRoute.route,
-        NavRoute.BatteryUsageScreenRoute.route,
         NavRoute.DataUsageScreenRoute.route,
     )
 
-    private val modifySettingsRoutes = setOf(
-        NavRoute.BatteryManagerScreenRoute.route,
-    )
+    private val modifySettingsRoutes = emptySet<String>()
 
     private val calendarRoutes = setOf(
         NavRoute.CalendarCleanerScreenRoute.route,

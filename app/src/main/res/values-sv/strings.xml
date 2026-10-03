@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">Ta bort dubbletter</string>
     <string name="tool_remove_duplicate_desc">Hitta dubbletter av foton, videor och filer</string>
-    <string name="tool_battery_manager">Batterihanterare</string>
-    <string name="tool_battery_manager_desc">Kontrollera batterihälsan och optimera förbrukningen</string>
     <string name="tool_internet_speed">Internethastighetstest</string>
     <string name="tool_internet_speed_desc">Mät din ned- och uppladdningshastighet</string>
     <string name="tools_section_media_files">Media &amp; filer</string>
     <string name="tools_section_apps">Appar</string>
-    <string name="tools_section_battery">Batteri</string>
     <string name="tools_section_activity">Aktivitet</string>
     <string name="tools_section_network">Nätverk</string>
     <string name="tools_section_calendar">Kalender</string>
     <string name="photo_compressor">Fotokomprimering</string>
-    <string name="screen_time_out">Skärmsläckningstid</string>
-    <string name="screen_time_out_desc">Skärmen stängs av automatiskt efter 15 sekunder</string>
-    <string name="sound">Ljud</string>
-    <string name="sound_desc">Sänk volymen för att spara batteri</string>
-    <string name="brightness">Ljusstyrka</string>
-    <string name="brightness_desc">Justera skärmens ljusstyrka automatiskt</string>
-    <string name="vibration">Vibration</string>
-    <string name="vibration_desc">Stäng av vibrationer för längre batteritid</string>
 
-    <string name="battery_successful">Optimeringen är klar</string>
-    <string name="battery_successful_desc">Dina valda batteriinställningar har tillämpats</string>
-    <string name="battery_information">Batteriinformation</string>
-    <string name="battery_health">Batterihälsa</string>
-    <string name="battery_temperature">Temperatur</string>
-    <string name="battery_voltage">Spänning</string>
-    <string name="battery_capacity">Kapacitet</string>
-    <string name="battery_level">Batterinivå</string>
-    <string name="battery_status">Status</string>
-    <string name="battery_power">Strömkälla</string>
-    <string name="battery_technology">Teknik</string>
-    <string name="battery_current">Strömförbrukning</string>
-    <string name="battery_optimize_now">Optimera nu</string>
-    <string name="battery_optimizing">Optimerar…</string>
-    <string name="battery_select_steps">Välj optimeringar</string>
-    <string name="battery_tips_title">Batteritips</string>
-    <string name="battery_tip_low">Lågt batteri — optimera inställningarna och minska skärmanvändningen</string>
-    <string name="battery_tip_high_temp">Enheten är varm — koppla ur laddaren, stäng krävande appar och låt den svalna</string>
-    <string name="battery_tip_low_temp">Batteriet är kallt — håll telefonen i rumstemperatur</string>
-    <string name="battery_tip_power_saving">Kör på batteri — aktivera optimering för att spara ström</string>
-    <string name="battery_tip_brightness">Sänk ljusstyrkan eller använd automatisk ljusstyrka för att spara ström</string>
-    <string name="battery_tip_background">Begränsa bakgrundsappar och synkronisering för längre batteritid</string>
-    <string name="battery_step_skipped">Hoppades över (behörighet krävs)</string>
-    <string name="battery_health_cold">Kallt</string>
-    <string name="battery_health_dead">Utslitet</string>
-    <string name="battery_health_good">Bra</string>
-    <string name="battery_health_overheat">Överhettat</string>
-    <string name="battery_health_over_voltage">Överspänning</string>
-    <string name="battery_health_failure">Fel</string>
-    <string name="battery_power_unplugged">Ej ansluten</string>
-    <string name="battery_power_ac">Laddar (nätström)</string>
-    <string name="battery_power_usb">Laddar (USB)</string>
-    <string name="battery_power_wireless">Laddar (trådlöst)</string>
-    <string name="battery_power_plugged">Ansluten</string>
-    <string name="battery_status_charging">Laddar</string>
-    <string name="battery_status_discharging">Laddar ur</string>
-    <string name="battery_status_full">Fulladdat</string>
-    <string name="battery_status_not_charging">Laddar inte</string>
-    <string name="battery_unknown">Okänt</string>
     <string name="exitApp">Avsluta appen</string>
     <string name="exitAppDescription">Vill du verkligen avsluta appen?</string>
     <string name="no">Nej</string>
@@ -387,31 +337,10 @@
     <string name="unable_to_share_apk">Det gick inte att dela APK-filen</string>
     <string name="unable_to_open_app">Det gick inte att öppna appen</string>
 
-    <string name="tool_battery_usage_desc">Hitta apparna som i tysthet tömmer batteriet</string>
-    <string name="battery_usage">Batteriförbrukning</string>
-    <string name="battery_drain_screen_on">Skärmen på</string>
-    <string name="battery_usage_no_apps">Inget förbrukade batteriet den här dagen</string>
-    <string name="battery_usage_error">Förbrukningsdata är inte tillgängliga på den här enheten</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE d MMM</string>
     <string name="usage_previous_day">Föregående dag</string>
     <string name="usage_next_day">Nästa dag</string>
-    <string name="battery_usage_app_time_hours">%1$d h %2$d min på skärmen</string>
-    <string name="battery_usage_app_time_minutes">%1$d min på skärmen</string>
-    <string name="battery_usage_app_time_less_than_minute">Mindre än 1 min på skärmen</string>
-    <string name="battery_usage_duration_hours">%1$d h %2$d min</string>
-    <string name="battery_usage_duration_minutes">%1$d min</string>
-    <string name="battery_usage_duration_less_than_minute">Mindre än 1 min</string>
 
-    <string name="battery_drain_heavy">Hög förbrukning</string>
-    <string name="battery_drain_moderate">Måttlig förbrukning</string>
-    <string name="battery_drain_fine">Knappt någon förbrukning</string>
-    <string name="battery_drain_heavy_hint">Tryck för att försätta i vila</string>
-    <string name="battery_drain_other_hint">Tryck för appinställningar</string>
 
-    <string name="battery_drain_ribbon_title">Så användes dagen</string>
-    <string name="battery_drain_standby">Viloläge</string>
 
     <string name="tool_calendar_cleaner">Kalenderrensare</string>
     <string name="tool_calendar_cleaner_desc">Rensa gamla, återkommande och namnlösa händelser</string>
@@ -596,8 +525,6 @@
     <string name="fix_action_compress">Komprimera foton och videor</string>
     <string name="fix_action_app_cleaner">Granska dina appar</string>
     <string name="fix_action_process_manager">Stoppa bakgrundsappar</string>
-    <string name="fix_action_battery_manager">Justera batteriinställningarna</string>
-    <string name="fix_action_battery_usage">Se vad som tömde batteriet</string>
     <string name="fix_action_app_usage">Se din skärmtid</string>
     <string name="fix_action_app_activity">Se aviseringsaktivitet</string>
     <string name="fix_action_data_usage">Se dataanvändning per app</string>
@@ -614,8 +541,6 @@
     <string name="fix_feature_compress">Komprimering</string>
     <string name="fix_feature_app_cleaner">Apphanterare</string>
     <string name="fix_feature_process_manager">Appar som körs</string>
-    <string name="fix_feature_battery_manager">Batteriinställningar</string>
-    <string name="fix_feature_battery_usage">Batteriförbrukning</string>
     <string name="fix_feature_app_usage">Skärmtid</string>
     <string name="fix_feature_app_activity">Appaktivitet</string>
     <string name="fix_feature_data_usage">Dataanvändning</string>
@@ -989,22 +914,6 @@
     <string name="home_hero_clean_desc">Din lagring är fri från skräp</string>
     <string name="home_hero_scan_again">Skanna igen</string>
     <string name="home_hero_allow">Tillåt</string>
-    <string name="battery_details_title">Batteridetaljer</string>
-    <string name="battery_selected_count">%1$d av %2$d markerade</string>
-    <string name="battery_health_value">Hälsa · %1$s</string>
-    <string name="battery_power_source_value">Strömkälla · %1$s</string>
-    <string name="battery_applying_progress">Tillämpar %1$d av %2$d inställningar</string>
-    <string name="battery_step_applied">Tillämpad</string>
-    <string name="battery_step_applying">Tillämpar…</string>
-    <string name="battery_step_waiting">Väntar</string>
-    <plurals name="battery_applied_count">
-        <item quantity="one">%1$d tillämpad</item>
-        <item quantity="other">%1$d tillämpade</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="one">%1$d hoppades över</item>
-        <item quantity="other">%1$d hoppades över</item>
-    </plurals>
     <string name="wa_media_label">WhatsApp-media</string>
     <string name="wa_storage_share">%1$s av %2$s lagring</string>
     <string name="wa_received_size">Mottaget %1$s</string>
@@ -1164,8 +1073,6 @@
     <string name="am_benefit_sort">Sortera appar efter storlek och senaste användning</string>
     <string name="am_benefit_batch">Avinstallera flera appar på en gång</string>
     <string name="pm_running_apps">Körs i bakgrunden</string>
-    <string name="bu_stat_battery_used">Batteriförbrukning</string>
-    <string name="bu_action_hibernate">Försätt appen i vila</string>
     <string name="du_stat_data_used">Dataanvändning</string>
     <string name="du_stat_share">Andel av totalen</string>
     <string name="au_stat_notifications">Aviseringar</string>

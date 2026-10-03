@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">Hapus Duplikat</string>
     <string name="tool_remove_duplicate_desc">Temukan foto, video, dan file duplikat</string>
-    <string name="tool_battery_manager">Pengelola Baterai</string>
-    <string name="tool_battery_manager_desc">Periksa status dan optimalkan penggunaan baterai</string>
     <string name="tool_internet_speed">Tes Kecepatan Internet</string>
     <string name="tool_internet_speed_desc">Ukur kecepatan unduh dan unggah Anda</string>
     <string name="tools_section_media_files">Media &amp; file</string>
     <string name="tools_section_apps">Aplikasi</string>
-    <string name="tools_section_battery">Baterai</string>
     <string name="tools_section_activity">Aktivitas</string>
     <string name="tools_section_network">Jaringan</string>
     <string name="tools_section_calendar">Kalender</string>
     <string name="photo_compressor">Kompresor Foto</string>
-    <string name="screen_time_out">Waktu Layar Mati</string>
-    <string name="screen_time_out_desc">Layar akan mati otomatis setelah 15 detik</string>
-    <string name="sound">Suara</string>
-    <string name="sound_desc">Turunkan volume untuk menghemat baterai</string>
-    <string name="brightness">Kecerahan</string>
-    <string name="brightness_desc">Sesuaikan kecerahan layar secara otomatis</string>
-    <string name="vibration">Getaran</string>
-    <string name="vibration_desc">Matikan getaran agar baterai lebih awet</string>
 
-    <string name="battery_successful">Optimalisasi Selesai</string>
-    <string name="battery_successful_desc">Setelan baterai yang Anda pilih telah diterapkan</string>
-    <string name="battery_information">Informasi Baterai</string>
-    <string name="battery_health">Kesehatan Baterai</string>
-    <string name="battery_temperature">Suhu</string>
-    <string name="battery_voltage">Tegangan</string>
-    <string name="battery_capacity">Kapasitas</string>
-    <string name="battery_level">Level Baterai</string>
-    <string name="battery_status">Status</string>
-    <string name="battery_power">Daya</string>
-    <string name="battery_technology">Teknologi</string>
-    <string name="battery_current">Arus</string>
-    <string name="battery_optimize_now">Optimalkan Sekarang</string>
-    <string name="battery_optimizing">Mengoptimalkan…</string>
-    <string name="battery_select_steps">Pilih Langkah Optimalisasi</string>
-    <string name="battery_tips_title">Tips Baterai</string>
-    <string name="battery_tip_low">Baterai lemah — optimalkan setelan dan kurangi penggunaan layar</string>
-    <string name="battery_tip_high_temp">Perangkat panas — cabut pengisi daya dan tutup aplikasi berat agar mendingin</string>
-    <string name="battery_tip_low_temp">Baterai dingin — gunakan perangkat pada suhu ruang</string>
-    <string name="battery_tip_power_saving">Menggunakan baterai — aktifkan optimalisasi untuk menghemat daya</string>
-    <string name="battery_tip_brightness">Turunkan kecerahan atau gunakan kecerahan otomatis untuk menghemat daya</string>
-    <string name="battery_tip_background">Batasi aplikasi latar belakang dan sinkronisasi agar baterai lebih awet</string>
-    <string name="battery_step_skipped">Dilewati (butuh izin)</string>
-    <string name="battery_health_cold">Dingin</string>
-    <string name="battery_health_dead">Mati</string>
-    <string name="battery_health_good">Baik</string>
-    <string name="battery_health_overheat">Terlalu Panas</string>
-    <string name="battery_health_over_voltage">Tegangan Berlebih</string>
-    <string name="battery_health_failure">Gagal</string>
-    <string name="battery_power_unplugged">Tidak Tersambung</string>
-    <string name="battery_power_ac">Mengisi (AC)</string>
-    <string name="battery_power_usb">Mengisi (USB)</string>
-    <string name="battery_power_wireless">Mengisi (Nirkabel)</string>
-    <string name="battery_power_plugged">Tersambung</string>
-    <string name="battery_status_charging">Mengisi Daya</string>
-    <string name="battery_status_discharging">Menggunakan Daya</string>
-    <string name="battery_status_full">Penuh</string>
-    <string name="battery_status_not_charging">Tidak Mengisi</string>
-    <string name="battery_unknown">Tidak diketahui</string>
     <string name="exitApp">Keluar Aplikasi</string>
     <string name="exitAppDescription">Yakin ingin keluar dari aplikasi</string>
     <string name="no">Tidak</string>
@@ -386,31 +336,10 @@
     <string name="unable_to_share_apk">Tidak dapat membagikan APK</string>
     <string name="unable_to_open_app">Tidak dapat membuka aplikasi ini</string>
 
-    <string name="tool_battery_usage_desc">Temukan aplikasi yang diam-diam menguras baterai</string>
-    <string name="battery_usage">Pengurasan Baterai</string>
-    <string name="battery_drain_screen_on">Layar menyala</string>
-    <string name="battery_usage_no_apps">Tidak ada yang menguras baterai pada hari ini</string>
-    <string name="battery_usage_error">Data pengurasan tidak tersedia di perangkat ini</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE, d MMM</string>
     <string name="usage_previous_day">Hari sebelumnya</string>
     <string name="usage_next_day">Hari berikutnya</string>
-    <string name="battery_usage_app_time_hours">%1$d j %2$d mnt di layar</string>
-    <string name="battery_usage_app_time_minutes">%1$d mnt di layar</string>
-    <string name="battery_usage_app_time_less_than_minute">Kurang dari 1 mnt di layar</string>
-    <string name="battery_usage_duration_hours">%1$d j %2$d mnt</string>
-    <string name="battery_usage_duration_minutes">%1$d mnt</string>
-    <string name="battery_usage_duration_less_than_minute">Kurang dari 1 mnt</string>
 
-    <string name="battery_drain_heavy">Pengurasan berat</string>
-    <string name="battery_drain_moderate">Pengurasan sedang</string>
-    <string name="battery_drain_fine">Nyaris tidak menguras</string>
-    <string name="battery_drain_heavy_hint">Ketuk untuk istirahatkan</string>
-    <string name="battery_drain_other_hint">Ketuk untuk setelan aplikasi</string>
 
-    <string name="battery_drain_ribbon_title">Rincian penggunaan hari ini</string>
-    <string name="battery_drain_standby">Siaga</string>
 
     <string name="tool_calendar_cleaner">Pembersih Kalender</string>
     <string name="tool_calendar_cleaner_desc">Hapus acara lampau, berulang, dan tanpa judul</string>
@@ -595,8 +524,6 @@
     <string name="fix_action_compress">Kompres foto dan video</string>
     <string name="fix_action_app_cleaner">Tinjau aplikasi Anda</string>
     <string name="fix_action_process_manager">Hentikan aplikasi latar belakang</string>
-    <string name="fix_action_battery_manager">Sesuaikan setelan baterai</string>
-    <string name="fix_action_battery_usage">Lihat yang menguras baterai</string>
     <string name="fix_action_app_usage">Lihat waktu layar Anda</string>
     <string name="fix_action_app_activity">Lihat aktivitas notifikasi</string>
     <string name="fix_action_data_usage">Lihat penggunaan data per aplikasi</string>
@@ -613,8 +540,6 @@
     <string name="fix_feature_compress">Kompresor</string>
     <string name="fix_feature_app_cleaner">Pengelola Aplikasi</string>
     <string name="fix_feature_process_manager">Aplikasi berjalan</string>
-    <string name="fix_feature_battery_manager">Setelan baterai</string>
-    <string name="fix_feature_battery_usage">Pengurasan baterai</string>
     <string name="fix_feature_app_usage">Waktu layar</string>
     <string name="fix_feature_app_activity">Aktivitas aplikasi</string>
     <string name="fix_feature_data_usage">Penggunaan data</string>
@@ -969,20 +894,6 @@
     <string name="home_hero_clean_desc">Penyimpanan Anda bebas sampah</string>
     <string name="home_hero_scan_again">Pindai lagi</string>
     <string name="home_hero_allow">Izinkan</string>
-    <string name="battery_details_title">Detail baterai</string>
-    <string name="battery_selected_count">%1$d dari %2$d dipilih</string>
-    <string name="battery_health_value">Kesehatan · %1$s</string>
-    <string name="battery_power_source_value">Sumber daya · %1$s</string>
-    <string name="battery_applying_progress">Menerapkan %1$d dari %2$d setelan</string>
-    <string name="battery_step_applied">Diterapkan</string>
-    <string name="battery_step_applying">Menerapkan…</string>
-    <string name="battery_step_waiting">Menunggu</string>
-    <plurals name="battery_applied_count">
-        <item quantity="other">%1$d diterapkan</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="other">%1$d dilewati</item>
-    </plurals>
     <string name="wa_media_label">Media WhatsApp</string>
     <string name="wa_storage_share">%1$s dari %2$s penyimpanan</string>
     <string name="wa_received_size">Diterima %1$s</string>
@@ -1127,8 +1038,6 @@
     <string name="am_benefit_sort">Urutkan aplikasi menurut ukuran dan pemakaian terakhir</string>
     <string name="am_benefit_batch">Hapus beberapa aplikasi sekaligus</string>
     <string name="pm_running_apps">Berjalan di latar belakang</string>
-    <string name="bu_stat_battery_used">Baterai terpakai</string>
-    <string name="bu_action_hibernate">Hibernasi aplikasi</string>
     <string name="du_stat_data_used">Data terpakai</string>
     <string name="du_stat_share">Porsi dari total</string>
     <string name="au_stat_notifications">Notifikasi</string>

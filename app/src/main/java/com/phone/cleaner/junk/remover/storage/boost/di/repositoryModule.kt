@@ -11,8 +11,6 @@ import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AllDocumentRep
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppCacheRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppUsageRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.AppsRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BatteryRepositoryImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BatteryUsageRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.BrowserDataRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CalendarRepositoryImpl
 import com.phone.cleaner.junk.remover.storage.boost.data.repoImpl.CleanJunkFilesRepositoryImpl
@@ -38,8 +36,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AllDocumentRepos
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppCacheRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppUsageRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.AppsRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BatteryRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BatteryUsageRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.BrowserDataRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CalendarRepository
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.CleanJunkFilesRepository
@@ -87,10 +83,6 @@ val repositoryModule = module {
     single<RateUsRepository> { RateUsRepositoryImpl(get()) }
 
     single<ProcessManagerPreferencesRepository> { ProcessManagerPreferencesRepositoryImpl(get()) }
-
-    single<BatteryRepository> { BatteryRepositoryImpl(get(), get()) }
-
-    single<BatteryUsageRepository> { BatteryUsageRepositoryImpl(get(), get()) }
 
     single<CalendarRepository> { CalendarRepositoryImpl(get(), get()) }
 

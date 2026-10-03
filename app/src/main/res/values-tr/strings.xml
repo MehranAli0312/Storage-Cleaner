@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">Yinelenenleri Kaldır</string>
     <string name="tool_remove_duplicate_desc">Yinelenen fotoğraf, video ve dosyaları bulun</string>
-    <string name="tool_battery_manager">Pil Yöneticisi</string>
-    <string name="tool_battery_manager_desc">Durumu kontrol edin ve pil kullanımını optimize edin</string>
     <string name="tool_internet_speed">İnternet Hız Testi</string>
     <string name="tool_internet_speed_desc">İndirme ve yükleme hızınızı ölçün</string>
     <string name="tools_section_media_files">Medya &amp; dosyalar</string>
     <string name="tools_section_apps">Uygulamalar</string>
-    <string name="tools_section_battery">Pil</string>
     <string name="tools_section_activity">Etkinlik</string>
     <string name="tools_section_network">Ağ</string>
     <string name="tools_section_calendar">Takvim</string>
     <string name="photo_compressor">Fotoğraf Sıkıştırıcı</string>
-    <string name="screen_time_out">Ekran Zaman Aşımı</string>
-    <string name="screen_time_out_desc">Ekran 15 saniye sonra otomatik olarak kapanır</string>
-    <string name="sound">Ses</string>
-    <string name="sound_desc">Pil tasarrufu için sesi kısın</string>
-    <string name="brightness">Parlaklık</string>
-    <string name="brightness_desc">Ekran parlaklığını otomatik ayarlayın</string>
-    <string name="vibration">Titreşim</string>
-    <string name="vibration_desc">Pil ömrünü uzatmak için titreşimi kapatın</string>
 
-    <string name="battery_successful">Optimizasyon Tamamlandı</string>
-    <string name="battery_successful_desc">Seçtiğiniz pil ayarları uygulandı</string>
-    <string name="battery_information">Pil Bilgileri</string>
-    <string name="battery_health">Pil Sağlığı</string>
-    <string name="battery_temperature">Sıcaklık</string>
-    <string name="battery_voltage">Voltaj</string>
-    <string name="battery_capacity">Kapasite</string>
-    <string name="battery_level">Pil Seviyesi</string>
-    <string name="battery_status">Durum</string>
-    <string name="battery_power">Güç</string>
-    <string name="battery_technology">Teknoloji</string>
-    <string name="battery_current">Akım</string>
-    <string name="battery_optimize_now">Şimdi Optimize Et</string>
-    <string name="battery_optimizing">Optimize ediliyor…</string>
-    <string name="battery_select_steps">Optimizasyon Adımlarını Seçin</string>
-    <string name="battery_tips_title">Pil İpuçları</string>
-    <string name="battery_tip_low">Pil düşük — ayarlarınızı optimize edin ve ekran kullanımını azaltın</string>
-    <string name="battery_tip_high_temp">Cihazınız sıcak — soğuması için şarj aletini çıkarın ve ağır uygulamaları kapatın</string>
-    <string name="battery_tip_low_temp">Pil soğuk — cihazı oda sıcaklığında kullanın</string>
-    <string name="battery_tip_power_saving">Pil gücüyle çalışıyor — enerji tasarrufu için optimizasyonu açın</string>
-    <string name="battery_tip_brightness">Enerji tasarrufu için parlaklığı azaltın veya otomatik parlaklığı kullanın</string>
-    <string name="battery_tip_background">Arka plan uygulamalarını ve senkronizasyonu sınırlayın</string>
-    <string name="battery_step_skipped">Atlandı (izin gerekiyor)</string>
-    <string name="battery_health_cold">Soğuk</string>
-    <string name="battery_health_dead">Ömrü bitmiş</string>
-    <string name="battery_health_good">İyi</string>
-    <string name="battery_health_overheat">Aşırı ısınmış</string>
-    <string name="battery_health_over_voltage">Aşırı voltaj</string>
-    <string name="battery_health_failure">Arıza</string>
-    <string name="battery_power_unplugged">Bağlı değil</string>
-    <string name="battery_power_ac">Şarj oluyor (AC)</string>
-    <string name="battery_power_usb">Şarj oluyor (USB)</string>
-    <string name="battery_power_wireless">Şarj oluyor (Kablosuz)</string>
-    <string name="battery_power_plugged">Bağlı</string>
-    <string name="battery_status_charging">Şarj Oluyor</string>
-    <string name="battery_status_discharging">Boşalıyor</string>
-    <string name="battery_status_full">Dolu</string>
-    <string name="battery_status_not_charging">Şarj Olmuyor</string>
-    <string name="battery_unknown">Bilinmiyor</string>
     <string name="exitApp">Uygulamadan Çık</string>
     <string name="exitAppDescription">Uygulamadan çıkmak istediğinizden emin misiniz</string>
     <string name="no">Hayır</string>
@@ -387,31 +337,10 @@
     <string name="unable_to_share_apk">APK paylaşılamadı</string>
     <string name="unable_to_open_app">Bu uygulama açılamadı</string>
 
-    <string name="tool_battery_usage_desc">Pili sessizce tüketen uygulamaları bulun</string>
-    <string name="battery_usage">Pil Tüketimi</string>
-    <string name="battery_drain_screen_on">Ekran açık</string>
-    <string name="battery_usage_no_apps">Bu günde pili tüketen bir şey yok</string>
-    <string name="battery_usage_error">Tüketim verileri bu cihazda kullanılamıyor</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE, dd MMM</string>
     <string name="usage_previous_day">Önceki gün</string>
     <string name="usage_next_day">Sonraki gün</string>
-    <string name="battery_usage_app_time_hours">%1$d sa %2$d dk ekranda</string>
-    <string name="battery_usage_app_time_minutes">%1$d dk ekranda</string>
-    <string name="battery_usage_app_time_less_than_minute">Ekranda 1 dk’dan az</string>
-    <string name="battery_usage_duration_hours">%1$d sa %2$d dk</string>
-    <string name="battery_usage_duration_minutes">%1$d dk</string>
-    <string name="battery_usage_duration_less_than_minute">1 dk’dan az</string>
 
-    <string name="battery_drain_heavy">Yoğun tüketim</string>
-    <string name="battery_drain_moderate">Orta tüketim</string>
-    <string name="battery_drain_fine">Neredeyse tüketmiyor</string>
-    <string name="battery_drain_heavy_hint">Uyutmak için dokunun</string>
-    <string name="battery_drain_other_hint">Uygulama ayarları için dokunun</string>
 
-    <string name="battery_drain_ribbon_title">Gün nasıl geçti</string>
-    <string name="battery_drain_standby">Bekleme</string>
 
     <string name="tool_calendar_cleaner">Takvim Temizleyici</string>
     <string name="tool_calendar_cleaner_desc">Geçmiş, yinelenen ve başlıksız etkinlikleri temizleyin</string>
@@ -596,8 +525,6 @@
     <string name="fix_action_compress">Fotoğraf ve videoları sıkıştır</string>
     <string name="fix_action_app_cleaner">Uygulamalarınızı gözden geçirin</string>
     <string name="fix_action_process_manager">Arka plan uygulamalarını durdur</string>
-    <string name="fix_action_battery_manager">Pil ayarlarını düzenle</string>
-    <string name="fix_action_battery_usage">Pili neyin tükettiğini görün</string>
     <string name="fix_action_app_usage">Ekran sürenizi görün</string>
     <string name="fix_action_app_activity">Bildirim etkinliğini görün</string>
     <string name="fix_action_data_usage">Uygulamaya göre veri kullanımını görün</string>
@@ -614,8 +541,6 @@
     <string name="fix_feature_compress">Sıkıştırıcı</string>
     <string name="fix_feature_app_cleaner">Uygulama Yöneticisi</string>
     <string name="fix_feature_process_manager">Çalışan uygulamalar</string>
-    <string name="fix_feature_battery_manager">Pil ayarları</string>
-    <string name="fix_feature_battery_usage">Pil tüketimi</string>
     <string name="fix_feature_app_usage">Ekran süresi</string>
     <string name="fix_feature_app_activity">Uygulama etkinliği</string>
     <string name="fix_feature_data_usage">Veri kullanımı</string>
@@ -989,22 +914,6 @@
     <string name="home_hero_clean_desc">Depolama alanınızda gereksiz dosya yok</string>
     <string name="home_hero_scan_again">Tekrar tara</string>
     <string name="home_hero_allow">İzin ver</string>
-    <string name="battery_details_title">Pil ayrıntıları</string>
-    <string name="battery_selected_count">%1$d / %2$d seçildi</string>
-    <string name="battery_health_value">Sağlık · %1$s</string>
-    <string name="battery_power_source_value">Güç kaynağı · %1$s</string>
-    <string name="battery_applying_progress">%1$d / %2$d ayar uygulanıyor</string>
-    <string name="battery_step_applied">Uygulandı</string>
-    <string name="battery_step_applying">Uygulanıyor…</string>
-    <string name="battery_step_waiting">Bekliyor</string>
-    <plurals name="battery_applied_count">
-        <item quantity="one">%1$d uygulandı</item>
-        <item quantity="other">%1$d uygulandı</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="one">%1$d atlandı</item>
-        <item quantity="other">%1$d atlandı</item>
-    </plurals>
     <string name="wa_media_label">WhatsApp medyası</string>
     <string name="wa_storage_share">Depolamanın %2$s kısmından %1$s</string>
     <string name="wa_received_size">Alınan %1$s</string>
@@ -1164,8 +1073,6 @@
     <string name="am_benefit_sort">Uygulamaları boyuta ve son kullanıma göre sıralayın</string>
     <string name="am_benefit_batch">Birkaç uygulamayı tek seferde kaldırın</string>
     <string name="pm_running_apps">Arka planda çalışan</string>
-    <string name="bu_stat_battery_used">Kullanılan pil</string>
-    <string name="bu_action_hibernate">Uygulamayı uykuya al</string>
     <string name="du_stat_data_used">Kullanılan veri</string>
     <string name="du_stat_share">Toplamdaki pay</string>
     <string name="au_stat_notifications">Bildirimler</string>

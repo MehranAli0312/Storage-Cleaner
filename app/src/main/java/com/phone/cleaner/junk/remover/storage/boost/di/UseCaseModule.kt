@@ -13,11 +13,8 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppsUseCas
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppUsageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDataUsageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDeviceInfoUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetBatteryInfoUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteCalendarEventsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetCalendarEventsUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDailyUsageUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.OptimizeBatteryStepsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ProcessManagerPreferencesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
@@ -43,11 +40,8 @@ val useCaseModule = module {
     factory { RateUsUseCase(get()) }
     factory { ProcessManagerPreferencesUseCase(get()) }
 
-    factory { GetBatteryInfoUseCase(get()) }
-    factory { GetDailyUsageUseCase(get()) }
     factory { GetCalendarEventsUseCase(get()) }
     factory { DeleteCalendarEventsUseCase(get()) }
-    factory { OptimizeBatteryStepsUseCase(get()) }
 
     factory { AppCacheUseCase(get()) }
     factory { BrowserDataUseCase(get()) }

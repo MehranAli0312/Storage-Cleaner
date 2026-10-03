@@ -36,7 +36,6 @@ private object Routes {
     const val SUCCESS_SCREEN =
         "DELETION_SUCCESS_SCREEN/{deletedCount}/{failedCount}/{freedBytes}/{callerRoute}"
 
-    const val BATTERY_INFO_SCREEN = "BATTERY_INFO_SCREEN"
     const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
     const val WA_CLEANER_SCREEN = "WA_CLEANER_SCREEN"
     const val WA_SEE_ALL_SCREEN = "WA_SEE_ALL_SCREEN/{mediaType}"
@@ -58,9 +57,7 @@ private object Routes {
     const val DUPLICATE_AUDIO_SCREEN = "DUPLICATE_AUDIO_SCREEN"
     const val DUPLICATE_FILE_SCREEN = "DUPLICATE_FILE_SCREEN"
     const val IMAGE_CATEGORY_LIST_SCREEN = "IMAGE_CATEGORY_LIST_SCREEN/{categoryId}"
-    const val BATTERY_MANAGER_SCREEN = "BATTERY_MANAGER_SCREEN"
     const val INTERNET_SPEED_TEST_SCREEN = "INTERNET_SPEED_TEST_SCREEN"
-    const val BATTERY_USAGE_SCREEN = "BATTERY_USAGE_SCREEN"
     const val CALENDAR_CLEANER_SCREEN = "CALENDAR_CLEANER_SCREEN"
     const val PROCESS_MANAGER_SCREEN_BASE = "PROCESS_MANAGER_SCREEN"
     const val PROCESS_MANAGER_SCREEN = "$PROCESS_MANAGER_SCREEN_BASE?packageName={packageName}"
@@ -122,7 +119,6 @@ sealed class NavRoute(val route: String) {
             "DELETION_SUCCESS_SCREEN/$deletedCount/$failedCount/$freedBytes/$callerRoute"
     }
 
-    data object BatteryInfoScreenRoute : NavRoute(Routes.BATTERY_INFO_SCREEN)
     data object JunkCleanerScreenRoute : NavRoute(Routes.JUNK_CLEANER_SCREEN)
     data object WACleanerScreenRoute : NavRoute(Routes.WA_CLEANER_SCREEN)
     data object WASeeAllScreenRoute : NavRoute(Routes.WA_SEE_ALL_SCREEN) {
@@ -154,10 +150,8 @@ sealed class NavRoute(val route: String) {
             "IMAGE_CATEGORY_LIST_SCREEN/${java.net.URLEncoder.encode(categoryId, "UTF-8")}"
     }
 
-    data object BatteryManagerScreenRoute : NavRoute(Routes.BATTERY_MANAGER_SCREEN)
     data object InternetSpeedTestScreenRoute : NavRoute(Routes.INTERNET_SPEED_TEST_SCREEN)
 
-    data object BatteryUsageScreenRoute : NavRoute(Routes.BATTERY_USAGE_SCREEN)
     data object CalendarCleanerScreenRoute : NavRoute(Routes.CALENDAR_CLEANER_SCREEN)
 
     data object ProcessManagerScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SCREEN) {

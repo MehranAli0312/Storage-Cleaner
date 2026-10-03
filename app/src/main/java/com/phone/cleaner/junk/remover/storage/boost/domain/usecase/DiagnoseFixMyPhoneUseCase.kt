@@ -303,8 +303,6 @@ class DiagnoseFixMyPhoneUseCase(
                 celsius = celsius,
                 actions = listOf(
                     FixMyPhoneAction(FixMyPhoneActionTarget.PROCESS_MANAGER),
-                    FixMyPhoneAction(FixMyPhoneActionTarget.BATTERY_MANAGER),
-                    FixMyPhoneAction(FixMyPhoneActionTarget.BATTERY_USAGE),
                 ),
             )
         }
@@ -358,7 +356,7 @@ class DiagnoseFixMyPhoneUseCase(
             id = FixMyPhoneFindingId.HIGH_BRIGHTNESS,
             confidence = FixMyPhoneConfidence.POSSIBLE,
             percent = percent,
-            actions = listOf(FixMyPhoneAction(FixMyPhoneActionTarget.BATTERY_MANAGER)),
+            actions = emptyList(),
         )
     }
 
@@ -370,7 +368,7 @@ class DiagnoseFixMyPhoneUseCase(
             id = FixMyPhoneFindingId.LONG_SCREEN_TIMEOUT,
             confidence = FixMyPhoneConfidence.POSSIBLE,
             durationMs = timeoutMs,
-            actions = listOf(FixMyPhoneAction(FixMyPhoneActionTarget.BATTERY_MANAGER)),
+            actions = emptyList(),
         )
     }
 
@@ -385,7 +383,6 @@ class DiagnoseFixMyPhoneUseCase(
             app = app,
             durationMs = screenTimeMs,
             actions = listOf(
-                FixMyPhoneAction(FixMyPhoneActionTarget.BATTERY_USAGE),
                 FixMyPhoneAction(FixMyPhoneActionTarget.APP_USAGE),
             ),
         )

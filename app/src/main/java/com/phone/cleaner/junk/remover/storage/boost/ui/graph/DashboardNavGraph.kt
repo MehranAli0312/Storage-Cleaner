@@ -15,9 +15,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppUsage
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.DataUsageAppScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.DataUsageScreen
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryInfoScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.battery.BatteryManagerScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.batteryusage.BatteryUsageScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBarHost
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.processing.CleanerProcessingScreen
@@ -92,8 +89,6 @@ fun DashboardNavGraph(
 
         addFileCleanerScreen(navController, this)
 
-        addBatteryInfoScreen(navController, this)
-
         addImageCategoryListScreen(navController, this)
         addRemoveDuplicateScreen(navController, this)
         addSimilarPhotoScreen(navController, this)
@@ -108,9 +103,7 @@ fun DashboardNavGraph(
         addDuplicateAudioScreen(navController, this)
         addDuplicateFileScreen(navController, this)
 
-        addBatteryManagerScreen(navController, this)
         addInternetSpeedTestScreen(navController, this)
-        addBatteryUsageScreen(navController, this)
         addCalendarCleanerScreen(navController, this)
         addProcessManagerScreens(navController, this)
         addAppUsageScreens(navController, this)
@@ -240,16 +233,6 @@ private fun addSettingScreen(
         route = NavRoute.SettingScreenRoute.route,
     ) {
         SettingScreen(navController)
-    }
-}
-
-private fun addBatteryInfoScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.BatteryInfoScreenRoute.route
-    ) {
-        BatteryInfoScreen(navController)
     }
 }
 
@@ -483,16 +466,6 @@ private fun addDuplicateFileScreen(
     }
 }
 
-private fun addBatteryManagerScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.BatteryManagerScreenRoute.route
-    ) {
-        BatteryManagerScreen(navController = navController)
-    }
-}
-
 private fun addInternetSpeedTestScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -500,16 +473,6 @@ private fun addInternetSpeedTestScreen(
         route = NavRoute.InternetSpeedTestScreenRoute.route
     ) {
         InternetSpeedTestScreen(navController = navController)
-    }
-}
-
-private fun addBatteryUsageScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.BatteryUsageScreenRoute.route
-    ) {
-        BatteryUsageScreen(navController = navController)
     }
 }
 

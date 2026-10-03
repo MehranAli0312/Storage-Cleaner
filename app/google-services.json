@@ -9,7 +9,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:812813935301:android:5bcf733e71fa8e07fc46ac",
         "android_client_info": {
-          "package_name": "com.phone.cleaner.junk.remover.storage.boost"
+          "package_name": "com.phone.cleaner.junk.remover.storage.boost.test"
         }
       },
       "oauth_client": [],

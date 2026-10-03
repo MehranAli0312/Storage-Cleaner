@@ -73,27 +73,6 @@ val toolMenuSections: List<ToolMenuSection> = listOf(
         ),
     ),
     ToolMenuSection(
-        titleRes = R.string.tools_section_battery,
-        items = listOf(
-            ToolMenuItem(
-                titleRes = R.string.tool_battery_manager,
-                subtitleRes = R.string.tool_battery_manager_desc,
-                route = NavRoute.BatteryManagerScreenRoute.route,
-                featureName = "battery_manager",
-                glyphRes = R.drawable.ic_tool_glyph_battery_manager,
-                palette = Icon3DPalette.Teal,
-            ),
-            ToolMenuItem(
-                titleRes = R.string.battery_usage,
-                subtitleRes = R.string.tool_battery_usage_desc,
-                route = NavRoute.BatteryUsageScreenRoute.route,
-                featureName = "battery_usage",
-                glyphRes = R.drawable.ic_tool_glyph_battery_drain,
-                palette = Icon3DPalette.Rose,
-            ),
-        ),
-    ),
-    ToolMenuSection(
         titleRes = R.string.tools_section_activity,
         items = listOf(
             ToolMenuItem(

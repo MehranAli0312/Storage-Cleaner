@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">중복 삭제</string>
     <string name="tool_remove_duplicate_desc">중복된 사진, 동영상, 파일 찾기</string>
-    <string name="tool_battery_manager">배터리 관리</string>
-    <string name="tool_battery_manager_desc">상태를 확인하고 배터리 사용을 최적화하세요</string>
     <string name="tool_internet_speed">인터넷 속도 측정</string>
     <string name="tool_internet_speed_desc">다운로드 및 업로드 속도를 측정하세요</string>
     <string name="tools_section_media_files">미디어 &amp; 파일</string>
     <string name="tools_section_apps">앱</string>
-    <string name="tools_section_battery">배터리</string>
     <string name="tools_section_activity">활동</string>
     <string name="tools_section_network">네트워크</string>
     <string name="tools_section_calendar">캘린더</string>
     <string name="photo_compressor">사진 압축</string>
-    <string name="screen_time_out">화면 자동 꺼짐</string>
-    <string name="screen_time_out_desc">15초 후 화면이 자동으로 꺼집니다</string>
-    <string name="sound">소리</string>
-    <string name="sound_desc">볼륨을 낮춰 배터리를 절약하세요</string>
-    <string name="brightness">밝기</string>
-    <string name="brightness_desc">화면 밝기 자동 조절</string>
-    <string name="vibration">진동</string>
-    <string name="vibration_desc">진동을 꺼서 배터리 수명을 늘리세요</string>
 
-    <string name="battery_successful">최적화 완료</string>
-    <string name="battery_successful_desc">선택한 배터리 설정이 적용되었습니다</string>
-    <string name="battery_information">배터리 정보</string>
-    <string name="battery_health">배터리 상태</string>
-    <string name="battery_temperature">온도</string>
-    <string name="battery_voltage">전압</string>
-    <string name="battery_capacity">용량</string>
-    <string name="battery_level">배터리 잔량</string>
-    <string name="battery_status">상태</string>
-    <string name="battery_power">전원</string>
-    <string name="battery_technology">방식</string>
-    <string name="battery_current">전류</string>
-    <string name="battery_optimize_now">지금 최적화</string>
-    <string name="battery_optimizing">최적화 중…</string>
-    <string name="battery_select_steps">최적화 항목 선택</string>
-    <string name="battery_tips_title">배터리 팁</string>
-    <string name="battery_tip_low">배터리가 부족합니다 — 설정을 최적화하고 화면 사용을 줄이세요</string>
-    <string name="battery_tip_high_temp">기기가 뜨겁습니다 — 충전기를 분리하고 무거운 앱을 종료해 식히세요</string>
-    <string name="battery_tip_low_temp">배터리가 차갑습니다 — 실온에서 사용하세요</string>
-    <string name="battery_tip_power_saving">배터리로 작동 중 — 최적화를 켜서 전력을 아끼세요</string>
-    <string name="battery_tip_brightness">밝기를 낮추거나 자동 밝기를 사용해 전력을 절약하세요</string>
-    <string name="battery_tip_background">백그라운드 앱과 동기화를 제한하세요</string>
-    <string name="battery_step_skipped">건너뜀 (권한 필요)</string>
-    <string name="battery_health_cold">저온</string>
-    <string name="battery_health_dead">수명 종료</string>
-    <string name="battery_health_good">양호</string>
-    <string name="battery_health_overheat">과열</string>
-    <string name="battery_health_over_voltage">과전압</string>
-    <string name="battery_health_failure">오류</string>
-    <string name="battery_power_unplugged">연결 안 됨</string>
-    <string name="battery_power_ac">충전 중 (AC)</string>
-    <string name="battery_power_usb">충전 중 (USB)</string>
-    <string name="battery_power_wireless">충전 중 (무선)</string>
-    <string name="battery_power_plugged">연결됨</string>
-    <string name="battery_status_charging">충전 중</string>
-    <string name="battery_status_discharging">방전 중</string>
-    <string name="battery_status_full">완전 충전</string>
-    <string name="battery_status_not_charging">충전 중 아님</string>
-    <string name="battery_unknown">알 수 없음</string>
     <string name="exitApp">앱 종료</string>
     <string name="exitAppDescription">앱을 종료하시겠습니까</string>
     <string name="no">아니요</string>
@@ -386,31 +336,10 @@
     <string name="unable_to_share_apk">APK를 공유할 수 없습니다</string>
     <string name="unable_to_open_app">이 앱을 열 수 없습니다</string>
 
-    <string name="tool_battery_usage_desc">배터리를 몰래 쓰는 앱을 찾으세요</string>
-    <string name="battery_usage">배터리 소모</string>
-    <string name="battery_drain_screen_on">화면 켜짐</string>
-    <string name="battery_usage_no_apps">이날은 배터리를 소모한 앱이 없습니다</string>
-    <string name="battery_usage_error">이 기기에서는 소모 데이터를 볼 수 없습니다</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE, M월 d일</string>
     <string name="usage_previous_day">이전 날</string>
     <string name="usage_next_day">다음 날</string>
-    <string name="battery_usage_app_time_hours">화면 %1$d시간 %2$d분</string>
-    <string name="battery_usage_app_time_minutes">화면 %1$d분</string>
-    <string name="battery_usage_app_time_less_than_minute">화면 1분 미만</string>
-    <string name="battery_usage_duration_hours">%1$d시간 %2$d분</string>
-    <string name="battery_usage_duration_minutes">%1$d분</string>
-    <string name="battery_usage_duration_less_than_minute">1분 미만</string>
 
-    <string name="battery_drain_heavy">많이 소모</string>
-    <string name="battery_drain_moderate">보통 소모</string>
-    <string name="battery_drain_fine">거의 안 씀</string>
-    <string name="battery_drain_heavy_hint">탭하여 최대 절전</string>
-    <string name="battery_drain_other_hint">탭하여 앱 설정</string>
 
-    <string name="battery_drain_ribbon_title">하루가 쓰인 방식</string>
-    <string name="battery_drain_standby">대기</string>
 
     <string name="tool_calendar_cleaner">캘린더 정리</string>
     <string name="tool_calendar_cleaner_desc">지난·반복·제목 없는 일정을 지웁니다</string>
@@ -595,8 +524,6 @@
     <string name="fix_action_compress">사진과 영상 압축</string>
     <string name="fix_action_app_cleaner">앱 검토</string>
     <string name="fix_action_process_manager">백그라운드 앱 중지</string>
-    <string name="fix_action_battery_manager">배터리 설정 조정</string>
-    <string name="fix_action_battery_usage">배터리 소모 원인 보기</string>
     <string name="fix_action_app_usage">화면 사용 시간 보기</string>
     <string name="fix_action_app_activity">알림 활동 보기</string>
     <string name="fix_action_data_usage">앱별 데이터 사용량 보기</string>
@@ -613,8 +540,6 @@
     <string name="fix_feature_compress">압축</string>
     <string name="fix_feature_app_cleaner">앱 관리</string>
     <string name="fix_feature_process_manager">실행 중인 앱</string>
-    <string name="fix_feature_battery_manager">배터리 설정</string>
-    <string name="fix_feature_battery_usage">배터리 소모</string>
     <string name="fix_feature_app_usage">화면 사용 시간</string>
     <string name="fix_feature_app_activity">앱 활동</string>
     <string name="fix_feature_data_usage">데이터 사용량</string>
@@ -974,20 +899,6 @@
     <string name="home_hero_clean_desc">저장공간에 불필요한 파일이 없습니다</string>
     <string name="home_hero_scan_again">다시 검사</string>
     <string name="home_hero_allow">허용</string>
-    <string name="battery_details_title">배터리 상세</string>
-    <string name="battery_selected_count">%2$d개 중 %1$d개 선택됨</string>
-    <string name="battery_health_value">상태 · %1$s</string>
-    <string name="battery_power_source_value">전원 · %1$s</string>
-    <string name="battery_applying_progress">설정 적용 중 %1$d/%2$d</string>
-    <string name="battery_step_applied">적용됨</string>
-    <string name="battery_step_applying">적용 중…</string>
-    <string name="battery_step_waiting">대기 중</string>
-    <plurals name="battery_applied_count">
-        <item quantity="other">%1$d개 적용됨</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="other">%1$d개 건너뜀</item>
-    </plurals>
     <string name="wa_media_label">WhatsApp 미디어</string>
     <string name="wa_storage_share">저장공간 %2$s 중 %1$s</string>
     <string name="wa_received_size">받은 파일 %1$s</string>
@@ -1132,8 +1043,6 @@
     <string name="am_benefit_sort">용량과 마지막 사용일로 앱 정렬</string>
     <string name="am_benefit_batch">여러 앱을 한 번에 삭제</string>
     <string name="pm_running_apps">백그라운드에서 실행 중</string>
-    <string name="bu_stat_battery_used">배터리 사용량</string>
-    <string name="bu_action_hibernate">앱 휴면</string>
     <string name="du_stat_data_used">데이터 사용량</string>
     <string name="du_stat_share">전체 대비 비율</string>
     <string name="au_stat_notifications">알림</string>

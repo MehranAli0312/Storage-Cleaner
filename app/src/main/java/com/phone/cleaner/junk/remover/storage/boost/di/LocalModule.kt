@@ -8,9 +8,6 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.BlurImageScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.SimilarImageScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.SimilarVideoScanner
 import com.phone.cleaner.junk.remover.storage.boost.data.local.PhotoGroupSummaryStore
-import com.phone.cleaner.junk.remover.storage.boost.data.local.BatteryOptimizeHelper
-import com.phone.cleaner.junk.remover.storage.boost.data.local.BatteryUsageDataSource
-import com.phone.cleaner.junk.remover.storage.boost.data.local.BatteryUsageStatusSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.appUsage.AppUsageDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.dataUsage.NetworkUsageDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarEventDeleter
@@ -72,9 +69,6 @@ val localModule = module {
     single { AppPermissionManager(androidContext()) }
 
     single { BatteryReceiverManager(get()) }
-    single { BatteryOptimizeHelper(get()) }
-    single { BatteryUsageDataSource(androidContext()) }
-    single { BatteryUsageStatusSource(androidContext()) }
     single { CalendarEventScanner(androidContext()) }
     single { CalendarEventDeleter(androidContext()) }
     single { NotificationCountStore(androidContext()) }

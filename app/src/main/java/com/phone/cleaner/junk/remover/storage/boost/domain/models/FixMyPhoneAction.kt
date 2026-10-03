@@ -6,8 +6,6 @@ enum class FixMyPhoneActionTarget {
     COMPRESS_MEDIA,
     APP_CLEANER,
     PROCESS_MANAGER,
-    BATTERY_MANAGER,
-    BATTERY_USAGE,
     APP_USAGE,
     APP_ACTIVITY,
     DATA_USAGE,
@@ -27,9 +25,6 @@ val FixMyPhoneActionTarget.verifiableMetrics: Set<FixMyPhoneMetric>
         FixMyPhoneActionTarget.COMPRESS_MEDIA,
         FixMyPhoneActionTarget.APP_CLEANER,
         -> setOf(FixMyPhoneMetric.FREE_STORAGE)
-
-        FixMyPhoneActionTarget.BATTERY_MANAGER ->
-            setOf(FixMyPhoneMetric.BRIGHTNESS, FixMyPhoneMetric.SCREEN_TIMEOUT)
 
         FixMyPhoneActionTarget.PROCESS_MANAGER -> setOf(FixMyPhoneMetric.RUNNING_APPS)
 

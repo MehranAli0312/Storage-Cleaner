@@ -162,65 +162,15 @@
 
     <string name="tool_remove_duplicate">Remove Duplicate</string>
     <string name="tool_remove_duplicate_desc">Find duplicate photos, videos &amp; files</string>
-    <string name="tool_battery_manager">Battery Manager</string>
-    <string name="tool_battery_manager_desc">Monitor health and optimize battery usage</string>
     <string name="tool_internet_speed">Internet Speed Test</string>
     <string name="tool_internet_speed_desc">Test your download and upload speed</string>
     <string name="tools_section_media_files">Media &amp; files</string>
     <string name="tools_section_apps">Apps</string>
-    <string name="tools_section_battery">Battery</string>
     <string name="tools_section_activity">Activity</string>
     <string name="tools_section_network">Network</string>
     <string name="tools_section_calendar">Calendar</string>
     <string name="photo_compressor">Photo Compressor</string>
-    <string name="screen_time_out">Screen Time Out</string>
-    <string name="screen_time_out_desc">Screen automatically sleeps after 15 seconds</string>
-    <string name="sound">Sound</string>
-    <string name="sound_desc">Turn down sound to extend battery</string>
-    <string name="brightness">Brightness</string>
-    <string name="brightness_desc">Auto Adjust screen brightness</string>
-    <string name="vibration">Vibration</string>
-    <string name="vibration_desc">Switch off vibration to extend battery life</string>
 
-    <string name="battery_successful">Optimization complete</string>
-    <string name="battery_successful_desc">Selected battery settings have been applied</string>
-    <string name="battery_information">Battery Information</string>
-    <string name="battery_health">Battery Health</string>
-    <string name="battery_temperature">Temperature</string>
-    <string name="battery_voltage">Voltage</string>
-    <string name="battery_capacity">Capacity</string>
-    <string name="battery_level">Battery Level</string>
-    <string name="battery_status">Status</string>
-    <string name="battery_power">Power Source</string>
-    <string name="battery_technology">Technology</string>
-    <string name="battery_current">Current Draw</string>
-    <string name="battery_optimize_now">Optimize Now</string>
-    <string name="battery_optimizing">Optimizing…</string>
-    <string name="battery_select_steps">Choose optimizations</string>
-    <string name="battery_tips_title">Battery Tips</string>
-    <string name="battery_tip_low">Battery is low — optimize settings and reduce screen use</string>
-    <string name="battery_tip_high_temp">Device is warm — unplug, close heavy apps, and cool down</string>
-    <string name="battery_tip_low_temp">Battery is cold — keep the phone at room temperature</string>
-    <string name="battery_tip_power_saving">On battery power — enable optimization to save charge</string>
-    <string name="battery_tip_brightness">Lower brightness or use auto-brightness to save power</string>
-    <string name="battery_tip_background">Limit background apps and sync to extend battery life</string>
-    <string name="battery_step_skipped">Skipped (permission needed)</string>
-    <string name="battery_health_cold">Cold</string>
-    <string name="battery_health_dead">Dead</string>
-    <string name="battery_health_good">Good</string>
-    <string name="battery_health_overheat">Overheat</string>
-    <string name="battery_health_over_voltage">Over Voltage</string>
-    <string name="battery_health_failure">Failure</string>
-    <string name="battery_power_unplugged">Unplugged</string>
-    <string name="battery_power_ac">Charging (AC)</string>
-    <string name="battery_power_usb">Charging (USB)</string>
-    <string name="battery_power_wireless">Charging (Wireless)</string>
-    <string name="battery_power_plugged">Plugged in</string>
-    <string name="battery_status_charging">Charging</string>
-    <string name="battery_status_discharging">Discharging</string>
-    <string name="battery_status_full">Full</string>
-    <string name="battery_status_not_charging">Not charging</string>
-    <string name="battery_unknown">Unknown</string>
     <string name="exitApp">Exit App</string>
     <string name="exitAppDescription">Do you really want to quit the app</string>
     <string name="no">No</string>
@@ -404,31 +354,10 @@
     <string name="unable_to_share_apk">Unable to share APK</string>
     <string name="unable_to_open_app">Unable to open this app</string>
 
-    <string name="tool_battery_usage_desc">Find the apps quietly draining your battery</string>
-    <string name="battery_usage">Battery Drain</string>
-    <string name="battery_drain_screen_on">Screen on</string>
-    <string name="battery_usage_no_apps">Nothing drained the battery on this day</string>
-    <string name="battery_usage_error">Drain data is unavailable on this device</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE, dd MMM</string>
     <string name="usage_previous_day">Previous day</string>
     <string name="usage_next_day">Next day</string>
-    <string name="battery_usage_app_time_hours">%1$d h %2$d min on screen</string>
-    <string name="battery_usage_app_time_minutes">%1$d min on screen</string>
-    <string name="battery_usage_app_time_less_than_minute">Less than 1 min on screen</string>
-    <string name="battery_usage_duration_hours">%1$d h %2$d min</string>
-    <string name="battery_usage_duration_minutes">%1$d min</string>
-    <string name="battery_usage_duration_less_than_minute">Less than 1 min</string>
 
-    <string name="battery_drain_heavy">Heavy drain</string>
-    <string name="battery_drain_moderate">Moderate drain</string>
-    <string name="battery_drain_fine">Barely draining</string>
-    <string name="battery_drain_heavy_hint">Tap to hibernate</string>
-    <string name="battery_drain_other_hint">Tap for app settings</string>
 
-    <string name="battery_drain_ribbon_title">How the day was spent</string>
-    <string name="battery_drain_standby">Standby</string>
 
     <string name="tool_calendar_cleaner">Calendar Cleaner</string>
     <string name="tool_calendar_cleaner_desc">Clear past, repeating, and untitled events</string>
@@ -792,8 +721,6 @@
     <string name="fix_action_compress">Compress photos and videos</string>
     <string name="fix_action_app_cleaner">Review your apps</string>
     <string name="fix_action_process_manager">Stop background apps</string>
-    <string name="fix_action_battery_manager">Adjust battery settings</string>
-    <string name="fix_action_battery_usage">See what drained the battery</string>
     <string name="fix_action_app_usage">See your screen time</string>
     <string name="fix_action_app_activity">See notification activity</string>
     <string name="fix_action_data_usage">See data usage by app</string>
@@ -810,8 +737,6 @@
     <string name="fix_feature_compress">Compressor</string>
     <string name="fix_feature_app_cleaner">App Manager</string>
     <string name="fix_feature_process_manager">Running apps</string>
-    <string name="fix_feature_battery_manager">Battery settings</string>
-    <string name="fix_feature_battery_usage">Battery drain</string>
     <string name="fix_feature_app_usage">Screen time</string>
     <string name="fix_feature_app_activity">App activity</string>
     <string name="fix_feature_data_usage">Data usage</string>
@@ -976,22 +901,6 @@
     <string name="home_hero_clean_desc">Your storage is free of junk</string>
     <string name="home_hero_scan_again">Scan again</string>
     <string name="home_hero_allow">Allow</string>
-    <string name="battery_details_title">Battery details</string>
-    <string name="battery_selected_count">%1$d of %2$d selected</string>
-    <string name="battery_health_value">Health · %1$s</string>
-    <string name="battery_power_source_value">Power source · %1$s</string>
-    <string name="battery_applying_progress">Applying %1$d of %2$d settings</string>
-    <string name="battery_step_applied">Applied</string>
-    <string name="battery_step_applying">Applying…</string>
-    <string name="battery_step_waiting">Waiting</string>
-    <plurals name="battery_applied_count">
-        <item quantity="one">%1$d applied</item>
-        <item quantity="other">%1$d applied</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="one">%1$d skipped</item>
-        <item quantity="other">%1$d skipped</item>
-    </plurals>
     <string name="wa_media_label">WhatsApp media</string>
     <string name="wa_storage_share">%1$s of %2$s storage</string>
     <string name="wa_received_size">Received %1$s</string>
@@ -1151,8 +1060,6 @@
     <string name="am_benefit_sort">Sort apps by size and last use</string>
     <string name="am_benefit_batch">Uninstall several apps in one go</string>
     <string name="pm_running_apps">Running in background</string>
-    <string name="bu_stat_battery_used">Battery used</string>
-    <string name="bu_action_hibernate">Hibernate app</string>
     <string name="du_stat_data_used">Data used</string>
     <string name="du_stat_share">Share of total</string>
     <string name="au_stat_notifications">Notifications</string>

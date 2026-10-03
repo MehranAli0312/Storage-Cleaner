@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">डुप्लिकेट हटाएं</string>
     <string name="tool_remove_duplicate_desc">डुप्लिकेट तस्वीरें, वीडियो और फ़ाइलें ढूंढें</string>
-    <string name="tool_battery_manager">बैटरी मैनेजर</string>
-    <string name="tool_battery_manager_desc">स्वास्थ्य पर नज़र रखें और बैटरी उपयोग बेहतर बनाएं</string>
     <string name="tool_internet_speed">इंटरनेट स्पीड टेस्ट</string>
     <string name="tool_internet_speed_desc">अपनी डाउनलोड और अपलोड स्पीड जांचें</string>
     <string name="tools_section_media_files">मीडिया और फ़ाइलें</string>
     <string name="tools_section_apps">ऐप्स</string>
-    <string name="tools_section_battery">बैटरी</string>
     <string name="tools_section_activity">गतिविधि</string>
     <string name="tools_section_network">नेटवर्क</string>
     <string name="tools_section_calendar">कैलेंडर</string>
     <string name="photo_compressor">फ़ोटो कंप्रेसर</string>
-    <string name="screen_time_out">स्क्रीन टाइमआउट</string>
-    <string name="screen_time_out_desc">स्क्रीन 15 सेकंड बाद अपने आप बंद हो जाती है</string>
-    <string name="sound">ध्वनि</string>
-    <string name="sound_desc">बैटरी बचाने के लिए आवाज़ कम करें</string>
-    <string name="brightness">चमक</string>
-    <string name="brightness_desc">स्क्रीन की चमक अपने आप समायोजित करें</string>
-    <string name="vibration">कंपन</string>
-    <string name="vibration_desc">बैटरी बचाने के लिए कंपन बंद करें</string>
 
-    <string name="battery_successful">ऑप्टिमाइज़ेशन पूरा हुआ</string>
-    <string name="battery_successful_desc">चयनित बैटरी सेटिंग्स लागू कर दी गई हैं</string>
-    <string name="battery_information">बैटरी जानकारी</string>
-    <string name="battery_health">बैटरी स्वास्थ्य</string>
-    <string name="battery_temperature">तापमान</string>
-    <string name="battery_voltage">वोल्टेज</string>
-    <string name="battery_capacity">क्षमता</string>
-    <string name="battery_level">बैटरी स्तर</string>
-    <string name="battery_status">स्थिति</string>
-    <string name="battery_power">पावर स्रोत</string>
-    <string name="battery_technology">तकनीक</string>
-    <string name="battery_current">वर्तमान खपत</string>
-    <string name="battery_optimize_now">अभी ऑप्टिमाइज़ करें</string>
-    <string name="battery_optimizing">ऑप्टिमाइज़ हो रहा है…</string>
-    <string name="battery_select_steps">ऑप्टिमाइज़ेशन चुनें</string>
-    <string name="battery_tips_title">बैटरी टिप्स</string>
-    <string name="battery_tip_low">बैटरी कम है — सेटिंग्स ऑप्टिमाइज़ करें और स्क्रीन कम इस्तेमाल करें</string>
-    <string name="battery_tip_high_temp">डिवाइस गर्म है — चार्जर हटाएं, भारी ऐप्स बंद करें और ठंडा होने दें</string>
-    <string name="battery_tip_low_temp">बैटरी ठंडी है — फ़ोन को सामान्य तापमान पर रखें</string>
-    <string name="battery_tip_power_saving">बैटरी पर चल रहा है — चार्ज बचाने के लिए ऑप्टिमाइज़ेशन चालू करें</string>
-    <string name="battery_tip_brightness">बिजली बचाने के लिए चमक कम करें या ऑटो-ब्राइटनेस उपयोग करें</string>
-    <string name="battery_tip_background">बैटरी बचाने के लिए बैकग्राउंड ऐप्स और सिंक सीमित करें</string>
-    <string name="battery_step_skipped">छोड़ा गया (अनुमति आवश्यक)</string>
-    <string name="battery_health_cold">ठंडी</string>
-    <string name="battery_health_dead">खराब</string>
-    <string name="battery_health_good">अच्छी</string>
-    <string name="battery_health_overheat">अधिक गर्म</string>
-    <string name="battery_health_over_voltage">अधिक वोल्टेज</string>
-    <string name="battery_health_failure">विफलता</string>
-    <string name="battery_power_unplugged">प्लग नहीं है</string>
-    <string name="battery_power_ac">चार्ज हो रही है (AC)</string>
-    <string name="battery_power_usb">चार्ज हो रही है (USB)</string>
-    <string name="battery_power_wireless">चार्ज हो रही है (वायरलेस)</string>
-    <string name="battery_power_plugged">प्लग इन है</string>
-    <string name="battery_status_charging">चार्ज हो रही है</string>
-    <string name="battery_status_discharging">डिस्चार्ज हो रही है</string>
-    <string name="battery_status_full">पूरी</string>
-    <string name="battery_status_not_charging">चार्ज नहीं हो रही</string>
-    <string name="battery_unknown">अज्ञात</string>
     <string name="exitApp">ऐप बंद करें</string>
     <string name="exitAppDescription">क्या आप वाकई ऐप बंद करना चाहते हैं</string>
     <string name="no">नहीं</string>
@@ -387,31 +337,10 @@
     <string name="unable_to_share_apk">APK शेयर नहीं किया जा सका</string>
     <string name="unable_to_open_app">यह ऐप नहीं खोला जा सका</string>
 
-    <string name="tool_battery_usage_desc">चुपचाप बैटरी खत्म करने वाले ऐप खोजें</string>
-    <string name="battery_usage">बैटरी ड्रेन</string>
-    <string name="battery_drain_screen_on">स्क्रीन चालू</string>
-    <string name="battery_usage_no_apps">इस दिन बैटरी नहीं खत्म हुई</string>
-    <string name="battery_usage_error">इस डिवाइस पर ड्रेन डेटा उपलब्ध नहीं है</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE, dd MMM</string>
     <string name="usage_previous_day">पिछला दिन</string>
     <string name="usage_next_day">अगला दिन</string>
-    <string name="battery_usage_app_time_hours">स्क्रीन पर %1$d घं %2$d मिन</string>
-    <string name="battery_usage_app_time_minutes">स्क्रीन पर %1$d मिन</string>
-    <string name="battery_usage_app_time_less_than_minute">स्क्रीन पर 1 मिन से कम</string>
-    <string name="battery_usage_duration_hours">%1$d घं %2$d मिन</string>
-    <string name="battery_usage_duration_minutes">%1$d मिन</string>
-    <string name="battery_usage_duration_less_than_minute">1 मिन से कम</string>
 
-    <string name="battery_drain_heavy">ज़्यादा ड्रेन</string>
-    <string name="battery_drain_moderate">मध्यम ड्रेन</string>
-    <string name="battery_drain_fine">लगभग नहीं खत्म हो रही</string>
-    <string name="battery_drain_heavy_hint">हाइबरनेट करने के लिए टैप करें</string>
-    <string name="battery_drain_other_hint">ऐप सेटिंग्स के लिए टैप करें</string>
 
-    <string name="battery_drain_ribbon_title">दिन कैसे बीता</string>
-    <string name="battery_drain_standby">स्टैंडबाय</string>
 
     <string name="tool_calendar_cleaner">कैलेंडर क्लीनर</string>
     <string name="tool_calendar_cleaner_desc">पिछले, दोहराए जाने वाले और बिना शीर्षक वाले इवेंट साफ़ करें</string>
@@ -596,8 +525,6 @@
     <string name="fix_action_compress">फ़ोटो और वीडियो कंप्रेस करें</string>
     <string name="fix_action_app_cleaner">अपने ऐप देखें</string>
     <string name="fix_action_process_manager">बैकग्राउंड ऐप रोकें</string>
-    <string name="fix_action_battery_manager">बैटरी सेटिंग्स समायोजित करें</string>
-    <string name="fix_action_battery_usage">देखें किसने बैटरी खत्म की</string>
     <string name="fix_action_app_usage">अपना स्क्रीन टाइम देखें</string>
     <string name="fix_action_app_activity">सूचना गतिविधि देखें</string>
     <string name="fix_action_data_usage">ऐप के हिसाब से डेटा उपयोग देखें</string>
@@ -614,8 +541,6 @@
     <string name="fix_feature_compress">कंप्रेसर</string>
     <string name="fix_feature_app_cleaner">ऐप मैनेजर</string>
     <string name="fix_feature_process_manager">चल रहे ऐप</string>
-    <string name="fix_feature_battery_manager">बैटरी सेटिंग्स</string>
-    <string name="fix_feature_battery_usage">बैटरी ड्रेन</string>
     <string name="fix_feature_app_usage">स्क्रीन टाइम</string>
     <string name="fix_feature_app_activity">ऐप गतिविधि</string>
     <string name="fix_feature_data_usage">डेटा उपयोग</string>
@@ -989,22 +914,6 @@
     <string name="home_hero_clean_desc">आपके स्टोरेज में कोई जंक नहीं है</string>
     <string name="home_hero_scan_again">फिर से स्कैन करें</string>
     <string name="home_hero_allow">अनुमति दें</string>
-    <string name="battery_details_title">बैटरी विवरण</string>
-    <string name="battery_selected_count">%2$d में से %1$d चुने गए</string>
-    <string name="battery_health_value">स्वास्थ्य · %1$s</string>
-    <string name="battery_power_source_value">पावर स्रोत · %1$s</string>
-    <string name="battery_applying_progress">%2$d में से %1$d सेटिंग लागू हो रही हैं</string>
-    <string name="battery_step_applied">लागू हुआ</string>
-    <string name="battery_step_applying">लागू हो रहा है…</string>
-    <string name="battery_step_waiting">प्रतीक्षा में</string>
-    <plurals name="battery_applied_count">
-        <item quantity="one">%1$d लागू हुआ</item>
-        <item quantity="other">%1$d लागू हुए</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="one">%1$d छोड़ा गया</item>
-        <item quantity="other">%1$d छोड़े गए</item>
-    </plurals>
     <string name="wa_media_label">WhatsApp मीडिया</string>
     <string name="wa_storage_share">%2$s स्टोरेज में से %1$s</string>
     <string name="wa_received_size">प्राप्त %1$s</string>
@@ -1164,8 +1073,6 @@
     <string name="am_benefit_sort">ऐप्स को आकार और आखिरी उपयोग से सॉर्ट करें</string>
     <string name="am_benefit_batch">कई ऐप्स एक साथ अनइंस्टॉल करें</string>
     <string name="pm_running_apps">बैकग्राउंड में चल रहे</string>
-    <string name="bu_stat_battery_used">बैटरी उपयोग</string>
-    <string name="bu_action_hibernate">ऐप हाइबरनेट करें</string>
     <string name="du_stat_data_used">डेटा उपयोग</string>
     <string name="du_stat_share">कुल में हिस्सा</string>
     <string name="au_stat_notifications">सूचनाएं</string>

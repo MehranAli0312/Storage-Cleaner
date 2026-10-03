@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">Αφαίρεση διπλότυπων</string>
     <string name="tool_remove_duplicate_desc">Βρείτε διπλότυπες φωτογραφίες, βίντεο και αρχεία</string>
-    <string name="tool_battery_manager">Διαχείριση μπαταρίας</string>
-    <string name="tool_battery_manager_desc">Ελέγξτε την κατάσταση και βελτιστοποιήστε τη χρήση της μπαταρίας</string>
     <string name="tool_internet_speed">Τεστ ταχύτητας internet</string>
     <string name="tool_internet_speed_desc">Μετρήστε την ταχύτητα λήψης και αποστολής</string>
     <string name="tools_section_media_files">Πολυμέσα &amp; αρχεία</string>
     <string name="tools_section_apps">Εφαρμογές</string>
-    <string name="tools_section_battery">Μπαταρία</string>
     <string name="tools_section_activity">Δραστηριότητα</string>
     <string name="tools_section_network">Δίκτυο</string>
     <string name="tools_section_calendar">Ημερολόγιο</string>
     <string name="photo_compressor">Συμπίεση φωτογραφιών</string>
-    <string name="screen_time_out">Χρόνος απενεργοποίησης οθόνης</string>
-    <string name="screen_time_out_desc">Η οθόνη θα σβήσει αυτόματα μετά από 15 δευτερόλεπτα</string>
-    <string name="sound">Ήχος</string>
-    <string name="sound_desc">Μειώστε την ένταση για εξοικονόμηση μπαταρίας</string>
-    <string name="brightness">Φωτεινότητα</string>
-    <string name="brightness_desc">Αυτόματη προσαρμογή φωτεινότητας οθόνης</string>
-    <string name="vibration">Δόνηση</string>
-    <string name="vibration_desc">Απενεργοποιήστε τη δόνηση για μεγαλύτερη διάρκεια μπαταρίας</string>
 
-    <string name="battery_successful">Η βελτιστοποίηση ολοκληρώθηκε</string>
-    <string name="battery_successful_desc">Οι επιλεγμένες ρυθμίσεις μπαταρίας εφαρμόστηκαν</string>
-    <string name="battery_information">Πληροφορίες μπαταρίας</string>
-    <string name="battery_health">Υγεία μπαταρίας</string>
-    <string name="battery_temperature">Θερμοκρασία</string>
-    <string name="battery_voltage">Τάση</string>
-    <string name="battery_capacity">Χωρητικότητα</string>
-    <string name="battery_level">Στάθμη μπαταρίας</string>
-    <string name="battery_status">Κατάσταση</string>
-    <string name="battery_power">Τροφοδοσία</string>
-    <string name="battery_technology">Τεχνολογία</string>
-    <string name="battery_current">Ρεύμα</string>
-    <string name="battery_optimize_now">Βελτιστοποίηση τώρα</string>
-    <string name="battery_optimizing">Βελτιστοποίηση…</string>
-    <string name="battery_select_steps">Επιλέξτε βήματα βελτιστοποίησης</string>
-    <string name="battery_tips_title">Συμβουλές μπαταρίας</string>
-    <string name="battery_tip_low">Χαμηλή μπαταρία — βελτιστοποιήστε τις ρυθμίσεις και μειώστε τη χρήση της οθόνης</string>
-    <string name="battery_tip_high_temp">Η συσκευή είναι ζεστή — αποσυνδέστε τον φορτιστή και κλείστε βαριές εφαρμογές για να κρυώσει</string>
-    <string name="battery_tip_low_temp">Η μπαταρία είναι κρύα — χρησιμοποιήστε τη συσκευή σε θερμοκρασία δωματίου</string>
-    <string name="battery_tip_power_saving">Λειτουργία με μπαταρία — ενεργοποιήστε τη βελτιστοποίηση για εξοικονόμηση ενέργειας</string>
-    <string name="battery_tip_brightness">Μειώστε τη φωτεινότητα ή χρησιμοποιήστε αυτόματη φωτεινότητα για εξοικονόμηση ενέργειας</string>
-    <string name="battery_tip_background">Περιορίστε τις εφαρμογές παρασκηνίου και τον συγχρονισμό</string>
-    <string name="battery_step_skipped">Παραλείφθηκε (απαιτείται άδεια)</string>
-    <string name="battery_health_cold">Κρύα</string>
-    <string name="battery_health_dead">Νεκρή</string>
-    <string name="battery_health_good">Καλή</string>
-    <string name="battery_health_overheat">Υπερθέρμανση</string>
-    <string name="battery_health_over_voltage">Υπέρταση</string>
-    <string name="battery_health_failure">Βλάβη</string>
-    <string name="battery_power_unplugged">Αποσυνδεδεμένο</string>
-    <string name="battery_power_ac">Φόρτιση (AC)</string>
-    <string name="battery_power_usb">Φόρτιση (USB)</string>
-    <string name="battery_power_wireless">Φόρτιση (ασύρματη)</string>
-    <string name="battery_power_plugged">Συνδεδεμένο</string>
-    <string name="battery_status_charging">Φορτίζει</string>
-    <string name="battery_status_discharging">Αποφορτίζεται</string>
-    <string name="battery_status_full">Πλήρης</string>
-    <string name="battery_status_not_charging">Δεν φορτίζει</string>
-    <string name="battery_unknown">Άγνωστο</string>
     <string name="exitApp">Έξοδος από την εφαρμογή</string>
     <string name="exitAppDescription">Θέλετε σίγουρα να βγείτε από την εφαρμογή</string>
     <string name="no">Όχι</string>
@@ -387,31 +337,10 @@
     <string name="unable_to_share_apk">Δεν ήταν δυνατή η κοινή χρήση του APK</string>
     <string name="unable_to_open_app">Δεν ήταν δυνατό το άνοιγμα αυτής της εφαρμογής</string>
 
-    <string name="tool_battery_usage_desc">Βρείτε τις εφαρμογές που αδειάζουν αθόρυβα την μπαταρία</string>
-    <string name="battery_usage">Κατανάλωση μπαταρίας</string>
-    <string name="battery_drain_screen_on">Οθόνη ενεργή</string>
-    <string name="battery_usage_no_apps">Τίποτα δεν κατανάλωσε μπαταρία αυτή την ημέρα</string>
-    <string name="battery_usage_error">Τα δεδομένα κατανάλωσης δεν είναι διαθέσιμα σε αυτή τη συσκευή</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE, dd MMM</string>
     <string name="usage_previous_day">Προηγούμενη ημέρα</string>
     <string name="usage_next_day">Επόμενη ημέρα</string>
-    <string name="battery_usage_app_time_hours">%1$d ώ %2$d λεπ στην οθόνη</string>
-    <string name="battery_usage_app_time_minutes">%1$d λεπ στην οθόνη</string>
-    <string name="battery_usage_app_time_less_than_minute">Λιγότερο από 1 λεπ στην οθόνη</string>
-    <string name="battery_usage_duration_hours">%1$d ώ %2$d λεπ</string>
-    <string name="battery_usage_duration_minutes">%1$d λεπ</string>
-    <string name="battery_usage_duration_less_than_minute">Λιγότερο από 1 λεπ</string>
 
-    <string name="battery_drain_heavy">Υψηλή κατανάλωση</string>
-    <string name="battery_drain_moderate">Μέτρια κατανάλωση</string>
-    <string name="battery_drain_fine">Σχεδόν χωρίς κατανάλωση</string>
-    <string name="battery_drain_heavy_hint">Πατήστε για αδρανοποίηση</string>
-    <string name="battery_drain_other_hint">Πατήστε για ρυθμίσεις εφαρμογής</string>
 
-    <string name="battery_drain_ribbon_title">Πώς πέρασε η ημέρα</string>
-    <string name="battery_drain_standby">Αναμονή</string>
 
     <string name="tool_calendar_cleaner">Καθαρισμός ημερολογίου</string>
     <string name="tool_calendar_cleaner_desc">Καθαρίστε παρελθόντα, επαναλαμβανόμενα και χωρίς τίτλο συμβάντα</string>
@@ -596,8 +525,6 @@
     <string name="fix_action_compress">Συμπίεση φωτογραφιών και βίντεο</string>
     <string name="fix_action_app_cleaner">Ελέγξτε τις εφαρμογές σας</string>
     <string name="fix_action_process_manager">Διακοπή εφαρμογών παρασκηνίου</string>
-    <string name="fix_action_battery_manager">Προσαρμογή ρυθμίσεων μπαταρίας</string>
-    <string name="fix_action_battery_usage">Δείτε τι άδειασε την μπαταρία</string>
     <string name="fix_action_app_usage">Δείτε τον χρόνο οθόνης</string>
     <string name="fix_action_app_activity">Δείτε δραστηριότητα ειδοποιήσεων</string>
     <string name="fix_action_data_usage">Δείτε χρήση δεδομένων ανά εφαρμογή</string>
@@ -614,8 +541,6 @@
     <string name="fix_feature_compress">Συμπιεστής</string>
     <string name="fix_feature_app_cleaner">Διαχειριστής εφαρμογών</string>
     <string name="fix_feature_process_manager">Εφαρμογές σε λειτουργία</string>
-    <string name="fix_feature_battery_manager">Ρυθμίσεις μπαταρίας</string>
-    <string name="fix_feature_battery_usage">Κατανάλωση μπαταρίας</string>
     <string name="fix_feature_app_usage">Χρόνος οθόνης</string>
     <string name="fix_feature_app_activity">Δραστηριότητα εφαρμογής</string>
     <string name="fix_feature_data_usage">Χρήση δεδομένων</string>
@@ -989,22 +914,6 @@
     <string name="home_hero_clean_desc">Ο αποθηκευτικός χώρος σας δεν έχει άχρηστα αρχεία</string>
     <string name="home_hero_scan_again">Νέα σάρωση</string>
     <string name="home_hero_allow">Επιτρέπεται</string>
-    <string name="battery_details_title">Λεπτομέρειες μπαταρίας</string>
-    <string name="battery_selected_count">%1$d από %2$d επιλεγμένα</string>
-    <string name="battery_health_value">Υγεία · %1$s</string>
-    <string name="battery_power_source_value">Πηγή ενέργειας · %1$s</string>
-    <string name="battery_applying_progress">Εφαρμογή %1$d από %2$d ρυθμίσεων</string>
-    <string name="battery_step_applied">Εφαρμόστηκε</string>
-    <string name="battery_step_applying">Εφαρμογή…</string>
-    <string name="battery_step_waiting">Αναμονή</string>
-    <plurals name="battery_applied_count">
-        <item quantity="one">%1$d εφαρμόστηκε</item>
-        <item quantity="other">%1$d εφαρμόστηκαν</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="one">%1$d παραλείφθηκε</item>
-        <item quantity="other">%1$d παραλείφθηκαν</item>
-    </plurals>
     <string name="wa_media_label">Πολυμέσα WhatsApp</string>
     <string name="wa_storage_share">%1$s από %2$s αποθηκευτικού χώρου</string>
     <string name="wa_received_size">Ληφθέντα %1$s</string>
@@ -1164,8 +1073,6 @@
     <string name="am_benefit_sort">Ταξινόμηση εφαρμογών κατά μέγεθος και τελευταία χρήση</string>
     <string name="am_benefit_batch">Απεγκαταστήστε πολλές εφαρμογές με μία κίνηση</string>
     <string name="pm_running_apps">Εκτέλεση στο παρασκήνιο</string>
-    <string name="bu_stat_battery_used">Χρήση μπαταρίας</string>
-    <string name="bu_action_hibernate">Αδράνεια εφαρμογής</string>
     <string name="du_stat_data_used">Χρήση δεδομένων</string>
     <string name="du_stat_share">Ποσοστό του συνόλου</string>
     <string name="au_stat_notifications">Ειδοποιήσεις</string>

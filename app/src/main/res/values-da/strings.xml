@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">Fjern dubletter</string>
     <string name="tool_remove_duplicate_desc">Find dublerede billeder, videoer &amp; filer</string>
-    <string name="tool_battery_manager">Batterihåndtering</string>
-    <string name="tool_battery_manager_desc">Overvåg tilstand, og optimer batteriforbruget</string>
     <string name="tool_internet_speed">Internethastighedstest</string>
     <string name="tool_internet_speed_desc">Test din download- og uploadhastighed</string>
     <string name="tools_section_media_files">Medier &amp; filer</string>
     <string name="tools_section_apps">Apps</string>
-    <string name="tools_section_battery">Batteri</string>
     <string name="tools_section_activity">Aktivitet</string>
     <string name="tools_section_network">Netværk</string>
     <string name="tools_section_calendar">Kalender</string>
     <string name="photo_compressor">Billedkomprimering</string>
-    <string name="screen_time_out">Skærmtimeout</string>
-    <string name="screen_time_out_desc">Skærmen slukker automatisk efter 15 sekunder</string>
-    <string name="sound">Lyd</string>
-    <string name="sound_desc">Skru ned for lyden for at spare på batteriet</string>
-    <string name="brightness">Lysstyrke</string>
-    <string name="brightness_desc">Justér skærmens lysstyrke automatisk</string>
-    <string name="vibration">Vibration</string>
-    <string name="vibration_desc">Slå vibration fra for at forlænge batteriets levetid</string>
 
-    <string name="battery_successful">Optimering fuldført</string>
-    <string name="battery_successful_desc">De valgte batteriindstillinger er anvendt</string>
-    <string name="battery_information">Batterioplysninger</string>
-    <string name="battery_health">Batteritilstand</string>
-    <string name="battery_temperature">Temperatur</string>
-    <string name="battery_voltage">Spænding</string>
-    <string name="battery_capacity">Kapacitet</string>
-    <string name="battery_level">Batteriniveau</string>
-    <string name="battery_status">Status</string>
-    <string name="battery_power">Strømkilde</string>
-    <string name="battery_technology">Teknologi</string>
-    <string name="battery_current">Strømforbrug</string>
-    <string name="battery_optimize_now">Optimer nu</string>
-    <string name="battery_optimizing">Optimerer…</string>
-    <string name="battery_select_steps">Vælg optimeringer</string>
-    <string name="battery_tips_title">Batteritips</string>
-    <string name="battery_tip_low">Lavt batteri — optimer indstillinger, og brug skærmen mindre</string>
-    <string name="battery_tip_high_temp">Enheden er varm — tag opladeren ud, luk tunge apps, og lad den køle af</string>
-    <string name="battery_tip_low_temp">Batteriet er koldt — hold telefonen ved stuetemperatur</string>
-    <string name="battery_tip_power_saving">Kører på batteri — aktivér optimering for at spare strøm</string>
-    <string name="battery_tip_brightness">Sænk lysstyrken, eller brug automatisk lysstyrke for at spare strøm</string>
-    <string name="battery_tip_background">Begræns baggrundsapps og synkronisering for at forlænge batteritiden</string>
-    <string name="battery_step_skipped">Sprunget over (tilladelse kræves)</string>
-    <string name="battery_health_cold">Kold</string>
-    <string name="battery_health_dead">Defekt</string>
-    <string name="battery_health_good">God</string>
-    <string name="battery_health_overheat">Overophedet</string>
-    <string name="battery_health_over_voltage">Overspænding</string>
-    <string name="battery_health_failure">Fejl</string>
-    <string name="battery_power_unplugged">Ikke tilsluttet</string>
-    <string name="battery_power_ac">Oplader (strøm)</string>
-    <string name="battery_power_usb">Oplader (USB)</string>
-    <string name="battery_power_wireless">Oplader (trådløst)</string>
-    <string name="battery_power_plugged">Tilsluttet</string>
-    <string name="battery_status_charging">Oplader</string>
-    <string name="battery_status_discharging">Aflader</string>
-    <string name="battery_status_full">Fuldt opladet</string>
-    <string name="battery_status_not_charging">Oplader ikke</string>
-    <string name="battery_unknown">Ukendt</string>
     <string name="exitApp">Afslut app</string>
     <string name="exitAppDescription">Vil du virkelig lukke appen</string>
     <string name="no">Nej</string>
@@ -387,31 +337,10 @@
     <string name="unable_to_share_apk">APK-filen kunne ikke deles</string>
     <string name="unable_to_open_app">Denne app kunne ikke åbnes</string>
 
-    <string name="tool_battery_usage_desc">Find de apps, der i det stille dræner dit batteri</string>
-    <string name="battery_usage">Batteriforbrug</string>
-    <string name="battery_drain_screen_on">Skærm tændt</string>
-    <string name="battery_usage_no_apps">Intet brugte batteriet på denne dag</string>
-    <string name="battery_usage_error">Forbrugsdata er ikke tilgængelige på denne enhed</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE d. MMM</string>
     <string name="usage_previous_day">Forrige dag</string>
     <string name="usage_next_day">Næste dag</string>
-    <string name="battery_usage_app_time_hours">%1$d t %2$d min på skærmen</string>
-    <string name="battery_usage_app_time_minutes">%1$d min på skærmen</string>
-    <string name="battery_usage_app_time_less_than_minute">Under 1 min på skærmen</string>
-    <string name="battery_usage_duration_hours">%1$d t %2$d min</string>
-    <string name="battery_usage_duration_minutes">%1$d min</string>
-    <string name="battery_usage_duration_less_than_minute">Under 1 min</string>
 
-    <string name="battery_drain_heavy">Højt forbrug</string>
-    <string name="battery_drain_moderate">Moderat forbrug</string>
-    <string name="battery_drain_fine">Næsten intet forbrug</string>
-    <string name="battery_drain_heavy_hint">Tryk for at sætte i dvale</string>
-    <string name="battery_drain_other_hint">Tryk for appindstillinger</string>
 
-    <string name="battery_drain_ribbon_title">Sådan blev dagen brugt</string>
-    <string name="battery_drain_standby">Standby</string>
 
     <string name="tool_calendar_cleaner">Kalenderoprydning</string>
     <string name="tool_calendar_cleaner_desc">Ryd tidligere, gentagne og unavngivne begivenheder</string>
@@ -596,8 +525,6 @@
     <string name="fix_action_compress">Komprimer billeder og videoer</string>
     <string name="fix_action_app_cleaner">Gennemgå dine apps</string>
     <string name="fix_action_process_manager">Stop baggrundsapps</string>
-    <string name="fix_action_battery_manager">Justér batteriindstillinger</string>
-    <string name="fix_action_battery_usage">Se, hvad der brugte batteriet</string>
     <string name="fix_action_app_usage">Se din skærmtid</string>
     <string name="fix_action_app_activity">Se notifikationsaktivitet</string>
     <string name="fix_action_data_usage">Se dataforbrug pr. app</string>
@@ -614,8 +541,6 @@
     <string name="fix_feature_compress">Komprimering</string>
     <string name="fix_feature_app_cleaner">App-håndtering</string>
     <string name="fix_feature_process_manager">Kørende apps</string>
-    <string name="fix_feature_battery_manager">Batteriindstillinger</string>
-    <string name="fix_feature_battery_usage">Batteriforbrug</string>
     <string name="fix_feature_app_usage">Skærmtid</string>
     <string name="fix_feature_app_activity">Appaktivitet</string>
     <string name="fix_feature_data_usage">Dataforbrug</string>
@@ -989,22 +914,6 @@
     <string name="home_hero_clean_desc">Dit lager er fri for skrald</string>
     <string name="home_hero_scan_again">Scan igen</string>
     <string name="home_hero_allow">Tillad</string>
-    <string name="battery_details_title">Batteridetaljer</string>
-    <string name="battery_selected_count">%1$d af %2$d valgt</string>
-    <string name="battery_health_value">Tilstand · %1$s</string>
-    <string name="battery_power_source_value">Strømkilde · %1$s</string>
-    <string name="battery_applying_progress">Anvender %1$d af %2$d indstillinger</string>
-    <string name="battery_step_applied">Anvendt</string>
-    <string name="battery_step_applying">Anvender…</string>
-    <string name="battery_step_waiting">Venter</string>
-    <plurals name="battery_applied_count">
-        <item quantity="one">%1$d anvendt</item>
-        <item quantity="other">%1$d anvendt</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="one">%1$d sprunget over</item>
-        <item quantity="other">%1$d sprunget over</item>
-    </plurals>
     <string name="wa_media_label">WhatsApp-medier</string>
     <string name="wa_storage_share">%1$s af %2$s lager</string>
     <string name="wa_received_size">Modtaget %1$s</string>
@@ -1164,8 +1073,6 @@
     <string name="am_benefit_sort">Sortér apps efter størrelse og seneste brug</string>
     <string name="am_benefit_batch">Afinstaller flere apps på én gang</string>
     <string name="pm_running_apps">Kører i baggrunden</string>
-    <string name="bu_stat_battery_used">Batteriforbrug</string>
-    <string name="bu_action_hibernate">Sæt app i dvale</string>
     <string name="du_stat_data_used">Dataforbrug</string>
     <string name="du_stat_share">Andel af total</string>
     <string name="au_stat_notifications">Notifikationer</string>

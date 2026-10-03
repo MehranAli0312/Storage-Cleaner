@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">Xóa trùng lặp</string>
     <string name="tool_remove_duplicate_desc">Tìm ảnh, video và tệp trùng lặp</string>
-    <string name="tool_battery_manager">Quản lý pin</string>
-    <string name="tool_battery_manager_desc">Kiểm tra trạng thái và tối ưu mức dùng pin</string>
     <string name="tool_internet_speed">Kiểm tra tốc độ Internet</string>
     <string name="tool_internet_speed_desc">Đo tốc độ tải xuống và tải lên của bạn</string>
     <string name="tools_section_media_files">Đa phương tiện &amp; tệp</string>
     <string name="tools_section_apps">Ứng dụng</string>
-    <string name="tools_section_battery">Pin</string>
     <string name="tools_section_activity">Hoạt động</string>
     <string name="tools_section_network">Mạng</string>
     <string name="tools_section_calendar">Lịch</string>
     <string name="photo_compressor">Nén ảnh</string>
-    <string name="screen_time_out">Thời gian tắt màn hình</string>
-    <string name="screen_time_out_desc">Màn hình sẽ tự tắt sau 15 giây</string>
-    <string name="sound">Âm thanh</string>
-    <string name="sound_desc">Giảm âm lượng để tiết kiệm pin</string>
-    <string name="brightness">Độ sáng</string>
-    <string name="brightness_desc">Tự động điều chỉnh độ sáng màn hình</string>
-    <string name="vibration">Rung</string>
-    <string name="vibration_desc">Tắt rung để kéo dài thời lượng pin</string>
 
-    <string name="battery_successful">Đã tối ưu xong</string>
-    <string name="battery_successful_desc">Các cài đặt pin bạn chọn đã được áp dụng</string>
-    <string name="battery_information">Thông tin pin</string>
-    <string name="battery_health">Tình trạng pin</string>
-    <string name="battery_temperature">Nhiệt độ</string>
-    <string name="battery_voltage">Điện áp</string>
-    <string name="battery_capacity">Dung lượng</string>
-    <string name="battery_level">Mức pin</string>
-    <string name="battery_status">Trạng thái</string>
-    <string name="battery_power">Nguồn</string>
-    <string name="battery_technology">Công nghệ</string>
-    <string name="battery_current">Dòng điện</string>
-    <string name="battery_optimize_now">Tối ưu ngay</string>
-    <string name="battery_optimizing">Đang tối ưu…</string>
-    <string name="battery_select_steps">Chọn các bước tối ưu</string>
-    <string name="battery_tips_title">Mẹo về pin</string>
-    <string name="battery_tip_low">Pin yếu — tối ưu cài đặt và giảm thời gian dùng màn hình</string>
-    <string name="battery_tip_high_temp">Thiết bị đang nóng — rút sạc và đóng các ứng dụng nặng để làm mát</string>
-    <string name="battery_tip_low_temp">Pin đang lạnh — hãy dùng thiết bị ở nhiệt độ phòng</string>
-    <string name="battery_tip_power_saving">Đang dùng pin — bật tối ưu để tiết kiệm năng lượng</string>
-    <string name="battery_tip_brightness">Giảm độ sáng hoặc dùng độ sáng tự động để tiết kiệm năng lượng</string>
-    <string name="battery_tip_background">Hạn chế ứng dụng chạy nền và đồng bộ hóa</string>
-    <string name="battery_step_skipped">Đã bỏ qua (cần quyền)</string>
-    <string name="battery_health_cold">Lạnh</string>
-    <string name="battery_health_dead">Hỏng</string>
-    <string name="battery_health_good">Tốt</string>
-    <string name="battery_health_overheat">Quá nóng</string>
-    <string name="battery_health_over_voltage">Quá điện áp</string>
-    <string name="battery_health_failure">Lỗi</string>
-    <string name="battery_power_unplugged">Chưa cắm sạc</string>
-    <string name="battery_power_ac">Đang sạc (AC)</string>
-    <string name="battery_power_usb">Đang sạc (USB)</string>
-    <string name="battery_power_wireless">Đang sạc (không dây)</string>
-    <string name="battery_power_plugged">Đã cắm sạc</string>
-    <string name="battery_status_charging">Đang sạc</string>
-    <string name="battery_status_discharging">Đang xả</string>
-    <string name="battery_status_full">Đầy</string>
-    <string name="battery_status_not_charging">Không sạc</string>
-    <string name="battery_unknown">Không rõ</string>
     <string name="exitApp">Thoát ứng dụng</string>
     <string name="exitAppDescription">Bạn có chắc muốn thoát ứng dụng không</string>
     <string name="no">Không</string>
@@ -386,31 +336,10 @@
     <string name="unable_to_share_apk">Không thể chia sẻ tệp APK</string>
     <string name="unable_to_open_app">Không thể mở ứng dụng này</string>
 
-    <string name="tool_battery_usage_desc">Tìm ứng dụng đang âm thầm hao pin</string>
-    <string name="battery_usage">Hao pin</string>
-    <string name="battery_drain_screen_on">Màn hình bật</string>
-    <string name="battery_usage_no_apps">Không có gì hao pin trong ngày này</string>
-    <string name="battery_usage_error">Dữ liệu hao pin không có trên thiết bị này</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE, dd/MM</string>
     <string name="usage_previous_day">Ngày trước</string>
     <string name="usage_next_day">Ngày sau</string>
-    <string name="battery_usage_app_time_hours">%1$d giờ %2$d phút trên màn hình</string>
-    <string name="battery_usage_app_time_minutes">%1$d phút trên màn hình</string>
-    <string name="battery_usage_app_time_less_than_minute">Dưới 1 phút trên màn hình</string>
-    <string name="battery_usage_duration_hours">%1$d giờ %2$d phút</string>
-    <string name="battery_usage_duration_minutes">%1$d phút</string>
-    <string name="battery_usage_duration_less_than_minute">Dưới 1 phút</string>
 
-    <string name="battery_drain_heavy">Hao nhiều</string>
-    <string name="battery_drain_moderate">Hao vừa</string>
-    <string name="battery_drain_fine">Hầu như không hao</string>
-    <string name="battery_drain_heavy_hint">Nhấn để ngủ đông</string>
-    <string name="battery_drain_other_hint">Nhấn để mở cài đặt ứng dụng</string>
 
-    <string name="battery_drain_ribbon_title">Ngày đã dùng như thế nào</string>
-    <string name="battery_drain_standby">Chờ</string>
 
     <string name="tool_calendar_cleaner">Dọn lịch</string>
     <string name="tool_calendar_cleaner_desc">Xóa sự kiện cũ, lặp lại và không có tiêu đề</string>
@@ -595,8 +524,6 @@
     <string name="fix_action_compress">Nén ảnh và video</string>
     <string name="fix_action_app_cleaner">Xem lại ứng dụng</string>
     <string name="fix_action_process_manager">Dừng ứng dụng nền</string>
-    <string name="fix_action_battery_manager">Điều chỉnh cài đặt pin</string>
-    <string name="fix_action_battery_usage">Xem thứ gì đã hao pin</string>
     <string name="fix_action_app_usage">Xem thời gian màn hình</string>
     <string name="fix_action_app_activity">Xem hoạt động thông báo</string>
     <string name="fix_action_data_usage">Xem dùng dữ liệu theo ứng dụng</string>
@@ -613,8 +540,6 @@
     <string name="fix_feature_compress">Trình nén</string>
     <string name="fix_feature_app_cleaner">Quản lý ứng dụng</string>
     <string name="fix_feature_process_manager">Ứng dụng đang chạy</string>
-    <string name="fix_feature_battery_manager">Cài đặt pin</string>
-    <string name="fix_feature_battery_usage">Hao pin</string>
     <string name="fix_feature_app_usage">Thời gian màn hình</string>
     <string name="fix_feature_app_activity">Hoạt động ứng dụng</string>
     <string name="fix_feature_data_usage">Dùng dữ liệu</string>
@@ -974,20 +899,6 @@
     <string name="home_hero_clean_desc">Bộ nhớ của bạn không có rác</string>
     <string name="home_hero_scan_again">Quét lại</string>
     <string name="home_hero_allow">Cho phép</string>
-    <string name="battery_details_title">Chi tiết pin</string>
-    <string name="battery_selected_count">Đã chọn %1$d/%2$d</string>
-    <string name="battery_health_value">Tình trạng · %1$s</string>
-    <string name="battery_power_source_value">Nguồn điện · %1$s</string>
-    <string name="battery_applying_progress">Đang áp dụng %1$d/%2$d cài đặt</string>
-    <string name="battery_step_applied">Đã áp dụng</string>
-    <string name="battery_step_applying">Đang áp dụng…</string>
-    <string name="battery_step_waiting">Đang chờ</string>
-    <plurals name="battery_applied_count">
-        <item quantity="other">Đã áp dụng %1$d</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="other">Đã bỏ qua %1$d</item>
-    </plurals>
     <string name="wa_media_label">Phương tiện WhatsApp</string>
     <string name="wa_storage_share">%1$s trên %2$s bộ nhớ</string>
     <string name="wa_received_size">Đã nhận %1$s</string>
@@ -1132,8 +1043,6 @@
     <string name="am_benefit_sort">Sắp xếp ứng dụng theo dung lượng và lần dùng cuối</string>
     <string name="am_benefit_batch">Gỡ nhiều ứng dụng cùng lúc</string>
     <string name="pm_running_apps">Đang chạy nền</string>
-    <string name="bu_stat_battery_used">Pin đã dùng</string>
-    <string name="bu_action_hibernate">Ngủ đông ứng dụng</string>
     <string name="du_stat_data_used">Dữ liệu đã dùng</string>
     <string name="du_stat_share">Tỷ lệ trên tổng</string>
     <string name="au_stat_notifications">Thông báo</string>

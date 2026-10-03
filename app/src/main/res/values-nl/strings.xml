@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">Dubbele verwijderen</string>
     <string name="tool_remove_duplicate_desc">Vind dubbele foto\'s, video\'s en bestanden</string>
-    <string name="tool_battery_manager">Batterijbeheer</string>
-    <string name="tool_battery_manager_desc">Bekijk de status en optimaliseer het batterijgebruik</string>
     <string name="tool_internet_speed">Internetsnelheidstest</string>
     <string name="tool_internet_speed_desc">Meet je download- en uploadsnelheid</string>
     <string name="tools_section_media_files">Media &amp; bestanden</string>
     <string name="tools_section_apps">Apps</string>
-    <string name="tools_section_battery">Batterij</string>
     <string name="tools_section_activity">Activiteit</string>
     <string name="tools_section_network">Netwerk</string>
     <string name="tools_section_calendar">Agenda</string>
     <string name="photo_compressor">Fotocompressor</string>
-    <string name="screen_time_out">Time-out scherm</string>
-    <string name="screen_time_out_desc">Het scherm gaat na 15 seconden automatisch uit</string>
-    <string name="sound">Geluid</string>
-    <string name="sound_desc">Verlaag het volume om batterij te besparen</string>
-    <string name="brightness">Helderheid</string>
-    <string name="brightness_desc">Pas de schermhelderheid automatisch aan</string>
-    <string name="vibration">Trillen</string>
-    <string name="vibration_desc">Zet trillen uit voor een langere batterijduur</string>
 
-    <string name="battery_successful">Optimalisatie voltooid</string>
-    <string name="battery_successful_desc">Je geselecteerde batterij-instellingen zijn toegepast</string>
-    <string name="battery_information">Batterijgegevens</string>
-    <string name="battery_health">Batterijconditie</string>
-    <string name="battery_temperature">Temperatuur</string>
-    <string name="battery_voltage">Spanning</string>
-    <string name="battery_capacity">Capaciteit</string>
-    <string name="battery_level">Batterijniveau</string>
-    <string name="battery_status">Status</string>
-    <string name="battery_power">Voeding</string>
-    <string name="battery_technology">Technologie</string>
-    <string name="battery_current">Stroom</string>
-    <string name="battery_optimize_now">Nu optimaliseren</string>
-    <string name="battery_optimizing">Optimaliseren…</string>
-    <string name="battery_select_steps">Optimalisatiestappen kiezen</string>
-    <string name="battery_tips_title">Batterijtips</string>
-    <string name="battery_tip_low">Batterij bijna leeg — optimaliseer je instellingen en gebruik het scherm minder</string>
-    <string name="battery_tip_high_temp">Je apparaat is warm — koppel de lader los en sluit zware apps om af te koelen</string>
-    <string name="battery_tip_low_temp">Batterij is koud — gebruik het apparaat op kamertemperatuur</string>
-    <string name="battery_tip_power_saving">Op batterij — schakel optimalisatie in om stroom te besparen</string>
-    <string name="battery_tip_brightness">Verlaag de helderheid of gebruik automatische helderheid om stroom te besparen</string>
-    <string name="battery_tip_background">Beperk achtergrondapps en synchronisatie voor een langere batterijduur</string>
-    <string name="battery_step_skipped">Overgeslagen (toestemming nodig)</string>
-    <string name="battery_health_cold">Koud</string>
-    <string name="battery_health_dead">Defect</string>
-    <string name="battery_health_good">Goed</string>
-    <string name="battery_health_overheat">Oververhit</string>
-    <string name="battery_health_over_voltage">Overspanning</string>
-    <string name="battery_health_failure">Storing</string>
-    <string name="battery_power_unplugged">Niet aangesloten</string>
-    <string name="battery_power_ac">Opladen (netstroom)</string>
-    <string name="battery_power_usb">Opladen (USB)</string>
-    <string name="battery_power_wireless">Opladen (draadloos)</string>
-    <string name="battery_power_plugged">Aangesloten</string>
-    <string name="battery_status_charging">Opladen</string>
-    <string name="battery_status_discharging">Ontladen</string>
-    <string name="battery_status_full">Vol</string>
-    <string name="battery_status_not_charging">Niet aan het opladen</string>
-    <string name="battery_unknown">Onbekend</string>
     <string name="exitApp">App afsluiten</string>
     <string name="exitAppDescription">Weet je zeker dat je de app wilt afsluiten</string>
     <string name="no">Nee</string>
@@ -387,31 +337,10 @@
     <string name="unable_to_share_apk">Kan APK niet delen</string>
     <string name="unable_to_open_app">Kan deze app niet openen</string>
 
-    <string name="tool_battery_usage_desc">Vind de apps die stilletjes je batterij leegtrekken</string>
-    <string name="battery_usage">Batterijverbruik</string>
-    <string name="battery_drain_screen_on">Scherm aan</string>
-    <string name="battery_usage_no_apps">Op deze dag heeft niets de batterij verbruikt</string>
-    <string name="battery_usage_error">Verbruiksgegevens zijn niet beschikbaar op dit apparaat</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE d MMM</string>
     <string name="usage_previous_day">Vorige dag</string>
     <string name="usage_next_day">Volgende dag</string>
-    <string name="battery_usage_app_time_hours">%1$d u %2$d min op scherm</string>
-    <string name="battery_usage_app_time_minutes">%1$d min op scherm</string>
-    <string name="battery_usage_app_time_less_than_minute">Minder dan 1 min op scherm</string>
-    <string name="battery_usage_duration_hours">%1$d u %2$d min</string>
-    <string name="battery_usage_duration_minutes">%1$d min</string>
-    <string name="battery_usage_duration_less_than_minute">Minder dan 1 min</string>
 
-    <string name="battery_drain_heavy">Hoog verbruik</string>
-    <string name="battery_drain_moderate">Gemiddeld verbruik</string>
-    <string name="battery_drain_fine">Nauwelijks verbruik</string>
-    <string name="battery_drain_heavy_hint">Tik om te laten sluimeren</string>
-    <string name="battery_drain_other_hint">Tik voor app-instellingen</string>
 
-    <string name="battery_drain_ribbon_title">Hoe de dag is besteed</string>
-    <string name="battery_drain_standby">Stand-by</string>
 
     <string name="tool_calendar_cleaner">Agenda opruimen</string>
     <string name="tool_calendar_cleaner_desc">Wis oude, terugkerende en naamloze afspraken</string>
@@ -596,8 +525,6 @@
     <string name="fix_action_compress">Foto\'s en video\'s comprimeren</string>
     <string name="fix_action_app_cleaner">Je apps bekijken</string>
     <string name="fix_action_process_manager">Achtergrondapps stoppen</string>
-    <string name="fix_action_battery_manager">Batterij-instellingen aanpassen</string>
-    <string name="fix_action_battery_usage">Bekijk wat de batterij verbruikte</string>
     <string name="fix_action_app_usage">Bekijk je schermtijd</string>
     <string name="fix_action_app_activity">Bekijk meldingsactiviteit</string>
     <string name="fix_action_data_usage">Bekijk dataverbruik per app</string>
@@ -614,8 +541,6 @@
     <string name="fix_feature_compress">Compressor</string>
     <string name="fix_feature_app_cleaner">Appbeheer</string>
     <string name="fix_feature_process_manager">Actieve apps</string>
-    <string name="fix_feature_battery_manager">Batterij-instellingen</string>
-    <string name="fix_feature_battery_usage">Batterijverbruik</string>
     <string name="fix_feature_app_usage">Schermtijd</string>
     <string name="fix_feature_app_activity">Appactiviteit</string>
     <string name="fix_feature_data_usage">Dataverbruik</string>
@@ -989,22 +914,6 @@
     <string name="home_hero_clean_desc">Je opslag is vrij van rommel</string>
     <string name="home_hero_scan_again">Opnieuw scannen</string>
     <string name="home_hero_allow">Toestaan</string>
-    <string name="battery_details_title">Batterijdetails</string>
-    <string name="battery_selected_count">%1$d van %2$d geselecteerd</string>
-    <string name="battery_health_value">Gezondheid · %1$s</string>
-    <string name="battery_power_source_value">Stroombron · %1$s</string>
-    <string name="battery_applying_progress">Instelling %1$d van %2$d toepassen</string>
-    <string name="battery_step_applied">Toegepast</string>
-    <string name="battery_step_applying">Toepassen…</string>
-    <string name="battery_step_waiting">Wachten</string>
-    <plurals name="battery_applied_count">
-        <item quantity="one">%1$d toegepast</item>
-        <item quantity="other">%1$d toegepast</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="one">%1$d overgeslagen</item>
-        <item quantity="other">%1$d overgeslagen</item>
-    </plurals>
     <string name="wa_media_label">WhatsApp-media</string>
     <string name="wa_storage_share">%1$s van %2$s opslag</string>
     <string name="wa_received_size">Ontvangen %1$s</string>
@@ -1164,8 +1073,6 @@
     <string name="am_benefit_sort">Sorteer apps op grootte en laatste gebruik</string>
     <string name="am_benefit_batch">Verwijder meerdere apps in één keer</string>
     <string name="pm_running_apps">Actief op de achtergrond</string>
-    <string name="bu_stat_battery_used">Batterijverbruik</string>
-    <string name="bu_action_hibernate">App in slaapstand</string>
     <string name="du_stat_data_used">Dataverbruik</string>
     <string name="du_stat_share">Aandeel van totaal</string>
     <string name="au_stat_notifications">Meldingen</string>

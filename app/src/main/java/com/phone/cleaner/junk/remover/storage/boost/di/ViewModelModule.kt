@@ -4,8 +4,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllDocumentViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppActivityViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AppUsageDetailViewModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryUsageViewModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BatteryViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CalendarCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CleanerProcessingViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DataUsageViewModel
@@ -69,13 +67,6 @@ val viewModelModule = module {
             cleanerSession = get(),
         )
     }
-    viewModel {
-        BatteryViewModel(
-            getBatteryInfoUseCase = get(),
-            optimizeBatteryStepsUseCase = get(),
-        )
-    }
-    viewModel { BatteryUsageViewModel(getDailyUsageUseCase = get()) }
     viewModel {
         CalendarCleanerViewModel(
             getCalendarEventsUseCase = get(),

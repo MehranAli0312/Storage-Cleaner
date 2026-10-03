@@ -25,8 +25,6 @@ val FixMyPhoneActionTarget.labelRes: Int
         FixMyPhoneActionTarget.COMPRESS_MEDIA -> R.string.fix_action_compress
         FixMyPhoneActionTarget.APP_CLEANER -> R.string.fix_action_app_cleaner
         FixMyPhoneActionTarget.PROCESS_MANAGER -> R.string.fix_action_process_manager
-        FixMyPhoneActionTarget.BATTERY_MANAGER -> R.string.fix_action_battery_manager
-        FixMyPhoneActionTarget.BATTERY_USAGE -> R.string.fix_action_battery_usage
         FixMyPhoneActionTarget.APP_USAGE -> R.string.fix_action_app_usage
         FixMyPhoneActionTarget.APP_ACTIVITY -> R.string.fix_action_app_activity
         FixMyPhoneActionTarget.DATA_USAGE -> R.string.fix_action_data_usage
@@ -47,8 +45,6 @@ val FixMyPhoneActionTarget.featureNameRes: Int
         FixMyPhoneActionTarget.COMPRESS_MEDIA -> R.string.fix_feature_compress
         FixMyPhoneActionTarget.APP_CLEANER -> R.string.fix_feature_app_cleaner
         FixMyPhoneActionTarget.PROCESS_MANAGER -> R.string.fix_feature_process_manager
-        FixMyPhoneActionTarget.BATTERY_MANAGER -> R.string.fix_feature_battery_manager
-        FixMyPhoneActionTarget.BATTERY_USAGE -> R.string.fix_feature_battery_usage
         FixMyPhoneActionTarget.APP_USAGE -> R.string.fix_feature_app_usage
         FixMyPhoneActionTarget.APP_ACTIVITY -> R.string.fix_feature_app_activity
         FixMyPhoneActionTarget.DATA_USAGE -> R.string.fix_feature_data_usage
@@ -70,8 +66,6 @@ val FixMyPhoneActionTarget.navRoute: String?
         FixMyPhoneActionTarget.COMPRESS_MEDIA -> NavRoute.CompressGraphRoute.route
         FixMyPhoneActionTarget.APP_CLEANER -> NavRoute.AppCleanerScreenRoute.route
         FixMyPhoneActionTarget.PROCESS_MANAGER -> NavRoute.ProcessManagerScreenRoute.createRoute()
-        FixMyPhoneActionTarget.BATTERY_MANAGER -> NavRoute.BatteryManagerScreenRoute.route
-        FixMyPhoneActionTarget.BATTERY_USAGE -> NavRoute.BatteryUsageScreenRoute.route
         FixMyPhoneActionTarget.APP_USAGE ->
             NavRoute.AppActivityDetailsScreenRoute.createRoute(AppUsageMetric.SCREEN_TIME)
 

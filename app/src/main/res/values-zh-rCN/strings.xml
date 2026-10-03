@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">删除重复项</string>
     <string name="tool_remove_duplicate_desc">查找重复的照片、视频和文件</string>
-    <string name="tool_battery_manager">电池管理</string>
-    <string name="tool_battery_manager_desc">监测健康度并优化电池使用</string>
     <string name="tool_internet_speed">网速测试</string>
     <string name="tool_internet_speed_desc">测试您的下载和上传速度</string>
     <string name="tools_section_media_files">媒体与文件</string>
     <string name="tools_section_apps">应用</string>
-    <string name="tools_section_battery">电池</string>
     <string name="tools_section_activity">活动</string>
     <string name="tools_section_network">网络</string>
     <string name="tools_section_calendar">日历</string>
     <string name="photo_compressor">图片压缩</string>
-    <string name="screen_time_out">屏幕超时</string>
-    <string name="screen_time_out_desc">屏幕将在 15 秒后自动休眠</string>
-    <string name="sound">声音</string>
-    <string name="sound_desc">调低音量以延长续航</string>
-    <string name="brightness">亮度</string>
-    <string name="brightness_desc">自动调节屏幕亮度</string>
-    <string name="vibration">振动</string>
-    <string name="vibration_desc">关闭振动以延长电池寿命</string>
 
-    <string name="battery_successful">优化完成</string>
-    <string name="battery_successful_desc">已应用所选的电池设置</string>
-    <string name="battery_information">电池信息</string>
-    <string name="battery_health">电池健康度</string>
-    <string name="battery_temperature">温度</string>
-    <string name="battery_voltage">电压</string>
-    <string name="battery_capacity">容量</string>
-    <string name="battery_level">电量</string>
-    <string name="battery_status">状态</string>
-    <string name="battery_power">电源</string>
-    <string name="battery_technology">技术</string>
-    <string name="battery_current">当前电流</string>
-    <string name="battery_optimize_now">立即优化</string>
-    <string name="battery_optimizing">正在优化…</string>
-    <string name="battery_select_steps">选择优化项</string>
-    <string name="battery_tips_title">电池小贴士</string>
-    <string name="battery_tip_low">电量偏低 — 优化设置并减少屏幕使用</string>
-    <string name="battery_tip_high_temp">设备偏热 — 拔下充电器、关闭高耗能应用并降温</string>
-    <string name="battery_tip_low_temp">电池偏冷 — 请将手机保持在室温环境</string>
-    <string name="battery_tip_power_saving">正在使用电池供电 — 启用优化以节省电量</string>
-    <string name="battery_tip_brightness">降低亮度或使用自动亮度以省电</string>
-    <string name="battery_tip_background">限制后台应用和同步以延长续航</string>
-    <string name="battery_step_skipped">已跳过（需要权限）</string>
-    <string name="battery_health_cold">过冷</string>
-    <string name="battery_health_dead">已损坏</string>
-    <string name="battery_health_good">良好</string>
-    <string name="battery_health_overheat">过热</string>
-    <string name="battery_health_over_voltage">电压过高</string>
-    <string name="battery_health_failure">故障</string>
-    <string name="battery_power_unplugged">未连接电源</string>
-    <string name="battery_power_ac">充电中（交流电）</string>
-    <string name="battery_power_usb">充电中（USB）</string>
-    <string name="battery_power_wireless">充电中（无线）</string>
-    <string name="battery_power_plugged">已接通电源</string>
-    <string name="battery_status_charging">充电中</string>
-    <string name="battery_status_discharging">放电中</string>
-    <string name="battery_status_full">已充满</string>
-    <string name="battery_status_not_charging">未充电</string>
-    <string name="battery_unknown">未知</string>
     <string name="exitApp">退出应用</string>
     <string name="exitAppDescription">您确定要退出应用吗</string>
     <string name="no">否</string>
@@ -386,31 +336,10 @@
     <string name="unable_to_share_apk">无法分享 APK</string>
     <string name="unable_to_open_app">无法打开此应用</string>
 
-    <string name="tool_battery_usage_desc">找出悄悄耗电的应用</string>
-    <string name="battery_usage">耗电情况</string>
-    <string name="battery_drain_screen_on">亮屏</string>
-    <string name="battery_usage_no_apps">当天没有应用明显耗电</string>
-    <string name="battery_usage_error">此设备无法提供耗电数据</string>
-    <string name="battery_usage_unavailable">&#8212;</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">EEE, M月d日</string>
     <string name="usage_previous_day">前一天</string>
     <string name="usage_next_day">后一天</string>
-    <string name="battery_usage_app_time_hours">亮屏 %1$d 小时 %2$d 分钟</string>
-    <string name="battery_usage_app_time_minutes">亮屏 %1$d 分钟</string>
-    <string name="battery_usage_app_time_less_than_minute">亮屏不足 1 分钟</string>
-    <string name="battery_usage_duration_hours">%1$d 小时 %2$d 分钟</string>
-    <string name="battery_usage_duration_minutes">%1$d 分钟</string>
-    <string name="battery_usage_duration_less_than_minute">不足 1 分钟</string>
 
-    <string name="battery_drain_heavy">重度耗电</string>
-    <string name="battery_drain_moderate">中度耗电</string>
-    <string name="battery_drain_fine">几乎不耗电</string>
-    <string name="battery_drain_heavy_hint">点按以休眠</string>
-    <string name="battery_drain_other_hint">点按打开应用设置</string>
 
-    <string name="battery_drain_ribbon_title">这一天怎么花的</string>
-    <string name="battery_drain_standby">待机</string>
 
     <string name="tool_calendar_cleaner">日历清理</string>
     <string name="tool_calendar_cleaner_desc">清理过期、重复和无标题日程</string>
@@ -595,8 +524,6 @@
     <string name="fix_action_compress">压缩照片和视频</string>
     <string name="fix_action_app_cleaner">检查你的应用</string>
     <string name="fix_action_process_manager">停止后台应用</string>
-    <string name="fix_action_battery_manager">调整电池设置</string>
-    <string name="fix_action_battery_usage">查看耗电来源</string>
     <string name="fix_action_app_usage">查看屏幕使用时间</string>
     <string name="fix_action_app_activity">查看通知活动</string>
     <string name="fix_action_data_usage">按应用查看流量</string>
@@ -613,8 +540,6 @@
     <string name="fix_feature_compress">压缩</string>
     <string name="fix_feature_app_cleaner">应用管理</string>
     <string name="fix_feature_process_manager">运行中的应用</string>
-    <string name="fix_feature_battery_manager">电池设置</string>
-    <string name="fix_feature_battery_usage">耗电情况</string>
     <string name="fix_feature_app_usage">屏幕使用时间</string>
     <string name="fix_feature_app_activity">应用活动</string>
     <string name="fix_feature_data_usage">流量使用</string>
@@ -970,20 +895,6 @@
     <string name="home_hero_clean_desc">您的存储空间没有垃圾</string>
     <string name="home_hero_scan_again">重新扫描</string>
     <string name="home_hero_allow">允许</string>
-    <string name="battery_details_title">电池详情</string>
-    <string name="battery_selected_count">已选 %1$d/%2$d</string>
-    <string name="battery_health_value">健康度 · %1$s</string>
-    <string name="battery_power_source_value">电源 · %1$s</string>
-    <string name="battery_applying_progress">正在应用设置 %1$d/%2$d</string>
-    <string name="battery_step_applied">已应用</string>
-    <string name="battery_step_applying">正在应用…</string>
-    <string name="battery_step_waiting">等待中</string>
-    <plurals name="battery_applied_count">
-        <item quantity="other">已应用 %1$d 项</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="other">已跳过 %1$d 项</item>
-    </plurals>
     <string name="wa_media_label">WhatsApp 媒体</string>
     <string name="wa_storage_share">占存储空间 %1$s / %2$s</string>
     <string name="wa_received_size">已接收 %1$s</string>
@@ -1128,8 +1039,6 @@
     <string name="am_benefit_sort">按大小和上次使用时间排序</string>
     <string name="am_benefit_batch">一次卸载多个应用</string>
     <string name="pm_running_apps">后台运行中</string>
-    <string name="bu_stat_battery_used">耗电量</string>
-    <string name="bu_action_hibernate">休眠应用</string>
     <string name="du_stat_data_used">已用流量</string>
     <string name="du_stat_share">占总量比例</string>
     <string name="au_stat_notifications">通知</string>

@@ -11,7 +11,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.phone.cleaner.junk.remover.storage.boost"
+        applicationId = "com.phone.cleaner.junk.remover.storage.boost.test"
         minSdk = 24
         targetSdk = 37
 

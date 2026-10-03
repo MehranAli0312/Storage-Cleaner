@@ -160,65 +160,15 @@
 
     <string name="tool_remove_duplicate">重複を削除</string>
     <string name="tool_remove_duplicate_desc">重複した写真・動画・ファイルを検出</string>
-    <string name="tool_battery_manager">バッテリー管理</string>
-    <string name="tool_battery_manager_desc">状態を監視してバッテリー使用を最適化</string>
     <string name="tool_internet_speed">インターネット速度テスト</string>
     <string name="tool_internet_speed_desc">ダウンロードとアップロードの速度を測定</string>
     <string name="tools_section_media_files">メディアとファイル</string>
     <string name="tools_section_apps">アプリ</string>
-    <string name="tools_section_battery">バッテリー</string>
     <string name="tools_section_activity">アクティビティ</string>
     <string name="tools_section_network">ネットワーク</string>
     <string name="tools_section_calendar">カレンダー</string>
     <string name="photo_compressor">写真圧縮</string>
-    <string name="screen_time_out">画面のタイムアウト</string>
-    <string name="screen_time_out_desc">15 秒後に画面が自動的に消灯します</string>
-    <string name="sound">サウンド</string>
-    <string name="sound_desc">音量を下げてバッテリーを長持ちさせる</string>
-    <string name="brightness">明るさ</string>
-    <string name="brightness_desc">画面の明るさを自動調整</string>
-    <string name="vibration">バイブレーション</string>
-    <string name="vibration_desc">バイブをオフにしてバッテリーを長持ちさせる</string>
 
-    <string name="battery_successful">最適化が完了しました</string>
-    <string name="battery_successful_desc">選択したバッテリー設定を適用しました</string>
-    <string name="battery_information">バッテリー情報</string>
-    <string name="battery_health">バッテリーの状態</string>
-    <string name="battery_temperature">温度</string>
-    <string name="battery_voltage">電圧</string>
-    <string name="battery_capacity">容量</string>
-    <string name="battery_level">バッテリー残量</string>
-    <string name="battery_status">ステータス</string>
-    <string name="battery_power">電源</string>
-    <string name="battery_technology">方式</string>
-    <string name="battery_current">電流</string>
-    <string name="battery_optimize_now">今すぐ最適化</string>
-    <string name="battery_optimizing">最適化中…</string>
-    <string name="battery_select_steps">最適化の項目を選択</string>
-    <string name="battery_tips_title">バッテリーのヒント</string>
-    <string name="battery_tip_low">残量が少なくなっています — 設定を最適化し、画面の使用を控えましょう</string>
-    <string name="battery_tip_high_temp">本体が熱くなっています — 充電器を外し、重いアプリを閉じて冷ましてください</string>
-    <string name="battery_tip_low_temp">バッテリーが冷えています — 室温で使用してください</string>
-    <string name="battery_tip_power_saving">バッテリー駆動中 — 最適化を有効にして電力を節約しましょう</string>
-    <string name="battery_tip_brightness">明るさを下げるか自動調整を使うと節電できます</string>
-    <string name="battery_tip_background">バックグラウンドアプリと同期を制限して、バッテリーを長持ちさせましょう</string>
-    <string name="battery_step_skipped">スキップ（権限が必要）</string>
-    <string name="battery_health_cold">低温</string>
-    <string name="battery_health_dead">故障</string>
-    <string name="battery_health_good">良好</string>
-    <string name="battery_health_overheat">過熱</string>
-    <string name="battery_health_over_voltage">過電圧</string>
-    <string name="battery_health_failure">異常</string>
-    <string name="battery_power_unplugged">未接続</string>
-    <string name="battery_power_ac">充電中（AC）</string>
-    <string name="battery_power_usb">充電中（USB）</string>
-    <string name="battery_power_wireless">充電中（ワイヤレス）</string>
-    <string name="battery_power_plugged">接続中</string>
-    <string name="battery_status_charging">充電中</string>
-    <string name="battery_status_discharging">放電中</string>
-    <string name="battery_status_full">満充電</string>
-    <string name="battery_status_not_charging">充電していません</string>
-    <string name="battery_unknown">不明</string>
     <string name="exitApp">アプリを終了</string>
     <string name="exitAppDescription">本当にアプリを終了しますか</string>
     <string name="no">いいえ</string>
@@ -386,31 +336,10 @@
     <string name="unable_to_share_apk">APK を共有できませんでした</string>
     <string name="unable_to_open_app">このアプリを開けませんでした</string>
 
-    <string name="tool_battery_usage_desc">気づかないうちにバッテリーを消費しているアプリを検出</string>
-    <string name="battery_usage">バッテリー消費</string>
-    <string name="battery_drain_screen_on">画面オン</string>
-    <string name="battery_usage_no_apps">この日はバッテリーを消費したアプリはありません</string>
-    <string name="battery_usage_error">この端末では消費データを取得できません</string>
-    <string name="battery_usage_unavailable">—</string>
-    <string name="battery_usage_app_percent">%1$s%%</string>
-    <string name="battery_usage_date_format">M月d日(EEE)</string>
     <string name="usage_previous_day">前日</string>
     <string name="usage_next_day">翌日</string>
-    <string name="battery_usage_app_time_hours">画面オン %1$d時間%2$d分</string>
-    <string name="battery_usage_app_time_minutes">画面オン %1$d分</string>
-    <string name="battery_usage_app_time_less_than_minute">画面オン 1分未満</string>
-    <string name="battery_usage_duration_hours">%1$d時間%2$d分</string>
-    <string name="battery_usage_duration_minutes">%1$d分</string>
-    <string name="battery_usage_duration_less_than_minute">1分未満</string>
 
-    <string name="battery_drain_heavy">消費が多い</string>
-    <string name="battery_drain_moderate">消費は中程度</string>
-    <string name="battery_drain_fine">ほぼ消費なし</string>
-    <string name="battery_drain_heavy_hint">タップして休止</string>
-    <string name="battery_drain_other_hint">タップしてアプリ設定へ</string>
 
-    <string name="battery_drain_ribbon_title">1日の内訳</string>
-    <string name="battery_drain_standby">待機</string>
 
     <string name="tool_calendar_cleaner">カレンダークリーナー</string>
     <string name="tool_calendar_cleaner_desc">過去の予定、繰り返しの予定、タイトルなしの予定を削除</string>
@@ -595,8 +524,6 @@
     <string name="fix_action_compress">写真と動画を圧縮</string>
     <string name="fix_action_app_cleaner">アプリを見直す</string>
     <string name="fix_action_process_manager">バックグラウンドアプリを停止</string>
-    <string name="fix_action_battery_manager">バッテリー設定を調整</string>
-    <string name="fix_action_battery_usage">バッテリーを消費したアプリを見る</string>
     <string name="fix_action_app_usage">スクリーンタイムを見る</string>
     <string name="fix_action_app_activity">通知のアクティビティを見る</string>
     <string name="fix_action_data_usage">アプリ別のデータ使用量を見る</string>
@@ -613,8 +540,6 @@
     <string name="fix_feature_compress">圧縮ツール</string>
     <string name="fix_feature_app_cleaner">アプリ管理</string>
     <string name="fix_feature_process_manager">実行中のアプリ</string>
-    <string name="fix_feature_battery_manager">バッテリー設定</string>
-    <string name="fix_feature_battery_usage">バッテリー消費</string>
     <string name="fix_feature_app_usage">スクリーンタイム</string>
     <string name="fix_feature_app_activity">アプリのアクティビティ</string>
     <string name="fix_feature_data_usage">データ使用量</string>
@@ -969,20 +894,6 @@
     <string name="home_hero_clean_desc">ストレージに不要ファイルはありません</string>
     <string name="home_hero_scan_again">再スキャン</string>
     <string name="home_hero_allow">許可</string>
-    <string name="battery_details_title">バッテリーの詳細</string>
-    <string name="battery_selected_count">%1$d / %2$d 選択中</string>
-    <string name="battery_health_value">状態 · %1$s</string>
-    <string name="battery_power_source_value">電源 · %1$s</string>
-    <string name="battery_applying_progress">設定を適用中 %1$d / %2$d</string>
-    <string name="battery_step_applied">適用済み</string>
-    <string name="battery_step_applying">適用中…</string>
-    <string name="battery_step_waiting">待機中</string>
-    <plurals name="battery_applied_count">
-        <item quantity="other">%1$d 件適用</item>
-    </plurals>
-    <plurals name="battery_skipped_count">
-        <item quantity="other">%1$d 件スキップ</item>
-    </plurals>
     <string name="wa_media_label">WhatsApp メディア</string>
     <string name="wa_storage_share">ストレージ %2$s 中 %1$s</string>
     <string name="wa_received_size">受信 %1$s</string>
@@ -1127,8 +1038,6 @@
     <string name="am_benefit_sort">サイズや最終使用日でアプリを並べ替え</string>
     <string name="am_benefit_batch">複数のアプリをまとめてアンインストール</string>
     <string name="pm_running_apps">バックグラウンドで実行中</string>
-    <string name="bu_stat_battery_used">バッテリー使用量</string>
-    <string name="bu_action_hibernate">アプリを休止</string>
     <string name="du_stat_data_used">データ使用量</string>
     <string name="du_stat_share">全体に占める割合</string>
     <string name="au_stat_notifications">通知</string>
