@@ -15,10 +15,6 @@ enum class FixMyPhoneMetric {
 data class FixMyPhoneSnapshot(
     val capturedAtMs: Long = 0L,
     val storage: StorageSpecs? = null,
-    val batteryLevelPercent: Int? = null,
-    val batteryTemperatureCelsius: Float? = null,
-    val batteryHealth: BatteryHealth? = null,
-    val isCharging: Boolean = false,
     val brightnessPercent: Int? = null,
     val screenTimeoutMs: Long? = null,
     val cpuUtilizationPercent: Int? = null,

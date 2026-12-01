@@ -146,8 +146,6 @@
     <string name="storage_permission_required">L\'autorisation de stockage est requise pour analyser les photos</string>
     <string name="permission_all_files_title">Accès au stockage requis</string>
     <string name="permission_all_files_message">Analysez votre appareil pour trouver et supprimer les fichiers inutiles, le cache et les fichiers volumineux.</string>
-    <string name="permission_modify_settings_title">Accès aux paramètres requis</string>
-    <string name="permission_modify_settings_message">Aidez-nous à optimiser la batterie et à améliorer les performances de votre appareil.</string>
     <string name="permission_contacts_title">Accès aux contacts requis</string>
     <string name="permission_contacts_message">Trouvez les contacts en double et gardez votre carnet d\'adresses propre et organisé.</string>
     <string name="permission_usage_title">Accès aux données d\'utilisation requis</string>
@@ -426,8 +424,6 @@
 
     <string name="fix_problem_slow">Mon téléphone est lent</string>
     <string name="fix_problem_slow_desc">Tout prend plus de temps qu\'avant</string>
-    <string name="fix_problem_battery">La batterie se vide trop vite</string>
-    <string name="fix_problem_battery_desc">Elle ne tient plus toute la journée</string>
     <string name="fix_problem_hot">Le téléphone chauffe</string>
     <string name="fix_problem_hot_desc">Il est chaud même quand vous ne faites pas grand-chose</string>
     <string name="fix_problem_internet">Internet est lent</string>
@@ -460,14 +456,10 @@
 
     <string name="fix_finding_low_storage">Le stockage est presque plein</string>
     <string name="fix_finding_storage_tight">Le stockage commence à manquer</string>
-    <string name="fix_finding_hot">Votre batterie chauffe</string>
-    <string name="fix_finding_warm_charging">Chaud pendant la charge</string>
     <string name="fix_finding_running_apps">Beaucoup d\'applis tournent en arrière-plan</string>
     <string name="fix_finding_cpu_busy">Le processeur est très sollicité en ce moment</string>
     <string name="fix_finding_cpu_unknown">Impossible de lire la charge du processeur sur cet appareil</string>
     <string name="fix_finding_brightness">La luminosité de l\'écran est élevée</string>
-    <string name="fix_finding_timeout">L\'écran reste allumé longtemps</string>
-    <string name="fix_finding_screen_time_app">%1$s est resté le plus longtemps à l\'écran aujourd\'hui</string>
     <string name="fix_finding_unused_apps">Certaines applis n\'ont pas été ouvertes depuis un moment</string>
     <string name="fix_finding_no_internet">Aucune connexion Internet fonctionnelle</string>
     <string name="fix_finding_slow_wifi">La liaison Wi-Fi est faible</string>
@@ -484,14 +476,10 @@
 
     <string name="fix_why_low_storage">Nous lisons l\'espace libre de votre stockage interne. En dessous d\'environ un gigaoctet, Android lui-même commence à ralentir et les applis peuvent échouer à enregistrer.</string>
     <string name="fix_why_storage_tight">Nous lisons l\'espace libre de votre stockage interne. Ce n\'est pas encore critique, mais un téléphone presque plein est une cause fréquente de lenteur.</string>
-    <string name="fix_why_hot">Il s\'agit de la température de batterie indiquée par votre téléphone. À ce niveau, le système ralentit généralement de lui-même pour refroidir.</string>
-    <string name="fix_why_warm_charging">Il s\'agit de la température de batterie indiquée par votre téléphone. Chauffer pendant la charge est normal : nous le mentionnons sans l\'incriminer.</string>
     <string name="fix_why_running_apps">Nous avons compté les applis que votre système maintient actives en ce moment. C\'est un bon indice d\'activité en arrière-plan, mais cela ne prouve pas que l\'une d\'elles soit en cause.</string>
     <string name="fix_why_cpu_busy">Nous avons mesuré la charge du processeur deux fois, à une seconde d\'intervalle. Cela montre que le téléphone était sollicité à ce moment-là, pas forcément en permanence.</string>
     <string name="fix_why_cpu_unknown">La plupart des versions récentes d\'Android empêchent les applis de lire la charge du processeur, nous ne pouvons donc pas vous dire ce qu\'il fait.</string>
     <string name="fix_why_brightness">Nous lisons votre réglage de luminosité actuel. Un écran lumineux est généralement le plus gros consommateur de batterie d\'un téléphone.</string>
-    <string name="fix_why_timeout">Nous lisons votre réglage de mise en veille de l\'écran. Un délai plus long signifie que l\'écran reste allumé après que vous avez cessé de l\'utiliser.</string>
-    <string name="fix_why_screen_time_app">Ces données proviennent des statistiques d\'utilisation d\'Android. Le temps d\'écran n\'équivaut pas à la consommation de batterie : voyez-le comme une piste plutôt qu\'une réponse.</string>
     <string name="fix_why_unused_apps">Nous avons comparé la dernière utilisation de chaque appli, selon les statistiques d\'utilisation d\'Android, aux 30 derniers jours.</string>
     <string name="fix_why_no_internet">Nous avons vérifié si votre téléphone peut réellement accéder à Internet, et pas seulement s\'il est connecté à un réseau.</string>
     <string name="fix_why_slow_wifi">Il s\'agit du débit négocié entre votre téléphone et le routeur. Il limite la vitesse maximale, mais ne dit rien de la connexion derrière.</string>
@@ -508,12 +496,9 @@
 
     <string name="fix_detail_storage">%1$s libres (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s libres</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d applis</string>
     <string name="fix_detail_cpu">Charge %1$d%%</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d min</string>
-    <string name="fix_detail_screen_time">%1$s à l\'écran</string>
     <string name="fix_detail_unused_apps">%1$d applis</string>
     <string name="fix_detail_link_speed">%1$d Mbit/s</string>
     <string name="fix_detail_mobile_total">%1$s ce mois-ci</string>
@@ -565,7 +550,6 @@
     <string name="fix_scan_subtitle">Nous lisons uniquement ce que votre appareil peut réellement mesurer</string>
     <string name="fix_scan_progress">%1$d vérifications sur %2$d terminées</string>
     <string name="fix_check_storage">Espace de stockage</string>
-    <string name="fix_check_battery">Batterie et température</string>
     <string name="fix_check_display">Luminosité et mise en veille de l\'écran</string>
     <string name="fix_check_cpu">Charge du processeur</string>
     <string name="fix_check_network">Connexion Internet</string>

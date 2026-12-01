@@ -7,23 +7,15 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneConf
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneFinding
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneFindingId
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
-import com.phone.cleaner.junk.remover.storage.boost.util.formatUsageDuration
-import java.util.concurrent.TimeUnit
 
 @Composable
 fun FixMyPhoneFinding.titleText(): String = when (id) {
     FixMyPhoneFindingId.LOW_STORAGE -> stringResource(R.string.fix_finding_low_storage)
     FixMyPhoneFindingId.STORAGE_FILLING_UP -> stringResource(R.string.fix_finding_storage_tight)
-    FixMyPhoneFindingId.HIGH_BATTERY_TEMPERATURE -> stringResource(R.string.fix_finding_hot)
-    FixMyPhoneFindingId.WARM_WHILE_CHARGING -> stringResource(R.string.fix_finding_warm_charging)
     FixMyPhoneFindingId.MANY_RUNNING_APPS -> stringResource(R.string.fix_finding_running_apps)
     FixMyPhoneFindingId.HIGH_CPU_LOAD -> stringResource(R.string.fix_finding_cpu_busy)
     FixMyPhoneFindingId.CPU_LOAD_UNAVAILABLE -> stringResource(R.string.fix_finding_cpu_unknown)
     FixMyPhoneFindingId.HIGH_BRIGHTNESS -> stringResource(R.string.fix_finding_brightness)
-    FixMyPhoneFindingId.LONG_SCREEN_TIMEOUT -> stringResource(R.string.fix_finding_timeout)
-    FixMyPhoneFindingId.HEAVY_SCREEN_TIME_APP ->
-        stringResource(R.string.fix_finding_screen_time_app, appName())
-
     FixMyPhoneFindingId.UNUSED_APPS -> stringResource(R.string.fix_finding_unused_apps)
     FixMyPhoneFindingId.NO_INTERNET -> stringResource(R.string.fix_finding_no_internet)
     FixMyPhoneFindingId.SLOW_WIFI_LINK -> stringResource(R.string.fix_finding_slow_wifi)
@@ -47,14 +39,10 @@ fun FixMyPhoneFinding.titleText(): String = when (id) {
 fun FixMyPhoneFinding.whyText(): String = when (id) {
     FixMyPhoneFindingId.LOW_STORAGE -> stringResource(R.string.fix_why_low_storage)
     FixMyPhoneFindingId.STORAGE_FILLING_UP -> stringResource(R.string.fix_why_storage_tight)
-    FixMyPhoneFindingId.HIGH_BATTERY_TEMPERATURE -> stringResource(R.string.fix_why_hot)
-    FixMyPhoneFindingId.WARM_WHILE_CHARGING -> stringResource(R.string.fix_why_warm_charging)
     FixMyPhoneFindingId.MANY_RUNNING_APPS -> stringResource(R.string.fix_why_running_apps)
     FixMyPhoneFindingId.HIGH_CPU_LOAD -> stringResource(R.string.fix_why_cpu_busy)
     FixMyPhoneFindingId.CPU_LOAD_UNAVAILABLE -> stringResource(R.string.fix_why_cpu_unknown)
     FixMyPhoneFindingId.HIGH_BRIGHTNESS -> stringResource(R.string.fix_why_brightness)
-    FixMyPhoneFindingId.LONG_SCREEN_TIMEOUT -> stringResource(R.string.fix_why_timeout)
-    FixMyPhoneFindingId.HEAVY_SCREEN_TIME_APP -> stringResource(R.string.fix_why_screen_time_app)
     FixMyPhoneFindingId.UNUSED_APPS -> stringResource(R.string.fix_why_unused_apps)
     FixMyPhoneFindingId.NO_INTERNET -> stringResource(R.string.fix_why_no_internet)
     FixMyPhoneFindingId.SLOW_WIFI_LINK -> stringResource(R.string.fix_why_slow_wifi)
@@ -88,10 +76,6 @@ fun FixMyPhoneFinding.detailText(): String? = when (id) {
         }
     }
 
-    FixMyPhoneFindingId.HIGH_BATTERY_TEMPERATURE,
-    FixMyPhoneFindingId.WARM_WHILE_CHARGING,
-    -> celsius?.let { stringResource(R.string.fix_detail_temperature, String.format("%.1f", it)) }
-
     FixMyPhoneFindingId.MANY_RUNNING_APPS ->
         count?.let { stringResource(R.string.fix_detail_running_apps, it) }
 
@@ -100,13 +84,6 @@ fun FixMyPhoneFinding.detailText(): String? = when (id) {
 
     FixMyPhoneFindingId.HIGH_BRIGHTNESS ->
         percent?.let { stringResource(R.string.fix_detail_brightness, it) }
-
-    FixMyPhoneFindingId.LONG_SCREEN_TIMEOUT -> durationMs?.let {
-        stringResource(R.string.fix_detail_timeout, TimeUnit.MILLISECONDS.toMinutes(it).toInt())
-    }
-
-    FixMyPhoneFindingId.HEAVY_SCREEN_TIME_APP ->
-        durationMs?.let { stringResource(R.string.fix_detail_screen_time, it.formatUsageDuration()) }
 
     FixMyPhoneFindingId.UNUSED_APPS ->
         count?.let { stringResource(R.string.fix_detail_unused_apps, it) }

@@ -259,10 +259,6 @@ fun DashboardScreen(
                     }
                 }
 
-                AppPermission.ModifySystemSettings -> {
-                    permissionManager.openPermissionSettings(context)
-                }
-
                 AppPermission.ReadContacts -> {
                     if (activity != null &&
                         AppPermissionChecker.shouldRequestContactsRuntime(

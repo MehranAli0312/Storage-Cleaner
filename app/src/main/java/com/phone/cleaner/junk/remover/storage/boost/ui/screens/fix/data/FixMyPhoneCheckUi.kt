@@ -10,7 +10,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DPalette
 val FixMyPhoneCheck.labelRes: Int
     get() = when (this) {
         FixMyPhoneCheck.STORAGE -> R.string.fix_check_storage
-        FixMyPhoneCheck.BATTERY -> R.string.fix_check_battery
         FixMyPhoneCheck.DISPLAY -> R.string.fix_check_display
         FixMyPhoneCheck.CPU_LOAD -> R.string.fix_check_cpu
         FixMyPhoneCheck.NETWORK -> R.string.fix_check_network
@@ -24,7 +23,6 @@ val FixMyPhoneCheck.labelRes: Int
 val FixMyPhoneCheck.glyphRes: Int
     get() = when (this) {
         FixMyPhoneCheck.STORAGE -> R.drawable.ic_tool_glyph_file_cleaner
-        FixMyPhoneCheck.BATTERY -> R.drawable.ic_tool_glyph_battery_manager
         FixMyPhoneCheck.DISPLAY -> R.drawable.ic_fix_glyph_display
         FixMyPhoneCheck.CPU_LOAD -> R.drawable.ic_fix_glyph_cpu
         FixMyPhoneCheck.NETWORK -> R.drawable.ic_fix_glyph_wifi
@@ -37,7 +35,6 @@ val FixMyPhoneCheck.glyphRes: Int
 val FixMyPhoneCheck.palette: Icon3DPalette
     get() = when (this) {
         FixMyPhoneCheck.STORAGE -> Icon3DPalette.Sky
-        FixMyPhoneCheck.BATTERY -> Icon3DPalette.Teal
         FixMyPhoneCheck.DISPLAY -> Icon3DPalette.Amber
         FixMyPhoneCheck.CPU_LOAD -> Icon3DPalette.Indigo
         FixMyPhoneCheck.NETWORK -> Icon3DPalette.Ocean

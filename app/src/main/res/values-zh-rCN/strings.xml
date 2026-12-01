@@ -146,8 +146,6 @@
     <string name="storage_permission_required">需要存储权限才能扫描照片</string>
     <string name="permission_all_files_title">需要存储访问权限</string>
     <string name="permission_all_files_message">扫描设备以查找并清除垃圾、缓存和大文件。</string>
-    <string name="permission_modify_settings_title">需要设置访问权限</string>
-    <string name="permission_modify_settings_message">帮助我们优化电池使用并提升设备性能。</string>
     <string name="permission_contacts_title">需要通讯录访问权限</string>
     <string name="permission_contacts_message">查找重复联系人，让通讯录保持整洁有序。</string>
     <string name="permission_usage_title">需要使用情况访问权限</string>
@@ -424,8 +422,6 @@
 
     <string name="fix_problem_slow">手机感觉很慢</string>
     <string name="fix_problem_slow_desc">做什么都比以前更久</string>
-    <string name="fix_problem_battery">电量掉得太快</string>
-    <string name="fix_problem_battery_desc">已经撑不过一天</string>
     <string name="fix_problem_hot">手机发烫</string>
     <string name="fix_problem_hot_desc">没怎么用也会感觉温热</string>
     <string name="fix_problem_internet">网速很慢</string>
@@ -458,14 +454,10 @@
 
     <string name="fix_finding_low_storage">存储空间几乎已满</string>
     <string name="fix_finding_storage_tight">存储空间开始紧张</string>
-    <string name="fix_finding_hot">电池正在发热</string>
-    <string name="fix_finding_warm_charging">充电时发热</string>
     <string name="fix_finding_running_apps">后台正在运行大量应用</string>
     <string name="fix_finding_cpu_busy">处理器此刻很忙</string>
     <string name="fix_finding_cpu_unknown">此设备无法读取处理器负载</string>
     <string name="fix_finding_brightness">屏幕亮度较高</string>
-    <string name="fix_finding_timeout">屏幕会亮很久</string>
-    <string name="fix_finding_screen_time_app">今天占用屏幕最久的是%1$s</string>
     <string name="fix_finding_unused_apps">有些应用已经很久没打开</string>
     <string name="fix_finding_no_internet">没有可用的互联网连接</string>
     <string name="fix_finding_slow_wifi">Wi-Fi 连接较弱</string>
@@ -482,14 +474,10 @@
 
     <string name="fix_why_low_storage">我们读取了内部存储的剩余空间。大约低于 1 GB 时，Android 本身会变慢，应用也可能无法保存。</string>
     <string name="fix_why_storage_tight">我们读取了内部存储的剩余空间。还不算危急，但手机快满是变卡的常见原因。</string>
-    <string name="fix_why_hot">这是手机报告的电池温度。到这个程度时，系统通常会自行降速来散热。</string>
-    <string name="fix_why_warm_charging">这是手机报告的电池温度。充电发热很常见，所以只是提醒，并不归咎于此。</string>
     <string name="fix_why_running_apps">我们统计了系统当前保活的应用数量。这能反映后台活动，但不能证明某一个就是问题所在。</string>
     <string name="fix_why_cpu_busy">我们间隔一秒采样了两次处理器负载。说明当时很忙，并不代表一直如此。</string>
     <string name="fix_why_cpu_unknown">较新的 Android 版本会阻止应用读取处理器负载，因此无法说明处理器在做什么。</string>
     <string name="fix_why_brightness">我们读取了当前亮度设置。高亮屏幕通常是手机最主要的耗电项。</string>
-    <string name="fix_why_timeout">我们读取了屏幕超时设置。超时越长，停止使用后屏幕仍会亮着。</string>
-    <string name="fix_why_screen_time_app">数据来自 Android 使用统计。屏幕时间不等于耗电，把它当作排查方向，而不是答案。</string>
     <string name="fix_why_unused_apps">我们用 Android 使用统计中各应用的最后使用时间，与最近 30 天做了对比。</string>
     <string name="fix_why_no_internet">我们检查的是手机能否真正访问互联网，而不只是是否连上了网络。</string>
     <string name="fix_why_slow_wifi">这是手机与路由器协商的速率。它限制了上限，但说明不了背后线路的情况。</string>
@@ -506,12 +494,9 @@
 
     <string name="fix_detail_storage">剩余 %1$s（%2$d%%）</string>
     <string name="fix_detail_storage_only">剩余 %1$s</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d 个应用</string>
     <string name="fix_detail_cpu">负载 %1$d%%</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d 分钟</string>
-    <string name="fix_detail_screen_time">亮屏 %1$s</string>
     <string name="fix_detail_unused_apps">%1$d 个应用</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">本月 %1$s</string>
@@ -563,7 +548,6 @@
     <string name="fix_scan_subtitle">我们只读取设备真正能测量的数据</string>
     <string name="fix_scan_progress">已完成 %1$d/%2$d 项检查</string>
     <string name="fix_check_storage">存储空间</string>
-    <string name="fix_check_battery">电池和温度</string>
     <string name="fix_check_display">屏幕亮度和休眠时间</string>
     <string name="fix_check_cpu">处理器负载</string>
     <string name="fix_check_network">网络连接</string>

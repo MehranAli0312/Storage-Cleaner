@@ -40,8 +40,6 @@ object AppPermissionRoutes {
         NavRoute.DataUsageScreenRoute.route,
     )
 
-    private val modifySettingsRoutes = emptySet<String>()
-
     private val calendarRoutes = setOf(
         NavRoute.CalendarCleanerScreenRoute.route,
     )
@@ -88,7 +86,6 @@ object AppPermissionRoutes {
         ) {
             return AppPermission.UsageAccess
         }
-        if (route in modifySettingsRoutes) return AppPermission.ModifySystemSettings
         if (route in contactsRoutes) return AppPermission.ReadContacts
         if (route in calendarRoutes) return AppPermission.CalendarAccess
         if (route in allFilesAccessRoutes) return AppPermission.AllFilesAccess

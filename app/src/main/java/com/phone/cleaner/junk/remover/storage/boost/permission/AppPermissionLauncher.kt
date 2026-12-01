@@ -11,9 +11,6 @@ object AppPermissionLauncher {
     fun createSettingsRequest(context: Context, permission: AppPermission): PermissionSettingsRequest {
         return when (permission) {
             AppPermission.AllFilesAccess -> createStorageRequest(context)
-            AppPermission.ModifySystemSettings -> PermissionSettingsRequest(
-                intent = createModifySettingsIntent(context),
-            )
             AppPermission.ReadContacts -> PermissionSettingsRequest(
                 intent = createAppDetailsSettingsIntent(context),
             )
@@ -71,12 +68,5 @@ object AppPermissionLauncher {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         return PermissionSettingsRequest(intent, PermissionGuide.AllFilesAccess)
-    }
-
-    private fun createModifySettingsIntent(context: Context): Intent {
-        return Intent(Settings.ACTION_MANAGE_WRITE_SETTINGS).apply {
-            data = Uri.parse("package:${context.packageName}")
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        }
     }
 }

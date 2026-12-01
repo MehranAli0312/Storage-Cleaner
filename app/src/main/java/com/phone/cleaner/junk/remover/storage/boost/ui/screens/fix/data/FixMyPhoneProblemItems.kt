@@ -23,13 +23,6 @@ val fixMyPhoneProblemItems: List<FixMyPhoneProblemItem> = listOf(
         subtitle = R.string.fix_problem_slow_desc,
     ),
     FixMyPhoneProblemItem(
-        problem = FixMyPhoneProblem.BATTERY_DRAINS,
-        glyph = R.drawable.ic_tool_glyph_battery_drain,
-        palette = Icon3DPalette.Rose,
-        title = R.string.fix_problem_battery,
-        subtitle = R.string.fix_problem_battery_desc,
-    ),
-    FixMyPhoneProblemItem(
         problem = FixMyPhoneProblem.GETTING_HOT,
         glyph = R.drawable.ic_fix_glyph_hot,
         palette = Icon3DPalette.Coral,

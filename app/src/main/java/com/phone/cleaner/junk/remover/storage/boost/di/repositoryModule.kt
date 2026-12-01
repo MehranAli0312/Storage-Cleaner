@@ -107,7 +107,6 @@ val repositoryModule = module {
             processorDataSource = get(),
             displaySpecsDataSource = get(),
             networkSpecsDataSource = get(),
-            batteryReceiverManager = get(),
         )
     }
 

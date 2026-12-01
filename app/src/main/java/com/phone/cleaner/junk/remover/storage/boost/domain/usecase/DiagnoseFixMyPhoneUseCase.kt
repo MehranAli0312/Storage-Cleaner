@@ -1,8 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.domain.usecase
 
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.BatteryChargeStatus
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.BatteryHealth
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneAction
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneActionTarget
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.FixMyPhoneApp
@@ -89,10 +87,6 @@ class DiagnoseFixMyPhoneUseCase(
             }
         }
 
-        val battery = read(reads, FixMyPhoneCheck.BATTERY, onCheckDone) {
-            withTimeoutOrNull(BATTERY_TIMEOUT_MS) { getDeviceInfoUseCase.batterySpecs().first() }
-        }
-
         val processorLoad = read(reads, FixMyPhoneCheck.CPU_LOAD, onCheckDone) {
             withTimeoutOrNull(CPU_SAMPLE_TIMEOUT_MS) {
                 getDeviceInfoUseCase.processorLoad().drop(1).first()
@@ -121,7 +115,6 @@ class DiagnoseFixMyPhoneUseCase(
             getDataUsageUseCase(NetworkType.MOBILE, UsagePeriod.THIS_MONTH)
         }
 
-        val batterySpecs = battery.await()
         val displaySpecs = display.await()
         val networkRead = network.await()
         val networkSpecs = networkRead?.specs
@@ -136,10 +129,6 @@ class DiagnoseFixMyPhoneUseCase(
         FixMyPhoneSnapshot(
             capturedAtMs = System.currentTimeMillis(),
             storage = storage.await(),
-            batteryLevelPercent = batterySpecs?.levelPercent,
-            batteryTemperatureCelsius = batterySpecs?.temperatureCelsius,
-            batteryHealth = batterySpecs?.health,
-            isCharging = batterySpecs?.status == BatteryChargeStatus.CHARGING,
             brightnessPercent = displaySpecs?.brightnessPercent,
             screenTimeoutMs = displaySpecs?.screenTimeoutMs,
             cpuUtilizationPercent = load?.utilizationPercent,
@@ -195,17 +184,7 @@ class DiagnoseFixMyPhoneUseCase(
                 usageAccessFinding(snapshot),
             )
 
-            FixMyPhoneProblem.BATTERY_DRAINS -> listOfNotNull(
-                temperatureFinding(snapshot),
-                brightnessFinding(snapshot),
-                screenTimeoutFinding(snapshot),
-                runningAppsFinding(snapshot),
-                screenTimeAppFinding(snapshot),
-                usageAccessFinding(snapshot),
-            )
-
             FixMyPhoneProblem.GETTING_HOT -> listOfNotNull(
-                temperatureFinding(snapshot),
                 processorLoadFinding(snapshot),
                 runningAppsFinding(snapshot),
                 brightnessFinding(snapshot),
@@ -244,7 +223,6 @@ class DiagnoseFixMyPhoneUseCase(
 
             FixMyPhoneProblem.SOMETHING_ELSE -> listOfNotNull(
                 storageFinding(snapshot),
-                temperatureFinding(snapshot),
                 connectivityFinding(snapshot),
                 runningAppsFinding(snapshot),
                 brightnessFinding(snapshot),
@@ -292,32 +270,6 @@ class DiagnoseFixMyPhoneUseCase(
         )
     }
 
-    private fun temperatureFinding(snapshot: FixMyPhoneSnapshot): FixMyPhoneFinding? {
-        val celsius = snapshot.batteryTemperatureCelsius
-        val overheating = snapshot.batteryHealth == BatteryHealth.OVERHEAT
-
-        if (overheating || (celsius != null && celsius >= HOT_CELSIUS)) {
-            return FixMyPhoneFinding(
-                id = FixMyPhoneFindingId.HIGH_BATTERY_TEMPERATURE,
-                confidence = FixMyPhoneConfidence.HIGH,
-                celsius = celsius,
-                actions = listOf(
-                    FixMyPhoneAction(FixMyPhoneActionTarget.PROCESS_MANAGER),
-                ),
-            )
-        }
-
-        if (celsius != null && celsius >= WARM_CELSIUS && snapshot.isCharging) {
-            return FixMyPhoneFinding(
-                id = FixMyPhoneFindingId.WARM_WHILE_CHARGING,
-                confidence = FixMyPhoneConfidence.INFO,
-                celsius = celsius,
-            )
-        }
-
-        return null
-    }
-
     private fun runningAppsFinding(snapshot: FixMyPhoneSnapshot): FixMyPhoneFinding? {
         val count = snapshot.runningAppCount ?: return null
         if (count < BUSY_APP_COUNT) return null
@@ -357,34 +309,6 @@ class DiagnoseFixMyPhoneUseCase(
             confidence = FixMyPhoneConfidence.POSSIBLE,
             percent = percent,
             actions = emptyList(),
-        )
-    }
-
-    private fun screenTimeoutFinding(snapshot: FixMyPhoneSnapshot): FixMyPhoneFinding? {
-        val timeoutMs = snapshot.screenTimeoutMs ?: return null
-        if (timeoutMs < LONG_SCREEN_TIMEOUT_MS) return null
-
-        return FixMyPhoneFinding(
-            id = FixMyPhoneFindingId.LONG_SCREEN_TIMEOUT,
-            confidence = FixMyPhoneConfidence.POSSIBLE,
-            durationMs = timeoutMs,
-            actions = emptyList(),
-        )
-    }
-
-    private fun screenTimeAppFinding(snapshot: FixMyPhoneSnapshot): FixMyPhoneFinding? {
-        val app = snapshot.topScreenTimeApp ?: return null
-        val screenTimeMs = snapshot.topScreenTimeMs ?: return null
-        if (screenTimeMs < HEAVY_SCREEN_TIME_MS) return null
-
-        return FixMyPhoneFinding(
-            id = FixMyPhoneFindingId.HEAVY_SCREEN_TIME_APP,
-            confidence = FixMyPhoneConfidence.POSSIBLE,
-            app = app,
-            durationMs = screenTimeMs,
-            actions = listOf(
-                FixMyPhoneAction(FixMyPhoneActionTarget.APP_USAGE),
-            ),
         )
     }
 
@@ -563,9 +487,6 @@ class DiagnoseFixMyPhoneUseCase(
         const val LOW_STORAGE_PERCENT = 10
         const val TIGHT_STORAGE_PERCENT = 20
 
-        const val HOT_CELSIUS = 40f
-        const val WARM_CELSIUS = 37f
-
         const val BUSY_APP_COUNT = 10
         const val HIGH_CPU_PERCENT = 80
         const val HIGH_BRIGHTNESS_PERCENT = 70
@@ -575,11 +496,7 @@ class DiagnoseFixMyPhoneUseCase(
         const val NOISY_APP_NOTIFICATION_COUNT = 25
         const val UNUSED_APP_COUNT = 5
 
-        val LONG_SCREEN_TIMEOUT_MS: Long = TimeUnit.MINUTES.toMillis(5)
-        val HEAVY_SCREEN_TIME_MS: Long = TimeUnit.HOURS.toMillis(3)
         val UNUSED_APP_AGE_MILLIS: Long = TimeUnit.DAYS.toMillis(30)
-
-        const val BATTERY_TIMEOUT_MS = 2_000L
 
         const val CPU_SAMPLE_TIMEOUT_MS = 3_000L
     }

@@ -146,8 +146,6 @@
     <string name="storage_permission_required">Cần quyền truy cập bộ nhớ để quét ảnh của bạn</string>
     <string name="permission_all_files_title">Cần quyền truy cập bộ nhớ</string>
     <string name="permission_all_files_message">Quét thiết bị để tìm và xóa tệp rác, bộ nhớ đệm và tệp lớn.</string>
-    <string name="permission_modify_settings_title">Cần quyền truy cập cài đặt</string>
-    <string name="permission_modify_settings_message">Giúp chúng tôi tối ưu mức dùng pin và cải thiện hiệu năng thiết bị.</string>
     <string name="permission_contacts_title">Cần quyền truy cập danh bạ</string>
     <string name="permission_contacts_message">Tìm các liên hệ trùng lặp và giữ danh bạ của bạn gọn gàng.</string>
     <string name="permission_usage_title">Cần quyền truy cập dữ liệu sử dụng</string>
@@ -424,8 +422,6 @@
 
     <string name="fix_problem_slow">Điện thoại chậm</string>
     <string name="fix_problem_slow_desc">Mọi thứ lâu hơn trước</string>
-    <string name="fix_problem_battery">Pin hết quá nhanh</string>
-    <string name="fix_problem_battery_desc">Không còn đủ dùng cả ngày</string>
     <string name="fix_problem_hot">Điện thoại nóng</string>
     <string name="fix_problem_hot_desc">Vẫn ấm dù bạn không làm nhiều</string>
     <string name="fix_problem_internet">Internet chậm</string>
@@ -458,14 +454,10 @@
 
     <string name="fix_finding_low_storage">Bộ nhớ gần đầy</string>
     <string name="fix_finding_storage_tight">Bộ nhớ đang chật</string>
-    <string name="fix_finding_hot">Pin đang nóng</string>
-    <string name="fix_finding_warm_charging">Ấm khi đang sạc</string>
     <string name="fix_finding_running_apps">Nhiều ứng dụng đang chạy nền</string>
     <string name="fix_finding_cpu_busy">Bộ xử lý đang bận</string>
     <string name="fix_finding_cpu_unknown">Không đọc được tải bộ xử lý trên thiết bị này</string>
     <string name="fix_finding_brightness">Độ sáng màn hình cao</string>
-    <string name="fix_finding_timeout">Màn hình sáng quá lâu</string>
-    <string name="fix_finding_screen_time_app">%1$s chiếm màn hình lâu nhất hôm nay</string>
     <string name="fix_finding_unused_apps">Một số ứng dụng lâu chưa được mở</string>
     <string name="fix_finding_no_internet">Không có kết nối internet hoạt động</string>
     <string name="fix_finding_slow_wifi">Liên kết Wi-Fi yếu</string>
@@ -482,14 +474,10 @@
 
     <string name="fix_why_low_storage">Chúng tôi đọc dung lượng trống bộ nhớ trong. Dưới khoảng một gigabyte, bản thân Android bắt đầu chậm và ứng dụng có thể không lưu được.</string>
     <string name="fix_why_storage_tight">Chúng tôi đọc dung lượng trống bộ nhớ trong. Chưa nghiêm trọng, nhưng máy gần đầy thường khiến mọi thứ cảm thấy ì.</string>
-    <string name="fix_why_hot">Đây là nhiệt độ pin mà điện thoại báo. Ở mức này hệ thống thường tự làm chậm để nguội.</string>
-    <string name="fix_why_warm_charging">Đây là nhiệt độ pin mà điện thoại báo. Ấm khi sạc là bình thường, nên chúng tôi nhắc chứ không quy trách.</string>
     <string name="fix_why_running_apps">Chúng tôi đếm ứng dụng hệ thống đang giữ sống. Đó là dấu hiệu hoạt động nền, nhưng không chứng minh ứng dụng nào là vấn đề.</string>
     <string name="fix_why_cpu_busy">Chúng tôi lấy mẫu tải bộ xử lý hai lần, cách nhau một giây. Nó cho thấy máy bận lúc đó, không nhất thiết suốt thời gian.</string>
     <string name="fix_why_cpu_unknown">Hầu hết phiên bản Android gần đây chặn ứng dụng đọc tải bộ xử lý, nên chúng tôi không biết bộ xử lý đang làm gì.</string>
     <string name="fix_why_brightness">Chúng tôi đọc độ sáng hiện tại. Màn hình sáng thường là nguồn hao pin lớn nhất.</string>
-    <string name="fix_why_timeout">Chúng tôi đọc thời gian chờ màn hình. Thời gian dài hơn nghĩa là màn hình vẫn sáng sau khi bạn ngừng dùng.</string>
-    <string name="fix_why_screen_time_app">Dữ liệu này từ thống kê sử dụng Android. Thời gian màn hình không giống mức dùng pin, hãy xem là chỗ cần xem chứ không phải câu trả lời.</string>
     <string name="fix_why_unused_apps">Chúng tôi so sánh lần dùng gần nhất của từng ứng dụng từ thống kê Android với 30 ngày qua.</string>
     <string name="fix_why_no_internet">Chúng tôi kiểm tra điện thoại có thực sự ra được internet hay không, không chỉ việc đã nối mạng.</string>
     <string name="fix_why_slow_wifi">Đây là tốc độ điện thoại thỏa thuận với bộ định tuyến. Nó giới hạn tốc độ tối đa, nhưng không nói gì về kết nối phía sau.</string>
@@ -506,12 +494,9 @@
 
     <string name="fix_detail_storage">%1$s trống (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s trống</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d ứng dụng</string>
     <string name="fix_detail_cpu">%1$d%% tải</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d phút</string>
-    <string name="fix_detail_screen_time">%1$s trên màn hình</string>
     <string name="fix_detail_unused_apps">%1$d ứng dụng</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">%1$s tháng này</string>
@@ -563,7 +548,6 @@
     <string name="fix_scan_subtitle">Chúng tôi chỉ đọc những gì thiết bị thực sự đo được</string>
     <string name="fix_scan_progress">Đã xong %1$d/%2$d mục kiểm tra</string>
     <string name="fix_check_storage">Dung lượng lưu trữ</string>
-    <string name="fix_check_battery">Pin và nhiệt độ</string>
     <string name="fix_check_display">Độ sáng và thời gian tắt màn hình</string>
     <string name="fix_check_cpu">Tải bộ xử lý</string>
     <string name="fix_check_network">Kết nối internet</string>

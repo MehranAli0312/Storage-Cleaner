@@ -4,7 +4,6 @@ import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.pm.PackageManager
-import android.provider.Settings
 import androidx.core.app.ActivityCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
@@ -15,7 +14,6 @@ object AppPermissionChecker {
     fun isGranted(context: Context, permission: AppPermission): Boolean {
         return when (permission) {
             AppPermission.AllFilesAccess -> isAllFilesAccessGranted(context)
-            AppPermission.ModifySystemSettings -> Settings.System.canWrite(context)
             AppPermission.ReadContacts -> isContactsAccessGranted(context)
             AppPermission.UsageAccess -> UsageAccessHelper.isGranted(context)
             AppPermission.NotificationAccess -> isNotificationAccessGranted(context)

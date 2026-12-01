@@ -146,8 +146,6 @@
     <string name="storage_permission_required">É necessária a permissão de armazenamento para analisar fotos</string>
     <string name="permission_all_files_title">Acesso ao armazenamento necessário</string>
     <string name="permission_all_files_message">Analise o seu dispositivo para encontrar e remover lixo, cache e ficheiros grandes.</string>
-    <string name="permission_modify_settings_title">Acesso às definições necessário</string>
-    <string name="permission_modify_settings_message">Ajude-nos a otimizar a bateria e a melhorar o desempenho do dispositivo.</string>
     <string name="permission_contacts_title">Acesso aos contactos necessário</string>
     <string name="permission_contacts_message">Encontre contactos duplicados e mantenha a sua lista organizada.</string>
     <string name="permission_usage_title">Acesso à utilização de apps necessário</string>
@@ -426,8 +424,6 @@
 
     <string name="fix_problem_slow">O telemóvel está lento</string>
     <string name="fix_problem_slow_desc">Tudo demora mais do que antes</string>
-    <string name="fix_problem_battery">A bateria gasta-se muito depressa</string>
-    <string name="fix_problem_battery_desc">Já não dura o dia todo</string>
     <string name="fix_problem_hot">O telemóvel está a aquecer</string>
     <string name="fix_problem_hot_desc">Fica quente mesmo quando não está a fazer muito</string>
     <string name="fix_problem_internet">A Internet está lenta</string>
@@ -460,14 +456,10 @@
 
     <string name="fix_finding_low_storage">O armazenamento está quase cheio</string>
     <string name="fix_finding_storage_tight">O armazenamento está a ficar apertado</string>
-    <string name="fix_finding_hot">A bateria está muito quente</string>
-    <string name="fix_finding_warm_charging">Quente durante o carregamento</string>
     <string name="fix_finding_running_apps">Muitas apps estão em execução em segundo plano</string>
     <string name="fix_finding_cpu_busy">O processador está ocupado neste momento</string>
     <string name="fix_finding_cpu_unknown">Não conseguimos ler a carga do processador neste dispositivo</string>
     <string name="fix_finding_brightness">O brilho do ecrã está alto</string>
-    <string name="fix_finding_timeout">O ecrã fica ligado durante muito tempo</string>
-    <string name="fix_finding_screen_time_app">%1$s esteve mais tempo no ecrã hoje</string>
     <string name="fix_finding_unused_apps">Algumas apps não são abertas há algum tempo</string>
     <string name="fix_finding_no_internet">Não há ligação à Internet funcional</string>
     <string name="fix_finding_slow_wifi">A ligação Wi-Fi está fraca</string>
@@ -484,14 +476,10 @@
 
     <string name="fix_why_low_storage">Lemos o espaço livre no armazenamento interno. Abaixo de cerca de um gigabyte, o próprio Android começa a ficar lento e as apps podem não conseguir guardar dados.</string>
     <string name="fix_why_storage_tight">Lemos o espaço livre no armazenamento interno. Ainda não é crítico, mas um telemóvel quase cheio é uma razão comum para tudo começar a ficar lento.</string>
-    <string name="fix_why_hot">Esta é a temperatura da bateria indicada pelo telemóvel. A este nível, o sistema costuma abrandar para arrefecer.</string>
-    <string name="fix_why_warm_charging">Esta é a temperatura da bateria indicada pelo telemóvel. Aquecer durante o carregamento é normal, por isso mencionamo-lo sem o apontar como causa.</string>
     <string name="fix_why_running_apps">Contámos as apps que o sistema mantém ativas neste momento. É um bom indicador de atividade em segundo plano, mas não prova que alguma delas seja o problema.</string>
     <string name="fix_why_cpu_busy">Medimos a carga do processador duas vezes, com um segundo de intervalo. Mostra que o telemóvel estava ocupado nesse momento, não necessariamente sempre.</string>
     <string name="fix_why_cpu_unknown">As versões mais recentes do Android impedem as apps de ler a carga do processador, por isso não conseguimos dizer o que o processador está a fazer.</string>
     <string name="fix_why_brightness">Lemos a definição de brilho atual. Um ecrã brilhante é normalmente o maior consumidor de bateria de um telemóvel.</string>
-    <string name="fix_why_timeout">Lemos a definição de tempo limite do ecrã. Um tempo limite maior significa que o ecrã fica aceso depois de deixar de o usar.</string>
-    <string name="fix_why_screen_time_app">Isto vem das estatísticas de utilização do Android. Tempo de ecrã não é o mesmo que consumo de bateria, por isso veja-o como um ponto de partida e não como uma resposta.</string>
     <string name="fix_why_unused_apps">Comparámos a última utilização de cada app, segundo as estatísticas de utilização do Android, com os últimos 30 dias.</string>
     <string name="fix_why_no_internet">Verificámos se o telemóvel consegue realmente aceder à Internet, e não apenas se está ligado a uma rede.</string>
     <string name="fix_why_slow_wifi">Esta é a velocidade que o telemóvel negociou com o router. Limita a velocidade máxima, mas não diz nada sobre a ligação por trás dele.</string>
@@ -508,12 +496,9 @@
 
     <string name="fix_detail_storage">%1$s livres (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s livres</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d apps</string>
     <string name="fix_detail_cpu">%1$d%% de carga</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d min</string>
-    <string name="fix_detail_screen_time">%1$s no ecrã</string>
     <string name="fix_detail_unused_apps">%1$d apps</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">%1$s este mês</string>
@@ -565,7 +550,6 @@
     <string name="fix_scan_subtitle">Só lemos o que o seu dispositivo consegue realmente medir</string>
     <string name="fix_scan_progress">%1$d de %2$d verificações concluídas</string>
     <string name="fix_check_storage">Espaço de armazenamento</string>
-    <string name="fix_check_battery">Bateria e temperatura</string>
     <string name="fix_check_display">Brilho e tempo limite do ecrã</string>
     <string name="fix_check_cpu">Carga do processador</string>
     <string name="fix_check_network">Ligação à internet</string>

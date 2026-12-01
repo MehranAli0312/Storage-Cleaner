@@ -2,7 +2,6 @@ package com.phone.cleaner.junk.remover.storage.boost.domain.models
 
 enum class FixMyPhoneCheck {
     STORAGE,
-    BATTERY,
     DISPLAY,
     CPU_LOAD,
     NETWORK,
@@ -21,15 +20,7 @@ val FixMyPhoneProblem.checks: List<FixMyPhoneCheck>
             FixMyPhoneCheck.INSTALLED_APPS,
         )
 
-        FixMyPhoneProblem.BATTERY_DRAINS -> listOf(
-            FixMyPhoneCheck.BATTERY,
-            FixMyPhoneCheck.DISPLAY,
-            FixMyPhoneCheck.RUNNING_APPS,
-            FixMyPhoneCheck.DAY_USAGE,
-        )
-
         FixMyPhoneProblem.GETTING_HOT -> listOf(
-            FixMyPhoneCheck.BATTERY,
             FixMyPhoneCheck.CPU_LOAD,
             FixMyPhoneCheck.RUNNING_APPS,
             FixMyPhoneCheck.DISPLAY,
@@ -51,7 +42,6 @@ val FixMyPhoneProblem.checks: List<FixMyPhoneCheck>
 
         FixMyPhoneProblem.SOMETHING_ELSE -> listOf(
             FixMyPhoneCheck.STORAGE,
-            FixMyPhoneCheck.BATTERY,
             FixMyPhoneCheck.NETWORK,
             FixMyPhoneCheck.RUNNING_APPS,
             FixMyPhoneCheck.DISPLAY,

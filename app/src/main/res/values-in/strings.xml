@@ -146,8 +146,6 @@
     <string name="storage_permission_required">Izin penyimpanan diperlukan untuk memindai foto Anda</string>
     <string name="permission_all_files_title">Butuh Akses Penyimpanan</string>
     <string name="permission_all_files_message">Pindai perangkat Anda untuk menemukan dan menghapus sampah, cache, dan file besar.</string>
-    <string name="permission_modify_settings_title">Butuh Akses Setelan</string>
-    <string name="permission_modify_settings_message">Bantu kami mengoptimalkan penggunaan baterai dan meningkatkan performa perangkat.</string>
     <string name="permission_contacts_title">Butuh Akses Kontak</string>
     <string name="permission_contacts_message">Temukan kontak duplikat dan jaga buku alamat Anda tetap rapi.</string>
     <string name="permission_usage_title">Butuh Akses Penggunaan</string>
@@ -424,8 +422,6 @@
 
     <string name="fix_problem_slow">Ponsel terasa lambat</string>
     <string name="fix_problem_slow_desc">Semuanya lebih lama dari biasanya</string>
-    <string name="fix_problem_battery">Baterai cepat habis</string>
-    <string name="fix_problem_battery_desc">Tidak lagi bertahan seharian</string>
     <string name="fix_problem_hot">Ponsel menjadi panas</string>
     <string name="fix_problem_hot_desc">Terasa hangat meski tidak sedang banyak dipakai</string>
     <string name="fix_problem_internet">Internet lambat</string>
@@ -458,14 +454,10 @@
 
     <string name="fix_finding_low_storage">Penyimpanan hampir penuh</string>
     <string name="fix_finding_storage_tight">Penyimpanan mulai menipis</string>
-    <string name="fix_finding_hot">Baterai Anda terlalu panas</string>
-    <string name="fix_finding_warm_charging">Hangat saat mengisi daya</string>
     <string name="fix_finding_running_apps">Banyak aplikasi berjalan di latar belakang</string>
     <string name="fix_finding_cpu_busy">Prosesor sedang sibuk saat ini</string>
     <string name="fix_finding_cpu_unknown">Kami tidak dapat membaca beban prosesor di perangkat ini</string>
     <string name="fix_finding_brightness">Kecerahan layar tinggi</string>
-    <string name="fix_finding_timeout">Layar menyala terlalu lama</string>
-    <string name="fix_finding_screen_time_app">%1$s paling lama di layar hari ini</string>
     <string name="fix_finding_unused_apps">Beberapa aplikasi sudah lama tidak dibuka</string>
     <string name="fix_finding_no_internet">Tidak ada koneksi internet yang berfungsi</string>
     <string name="fix_finding_slow_wifi">Sambungan Wi-Fi lemah</string>
@@ -482,14 +474,10 @@
 
     <string name="fix_why_low_storage">Kami membaca ruang kosong di penyimpanan internal Anda. Di bawah sekitar satu gigabyte, Android sendiri mulai melambat dan aplikasi bisa gagal menyimpan.</string>
     <string name="fix_why_storage_tight">Kami membaca ruang kosong di penyimpanan internal Anda. Belum kritis, tetapi ponsel yang hampir penuh adalah penyebab umum ponsel mulai terasa lamban.</string>
-    <string name="fix_why_hot">Ini suhu baterai yang dilaporkan ponsel Anda. Pada tingkat ini, sistem biasanya memperlambat diri agar mendingin.</string>
-    <string name="fix_why_warm_charging">Ini suhu baterai yang dilaporkan ponsel Anda. Menjadi hangat saat mengisi daya itu normal, jadi kami hanya menyebutkannya, bukan menyalahkannya.</string>
     <string name="fix_why_running_apps">Kami menghitung aplikasi yang saat ini tetap aktif oleh sistem. Ini petunjuk yang wajar tentang aktivitas latar belakang, tetapi tidak membuktikan salah satunya adalah masalahnya.</string>
     <string name="fix_why_cpu_busy">Kami mengukur beban prosesor dua kali, berselang satu detik. Hasilnya menunjukkan ponsel sedang sibuk saat itu, belum tentu sepanjang waktu.</string>
     <string name="fix_why_cpu_unknown">Sebagian besar versi Android terbaru memblokir aplikasi membaca beban prosesor, jadi kami tidak dapat memberi tahu apa yang sedang dilakukan prosesor.</string>
     <string name="fix_why_brightness">Kami membaca setelan kecerahan Anda saat ini. Layar yang terang biasanya merupakan penguras baterai terbesar pada ponsel.</string>
-    <string name="fix_why_timeout">Kami membaca setelan waktu layar mati Anda. Waktu yang lebih lama berarti layar tetap menyala setelah Anda berhenti menggunakannya.</string>
-    <string name="fix_why_screen_time_app">Data ini berasal dari statistik penggunaan Android. Waktu layar tidak sama dengan pemakaian baterai, jadi anggap ini sebagai petunjuk, bukan jawaban.</string>
     <string name="fix_why_unused_apps">Kami membandingkan waktu terakhir digunakan setiap aplikasi dari statistik penggunaan Android dengan 30 hari terakhir.</string>
     <string name="fix_why_no_internet">Kami memeriksa apakah ponsel Anda benar-benar dapat terhubung ke internet, bukan hanya tersambung ke jaringan.</string>
     <string name="fix_why_slow_wifi">Ini kecepatan yang dinegosiasikan ponsel Anda dengan router. Ini membatasi kecepatan maksimum, tetapi tidak menunjukkan apa pun tentang koneksi di baliknya.</string>
@@ -506,12 +494,9 @@
 
     <string name="fix_detail_storage">%1$s kosong (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s kosong</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d aplikasi</string>
     <string name="fix_detail_cpu">Beban %1$d%%</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d menit</string>
-    <string name="fix_detail_screen_time">%1$s di layar</string>
     <string name="fix_detail_unused_apps">%1$d aplikasi</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">%1$s bulan ini</string>
@@ -563,7 +548,6 @@
     <string name="fix_scan_subtitle">Kami hanya membaca apa yang benar-benar bisa diukur perangkat Anda</string>
     <string name="fix_scan_progress">%1$d dari %2$d pemeriksaan selesai</string>
     <string name="fix_check_storage">Ruang penyimpanan</string>
-    <string name="fix_check_battery">Baterai dan suhu</string>
     <string name="fix_check_display">Kecerahan dan batas waktu layar</string>
     <string name="fix_check_cpu">Beban prosesor</string>
     <string name="fix_check_network">Koneksi internet</string>

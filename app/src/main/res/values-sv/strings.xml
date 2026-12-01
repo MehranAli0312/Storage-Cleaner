@@ -146,8 +146,6 @@
     <string name="storage_permission_required">Lagringsbehörighet krävs för att skanna dina foton</string>
     <string name="permission_all_files_title">Lagringsåtkomst krävs</string>
     <string name="permission_all_files_message">Skanna enheten för att hitta och ta bort skräp, cache och stora filer.</string>
-    <string name="permission_modify_settings_title">Åtkomst till inställningar krävs</string>
-    <string name="permission_modify_settings_message">Hjälp oss optimera batteriförbrukningen och förbättra enhetens prestanda.</string>
     <string name="permission_contacts_title">Åtkomst till kontakter krävs</string>
     <string name="permission_contacts_message">Hitta dubbletter av kontakter och håll din adressbok i ordning.</string>
     <string name="permission_usage_title">Åtkomst till användningsdata krävs</string>
@@ -425,8 +423,6 @@
 
     <string name="fix_problem_slow">Min telefon känns långsam</string>
     <string name="fix_problem_slow_desc">Allt tar längre tid än förut</string>
-    <string name="fix_problem_battery">Batteriet tar slut för snabbt</string>
-    <string name="fix_problem_battery_desc">Det räcker inte hela dagen längre</string>
     <string name="fix_problem_hot">Telefonen blir varm</string>
     <string name="fix_problem_hot_desc">Den känns varm även när du inte gör så mycket</string>
     <string name="fix_problem_internet">Internet är långsamt</string>
@@ -459,14 +455,10 @@
 
     <string name="fix_finding_low_storage">Lagringen är nästan full</string>
     <string name="fix_finding_storage_tight">Lagringsutrymmet börjar ta slut</string>
-    <string name="fix_finding_hot">Batteriet är varmt</string>
-    <string name="fix_finding_warm_charging">Varm under laddning</string>
     <string name="fix_finding_running_apps">Många appar körs i bakgrunden</string>
     <string name="fix_finding_cpu_busy">Processorn är upptagen just nu</string>
     <string name="fix_finding_cpu_unknown">Vi kan inte läsa processorbelastningen på den här enheten</string>
     <string name="fix_finding_brightness">Skärmens ljusstyrka är hög</string>
-    <string name="fix_finding_timeout">Skärmen förblir på länge</string>
-    <string name="fix_finding_screen_time_app">%1$s var på skärmen längst i dag</string>
     <string name="fix_finding_unused_apps">Vissa appar har inte öppnats på länge</string>
     <string name="fix_finding_no_internet">Det finns ingen fungerande internetanslutning</string>
     <string name="fix_finding_slow_wifi">Wi-Fi-anslutningen är svag</string>
@@ -483,14 +475,10 @@
 
     <string name="fix_why_low_storage">Vi läser av det lediga utrymmet i internminnet. Under ungefär en gigabyte börjar Android självt bli långsamt, och appar kan misslyckas med att spara.</string>
     <string name="fix_why_storage_tight">Vi läser av det lediga utrymmet i internminnet. Det är inte kritiskt än, men en nästan full telefon är en vanlig orsak till att allt börjar kännas trögt.</string>
-    <string name="fix_why_hot">Det här är batteritemperaturen som telefonen rapporterar. På den här nivån saktar systemet oftast ner sig självt för att svalna.</string>
-    <string name="fix_why_warm_charging">Det här är batteritemperaturen som telefonen rapporterar. Det är normalt att den blir varm vid laddning, så vi nämner det snarare än att skylla på det.</string>
     <string name="fix_why_running_apps">Vi räknade apparna som systemet håller igång just nu. Det är ett rimligt tecken på bakgrundsaktivitet, men det bevisar inte att någon av dem är problemet.</string>
     <string name="fix_why_cpu_busy">Vi mätte processorbelastningen två gånger, med en sekunds mellanrum. Det visar att telefonen var upptagen just då, inte nödvändigtvis hela tiden.</string>
     <string name="fix_why_cpu_unknown">De flesta nyare Android-versioner hindrar appar från att läsa processorbelastningen, så vi kan inte säga vad processorn gör.</string>
     <string name="fix_why_brightness">Vi läser av din nuvarande ljusstyrkeinställning. En ljus skärm är oftast det som drar mest batteri på en telefon.</string>
-    <string name="fix_why_timeout">Vi läser av inställningen för skärmsläckning. En längre tid innebär att skärmen förblir tänd efter att du har slutat använda den.</string>
-    <string name="fix_why_screen_time_app">Det här kommer från Androids användningsstatistik. Skärmtid är inte samma sak som batteriförbrukning, så se det som ett ställe att börja leta snarare än ett svar.</string>
     <string name="fix_why_unused_apps">Vi jämförde när varje app senast användes enligt Androids användningsstatistik med de senaste 30 dagarna.</string>
     <string name="fix_why_no_internet">Vi kontrollerade om telefonen faktiskt kan nå internet, inte bara om den är ansluten till ett nätverk.</string>
     <string name="fix_why_slow_wifi">Det här är hastigheten som telefonen har förhandlat fram med routern. Den begränsar hur snabbt det kan gå, men säger inget om anslutningen bakom den.</string>
@@ -507,12 +495,9 @@
 
     <string name="fix_detail_storage">%1$s ledigt (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s ledigt</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d appar</string>
     <string name="fix_detail_cpu">%1$d%% belastning</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d min</string>
-    <string name="fix_detail_screen_time">%1$s på skärmen</string>
     <string name="fix_detail_unused_apps">%1$d appar</string>
     <string name="fix_detail_link_speed">%1$d Mbit/s</string>
     <string name="fix_detail_mobile_total">%1$s den här månaden</string>
@@ -564,7 +549,6 @@
     <string name="fix_scan_subtitle">Vi läser bara det din enhet faktiskt kan mäta</string>
     <string name="fix_scan_progress">%1$d av %2$d kontroller klara</string>
     <string name="fix_check_storage">Lagringsutrymme</string>
-    <string name="fix_check_battery">Batteri och temperatur</string>
     <string name="fix_check_display">Skärmens ljusstyrka och tidsgräns</string>
     <string name="fix_check_cpu">Processorbelastning</string>
     <string name="fix_check_network">Internetanslutning</string>

@@ -146,8 +146,6 @@
     <string name="storage_permission_required">Der kræves lagertilladelse for at scanne billeder</string>
     <string name="permission_all_files_title">Adgang til lager kræves</string>
     <string name="permission_all_files_message">Scan din enhed for at finde og fjerne skrald, cache og store filer.</string>
-    <string name="permission_modify_settings_title">Adgang til indstillinger kræves</string>
-    <string name="permission_modify_settings_message">Hjælp os med at optimere batteriforbruget og forbedre din enheds ydeevne.</string>
     <string name="permission_contacts_title">Adgang til kontakter kræves</string>
     <string name="permission_contacts_message">Find dublerede kontakter, og hold din adressebog ren og organiseret.</string>
     <string name="permission_usage_title">Adgang til brugsdata kræves</string>
@@ -425,8 +423,6 @@
 
     <string name="fix_problem_slow">Min telefon føles langsom</string>
     <string name="fix_problem_slow_desc">Alt tager længere tid end før</string>
-    <string name="fix_problem_battery">Batteriet løber for hurtigt tør</string>
-    <string name="fix_problem_battery_desc">Det holder ikke en hel dag længere</string>
     <string name="fix_problem_hot">Telefonen bliver varm</string>
     <string name="fix_problem_hot_desc">Den føles varm, selv når du ikke laver meget</string>
     <string name="fix_problem_internet">Internettet er langsomt</string>
@@ -459,14 +455,10 @@
 
     <string name="fix_finding_low_storage">Lageret er næsten fuldt</string>
     <string name="fix_finding_storage_tight">Lageret er ved at blive fyldt</string>
-    <string name="fix_finding_hot">Dit batteri er meget varmt</string>
-    <string name="fix_finding_warm_charging">Varm under opladning</string>
     <string name="fix_finding_running_apps">Mange apps kører i baggrunden</string>
     <string name="fix_finding_cpu_busy">Processoren har travlt lige nu</string>
     <string name="fix_finding_cpu_unknown">Vi kan ikke læse processorbelastningen på denne enhed</string>
     <string name="fix_finding_brightness">Skærmens lysstyrke er høj</string>
-    <string name="fix_finding_timeout">Skærmen forbliver tændt længe</string>
-    <string name="fix_finding_screen_time_app">%1$s var længst på skærmen i dag</string>
     <string name="fix_finding_unused_apps">Nogle apps er ikke blevet åbnet i et stykke tid</string>
     <string name="fix_finding_no_internet">Der er ingen fungerende internetforbindelse</string>
     <string name="fix_finding_slow_wifi">Wi-Fi-forbindelsen er svag</string>
@@ -483,14 +475,10 @@
 
     <string name="fix_why_low_storage">Vi aflæser den frie plads på dit interne lager. Under cirka en gigabyte begynder Android selv at blive langsom, og apps kan fejle, når de gemmer.</string>
     <string name="fix_why_storage_tight">Vi aflæser den frie plads på dit interne lager. Det er ikke kritisk endnu, men en næsten fuld telefon er en almindelig årsag til, at tingene føles træge.</string>
-    <string name="fix_why_hot">Dette er den batteritemperatur, din telefon rapporterer. Ved dette niveau sænker systemet normalt selv farten for at køle ned.</string>
-    <string name="fix_why_warm_charging">Dette er den batteritemperatur, din telefon rapporterer. Det er normalt at blive varm under opladning, så vi nævner det blot i stedet for at give det skylden.</string>
     <string name="fix_why_running_apps">Vi har talt de apps, dit system holder kørende lige nu. Det er et rimeligt tegn på baggrundsaktivitet, men beviser ikke, at en bestemt af dem er problemet.</string>
     <string name="fix_why_cpu_busy">Vi målte processorbelastningen to gange med et sekunds mellemrum. Det viser, at telefonen havde travlt i det øjeblik, ikke nødvendigvis hele tiden.</string>
     <string name="fix_why_cpu_unknown">De fleste nyere Android-versioner forhindrer apps i at læse processorbelastningen, så vi kan ikke fortælle dig, hvad processoren laver.</string>
     <string name="fix_why_brightness">Vi aflæser din aktuelle indstilling for lysstyrke. En lys skærm er normalt den største enkeltstående strømsluger på en telefon.</string>
-    <string name="fix_why_timeout">Vi aflæser din indstilling for skærmtimeout. En længere timeout betyder, at skærmen forbliver tændt, efter du er holdt op med at bruge den.</string>
-    <string name="fix_why_screen_time_app">Dette kommer fra Androids brugsstatistik. Skærmtid er ikke det samme som batteriforbrug, så se det som et sted at kigge frem for et svar.</string>
     <string name="fix_why_unused_apps">Vi sammenlignede hver apps seneste brug fra Androids brugsstatistik med de sidste 30 dage.</string>
     <string name="fix_why_no_internet">Vi tjekkede, om din telefon faktisk kan nå internettet, ikke kun om den er forbundet til et netværk.</string>
     <string name="fix_why_slow_wifi">Dette er den hastighed, din telefon har forhandlet med routeren. Den sætter en grænse for, hvor hurtigt det kan gå, men siger intet om forbindelsen bagved.</string>
@@ -507,12 +495,9 @@
 
     <string name="fix_detail_storage">%1$s fri (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s fri</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d apps</string>
     <string name="fix_detail_cpu">%1$d%% belastning</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d min</string>
-    <string name="fix_detail_screen_time">%1$s på skærmen</string>
     <string name="fix_detail_unused_apps">%1$d apps</string>
     <string name="fix_detail_link_speed">%1$d Mbit/s</string>
     <string name="fix_detail_mobile_total">%1$s denne måned</string>
@@ -564,7 +549,6 @@
     <string name="fix_scan_subtitle">Vi læser kun det, din enhed faktisk kan måle</string>
     <string name="fix_scan_progress">%1$d af %2$d tjek udført</string>
     <string name="fix_check_storage">Lagerplads</string>
-    <string name="fix_check_battery">Batteri og temperatur</string>
     <string name="fix_check_display">Skærmens lysstyrke og timeout</string>
     <string name="fix_check_cpu">Processorbelastning</string>
     <string name="fix_check_network">Internetforbindelse</string>

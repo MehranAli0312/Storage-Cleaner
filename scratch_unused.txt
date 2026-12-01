@@ -1,0 +1,5 @@
+settings_appearance
+junk_scanning_progress
+home_section_photos_desc
+home_section_videos_desc
+n_items

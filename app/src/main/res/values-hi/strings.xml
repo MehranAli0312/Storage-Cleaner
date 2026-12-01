@@ -146,8 +146,6 @@
     <string name="storage_permission_required">तस्वीरें स्कैन करने के लिए स्टोरेज अनुमति आवश्यक है</string>
     <string name="permission_all_files_title">स्टोरेज एक्सेस आवश्यक</string>
     <string name="permission_all_files_message">जंक, कैश और बड़ी फ़ाइलें ढूंढने और हटाने के लिए अपना डिवाइस स्कैन करें।</string>
-    <string name="permission_modify_settings_title">सेटिंग्स एक्सेस आवश्यक</string>
-    <string name="permission_modify_settings_message">बैटरी उपयोग को बेहतर बनाने और डिवाइस प्रदर्शन सुधारने में हमारी मदद करें।</string>
     <string name="permission_contacts_title">संपर्क एक्सेस आवश्यक</string>
     <string name="permission_contacts_message">डुप्लिकेट संपर्क ढूंढें और अपनी संपर्क सूची व्यवस्थित रखें।</string>
     <string name="permission_usage_title">ऐप उपयोग एक्सेस आवश्यक</string>
@@ -425,8 +423,6 @@
 
     <string name="fix_problem_slow">फ़ोन धीमा लगता है</string>
     <string name="fix_problem_slow_desc">सब कुछ पहले से ज़्यादा समय लेता है</string>
-    <string name="fix_problem_battery">बैटरी बहुत जल्दी खत्म होती है</string>
-    <string name="fix_problem_battery_desc">अब दिन भर नहीं चलती</string>
     <string name="fix_problem_hot">फ़ोन गर्म हो रहा है</string>
     <string name="fix_problem_hot_desc">कम काम पर भी गरम लगता है</string>
     <string name="fix_problem_internet">इंटरनेट धीमा है</string>
@@ -459,14 +455,10 @@
 
     <string name="fix_finding_low_storage">स्टोरेज लगभग भरा है</string>
     <string name="fix_finding_storage_tight">स्टोरेज कम पड़ रहा है</string>
-    <string name="fix_finding_hot">बैटरी गर्म चल रही है</string>
-    <string name="fix_finding_warm_charging">चार्ज करते समय गरम</string>
     <string name="fix_finding_running_apps">बहुत से ऐप बैकग्राउंड में चल रहे हैं</string>
     <string name="fix_finding_cpu_busy">प्रोसेसर अभी व्यस्त है</string>
     <string name="fix_finding_cpu_unknown">इस डिवाइस पर प्रोसेसर लोड पढ़ नहीं सकते</string>
     <string name="fix_finding_brightness">स्क्रीन ब्राइटनेस ज़्यादा है</string>
-    <string name="fix_finding_timeout">स्क्रीन देर तक चालू रहती है</string>
-    <string name="fix_finding_screen_time_app">आज स्क्रीन पर सबसे लंबा %1$s रहा</string>
     <string name="fix_finding_unused_apps">कुछ ऐप काफी समय से नहीं खुले</string>
     <string name="fix_finding_no_internet">कोई काम करने वाला इंटरनेट कनेक्शन नहीं</string>
     <string name="fix_finding_slow_wifi">Wi-Fi लिंक कमज़ोर है</string>
@@ -483,14 +475,10 @@
 
     <string name="fix_why_low_storage">हमने इंटरनल स्टोरेज की खाली जगह पढ़ी. लगभग एक गीगाबाइट से कम पर Android खुद धीमा पड़ता है, और ऐप सेव नहीं कर पाते.</string>
     <string name="fix_why_storage_tight">हमने इंटरनल स्टोरेज की खाली जगह पढ़ी. अभी गंभीर नहीं, लेकिन लगभग भरा फ़ोन धीमेपन की आम वजह है.</string>
-    <string name="fix_why_hot">यह बैटरी तापमान है जो फ़ोन बताता है. इस स्तर पर सिस्टम आमतौर पर ठंडा होने के लिए खुद धीमा होता है.</string>
-    <string name="fix_why_warm_charging">यह बैटरी तापमान है जो फ़ोन बताता है. चार्ज करते समय गरम होना सामान्य है, इसलिए हम दोष नहीं दे रहे.</string>
     <string name="fix_why_running_apps">हमने उन ऐप की गिनती की जिन्हें सिस्टम अभी जीवित रखे है. यह बैकग्राउंड गतिविधि का संकेत है, पर साबित नहीं करता कि कोई एक समस्या है.</string>
     <string name="fix_why_cpu_busy">हमने प्रोसेसर लोड दो बार, एक सेकंड अंतर से लिया. इससे पता चलता है उस पल फ़ोन व्यस्त था, हमेशा नहीं.</string>
     <string name="fix_why_cpu_unknown">हालिया Android वर्शन ऐप को प्रोसेसर लोड पढ़ने से रोकते हैं, इसलिए हम नहीं बता सकते प्रोसेसर क्या कर रहा है.</string>
     <string name="fix_why_brightness">हमने मौजूदा ब्राइटनेस सेटिंग पढ़ी. चमकीली स्क्रीन आमतौर पर बैटरी का सबसे बड़ा खर्च है.</string>
-    <string name="fix_why_timeout">हमने स्क्रीन टाइमआउट सेटिंग पढ़ी. लंबा टाइमआउट मतलब इस्तेमाल बंद करने के बाद भी स्क्रीन जलती रहती है.</string>
-    <string name="fix_why_screen_time_app">यह Android उपयोग आँकड़ों से है. स्क्रीन टाइम बैटरी उपयोग नहीं है, इसे जवाब नहीं बल्कि देखने की जगह समझें.</string>
     <string name="fix_why_unused_apps">हमने हर ऐप का आखिरी उपयोग समय Android आँकड़ों से पिछले 30 दिनों से मिलाया.</string>
     <string name="fix_why_no_internet">हमने जाँचा कि फ़ोन सच में इंटरनेट तक पहुँचता है, सिर्फ नेटवर्क से जुड़ा है या नहीं.</string>
     <string name="fix_why_slow_wifi">यह गति है जो फ़ोन ने राउटर से तय की. यह अधिकतम सीमा है, पीछे के कनेक्शन के बारे में कुछ नहीं कहती.</string>
@@ -507,12 +495,9 @@
 
     <string name="fix_detail_storage">%1$s खाली (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s खाली</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d ऐप</string>
     <string name="fix_detail_cpu">%1$d%% लोड</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d मिन</string>
-    <string name="fix_detail_screen_time">स्क्रीन पर %1$s</string>
     <string name="fix_detail_unused_apps">%1$d ऐप</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">इस महीने %1$s</string>
@@ -564,7 +549,6 @@
     <string name="fix_scan_subtitle">हम केवल वही पढ़ते हैं जो आपका डिवाइस वास्तव में माप सकता है</string>
     <string name="fix_scan_progress">%2$d में से %1$d जाँच पूरी</string>
     <string name="fix_check_storage">स्टोरेज स्पेस</string>
-    <string name="fix_check_battery">बैटरी और तापमान</string>
     <string name="fix_check_display">स्क्रीन ब्राइटनेस और टाइमआउट</string>
     <string name="fix_check_cpu">प्रोसेसर लोड</string>
     <string name="fix_check_network">इंटरनेट कनेक्शन</string>

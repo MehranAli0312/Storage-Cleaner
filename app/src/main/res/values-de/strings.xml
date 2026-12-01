@@ -146,8 +146,6 @@
     <string name="storage_permission_required">Für das Scannen von Fotos ist die Speicherberechtigung erforderlich</string>
     <string name="permission_all_files_title">Speicherzugriff erforderlich</string>
     <string name="permission_all_files_message">Scannen Sie Ihr Gerät, um Datenmüll, Cache und große Dateien zu finden und zu entfernen.</string>
-    <string name="permission_modify_settings_title">Zugriff auf Einstellungen erforderlich</string>
-    <string name="permission_modify_settings_message">Helfen Sie uns, den Akkuverbrauch zu optimieren und die Geräteleistung zu verbessern.</string>
     <string name="permission_contacts_title">Zugriff auf Kontakte erforderlich</string>
     <string name="permission_contacts_message">Finden Sie doppelte Kontakte und halten Sie Ihr Adressbuch sauber und organisiert.</string>
     <string name="permission_usage_title">Zugriff auf Nutzungsdaten erforderlich</string>
@@ -425,8 +423,6 @@
 
     <string name="fix_problem_slow">Mein Telefon ist langsam</string>
     <string name="fix_problem_slow_desc">Alles dauert länger als früher</string>
-    <string name="fix_problem_battery">Akku ist zu schnell leer</string>
-    <string name="fix_problem_battery_desc">Er hält nicht mehr den ganzen Tag</string>
     <string name="fix_problem_hot">Telefon wird heiß</string>
     <string name="fix_problem_hot_desc">Es fühlt sich warm an, auch wenn Sie kaum etwas tun</string>
     <string name="fix_problem_internet">Internet ist langsam</string>
@@ -459,14 +455,10 @@
 
     <string name="fix_finding_low_storage">Speicher ist fast voll</string>
     <string name="fix_finding_storage_tight">Speicher wird knapp</string>
-    <string name="fix_finding_hot">Ihr Akku ist sehr warm</string>
-    <string name="fix_finding_warm_charging">Warm beim Laden</string>
     <string name="fix_finding_running_apps">Viele Apps laufen im Hintergrund</string>
     <string name="fix_finding_cpu_busy">Der Prozessor ist gerade ausgelastet</string>
     <string name="fix_finding_cpu_unknown">Die Prozessorlast kann auf diesem Gerät nicht gelesen werden</string>
     <string name="fix_finding_brightness">Bildschirmhelligkeit ist hoch</string>
-    <string name="fix_finding_timeout">Der Bildschirm bleibt lange an</string>
-    <string name="fix_finding_screen_time_app">%1$s war heute am längsten auf dem Bildschirm</string>
     <string name="fix_finding_unused_apps">Einige Apps wurden länger nicht geöffnet</string>
     <string name="fix_finding_no_internet">Keine funktionierende Internetverbindung</string>
     <string name="fix_finding_slow_wifi">Die WLAN-Verbindung ist schwach</string>
@@ -483,14 +475,10 @@
 
     <string name="fix_why_low_storage">Wir lesen den freien Platz im internen Speicher. Unter etwa einem Gigabyte wird Android selbst langsamer, und Apps können beim Speichern scheitern.</string>
     <string name="fix_why_storage_tight">Wir lesen den freien Platz im internen Speicher. Noch ist es nicht kritisch, aber ein fast volles Telefon ist ein häufiger Grund, warum alles träge wirkt.</string>
-    <string name="fix_why_hot">Das ist die von Ihrem Telefon gemeldete Akkutemperatur. Bei diesem Wert drosselt sich das System meist selbst, um abzukühlen.</string>
-    <string name="fix_why_warm_charging">Das ist die von Ihrem Telefon gemeldete Akkutemperatur. Erwärmung beim Laden ist normal, daher erwähnen wir es nur, statt es als Ursache zu nennen.</string>
     <string name="fix_why_running_apps">Wir haben die Apps gezählt, die Ihr System gerade aktiv hält. Das ist ein guter Hinweis auf Hintergrundaktivität, beweist aber nicht, dass eine davon das Problem ist.</string>
     <string name="fix_why_cpu_busy">Wir haben die Prozessorlast zweimal im Abstand von einer Sekunde gemessen. Das zeigt, dass das Telefon in diesem Moment ausgelastet war, nicht unbedingt ständig.</string>
     <string name="fix_why_cpu_unknown">Die meisten neueren Android-Versionen verhindern, dass Apps die Prozessorlast lesen, daher können wir nicht sagen, was der Prozessor tut.</string>
     <string name="fix_why_brightness">Wir lesen Ihre aktuelle Helligkeitseinstellung. Ein heller Bildschirm ist meist der größte einzelne Stromverbraucher eines Telefons.</string>
-    <string name="fix_why_timeout">Wir lesen Ihre Einstellung für das Bildschirm-Timeout. Ein längeres Timeout bedeutet, dass der Bildschirm nach der Nutzung länger an bleibt.</string>
-    <string name="fix_why_screen_time_app">Das stammt aus der Android-Nutzungsstatistik. Bildschirmzeit ist nicht dasselbe wie Akkuverbrauch – sehen Sie es als Anhaltspunkt, nicht als Antwort.</string>
     <string name="fix_why_unused_apps">Wir haben die letzte Nutzung jeder App aus der Android-Nutzungsstatistik mit den letzten 30 Tagen verglichen.</string>
     <string name="fix_why_no_internet">Wir haben geprüft, ob Ihr Telefon das Internet tatsächlich erreicht, nicht nur, ob es mit einem Netzwerk verbunden ist.</string>
     <string name="fix_why_slow_wifi">Das ist die Geschwindigkeit, die Ihr Telefon mit dem Router ausgehandelt hat. Sie begrenzt das mögliche Tempo, sagt aber nichts über die Verbindung dahinter aus.</string>
@@ -507,12 +495,9 @@
 
     <string name="fix_detail_storage">%1$s frei (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s frei</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d Apps</string>
     <string name="fix_detail_cpu">%1$d%% Last</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d Min.</string>
-    <string name="fix_detail_screen_time">%1$s am Bildschirm</string>
     <string name="fix_detail_unused_apps">%1$d Apps</string>
     <string name="fix_detail_link_speed">%1$d Mbit/s</string>
     <string name="fix_detail_mobile_total">%1$s diesen Monat</string>
@@ -564,7 +549,6 @@
     <string name="fix_scan_subtitle">Wir lesen nur, was dein Gerät tatsächlich messen kann</string>
     <string name="fix_scan_progress">%1$d von %2$d Prüfungen erledigt</string>
     <string name="fix_check_storage">Speicherplatz</string>
-    <string name="fix_check_battery">Akku und Temperatur</string>
     <string name="fix_check_display">Bildschirmhelligkeit und Timeout</string>
     <string name="fix_check_cpu">Prozessorauslastung</string>
     <string name="fix_check_network">Internetverbindung</string>

@@ -146,8 +146,6 @@
     <string name="storage_permission_required">Opslagtoestemming is nodig om je foto\'s te scannen</string>
     <string name="permission_all_files_title">Opslagtoegang nodig</string>
     <string name="permission_all_files_message">Scan je apparaat om rommel, cache en grote bestanden te vinden en te verwijderen.</string>
-    <string name="permission_modify_settings_title">Toegang tot instellingen nodig</string>
-    <string name="permission_modify_settings_message">Help ons het batterijgebruik te optimaliseren en de prestaties te verbeteren.</string>
     <string name="permission_contacts_title">Toegang tot contacten nodig</string>
     <string name="permission_contacts_message">Vind dubbele contacten en houd je adresboek netjes.</string>
     <string name="permission_usage_title">Toegang tot gebruiksgegevens nodig</string>
@@ -425,8 +423,6 @@
 
     <string name="fix_problem_slow">Mijn telefoon is traag</string>
     <string name="fix_problem_slow_desc">Alles duurt langer dan vroeger</string>
-    <string name="fix_problem_battery">Batterij loopt te snel leeg</string>
-    <string name="fix_problem_battery_desc">Hij houdt het geen hele dag meer vol</string>
     <string name="fix_problem_hot">Telefoon wordt heet</string>
     <string name="fix_problem_hot_desc">Hij voelt warm aan, ook als je weinig doet</string>
     <string name="fix_problem_internet">Internet is traag</string>
@@ -459,14 +455,10 @@
 
     <string name="fix_finding_low_storage">Opslag is bijna vol</string>
     <string name="fix_finding_storage_tight">Opslag raakt vol</string>
-    <string name="fix_finding_hot">Je batterij wordt heet</string>
-    <string name="fix_finding_warm_charging">Warm tijdens opladen</string>
     <string name="fix_finding_running_apps">Er draaien veel apps op de achtergrond</string>
     <string name="fix_finding_cpu_busy">De processor is nu druk bezig</string>
     <string name="fix_finding_cpu_unknown">We kunnen de processorbelasting op dit apparaat niet lezen</string>
     <string name="fix_finding_brightness">Schermhelderheid is hoog</string>
-    <string name="fix_finding_timeout">Het scherm blijft lang aan</string>
-    <string name="fix_finding_screen_time_app">%1$s stond vandaag het langst op het scherm</string>
     <string name="fix_finding_unused_apps">Sommige apps zijn al een tijd niet geopend</string>
     <string name="fix_finding_no_internet">Er is geen werkende internetverbinding</string>
     <string name="fix_finding_slow_wifi">De wifiverbinding is zwak</string>
@@ -483,14 +475,10 @@
 
     <string name="fix_why_low_storage">We lezen de vrije ruimte in je interne opslag. Onder ongeveer een gigabyte wordt Android zelf trager en kunnen apps niet meer opslaan.</string>
     <string name="fix_why_storage_tight">We lezen de vrije ruimte in je interne opslag. Het is nog niet kritiek, maar een bijna volle telefoon is een veelvoorkomende reden dat alles traag aanvoelt.</string>
-    <string name="fix_why_hot">Dit is de batterijtemperatuur die je telefoon meldt. Bij deze waarde vertraagt het systeem zichzelf meestal om af te koelen.</string>
-    <string name="fix_why_warm_charging">Dit is de batterijtemperatuur die je telefoon meldt. Warm worden tijdens het opladen is normaal, dus we noemen het alleen en wijzen het niet aan als oorzaak.</string>
     <string name="fix_why_running_apps">We hebben de apps geteld die je systeem nu actief houdt. Dat is een redelijke aanwijzing voor achtergrondactiviteit, maar bewijst niet dat een ervan het probleem is.</string>
     <string name="fix_why_cpu_busy">We hebben de processorbelasting twee keer gemeten, met een seconde ertussen. Het laat zien dat de telefoon op dat moment druk was, niet per se de hele tijd.</string>
     <string name="fix_why_cpu_unknown">De meeste recente Android-versies verhinderen dat apps de processorbelasting lezen, dus we kunnen niet zeggen wat de processor doet.</string>
     <string name="fix_why_brightness">We lezen je huidige helderheidsinstelling. Een helder scherm is meestal de grootste stroomvreter van een telefoon.</string>
-    <string name="fix_why_timeout">We lezen je instelling voor de time-out van het scherm. Een langere time-out betekent dat het scherm aan blijft nadat je stopt met gebruiken.</string>
-    <string name="fix_why_screen_time_app">Dit komt uit de gebruiksstatistieken van Android. Schermtijd is niet hetzelfde als batterijverbruik, dus zie het als een aanwijzing en niet als antwoord.</string>
     <string name="fix_why_unused_apps">We hebben voor elke app het laatste gebruik uit de gebruiksstatistieken van Android vergeleken met de afgelopen 30 dagen.</string>
     <string name="fix_why_no_internet">We hebben gecontroleerd of je telefoon het internet echt kan bereiken, niet alleen of hij met een netwerk verbonden is.</string>
     <string name="fix_why_slow_wifi">Dit is de snelheid die je telefoon met de router heeft afgesproken. Die bepaalt de maximale snelheid, maar zegt niets over de verbinding daarachter.</string>
@@ -507,12 +495,9 @@
 
     <string name="fix_detail_storage">%1$s vrij (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s vrij</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d apps</string>
     <string name="fix_detail_cpu">%1$d%% belasting</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d min</string>
-    <string name="fix_detail_screen_time">%1$s op scherm</string>
     <string name="fix_detail_unused_apps">%1$d apps</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">%1$s deze maand</string>
@@ -564,7 +549,6 @@
     <string name="fix_scan_subtitle">We lezen alleen wat je apparaat echt kan meten</string>
     <string name="fix_scan_progress">%1$d van %2$d controles klaar</string>
     <string name="fix_check_storage">Opslagruimte</string>
-    <string name="fix_check_battery">Batterij en temperatuur</string>
     <string name="fix_check_display">Schermhelderheid en time-out</string>
     <string name="fix_check_cpu">Processorbelasting</string>
     <string name="fix_check_network">Internetverbinding</string>

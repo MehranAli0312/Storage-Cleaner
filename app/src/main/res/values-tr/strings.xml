@@ -146,8 +146,6 @@
     <string name="storage_permission_required">Fotoğraflarınızı taramak için depolama izni gerekiyor</string>
     <string name="permission_all_files_title">Depolama Erişimi Gerekli</string>
     <string name="permission_all_files_message">Gereksiz dosyaları, önbelleği ve büyük dosyaları bulup silmek için cihazınızı tarayın.</string>
-    <string name="permission_modify_settings_title">Ayar Erişimi Gerekli</string>
-    <string name="permission_modify_settings_message">Pil kullanımını optimize etmemize ve cihaz performansını artırmamıza yardımcı olun.</string>
     <string name="permission_contacts_title">Kişi Erişimi Gerekli</string>
     <string name="permission_contacts_message">Yinelenen kişileri bulun ve rehberinizi düzenli tutun.</string>
     <string name="permission_usage_title">Kullanım Erişimi Gerekli</string>
@@ -425,8 +423,6 @@
 
     <string name="fix_problem_slow">Telefonum yavaş geliyor</string>
     <string name="fix_problem_slow_desc">Her şey eskisinden daha uzun sürüyor</string>
-    <string name="fix_problem_battery">Pil çok çabuk bitiyor</string>
-    <string name="fix_problem_battery_desc">Artık günü çıkarmıyor</string>
     <string name="fix_problem_hot">Telefon ısınıyor</string>
     <string name="fix_problem_hot_desc">Pek bir şey yapmasanız da ılık geliyor</string>
     <string name="fix_problem_internet">İnternet yavaş</string>
@@ -459,14 +455,10 @@
 
     <string name="fix_finding_low_storage">Depolama neredeyse dolu</string>
     <string name="fix_finding_storage_tight">Depolama daralıyor</string>
-    <string name="fix_finding_hot">Piliniz ısınıyor</string>
-    <string name="fix_finding_warm_charging">Şarj olurken ılık</string>
     <string name="fix_finding_running_apps">Arka planda çok uygulama çalışıyor</string>
     <string name="fix_finding_cpu_busy">İşlemci şu anda meşgul</string>
     <string name="fix_finding_cpu_unknown">Bu cihazda işlemci yükünü okuyamıyoruz</string>
     <string name="fix_finding_brightness">Ekran parlaklığı yüksek</string>
-    <string name="fix_finding_timeout">Ekran uzun süre açık kalıyor</string>
-    <string name="fix_finding_screen_time_app">Bugün ekranda en uzun %1$s kaldı</string>
     <string name="fix_finding_unused_apps">Bazı uygulamalar bir süredir açılmamış</string>
     <string name="fix_finding_no_internet">Çalışan bir internet bağlantısı yok</string>
     <string name="fix_finding_slow_wifi">Wi-Fi bağlantısı zayıf</string>
@@ -483,14 +475,10 @@
 
     <string name="fix_why_low_storage">Dahili depolamadaki boş alanı okuduk. Yaklaşık bir gigabaytın altında Android yavaşlar ve uygulamalar kaydedemeyebilir.</string>
     <string name="fix_why_storage_tight">Dahili depolamadaki boş alanı okuduk. Henüz kritik değil ama neredeyse dolu bir telefon yavaşlık hissinin yaygın nedenidir.</string>
-    <string name="fix_why_hot">Bu, telefonunuzun bildirdiği pil sıcaklığı. Bu seviyede sistem genellikle soğumak için kendini yavaşlatır.</string>
-    <string name="fix_why_warm_charging">Bu, telefonunuzun bildirdiği pil sıcaklığı. Şarj olurken ısınmak normaldir; bunu belirtmek için, suçlamak için değil.</string>
     <string name="fix_why_running_apps">Sistemin şu anda canlı tuttuğu uygulamaları saydık. Bu arka plan etkinliğinin işaretidir ama birinin sorun olduğunu kanıtlamaz.</string>
     <string name="fix_why_cpu_busy">İşlemci yükünü bir saniye arayla iki kez örnekledik. O anda telefonun meşgul olduğunu gösterir, her zaman olduğunu değil.</string>
     <string name="fix_why_cpu_unknown">Güncel Android sürümleri uygulamaların işlemci yükünü okumasını engeller, bu yüzden işlemcinin ne yaptığını söyleyemeyiz.</string>
     <string name="fix_why_brightness">Geçerli parlaklık ayarını okuduk. Parlak ekran genellikle telefon pilindeki en büyük tüketicidir.</string>
-    <string name="fix_why_timeout">Ekran zaman aşımı ayarını okuduk. Daha uzun süre, kullanmayı bıraktıktan sonra ekranın açık kalması demektir.</string>
-    <string name="fix_why_screen_time_app">Bu Android kullanım istatistiklerinden gelir. Ekran süresi pil kullanımıyla aynı değildir; yanıt değil, bakılacak yer olarak düşünün.</string>
     <string name="fix_why_unused_apps">Her uygulamanın Android kullanım istatistiklerindeki son kullanım zamanını son 30 günle karşılaştırdık.</string>
     <string name="fix_why_no_internet">Telefonun yalnızca bir ağa bağlı olup olmadığını değil, gerçekten internete ulaşıp ulaşamadığını kontrol ettik.</string>
     <string name="fix_why_slow_wifi">Bu, telefonunuzun yönlendiriciyle anlaştığı hızdır. Ne kadar hızlı olabileceğini sınırlar ama arkasındaki bağlantı hakkında bir şey söylemez.</string>
@@ -507,12 +495,9 @@
 
     <string name="fix_detail_storage">%1$s boş (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s boş</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d uygulama</string>
     <string name="fix_detail_cpu">%1$d%% yük</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d dk</string>
-    <string name="fix_detail_screen_time">%1$s ekranda</string>
     <string name="fix_detail_unused_apps">%1$d uygulama</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">bu ay %1$s</string>
@@ -564,7 +549,6 @@
     <string name="fix_scan_subtitle">Yalnızca cihazınızın gerçekten ölçebildiklerini okuyoruz</string>
     <string name="fix_scan_progress">%2$d kontrolden %1$d tanesi tamam</string>
     <string name="fix_check_storage">Depolama alanı</string>
-    <string name="fix_check_battery">Pil ve sıcaklık</string>
     <string name="fix_check_display">Ekran parlaklığı ve zaman aşımı</string>
     <string name="fix_check_cpu">İşlemci yükü</string>
     <string name="fix_check_network">İnternet bağlantısı</string>

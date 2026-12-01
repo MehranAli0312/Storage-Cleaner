@@ -146,8 +146,6 @@
     <string name="storage_permission_required">إذن التخزين مطلوب لفحص الصور</string>
     <string name="permission_all_files_title">مطلوب الوصول إلى التخزين</string>
     <string name="permission_all_files_message">افحص جهازك للعثور على الملفات غير المرغوبة والذاكرة المؤقتة والملفات الكبيرة وحذفها.</string>
-    <string name="permission_modify_settings_title">مطلوب الوصول إلى الإعدادات</string>
-    <string name="permission_modify_settings_message">ساعدنا في تحسين استهلاك البطارية ورفع أداء جهازك.</string>
     <string name="permission_contacts_title">مطلوب الوصول إلى جهات الاتصال</string>
     <string name="permission_contacts_message">اعثر على جهات الاتصال المكررة وحافظ على دفتر عناوينك منظماً.</string>
     <string name="permission_usage_title">مطلوب إذن الوصول إلى الاستخدام</string>
@@ -659,8 +657,6 @@
 
     <string name="fix_problem_slow">هاتفي بطيء</string>
     <string name="fix_problem_slow_desc">كل شيء يستغرق وقتاً أطول من قبل</string>
-    <string name="fix_problem_battery">البطارية تفرغ بسرعة</string>
-    <string name="fix_problem_battery_desc">لم تعد تدوم طوال اليوم</string>
     <string name="fix_problem_hot">الهاتف يسخن</string>
     <string name="fix_problem_hot_desc">دافئ حتى وأنت لا تفعل الكثير</string>
     <string name="fix_problem_internet">الإنترنت بطيء</string>
@@ -693,14 +689,10 @@
 
     <string name="fix_finding_low_storage">التخزين شبه ممتلئ</string>
     <string name="fix_finding_storage_tight">التخزين يضيق</string>
-    <string name="fix_finding_hot">بطاريتك ساخنة</string>
-    <string name="fix_finding_warm_charging">دافئ أثناء الشحن</string>
     <string name="fix_finding_running_apps">كثير من التطبيقات تعمل في الخلفية</string>
     <string name="fix_finding_cpu_busy">المعالج مشغول الآن</string>
     <string name="fix_finding_cpu_unknown">لا يمكننا قراءة حمل المعالج على هذا الجهاز</string>
     <string name="fix_finding_brightness">سطوع الشاشة مرتفع</string>
-    <string name="fix_finding_timeout">الشاشة تبقى مضاءة لفترة طويلة</string>
-    <string name="fix_finding_screen_time_app">%1$s كان الأطول على الشاشة اليوم</string>
     <string name="fix_finding_unused_apps">بعض التطبيقات لم تُفتح منذ مدة</string>
     <string name="fix_finding_no_internet">لا يوجد اتصال إنترنت يعمل</string>
     <string name="fix_finding_slow_wifi">وصلة Wi-Fi ضعيفة</string>
@@ -717,14 +709,10 @@
 
     <string name="fix_why_low_storage">قرأنا المساحة الحرة في التخزين الداخلي. تحت نحو غيغابايت يبدأ أندرويد نفسه بالتباطؤ، وقد تفشل التطبيقات في الحفظ.</string>
     <string name="fix_why_storage_tight">قرأنا المساحة الحرة في التخزين الداخلي. الوضع ليس حرجاً بعد، لكن الهاتف شبه الممتلئ سبب شائع للشعور بالبطء.</string>
-    <string name="fix_why_hot">هذه درجة حرارة البطارية التي يبلّغ عنها هاتفك. عند هذا المستوى يبطئ النظام نفسه عادةً ليبرد.</string>
-    <string name="fix_why_warm_charging">هذه درجة حرارة البطارية التي يبلّغ عنها هاتفك. الدفء أثناء الشحن طبيعي، لذلك نذكره دون أن نلومه.</string>
     <string name="fix_why_running_apps">عددنا التطبيقات التي يُبقيها النظام حيّة حالياً. ذلك مؤشر معقول لنشاط الخلفية، لكنه لا يثبت أن أحدها هو المشكلة.</string>
     <string name="fix_why_cpu_busy">أخذنا عيّنتين لحمل المعالج بفارق ثانية. يظهر أن الهاتف كان مشغولاً في تلك اللحظة، وليس بالضرورة طوال الوقت.</string>
     <string name="fix_why_cpu_unknown">معظم إصدارات أندرويد الحديثة تمنع التطبيقات من قراءة حمل المعالج، لذلك لا يمكننا إخبارك بما يفعله المعالج.</string>
     <string name="fix_why_brightness">قرأنا إعداد السطوع الحالي. الشاشة الساطعة عادةً أكبر مصدر لاستنزاف البطارية.</string>
-    <string name="fix_why_timeout">قرأنا مهلة إطفاء الشاشة. مهلة أطول تعني أن الشاشة تبقى مضاءة بعد التوقف عن الاستخدام.</string>
-    <string name="fix_why_screen_time_app">هذا من إحصاءات استخدام أندرويد. وقت الشاشة ليس استهلاك البطارية، فاعتبره مكاناً للنظر لا إجابة نهائية.</string>
     <string name="fix_why_unused_apps">قارنّا آخر وقت استخدام لكل تطبيق من إحصاءات أندرويد مع آخر 30 يوماً.</string>
     <string name="fix_why_no_internet">تحققنا مما إذا كان هاتفك يصل فعلاً إلى الإنترنت، وليس فقط ما إذا كان متصلاً بشبكة.</string>
     <string name="fix_why_slow_wifi">هذه السرعة التي تفاوض عليها هاتفك مع الموجّه. تحدّ أقصى السرعة، لكنها لا تقول شيئاً عن الاتصال خلفها.</string>
@@ -741,12 +729,9 @@
 
     <string name="fix_detail_storage">%1$s متاح (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s متاح</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d تطبيق</string>
     <string name="fix_detail_cpu">حمل %1$d%%</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d د</string>
-    <string name="fix_detail_screen_time">%1$s على الشاشة</string>
     <string name="fix_detail_unused_apps">%1$d تطبيق</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">%1$s هذا الشهر</string>
@@ -798,7 +783,6 @@
     <string name="fix_scan_subtitle">نقرأ فقط ما يستطيع جهازك قياسه فعلًا</string>
     <string name="fix_scan_progress">تم %1$d من %2$d فحوصات</string>
     <string name="fix_check_storage">مساحة التخزين</string>
-    <string name="fix_check_battery">البطارية ودرجة الحرارة</string>
     <string name="fix_check_display">سطوع الشاشة ومهلة إطفائها</string>
     <string name="fix_check_cpu">حمل المعالج</string>
     <string name="fix_check_network">الاتصال بالإنترنت</string>

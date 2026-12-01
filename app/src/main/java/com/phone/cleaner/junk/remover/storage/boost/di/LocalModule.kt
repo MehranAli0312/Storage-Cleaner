@@ -32,7 +32,6 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.VideoDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
 import com.phone.cleaner.junk.remover.storage.boost.data.local.whatsAppMedia.WhatsAppMediaDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.whatsAppMedia.WhatsAppMediaDataSourceImpl
-import com.phone.cleaner.junk.remover.storage.boost.data.receiver.BatteryReceiverManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.data.local.AdsRemoteDataStore
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
@@ -68,7 +67,6 @@ val localModule = module {
     single { PhotoGroupSummaryStore(androidContext()) }
     single { AppPermissionManager(androidContext()) }
 
-    single { BatteryReceiverManager(get()) }
     single { CalendarEventScanner(androidContext()) }
     single { CalendarEventDeleter(androidContext()) }
     single { NotificationCountStore(androidContext()) }

@@ -146,8 +146,6 @@
     <string name="storage_permission_required">ต้องได้รับสิทธิ์เข้าถึงที่จัดเก็บข้อมูลเพื่อสแกนรูปภาพของคุณ</string>
     <string name="permission_all_files_title">ต้องเข้าถึงที่จัดเก็บข้อมูล</string>
     <string name="permission_all_files_message">สแกนอุปกรณ์เพื่อค้นหาและลบไฟล์ขยะ แคช และไฟล์ขนาดใหญ่</string>
-    <string name="permission_modify_settings_title">ต้องเข้าถึงการตั้งค่า</string>
-    <string name="permission_modify_settings_message">ช่วยให้เราปรับการใช้แบตเตอรี่และเพิ่มประสิทธิภาพอุปกรณ์ได้ดียิ่งขึ้น</string>
     <string name="permission_contacts_title">ต้องเข้าถึงรายชื่อติดต่อ</string>
     <string name="permission_contacts_message">ค้นหารายชื่อติดต่อที่ซ้ำและทำให้สมุดที่อยู่ของคุณเป็นระเบียบ</string>
     <string name="permission_usage_title">ต้องเข้าถึงข้อมูลการใช้งาน</string>
@@ -424,8 +422,6 @@
 
     <string name="fix_problem_slow">มือถือช้า</string>
     <string name="fix_problem_slow_desc">ทุกอย่างใช้เวลานานกว่าเดิม</string>
-    <string name="fix_problem_battery">แบตหมดเร็วเกินไป</string>
-    <string name="fix_problem_battery_desc">อยู่ไม่ครบวันแล้ว</string>
     <string name="fix_problem_hot">มือถือร้อน</string>
     <string name="fix_problem_hot_desc">อุ่นแม้แทบไม่ได้ทำอะไร</string>
     <string name="fix_problem_internet">เน็ตช้า</string>
@@ -458,14 +454,10 @@
 
     <string name="fix_finding_low_storage">พื้นที่เกือบเต็ม</string>
     <string name="fix_finding_storage_tight">พื้นที่เริ่มตึง</string>
-    <string name="fix_finding_hot">แบตเตอรี่ร้อน</string>
-    <string name="fix_finding_warm_charging">อุ่นขณะชาร์จ</string>
     <string name="fix_finding_running_apps">มีแอปทำงานพื้นหลังจำนวนมาก</string>
     <string name="fix_finding_cpu_busy">โปรเซสเซอร์กำลังยุ่ง</string>
     <string name="fix_finding_cpu_unknown">อ่านโหลดโปรเซสเซอร์บนอุปกรณ์นี้ไม่ได้</string>
     <string name="fix_finding_brightness">ความสว่างหน้าจอสูง</string>
-    <string name="fix_finding_timeout">หน้าจอเปิดทิ้งไว้นาน</string>
-    <string name="fix_finding_screen_time_app">%1$s อยู่บนหน้าจอนานที่สุดวันนี้</string>
     <string name="fix_finding_unused_apps">บางแอปไม่ได้เปิดมานาน</string>
     <string name="fix_finding_no_internet">ไม่มีอินเทอร์เน็ตที่ใช้งานได้</string>
     <string name="fix_finding_slow_wifi">สัญญาณ Wi-Fi อ่อน</string>
@@ -482,14 +474,10 @@
 
     <string name="fix_why_low_storage">เราอ่านพื้นที่ว่างในที่เก็บภายใน เมื่อต่ำราวหนึ่งกิกะไบต์ Android จะเริ่มช้า และแอปอาจบันทึกไม่ได้</string>
     <string name="fix_why_storage_tight">เราอ่านพื้นที่ว่างในที่เก็บภายใน ยังไม่วิกฤต แต่เครื่องเกือบเต็มเป็นสาเหตุที่มักทำให้รู้สึกช้า</string>
-    <string name="fix_why_hot">นี่คืออุณหภูมิบัตที่มือถือรายงาน ที่ระดับนี้ระบบมักจะชะลอตัวเพื่อระบายความร้อน</string>
-    <string name="fix_why_warm_charging">นี่คืออุณหภูมิบัตที่มือถือรายงาน อุ่นขณะชาร์จเป็นเรื่องปกติ จึงบอกไว้ไม่ใช่โทษ</string>
     <string name="fix_why_running_apps">เรานับแอปที่ระบบยังเปิดค้างอยู่ นั่นบ่งชี้กิจกรรมพื้นหลัง แต่ไม่พิสูจน์ว่าแอปไหนเป็นปัญหา</string>
     <string name="fix_why_cpu_busy">เราเก็บโหลดโปรเซสเซอร์สองครั้งห่างกันหนึ่งวินาที แสดงว่าตอนนั้นเครื่องยุ่ง ไม่จำเป็นต้องตลอดเวลา</string>
     <string name="fix_why_cpu_unknown">Android รุ่นใหม่ส่วนใหญ่บล็อกแอปไม่ให้อ่านโหลดโปรเซสเซอร์ จึงบอกไม่ได้ว่าโปรเซสเซอร์กำลังทำอะไร</string>
     <string name="fix_why_brightness">เราอ่านค่าความสว่างปัจจุบัน หน้าจอสว่างมักเป็นตัวกินแบตอันดับหนึ่ง</string>
-    <string name="fix_why_timeout">เราอ่านเวลาหมดอายุหน้าจอ ค่ายิ่งนาน หน้าจอยิ่งติดหลังเลิกใช้</string>
-    <string name="fix_why_screen_time_app">มาจากสถิติการใช้งานของ Android เวลาหน้าจอไม่เท่ากับการใช้แบต ให้มองเป็นจุดที่ควรดู ไม่ใช่คำตอบ</string>
     <string name="fix_why_unused_apps">เราเทียบเวลาใช้ล่าสุดของแต่ละแอปจากสถิติ Android กับ 30 วันที่ผ่านมา</string>
     <string name="fix_why_no_internet">เราตรวจว่ามือถือเข้าอินเทอร์เน็ตได้จริง ไม่ใช่แค่เชื่อมต่อเครือข่าย</string>
     <string name="fix_why_slow_wifi">นี่คือความเร็วที่มือถือตกลงกับเราเตอร์ เป็นเพดานความเร็ว แต่ไม่บอกอะไรเกี่ยวกับเน็ตด้านหลัง</string>
@@ -506,12 +494,9 @@
 
     <string name="fix_detail_storage">ว่าง %1$s (%2$d%%)</string>
     <string name="fix_detail_storage_only">ว่าง %1$s</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d แอป</string>
     <string name="fix_detail_cpu">โหลด %1$d%%</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d นาที</string>
-    <string name="fix_detail_screen_time">%1$s บนหน้าจอ</string>
     <string name="fix_detail_unused_apps">%1$d แอป</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">%1$s เดือนนี้</string>
@@ -563,7 +548,6 @@
     <string name="fix_scan_subtitle">เราอ่านเฉพาะสิ่งที่อุปกรณ์ของคุณวัดได้จริง</string>
     <string name="fix_scan_progress">ตรวจแล้ว %1$d จาก %2$d รายการ</string>
     <string name="fix_check_storage">พื้นที่จัดเก็บ</string>
-    <string name="fix_check_battery">แบตเตอรี่และอุณหภูมิ</string>
     <string name="fix_check_display">ความสว่างและเวลาปิดหน้าจอ</string>
     <string name="fix_check_cpu">ภาระของโปรเซสเซอร์</string>
     <string name="fix_check_network">การเชื่อมต่ออินเทอร์เน็ต</string>

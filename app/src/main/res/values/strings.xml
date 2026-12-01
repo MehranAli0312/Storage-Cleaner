@@ -148,8 +148,6 @@
     <string name="storage_permission_required_files">Storage permission is required to scan files</string>
     <string name="permission_all_files_title">Storage Access Needed</string>
     <string name="permission_all_files_message">Scan your device to find and remove junk, cache, and large files.</string>
-    <string name="permission_modify_settings_title">Settings Access Needed</string>
-    <string name="permission_modify_settings_message">Help us optimize battery usage and improve your device performance.</string>
     <string name="permission_contacts_title">Contacts Access Needed</string>
     <string name="permission_contacts_message">Find duplicate contacts and keep your address book clean and organized.</string>
     <string name="permission_usage_title">App Usage Access Needed</string>
@@ -621,8 +619,6 @@
 
     <string name="fix_problem_slow">My phone feels slow</string>
     <string name="fix_problem_slow_desc">Everything takes longer than it used to</string>
-    <string name="fix_problem_battery">Battery drains too fast</string>
-    <string name="fix_problem_battery_desc">It does not last the day any more</string>
     <string name="fix_problem_hot">Phone is getting hot</string>
     <string name="fix_problem_hot_desc">It feels warm even when you are not doing much</string>
     <string name="fix_problem_internet">Internet is slow</string>
@@ -655,14 +651,10 @@
 
     <string name="fix_finding_low_storage">Storage is almost full</string>
     <string name="fix_finding_storage_tight">Storage is getting tight</string>
-    <string name="fix_finding_hot">Your battery is running hot</string>
-    <string name="fix_finding_warm_charging">Warm while charging</string>
     <string name="fix_finding_running_apps">A lot of apps are running in the background</string>
     <string name="fix_finding_cpu_busy">The processor is busy right now</string>
     <string name="fix_finding_cpu_unknown">We cannot read processor load on this device</string>
     <string name="fix_finding_brightness">Screen brightness is high</string>
-    <string name="fix_finding_timeout">The screen stays on for a long time</string>
-    <string name="fix_finding_screen_time_app">%1$s was on screen the longest today</string>
     <string name="fix_finding_unused_apps">Some apps have not been opened in a while</string>
     <string name="fix_finding_no_internet">There is no working internet connection</string>
     <string name="fix_finding_slow_wifi">The Wi-Fi link is weak</string>
@@ -679,14 +671,10 @@
 
     <string name="fix_why_low_storage">We read the free space on your internal storage. Below about a gigabyte Android itself starts to slow down, and apps can fail to save.</string>
     <string name="fix_why_storage_tight">We read the free space on your internal storage. It is not critical yet, but a nearly full phone is a common reason things start to feel sluggish.</string>
-    <string name="fix_why_hot">This is the battery temperature your phone reports. At this level the system usually slows itself down to cool off.</string>
-    <string name="fix_why_warm_charging">This is the battery temperature your phone reports. Warming up while charging is normal, so we are mentioning it rather than blaming it.</string>
     <string name="fix_why_running_apps">We counted the apps your system is currently keeping alive. That is a fair sign of background activity, but it does not prove any one of them is the problem.</string>
     <string name="fix_why_cpu_busy">We sampled processor load twice, a second apart. It shows the phone was busy at that moment, not necessarily all the time.</string>
     <string name="fix_why_cpu_unknown">Most recent Android versions block apps from reading processor load, so we cannot tell you what the processor is doing.</string>
     <string name="fix_why_brightness">We read your current brightness setting. A bright screen is usually the single largest drain on a phone battery.</string>
-    <string name="fix_why_timeout">We read your screen timeout setting. A longer timeout means the screen stays lit after you stop using it.</string>
-    <string name="fix_why_screen_time_app">This comes from Android usage statistics. Screen time is not the same as battery use, so treat it as a place to look rather than an answer.</string>
     <string name="fix_why_unused_apps">We compared each app last-used time from Android usage statistics against the last 30 days.</string>
     <string name="fix_why_no_internet">We checked whether your phone can actually reach the internet, not just whether it is joined to a network.</string>
     <string name="fix_why_slow_wifi">This is the speed your phone negotiated with the router. It caps how fast things can be, but it says nothing about the connection behind it.</string>
@@ -703,12 +691,9 @@
 
     <string name="fix_detail_storage">%1$s free (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s free</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d apps</string>
     <string name="fix_detail_cpu">%1$d%% load</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d min</string>
-    <string name="fix_detail_screen_time">%1$s on screen</string>
     <string name="fix_detail_unused_apps">%1$d apps</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">%1$s this month</string>
@@ -760,7 +745,6 @@
     <string name="fix_scan_subtitle">We only read what your device can actually measure</string>
     <string name="fix_scan_progress">%1$d of %2$d checks done</string>
     <string name="fix_check_storage">Storage space</string>
-    <string name="fix_check_battery">Battery and temperature</string>
     <string name="fix_check_display">Screen brightness and timeout</string>
     <string name="fix_check_cpu">Processor load</string>
     <string name="fix_check_network">Internet connection</string>

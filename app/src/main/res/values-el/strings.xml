@@ -146,8 +146,6 @@
     <string name="storage_permission_required">Απαιτείται άδεια αποθηκευτικού χώρου για σάρωση των φωτογραφιών σας</string>
     <string name="permission_all_files_title">Απαιτείται πρόσβαση στον αποθηκευτικό χώρο</string>
     <string name="permission_all_files_message">Σαρώστε τη συσκευή σας για να βρείτε και να αφαιρέσετε άχρηστα αρχεία, προσωρινή μνήμη και μεγάλα αρχεία.</string>
-    <string name="permission_modify_settings_title">Απαιτείται πρόσβαση στις ρυθμίσεις</string>
-    <string name="permission_modify_settings_message">Βοηθήστε μας να βελτιστοποιήσουμε τη χρήση μπαταρίας και τις επιδόσεις της συσκευής.</string>
     <string name="permission_contacts_title">Απαιτείται πρόσβαση στις επαφές</string>
     <string name="permission_contacts_message">Βρείτε διπλότυπες επαφές και διατηρήστε τακτοποιημένο το ευρετήριό σας.</string>
     <string name="permission_usage_title">Απαιτείται πρόσβαση στη χρήση</string>
@@ -425,8 +423,6 @@
 
     <string name="fix_problem_slow">Το τηλέφωνο είναι αργό</string>
     <string name="fix_problem_slow_desc">Όλα παίρνουν περισσότερο χρόνο από πριν</string>
-    <string name="fix_problem_battery">Η μπαταρία αδειάζει πολύ γρήγορα</string>
-    <string name="fix_problem_battery_desc">Δεν αντέχει πια όλη την ημέρα</string>
     <string name="fix_problem_hot">Το τηλέφωνο ζεσταίνεται</string>
     <string name="fix_problem_hot_desc">Ζεσταίνεται ακόμα κι όταν δεν κάνετε πολλά</string>
     <string name="fix_problem_internet">Το διαδίκτυο είναι αργό</string>
@@ -459,14 +455,10 @@
 
     <string name="fix_finding_low_storage">Ο χώρος αποθήκευσης είναι σχεδόν γεμάτος</string>
     <string name="fix_finding_storage_tight">Ο χώρος αποθήκευσης στενεύει</string>
-    <string name="fix_finding_hot">Η μπαταρία ζεσταίνεται</string>
-    <string name="fix_finding_warm_charging">Ζεστό κατά τη φόρτιση</string>
     <string name="fix_finding_running_apps">Πολλές εφαρμογές τρέχουν στο παρασκήνιο</string>
     <string name="fix_finding_cpu_busy">Ο επεξεργαστής είναι απασχολημένος αυτή τη στιγμή</string>
     <string name="fix_finding_cpu_unknown">Δεν μπορούμε να διαβάσουμε το φορτίο επεξεργαστή σε αυτή τη συσκευή</string>
     <string name="fix_finding_brightness">Η φωτεινότητα οθόνης είναι υψηλή</string>
-    <string name="fix_finding_timeout">Η οθόνη μένει ανοιχτή για πολλή ώρα</string>
-    <string name="fix_finding_screen_time_app">Το %1$s ήταν περισσότερο στην οθόνη σήμερα</string>
     <string name="fix_finding_unused_apps">Κάποιες εφαρμογές δεν έχουν ανοίξει εδώ και καιρό</string>
     <string name="fix_finding_no_internet">Δεν υπάρχει λειτουργική σύνδεση στο διαδίκτυο</string>
     <string name="fix_finding_slow_wifi">Η σύνδεση Wi-Fi είναι αδύναμη</string>
@@ -483,14 +475,10 @@
 
     <string name="fix_why_low_storage">Διαβάσαμε τον ελεύθερο χώρο στην εσωτερική αποθήκευση. Κάτω από περίπου ένα gigabyte το ίδιο το Android αρχίζει να επιβραδύνει και οι εφαρμογές μπορεί να αποτυγχάνουν να αποθηκεύσουν.</string>
     <string name="fix_why_storage_tight">Διαβάσαμε τον ελεύθερο χώρο στην εσωτερική αποθήκευση. Δεν είναι κρίσιμο ακόμα, αλλά ένα σχεδόν γεμάτο τηλέφωνο είναι συχνός λόγος να νιώθετε καθυστέρηση.</string>
-    <string name="fix_why_hot">Αυτή είναι η θερμοκρασία μπαταρίας που αναφέρει το τηλέφωνο. Σε αυτό το επίπεδο το σύστημα συνήθως επιβραδύνει τον εαυτό του για να κρυώσει.</string>
-    <string name="fix_why_warm_charging">Αυτή είναι η θερμοκρασία μπαταρίας που αναφέρει το τηλέφωνο. Η θέρμανση κατά τη φόρτιση είναι φυσιολογική, γι’ αυτό την αναφέρουμε χωρίς να την κατηγορούμε.</string>
     <string name="fix_why_running_apps">Μετρήσαμε τις εφαρμογές που το σύστημα κρατά ενεργές. Είναι ένδειξη δραστηριότητας παρασκηνίου, αλλά δεν αποδεικνύει ότι κάποια συγκεκριμένη είναι το πρόβλημα.</string>
     <string name="fix_why_cpu_busy">Δείγματισαμε το φορτίο επεξεργαστή δύο φορές, με διαφορά ενός δευτερολέπτου. Δείχνει ότι το τηλέφωνο ήταν απασχολημένο εκείνη τη στιγμή, όχι απαραίτητα συνέχεια.</string>
     <string name="fix_why_cpu_unknown">Οι πιο πρόσφατες εκδόσεις Android εμποδίζουν τις εφαρμογές να διαβάζουν το φορτίο επεξεργαστή, οπότε δεν μπορούμε να πούμε τι κάνει ο επεξεργαστής.</string>
     <string name="fix_why_brightness">Διαβάσαμε την τρέχουσα ρύθμιση φωτεινότητας. Μια φωτεινή οθόνη είναι συνήθως η μεγαλύτερη κατανάλωση μπαταρίας.</string>
-    <string name="fix_why_timeout">Διαβάσαμε τη ρύθμιση χρονικού ορίου οθόνης. Μεγαλύτερο όριο σημαίνει ότι η οθόνη μένει αναμμένη αφού σταματήσετε να τη χρησιμοποιείτε.</string>
-    <string name="fix_why_screen_time_app">Αυτό προέρχεται από στατιστικά χρήσης Android. Ο χρόνος οθόνης δεν είναι το ίδιο με τη χρήση μπαταρίας, οπότε θεωρήστε το σημείο αναζήτησης, όχι απάντηση.</string>
     <string name="fix_why_unused_apps">Συγκρίναμε τον χρόνο τελευταίας χρήσης κάθε εφαρμογής από τα στατιστικά Android με τις τελευταίες 30 ημέρες.</string>
     <string name="fix_why_no_internet">Ελέγξαμε αν το τηλέφωνο μπορεί πραγματικά να φτάσει στο διαδίκτυο, όχι μόνο αν είναι συνδεδεμένο σε δίκτυο.</string>
     <string name="fix_why_slow_wifi">Αυτή είναι η ταχύτητα που διαπραγματεύτηκε το τηλέφωνο με τον δρομολογητή. Ορίζει το ανώτατο όριο, αλλά δεν λέει τίποτα για τη σύνδεση πίσω από αυτό.</string>
@@ -507,12 +495,9 @@
 
     <string name="fix_detail_storage">%1$s ελεύθερα (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s ελεύθερα</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d εφαρμογές</string>
     <string name="fix_detail_cpu">%1$d%% φορτίο</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d λεπ</string>
-    <string name="fix_detail_screen_time">%1$s στην οθόνη</string>
     <string name="fix_detail_unused_apps">%1$d εφαρμογές</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">%1$s αυτόν τον μήνα</string>
@@ -564,7 +549,6 @@
     <string name="fix_scan_subtitle">Διαβάζουμε μόνο ό,τι μπορεί πραγματικά να μετρήσει η συσκευή σας</string>
     <string name="fix_scan_progress">%1$d από %2$d έλεγχοι ολοκληρώθηκαν</string>
     <string name="fix_check_storage">Αποθηκευτικός χώρος</string>
-    <string name="fix_check_battery">Μπαταρία και θερμοκρασία</string>
     <string name="fix_check_display">Φωτεινότητα οθόνης και χρόνος λήξης</string>
     <string name="fix_check_cpu">Φόρτος επεξεργαστή</string>
     <string name="fix_check_network">Σύνδεση στο διαδίκτυο</string>

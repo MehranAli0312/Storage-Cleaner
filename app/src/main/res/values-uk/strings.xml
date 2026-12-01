@@ -146,8 +146,6 @@
     <string name="storage_permission_required">Для сканування фото потрібен дозвіл на доступ до пам\'яті</string>
     <string name="permission_all_files_title">Потрібен доступ до пам\'яті</string>
     <string name="permission_all_files_message">Проскануйте пристрій, щоб знайти й видалити сміття, кеш і великі файли.</string>
-    <string name="permission_modify_settings_title">Потрібен доступ до налаштувань</string>
-    <string name="permission_modify_settings_message">Допоможіть нам оптимізувати використання батареї та підвищити продуктивність пристрою.</string>
     <string name="permission_contacts_title">Потрібен доступ до контактів</string>
     <string name="permission_contacts_message">Знаходьте дубльовані контакти та тримайте адресну книгу в порядку.</string>
     <string name="permission_usage_title">Потрібен доступ до даних використання</string>
@@ -427,8 +425,6 @@
 
     <string name="fix_problem_slow">Телефон гальмує</string>
     <string name="fix_problem_slow_desc">Усе займає більше часу, ніж раніше</string>
-    <string name="fix_problem_battery">Батарея сідає занадто швидко</string>
-    <string name="fix_problem_battery_desc">Її вже не вистачає на весь день</string>
     <string name="fix_problem_hot">Телефон нагрівається</string>
     <string name="fix_problem_hot_desc">Теплий навіть тоді, коли ви майже нічого не робите</string>
     <string name="fix_problem_internet">Інтернет повільний</string>
@@ -461,14 +457,10 @@
 
     <string name="fix_finding_low_storage">Пам’ять майже заповнена</string>
     <string name="fix_finding_storage_tight">Пам’яті починає бракувати</string>
-    <string name="fix_finding_hot">Батарея сильно нагріта</string>
-    <string name="fix_finding_warm_charging">Тепла під час заряджання</string>
     <string name="fix_finding_running_apps">У фоні працює багато програм</string>
     <string name="fix_finding_cpu_busy">Процесор зараз завантажений</string>
     <string name="fix_finding_cpu_unknown">На цьому пристрої не можна прочитати навантаження процесора</string>
     <string name="fix_finding_brightness">Яскравість екрана висока</string>
-    <string name="fix_finding_timeout">Екран довго залишається увімкненим</string>
-    <string name="fix_finding_screen_time_app">%1$s сьогодні найдовше була на екрані</string>
     <string name="fix_finding_unused_apps">Деякі програми давно не відкривалися</string>
     <string name="fix_finding_no_internet">Немає робочого з’єднання з інтернетом</string>
     <string name="fix_finding_slow_wifi">Зв’язок Wi-Fi слабкий</string>
@@ -485,14 +477,10 @@
 
     <string name="fix_why_low_storage">Ми прочитали вільне місце у внутрішній пам’яті. Нижче приблизно гігабайта Android сам починає гальмувати, а програми можуть не зберегти дані.</string>
     <string name="fix_why_storage_tight">Ми прочитали вільне місце у внутрішній пам’яті. Ще не критично, але майже повний телефон — часта причина, чому все починає здаватися повільним.</string>
-    <string name="fix_why_hot">Це температура батареї, яку повідомляє телефон. На цьому рівні система зазвичай сама сповільнюється, щоб охолонути.</string>
-    <string name="fix_why_warm_charging">Це температура батареї, яку повідомляє телефон. Нагрівання під час заряджання нормальне, тож ми лише згадуємо це, а не звинувачуємо.</string>
     <string name="fix_why_running_apps">Ми порахували програми, які система зараз тримає активними. Це ознака фонової активності, але не доказ, що якась із них є проблемою.</string>
     <string name="fix_why_cpu_busy">Ми зняли навантаження процесора двічі з інтервалом в секунду. Це показує, що телефон був зайнятий у той момент, а не обов’язково весь час.</string>
     <string name="fix_why_cpu_unknown">У новіших версіях Android програмам не можна читати навантаження процесора, тож ми не можемо сказати, чим він зайнятий.</string>
     <string name="fix_why_brightness">Ми прочитали поточну яскравість. Яскравий екран зазвичай найбільше розряджає батарею.</string>
-    <string name="fix_why_timeout">Ми прочитали час очікування екрана. Довший інтервал означає, що екран залишається увімкненим після того, як ви ним перестали користуватися.</string>
-    <string name="fix_why_screen_time_app">Це дані статистики використання Android. Час екрана — не те саме, що витрата батареї: сприймайте це як підказку, а не відповідь.</string>
     <string name="fix_why_unused_apps">Ми порівняли час останнього використання кожної програми зі статистики Android з останніми 30 днями.</string>
     <string name="fix_why_no_internet">Ми перевірили, чи телефон справді може вийти в інтернет, а не лише чи він під’єднаний до мережі.</string>
     <string name="fix_why_slow_wifi">Це швидкість, яку телефон узгодив із роутером. Вона обмежує максимум, але нічого не каже про канал за роутером.</string>
@@ -509,12 +497,9 @@
 
     <string name="fix_detail_storage">%1$s вільно (%2$d%%)</string>
     <string name="fix_detail_storage_only">%1$s вільно</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">Програм: %1$d</string>
     <string name="fix_detail_cpu">Навантаження %1$d%%</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d хв</string>
-    <string name="fix_detail_screen_time">%1$s на екрані</string>
     <string name="fix_detail_unused_apps">Програм: %1$d</string>
     <string name="fix_detail_link_speed">%1$d Мбіт/с</string>
     <string name="fix_detail_mobile_total">%1$s цього місяця</string>
@@ -566,7 +551,6 @@
     <string name="fix_scan_subtitle">Ми читаємо лише те, що пристрій справді може виміряти</string>
     <string name="fix_scan_progress">Виконано %1$d з %2$d перевірок</string>
     <string name="fix_check_storage">Місце у сховищі</string>
-    <string name="fix_check_battery">Батарея і температура</string>
     <string name="fix_check_display">Яскравість і тайм-аут екрана</string>
     <string name="fix_check_cpu">Навантаження на процесор</string>
     <string name="fix_check_network">Підключення до інтернету</string>

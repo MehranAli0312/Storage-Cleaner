@@ -146,8 +146,6 @@
     <string name="storage_permission_required">写真をスキャンするにはストレージの権限が必要です</string>
     <string name="permission_all_files_title">ストレージへのアクセスが必要です</string>
     <string name="permission_all_files_message">デバイスをスキャンして、不要データ、キャッシュ、大きなファイルを見つけて削除します。</string>
-    <string name="permission_modify_settings_title">設定へのアクセスが必要です</string>
-    <string name="permission_modify_settings_message">バッテリー使用の最適化とデバイス性能の向上にご協力ください。</string>
     <string name="permission_contacts_title">連絡先へのアクセスが必要です</string>
     <string name="permission_contacts_message">重複した連絡先を見つけて、アドレス帳を整理された状態に保ちます。</string>
     <string name="permission_usage_title">使用状況へのアクセスが必要です</string>
@@ -424,8 +422,6 @@
 
     <string name="fix_problem_slow">動作が遅い</string>
     <string name="fix_problem_slow_desc">何をするにも以前より時間がかかる</string>
-    <string name="fix_problem_battery">バッテリーの減りが早い</string>
-    <string name="fix_problem_battery_desc">1日もたなくなった</string>
     <string name="fix_problem_hot">本体が熱くなる</string>
     <string name="fix_problem_hot_desc">あまり使っていないのに熱く感じる</string>
     <string name="fix_problem_internet">インターネットが遅い</string>
@@ -458,14 +454,10 @@
 
     <string name="fix_finding_low_storage">ストレージの空きがほとんどありません</string>
     <string name="fix_finding_storage_tight">ストレージの空きが少なくなっています</string>
-    <string name="fix_finding_hot">バッテリーが高温になっています</string>
-    <string name="fix_finding_warm_charging">充電中に温かくなっています</string>
     <string name="fix_finding_running_apps">バックグラウンドで多くのアプリが実行中です</string>
     <string name="fix_finding_cpu_busy">現在プロセッサの負荷が高くなっています</string>
     <string name="fix_finding_cpu_unknown">この端末ではプロセッサの負荷を読み取れません</string>
     <string name="fix_finding_brightness">画面の明るさが高く設定されています</string>
-    <string name="fix_finding_timeout">画面が長時間オンのままになります</string>
-    <string name="fix_finding_screen_time_app">今日最も長く画面に表示されていたのは %1$s です</string>
     <string name="fix_finding_unused_apps">しばらく開いていないアプリがあります</string>
     <string name="fix_finding_no_internet">インターネットに接続できていません</string>
     <string name="fix_finding_slow_wifi">Wi-Fi の接続が弱くなっています</string>
@@ -482,14 +474,10 @@
 
     <string name="fix_why_low_storage">内部ストレージの空き容量を読み取りました。約 1 GB を下回ると Android 自体の動作が遅くなり始め、アプリがデータを保存できなくなることがあります。</string>
     <string name="fix_why_storage_tight">内部ストレージの空き容量を読み取りました。まだ深刻ではありませんが、ストレージがいっぱいに近いことは、動作が重く感じ始めるよくある原因です。</string>
-    <string name="fix_why_hot">端末が報告しているバッテリー温度です。この温度になると、通常はシステムが冷却のために自ら動作を抑えます。</string>
-    <string name="fix_why_warm_charging">端末が報告しているバッテリー温度です。充電中に温かくなるのは正常なため、原因と断定せず参考としてお知らせしています。</string>
     <string name="fix_why_running_apps">システムが現在動作させているアプリの数を数えました。バックグラウンド活動の目安にはなりますが、特定のアプリが原因だと証明するものではありません。</string>
     <string name="fix_why_cpu_busy">プロセッサの負荷を 1 秒間隔で 2 回計測しました。その時点で負荷が高かったことを示すもので、常に高いとは限りません。</string>
     <string name="fix_why_cpu_unknown">最近の Android の多くはアプリによるプロセッサ負荷の読み取りをブロックしているため、プロセッサの状態をお伝えできません。</string>
     <string name="fix_why_brightness">現在の明るさの設定を読み取りました。明るい画面は、通常スマホのバッテリーを最も多く消費する要因です。</string>
-    <string name="fix_why_timeout">画面のタイムアウト設定を読み取りました。タイムアウトが長いほど、操作をやめた後も画面が長く点灯し続けます。</string>
-    <string name="fix_why_screen_time_app">Android の使用状況データに基づいています。画面の使用時間はバッテリー消費量と同じではないため、答えではなく確認の手がかりとしてご利用ください。</string>
     <string name="fix_why_unused_apps">Android の使用状況データから各アプリの最終使用日時を取得し、過去 30 日間と比較しました。</string>
     <string name="fix_why_no_internet">ネットワークに接続しているかだけでなく、実際にインターネットにアクセスできるかを確認しました。</string>
     <string name="fix_why_slow_wifi">端末がルーターとの間で確立した通信速度です。速度の上限は決まりますが、その先の回線の状態まではわかりません。</string>
@@ -506,12 +494,9 @@
 
     <string name="fix_detail_storage">空き %1$s (%2$d%%)</string>
     <string name="fix_detail_storage_only">空き %1$s</string>
-    <string name="fix_detail_temperature">%1$s °C</string>
     <string name="fix_detail_running_apps">%1$d 個のアプリ</string>
     <string name="fix_detail_cpu">負荷 %1$d%%</string>
     <string name="fix_detail_brightness">%1$d%%</string>
-    <string name="fix_detail_timeout">%1$d分</string>
-    <string name="fix_detail_screen_time">画面表示 %1$s</string>
     <string name="fix_detail_unused_apps">%1$d 個のアプリ</string>
     <string name="fix_detail_link_speed">%1$d Mbps</string>
     <string name="fix_detail_mobile_total">今月 %1$s</string>
@@ -563,7 +548,6 @@
     <string name="fix_scan_subtitle">端末が実際に測定できる情報だけを読み取ります</string>
     <string name="fix_scan_progress">%2$d件中%1$d件のチェック完了</string>
     <string name="fix_check_storage">ストレージ容量</string>
-    <string name="fix_check_battery">バッテリーと温度</string>
     <string name="fix_check_display">画面の明るさとスリープ</string>
     <string name="fix_check_cpu">プロセッサの負荷</string>
     <string name="fix_check_network">インターネット接続</string>

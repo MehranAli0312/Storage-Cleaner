@@ -9,8 +9,6 @@ import android.os.storage.StorageManager
 import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.DisplaySpecsDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.NetworkSpecsDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.deviceInfo.ProcessorDataSource
-import com.phone.cleaner.junk.remover.storage.boost.data.receiver.BatteryReceiverManager
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.BatterySpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.DisplaySpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkSpecs
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProcessorLoad
@@ -28,7 +26,6 @@ class DeviceInfoRepositoryImpl(
     private val processorDataSource: ProcessorDataSource,
     private val displaySpecsDataSource: DisplaySpecsDataSource,
     private val networkSpecsDataSource: NetworkSpecsDataSource,
-    private val batteryReceiverManager: BatteryReceiverManager,
 ) : DeviceInfoRepository {
 
     override fun observeProcessorLoad(): Flow<ProcessorLoad> = flow {
@@ -39,9 +36,6 @@ class DeviceInfoRepositoryImpl(
             delay(SAMPLE_INTERVAL_MS)
         }
     }.flowOn(Dispatchers.IO)
-
-    override fun observeBatterySpecs(): Flow<BatterySpecs> =
-        batteryReceiverManager.observeSpecs()
 
     override suspend fun getDisplaySpecs(): DisplaySpecs = withContext(Dispatchers.IO) {
         displaySpecsDataSource.getDisplaySpecs()
