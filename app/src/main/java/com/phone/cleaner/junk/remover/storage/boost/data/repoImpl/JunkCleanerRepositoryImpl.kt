@@ -9,8 +9,6 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkCategoryTy
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkScanStage
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.JunkTreeScan
 import com.phone.cleaner.junk.remover.storage.boost.domain.repo.JunkCleanerRepository
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AppCacheUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.BrowserDataUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CleanSelectedJunkUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkTreeScanUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
@@ -22,8 +20,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -39,8 +35,6 @@ private typealias ScannedItems = Map<JunkCategoryType, List<CleanableItem>>
 
 class JunkCleanerRepositoryImpl(
     private val junkTreeScanUseCase: JunkTreeScanUseCase,
-    private val appCacheUseCase: AppCacheUseCase,
-    private val browserDataUseCase: BrowserDataUseCase,
     private val cleanSelectedJunkUseCase: CleanSelectedJunkUseCase,
     private val appContext: Context,
 ) : JunkCleanerRepository {
@@ -48,7 +42,6 @@ class JunkCleanerRepositoryImpl(
     private val repositoryScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private var scanJob: Job? = null
-    private var automationScanJob: Job? = null
 
     private val _uiState = MutableStateFlow(JunkCleanerUiState())
     override val uiState: StateFlow<JunkCleanerUiState> = _uiState.asStateFlow()
@@ -71,7 +64,7 @@ class JunkCleanerRepositoryImpl(
             // Without all-files access the app sees directory names but no files at all, so a
             // storage walk would report folders full of other apps' files as empty.
             val canScanStorage = hasStorageAccess()
-            val stepCount = if (canScanStorage) SCAN_STEP_COUNT else SCAN_STEP_COUNT - 1
+            val stepCount = 1
 
             _uiState.update {
                 it.copy(
@@ -92,40 +85,14 @@ class JunkCleanerRepositoryImpl(
 
             val scanResult = runCatching {
                 withContext(Dispatchers.IO) {
-                    coroutineScope {
-                        val storageItems = if (canScanStorage) {
-                            async {
-                                scanStage(JunkScanStage.STORAGE_FILES) {
-                                    junkTreeScanUseCase.scanJunkTree().toScannedItems()
-                                }
-                            }
-                        } else {
-                            null
+                    val items = if (canScanStorage) {
+                        scanStage(JunkScanStage.STORAGE_FILES) {
+                            junkTreeScanUseCase.scanJunkTree().toScannedItems()
                         }
-                        val appCaches = async {
-                            scanStage(JunkScanStage.APP_CACHE) {
-                                mapOf(
-                                    JunkCategoryType.APP_CACHE to
-                                        appCacheUseCase.scanAppCaches().map { it.toCleanableItem() },
-                                )
-                            }
-                        }
-                        val browsers = async {
-                            scanStage(JunkScanStage.BROWSER_DATA) {
-                                mapOf(
-                                    JunkCategoryType.BROWSER_DATA to
-                                        browserDataUseCase.scanBrowsers().map { it.toCleanableItem() },
-                                )
-                            }
-                        }
-
-                        ScanResult(
-                            items = storageItems?.await().orEmpty() + appCaches.await() + browsers.await(),
-                            hasStorageAccess = canScanStorage,
-                            canScanAutomation = canScanAutomation(),
-                            hasAutomationAccess = hasAutomationAccess(),
-                        )
+                    } else {
+                        emptyMap()
                     }
+                    ScanResult(items = items, hasStorageAccess = canScanStorage)
                 }
             }.getOrElse { error ->
                 if (error is CancellationException) throw error
@@ -139,8 +106,6 @@ class JunkCleanerRepositoryImpl(
                     isScanning = false,
                     scanProgress = MAX_SCAN_PROGRESS,
                     hasStorageAccess = scanResult.hasStorageAccess,
-                    canScanAutomation = scanResult.canScanAutomation,
-                    hasAutomationAccess = scanResult.hasAutomationAccess,
                     categories = state.categories.map { category ->
                         category.withScannedItems(scanResult.items[category.type].orEmpty())
                     },
@@ -181,44 +146,12 @@ class JunkCleanerRepositoryImpl(
         scanAll()
     }
 
-    override fun syncAutomationAccess() {
-        val canScan = canScanAutomation()
-        val canClean = hasAutomationAccess()
-        val currentState = _uiState.value
-        if (canScan == currentState.canScanAutomation && canClean == currentState.hasAutomationAccess) return
-
-        automationScanJob?.cancel()
-        automationScanJob = repositoryScope.launch {
-            val (appCaches, browsers) = withContext(Dispatchers.IO) {
-                appCacheUseCase.scanAppCaches().map { it.toCleanableItem() } to
-                    browserDataUseCase.scanBrowsers().map { it.toCleanableItem() }
-            }
-            _uiState.update { state ->
-                state.copy(
-                    canScanAutomation = canScan,
-                    hasAutomationAccess = canClean,
-                    categories = state.categories.map { category ->
-                        when (category.type) {
-                            JunkCategoryType.APP_CACHE -> category.withScannedItems(appCaches)
-                            JunkCategoryType.BROWSER_DATA -> category.withScannedItems(browsers)
-                            else -> category
-                        }
-                    },
-                )
-            }
-        }
-    }
-
     override suspend fun cleanSelected(): CleanResult {
         val categories = _uiState.value.categories
         val selectedFileItems = categories
             .filterNot { it.type.requiresAutomationAccess }
             .flatMap { category -> category.items.filter { it.id in category.selectedIds } }
-        val selectedAppCaches = categories.filter { it.type == JunkCategoryType.APP_CACHE }.selectedItemIds()
-        val selectedBrowsers = categories.filter { it.type == JunkCategoryType.BROWSER_DATA }.selectedItemIds()
-        val selectedCount = selectedFileItems.size + selectedAppCaches.size + selectedBrowsers.size
-
-        if (selectedCount == 0 || _uiState.value.isCleaning) return CleanResult()
+        if (selectedFileItems.isEmpty() || _uiState.value.isCleaning) return CleanResult()
 
         _uiState.update {
             it.copy(
@@ -228,44 +161,17 @@ class JunkCleanerRepositoryImpl(
         }
 
         val result = try {
-            val filesResult = withContext(Dispatchers.IO) {
+            withContext(Dispatchers.IO) {
                 cleanSelectedJunkUseCase.deleteFiles(selectedFileItems) { current, total ->
                     updateCleaningStage(JunkCleaningStage.DeletingFiles(current, total))
                 }
             }
-            var freed = filesResult.freedBytes
-            var cleaned = filesResult.deletedCount
-            var isStoppedByUser = false
-
-            if (selectedAppCaches.isNotEmpty()) {
-                val cacheResult = appCacheUseCase.clearCaches(selectedAppCaches) { current, total ->
-                    updateCleaningStage(JunkCleaningStage.ClearingAppCache(current, total))
-                }
-                freed += cacheResult.freedBytes
-                cleaned += cacheResult.processedCount
-                isStoppedByUser = cacheResult.isStoppedByUser
-            }
-
-            if (selectedBrowsers.isNotEmpty() && !isStoppedByUser) {
-                val browserResult = browserDataUseCase.clearData(selectedBrowsers) { current, total ->
-                    updateCleaningStage(JunkCleaningStage.ClearingBrowserData(current, total))
-                }
-                freed += browserResult.freedBytes
-                cleaned += browserResult.processedCount
-            }
-            CleanResult(
-                deletedCount = cleaned,
-                failedCount = selectedCount - cleaned,
-                freedBytes = freed,
-            )
         } finally {
             _uiState.update { it.copy(isCleaning = false, cleaningStage = null) }
         }
 
         _uiState.update { it.copy(lastFreedBytes = result.freedBytes) }
         junkTreeScanUseCase.invalidate()
-        appCacheUseCase.invalidate()
-        browserDataUseCase.invalidate()
         scanAll()
         return result
     }
@@ -276,12 +182,6 @@ class JunkCleanerRepositoryImpl(
 
     private fun hasStorageAccess(): Boolean =
         StoragePermissionCompat.hasStorageAccess(appContext)
-
-    private fun canScanAutomation(): Boolean =
-        appCacheUseCase.canScan() && browserDataUseCase.canScan()
-
-    private fun hasAutomationAccess(): Boolean =
-        appCacheUseCase.canClean() && browserDataUseCase.canClean()
 
     override fun toggleCategoryExpand(type: JunkCategoryType) {
         updateCategory(type) { category ->
@@ -362,12 +262,9 @@ class JunkCleanerRepositoryImpl(
     private data class ScanResult(
         val items: ScannedItems = emptyMap(),
         val hasStorageAccess: Boolean = false,
-        val canScanAutomation: Boolean = false,
-        val hasAutomationAccess: Boolean = false,
     )
 
     private companion object {
-        const val SCAN_STEP_COUNT = 3
         const val MAX_SCAN_PROGRESS = 100
         const val PROGRESS_TICK_MS = 250L
         const val PROGRESS_EASE_DIVISOR = 6

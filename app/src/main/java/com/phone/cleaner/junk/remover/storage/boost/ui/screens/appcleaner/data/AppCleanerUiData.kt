@@ -6,7 +6,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppsUiStat
 internal fun AppsUiState.appItems(): List<AppInfo> = when (this) {
     is AppsUiState.Content -> apps
     is AppsUiState.Loading,
-    is AppsUiState.UsageAccessRequired,
     is AppsUiState.Error,
     -> emptyList()
 }

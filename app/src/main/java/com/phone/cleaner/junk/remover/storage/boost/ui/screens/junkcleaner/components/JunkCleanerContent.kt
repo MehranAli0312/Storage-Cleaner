@@ -38,7 +38,6 @@ internal fun JunkCleanerContent(
     onProLockedClick: () -> Unit,
     onItemClick: (JunkCategory, CleanableItem) -> Unit,
     onItemLongClick: (JunkCategory, CleanableItem) -> Unit,
-    onEnableAutoClean: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val hasFoundJunk = uiState.categories.any { it.items.isNotEmpty() }
@@ -71,44 +70,38 @@ internal fun JunkCleanerContent(
                     onToggle = { onGroupToggle(group) },
                 )
             }
-            if (group == JunkCategoryGroup.AUTO_CLEAN && !uiState.hasAutomationAccess) {
-                item(key = "junk_auto_clean", contentType = "auto_clean") {
-                    JunkAutoCleanCard(onEnableClick = onEnableAutoClean)
-                }
-            } else {
-                val entries = uiState.entriesFor(section.categories, isPro)
-                itemsIndexed(
-                    items = entries,
-                    key = { _, entry -> entry.key },
-                    contentType = { _, entry -> entry::class },
-                ) { index, entry ->
-                    val position = listCardPosition(index, entries.size)
-                    when {
-                        entry is JunkListEntry.Category && entry.category.type.isProLocked(isPro) -> JunkProLockedRow(
-                            category = entry.category,
-                            position = position,
-                            onUnlockClick = onProLockedClick,
-                        )
+            val entries = uiState.entriesFor(section.categories, isPro)
+            itemsIndexed(
+                items = entries,
+                key = { _, entry -> entry.key },
+                contentType = { _, entry -> entry::class },
+            ) { index, entry ->
+                val position = listCardPosition(index, entries.size)
+                when {
+                    entry is JunkListEntry.Category && entry.category.type.isProLocked(isPro) -> JunkProLockedRow(
+                        category = entry.category,
+                        position = position,
+                        onUnlockClick = onProLockedClick,
+                    )
 
-                        entry is JunkListEntry.Category -> JunkCategoryRow(
-                            category = entry.category,
-                            position = position,
-                            isLocked = uiState.isLocked(entry.category.type),
-                            isScanning = uiState.isScanning && !uiState.isStageScanned(entry.category.type.scanStage),
-                            onExpandClick = { onExpandClick(entry.category.type) },
-                            onSelectAllClick = { onSelectAllClick(entry.category.type) },
-                            onLockedClick = { onLockedClick(entry.category.type) },
-                        )
+                    entry is JunkListEntry.Category -> JunkCategoryRow(
+                        category = entry.category,
+                        position = position,
+                        isLocked = uiState.isLocked(entry.category.type),
+                        isScanning = uiState.isScanning && !uiState.isStageScanned(entry.category.type.scanStage),
+                        onExpandClick = { onExpandClick(entry.category.type) },
+                        onSelectAllClick = { onSelectAllClick(entry.category.type) },
+                        onLockedClick = { onLockedClick(entry.category.type) },
+                    )
 
-                        entry is JunkListEntry.Item -> JunkItemRow(
-                            item = entry.item,
-                            type = entry.category.type,
-                            isSelected = entry.item.id in entry.category.selectedIds,
-                            position = position,
-                            onClick = { onItemClick(entry.category, entry.item) },
-                            onLongClick = { onItemLongClick(entry.category, entry.item) },
-                        )
-                    }
+                    entry is JunkListEntry.Item -> JunkItemRow(
+                        item = entry.item,
+                        type = entry.category.type,
+                        isSelected = entry.item.id in entry.category.selectedIds,
+                        position = position,
+                        onClick = { onItemClick(entry.category, entry.item) },
+                        onLongClick = { onItemLongClick(entry.category, entry.item) },
+                    )
                 }
             }
         }

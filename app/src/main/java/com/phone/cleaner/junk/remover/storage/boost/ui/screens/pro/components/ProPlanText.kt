@@ -6,7 +6,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.pdfutility.billing.presentation.states.PurchaseResult
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ads.ProRestoreResult
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProRestoreResult
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.models.ProPlanOption
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProUiState

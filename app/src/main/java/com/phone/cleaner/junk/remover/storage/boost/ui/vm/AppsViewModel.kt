@@ -31,11 +31,6 @@ class AppsViewModel(
     private var loadedVersion: Long? = null
 
     fun loadUserInstalledApps(force: Boolean = false) {
-        if (!getAppsUseCase.isUsageAccessGranted()) {
-            _uiState.value = AppsUiState.UsageAccessRequired
-            return
-        }
-
         val currentVersion = packageChangeVersionTracker.version
         val isStale = loadedVersion != currentVersion
         if (!force && !isStale && _uiState.value is AppsUiState.Content) return
@@ -46,7 +41,7 @@ class AppsViewModel(
                 _uiState.value = AppsUiState.Loading
             }
 
-            runCatching { getAppsUseCase.getUserInstalledApps() }
+            runCatching { getAppsUseCase.getUserLauncherApps() }
                 .onSuccess { apps ->
                     loadedVersion = currentVersion
                     _uiState.value = AppsUiState.Content(apps)
@@ -74,7 +69,7 @@ class AppsViewModel(
         _uninstallQueue.update { it?.copy(stopRequested = true) }
     }
 
-    fun onUninstallResult(onFinished: (removedCount: Int, freedBytes: Long) -> Unit) {
+    fun onUninstallResult(onFinished: () -> Unit) {
         val app = _uninstallQueue.value?.current ?: return
         viewModelScope.launch {
             val removed = !getAppsUseCase.isAppInstalled(app.packageName)
@@ -90,7 +85,7 @@ class AppsViewModel(
             }
             _uninstallQueue.value = null
             dropApps(advanced.removedPackages)
-            onFinished(advanced.removedCount, advanced.freedBytes)
+            onFinished()
         }
     }
 

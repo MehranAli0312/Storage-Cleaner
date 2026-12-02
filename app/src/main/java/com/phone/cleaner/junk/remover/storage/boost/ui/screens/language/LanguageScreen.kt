@@ -45,7 +45,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ads.rememberMissedSplashAd
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
@@ -54,7 +53,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.allLanguageItems
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.resolveDefaultLanguageCode
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.components.LanguageItemCard
-import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AdsRemoteConfigStore
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppRemoteConfigStore
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToOnboardOrNext
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.BrandGradient
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.LanguageViewModel
@@ -69,12 +68,11 @@ fun LocalizeScreen(
     isFirstSession: Boolean = false,
     languageViewModel: LanguageViewModel = koinInject(),
     splashViewModel: SplashViewModel = koinViewModel(),
-    remoteConfigStore: AdsRemoteConfigStore = koinInject(),
+    remoteConfigStore: AppRemoteConfigStore = koinInject(),
 ) {
     val context = LocalContext.current
     val listState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
-    val missedSplashAd = rememberMissedSplashAd()
 
     var selectedLanguage by rememberSaveable {
         mutableStateOf(
@@ -122,21 +120,17 @@ fun LocalizeScreen(
 
     val applyAndNavigate: () -> Unit = {
         if (isFirstSession) {
-            // Wait for the ad to close before applying the language: a locale change recreates
-            // every activity, including the ad's.
-            missedSplashAd.showThen(continueWhenShown = false) {
-                // Store the flag first: changing the language recreates the activity, which would
-                // cancel this scope before the write lands.
-                coroutineScope.launch {
-                    splashViewModel.writeSplashStatus()
-                    languageViewModel.changeLanguage(selectedLanguage)
-                    languageViewModel.applyLanguage(selectedLanguage)
-                    goToOnboardOrNext(
-                        navController = navController,
-                        showOnboarding = remoteConfigStore.current.showOnboardingScreen,
-                        hasStorageAccess = StoragePermissionCompat.hasStorageAccess(context),
-                    )
-                }
+            // Store the flag first: changing the language recreates the activity, which would
+            // cancel this scope before the write lands.
+            coroutineScope.launch {
+                splashViewModel.writeSplashStatus()
+                languageViewModel.changeLanguage(selectedLanguage)
+                languageViewModel.applyLanguage(selectedLanguage)
+                goToOnboardOrNext(
+                    navController = navController,
+                    showOnboarding = remoteConfigStore.current.showOnboardingScreen,
+                    hasStorageAccess = StoragePermissionCompat.hasStorageAccess(context),
+                )
             }
         } else {
             languageViewModel.changeLanguage(selectedLanguage)

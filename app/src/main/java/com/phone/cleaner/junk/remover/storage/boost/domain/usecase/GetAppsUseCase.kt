@@ -15,6 +15,8 @@ class GetAppsUseCase(
         return repository.isUsageAccessGranted()
     }
 
+    suspend fun getUserLauncherApps(): List<AppInfo> = repository.getUserLauncherApps()
+
     suspend fun getUserInstalledApps(): List<AppInfo> {
         return repository.getUserInstalledApps()
     }

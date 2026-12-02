@@ -280,8 +280,6 @@
     <string name="pro_subtitle">نظّف بعمق، وتصفّح بخصوصية، واضغط مقاطع الفيديو بلا حدود.</string>
     <string name="pro_feature_browser_cleaner">منظّف المتصفح</string>
     <string name="pro_feature_browser_cleaner_desc">امسح السجل وذاكرة التخزين المؤقت وملفات تعريف الارتباط</string>
-    <string name="pro_feature_remove_ads">إزالة الإعلانات</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">تجربة خالية من الإعلانات 100%</string>
     <string name="pro_feature_video_compress">ضغط فيديو غير محدود</string>
     <string name="pro_feature_video_compress_desc">صغّر أي فيديو دون حد يومي</string>
     <string name="pro_tag_new">جديد</string>
@@ -1270,16 +1268,4 @@
         <item quantity="many">%1$d نجمة</item>
         <item quantity="other">%1$d نجمة</item>
     </plurals>
-    <string name="premium_feature_tag">ميزة PRO</string>
-    <string name="premium_feature_title">ميزة مميزة</string>
-    <string name="premium_feature_message">اشترك في النسخة المميزة أو شاهد إعلانًا</string>
-    <string name="premium_feature_free_access_title">احصل على وصول مجاني</string>
-    <string name="premium_feature_free_access_subtitle">شاهد إعلانًا قصيرًا</string>
-    <string name="premium_feature_free_access_loading">جارٍ تحميل الإعلان…</string>
-    <string name="premium_feature_go_premium_title">اشترك في النسخة المميزة</string>
-    <string name="premium_feature_go_premium_subtitle">افتح جميع الميزات، بدون إعلانات</string>
-    <string name="premium_feature_maybe_later">ربما لاحقًا</string>
-    <string name="ad_break_title">سيبدأ الإعلان بعد قليل</string>
-    <string name="ad_break_message">الإعلانات تساعد على إبقاء هذا التطبيق مجانيًا للجميع.</string>
-    <string name="ad_break_premium_hint">هل تريد تجربة بدون إعلانات؟</string>
 </resources>

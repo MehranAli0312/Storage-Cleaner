@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Rensa djupare, surfa privat och komprimera videor utan gränser.</string>
     <string name="pro_feature_browser_cleaner">Webbläsarrensare</string>
     <string name="pro_feature_browser_cleaner_desc">Rensa historik, cache och cookies</string>
-    <string name="pro_feature_remove_ads">Ta bort annonser</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">En 100 % annonsfri upplevelse</string>
     <string name="pro_feature_video_compress">Obegränsad videokomprimering</string>
     <string name="pro_feature_video_compress_desc">Krymp valfri video utan daglig gräns</string>
     <string name="pro_tag_new">NY</string>
@@ -1114,16 +1112,4 @@
     </plurals>
     <string name="dup_keep_badge">BEHÅLL</string>
     <string name="dup_folder_root">Intern lagring</string>
-    <string name="premium_feature_tag">PRO-funktion</string>
-    <string name="premium_feature_title">Premiumfunktion</string>
-    <string name="premium_feature_message">Prenumerera på premium eller se en annons</string>
-    <string name="premium_feature_free_access_title">Få gratis åtkomst</string>
-    <string name="premium_feature_free_access_subtitle">Se en kort annons</string>
-    <string name="premium_feature_free_access_loading">Laddar annons…</string>
-    <string name="premium_feature_go_premium_title">Skaffa Premium</string>
-    <string name="premium_feature_go_premium_subtitle">Lås upp alla funktioner, utan annonser</string>
-    <string name="premium_feature_maybe_later">Kanske senare</string>
-    <string name="ad_break_title">Din annons startar snart</string>
-    <string name="ad_break_message">Annonser hjälper till att hålla appen gratis för alla.</string>
-    <string name="ad_break_premium_hint">Vill du ha en annonsfri upplevelse?</string>
 </resources>

@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Limpe mais a fundo, navegue com privacidade e comprima vídeos sem limites.</string>
     <string name="pro_feature_browser_cleaner">Limpador de navegador</string>
     <string name="pro_feature_browser_cleaner_desc">Apague histórico, cache e cookies</string>
-    <string name="pro_feature_remove_ads">Remover anúncios</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">Uma experiência 100% sem anúncios</string>
     <string name="pro_feature_video_compress">Compressão de vídeo ilimitada</string>
     <string name="pro_feature_video_compress_desc">Reduza qualquer vídeo, sem limite diário</string>
     <string name="pro_tag_new">NOVO</string>
@@ -1153,16 +1151,4 @@
     </plurals>
     <string name="dup_keep_badge">MANTER</string>
     <string name="dup_folder_root">Armazenamento interno</string>
-    <string name="premium_feature_tag">Funcionalidade PRO</string>
-    <string name="premium_feature_title">Funcionalidade Premium</string>
-    <string name="premium_feature_message">Subscreva o Premium ou veja um anúncio</string>
-    <string name="premium_feature_free_access_title">Obtenha acesso gratuito</string>
-    <string name="premium_feature_free_access_subtitle">Veja um anúncio curto</string>
-    <string name="premium_feature_free_access_loading">A carregar anúncio…</string>
-    <string name="premium_feature_go_premium_title">Passe a Premium</string>
-    <string name="premium_feature_go_premium_subtitle">Desbloqueie tudo, sem anúncios</string>
-    <string name="premium_feature_maybe_later">Mais tarde</string>
-    <string name="ad_break_title">O seu anúncio começa em breve</string>
-    <string name="ad_break_message">Os anúncios ajudam a manter esta app gratuita para todos.</string>
-    <string name="ad_break_premium_hint">Quer uma experiência sem anúncios?</string>
 </resources>

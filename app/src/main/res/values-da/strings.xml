@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Rens grundigere, surf privat og komprimer videoer uden grænser.</string>
     <string name="pro_feature_browser_cleaner">Browserrens</string>
     <string name="pro_feature_browser_cleaner_desc">Slet historik, cache og cookies</string>
-    <string name="pro_feature_remove_ads">Fjern reklamer</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">En 100% reklamefri oplevelse</string>
     <string name="pro_feature_video_compress">Ubegrænset videokomprimering</string>
     <string name="pro_feature_video_compress_desc">Gør enhver video mindre uden daglig grænse</string>
     <string name="pro_tag_new">NY</string>
@@ -1114,16 +1112,4 @@
     </plurals>
     <string name="dup_keep_badge">BEHOLD</string>
     <string name="dup_folder_root">Internt lager</string>
-    <string name="premium_feature_tag">PRO-funktion</string>
-    <string name="premium_feature_title">Premium-funktion</string>
-    <string name="premium_feature_message">Abonnér på premium, eller se en reklame</string>
-    <string name="premium_feature_free_access_title">Få gratis adgang</string>
-    <string name="premium_feature_free_access_subtitle">Se en kort reklame</string>
-    <string name="premium_feature_free_access_loading">Indlæser reklame…</string>
-    <string name="premium_feature_go_premium_title">Få Premium</string>
-    <string name="premium_feature_go_premium_subtitle">Lås alle funktioner op, uden reklamer</string>
-    <string name="premium_feature_maybe_later">Måske senere</string>
-    <string name="ad_break_title">Din reklame starter om lidt</string>
-    <string name="ad_break_message">Reklamer hjælper med at holde appen gratis for alle.</string>
-    <string name="ad_break_premium_hint">Vil du have en reklamefri oplevelse?</string>
 </resources>

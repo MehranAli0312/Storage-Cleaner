@@ -23,10 +23,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
-import com.example.common.Constants
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardAdPage
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardBackdrop
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardBottomAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardContentPage
@@ -34,7 +32,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.component
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardSkipPill
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardSlideText
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.data.buildOnboardPages
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.models.OnboardPageType
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToHome
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToStoragePermission
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SplashViewModel
@@ -47,15 +44,14 @@ fun OnboardScreen(
     splashViewModel: SplashViewModel = koinViewModel(),
 ) {
     val pages = remember {
-        buildOnboardPages(Constants.SHOW_ONBOARD_AD_PAGE)
+        buildOnboardPages()
     }
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val currentPage = pagerState.currentPage
     val isLastPage = currentPage == pages.lastIndex
-    val currentContent = pages.getOrNull(currentPage) as? OnboardPageType.Content
-    val isAdPage = pages.getOrNull(currentPage) == OnboardPageType.Ad
+    val currentContent = pages.getOrNull(currentPage)
 
     fun finishOnboarding() {
         scope.launch {
@@ -94,15 +90,12 @@ fun OnboardScreen(
                     .weight(1f)
                     .fillMaxWidth(),
             ) { page ->
-                when (val pageType = pages[page]) {
-                    is OnboardPageType.Content -> OnboardContentPage(
-                        slide = pageType.slide,
-                        pageOffset = {
-                            (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
-                        },
-                    )
-                    OnboardPageType.Ad -> OnboardAdPage()
-                }
+                OnboardContentPage(
+                    slide = pages[page].slide,
+                    pageOffset = {
+                        (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
+                    },
+                )
             }
             Spacer(modifier = Modifier.height(20.dp))
             OnboardPagerIndicator(
@@ -114,7 +107,6 @@ fun OnboardScreen(
             Spacer(modifier = Modifier.height(28.dp))
             Box(modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 20.dp)) {
                 OnboardBottomAction(
-                    isAdPage = isAdPage,
                     isLastPage = isLastPage,
                     buttonText = if (isLastPage) {
                         stringResource(R.string.get_started)

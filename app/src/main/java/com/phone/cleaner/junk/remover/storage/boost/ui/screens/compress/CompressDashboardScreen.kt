@@ -23,7 +23,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressFeatureCard
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressSavingsHero
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressStepsCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.rememberCompressDashboardCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardKind
@@ -72,9 +71,6 @@ fun CompressDashboardScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(key = "compress_hero") {
-                CompressSavingsHero(cardStates = listOf(videoState, photoState))
-            }
             item(key = "compress_choose_title") {
                 SectionTitle(title = stringResource(R.string.compress_choose_title))
             }

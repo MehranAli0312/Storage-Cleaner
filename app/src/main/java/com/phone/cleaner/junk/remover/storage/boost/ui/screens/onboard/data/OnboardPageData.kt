@@ -7,7 +7,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.models.On
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.models.OnboardStat
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.models.OnboardStatTone
 
-private const val AD_PAGE_INDEX = 2
 
 private val onboardSlides = listOf(
     OnboardSlide(
@@ -66,10 +65,5 @@ private val onboardSlides = listOf(
     ),
 )
 
-internal fun buildOnboardPages(showAdPage: Boolean): List<OnboardPageType> {
-    val contentPages = onboardSlides.map { OnboardPageType.Content(it) }
-    if (!showAdPage) return contentPages
-    return contentPages.toMutableList<OnboardPageType>().apply {
-        add(AD_PAGE_INDEX, OnboardPageType.Ad)
-    }
-}
+internal fun buildOnboardPages(): List<OnboardPageType.Content> =
+    onboardSlides.map { OnboardPageType.Content(it) }

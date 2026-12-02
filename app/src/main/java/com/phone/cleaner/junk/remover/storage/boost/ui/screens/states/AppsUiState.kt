@@ -10,9 +10,6 @@ sealed interface AppsUiState {
     data object Loading : AppsUiState
 
     @Keep
-    data object UsageAccessRequired : AppsUiState
-
-    @Keep
     data class Error(val message: String) : AppsUiState
 
     @Keep

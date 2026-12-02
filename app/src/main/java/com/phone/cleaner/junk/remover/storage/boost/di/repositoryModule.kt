@@ -113,8 +113,6 @@ val repositoryModule = module {
     single<JunkCleanerRepository> {
         JunkCleanerRepositoryImpl(
             junkTreeScanUseCase = get(),
-            appCacheUseCase = get(),
-            browserDataUseCase = get(),
             cleanSelectedJunkUseCase = get(),
             appContext = androidContext(),
         )

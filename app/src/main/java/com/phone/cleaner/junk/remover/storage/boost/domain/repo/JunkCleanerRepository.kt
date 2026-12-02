@@ -11,7 +11,6 @@ interface JunkCleanerRepository {
     fun scanAll()
     fun syncStorageAccess()
 
-    fun syncAutomationAccess()
     suspend fun cleanSelected(): CleanResult
     fun toggleCategoryExpand(type: JunkCategoryType)
     fun toggleCategorySelectAll(type: JunkCategoryType)

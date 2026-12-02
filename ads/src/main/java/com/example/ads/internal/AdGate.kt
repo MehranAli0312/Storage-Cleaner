@@ -18,7 +18,7 @@ internal class AdGate(
 
     fun isPro(): Boolean = proStatus.proStatus().value == ProStatus.PRO
 
-    fun resolveRequestableUnit(format: AdFormat, placement: AdPlacement): String? {
+    fun resolveConfiguredUnit(format: AdFormat, placement: AdPlacement): String? {
         if (isPro()) {
             log.d("$format blocked: pro user")
             return null
@@ -27,13 +27,18 @@ internal class AdGate(
             log.d("$format blocked: consent not resolved / SDK not ready")
             return null
         }
-        if (!network.isOnline()) {
-            log.d("$format blocked: offline")
-            return null
-        }
         val unitId = adUnits.adUnitId(format, placement)
         if (unitId == null) {
             log.d("$format blocked: no ad unit configured for ${placement.id}")
+            return null
+        }
+        return unitId
+    }
+
+    fun resolveRequestableUnit(format: AdFormat, placement: AdPlacement): String? {
+        val unitId = resolveConfiguredUnit(format, placement) ?: return null
+        if (!network.isOnline()) {
+            log.d("$format blocked: offline")
             return null
         }
         return unitId
@@ -59,6 +64,14 @@ internal class AdGate(
         }
         return true
     }
+
+    fun canShowFullScreenNow(format: AdFormat): Boolean =
+        proStatus.proStatus().value.isEligibleForAds &&
+            state.foreground.value &&
+            !state.isFullScreenBusy() &&
+            state.enoughTimeSinceLastFullScreenAd(config.minIntervalBetweenFullScreenAdsMs) &&
+            (format != AdFormat.INTERSTITIAL ||
+                state.wouldPassInterstitialFrequency(config.interstitialFrequency))
 
     fun passesInterstitialFrequency(): Boolean =
         state.passesInterstitialFrequency(config.interstitialFrequency)

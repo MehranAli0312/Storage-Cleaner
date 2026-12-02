@@ -14,6 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -27,18 +28,18 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.StorageSpecs
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDeviceInfoUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.OnResumeEffect
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.ProAppBarAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessSheet
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessStep
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeJunkCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeStorageCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomePhotoCleanupRow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeSection
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeVideoCleanupRow
@@ -48,18 +49,18 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllVideosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.BlurPhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicatePhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateVideoViewModel
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.JunkCleanerViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenRecordingsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ScreenshotPhotosViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarPhotoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SimilarVideoViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.TrashPhotosViewModel
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
 
 @Composable
 fun HomeScreen(
     navController: NavHostController,
-    viewModel: JunkCleanerViewModel = koinViewModel(),
     similarPhotoViewModel: SimilarPhotoViewModel = koinViewModel(),
     blurPhotoViewModel: BlurPhotoViewModel = koinViewModel(),
     duplicatePhotoViewModel: DuplicatePhotoViewModel = koinViewModel(),
@@ -73,18 +74,16 @@ fun HomeScreen(
     val context = LocalContext.current
     val colorScheme = MaterialTheme.colorScheme
 
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val storageSpecs by viewModel.storageSpecs.collectAsStateWithLifecycle()
+    val getDeviceInfo: GetDeviceInfoUseCase = koinInject()
+    val storageScope = rememberCoroutineScope()
+    var storageSpecs by remember { mutableStateOf<StorageSpecs?>(null) }
     val permissionManager = LocalAppPermissionManager.current
     val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
     val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
     val scrollState = rememberScrollState()
-    var appCacheAccessStep by remember { mutableStateOf<AppCacheAccessStep?>(null) }
 
     OnResumeEffect {
-        viewModel.refreshStorageSpecs()
-        viewModel.syncStorageAccess()
-        viewModel.syncAutomationAccess()
+        storageScope.launch { storageSpecs = getDeviceInfo.storageSpecs() }
     }
 
     LaunchedEffect(hasAllFilesAccess) {
@@ -169,29 +168,7 @@ fun HomeScreen(
                 .verticalScroll(scrollState)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
-            HomeJunkCard(
-                uiState = uiState,
-                storageSpecs = storageSpecs,
-                hasStorageAccess = hasAllFilesAccess,
-                onStorageAccessClick = {
-                    permissionManager.requestAttention(AppPermission.AllFilesAccess)
-                },
-                onAutomationAccessClick = {
-                    val nextStep = AppCacheAccessStep.next(context)
-                    if (nextStep == null) {
-                        viewModel.syncAutomationAccess()
-                    } else {
-                        appCacheAccessStep = nextStep
-                    }
-                },
-                onRescanClick = viewModel::scanAll,
-            ) {
-                if (navController.acceptNavigationClick()) {
-                    permissionManager.runWithRoute(NavRoute.JunkCleanerScreenRoute.route) {
-                        navController.navigate(NavRoute.JunkCleanerScreenRoute.route)
-                    }
-                }
-            }
+            HomeStorageCard(storageSpecs = storageSpecs)
 
             Spacer(modifier = Modifier.size(20.dp))
 
@@ -242,9 +219,4 @@ fun HomeScreen(
         }
     }
 
-    AppCacheAccessSheet(
-        step = appCacheAccessStep,
-        onDismiss = { appCacheAccessStep = null },
-        canOpenSettings = { navController.acceptNavigationClick() },
-    )
 }

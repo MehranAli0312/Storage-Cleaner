@@ -19,6 +19,8 @@ class AppsRepositoryImpl(
 
     override fun isUsageAccessGranted(): Boolean = installedAppsScanner.isUsageAccessGranted()
 
+    override suspend fun getUserLauncherApps(): List<AppInfo> = installedAppsScanner.scanUserLauncherApps()
+
     override suspend fun getUserInstalledApps(): List<AppInfo> =
         snapshot().filter { it.isLauncherApp && !it.isSystemApp }
 

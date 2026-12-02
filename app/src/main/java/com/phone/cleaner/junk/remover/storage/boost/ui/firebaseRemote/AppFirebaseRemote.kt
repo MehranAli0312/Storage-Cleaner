@@ -5,10 +5,8 @@ import com.google.firebase.remoteconfig.remoteConfig
 import com.google.firebase.remoteconfig.remoteConfigSettings
 import com.phone.cleaner.junk.remover.storage.boost.BuildConfig
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ads.onPlacementConfigChanged
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import com.example.ads.AdsManager
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,8 +15,7 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicBoolean
 
 class AppFirebaseRemote(
-    private val store: AdsRemoteConfigStore,
-    private val adsManager: AdsManager,
+    private val store: AppRemoteConfigStore,
 ) {
 
     private val remoteConfig = Firebase.remoteConfig
@@ -26,19 +23,12 @@ class AppFirebaseRemote(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     private val _resolution = MutableStateFlow(RemoteConfigResolution.Pending)
-    val resolution: StateFlow<RemoteConfigResolution> = _resolution.asStateFlow()
 
     private val _appUpdateConfig = MutableStateFlow(AppUpdateRemoteConfig())
     val appUpdateConfig: StateFlow<AppUpdateRemoteConfig> = _appUpdateConfig.asStateFlow()
 
-    @Volatile
-    var hasEverActivatedRemoteConfig: Boolean = false
-        private set
-
     fun create() {
         if (!started.compareAndSet(false, true)) return
-
-        hasEverActivatedRemoteConfig = remoteConfig.info.fetchTimeMillis > 0
 
         remoteConfig.setConfigSettingsAsync(
             remoteConfigSettings {
@@ -75,19 +65,7 @@ class AppFirebaseRemote(
             .addOnFailureListener { _resolution.value = RemoteConfigResolution.FetchFailed }
     }
 
-    private fun readRemoteConfig() = AdsRemoteConfig(
-        splashInterstitial = remoteConfig.getBoolean(SPLASH_INTERSTITIAL_AD_KEY),
-        homeScreenBottomAd = remoteConfig.getLong(HOME_SCREEN_BOTTOM_AD_KEY).toInt(),
-        homeScreenBottomAdPosition = BottomAdPosition.fromRemote(
-            remoteConfig.getLong(HOME_SCREEN_BOTTOM_AD_POSITION_KEY),
-        ),
-        appOpenOnResume = remoteConfig.getBoolean(APP_OPEN_ON_RESUME_AD_KEY),
-        innerInterstitial = remoteConfig.getBoolean(INNER_INTERSTITIAL_AD_KEY),
-        innerInterstitialCappingSeconds = remoteConfig.getLong(INNER_INTERSTITIAL_CAPPING_KEY),
-        innerInterstitialSplashFallback = remoteConfig.getBoolean(
-            INNER_INTERSTITIAL_SPLASH_FALLBACK_KEY,
-        ),
-        premiumFeatureDialog = remoteConfig.getBoolean(PREMIUM_FEATURE_DIALOG_KEY),
+    private fun readRemoteConfig() = AppRemoteConfig(
         premiumCloseDelaySeconds = remoteConfig.getLong(PREMIUM_CLOSE_DELAY_SECONDS_KEY),
         premiumClosePosition = PremiumCloseButtonPosition.fromRemote(
             remoteConfig.getLong(PREMIUM_CLOSE_POSITION_KEY),
@@ -95,8 +73,6 @@ class AppFirebaseRemote(
         premiumAnnualPlan = remoteConfig.getBoolean(PREMIUM_ANNUAL_PLAN_KEY),
         showOnboardingScreen = remoteConfig.getBoolean(SHOW_ONBOARDING_SCREEN_KEY),
         splashToPremium = remoteConfig.getBoolean(SPLASH_TO_PREMIUM_KEY),
-        adUnits = AdUnitIds.read(remoteConfig::getString),
-        nativeAdColors = NativeAdColorHexes.read(remoteConfig::getString),
     )
 
     private fun readAppUpdateConfig() = AppUpdateRemoteConfig(
@@ -106,7 +82,6 @@ class AppFirebaseRemote(
 
     private fun publish(target: RemoteConfigResolution) {
         _resolution.value = target
-        onPlacementConfigChanged(adsManager)
     }
 
     companion object {
@@ -114,34 +89,9 @@ class AppFirebaseRemote(
         const val SHOW_ONBOARDING_SCREEN_KEY = "show_onboarding_screen"
         const val SPLASH_TO_PREMIUM_KEY = "splash_to_premium"
 
-        const val SPLASH_INTERSTITIAL_AD_KEY = "splash_interstitial_ad_key"
-        const val INNER_INTERSTITIAL_AD_KEY = "inner_interstitial_ad_key"
-        const val INNER_INTERSTITIAL_CAPPING_KEY = "inner_interstitial_capping_sec"
-        const val INNER_INTERSTITIAL_SPLASH_FALLBACK_KEY = "inner_inter_splash_fallback"
-
-        const val APP_OPEN_ON_RESUME_AD_KEY = "app_open_on_resume_ad_key"
-
-        const val HOME_SCREEN_BOTTOM_AD_KEY = "home_screen_bottom_ad_key"
-        const val HOME_SCREEN_BOTTOM_AD_POSITION_KEY = "home_screen_bottom_ad_position_key"
-
-        const val PREMIUM_FEATURE_DIALOG_KEY = "premium_feature_dialog_key"
         const val PREMIUM_CLOSE_DELAY_SECONDS_KEY = "premium_close_delay_sec"
         const val PREMIUM_CLOSE_POSITION_KEY = "premium_close_position_key"
         const val PREMIUM_ANNUAL_PLAN_KEY = "premium_annual_plan_key"
-
-        const val NATIVE_AD_CTA_BG_COLOR = "native_ad_cta_bg_color"
-        const val NATIVE_AD_CTA_TEXT_COLOR = "native_ad_cta_text_color"
-        const val NATIVE_AD_LABEL_BG_COLOR = "native_ad_label_bg_color"
-        const val NATIVE_AD_LABEL_TEXT_COLOR = "native_ad_label_text_color"
-
-        const val SPLASH_INTER_AD_UNIT = "splash_inter_ad_unit"
-        const val ACTIVITY_INTER_AD_UNIT = "activity_inter_ad_unit"
-        const val ACTIVITY_BANNER_AD_UNIT = "activity_banner_ad_unit"
-        const val ACTIVITY_NATIVE_AD_UNIT = "activity_native_ad_unit"
-        const val APP_OPEN_ON_RESUME_AD_UNIT = "app_open_on_resume_ad_unit"
-
-        const val REWARD_AD_UNIT = "reward_ad_unit"
-        const val REWARD_INTER_AD_UNIT = "reward_inter_ad_unit"
 
         const val APP_UPDATE_VERSION_CODE_KEY = "app_update_version_code"
         const val APP_UPDATE_FORCE_KEY = "app_update_force"

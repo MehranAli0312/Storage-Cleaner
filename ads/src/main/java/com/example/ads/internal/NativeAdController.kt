@@ -1,65 +1,59 @@
 package com.example.ads.internal
 
+import com.example.ads.AdEvent
+import com.example.ads.AdEventListener
 import com.example.ads.AdFormat
 import com.example.ads.AdPlacement
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
-import com.google.android.libraries.ads.mobile.sdk.common.PreloadConfiguration
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
-import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoadResult
+import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdEventCallback
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
-import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdPreloader
-import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.suspendCancellableCoroutine
 
 internal class NativeAdController(
+    scope: CoroutineScope,
     private val gate: AdGate,
-    private val config: com.example.ads.AdsConfig,
+    private val state: AdsRuntimeState,
+    private val events: AdEventListener,
     private val log: AdsLog,
 ) {
 
-    private val preloadingUnits = ConcurrentHashMap.newKeySet<String>()
+    private val pool = AdPool<NativeAd>(scope, log) { ad -> ad.destroy() }
 
     suspend fun load(placement: AdPlacement): NativeAd? {
-        val adUnitId = gate.resolveRequestableUnit(AdFormat.NATIVE, placement) ?: return null
-
-        startPreloadingIfNeeded(adUnitId)
-
-        pollPreloaded(adUnitId)?.let { ad ->
-            log.d("Native served from preload buffer for ${placement.id}")
-            return ad
-        }
-
-        return loadDirect(adUnitId, placement)
+        val adUnitId = gate.resolveConfiguredUnit(AdFormat.NATIVE, placement) ?: return null
+        val ad = pool.acquire(adUnitId) {
+            gate.resolveRequestableUnit(AdFormat.NATIVE, placement)
+                ?.let { requestableUnit -> loadDirect(requestableUnit, placement) }
+        } ?: return null
+        ad.adEventCallback = engagementCallback(placement, ad)
+        return ad
     }
 
-    suspend fun loadOnce(placement: AdPlacement): NativeAd? {
+    suspend fun loadFresh(placement: AdPlacement): NativeAd? {
         val adUnitId = gate.resolveRequestableUnit(AdFormat.NATIVE, placement) ?: return null
-        return loadDirect(adUnitId, placement)
+        val ad = loadDirect(adUnitId, placement) ?: return null
+        ad.adEventCallback = engagementCallback(placement, ad)
+        return ad
     }
 
     fun preload(placement: AdPlacement) {
         val adUnitId = gate.resolveRequestableUnit(AdFormat.NATIVE, placement) ?: return
-        startPreloadingIfNeeded(adUnitId)
+        pool.prefetch(adUnitId) { loadDirect(adUnitId, placement) }
     }
 
-    fun startPreloadingIfNeeded(adUnitId: String) {
-        if (!preloadingUnits.add(adUnitId)) return
-        runCatching {
-            NativeAdPreloader.start(
-                adUnitId,
-                PreloadConfiguration(AdRequests.native(adUnitId), config.preloadBufferSize),
-            )
-        }.onFailure {
-            preloadingUnits.remove(adUnitId)
-            log.w("Native preload could not start for $adUnitId", it)
-        }
-    }
+    fun recycle(ad: NativeAd) = pool.recycle(ad)
 
-    private fun pollPreloaded(adUnitId: String): NativeAd? = runCatching {
-        (NativeAdPreloader.pollAd(adUnitId) as? NativeAdLoadResult.NativeAdSuccess)?.ad
-    }.getOrNull()
+    fun loadedAt(ad: NativeAd): Long? = pool.loadedAt(ad)
+
+    fun hasImpression(ad: NativeAd): Boolean = pool.hasImpression(ad)
+
+    fun discard(ad: NativeAd) {
+        pool.markImpressed(ad)
+    }
 
     private suspend fun loadDirect(adUnitId: String, placement: AdPlacement): NativeAd? =
         suspendCancellableCoroutine { continuation ->
@@ -73,16 +67,20 @@ internal class NativeAdController(
                 }
             }
 
+            report(AdEvent.REQUESTED, placement)
             NativeAdLoader.load(
                 AdRequests.native(adUnitId),
                 object : NativeAdLoaderCallback {
                     override fun onNativeAdLoaded(nativeAd: NativeAd) {
                         log.d("Native loaded for ${placement.id}")
+                        report(AdEvent.LOADED, placement)
+                        nativeAd.adEventCallback = engagementCallback(placement, nativeAd)
                         settle(nativeAd)
                     }
 
                     override fun onAdFailedToLoad(adError: LoadAdError) {
                         log.w("Native failed for ${placement.id}: ${adError.message}")
+                        report(AdEvent.FAILED, placement, adError.message)
                         settle(null)
                     }
                 },
@@ -91,8 +89,19 @@ internal class NativeAdController(
             continuation.invokeOnCancellation { settled = true }
         }
 
-    fun destroy() {
-        runCatching { NativeAdPreloader.destroyAll() }
-        preloadingUnits.clear()
+    private fun engagementCallback(placement: AdPlacement, ad: NativeAd) = object : NativeAdEventCallback {
+        override fun onAdImpression() {
+            pool.markImpressed(ad)
+            report(AdEvent.IMPRESSION, placement)
+        }
+        override fun onAdClicked() {
+            state.markAdClicked()
+            report(AdEvent.CLICKED, placement)
+        }
     }
+
+    private fun report(event: AdEvent, placement: AdPlacement, detail: String? = null) =
+        events.onAdEvent(event, AdFormat.NATIVE, placement, detail)
+
+    fun destroy() = pool.clear()
 }

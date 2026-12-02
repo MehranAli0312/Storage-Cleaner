@@ -279,8 +279,6 @@
     <string name="pro_subtitle">深度清理、私密浏览、视频压缩，全部无限制。</string>
     <string name="pro_feature_browser_cleaner">浏览器清理</string>
     <string name="pro_feature_browser_cleaner_desc">清除历史记录、缓存和 Cookie</string>
-    <string name="pro_feature_remove_ads">移除广告</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">100% 无广告体验</string>
     <string name="pro_feature_video_compress">无限视频压缩</string>
     <string name="pro_feature_video_compress_desc">压缩任意视频，无每日限制</string>
     <string name="pro_tag_new">新</string>
@@ -1080,16 +1078,4 @@
     <string name="pro_restore_success">已恢复购买</string>
     <string name="pro_restore_nothing_found">此 Google 账号下未找到有效购买记录</string>
     <string name="pro_restore_failed">无法连接 Google Play，请重试</string>
-    <string name="premium_feature_tag">PRO 功能</string>
-    <string name="premium_feature_title">高级功能</string>
-    <string name="premium_feature_message">订阅高级功能或观看广告</string>
-    <string name="premium_feature_free_access_title">免费使用</string>
-    <string name="premium_feature_free_access_subtitle">观看一段短广告</string>
-    <string name="premium_feature_free_access_loading">正在加载广告…</string>
-    <string name="premium_feature_go_premium_title">升级 Premium</string>
-    <string name="premium_feature_go_premium_subtitle">解锁全部功能，无广告</string>
-    <string name="premium_feature_maybe_later">以后再说</string>
-    <string name="ad_break_title">广告即将开始</string>
-    <string name="ad_break_message">广告帮助我们让应用对所有人保持免费。</string>
-    <string name="ad_break_premium_hint">想要无广告体验？</string>
 </resources>

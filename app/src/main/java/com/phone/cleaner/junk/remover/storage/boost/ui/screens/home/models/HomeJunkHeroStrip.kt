@@ -5,7 +5,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.JunkCleane
 
 sealed interface HomeJunkHeroStrip {
     data object Privacy : HomeJunkHeroStrip
-    data object CacheAccess : HomeJunkHeroStrip
     data object Clean : HomeJunkHeroStrip
     data class Summary(val itemCount: Int, val categoryCount: Int) : HomeJunkHeroStrip
     data class Scanning(
@@ -30,7 +29,6 @@ fun homeJunkHeroStrip(
         completedStages = uiState.completedScanStages,
     )
 
-    !uiState.canScanAutomation -> HomeJunkHeroStrip.CacheAccess
     uiState.foundItemCount == 0 -> HomeJunkHeroStrip.Clean
     else -> HomeJunkHeroStrip.Summary(
         itemCount = uiState.foundItemCount,

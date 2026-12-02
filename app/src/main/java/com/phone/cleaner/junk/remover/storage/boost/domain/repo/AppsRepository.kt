@@ -7,6 +7,8 @@ interface AppsRepository {
 
     fun isUsageAccessGranted(): Boolean
 
+    suspend fun getUserLauncherApps(): List<AppInfo>
+
     suspend fun getUserInstalledApps(): List<AppInfo>
 
     suspend fun getAllApps(): List<AppInfo>

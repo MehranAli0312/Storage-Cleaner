@@ -46,8 +46,8 @@ android {
 }
 
 dependencies {
-    api(project(":common"))
     api(project(":ads"))
+    api(project(":common"))
     api(project(":billing"))
 
     implementation(libs.androidx.activity.ktx)

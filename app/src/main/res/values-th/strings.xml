@@ -279,8 +279,6 @@
     <string name="pro_subtitle">ล้างข้อมูลได้ลึกขึ้น ท่องเว็บแบบส่วนตัว และบีบอัดวิดีโอได้ไม่จำกัด</string>
     <string name="pro_feature_browser_cleaner">ล้างเบราว์เซอร์</string>
     <string name="pro_feature_browser_cleaner_desc">ลบประวัติ แคช และคุกกี้</string>
-    <string name="pro_feature_remove_ads">ลบโฆษณา</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">ไม่มีโฆษณา 100%</string>
     <string name="pro_feature_video_compress">บีบอัดวิดีโอไม่จำกัด</string>
     <string name="pro_feature_video_compress_desc">ย่อวิดีโอได้ทุกไฟล์ ไม่จำกัดต่อวัน</string>
     <string name="pro_tag_new">ใหม่</string>
@@ -1080,16 +1078,4 @@
     </plurals>
     <string name="dup_keep_badge">เก็บไว้</string>
     <string name="dup_folder_root">หน่วยความจำภายใน</string>
-    <string name="premium_feature_tag">ฟีเจอร์ PRO</string>
-    <string name="premium_feature_title">ฟีเจอร์พรีเมียม</string>
-    <string name="premium_feature_message">สมัครสมาชิกเพื่อใช้ฟีเจอร์พรีเมียม หรือดูโฆษณา</string>
-    <string name="premium_feature_free_access_title">รับสิทธิ์ใช้ฟรี</string>
-    <string name="premium_feature_free_access_subtitle">ดูโฆษณาสั้นๆ</string>
-    <string name="premium_feature_free_access_loading">กำลังโหลดโฆษณา…</string>
-    <string name="premium_feature_go_premium_title">อัปเกรดเป็นพรีเมียม</string>
-    <string name="premium_feature_go_premium_subtitle">ปลดล็อกทุกฟีเจอร์ ไม่มีโฆษณา</string>
-    <string name="premium_feature_maybe_later">ไว้ทีหลัง</string>
-    <string name="ad_break_title">โฆษณาของคุณกำลังจะเริ่ม</string>
-    <string name="ad_break_message">โฆษณาช่วยให้แอปนี้ใช้ฟรีสำหรับทุกคน</string>
-    <string name="ad_break_premium_hint">ต้องการใช้งานแบบไม่มีโฆษณาไหม?</string>
 </resources>

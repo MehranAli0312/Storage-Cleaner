@@ -31,13 +31,6 @@ sealed class BottomNavItem(
         route = NavRoute.CompressGraphRoute.route
     )
 
-    data object ContactItem : BottomNavItem(
-        title = R.string.contacts,
-        icon = R.drawable.bottom_contact,
-        iconFilled = R.drawable.bottom_contact_filled,
-        route = NavRoute.ContactsScreenRoute.route
-    )
-
     data object ToolItem : BottomNavItem(
         title = R.string.item_tool,
         icon = R.drawable.bottom_tool,
@@ -51,7 +44,6 @@ sealed class BottomNavItem(
             HomeItem,
             AiSmartItem,
             CompressItem,
-            ContactItem,
             ToolItem,
         )
 

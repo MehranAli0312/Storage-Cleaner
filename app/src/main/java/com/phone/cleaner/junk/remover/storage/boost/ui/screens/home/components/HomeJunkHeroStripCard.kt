@@ -48,7 +48,6 @@ private val StageSegmentHeight = 5.dp
 @Composable
 fun HomeJunkHeroStripCard(
     strip: HomeJunkHeroStrip,
-    onCacheAccessClick: () -> Unit,
     onDetailsClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -73,26 +72,6 @@ fun HomeJunkHeroStripCard(
             leading = { GreenCheckDot() },
         )
 
-        HomeJunkHeroStrip.CacheAccess -> StripRow(
-            modifier = modifier.bounceClick(onClick = onCacheAccessClick),
-            background = colorScheme.tertiaryContainer,
-            title = stringResource(R.string.home_hero_cache_title),
-            titleColor = colorScheme.onBackground,
-            description = stringResource(R.string.home_hero_cache_desc),
-            leading = {
-                Icon3D(
-                    iconRes = R.drawable.ic_hero_glyph_cache,
-                    palette = Icon3DPalette.Violet,
-                    size = StripIconSize,
-                )
-            },
-            trailing = {
-                StripAction(
-                    label = stringResource(R.string.home_hero_enable),
-                    color = colorScheme.onTertiaryContainer,
-                )
-            },
-        )
 
         is HomeJunkHeroStrip.Summary -> StripRow(
             modifier = modifier.bounceClick(onClick = onDetailsClick),

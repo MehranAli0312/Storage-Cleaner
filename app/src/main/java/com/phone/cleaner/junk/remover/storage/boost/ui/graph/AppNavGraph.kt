@@ -9,7 +9,6 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
-import com.phone.cleaner.junk.remover.storage.boost.ads.rememberMissedSplashAd
 import com.phone.cleaner.junk.remover.storage.boost.analytics.AnalyticsScreen
 import com.phone.cleaner.junk.remover.storage.boost.analytics.AppAnalytics
 import com.phone.cleaner.junk.remover.storage.boost.permission.storage.StoragePermissionScreen
@@ -89,12 +88,10 @@ private fun addSplashProScreen(
     navParentController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
     navGraphBuilder.addScreenWithTransitions(route = NavRoute.SplashProScreenRoute.route) {
-        val missedSplashAd = rememberMissedSplashAd()
         ProScreen(
             navController = navParentController,
-            onClose = { missedSplashAd.showThen { goToHome(navParentController) } },
+            onClose = { goToHome(navParentController) },
             onPurchased = {
-                missedSplashAd.clear()
                 goToHome(navParentController)
             },
         )

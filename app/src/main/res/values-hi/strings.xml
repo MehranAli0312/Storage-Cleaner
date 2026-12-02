@@ -279,8 +279,6 @@
     <string name="pro_subtitle">गहराई से साफ़ करें, निजी रूप से ब्राउज़ करें और बिना सीमा के वीडियो कंप्रेस करें।</string>
     <string name="pro_feature_browser_cleaner">ब्राउज़र क्लीनर</string>
     <string name="pro_feature_browser_cleaner_desc">इतिहास, कैश और कुकी मिटाएँ</string>
-    <string name="pro_feature_remove_ads">विज्ञापन हटाएँ</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">100% विज्ञापन-मुक्त अनुभव</string>
     <string name="pro_feature_video_compress">असीमित वीडियो कंप्रेस</string>
     <string name="pro_feature_video_compress_desc">कोई भी वीडियो छोटा करें, कोई दैनिक सीमा नहीं</string>
     <string name="pro_tag_new">नया</string>
@@ -1114,16 +1112,4 @@
     </plurals>
     <string name="dup_keep_badge">रखें</string>
     <string name="dup_folder_root">इंटरनल स्टोरेज</string>
-    <string name="premium_feature_tag">PRO फ़ीचर</string>
-    <string name="premium_feature_title">प्रीमियम फ़ीचर</string>
-    <string name="premium_feature_message">प्रीमियम फ़ीचर के लिए सब्सक्राइब करें या विज्ञापन देखें</string>
-    <string name="premium_feature_free_access_title">मुफ़्त एक्सेस पाएं</string>
-    <string name="premium_feature_free_access_subtitle">एक छोटा विज्ञापन देखें</string>
-    <string name="premium_feature_free_access_loading">विज्ञापन लोड हो रहा है…</string>
-    <string name="premium_feature_go_premium_title">प्रीमियम लें</string>
-    <string name="premium_feature_go_premium_subtitle">सभी फ़ीचर अनलॉक करें, बिना विज्ञापन</string>
-    <string name="premium_feature_maybe_later">बाद में</string>
-    <string name="ad_break_title">आपका विज्ञापन जल्द शुरू होगा</string>
-    <string name="ad_break_message">विज्ञापन इस ऐप को सबके लिए मुफ़्त रखने में मदद करते हैं।</string>
-    <string name="ad_break_premium_hint">विज्ञापन-मुक्त अनुभव चाहिए?</string>
 </resources>

@@ -4,23 +4,17 @@ import android.app.Application
 import coil.Coil
 import coil.ImageLoader
 import coil.decode.VideoFrameDecoder
-import com.example.ads.AdsManager
-import com.example.ads.di.adsModule
-import com.example.ads.lifecycle.AdsAppLifecycleObserver
 import com.pdfutility.billing.BillingManager
 import com.pdfutility.billing.presentation.states.PurchaseResult
-import com.phone.cleaner.junk.remover.storage.boost.ads.ProStatusForegroundObserver
-import com.phone.cleaner.junk.remover.storage.boost.ads.ProStatusRefresher
-import com.phone.cleaner.junk.remover.storage.boost.ads.ProStatusStore
-import com.phone.cleaner.junk.remover.storage.boost.ads.appAdsModule
-import com.phone.cleaner.junk.remover.storage.boost.ads.enableAppOpenOnResume
-import com.phone.cleaner.junk.remover.storage.boost.ads.splashAdsLoads
 import com.phone.cleaner.junk.remover.storage.boost.di.localModule
 import com.phone.cleaner.junk.remover.storage.boost.di.notificationModule
 import com.phone.cleaner.junk.remover.storage.boost.di.repositoryModule
 import com.phone.cleaner.junk.remover.storage.boost.di.useCaseModule
 import com.phone.cleaner.junk.remover.storage.boost.di.viewModelModule
 import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationScheduler
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusForegroundObserver
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusRefresher
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusStore
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIconFetcher
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIconKeyer
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
@@ -60,42 +54,17 @@ class MyApp : Application() {
                     useCaseModule,
                     viewModelModule,
                     notificationModule,
-                    adsModule,
-                    appAdsModule,
                 )
             }.koin
 
-            startAds(koin)
+            koin.get<AppFirebaseRemote>().create()
+            resolveProStatus(koin)
 
             applicationScope.launch {
                 runCatching { koin.get<NotificationScheduler>().sync() }
             }
 
         } catch (_: Exception) {
-        }
-    }
-
-    private fun startAds(koin: Koin) {
-        runCatching {
-            val adsManager = koin.get<AdsManager>()
-
-            adsManager.initialize()
-
-            splashAdsLoads(adsManager)
-
-            koin.get<AppFirebaseRemote>().create()
-
-            koin.get<AdsAppLifecycleObserver>().apply {
-                enableAppOpenOnResume(
-                    adsManager = adsManager,
-                    innerInterstitialAds = koin.get(),
-                    paywallVisibility = koin.get(),
-                    adBreakCountdown = koin.get(),
-                )
-                register(this@MyApp)
-            }
-
-            resolveProStatus(koin)
         }
     }
 
@@ -107,7 +76,7 @@ class MyApp : Application() {
             runCatching {
                 proStatusRefresher.applySavedStatus()
                 proStatusRefresher.connectAndRefresh()
-            }.onFailure { proStatusStore.resolveUnknownAsFree() }
+            }
         }
         ProStatusForegroundObserver(proStatusRefresher, applicationScope).register()
         applicationScope.launch {

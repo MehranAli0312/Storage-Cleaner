@@ -11,8 +11,8 @@ val ProductDetail.regularPhase: PricingPhase?
 val ProductDetail.freeTrialPhase: PricingPhase?
     get() = pricingDetails.firstOrNull { it.recurringMode == RecurringMode.FREE }
 
+val ProductDetail.introPhase: PricingPhase?
+    get() = pricingDetails.firstOrNull { it.recurringMode == RecurringMode.DISCOUNTED }
+
 val ProductDetail.regularPrice: String?
     get() = regularPhase?.price?.takeIf { it.isNotBlank() }
-
-val ProductDetail.freeTrialPrice: String?
-    get() = freeTrialPhase?.price?.takeIf { it.isNotBlank() }

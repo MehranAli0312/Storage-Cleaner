@@ -279,8 +279,6 @@
     <string name="pro_subtitle">더 깊이 정리하고, 비공개로 탐색하고, 동영상을 제한 없이 압축하세요.</string>
     <string name="pro_feature_browser_cleaner">브라우저 클리너</string>
     <string name="pro_feature_browser_cleaner_desc">방문 기록, 캐시, 쿠키 삭제</string>
-    <string name="pro_feature_remove_ads">광고 제거</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">100% 광고 없는 환경</string>
     <string name="pro_feature_video_compress">무제한 동영상 압축</string>
     <string name="pro_feature_video_compress_desc">일일 제한 없이 모든 동영상 압축</string>
     <string name="pro_tag_new">NEW</string>
@@ -1080,16 +1078,4 @@
     </plurals>
     <string name="dup_keep_badge">유지</string>
     <string name="dup_folder_root">내부 저장공간</string>
-    <string name="premium_feature_tag">PRO 기능</string>
-    <string name="premium_feature_title">프리미엄 기능</string>
-    <string name="premium_feature_message">프리미엄을 구독하거나 광고를 시청하세요</string>
-    <string name="premium_feature_free_access_title">무료로 이용하기</string>
-    <string name="premium_feature_free_access_subtitle">짧은 광고 시청</string>
-    <string name="premium_feature_free_access_loading">광고 불러오는 중…</string>
-    <string name="premium_feature_go_premium_title">프리미엄 시작</string>
-    <string name="premium_feature_go_premium_subtitle">모든 기능 잠금 해제, 광고 없음</string>
-    <string name="premium_feature_maybe_later">나중에</string>
-    <string name="ad_break_title">곧 광고가 시작됩니다</string>
-    <string name="ad_break_message">광고 덕분에 모두가 이 앱을 무료로 사용할 수 있습니다.</string>
-    <string name="ad_break_premium_hint">광고 없이 사용하고 싶으신가요?</string>
 </resources>

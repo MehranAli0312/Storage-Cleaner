@@ -11,6 +11,10 @@ fun interface AdUnitProvider {
     }
 }
 
+fun interface AdEventListener {
+    fun onAdEvent(event: AdEvent, format: AdFormat, placement: AdPlacement, detail: String?)
+}
+
 fun interface ProStatusProvider {
     fun proStatus(): StateFlow<ProStatus>
 }

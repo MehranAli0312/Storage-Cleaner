@@ -14,7 +14,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -28,10 +27,6 @@ import androidx.navigation.NavDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.phone.cleaner.junk.remover.storage.boost.ads.BottomAdSlot
-import com.phone.cleaner.junk.remover.storage.boost.ads.InnerInterstitialAds
-import com.phone.cleaner.junk.remover.storage.boost.ads.ScreenBottomAd
-import com.phone.cleaner.junk.remover.storage.boost.ads.rememberBottomAdSlot
 import com.phone.cleaner.junk.remover.storage.boost.data.contact.ContactPermissionHelper
 import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarPermissionHelper
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
@@ -43,12 +38,10 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionRout
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
-import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.BottomAdPosition
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.DashboardNavGraph
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.bottomBarRoutes
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.adbreak.AdBreakScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.BottomNavItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.DashboardBottomBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBar
@@ -64,7 +57,6 @@ fun DashboardScreen(
     permissionManager: AppPermissionManager = koinInject(),
     notificationStateStore: NotificationStateStore = koinInject(),
     notificationViewModel: NotificationConsentViewModel = koinInject(),
-    innerInterstitialAds: InnerInterstitialAds = koinInject(),
 ) {
     val context = LocalContext.current
     val activity = getActivity()
@@ -195,14 +187,6 @@ fun DashboardScreen(
         activity?.finishAffinity()
     }
 
-    AdBreakScreen(
-        onRemoveAdsClick = {
-            navController.navigate(NavRoute.ProScreenRoute.route) {
-                launchSingleTop = true
-            }
-        },
-    )
-
     BackHandler {
         when {
             currentRoute == NavRoute.HomeScreenRoute.route -> {
@@ -232,15 +216,6 @@ fun DashboardScreen(
     val isBottomBarRouteVisible = visibleRoutes.any { it in bottomBarRoutes }
     val shouldShowBottomBar = isBottomBarRouteVisible && visibleRoutes.all { it in bottomBarRoutes }
 
-    LaunchedEffect(innerInterstitialAds) { innerInterstitialAds.startCapping() }
-
-    val bottomAdSlot = rememberBottomAdSlot(isBottomBarVisible = shouldShowBottomBar)
-    val adBelowBottomBar = bottomAdSlot?.position == BottomAdPosition.BelowBottomBar
-    val bottomAd = remember {
-        movableContentOf { slot: BottomAdSlot, applyNavigationBarInsets: Boolean ->
-            ScreenBottomAd(slot = slot, applyNavigationBarInsets = applyNavigationBarInsets)
-        }
-    }
 
     val onPermissionGoClick: () -> Unit = {
         if (navController.acceptNavigationClick()) {
@@ -339,10 +314,6 @@ fun DashboardScreen(
                 )
             }
 
-            if (bottomAdSlot != null && !adBelowBottomBar) {
-                bottomAd(bottomAdSlot, false)
-            }
-
             if (shouldShowBottomBar) {
                 DashboardBottomBar(
                     navController = navController,
@@ -350,13 +321,9 @@ fun DashboardScreen(
                     permissionUiState = permissionUiState,
                     onPermissionGoClick = onPermissionGoClick,
                     onBeforeNavigate = onBeforeBottomNavigate,
-                    applyNavigationBarInsets = !adBelowBottomBar,
                 )
             }
 
-            if (bottomAdSlot != null && adBelowBottomBar) {
-                bottomAd(bottomAdSlot, true)
-            }
         }
     }
 }

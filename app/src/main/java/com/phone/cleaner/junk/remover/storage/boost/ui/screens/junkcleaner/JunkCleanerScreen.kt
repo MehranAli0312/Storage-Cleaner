@@ -28,8 +28,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.SelectionActionBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.freesSizeLabel
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.isProUser
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessSheet
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.junk.AppCacheAccessStep
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.selectedItemsTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
@@ -53,8 +51,7 @@ fun JunkCleanerScreen(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val permissionManager = LocalAppPermissionManager.current
-    var appCacheAccessStep by remember { mutableStateOf<AppCacheAccessStep?>(null) }
-    var showBrowserDataWarning by remember { mutableStateOf(false) }
+    var showDeleteConfirmation by remember { mutableStateOf(false) }
     var peekTypeName by rememberSaveable { mutableStateOf<String?>(null) }
     var peekItemId by rememberSaveable { mutableStateOf<String?>(null) }
 
@@ -63,16 +60,10 @@ fun JunkCleanerScreen(
             if (event == Lifecycle.Event.ON_RESUME) {
                 permissionManager.refresh()
                 viewModel.syncStorageAccess()
-                viewModel.syncAutomationAccess()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-
-    fun requestAutomationAccess() {
-        val nextStep = AppCacheAccessStep.next(context)
-        if (nextStep == null) viewModel.syncAutomationAccess() else appCacheAccessStep = nextStep
     }
 
     fun startCleaning() {
@@ -104,12 +95,8 @@ fun JunkCleanerScreen(
             onExpandClick = viewModel::toggleCategoryExpand,
             onSelectAllClick = viewModel::toggleCategorySelectAll,
             onGroupToggle = { group -> viewModel.toggleGroupSelection(group, isPro) },
-            onLockedClick = { type ->
-                if (type.requiresAutomationAccess) {
-                    requestAutomationAccess()
-                } else {
-                    permissionManager.openPermissionSettings(context, AppPermission.AllFilesAccess)
-                }
+            onLockedClick = {
+                permissionManager.openPermissionSettings(context, AppPermission.AllFilesAccess)
             },
             onProLockedClick = { navController.navigateOnClick(NavRoute.ProScreenRoute.route) },
             onItemClick = { category, item ->
@@ -119,7 +106,6 @@ fun JunkCleanerScreen(
                 peekTypeName = category.type.name
                 peekItemId = item.id
             },
-            onEnableAutoClean = ::requestAutomationAccess,
         )
 
         if (isClean) {
@@ -134,13 +120,7 @@ fun JunkCleanerScreen(
             actionIcon = R.drawable.ic_hero_sparkle,
             actionColor = MaterialTheme.colorScheme.primary,
             enabled = !uiState.isCleaning,
-            onAction = {
-                if (uiState.hasSelectedBrowserData) {
-                    showBrowserDataWarning = true
-                } else {
-                    startCleaning()
-                }
-            },
+            onAction = { showDeleteConfirmation = true },
         )
     }
 
@@ -160,19 +140,11 @@ fun JunkCleanerScreen(
     }
 
     DeleteConfirmationDialog(
-        visible = showBrowserDataWarning,
-        onDismiss = { showBrowserDataWarning = false },
+        visible = showDeleteConfirmation,
+        onDismiss = { showDeleteConfirmation = false },
         onConfirm = {
-            showBrowserDataWarning = false
+            showDeleteConfirmation = false
             startCleaning()
         },
-        title = stringResource(R.string.browser_data_warning_title),
-        message = stringResource(R.string.browser_data_warning_message),
-    )
-
-    AppCacheAccessSheet(
-        step = appCacheAccessStep,
-        onDismiss = { appCacheAccessStep = null },
-        canOpenSettings = { navController.acceptNavigationClick() },
     )
 }

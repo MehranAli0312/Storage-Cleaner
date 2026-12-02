@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Daha derin temizleyin, gizli gezinin ve videoları sınırsız sıkıştırın.</string>
     <string name="pro_feature_browser_cleaner">Tarayıcı Temizleyici</string>
     <string name="pro_feature_browser_cleaner_desc">Geçmişi, önbelleği ve çerezleri silin</string>
-    <string name="pro_feature_remove_ads">Reklamları Kaldır</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">Tamamen reklamsız deneyim</string>
     <string name="pro_feature_video_compress">Sınırsız Video Sıkıştırma</string>
     <string name="pro_feature_video_compress_desc">Günlük sınır olmadan her videoyu küçültün</string>
     <string name="pro_tag_new">YENİ</string>
@@ -1114,16 +1112,4 @@
     </plurals>
     <string name="dup_keep_badge">TUT</string>
     <string name="dup_folder_root">Dahili depolama</string>
-    <string name="premium_feature_tag">PRO Özelliği</string>
-    <string name="premium_feature_title">Premium Özellik</string>
-    <string name="premium_feature_message">Premium özelliği için abone olun veya reklam izleyin</string>
-    <string name="premium_feature_free_access_title">Ücretsiz Erişim Al</string>
-    <string name="premium_feature_free_access_subtitle">Kısa bir reklam izleyin</string>
-    <string name="premium_feature_free_access_loading">Reklam yükleniyor…</string>
-    <string name="premium_feature_go_premium_title">Premium\'a Geç</string>
-    <string name="premium_feature_go_premium_subtitle">Tüm özelliklerin kilidini açın, reklamsız</string>
-    <string name="premium_feature_maybe_later">Belki sonra</string>
-    <string name="ad_break_title">Reklamınız birazdan başlıyor</string>
-    <string name="ad_break_message">Reklamlar bu uygulamanın herkes için ücretsiz kalmasına yardımcı olur.</string>
-    <string name="ad_break_premium_hint">Reklamsız deneyim ister misiniz?</string>
 </resources>

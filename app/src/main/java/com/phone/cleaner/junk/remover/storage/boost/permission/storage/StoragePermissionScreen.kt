@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.navigation.NavHostController
-import com.phone.cleaner.junk.remover.storage.boost.ads.rememberMissedSplashAd
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChecker
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionManager
@@ -37,10 +36,9 @@ fun StoragePermissionScreen(
     val context = LocalContext.current
     val activity = getActivity()
     var legacyRequestAttempted by rememberSaveable { mutableStateOf(false) }
-    val missedSplashAd = rememberMissedSplashAd()
 
     fun goToDashboard() {
-        missedSplashAd.showThen { goToHome(navController) }
+        goToHome(navController)
     }
 
     fun continueIfGranted(): Boolean {

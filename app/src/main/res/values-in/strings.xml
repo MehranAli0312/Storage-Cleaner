@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Bersihkan lebih dalam, jelajahi secara pribadi, dan kompres video tanpa batas.</string>
     <string name="pro_feature_browser_cleaner">Pembersih Browser</string>
     <string name="pro_feature_browser_cleaner_desc">Hapus riwayat, cache, dan cookie</string>
-    <string name="pro_feature_remove_ads">Hapus Iklan</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">Pengalaman 100% bebas iklan</string>
     <string name="pro_feature_video_compress">Kompres Video Tanpa Batas</string>
     <string name="pro_feature_video_compress_desc">Perkecil video apa pun, tanpa batas harian</string>
     <string name="pro_tag_new">BARU</string>
@@ -1075,16 +1073,4 @@
     </plurals>
     <string name="dup_keep_badge">SIMPAN</string>
     <string name="dup_folder_root">Penyimpanan internal</string>
-    <string name="premium_feature_tag">Fitur PRO</string>
-    <string name="premium_feature_title">Fitur Premium</string>
-    <string name="premium_feature_message">Berlangganan fitur premium atau tonton iklan</string>
-    <string name="premium_feature_free_access_title">Dapatkan Akses Gratis</string>
-    <string name="premium_feature_free_access_subtitle">Tonton iklan singkat</string>
-    <string name="premium_feature_free_access_loading">Memuat iklan…</string>
-    <string name="premium_feature_go_premium_title">Beralih ke Premium</string>
-    <string name="premium_feature_go_premium_subtitle">Buka semua fitur, tanpa iklan</string>
-    <string name="premium_feature_maybe_later">Nanti saja</string>
-    <string name="ad_break_title">Iklan Anda segera dimulai</string>
-    <string name="ad_break_message">Iklan membantu aplikasi ini tetap gratis untuk semua orang.</string>
-    <string name="ad_break_premium_hint">Ingin pengalaman bebas iklan?</string>
 </resources>

@@ -2,7 +2,6 @@ package com.phone.cleaner.junk.remover.storage.boost.notification.daily
 
 import android.content.Context
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkTreeScanUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.WhatsAppMediaUseCase
 import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.util.estimatedCompressionSavings
@@ -13,7 +12,6 @@ import kotlinx.coroutines.withContext
 
 class HeavySignalCollector(
     private val context: Context,
-    private val junkTreeScanUseCase: JunkTreeScanUseCase,
     private val getMediaFilesUseCase: GetMediaFilesUseCase,
     private val whatsAppMediaUseCase: WhatsAppMediaUseCase,
 ) {
@@ -23,20 +21,12 @@ class HeavySignalCollector(
     suspend fun collect(nowMs: Long): SignalSnapshot = withContext(Dispatchers.IO) {
         SignalSnapshot.of(
             listOfNotNull(
-                read { junkTotalBytes(nowMs) },
                 read { duplicatePhotoCount(nowMs) },
                 read { screenshotCount(nowMs) },
                 read { whatsAppMediaBytes(nowMs) },
                 read { compressibleSavingsBytes(nowMs) },
             ),
         )
-    }
-
-    private suspend fun junkTotalBytes(nowMs: Long): SignalReading? {
-        val total = junkTreeScanUseCase.scanJunkTree().totalJunkBytes
-
-        if (total <= 0L) return null
-        return SignalReading.ofBytes(SignalType.JUNK_TOTAL_BYTES, total, nowMs)
     }
 
     private suspend fun duplicatePhotoCount(nowMs: Long): SignalReading? {

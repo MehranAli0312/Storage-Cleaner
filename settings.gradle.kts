@@ -22,7 +22,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Cleaner-Compose"
+rootProject.name = "Storage Cleaner"
 include(":app")
 include(":common")
 include(":ads")

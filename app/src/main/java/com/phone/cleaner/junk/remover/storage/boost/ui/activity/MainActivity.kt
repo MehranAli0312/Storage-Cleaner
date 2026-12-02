@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.activity
 
 import android.content.Intent
-import android.content.IntentSender
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
@@ -10,11 +9,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withResumed
-import com.example.ads.AdsManager
 import com.example.common.Constants
 import com.example.common.update.InAppUpdateManager
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ads.ExternalScreenLaunch
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
 import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationStateStore
 import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationTapTracker
@@ -32,7 +29,6 @@ import org.koin.android.ext.android.inject
 class MainActivity : AppCompatActivity() {
 
     private val notificationStateStore: NotificationStateStore by inject()
-    private val adsManager: AdsManager by inject()
     private val appFirebaseRemote: AppFirebaseRemote by inject()
     private val networkConnectivityChecker: NetworkConnectivityChecker by inject()
     private val inAppUpdateManager = InAppUpdateManager(this)
@@ -47,7 +43,7 @@ class MainActivity : AppCompatActivity() {
         window.applyAppImmersiveSystemBars()
         handleLaunchIntent(intent)
 
-        startAdsForFirstActivity()
+        observeRemoteConfigRetry()
         observeAppUpdateConfig()
 
         goToNext()
@@ -70,11 +66,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun startAdsForFirstActivity() {
-        lifecycleScope.launch {
-            runCatching { adsManager.requestConsent(this@MainActivity) }
-        }
-
+    private fun observeRemoteConfigRetry() {
         lifecycleScope.launch {
             runCatching {
                 networkConnectivityChecker.observeActiveInternet()
@@ -90,34 +82,6 @@ class MainActivity : AppCompatActivity() {
         if (hasFocus) {
             window.applyAppImmersiveSystemBars()
         }
-    }
-
-    // Every activity launch from this screen funnels through these; see ExternalScreenLaunch.
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun startActivityForResult(intent: Intent, requestCode: Int, options: Bundle?) {
-        ExternalScreenLaunch.mark()
-        super.startActivityForResult(intent, requestCode, options)
-    }
-
-    override fun startActivities(intents: Array<out Intent>?, options: Bundle?) {
-        ExternalScreenLaunch.mark()
-        super.startActivities(intents, options)
-    }
-
-    @Suppress("OVERRIDE_DEPRECATION")
-    override fun startIntentSenderForResult(
-        intent: IntentSender,
-        requestCode: Int,
-        fillInIntent: Intent?,
-        flagsMask: Int,
-        flagsValues: Int,
-        extraFlags: Int,
-        options: Bundle?,
-    ) {
-        ExternalScreenLaunch.mark()
-        super.startIntentSenderForResult(
-            intent, requestCode, fillInIntent, flagsMask, flagsValues, extraFlags, options,
-        )
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -27,6 +27,9 @@ internal class AdsRuntimeState {
     @Volatile
     private var lastFullScreenShownAt = 0L
 
+    @Volatile
+    private var lastAdClickedAt = 0L
+
     fun setSdkInitialized(value: Boolean) {
         _sdkInitialized.value = value
     }
@@ -41,6 +44,8 @@ internal class AdsRuntimeState {
 
     fun tryAcquireFullScreen(): Boolean = fullScreenLock.compareAndSet(false, true)
 
+    fun isFullScreenBusy(): Boolean = fullScreenLock.get()
+
     fun markFullScreenVisible() {
         _fullScreenAdVisible.value = true
         lastFullScreenShownAt = SystemClock.elapsedRealtime()
@@ -52,6 +57,13 @@ internal class AdsRuntimeState {
         fullScreenLock.set(false)
     }
 
+    fun markAdClicked() {
+        lastAdClickedAt = SystemClock.elapsedRealtime()
+    }
+
+    fun adClickedWithin(windowMs: Long): Boolean =
+        lastAdClickedAt != 0L && SystemClock.elapsedRealtime() - lastAdClickedAt <= windowMs
+
     fun enoughTimeSinceLastFullScreenAd(minIntervalMs: Long): Boolean {
         if (minIntervalMs <= 0L) return true
         if (lastFullScreenShownAt == 0L) return true
@@ -61,5 +73,10 @@ internal class AdsRuntimeState {
     fun passesInterstitialFrequency(frequency: Int): Boolean {
         if (frequency <= 1) return true
         return (interstitialAttempts.getAndIncrement() % frequency) == 0
+    }
+
+    fun wouldPassInterstitialFrequency(frequency: Int): Boolean {
+        if (frequency <= 1) return true
+        return (interstitialAttempts.get() % frequency) == 0
     }
 }

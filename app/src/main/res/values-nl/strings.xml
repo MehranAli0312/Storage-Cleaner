@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Maak grondiger schoon, surf privé en comprimeer video\'s zonder limieten.</string>
     <string name="pro_feature_browser_cleaner">Browseropschoner</string>
     <string name="pro_feature_browser_cleaner_desc">Wis geschiedenis, cache en cookies</string>
-    <string name="pro_feature_remove_ads">Advertenties verwijderen</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">Een 100% advertentievrije ervaring</string>
     <string name="pro_feature_video_compress">Onbeperkt video\'s comprimeren</string>
     <string name="pro_feature_video_compress_desc">Verklein elke video, zonder daglimiet</string>
     <string name="pro_tag_new">NIEUW</string>
@@ -1114,16 +1112,4 @@
     </plurals>
     <string name="dup_keep_badge">BEHOUDEN</string>
     <string name="dup_folder_root">Interne opslag</string>
-    <string name="premium_feature_tag">PRO-functie</string>
-    <string name="premium_feature_title">Premium-functie</string>
-    <string name="premium_feature_message">Neem premium of bekijk een advertentie</string>
-    <string name="premium_feature_free_access_title">Krijg gratis toegang</string>
-    <string name="premium_feature_free_access_subtitle">Bekijk een korte advertentie</string>
-    <string name="premium_feature_free_access_loading">Advertentie laden…</string>
-    <string name="premium_feature_go_premium_title">Ga Premium</string>
-    <string name="premium_feature_go_premium_subtitle">Ontgrendel alle functies, geen advertenties</string>
-    <string name="premium_feature_maybe_later">Misschien later</string>
-    <string name="ad_break_title">Je advertentie start zo</string>
-    <string name="ad_break_message">Advertenties houden deze app gratis voor iedereen.</string>
-    <string name="ad_break_premium_hint">Zin in een advertentievrije ervaring?</string>
 </resources>

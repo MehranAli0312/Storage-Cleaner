@@ -42,7 +42,7 @@
     <string name="uninstalled_apks">Uninstalled APKs</string>
     <string name="residuals_files">Residuals files</string>
     <string name="empty_folders">Empty folders</string>
-    <string name="junk_group_safe_to_clean">Safe to Clean</string>
+    <string name="junk_group_safe_to_clean">Review Candidates</string>
     <string name="junk_group_auto_clean">Auto Clean</string>
     <string name="junk_group_review_first">Review First</string>
     <string name="never_used">Never Used</string>
@@ -58,6 +58,9 @@
     <string name="files">Files</string>
     <string name="scanning">Scanning…</string>
     <string name="junk_scan_percent">%1$d%%</string>
+    <string name="home_storage_total">Total storage</string>
+    <string name="home_storage_used">Used storage</string>
+    <string name="home_storage_free">Free storage</string>
     <string name="home_junk_storage_usage">%1$s of %2$s</string>
     <string name="see_all">See All</string>
     <string name="no_wa_media_found">No %1$s found in WhatsApp</string>
@@ -109,7 +112,7 @@
     <string name="image_categories">Smart Categories</string>
     <string name="ai_smart_title">Smart Albums</string>
     <string name="ai_smart_subtitle">AI-sorted photos by scene, people &amp; more</string>
-    <string name="tools_subtitle">Every cleanup and insight tool, in one place</string>
+    <string name="tools_subtitle">Media and file cleanup tools</string>
     <string name="compress_subtitle">Shrink photos and videos without losing the moment</string>
     <string name="contacts_subtitle">Find duplicates, fill the gaps, keep a backup</string>
     <string name="ai_smart_scanning">Sorting your photos&#8230; %1$d of %2$d</string>
@@ -202,6 +205,9 @@
     <string name="file_cleaner_desc">Find oversized files quietly draining your storage</string>
     <string name="clean">Clean</string>
     <string name="clean_now">Clean Now</string>
+    <string name="app_uninstaller_desc">List and uninstall apps</string>
+    <string name="am_uninstall_removed">Removed</string>
+    <string name="am_uninstall_up_next">Up next</string>
     <string name="app_cleaner_desc">See which apps hog storage and screen time</string>
     <string name="compress">Compress</string>
     <string name="save_photos_failed">Failed to save photos. Please try again.</string>
@@ -277,7 +283,7 @@
     <string name="delete_original_video">Delete original video</string>
     <string name="save_videos_failed">Could not save compressed video</string>
 
-    <string name="home_sub_title"><![CDATA[Cleaner & Booster]]></string>
+    <string name="home_sub_title">Photo &amp; Storage Cleanup</string>
     <string name="phone">Phone</string>
     <string name="no_data">No Data</string>
 
@@ -290,8 +296,6 @@
     <string name="pro_subtitle">Clean deeper, browse private and compress videos without limits.</string>
     <string name="pro_feature_browser_cleaner">Browser Cleaner</string>
     <string name="pro_feature_browser_cleaner_desc">Wipe history, cache and cookies</string>
-    <string name="pro_feature_remove_ads">Remove Ads</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">A 100% ad-free experience</string>
     <string name="pro_feature_video_compress">Unlimited Video Compress</string>
     <string name="pro_feature_video_compress_desc">Shrink any video, no daily limit</string>
     <string name="pro_tag_new">NEW</string>
@@ -1116,16 +1120,4 @@
     <string name="pro_restore_success">Purchase restored</string>
     <string name="pro_restore_nothing_found">No active purchase found for this Google account</string>
     <string name="pro_restore_failed">Couldn\'t reach Google Play. Try again</string>
-    <string name="premium_feature_tag">PRO Feature</string>
-    <string name="premium_feature_title">Premium Feature</string>
-    <string name="premium_feature_message">Subscribe to premium feature or watch an ad</string>
-    <string name="premium_feature_free_access_title">Get Free Access</string>
-    <string name="premium_feature_free_access_subtitle">Watch a short ad</string>
-    <string name="premium_feature_free_access_loading">Loading ad…</string>
-    <string name="premium_feature_go_premium_title">Go Premium</string>
-    <string name="premium_feature_go_premium_subtitle">Unlock all features, no ads</string>
-    <string name="premium_feature_maybe_later">Maybe later</string>
-    <string name="ad_break_title">Your ad starts shortly</string>
-    <string name="ad_break_message">Ads help keep this app free for everyone.</string>
-    <string name="ad_break_premium_hint">Want an ad-free experience?</string>
 </resources>

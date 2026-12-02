@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Dọn sạch sâu hơn, duyệt web riêng tư và nén video không giới hạn.</string>
     <string name="pro_feature_browser_cleaner">Dọn dẹp trình duyệt</string>
     <string name="pro_feature_browser_cleaner_desc">Xóa lịch sử, bộ nhớ đệm và cookie</string>
-    <string name="pro_feature_remove_ads">Xóa quảng cáo</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">Trải nghiệm 100% không quảng cáo</string>
     <string name="pro_feature_video_compress">Nén video không giới hạn</string>
     <string name="pro_feature_video_compress_desc">Thu nhỏ mọi video, không giới hạn mỗi ngày</string>
     <string name="pro_tag_new">MỚI</string>
@@ -1080,16 +1078,4 @@
     </plurals>
     <string name="dup_keep_badge">GIỮ</string>
     <string name="dup_folder_root">Bộ nhớ trong</string>
-    <string name="premium_feature_tag">Tính năng PRO</string>
-    <string name="premium_feature_title">Tính năng Premium</string>
-    <string name="premium_feature_message">Đăng ký premium hoặc xem quảng cáo để dùng tính năng</string>
-    <string name="premium_feature_free_access_title">Nhận quyền dùng miễn phí</string>
-    <string name="premium_feature_free_access_subtitle">Xem một quảng cáo ngắn</string>
-    <string name="premium_feature_free_access_loading">Đang tải quảng cáo…</string>
-    <string name="premium_feature_go_premium_title">Nâng cấp Premium</string>
-    <string name="premium_feature_go_premium_subtitle">Mở khóa mọi tính năng, không quảng cáo</string>
-    <string name="premium_feature_maybe_later">Để sau</string>
-    <string name="ad_break_title">Quảng cáo sắp bắt đầu</string>
-    <string name="ad_break_message">Quảng cáo giúp ứng dụng này miễn phí cho mọi người.</string>
-    <string name="ad_break_premium_hint">Muốn trải nghiệm không quảng cáo?</string>
 </resources>

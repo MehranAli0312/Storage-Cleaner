@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.permission
 
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 
 object AppPermissionRoutes {
@@ -32,62 +31,10 @@ object AppPermissionRoutes {
         NavRoute.VideoCompressSuccessScreenRoute.route,
     )
 
-    private val usageAccessRoutes = setOf(
-        NavRoute.FixMyPhoneScreenRoute.route,
-        NavRoute.AppCleanerScreenRoute.route,
-        NavRoute.ProcessManagerScreenRoute.createRoute(),
-        NavRoute.ProcessManagerStartScreenRoute.route,
-        NavRoute.DataUsageScreenRoute.route,
-    )
-
-    private val calendarRoutes = setOf(
-        NavRoute.CalendarCleanerScreenRoute.route,
-    )
-
-    private val contactsRoutes = setOf(
-        NavRoute.ContactDuplicateNamesScreenRoute.route,
-        NavRoute.ContactDuplicateNumbersScreenRoute.route,
-        NavRoute.ContactDuplicateEmailsScreenRoute.route,
-        NavRoute.ContactIncompleteNamesScreenRoute.route,
-        NavRoute.ContactIncompleteNumbersScreenRoute.route,
-        NavRoute.ContactWithoutNameScreenRoute.route,
-        NavRoute.ContactAllContactsScreenRoute.route,
-        NavRoute.ContactBackupContactsScreenRoute.route,
-        NavRoute.ContactBackupDetailScreenRoute.route,
-    )
-
-    private val selfGatedTabRoutes = setOf(
-        NavRoute.ContactsScreenRoute.route,
-    )
-
-    fun hasInScreenPermissionUi(route: String?): Boolean = route in selfGatedTabRoutes
-
-    fun permissionsForRoute(route: String): List<AppPermission> {
-        if (route.startsWith("APP_ACTIVITY_DETAILS_SCREEN/") &&
-            route.endsWith(AppUsageMetric.NOTIFICATIONS.name)
-        ) {
-            return listOf(AppPermission.NotificationAccess, AppPermission.UsageAccess)
-        }
-        return listOfNotNull(permissionForRoute(route))
-    }
+    fun permissionsForRoute(route: String): List<AppPermission> =
+        listOfNotNull(permissionForRoute(route))
 
     fun permissionForRoute(route: String): AppPermission? {
-        if (route.startsWith("APP_ACTIVITY_DETAILS_SCREEN/")) {
-            return if (route.endsWith(AppUsageMetric.NOTIFICATIONS.name)) {
-                AppPermission.NotificationAccess
-            } else {
-                AppPermission.UsageAccess
-            }
-        }
-        if (route in usageAccessRoutes ||
-            route.startsWith("APP_USAGE_DETAIL_SCREEN") ||
-            route.startsWith("DATA_USAGE_APP_SCREEN/") ||
-            route.startsWith(PROCESS_MANAGER_PREFIX)
-        ) {
-            return AppPermission.UsageAccess
-        }
-        if (route in contactsRoutes) return AppPermission.ReadContacts
-        if (route in calendarRoutes) return AppPermission.CalendarAccess
         if (route in allFilesAccessRoutes) return AppPermission.AllFilesAccess
         if (route.startsWith("WA_SEE_ALL_SCREEN/")) {
             return AppPermission.AllFilesAccess
@@ -101,11 +48,6 @@ object AppPermissionRoutes {
         if (route.startsWith("IMAGE_VIEWER_SCREEN/")) {
             return AppPermission.AllFilesAccess
         }
-        if (route.startsWith("CONTACT_BACKUP_DETAIL_SCREEN/")) {
-            return AppPermission.ReadContacts
-        }
         return null
     }
-
-    private const val PROCESS_MANAGER_PREFIX = "PROCESS_MANAGER_SCREEN?"
 }

@@ -29,6 +29,9 @@ internal val LocalMediaViewRegister = staticCompositionLocalOf<(MediaView?) -> U
 internal fun NativeAdContainer(
     nativeAd: NativeAd,
     modifier: Modifier = Modifier,
+    enableVerticalScroll: Boolean = false,
+    onVerticalDrag: (Float) -> Unit = {},
+    onVerticalDragStopped: (Float) -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     AndroidView(
@@ -36,19 +39,27 @@ internal fun NativeAdContainer(
             val composeView = ComposeView(context).apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    if (enableVerticalScroll) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT,
                 )
             }
-            NativeAdView(context).apply {
+            val nativeView = NativeAdView(context).apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    if (enableVerticalScroll) ViewGroup.LayoutParams.MATCH_PARENT else ViewGroup.LayoutParams.WRAP_CONTENT,
                 )
                 addView(composeView)
             }
+            if (enableVerticalScroll) {
+                NativeAdPagerLayout(context).apply { addView(nativeView) }
+            } else nativeView
         },
         modifier = modifier,
-        update = { view ->
+        update = { host ->
+            if (host is NativeAdPagerLayout) {
+                host.onVerticalDrag = onVerticalDrag
+                host.onVerticalDragStopped = onVerticalDragStopped
+            }
+            val view = if (host is NativeAdView) host else host.getChildAt(0) as NativeAdView
             val composeView = view.getChildAt(0) as? ComposeView
             composeView?.setContent {
                 var mediaView by remember { mutableStateOf<MediaView?>(null) }
@@ -60,9 +71,6 @@ internal fun NativeAdContainer(
                 ) {
                     content()
                 }
-                // Asset views are assigned in their AndroidView updates during this composition's
-                // apply phase; registering afterwards lets the SDK bind clicks to assets only
-                // instead of falling back to the whole NativeAdView.
                 DisposableEffect(nativeAd, mediaView) {
                     view.register(nativeAd, mediaView)
                     onDispose { }
@@ -130,6 +138,19 @@ internal fun NativeAdIconView(modifier: Modifier = Modifier, content: @Composabl
         modifier = modifier,
         update = { view ->
             nativeAdView.iconView = view
+            view.setContent(content)
+        },
+    )
+}
+
+@Composable
+internal fun NativeAdStarRatingView(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val nativeAdView = LocalNativeAdView.current ?: return
+    AndroidView(
+        factory = { context -> ComposeView(context) },
+        modifier = modifier,
+        update = { view ->
+            nativeAdView.starRatingView = view
             view.setContent(content)
         },
     )

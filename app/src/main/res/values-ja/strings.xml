@@ -279,8 +279,6 @@
     <string name="pro_subtitle">より徹底したクリーンアップ、プライベートなブラウジング、動画圧縮を無制限に。</string>
     <string name="pro_feature_browser_cleaner">ブラウザクリーナー</string>
     <string name="pro_feature_browser_cleaner_desc">履歴、キャッシュ、Cookieを削除</string>
-    <string name="pro_feature_remove_ads">広告を削除</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">100%広告なしの快適な体験</string>
     <string name="pro_feature_video_compress">動画圧縮が無制限</string>
     <string name="pro_feature_video_compress_desc">1日の上限なしで動画を圧縮</string>
     <string name="pro_tag_new">NEW</string>
@@ -1075,16 +1073,4 @@
     </plurals>
     <string name="dup_keep_badge">保持</string>
     <string name="dup_folder_root">内部ストレージ</string>
-    <string name="premium_feature_tag">PRO 機能</string>
-    <string name="premium_feature_title">プレミアム機能</string>
-    <string name="premium_feature_message">プレミアムに登録するか、広告を見てご利用ください</string>
-    <string name="premium_feature_free_access_title">無料でアクセス</string>
-    <string name="premium_feature_free_access_subtitle">短い広告を見る</string>
-    <string name="premium_feature_free_access_loading">広告を読み込み中…</string>
-    <string name="premium_feature_go_premium_title">プレミアムにする</string>
-    <string name="premium_feature_go_premium_subtitle">すべての機能が使え、広告なし</string>
-    <string name="premium_feature_maybe_later">あとで</string>
-    <string name="ad_break_title">まもなく広告が始まります</string>
-    <string name="ad_break_message">広告は、このアプリを皆さまに無料で提供するために役立っています。</string>
-    <string name="ad_break_premium_hint">広告なしで使いたいですか？</string>
 </resources>

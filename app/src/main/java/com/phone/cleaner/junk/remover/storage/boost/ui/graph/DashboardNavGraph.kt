@@ -10,22 +10,11 @@ import androidx.navigation.navArgument
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.addScreenWithTransitions
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aiSmart.AiSmartScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.AppCleanerScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppActivityDetailsScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appUsage.AppUsageDetailScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.DataUsageAppScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.dataUsage.DataUsageScreen
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBarHost
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.calendar.CalendarCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.processing.CleanerProcessingScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.FileCleanerScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.FixMyPhoneScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.HomeScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.internetspeed.InternetSpeedTestScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.JunkCleanerScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerSuccessScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.process.ProcessManagerStartScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.LocalizeScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.ProScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.SettingScreen
@@ -35,16 +24,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.WAClean
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.WADocSeeAllScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.WASeeAllScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.category.ImageCategoryListScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.ContactsScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.backup.ContactBackupDetailScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.backup.ContactBackupsScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.duplicate.DuplicateContactEmailsScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.duplicate.DuplicateContactNamesScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.duplicate.DuplicateContactNumbersScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.AllContactsScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.ContactsWithoutNameScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.IncompleteContactNamesScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.IncompleteContactNumbersScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.BlurPhotosScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.DuplicateAudioScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.DuplicateFileScreen
@@ -72,8 +51,6 @@ fun DashboardNavGraph(
         startDestination = NavRoute.HomeScreenRoute.route
     ) {
         addHomeScreen(navController, this)
-        addContactsScreen(navController, this)
-        addContactDetailScreens(navController, this)
         addToolsScreen(navController, this)
         addAiSmartScreen(navController, this)
         addSettingScreen(navController, this)
@@ -103,12 +80,6 @@ fun DashboardNavGraph(
         addDuplicateAudioScreen(navController, this)
         addDuplicateFileScreen(navController, this)
 
-        addInternetSpeedTestScreen(navController, this)
-        addCalendarCleanerScreen(navController, this)
-        addProcessManagerScreens(navController, this)
-        addAppUsageScreens(navController, this)
-        addDataUsageScreen(navController, this)
-        addFixMyPhoneScreen(navController, this)
         addLanguageScreen(navController, this)
 
         addProScreen(navController, this)
@@ -131,74 +102,6 @@ private fun addHomeScreen(
         InScreenBottomBarHost(destination = backStackEntry.destination) {
             HomeScreen(navController = navController)
         }
-    }
-}
-
-private fun addContactsScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactsScreenRoute.route,
-    ) { backStackEntry ->
-        InScreenBottomBarHost(destination = backStackEntry.destination) {
-            ContactsScreen(navController = navController)
-        }
-    }
-}
-
-private fun addContactDetailScreens(
-    navController: NavHostController,
-    navGraphBuilder: NavGraphBuilder,
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactDuplicateNamesScreenRoute.route,
-    ) {
-        DuplicateContactNamesScreen(navController = navController)
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactDuplicateNumbersScreenRoute.route,
-    ) {
-        DuplicateContactNumbersScreen(navController = navController)
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactDuplicateEmailsScreenRoute.route,
-    ) {
-        DuplicateContactEmailsScreen(navController = navController)
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactIncompleteNamesScreenRoute.route,
-    ) {
-        IncompleteContactNamesScreen(navController = navController)
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactIncompleteNumbersScreenRoute.route,
-    ) {
-        IncompleteContactNumbersScreen(navController = navController)
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactWithoutNameScreenRoute.route,
-    ) {
-        ContactsWithoutNameScreen(navController = navController)
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactAllContactsScreenRoute.route,
-    ) {
-        AllContactsScreen(navController = navController)
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactBackupContactsScreenRoute.route,
-    ) {
-        ContactBackupsScreen(navController = navController)
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ContactBackupDetailScreenRoute.route,
-        arguments = listOf(navArgument("backupId") { type = NavType.StringType }),
-    ) { backStackEntry ->
-        val backupId = backStackEntry.arguments?.getString("backupId").orEmpty()
-        ContactBackupDetailScreen(
-            navController = navController,
-            backupId = java.net.URLDecoder.decode(backupId, "UTF-8"),
-        )
     }
 }
 
@@ -466,137 +369,6 @@ private fun addDuplicateFileScreen(
     }
 }
 
-private fun addInternetSpeedTestScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.InternetSpeedTestScreenRoute.route
-    ) {
-        InternetSpeedTestScreen(navController = navController)
-    }
-}
-
-private fun addCalendarCleanerScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.CalendarCleanerScreenRoute.route
-    ) {
-        CalendarCleanerScreen(navController = navController)
-    }
-}
-
-private fun addAppUsageScreens(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.AppActivityDetailsScreenRoute.route,
-        arguments = listOf(
-            navArgument(NavRoute.AppActivityDetailsScreenRoute.ARG_METRIC) {
-                type = NavType.StringType
-            },
-        ),
-    ) { backStackEntry ->
-        AppActivityDetailsScreen(
-            navController = navController,
-            metric = backStackEntry.arguments
-                ?.getString(NavRoute.AppActivityDetailsScreenRoute.ARG_METRIC)
-                ?.let { name -> AppUsageMetric.entries.firstOrNull { it.name == name } }
-                ?: AppUsageMetric.SCREEN_TIME,
-        )
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.AppUsageDetailScreenRoute.route,
-        arguments = listOf(
-            navArgument(NavRoute.AppUsageDetailScreenRoute.ARG_PACKAGE_NAME) {
-                type = NavType.StringType
-            },
-            navArgument(NavRoute.AppUsageDetailScreenRoute.ARG_METRIC) {
-                type = NavType.StringType
-            },
-        ),
-    ) { backStackEntry ->
-        val arguments = backStackEntry.arguments
-        AppUsageDetailScreen(
-            navController = navController,
-            packageName = arguments
-                ?.getString(NavRoute.AppUsageDetailScreenRoute.ARG_PACKAGE_NAME)
-                .orEmpty(),
-            metric = arguments
-                ?.getString(NavRoute.AppUsageDetailScreenRoute.ARG_METRIC)
-                ?.let { name -> AppUsageMetric.entries.firstOrNull { it.name == name } }
-                ?: AppUsageMetric.SCREEN_TIME,
-        )
-    }
-}
-
-private fun addDataUsageScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.DataUsageScreenRoute.route,
-    ) {
-        DataUsageScreen(navController = navController)
-    }
-
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.DataUsageAppScreenRoute.route,
-        arguments = listOf(
-            navArgument(NavRoute.DataUsageAppScreenRoute.ARG_PACKAGE_NAME) {
-                type = NavType.StringType
-            },
-        ),
-    ) { backStackEntry ->
-        DataUsageAppScreen(
-            navController = navController,
-            packageName = backStackEntry.arguments
-                ?.getString(NavRoute.DataUsageAppScreenRoute.ARG_PACKAGE_NAME)
-                .orEmpty(),
-        )
-    }
-}
-
-private fun addFixMyPhoneScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.FixMyPhoneScreenRoute.route,
-    ) {
-        FixMyPhoneScreen(navController = navController)
-    }
-}
-
-private fun addProcessManagerScreens(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ProcessManagerScreenRoute.route,
-        arguments = listOf(
-            navArgument(NavRoute.ProcessManagerScreenRoute.ARG_PACKAGE_NAME) {
-                type = NavType.StringType
-                nullable = true
-                defaultValue = null
-            },
-        ),
-    ) { backStackEntry ->
-        ProcessManagerScreen(
-            navController = navController,
-            preselectPackage = backStackEntry.arguments
-                ?.getString(NavRoute.ProcessManagerScreenRoute.ARG_PACKAGE_NAME),
-        )
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ProcessManagerStartScreenRoute.route
-    ) {
-        ProcessManagerStartScreen(navController = navController)
-    }
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.ProcessManagerSuccessScreenRoute.route
-    ) {
-        ProcessManagerSuccessScreen(navController = navController)
-    }
-}
-
 private fun addLanguageScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -688,6 +460,5 @@ val bottomBarRoutes =
         NavRoute.AiSmartScreenRoute.route,
         NavRoute.CompressDashboardScreenRoute.route,
         NavRoute.CompressGraphRoute.route,
-        NavRoute.ContactsScreenRoute.route,
         NavRoute.ToolsScreenRoute.route
     )

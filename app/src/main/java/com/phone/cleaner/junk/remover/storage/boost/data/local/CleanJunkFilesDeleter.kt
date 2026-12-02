@@ -6,8 +6,7 @@ import java.io.File
 
 /**
  * Every unlink on shared storage goes through MediaProvider, which serializes them at roughly
- * 10 ms per file, so deleting in parallel gains nothing. What is avoidable is every other
- * filesystem call: sizes come from the scan instead of being re-measured.
+ * 10 ms per file, so selected paths are processed sequentially.
  */
 class CleanJunkFilesDeleter {
 
@@ -15,21 +14,16 @@ class CleanJunkFilesDeleter {
         items: List<CleanableItem>,
         onProgress: (current: Int, total: Int) -> Unit,
     ): CleanResult {
-        // Empty-content items run last: they prune folders the plain deletes may have emptied.
-        val ordered = items.sortedBy { it.cleanEmptyDescendantsOnly }
+        val ordered = items.distinctBy { it.id }
         var deletedCount = 0
         var freedBytes = 0L
 
         ordered.forEachIndexed { index, item ->
             val file = File(item.id)
-            val deleted = if (item.cleanEmptyDescendantsOnly) {
-                pruneEmptyDescendants(file)
-            } else {
-                deletePath(file)
-            }
-            if (deleted) {
+            val deletedBytes = deleteSelectedPath(file, item)
+            if (deletedBytes != null) {
                 deletedCount++
-                freedBytes += item.sizeBytes
+                freedBytes += deletedBytes
             }
             // Per-file reports would restart the progress animation every few milliseconds and
             // stall it, so progress is reported once per whole percent.
@@ -48,46 +42,26 @@ class CleanJunkFilesDeleter {
 
     private fun percentOf(current: Int, total: Int): Int = current * 100 / total
 
-    private fun deletePath(file: File): Boolean = runCatching {
-        // A non-empty folder refuses a plain delete, so the extra stat is only paid for folders.
-        file.delete() || (file.isDirectory && file.deleteRecursively())
-    }.getOrDefault(false)
-
-    private fun pruneEmptyDescendants(directory: File): Boolean = runCatching {
-        directory.isDirectory && pruneEmptyFolders(directory) != null
-    }.getOrDefault(false)
-
-    /**
-     * Deletes every folder under [directory] that holds no real files and reports whether
-     * [directory] itself holds none, or null when it cannot be listed. Ignorable files such as
-     * `.nomedia` are removed only together with their otherwise-empty folder.
-     */
-    private fun pruneEmptyFolders(directory: File): Boolean? {
-        val children = JunkFileScanSupport.tryListFiles(directory) ?: return null
-        var hasRealContent = false
-        val ignorableFiles = mutableListOf<File>()
-
-        for (child in children) {
-            when {
-                child.isDirectory -> {
-                    val isEmpty = pruneEmptyFolders(child) == true
-                    if (!isEmpty || !child.delete()) hasRealContent = true
-                }
-                child.name.lowercase() in IGNORABLE_FILE_NAMES -> ignorableFiles += child
-                else -> hasRealContent = true
+    private fun deleteSelectedPath(file: File, item: CleanableItem): Long? = runCatching {
+        if (file.canonicalFile != file.absoluteFile) return null
+        val segments = file.path.split(File.separatorChar)
+        if (segments.zipWithNext().any { (parent, child) ->
+                parent.equals("Android", ignoreCase = true) &&
+                    (child.equals("data", ignoreCase = true) || child.equals("obb", ignoreCase = true))
             }
+        ) return null
+        val bytes = when {
+            file.isDirectory -> {
+                if (JunkFileScanSupport.tryListFiles(file)?.isEmpty() != true) return null
+                0L
+            }
+            !item.cleanEmptyDescendantsOnly && file.isFile -> {
+                val length = file.length()
+                if (length != item.sizeBytes) return null
+                length
+            }
+            else -> return null
         }
-
-        if (hasRealContent) return false
-        return ignorableFiles.all { it.delete() }
-    }
-
-    private companion object {
-        val IGNORABLE_FILE_NAMES = setOf(
-            ".nomedia",
-            ".ds_store",
-            "thumbs.db",
-            "desktop.ini",
-        )
-    }
+        if (file.delete()) bytes else null
+    }.getOrNull()
 }

@@ -17,19 +17,12 @@ val notificationModule = module {
     single { CleanerNotificationPoster(androidContext(), get()) }
 
     single {
-        CheapSignalCollector(
-            context = androidContext(),
-            getDeviceInfoUseCase = get(),
-            getDataUsageUseCase = get(),
-            getAppsUseCase = get(),
-            notificationCountStore = get(),
-        )
+        CheapSignalCollector(get())
     }
 
     single {
         HeavySignalCollector(
             context = androidContext(),
-            junkTreeScanUseCase = get(),
             getMediaFilesUseCase = get(),
             whatsAppMediaUseCase = get(),
         )

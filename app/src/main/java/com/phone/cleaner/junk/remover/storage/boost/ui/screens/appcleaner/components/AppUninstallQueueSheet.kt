@@ -50,11 +50,9 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.appicon.AppIcon
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.models.AppQueueItemState
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.models.sizeBytes
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.states.AppUninstallQueue
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.BlueLight
-import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import java.text.NumberFormat
 
 private val SheetShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
@@ -245,16 +243,10 @@ private fun QueueRow(
             )
             Text(
                 text = when (state) {
-                    AppQueueItemState.REMOVED -> stringResource(
-                        R.string.am_queue_removed,
-                        app.sizeBytes.formatStorageSize(),
-                    )
+                    AppQueueItemState.REMOVED -> stringResource(R.string.am_uninstall_removed)
                     AppQueueItemState.KEPT -> stringResource(R.string.am_queue_kept)
                     AppQueueItemState.CURRENT -> stringResource(R.string.am_queue_waiting)
-                    AppQueueItemState.PENDING -> stringResource(
-                        R.string.am_queue_up_next,
-                        app.sizeBytes.formatStorageSize(),
-                    )
+                    AppQueueItemState.PENDING -> stringResource(R.string.am_uninstall_up_next)
                 },
                 modifier = Modifier.padding(top = 3.dp).basicMarquee(),
                 style = MaterialTheme.typography.labelSmall.copy(

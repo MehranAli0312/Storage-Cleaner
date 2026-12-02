@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Nettoyez en profondeur, naviguez en privé et compressez vos vidéos sans limite.</string>
     <string name="pro_feature_browser_cleaner">Nettoyeur de navigateur</string>
     <string name="pro_feature_browser_cleaner_desc">Effacez l\'historique, le cache et les cookies</string>
-    <string name="pro_feature_remove_ads">Supprimer les pubs</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">Une expérience 100 % sans pub</string>
     <string name="pro_feature_video_compress">Compression vidéo illimitée</string>
     <string name="pro_feature_video_compress_desc">Réduisez n\'importe quelle vidéo, sans limite quotidienne</string>
     <string name="pro_tag_new">NOUVEAU</string>
@@ -1153,16 +1151,4 @@
     </plurals>
     <string name="dup_keep_badge">GARDER</string>
     <string name="dup_folder_root">Stockage interne</string>
-    <string name="premium_feature_tag">Fonction PRO</string>
-    <string name="premium_feature_title">Fonction Premium</string>
-    <string name="premium_feature_message">Abonnez-vous à Premium ou regardez une pub</string>
-    <string name="premium_feature_free_access_title">Accès gratuit</string>
-    <string name="premium_feature_free_access_subtitle">Regardez une courte pub</string>
-    <string name="premium_feature_free_access_loading">Chargement de la pub…</string>
-    <string name="premium_feature_go_premium_title">Passer à Premium</string>
-    <string name="premium_feature_go_premium_subtitle">Débloquez toutes les fonctions, sans pub</string>
-    <string name="premium_feature_maybe_later">Plus tard</string>
-    <string name="ad_break_title">Votre pub démarre bientôt</string>
-    <string name="ad_break_message">Les pubs permettent de garder cette appli gratuite pour tous.</string>
-    <string name="ad_break_premium_hint">Envie d\'une expérience sans pub ?</string>
 </resources>

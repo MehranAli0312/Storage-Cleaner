@@ -17,8 +17,6 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomSheet.PremiumFeatureGateDialog
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomSheet.rememberPremiumFeatureGate
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressPreviewLayout
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressProgressDialog
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.VideoCompressPreviewPlayer
@@ -44,12 +42,6 @@ fun VideoCompressPreviewScreen(
     val compressProgress = uiState.compressProgressPercent()
     var isOpeningSuccess by remember { mutableStateOf(false) }
     var isPreviewPlaying by remember { mutableStateOf(true) }
-    val premiumFeatureGate = rememberPremiumFeatureGate()
-
-    PremiumFeatureGateDialog(
-        gate = premiumFeatureGate,
-        onGoPremiumClick = { navController.navigateOnClick(NavRoute.ProScreenRoute.route) },
-    )
 
     if (compressProgress != null && !isOpeningSuccess) {
         val videoBytes = selectedVideo?.sizeInBytes ?: 0L
@@ -95,10 +87,8 @@ fun VideoCompressPreviewScreen(
         onBack = { navController.popBackStackOnClick() },
         onLevelSelected = { vm.setCompressionLevel(it) },
         onCompress = {
-            premiumFeatureGate.runUnlocked {
-                isPreviewPlaying = false
-                vm.compressVideo(context)
-            }
+            isPreviewPlaying = false
+            vm.compressVideo(context)
         },
     ) { video ->
         VideoCompressPreviewPlayer(

@@ -20,7 +20,7 @@ object NotificationCopy {
         fun text(title: String, body: String) = NotificationContent(
             title = title,
             body = body,
-            actionLabel = context.getString(scored.candidate.actionLabel()),
+            actionLabel = context.getString(R.string.notif_action_clean),
             meterPercent = scored.candidate.meterPercent(reading),
             meterLabel = scored.candidate.meterLabel(context, reading),
         )
@@ -28,14 +28,6 @@ object NotificationCopy {
             NotificationCandidate.STORAGE -> text(
                 title = context.getString(R.string.notif_storage_title, reading.count),
                 body = context.getString(R.string.notif_storage_body),
-            )
-
-            NotificationCandidate.JUNK -> text(
-                title = context.getString(
-                    R.string.notif_junk_title,
-                    reading.bytes.formatStorageSize(),
-                ),
-                body = context.getString(R.string.notif_junk_body),
             )
 
             NotificationCandidate.DUPLICATE -> text(
@@ -55,24 +47,6 @@ object NotificationCopy {
                 body = context.getString(R.string.notif_whatsapp_body),
             )
 
-            NotificationCandidate.UNUSED_APPS -> text(
-                title = context.resources.getQuantityString(
-                    R.plurals.notif_unused_apps_title,
-                    reading.count,
-                    reading.count,
-                ),
-                body = context.getString(R.string.notif_unused_apps_body),
-            )
-
-            NotificationCandidate.BLOCKED -> text(
-                title = context.resources.getQuantityString(
-                    R.plurals.notif_blocked_title,
-                    reading.count,
-                    reading.count,
-                ),
-                body = context.getString(R.string.notif_blocked_body),
-            )
-
             NotificationCandidate.SCREENSHOTS -> text(
                 title = context.resources.getQuantityString(
                     R.plurals.notif_screenshots_title,
@@ -90,15 +64,6 @@ object NotificationCopy {
                 body = context.getString(R.string.notif_compress_body),
             )
 
-            NotificationCandidate.RAM -> text(
-                title = context.getString(R.string.notif_ram_title, reading.count),
-                body = context.getString(R.string.notif_ram_body),
-            )
-
-            NotificationCandidate.DATA -> text(
-                title = context.getString(R.string.notif_data_title, reading.count),
-                body = context.getString(R.string.notif_data_body),
-            )
         }
     }
 
@@ -134,15 +99,8 @@ object NotificationCopy {
     )
 }
 
-private fun NotificationCandidate.actionLabel(): Int = when (this) {
-    NotificationCandidate.RAM -> R.string.notif_action_boost
-    NotificationCandidate.DATA, NotificationCandidate.BLOCKED -> R.string.notif_action_view
-    else -> R.string.notif_action_clean
-}
-
 private fun NotificationCandidate.meterPercent(reading: SignalReading): Int? = when (this) {
     NotificationCandidate.STORAGE -> (100 - reading.count).coerceIn(0, 100)
-    NotificationCandidate.RAM, NotificationCandidate.DATA -> reading.count.coerceIn(0, 100)
     else -> null
 }
 
@@ -150,9 +108,6 @@ private fun NotificationCandidate.meterLabel(context: Context, reading: SignalRe
     when (this) {
         NotificationCandidate.STORAGE ->
             context.getString(R.string.notif_meter_free, reading.count.coerceIn(0, 100))
-
-        NotificationCandidate.RAM, NotificationCandidate.DATA ->
-            context.getString(R.string.notif_meter_used, reading.count.coerceIn(0, 100))
 
         else -> null
     }

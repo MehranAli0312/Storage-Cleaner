@@ -3,61 +3,25 @@ package com.example.ads
 object AdRemoteStyles {
 
     const val OFF: Int = 0
+    const val ADAPTIVE_BANNER: Int = 1
+    const val COLLAPSIBLE_BOTTOM_BANNER: Int = 2
+    const val MEDIUM_RECTANGLE: Int = 3
+    const val INLINE_BANNER: Int = 4
+    const val NATIVE_SMALL: Int = 5
+    const val NATIVE_MEDIUM: Int = 6
+    const val NATIVE_COLLAPSIBLE: Int = 7
+    const val NATIVE_DISMISSIBLE: Int = 8
 
-    fun slot(id: Int): AdSlotStyle = when (id) {
-        1 -> AdSlotStyle.Banner(BannerStyle.ADAPTIVE)
-        2 -> AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_TOP)
-        3 -> AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_BOTTOM)
-        4 -> AdSlotStyle.Native(NativeAdDesign.SMALL)
-        5 -> AdSlotStyle.Native(NativeAdDesign.MEDIUM)
-        6 -> AdSlotStyle.Native(NativeAdDesign.LARGE)
-        7 -> AdSlotStyle.Banner(BannerStyle.INLINE)
+    fun bannerOrNative(id: Int): AdSlotStyle = when (id) {
+        ADAPTIVE_BANNER -> AdSlotStyle.Banner(BannerStyle.ADAPTIVE)
+        COLLAPSIBLE_BOTTOM_BANNER -> AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_BOTTOM)
+        MEDIUM_RECTANGLE -> AdSlotStyle.Banner(BannerStyle.MEDIUM_RECTANGLE)
+        INLINE_BANNER -> AdSlotStyle.Banner(BannerStyle.INLINE)
+        NATIVE_SMALL -> AdSlotStyle.Native(NativeAdDesign.SMALL)
+        NATIVE_MEDIUM -> AdSlotStyle.Native(NativeAdDesign.MEDIUM)
+        NATIVE_COLLAPSIBLE -> AdSlotStyle.Native(NativeAdDesign.COLLAPSIBLE)
+        NATIVE_DISMISSIBLE -> AdSlotStyle.Native(NativeAdDesign.DISMISSIBLE)
         else -> AdSlotStyle.Hidden
     }
 
-    fun banner(id: Int): AdSlotStyle = when (id) {
-        1 -> AdSlotStyle.Banner(BannerStyle.ADAPTIVE)
-        2 -> AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_TOP)
-        3 -> AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_BOTTOM)
-        4 -> AdSlotStyle.Banner(BannerStyle.INLINE)
-        else -> AdSlotStyle.Hidden
-    }
-
-    fun native(id: Int): AdSlotStyle = when (id) {
-        1 -> AdSlotStyle.Native(NativeAdDesign.SMALL)
-        2 -> AdSlotStyle.Native(NativeAdDesign.MEDIUM)
-        3 -> AdSlotStyle.Native(NativeAdDesign.LARGE)
-        else -> AdSlotStyle.Hidden
-    }
-
-    fun bannerOrSmallNative(id: Int): AdSlotStyle = when (id) {
-        1 -> AdSlotStyle.Banner(BannerStyle.ADAPTIVE)
-        2 -> AdSlotStyle.Native(NativeAdDesign.SMALL)
-        else -> AdSlotStyle.Hidden
-    }
-
-    fun rectBannerOrLargeNative(id: Int): AdSlotStyle = when (id) {
-        1 -> AdSlotStyle.BannerWithNativeBackfill(
-            style = BannerStyle.MEDIUM_RECTANGLE,
-            backfill = NativeAdDesign.LARGE,
-        )
-        2 -> AdSlotStyle.Native(NativeAdDesign.LARGE)
-        else -> AdSlotStyle.Hidden
-    }
-
-    fun fullscreen(id: Int): FullscreenAdStyle = when (id) {
-        1 -> FullscreenAdStyle.Interstitial
-        2 -> FullscreenAdStyle.AppOpen
-        else -> FullscreenAdStyle.Hidden
-    }
-
-    fun rewardOffer(id: Int): FullscreenAdStyle = when (id) {
-        1 -> FullscreenAdStyle.Interstitial
-        2 -> FullscreenAdStyle.RewardedInterstitial
-        3 -> FullscreenAdStyle.Rewarded
-        else -> FullscreenAdStyle.Hidden
-    }
-
-    fun toggle(id: Int, whenOn: FullscreenAdStyle): FullscreenAdStyle =
-        if (id == OFF) FullscreenAdStyle.Hidden else whenOn
 }

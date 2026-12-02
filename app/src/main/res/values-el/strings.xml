@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Καθαρίστε σε βάθος, περιηγηθείτε ιδιωτικά και συμπιέστε βίντεο χωρίς όρια.</string>
     <string name="pro_feature_browser_cleaner">Καθαρισμός περιήγησης</string>
     <string name="pro_feature_browser_cleaner_desc">Διαγραφή ιστορικού, cache και cookies</string>
-    <string name="pro_feature_remove_ads">Κατάργηση διαφημίσεων</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">Εμπειρία 100% χωρίς διαφημίσεις</string>
     <string name="pro_feature_video_compress">Απεριόριστη συμπίεση βίντεο</string>
     <string name="pro_feature_video_compress_desc">Συρρικνώστε κάθε βίντεο χωρίς ημερήσιο όριο</string>
     <string name="pro_tag_new">ΝΕΟ</string>
@@ -1114,16 +1112,4 @@
     </plurals>
     <string name="dup_keep_badge">ΔΙΑΤΗΡΗΣΗ</string>
     <string name="dup_folder_root">Εσωτερικός αποθηκευτικός χώρος</string>
-    <string name="premium_feature_tag">Λειτουργία PRO</string>
-    <string name="premium_feature_title">Λειτουργία Premium</string>
-    <string name="premium_feature_message">Εγγραφείτε στο premium ή παρακολουθήστε μια διαφήμιση</string>
-    <string name="premium_feature_free_access_title">Δωρεάν πρόσβαση</string>
-    <string name="premium_feature_free_access_subtitle">Δείτε μια σύντομη διαφήμιση</string>
-    <string name="premium_feature_free_access_loading">Φόρτωση διαφήμισης…</string>
-    <string name="premium_feature_go_premium_title">Αναβάθμιση σε Premium</string>
-    <string name="premium_feature_go_premium_subtitle">Ξεκλειδώστε όλες τις λειτουργίες, χωρίς διαφημίσεις</string>
-    <string name="premium_feature_maybe_later">Αργότερα</string>
-    <string name="ad_break_title">Η διαφήμισή σας ξεκινά σύντομα</string>
-    <string name="ad_break_message">Οι διαφημίσεις βοηθούν να παραμένει η εφαρμογή δωρεάν για όλους.</string>
-    <string name="ad_break_premium_hint">Θέλετε εμπειρία χωρίς διαφημίσεις;</string>
 </resources>

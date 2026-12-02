@@ -7,87 +7,23 @@ import org.junit.Test
 class AdRemoteStylesTest {
 
     @Test
-    fun `slot scale maps every value the console can currently be set to`() {
-        assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.slot(0))
-        assertEquals(AdSlotStyle.Banner(BannerStyle.ADAPTIVE), AdRemoteStyles.slot(1))
-        assertEquals(AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_TOP), AdRemoteStyles.slot(2))
-        assertEquals(AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_BOTTOM), AdRemoteStyles.slot(3))
-        assertEquals(AdSlotStyle.Native(NativeAdDesign.SMALL), AdRemoteStyles.slot(4))
-        assertEquals(AdSlotStyle.Native(NativeAdDesign.MEDIUM), AdRemoteStyles.slot(5))
-        assertEquals(AdSlotStyle.Native(NativeAdDesign.LARGE), AdRemoteStyles.slot(6))
-        assertEquals(AdSlotStyle.Banner(BannerStyle.INLINE), AdRemoteStyles.slot(7))
-    }
-
-    @Test
-    fun `banner scale maps off and every banner style`() {
-        assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.banner(0))
-        assertEquals(AdSlotStyle.Banner(BannerStyle.ADAPTIVE), AdRemoteStyles.banner(1))
-        assertEquals(AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_TOP), AdRemoteStyles.banner(2))
-        assertEquals(AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_BOTTOM), AdRemoteStyles.banner(3))
-        assertEquals(AdSlotStyle.Banner(BannerStyle.INLINE), AdRemoteStyles.banner(4))
-    }
-
-    @Test
-    fun `banner scale never resolves to a native ad`() {
-        (0..50).forEach { id ->
-            val style = AdRemoteStyles.banner(id)
-            assert(style !is AdSlotStyle.Native) { "banner($id) resolved to $style" }
-        }
-    }
-
-    @Test
-    fun `banner or small native scale maps off banner and small native`() {
-        assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.bannerOrSmallNative(0))
-        assertEquals(AdSlotStyle.Banner(BannerStyle.ADAPTIVE), AdRemoteStyles.bannerOrSmallNative(1))
-        assertEquals(AdSlotStyle.Native(NativeAdDesign.SMALL), AdRemoteStyles.bannerOrSmallNative(2))
-        assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.bannerOrSmallNative(3))
-    }
-
-    @Test
-    fun `native scale maps off and every shipped design`() {
-        assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.native(0))
-        assertEquals(AdSlotStyle.Native(NativeAdDesign.SMALL), AdRemoteStyles.native(1))
-        assertEquals(AdSlotStyle.Native(NativeAdDesign.MEDIUM), AdRemoteStyles.native(2))
-        assertEquals(AdSlotStyle.Native(NativeAdDesign.LARGE), AdRemoteStyles.native(3))
-    }
-
-    @Test
-    fun `native scale never resolves to a banner`() {
-        (0..50).forEach { id ->
-            val style = AdRemoteStyles.native(id)
-            assert(style !is AdSlotStyle.Banner) { "native($id) resolved to $style" }
-        }
-    }
-
-    @Test
-    fun `fullscreen scale maps off, interstitial and app open`() {
-        assertEquals(FullscreenAdStyle.Hidden, AdRemoteStyles.fullscreen(0))
-        assertEquals(FullscreenAdStyle.Interstitial, AdRemoteStyles.fullscreen(1))
-        assertEquals(FullscreenAdStyle.AppOpen, AdRemoteStyles.fullscreen(2))
-    }
-
-    @Test
-    fun `reward offer scale keeps the numbering the console has always used`() {
-        assertEquals(FullscreenAdStyle.Hidden, AdRemoteStyles.rewardOffer(0))
-        assertEquals(FullscreenAdStyle.Interstitial, AdRemoteStyles.rewardOffer(1))
-        assertEquals(FullscreenAdStyle.RewardedInterstitial, AdRemoteStyles.rewardOffer(2))
-        assertEquals(FullscreenAdStyle.Rewarded, AdRemoteStyles.rewardOffer(3))
-    }
-
-    @Test
-    fun `toggle treats zero as off and anything else as on`() {
+    fun `banner or native scale maps every shipped banner and native style`() {
+        assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.bannerOrNative(0))
+        assertEquals(AdSlotStyle.Banner(BannerStyle.ADAPTIVE), AdRemoteStyles.bannerOrNative(1))
         assertEquals(
-            FullscreenAdStyle.Hidden,
-            AdRemoteStyles.toggle(0, FullscreenAdStyle.AppOpen),
+            AdSlotStyle.Banner(BannerStyle.COLLAPSIBLE_BOTTOM),
+            AdRemoteStyles.bannerOrNative(2),
         )
         assertEquals(
-            FullscreenAdStyle.AppOpen,
-            AdRemoteStyles.toggle(1, FullscreenAdStyle.AppOpen),
+            AdSlotStyle.Banner(BannerStyle.MEDIUM_RECTANGLE),
+            AdRemoteStyles.bannerOrNative(3),
         )
-        assertEquals(
-            FullscreenAdStyle.AppOpen,
-            AdRemoteStyles.toggle(7, FullscreenAdStyle.AppOpen),
-        )
+        assertEquals(AdSlotStyle.Banner(BannerStyle.INLINE), AdRemoteStyles.bannerOrNative(4))
+        assertEquals(AdSlotStyle.Native(NativeAdDesign.SMALL), AdRemoteStyles.bannerOrNative(5))
+        assertEquals(AdSlotStyle.Native(NativeAdDesign.MEDIUM), AdRemoteStyles.bannerOrNative(6))
+        assertEquals(AdSlotStyle.Native(NativeAdDesign.COLLAPSIBLE), AdRemoteStyles.bannerOrNative(7))
+        assertEquals(AdSlotStyle.Native(NativeAdDesign.DISMISSIBLE), AdRemoteStyles.bannerOrNative(8))
+        assertEquals(AdSlotStyle.Hidden, AdRemoteStyles.bannerOrNative(9))
     }
 
     @Test
@@ -96,10 +32,6 @@ class AdRemoteStylesTest {
         assertEquals(AdFormat.INTERSTITIAL, FullscreenAdStyle.Interstitial.format)
         assertEquals(AdFormat.APP_OPEN, FullscreenAdStyle.AppOpen.format)
         assertEquals(AdFormat.REWARDED, FullscreenAdStyle.Rewarded.format)
-        assertEquals(
-            AdFormat.REWARDED_INTERSTITIAL,
-            FullscreenAdStyle.RewardedInterstitial.format,
-        )
         assert(!FullscreenAdStyle.Hidden.isVisible)
         assert(FullscreenAdStyle.Interstitial.isVisible)
     }
@@ -109,21 +41,17 @@ class AdRemoteStylesTest {
         val unknown = listOf(-1, 99, 1_000, Int.MIN_VALUE, Int.MAX_VALUE)
 
         unknown.forEach { id ->
-            assertEquals("slot($id)", AdSlotStyle.Hidden, AdRemoteStyles.slot(id))
-            assertEquals("banner($id)", AdSlotStyle.Hidden, AdRemoteStyles.banner(id))
-            assertEquals("native($id)", AdSlotStyle.Hidden, AdRemoteStyles.native(id))
-            assertEquals("fullscreen($id)", FullscreenAdStyle.Hidden, AdRemoteStyles.fullscreen(id))
             assertEquals(
-                "rewardOffer($id)",
-                FullscreenAdStyle.Hidden,
-                AdRemoteStyles.rewardOffer(id),
+                "bannerOrNative($id)",
+                AdSlotStyle.Hidden,
+                AdRemoteStyles.bannerOrNative(id),
             )
         }
     }
 
     @Test
     fun `an explicit banner style overrides the configured one`() {
-        val configured = AdRemoteStyles.slot(1)
+        val configured = AdRemoteStyles.bannerOrNative(1)
 
         assertEquals(
             BannerStyle.COLLAPSIBLE_BOTTOM,
@@ -133,19 +61,19 @@ class AdRemoteStylesTest {
 
     @Test
     fun `the configured banner style is used when the caller names none`() {
-        assertEquals(BannerStyle.COLLAPSIBLE_TOP, AdRemoteStyles.slot(2).bannerStyleOr(null))
+        assertEquals(BannerStyle.ADAPTIVE, AdRemoteStyles.bannerOrNative(1).bannerStyleOr(null))
     }
 
     @Test
     fun `an explicit native design overrides the configured one`() {
-        val configured = AdRemoteStyles.native(1)
+        val configured = AdRemoteStyles.bannerOrNative(5)
 
         assertEquals(NativeAdDesign.LARGE, configured.nativeDesignOr(NativeAdDesign.LARGE))
     }
 
     @Test
     fun `the configured native design is used when the caller names none`() {
-        assertEquals(NativeAdDesign.MEDIUM, AdRemoteStyles.native(2).nativeDesignOr(null))
+        assertEquals(NativeAdDesign.MEDIUM, AdRemoteStyles.bannerOrNative(6).nativeDesignOr(null))
     }
 
     @Test
@@ -156,8 +84,8 @@ class AdRemoteStylesTest {
 
     @Test
     fun `a placement never renders a format it was not configured for`() {
-        val nativePlacement = AdRemoteStyles.native(2)
-        val bannerPlacement = AdRemoteStyles.banner(1)
+        val nativePlacement = AdRemoteStyles.bannerOrNative(6)
+        val bannerPlacement = AdRemoteStyles.bannerOrNative(1)
 
         assertNull("a native placement must not fall back to a banner",
             nativePlacement.bannerStyleOr(null))

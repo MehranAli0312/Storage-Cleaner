@@ -33,7 +33,11 @@ import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivi
 import com.phone.cleaner.junk.remover.storage.boost.data.local.whatsAppMedia.WhatsAppMediaDataSource
 import com.phone.cleaner.junk.remover.storage.boost.data.local.whatsAppMedia.WhatsAppMediaDataSourceImpl
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionManager
-import com.phone.cleaner.junk.remover.storage.boost.data.local.AdsRemoteDataStore
+import com.phone.cleaner.junk.remover.storage.boost.data.local.AppRemoteDataStore
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusStore
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusRefresher
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppRemoteConfigStore
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
 import com.pdfutility.billing.BillingManager
 import org.koin.android.ext.koin.androidContext
@@ -41,7 +45,11 @@ import org.koin.dsl.module
 
 val localModule = module {
     single { androidContext().contentResolver }
-    single { AdsRemoteDataStore(androidContext()) }
+    single { AppRemoteDataStore(androidContext()) }
+    single { AppRemoteConfigStore(get()) }
+    single { AppFirebaseRemote(get()) }
+    single { ProStatusStore() }
+    single { ProStatusRefresher(get(), get(), get()) }
     single {
         BillingManager(androidContext())
             .setSubscriptions(ProPlan.subscriptionProductIds)

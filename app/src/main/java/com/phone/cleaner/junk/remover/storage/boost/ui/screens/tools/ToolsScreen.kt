@@ -16,7 +16,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ads.rememberInnerInterstitial
 import com.phone.cleaner.junk.remover.storage.boost.analytics.AppAnalytics
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
@@ -24,26 +23,22 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.fix.components.FixMyPhoneCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuRowContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolSectionHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toRows
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuSections
-
-private const val FIX_MY_PHONE_FEATURE = "fix_my_phone"
 
 @Composable
 fun ToolsScreen(
     navController: NavHostController,
 ) {
     val permissionManager = LocalAppPermissionManager.current
-    val innerInterstitial = rememberInnerInterstitial()
 
     fun openFeature(route: String, featureName: String) {
         if (route.isNotEmpty() && navController.acceptNavigationClick()) {
             AppAnalytics.feature(featureName)
             permissionManager.runWithRoute(route) {
-                innerInterstitial.showThen { navController.navigate(route) }
+                navController.navigate(route)
             }
         }
     }
@@ -72,14 +67,6 @@ fun ToolsScreen(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         ) {
-            item(key = "fix_my_phone") {
-                FixMyPhoneCard(
-                    modifier = Modifier.padding(bottom = 16.dp),
-                    onClick = {
-                        openFeature(NavRoute.FixMyPhoneScreenRoute.route, FIX_MY_PHONE_FEATURE)
-                    },
-                )
-            }
             toolMenuSections.forEach { section ->
                 val rows = section.toRows()
                 item(key = "section_header_${section.titleRes}") {

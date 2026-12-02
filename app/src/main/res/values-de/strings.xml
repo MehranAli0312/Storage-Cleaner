@@ -279,8 +279,6 @@
     <string name="pro_subtitle">Gründlicher reinigen, privat surfen und Videos ohne Limit komprimieren.</string>
     <string name="pro_feature_browser_cleaner">Browser-Reiniger</string>
     <string name="pro_feature_browser_cleaner_desc">Verlauf, Cache und Cookies löschen</string>
-    <string name="pro_feature_remove_ads">Werbung entfernen</string>
-    <string name="pro_feature_remove_ads_desc" formatted="false">100 % werbefreies Erlebnis</string>
     <string name="pro_feature_video_compress">Unbegrenzte Videokomprimierung</string>
     <string name="pro_feature_video_compress_desc">Jedes Video verkleinern, ohne Tageslimit</string>
     <string name="pro_tag_new">NEU</string>
@@ -1114,16 +1112,4 @@
     </plurals>
     <string name="dup_keep_badge">BEHALTEN</string>
     <string name="dup_folder_root">Interner Speicher</string>
-    <string name="premium_feature_tag">PRO-Funktion</string>
-    <string name="premium_feature_title">Premium-Funktion</string>
-    <string name="premium_feature_message">Abonniere Premium oder sieh dir eine Werbung an</string>
-    <string name="premium_feature_free_access_title">Gratis-Zugang erhalten</string>
-    <string name="premium_feature_free_access_subtitle">Kurze Werbung ansehen</string>
-    <string name="premium_feature_free_access_loading">Werbung wird geladen…</string>
-    <string name="premium_feature_go_premium_title">Premium holen</string>
-    <string name="premium_feature_go_premium_subtitle">Alle Funktionen freischalten, keine Werbung</string>
-    <string name="premium_feature_maybe_later">Vielleicht später</string>
-    <string name="ad_break_title">Deine Werbung startet gleich</string>
-    <string name="ad_break_message">Werbung hilft, diese App für alle kostenlos zu halten.</string>
-    <string name="ad_break_premium_hint">Du möchtest werbefrei nutzen?</string>
 </resources>

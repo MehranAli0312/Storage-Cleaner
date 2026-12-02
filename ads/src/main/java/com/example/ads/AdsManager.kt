@@ -1,6 +1,7 @@
 package com.example.ads
 
 import android.app.Activity
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
 
 interface AdsManager {
@@ -17,30 +18,27 @@ interface AdsManager {
 
     suspend fun requestConsent(activity: Activity): ConsentResult
 
-    fun preload(vararg formats: AdFormat, placement: AdPlacement = AdPlacement.Default)
-
     fun preloadFor(placements: List<AdPlacement>)
 
-    fun keepWarm(placements: List<AdPlacement>)
-
-    fun revalidateWarmUp()
-
-    fun isAvailable(format: AdFormat, placement: AdPlacement = AdPlacement.Default): Boolean
-
     fun prepareSlot(placement: AdPlacement)
+
+    fun isSlotPrepared(placement: AdPlacement): Flow<Boolean>
+
+    fun releaseSlot(placement: AdPlacement)
 
     fun loadOnDemand(placement: AdPlacement)
 
     fun isLoadedOnDemand(placement: AdPlacement): Boolean
 
-    suspend fun showOnDemand(
-        activity: Activity,
-        placement: AdPlacement,
-        onShown: (() -> Unit)? = null,
-    ): AdResult
+    fun isLoadingOnDemand(placement: AdPlacement): Boolean
 
-    // Shows an ad already held by the placement's preloader; never waits on a network load.
-    suspend fun showPreloaded(
+    fun canShowFullScreenNow(placement: AdPlacement): Boolean
+
+    suspend fun awaitOnDemand(placement: AdPlacement, timeoutMs: Long): Boolean
+
+    suspend fun awaitLoadInFlight(placement: AdPlacement, timeoutMs: Long): Boolean
+
+    suspend fun showOnDemand(
         activity: Activity,
         placement: AdPlacement,
         onShown: (() -> Unit)? = null,
@@ -50,6 +48,8 @@ interface AdsManager {
         activity: Activity,
         placement: AdPlacement,
         onShown: (() -> Unit)? = null,
+        loadTimeoutMs: Long? = null,
+        onLoadStarted: (() -> Unit)? = null,
     ): AdResult
 
     fun styleFor(placement: AdPlacement): AdSlotStyle
@@ -57,32 +57,6 @@ interface AdsManager {
     fun fullscreenStyleFor(placement: AdPlacement): FullscreenAdStyle
 
     fun nativeAdColors(): NativeAdColors
-
-    suspend fun showFullscreen(
-        activity: Activity,
-        placement: AdPlacement,
-        onShown: (() -> Unit)? = null,
-    ): AdResult
-
-    suspend fun showInterstitial(
-        activity: Activity,
-        placement: AdPlacement = AdPlacement.Default,
-    ): AdResult
-
-    suspend fun showRewarded(
-        activity: Activity,
-        placement: AdPlacement = AdPlacement.Default,
-    ): AdResult
-
-    suspend fun showRewardedInterstitial(
-        activity: Activity,
-        placement: AdPlacement = AdPlacement.Default,
-    ): AdResult
-
-    suspend fun showAppOpen(
-        activity: Activity,
-        placement: AdPlacement = AdPlacement.Default,
-    ): AdResult
 
     fun destroy()
 }

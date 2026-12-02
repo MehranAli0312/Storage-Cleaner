@@ -23,7 +23,35 @@ class InstalledAppsScanner(
     fun isUsageAccessGranted(): Boolean = UsageAccessHelper.isGranted(context)
 
     suspend fun isAppInstalled(packageName: String): Boolean = withContext(Dispatchers.IO) {
-        runCatching { context.packageManager.getPackageInfo(packageName, 0) }.isSuccess
+        try {
+            @Suppress("DEPRECATION")
+            context.packageManager.getPackageInfo(packageName, 0)
+            true
+        } catch (_: PackageManager.NameNotFoundException) {
+            false
+        } catch (_: SecurityException) {
+            true
+        }
+    }
+
+    suspend fun scanUserLauncherApps(): List<AppInfo> = withContext(Dispatchers.IO) {
+        val packageManager = context.packageManager
+        queryLauncherPackageNames().mapNotNull { packageName ->
+            currentCoroutineContext().ensureActive()
+            if (packageName == context.packageName) return@mapNotNull null
+            val info = try {
+                @Suppress("DEPRECATION")
+                packageManager.getApplicationInfo(packageName, 0)
+            } catch (_: PackageManager.NameNotFoundException) {
+                return@mapNotNull null
+            }
+            if ((info.flags and ApplicationInfo.FLAG_SYSTEM) != 0) return@mapNotNull null
+            AppInfo(
+                appName = info.loadLabel(packageManager).toString(),
+                packageName = packageName,
+                isLauncherApp = true,
+            )
+        }.sortedWith(compareBy(String.CASE_INSENSITIVE_ORDER) { it.appName.ifBlank { it.packageName } })
     }
 
     suspend fun scanInstalledApps(): List<AppInfo> = withContext(Dispatchers.IO) {

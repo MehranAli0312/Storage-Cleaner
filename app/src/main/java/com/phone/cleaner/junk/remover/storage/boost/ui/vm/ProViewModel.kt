@@ -8,10 +8,10 @@ import com.pdfutility.billing.data.entities.product.ProductDetail
 import com.pdfutility.billing.presentation.states.BillingState
 import com.pdfutility.billing.presentation.states.PurchaseResult
 import com.pdfutility.billing.presentation.states.QueryResponse
-import com.phone.cleaner.junk.remover.storage.boost.ads.ProRestoreResult
-import com.phone.cleaner.junk.remover.storage.boost.ads.ProStatusRefresher
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProRestoreResult
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusRefresher
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.ProPlan
-import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AdsRemoteConfigStore
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppRemoteConfigStore
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.PremiumCloseButtonPosition
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.models.ProPlanOption
 import kotlinx.coroutines.delay
@@ -67,7 +67,7 @@ data class ProUiState(
 
 class ProViewModel(
     private val billingManager: BillingManager,
-    private val remoteConfigStore: AdsRemoteConfigStore,
+    private val remoteConfigStore: AppRemoteConfigStore,
     private val proStatusRefresher: ProStatusRefresher,
 ) : ViewModel() {
 

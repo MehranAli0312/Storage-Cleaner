@@ -54,8 +54,6 @@ enum class JunkCategoryType(
             CACHE,
             RESIDUAL,
             EMPTY_FOLDERS,
-            APP_CACHE,
-            BROWSER_DATA,
             INSTALLED_APK,
             UNINSTALLED_APK,
         )

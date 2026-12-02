@@ -24,8 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.common.showToast
 import com.pdfutility.billing.presentation.states.PurchaseResult
-import com.phone.cleaner.junk.remover.storage.boost.ads.ProRestoreResult
-import com.phone.cleaner.junk.remover.storage.boost.ads.TrackPaywallVisibility
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProRestoreResult
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProBottomCta
@@ -54,7 +53,6 @@ fun ProScreen(
     val purchaseMessage = state.purchaseResult?.let { proPurchaseMessage(it) }
     val restoreMessage = state.restoreResult?.let { proRestoreMessage(it) }
 
-    TrackPaywallVisibility()
 
     LaunchedEffect(state.purchaseResult) {
         val result = state.purchaseResult ?: return@LaunchedEffect

@@ -18,7 +18,6 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavDestination
-import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionRoutes
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionUiState
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionNoticeCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.GrayGeneric
@@ -32,8 +31,7 @@ fun DashboardBottomBar(
     onBeforeNavigate: (BottomNavItem) -> Boolean,
     applyNavigationBarInsets: Boolean = true,
 ) {
-    val showPermissionNotice = permissionUiState.showNotice &&
-            !AppPermissionRoutes.hasInScreenPermissionUi(destination?.route)
+    val showPermissionNotice = permissionUiState.showNotice
     val windowInsets = if (applyNavigationBarInsets) {
         BottomAppBarDefaults.windowInsets
     } else {

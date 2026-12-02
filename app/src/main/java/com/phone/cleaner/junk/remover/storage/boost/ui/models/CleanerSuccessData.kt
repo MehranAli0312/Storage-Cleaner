@@ -27,11 +27,4 @@ val successItems = listOf(
         glyphRes = R.drawable.ic_tool_glyph_file_cleaner,
         palette = Icon3DPalette.Sky,
     ),
-    CleanerSuccessItem(
-        titleRes = R.string.app_cleaner,
-        descriptionRes = R.string.app_cleaner_desc,
-        route = NavRoute.AppCleanerScreenRoute.route,
-        glyphRes = R.drawable.ic_tool_glyph_app_manager,
-        palette = Icon3DPalette.Coral,
-    ),
 )

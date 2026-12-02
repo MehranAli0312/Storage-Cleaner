@@ -7,6 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import com.example.ads.AdPlacement
 import com.example.ads.AdSlotStyle
 import com.example.ads.AdsManager
@@ -18,6 +19,9 @@ fun AdsSlot(
     modifier: Modifier = Modifier,
     style: AdSlotStyle? = null,
     showPlaceholderWhileLoading: Boolean = true,
+    topSpacing: Dp = AdSlotDefaults.topSpacing,
+    refreshKey: Long = 0L,
+    onRefreshFinished: (Boolean) -> Unit = {},
 ) {
     val adsManager: AdsManager = koinInject()
     val isPro by adsManager.isPro.collectAsState()
@@ -31,6 +35,9 @@ fun AdsSlot(
             modifier = modifier,
             style = resolved.style,
             showPlaceholderWhileLoading = showPlaceholderWhileLoading,
+            topSpacing = topSpacing,
+            refreshKey = refreshKey,
+            onRefreshFinished = onRefreshFinished,
         )
 
         is AdSlotStyle.Native -> AdsNative(
@@ -38,6 +45,9 @@ fun AdsSlot(
             modifier = modifier,
             design = resolved.design,
             showPlaceholderWhileLoading = showPlaceholderWhileLoading,
+            topSpacing = topSpacing,
+            refreshKey = refreshKey,
+            onRefreshFinished = onRefreshFinished,
         )
 
         is AdSlotStyle.BannerWithNativeBackfill -> {
@@ -48,6 +58,9 @@ fun AdsSlot(
                     modifier = modifier,
                     design = resolved.backfill,
                     showPlaceholderWhileLoading = showPlaceholderWhileLoading,
+                    topSpacing = topSpacing,
+                    refreshKey = refreshKey,
+                    onRefreshFinished = onRefreshFinished,
                 )
             } else {
                 AdsBanner(
@@ -55,6 +68,9 @@ fun AdsSlot(
                     modifier = modifier,
                     style = resolved.style,
                     showPlaceholderWhileLoading = showPlaceholderWhileLoading,
+                    topSpacing = topSpacing,
+                    refreshKey = refreshKey,
+                    onRefreshFinished = onRefreshFinished,
                     onFailed = { bannerFailed = true },
                 )
             }

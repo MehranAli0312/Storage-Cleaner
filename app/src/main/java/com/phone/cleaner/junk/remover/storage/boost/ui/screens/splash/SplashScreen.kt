@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash
 
 import android.annotation.SuppressLint
-import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -33,31 +32,19 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.example.ads.AdPlacement
-import com.example.ads.AdsManager
 import com.example.common.Constants.splashEnd
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.analytics.AppAnalytics
-import com.phone.cleaner.junk.remover.storage.boost.ads.MissedSplashAd
-import com.phone.cleaner.junk.remover.storage.boost.ads.prepareSplashAd
-import com.phone.cleaner.junk.remover.storage.boost.ads.SplashAdTiming
-import com.phone.cleaner.junk.remover.storage.boost.ads.SplashFullscreen
-import com.phone.cleaner.junk.remover.storage.boost.ads.rememberScreenAds
-import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
-import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AdsRemoteConfigStore
-import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
+import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusStore
+import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppRemoteConfigStore
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.components.SplashAmbientBackground
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.components.SplashTagline
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SplashViewModel
 import com.phone.cleaner.junk.remover.storage.boost.widget.WidgetNavigation
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
-import kotlin.time.Duration.Companion.milliseconds
 
 @SuppressLint("UseOfNonLambdaOffsetOverload")
 @Composable
@@ -66,12 +53,8 @@ fun SplashScreen(
 ) {
     val progress = remember { Animatable(0f) }
     val colorScheme = MaterialTheme.colorScheme
-    val ads = rememberScreenAds()
-    val appFirebaseRemote: AppFirebaseRemote = koinInject()
-    val network: NetworkConnectivityChecker = koinInject()
-    val remoteConfigStore: AdsRemoteConfigStore = koinInject()
-    val adsManager: AdsManager = koinInject()
-    val missedSplashAd: MissedSplashAd = koinInject()
+    val proStatusStore: ProStatusStore = koinInject()
+    val remoteConfigStore: AppRemoteConfigStore = koinInject()
 
     LaunchedEffect(Unit) {
         val isFirstSession = viewModel.getSplashStatus().first()
@@ -84,41 +67,12 @@ fun SplashScreen(
             return@LaunchedEffect
         }
 
-        val startedAt = SystemClock.elapsedRealtime()
-
-        val creep = launch {
-            progress.animateTo(
-                targetValue = SplashAdTiming.PROGRESS_CREEP_TARGET,
-                animationSpec = tween(
-                    durationMillis = SplashAdTiming.MAX_TOTAL_WAIT_MS.toInt(),
-                    easing = LinearEasing,
-                ),
-            )
-        }
-
-        withTimeoutOrNull(SplashAdTiming.MAX_TOTAL_WAIT_MS.milliseconds) {
-            prepareSplashAd(ads, appFirebaseRemote, network)
-        }
-
-        val elapsed = SystemClock.elapsedRealtime() - startedAt
-        if (elapsed < SplashAdTiming.MIN_SPLASH_MS) {
-            delay((SplashAdTiming.MIN_SPLASH_MS - elapsed).milliseconds)
-        }
-
-        creep.cancel()
-        progress.animateTo(1f, tween(SplashAdTiming.PROGRESS_FINISH_MS))
-
-        ads.fullscreen(
-            placement = AdPlacement.SplashFullscreen,
-            continueWhenShown = true,
-            onResult = missedSplashAd::onSplashAdResult,
-        ) {
-            when {
-                isFirstSession -> goToLanguage(navParentController)
-                remoteConfigStore.current.splashToPremium && !adsManager.isPro.value ->
-                    goToSplashPremium(navParentController)
-                else -> goToHome(navParentController)
-            }
+        progress.animateTo(1f, tween(durationMillis = 1000, easing = LinearEasing))
+        when {
+            isFirstSession -> goToLanguage(navParentController)
+            remoteConfigStore.current.splashToPremium && !proStatusStore.status.value ->
+                goToSplashPremium(navParentController)
+            else -> goToHome(navParentController)
         }
     }
 

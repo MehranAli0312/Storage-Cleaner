@@ -13,12 +13,6 @@ val proIncludedFeatures: List<AccessBenefit> = listOf(
         tagRes = R.string.pro_tag_new,
     ),
     AccessBenefit(
-        iconRes = R.drawable.ic_hero_glyph_cross,
-        palette = Icon3DPalette.Rose,
-        titleRes = R.string.pro_feature_remove_ads,
-        bodyRes = R.string.pro_feature_remove_ads_desc,
-    ),
-    AccessBenefit(
         iconRes = R.drawable.ic_compress_glyph,
         palette = Icon3DPalette.Violet,
         titleRes = R.string.pro_feature_video_compress,
