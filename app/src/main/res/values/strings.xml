@@ -123,7 +123,9 @@
     <string name="home_tile_trash">Trash</string>
     <string name="home_tile_recordings">Recordings</string>
     <string name="home_tile_count_size">%1$d &#183; %2$s</string>
-    <string name="home_section_videos">Video Manager</string>
+    <string name="home_tile_photo_count_size">%1$d Photos &#183; %2$s</string>
+    <string name="home_tile_video_count_size">%1$d Video &#183; %2$s</string>
+    <string name="home_section_videos">Video Cleanup</string>
     <string name="no_image_categories">No categorized photos found</string>
     <string name="category_photo_count">%1$d photos · %2$s</string>
     <string name="dup_videos">Duplicate Videos</string>

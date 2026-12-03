@@ -3,8 +3,9 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -21,7 +22,7 @@ private data class HomePhotoTile(
 )
 
 @Composable
-fun HomePhotoCleanupRow(
+fun HomePhotoCleanupGrid(
     similarCardState: HomeFeatureCardState,
     duplicatePhotoCardState: HomeFeatureCardState,
     screenshotCardState: HomeFeatureCardState,
@@ -66,20 +67,25 @@ fun HomePhotoCleanupRow(
         )
     }
 
-    LazyRow(
+    Column(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        items(
-            items = tiles,
-            key = { it.route },
-            contentType = { "home_photo_tile" },
-        ) { tile ->
-            HomeFeatureTile(
-                title = stringResource(tile.titleRes),
-                cardState = tile.cardState,
-                onClick = { onFeatureClick(tile.route) },
-            )
+        tiles.chunked(2).forEach { row ->
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                row.forEach { tile ->
+                    HomeFeatureTile(
+                        title = stringResource(tile.titleRes),
+                        cardState = tile.cardState,
+                        countSizeRes = R.string.home_tile_photo_count_size,
+                        modifier = Modifier.weight(1f),
+                        onClick = { onFeatureClick(tile.route) },
+                    )
+                }
+                if (row.size == 1) {
+                    Spacer(Modifier.weight(1f))
+                }
+            }
         }
     }
 }

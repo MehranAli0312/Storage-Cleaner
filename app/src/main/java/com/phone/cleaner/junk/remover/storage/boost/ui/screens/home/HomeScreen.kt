@@ -39,10 +39,11 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeGridHorizontalPadding
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeStorageCard
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomePhotoCleanupRow
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomePhotoCleanupGrid
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeSection
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeVideoCleanupRow
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components.HomeVideoCleanupGrid
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.data.rememberPhotoGroupCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureEmptyType
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.AllVideosViewModel
@@ -166,7 +167,7 @@ fun HomeScreen(
             modifier = Modifier
                 .weight(1f)
                 .verticalScroll(scrollState)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = HomeGridHorizontalPadding, vertical = 12.dp),
         ) {
             HomeStorageCard(storageSpecs = storageSpecs)
 
@@ -177,7 +178,7 @@ fun HomeScreen(
                 iconRes = R.drawable.ic_section_photo_cleanup,
                 contentSpacing = 6.dp,
             ) {
-                HomePhotoCleanupRow(
+                HomePhotoCleanupGrid(
                     similarCardState = similarCardState,
                     duplicatePhotoCardState = duplicatePhotoCardState,
                     screenshotCardState = screenshotCardState,
@@ -200,7 +201,7 @@ fun HomeScreen(
                 iconRes = R.drawable.ic_section_video_cleanup,
                 contentSpacing = 6.dp,
             ) {
-                HomeVideoCleanupRow(
+                HomeVideoCleanupGrid(
                     allVideosCardState = allVideosCardState,
                     duplicateVideoCardState = duplicateVideoCardState,
                     screenRecordingCardState = screenRecordingCardState,

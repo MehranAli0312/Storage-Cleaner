@@ -18,12 +18,10 @@ import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.SectionTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressFeatureCard
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressStepsCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.rememberCompressDashboardCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.PhotoCompressViewModel
@@ -71,9 +69,6 @@ fun CompressDashboardScreen(
             contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(key = "compress_choose_title") {
-                SectionTitle(title = stringResource(R.string.compress_choose_title))
-            }
             item(key = "compress_videos") {
                 CompressFeatureCard(
                     kind = CompressDashboardKind.Videos,
@@ -87,12 +82,6 @@ fun CompressDashboardScreen(
                     state = photoState,
                     onClick = { open(NavRoute.PhotoCompressScreenRoute.route) },
                 )
-            }
-            item(key = "compress_steps_title") {
-                SectionTitle(title = stringResource(R.string.compress_how_it_works))
-            }
-            item(key = "compress_steps") {
-                CompressStepsCard()
             }
         }
     }

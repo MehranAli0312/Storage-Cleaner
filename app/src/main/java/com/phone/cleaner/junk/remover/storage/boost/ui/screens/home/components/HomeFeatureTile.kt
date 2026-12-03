@@ -1,13 +1,14 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,8 +27,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureCardState
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.White
 
-private val TileWidth = 100.dp
-private val TileHeight = 80.dp
+internal val HomeGridHorizontalPadding = 16.dp
 private val TileShape = RoundedCornerShape(12.dp)
 private val TileScrim = Brush.verticalGradient(
     0.4f to Color.Transparent,
@@ -38,6 +38,7 @@ private val TileScrim = Brush.verticalGradient(
 fun HomeFeatureTile(
     title: String,
     cardState: HomeFeatureCardState,
+    @StringRes countSizeRes: Int,
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
 ) {
@@ -46,11 +47,11 @@ fun HomeFeatureTile(
     } else {
         Modifier
     }
-    val subtitle = tileSubtitle(cardState)
+    val subtitle = tileSubtitle(cardState, countSizeRes)
 
     Box(
         modifier = modifier
-            .size(width = TileWidth, height = TileHeight)
+            .aspectRatio(1f)
             .then(clickModifier)
             .clip(TileShape),
     ) {
@@ -65,13 +66,14 @@ fun HomeFeatureTile(
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = 7.dp, end = 7.dp, bottom = 5.dp),
+                .padding(horizontal = HomeGridHorizontalPadding)
+                .padding(bottom = 5.dp),
         ) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.labelLarge.copy(
-                    fontSize = 12.sp,
-                    lineHeight = 11.sp,
+                    fontSize = 14.sp,
+                    lineHeight = 16.sp,
                     fontWeight = FontWeight.Bold,
                     color = White,
                 ),
@@ -98,9 +100,12 @@ fun HomeFeatureTile(
 }
 
 @Composable
-private fun tileSubtitle(cardState: HomeFeatureCardState): String? = when (cardState) {
+private fun tileSubtitle(
+    cardState: HomeFeatureCardState,
+    @StringRes countSizeRes: Int,
+): String? = when (cardState) {
     is HomeFeatureCardState.Ready -> stringResource(
-        R.string.home_tile_count_size,
+        countSizeRes,
         cardState.itemCount,
         cardState.sizeLabel,
     )
