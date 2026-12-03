@@ -46,6 +46,7 @@ fun AppButton(
     iconSize: Dp = 20.dp,
     enabled: Boolean = true,
     textStyle: TextStyle? = null,
+    backgroundEffect: Modifier = Modifier,
     trailingContent: (@Composable () -> Unit)? = null,
 ) {
     val shape = RoundedCornerShape(cornerRadius)
@@ -74,6 +75,7 @@ fun AppButton(
             )
             .clip(shape)
             .then(backgroundModifier)
+            .then(backgroundEffect)
             .alpha(if (enabled) 1f else 0.5f)
             .then(clickableModifier)
             .defaultMinSize(minHeight = 48.dp)

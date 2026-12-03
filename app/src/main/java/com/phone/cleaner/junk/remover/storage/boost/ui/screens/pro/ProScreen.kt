@@ -15,6 +15,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -25,19 +29,25 @@ import androidx.navigation.NavHostController
 import com.example.common.showToast
 import com.pdfutility.billing.presentation.states.PurchaseResult
 import com.phone.cleaner.junk.remover.storage.boost.premium.ProRestoreResult
+import com.phone.cleaner.junk.remover.storage.boost.domain.models.StorageSpecs
+import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDeviceInfoUseCase
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.OnResumeEffect
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProBottomCta
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProHeader
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProIncludedFeatures
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProPlanSelector
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProStorageShowcase
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.ProTopBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.proAmbientGlow
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.proPurchaseMessage
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.components.proRestoreMessage
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ProViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.PRIVACY_POLICY
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
+import org.koin.compose.koinInject
+
+private const val GOOGLE_PLAY_TERMS_URL = "https://play.google.com/about/play-terms/"
 
 @Composable
 fun ProScreen(
@@ -52,7 +62,13 @@ fun ProScreen(
     val activity = getActivity()
     val purchaseMessage = state.purchaseResult?.let { proPurchaseMessage(it) }
     val restoreMessage = state.restoreResult?.let { proRestoreMessage(it) }
+    val getDeviceInfo: GetDeviceInfoUseCase = koinInject()
+    val storageScope = rememberCoroutineScope()
+    var storageSpecs by remember { mutableStateOf<StorageSpecs?>(null) }
 
+    OnResumeEffect {
+        storageScope.launch { storageSpecs = getDeviceInfo.storageSpecs() }
+    }
 
     LaunchedEffect(state.purchaseResult) {
         val result = state.purchaseResult ?: return@LaunchedEffect
@@ -88,8 +104,6 @@ fun ProScreen(
             closeSecondsRemaining = state.closeSecondsRemaining,
             closePosition = state.closePosition,
             onClose = onClose,
-            canRestore = state.canRestore,
-            onRestore = viewModel::restorePurchases,
         )
 
         Column(
@@ -99,13 +113,9 @@ fun ProScreen(
                 .padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            ProHeader()
+            ProStorageShowcase(storageSpecs = storageSpecs)
 
-            Spacer(Modifier.height(20.dp))
-
-            ProIncludedFeatures()
-
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
 
             ProPlanSelector(
                 state = state,
@@ -120,6 +130,8 @@ fun ProScreen(
             onContinue = { viewModel.purchaseSelectedPlan(activity) },
             onRetry = viewModel::retryLoadProducts,
             onPrivacyPolicy = { uriHandler.openUri(PRIVACY_POLICY) },
+            onTermsAndConditions = { uriHandler.openUri(GOOGLE_PLAY_TERMS_URL) },
+            onRestore = viewModel::restorePurchases,
             modifier = Modifier.padding(top = 8.dp, bottom = 16.dp),
         )
     }

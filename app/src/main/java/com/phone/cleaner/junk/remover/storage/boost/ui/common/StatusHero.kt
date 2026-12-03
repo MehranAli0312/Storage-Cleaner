@@ -18,12 +18,12 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DGlyphFit
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DPalette
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.pressTilt
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.drawSoftEllipse
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 
@@ -114,4 +114,23 @@ private fun DrawScope.drawStage(glowColor: Color) {
         radiusY = ShadowRadiusY.toPx(),
         color = AppMainColor.copy(alpha = SHADOW_ALPHA),
     )
+}
+
+private fun DrawScope.drawSoftEllipse(
+    center: Offset,
+    radiusX: Float,
+    radiusY: Float,
+    color: Color,
+) {
+    withTransform({ scale(scaleX = 1f, scaleY = radiusY / radiusX, pivot = center) }) {
+        drawCircle(
+            brush = Brush.radialGradient(
+                colors = listOf(color, color.copy(alpha = 0f)),
+                center = center,
+                radius = radiusX,
+            ),
+            radius = radiusX,
+            center = center,
+        )
+    }
 }

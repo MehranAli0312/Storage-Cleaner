@@ -224,8 +224,14 @@
     <string name="error_not_found">Not found</string>
 
     <string name="pro_restore">Restore</string>
+    <string name="pro_terms_and_conditions">Terms &amp; Conditions</string>
     <string name="pro_title">Unlock Cleaner Pro</string>
     <string name="pro_subtitle">Clean deeper, browse private and compress videos without limits.</string>
+    <string name="pro_space_title">Free Up Space</string>
+    <string name="pro_space_subtitle">Get rid of what you don\'t need</string>
+    <string name="pro_gallery">Gallery</string>
+    <string name="pro_drive">Drive</string>
+    <string name="pro_storage_size">%1$s from %2$s used</string>
     <string name="pro_feature_browser_cleaner">Browser Cleaner</string>
     <string name="pro_feature_browser_cleaner_desc">Wipe history, cache and cookies</string>
     <string name="pro_feature_video_compress">Unlimited Video Compress</string>
@@ -345,6 +351,10 @@
     <string name="notif_meter_free">%1$d%% free</string>
 
     <string name="onboard_continue">Continue</string>
+    <string name="onboard_duplicate_title">Delete Duplicate Photos</string>
+    <string name="onboard_duplicate_description">Find and remove duplicate photos in one tap to free up storage space.</string>
+    <string name="onboard_swipe_title">Swipe to Clean Photos</string>
+    <string name="onboard_swipe_description">Swipe left to delete unwanted photos and right to keep your favorites.</string>
     <string name="onboard_clean_title">Deep Clean,</string>
     <string name="onboard_clean_highlight">in One Tap</string>
     <string name="onboard_clean_description">Sweep away junk files, residual cache and hidden clutter to reclaim gigabytes of space instantly.</string>
@@ -408,6 +418,11 @@
     <string name="compress_level_low_desc">Best quality</string>
     <string name="compress_level_medium_desc">Balanced</string>
     <string name="compress_level_high_desc">Smallest size</string>
+    <string name="photo_compress_balance">Balance</string>
+    <string name="photo_compress_smallest">Smallest</string>
+    <string name="photo_compress_best">Best</string>
+    <string name="photo_compress_compare">Compare original and compressed photo</string>
+    <string name="photo_compress_compare_unavailable">Comparison unavailable</string>
     <string name="compress_percent_off">−%1$d%%</string>
     <string name="compress_cta">Compress &amp; save %1$s</string>
     <string name="compress_original_safe">Your original stays untouched until you decide</string>

@@ -8,6 +8,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.repo.PhotoGroupScanRe
 import com.phone.cleaner.junk.remover.storage.boost.domain.session.CleanerSession
 import com.phone.cleaner.junk.remover.storage.boost.util.FileDeleter
 import com.phone.cleaner.junk.remover.storage.boost.util.ImageCompressor
+import com.phone.cleaner.junk.remover.storage.boost.util.photoJpegQuality
 import com.phone.cleaner.junk.remover.storage.boost.util.refreshMediaStore
 import com.phone.cleaner.junk.remover.storage.boost.util.states.CompressedPhoto
 import com.phone.cleaner.junk.remover.storage.boost.util.states.PhotoCompressUiState
@@ -67,7 +68,7 @@ class PhotoCompressViewModel(
         val original = _selectedPhoto.value ?: return
         if (_compressUiState.value is PhotoCompressUiState.Compressing) return
 
-        val quality = (100 - _compressionLevel.value).coerceIn(1, 100)
+        val quality = _compressionLevel.value.photoJpegQuality()
         compressJob?.cancel()
         compressJob = viewModelScope.launch {
             _compressUiState.value = PhotoCompressUiState.Compressing

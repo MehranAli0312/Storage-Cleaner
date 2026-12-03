@@ -66,11 +66,10 @@ fun PhotoCompressPreviewScreen(
         file = selectedPhoto,
         compressionLevel = compressionLevel,
         isBusy = isBusy,
-        overlayFileInfo = true,
         onBack = { navController.popBackStackOnClick() },
         onLevelSelected = { vm.setCompressionLevel(it) },
         onCompress = { vm.compressPhoto(context) },
-    ) { photo ->
-        PhotoCompressPreviewImage(path = photo.path)
+    ) { photo, _ ->
+        PhotoCompressPreviewImage(path = photo.path, compressionLevel = compressionLevel)
     }
 }

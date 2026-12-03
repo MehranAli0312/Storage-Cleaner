@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress
 
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -82,18 +81,19 @@ fun VideoCompressPreviewScreen(
         file = selectedVideo,
         compressionLevel = compressionLevel,
         isBusy = isBusy,
-        overlayFileInfo = false,
+        showSizeOverlayFade = false,
         onBack = { navController.popBackStackOnClick() },
         onLevelSelected = { vm.setCompressionLevel(it) },
         onCompress = {
             isPreviewPlaying = false
             vm.compressVideo(context)
         },
-    ) { video ->
+    ) { video, sizeOverlayHeightPx ->
         VideoCompressPreviewPlayer(
             path = video.path,
             playWhenReady = isPreviewPlaying && !isBusy,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.matchParentSize(),
+            controllerBottomInsetPx = sizeOverlayHeightPx,
         )
     }
 }

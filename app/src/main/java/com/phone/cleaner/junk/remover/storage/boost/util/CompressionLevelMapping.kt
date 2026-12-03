@@ -6,6 +6,8 @@ const val COMPRESS_SLIDER_LOW = 10
 const val COMPRESS_SLIDER_MEDIUM = 50
 const val COMPRESS_SLIDER_HIGH = 90
 
+fun Int.photoJpegQuality(): Int = (100 - this).coerceIn(1, 100)
+
 private val COMPRESS_SNAP_LEVELS = listOf(
     COMPRESS_SLIDER_LOW,
     COMPRESS_SLIDER_MEDIUM,

@@ -15,8 +15,13 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -26,8 +31,7 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardBackdrop
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardBottomAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardContentPage
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardPagerIndicator
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardSkipPill
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardProgressIndicator
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardSlideText
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.data.buildOnboardPages
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToHome
@@ -48,12 +52,34 @@ fun OnboardScreen(
     val currentPage = pagerState.currentPage
     val isLastPage = currentPage == pages.lastIndex
     val currentContent = pages.getOrNull(currentPage)
+    var currentPageProgress by remember { mutableFloatStateOf(0f) }
+    var navigationInProgress by remember { mutableStateOf(false) }
+    var finishRequested by remember { mutableStateOf(false) }
 
     fun finishOnboarding() {
+        if (finishRequested) return
+        finishRequested = true
         scope.launch {
             splashViewModel.writeSplashStatus()
             goToHome(navController)
         }
+    }
+
+    fun advanceOnboarding() {
+        if (navigationInProgress) return
+        if (isLastPage) {
+            finishOnboarding()
+            return
+        }
+        navigationInProgress = true
+        scope.launch {
+            pagerState.animateScrollToPage(currentPage + 1)
+            navigationInProgress = false
+        }
+    }
+
+    LaunchedEffect(currentPage) {
+        currentPageProgress = 0f
     }
 
     BackHandler {
@@ -75,27 +101,30 @@ fun OnboardScreen(
                 .navigationBarsPadding(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            OnboardSkipPill(onSkip = ::finishOnboarding)
+            OnboardProgressIndicator(
+                totalPages = pages.size,
+                currentPage = currentPage,
+                currentPageProgress = currentPageProgress,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+            )
             HorizontalPager(
                 state = pagerState,
+                userScrollEnabled = false,
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),
             ) { page ->
                 OnboardContentPage(
-                    slide = pages[page].slide,
-                    pageOffset = {
-                        (pagerState.currentPage - page) + pagerState.currentPageOffsetFraction
+                    slide = pages[page],
+                    isActive = currentPage == page && !navigationInProgress,
+                    onProgressChanged = { progress ->
+                        if (currentPage == page) currentPageProgress = progress
                     },
+                    onAnimationComplete = ::advanceOnboarding,
                 )
             }
-            Spacer(modifier = Modifier.height(20.dp))
-            OnboardPagerIndicator(
-                totalPages = pages.size,
-                currentPage = currentPage,
-            )
-            Spacer(modifier = Modifier.height(24.dp))
-            OnboardSlideText(slide = currentContent?.slide)
+            Spacer(modifier = Modifier.height(16.dp))
+            OnboardSlideText(slide = currentContent)
             Spacer(modifier = Modifier.height(28.dp))
             Box(modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 20.dp)) {
                 OnboardBottomAction(
@@ -106,11 +135,7 @@ fun OnboardScreen(
                         stringResource(R.string.onboard_continue)
                     },
                     onFinish = ::finishOnboarding,
-                    onNext = {
-                        scope.launch {
-                            pagerState.animateScrollToPage(currentPage + 1)
-                        }
-                    },
+                    onNext = ::advanceOnboarding,
                 )
             }
         }

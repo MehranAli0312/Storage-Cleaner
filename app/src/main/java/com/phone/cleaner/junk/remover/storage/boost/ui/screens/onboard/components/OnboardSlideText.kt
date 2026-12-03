@@ -22,7 +22,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.models.OnboardSlide
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.BrandGradient
 
 private const val ENTER_DURATION_MS = 320
 private const val EXIT_DURATION_MS = 160
@@ -68,11 +67,7 @@ private fun OnboardSlideCopy(slide: OnboardSlide) {
             text = stringResource(slide.titleRes),
             style = titleStyle,
             textAlign = TextAlign.Center,
-        )
-        Text(
-            text = stringResource(slide.highlightRes),
-            style = titleStyle.copy(brush = BrandGradient.brush),
-            textAlign = TextAlign.Center,
+            color = MaterialTheme.colorScheme.onBackground,
         )
         Spacer(modifier = Modifier.height(14.dp))
         Text(
