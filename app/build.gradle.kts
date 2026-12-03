@@ -73,8 +73,6 @@ dependencies {
     implementation(libs.shimmer.compose)
     implementation(libs.androidx.lottie)
 
-    implementation(libs.work.runtime.ktx)
-
     implementation(libs.coil.compose)
     implementation(libs.coil.video)
 

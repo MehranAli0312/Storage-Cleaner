@@ -8,8 +8,6 @@
     <string name="item_settings">Налаштування</string>
     <string name="light_theme">Світла</string>
     <string name="dark_theme">Темна</string>
-    <string name="settings_notifications">Сповіщення</string>
-    <string name="settings_notifications_desc">Не пропустіть сповіщення про сміття — залиште увімкненим.</string>
     <string name="settings_theme">Тема</string>
     <string name="settings_theme_desc">Виберіть світлий або темний режим</string>
     <string name="splash_brand_smart">Smart</string>
@@ -243,45 +241,6 @@
 
 
 
-    <string name="app_notification">Сповіщення програм</string>
-
-    <string name="notif_channel_storage">Пам’ять і очищення</string>
-    <string name="notif_channel_storage_desc">Один сигнал на день, лише коли справді є що очистити.</string>
-    <string name="notif_channel_weekly">Тижневий звіт</string>
-    <string name="notif_channel_weekly_desc">Недільний підсумок того, що ви звільнили цього тижня.</string>
-    <string name="notif_channel_tips">Поради та функції</string>
-    <string name="notif_channel_tips_desc">Іноді підкажемо функцію, яку ви ще не відкривали.</string>
-
-    <string name="notif_storage_title">Залишилося лише %1$d%% пам’яті</string>
-    <string name="notif_storage_body">Почніть зі сміття — воно зникає найшвидше.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">Знайдено %1$d дублікат фото</item>
-        <item quantity="few">Знайдено %1$d дублікати фото</item>
-        <item quantity="many">Знайдено %1$d дублікатів фото</item>
-        <item quantity="other">Знайдено %1$d дубліката фото</item>
-    </plurals>
-    <string name="notif_duplicate_body">Точні копії, що займають місце двічі.</string>
-    <string name="notif_whatsapp_title">Медіа WhatsApp займають %1$s</string>
-    <string name="notif_whatsapp_body">Фото, відео й голосові, які у вас уже є.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">Накопичився %1$d знімок екрана</item>
-        <item quantity="few">Накопичилося %1$d знімки екрана</item>
-        <item quantity="many">Накопичилося %1$d знімків екрана</item>
-        <item quantity="other">Накопичилося %1$d знімка екрана</item>
-    </plurals>
-    <string name="notif_screenshots_body">Більшість дивляться один раз і більше не відкривають.</string>
-    <string name="notif_compress_title">Можна заощадити %1$s стисненням</string>
-    <string name="notif_compress_body">Ті самі фото й відео, але в менших файлах.</string>
-
-    <string name="notif_first_week_day7_title">За перший тиждень ви звільнили %1$s</string>
-    <string name="notif_first_week_day7_body">Ось що варто очистити далі.</string>
-    <string name="notif_weekly_report_title">Цього тижня ви звільнили %1$s</string>
-    <string name="notif_weekly_report_body">Оберіть, що варто очистити далі.</string>
-
-    <string name="notif_action_clean">Очистити зараз</string>
-    <string name="notif_action_view">Докладніше</string>
-
-    <string name="notif_meter_free">%1$d%% вільно</string>
 
     <string name="onboard_continue">Продовжити</string>
     <string name="onboard_clean_title">Глибоке очищення</string>

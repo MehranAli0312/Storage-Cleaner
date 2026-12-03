@@ -8,8 +8,6 @@
     <string name="item_settings">Setelan</string>
     <string name="light_theme">Terang</string>
     <string name="dark_theme">Gelap</string>
-    <string name="settings_notifications">Notifikasi</string>
-    <string name="settings_notifications_desc">Jangan lewatkan peringatan sampah — biarkan tetap aktif.</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_desc">Pilih mode terang atau gelap</string>
     <string name="splash_brand_smart">Smart</string>
@@ -240,39 +238,6 @@
 
 
 
-    <string name="app_notification">Notifikasi Aplikasi</string>
-
-    <string name="notif_channel_storage">Penyimpanan &amp; Pembersihan</string>
-    <string name="notif_channel_storage_desc">Satu peringatan sehari, hanya jika memang ada yang perlu dibersihkan.</string>
-    <string name="notif_channel_weekly">Laporan Mingguan</string>
-    <string name="notif_channel_weekly_desc">Ringkasan setiap hari Minggu tentang ruang yang Anda bebaskan minggu ini.</string>
-    <string name="notif_channel_tips">Tips &amp; Fitur</string>
-    <string name="notif_channel_tips_desc">Petunjuk sesekali tentang fitur yang belum pernah Anda buka.</string>
-
-    <string name="notif_storage_title">Penyimpanan hanya tersisa %1$d%%</string>
-    <string name="notif_storage_body">Mulai dari file sampah — paling cepat dibersihkan.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="other">%1$d foto duplikat ditemukan</item>
-    </plurals>
-    <string name="notif_duplicate_body">Salinan persis yang memakan ruang dua kali lipat.</string>
-    <string name="notif_whatsapp_title">Media WhatsApp memakai %1$s</string>
-    <string name="notif_whatsapp_body">Foto, video, dan pesan suara yang sudah Anda miliki.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="other">%1$d tangkapan layar menumpuk</item>
-    </plurals>
-    <string name="notif_screenshots_body">Sebagian besar hanya dilihat sekali dan tidak pernah dibuka lagi.</string>
-    <string name="notif_compress_title">Anda bisa menghemat %1$s dengan kompresi</string>
-    <string name="notif_compress_body">Foto dan video yang sama, dalam ukuran file lebih kecil.</string>
-
-    <string name="notif_first_week_day7_title">Di minggu pertama, Anda membebaskan %1$s</string>
-    <string name="notif_first_week_day7_body">Berikut yang layak dibersihkan selanjutnya.</string>
-    <string name="notif_weekly_report_title">Minggu ini Anda membebaskan %1$s</string>
-    <string name="notif_weekly_report_body">Pilih yang layak dibersihkan selanjutnya.</string>
-
-    <string name="notif_action_clean">Bersihkan sekarang</string>
-    <string name="notif_action_view">Lihat detail</string>
-
-    <string name="notif_meter_free">%1$d%% kosong</string>
 
     <string name="onboard_continue">Lanjutkan</string>
     <string name="onboard_clean_title">Bersihkan Tuntas,</string>

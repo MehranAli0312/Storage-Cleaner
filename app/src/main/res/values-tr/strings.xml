@@ -8,8 +8,6 @@
     <string name="item_settings">Ayarlar</string>
     <string name="light_theme">Açık</string>
     <string name="dark_theme">Koyu</string>
-    <string name="settings_notifications">Bildirimler</string>
-    <string name="settings_notifications_desc">Çöp uyarılarını kaçırmayın — bunu açık tutun.</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_desc">Açık veya koyu modu seçin</string>
     <string name="splash_brand_smart">Smart</string>
@@ -241,41 +239,6 @@
 
 
 
-    <string name="app_notification">Uygulama Bildirimleri</string>
-
-    <string name="notif_channel_storage">Depolama &amp; temizlik</string>
-    <string name="notif_channel_storage_desc">Günde bir uyarı, yalnızca gerçekten temizlenecek bir şey varken.</string>
-    <string name="notif_channel_weekly">Haftalık rapor</string>
-    <string name="notif_channel_weekly_desc">Bu hafta ne kadar yer açtığınızın pazar özeti.</string>
-    <string name="notif_channel_tips">İpuçları &amp; özellikler</string>
-    <string name="notif_channel_tips_desc">Henüz açmadığınız bir özelliğe ara sıra işaret.</string>
-
-    <string name="notif_storage_title">Yalnızca %1$d%% depolama kaldı</string>
-    <string name="notif_storage_body">Gereksizlerle başlayın — en hızlı onlar temizlenir.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">%1$d yinelenen fotoğraf bulundu</item>
-        <item quantity="other">%1$d yinelenen fotoğraf bulundu</item>
-    </plurals>
-    <string name="notif_duplicate_body">Aynı kopyalar, alanı iki kez kaplıyor.</string>
-    <string name="notif_whatsapp_title">WhatsApp medyası %1$s kullanıyor</string>
-    <string name="notif_whatsapp_body">Zaten sahip olduğunuz fotoğraflar, videolar ve ses notları.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">%1$d ekran görüntüsü birikti</item>
-        <item quantity="other">%1$d ekran görüntüsü birikti</item>
-    </plurals>
-    <string name="notif_screenshots_body">Çoğu bir kez bakılır ve bir daha açılmaz.</string>
-    <string name="notif_compress_title">Sıkıştırarak %1$s tasarruf edebilirsiniz</string>
-    <string name="notif_compress_body">Aynı fotoğraf ve videolar, daha küçük dosyalarda.</string>
-
-    <string name="notif_first_week_day7_title">İlk haftanızda %1$s yer açtınız</string>
-    <string name="notif_first_week_day7_body">Sırada temizlemeye değer olanlar burada.</string>
-    <string name="notif_weekly_report_title">Bu hafta %1$s yer açtınız</string>
-    <string name="notif_weekly_report_body">Sırada neyin temizlemeye değer olduğunu seçin.</string>
-
-    <string name="notif_action_clean">Şimdi temizle</string>
-    <string name="notif_action_view">Ayrıntıları gör</string>
-
-    <string name="notif_meter_free">%1$d%% boş</string>
 
     <string name="onboard_continue">Devam</string>
     <string name="onboard_clean_title">Derin temizlik,</string>

@@ -8,8 +8,6 @@
     <string name="item_settings">Ρυθμίσεις</string>
     <string name="light_theme">Φωτεινό</string>
     <string name="dark_theme">Σκοτεινό</string>
-    <string name="settings_notifications">Ειδοποιήσεις</string>
-    <string name="settings_notifications_desc">Μην χάσετε ειδοποιήσεις σκουπιδιών — κρατήστε το ενεργό.</string>
     <string name="settings_theme">Θέμα</string>
     <string name="settings_theme_desc">Επιλέξτε φωτεινή ή σκοτεινή λειτουργία</string>
     <string name="splash_brand_smart">Smart</string>
@@ -241,41 +239,6 @@
 
 
 
-    <string name="app_notification">Ειδοποιήσεις εφαρμογής</string>
-
-    <string name="notif_channel_storage">Αποθήκευση &amp; καθαρισμός</string>
-    <string name="notif_channel_storage_desc">Μία ειδοποίηση την ημέρα, μόνο όταν υπάρχει κάτι πραγματικό να καθαρίσετε.</string>
-    <string name="notif_channel_weekly">Εβδομαδιαία αναφορά</string>
-    <string name="notif_channel_weekly_desc">Κυριακάτικη σύνοψη όσων απελευθερώσατε αυτή την εβδομάδα.</string>
-    <string name="notif_channel_tips">Συμβουλές &amp; λειτουργίες</string>
-    <string name="notif_channel_tips_desc">Περιστασιακές υποδείξεις για λειτουργία που δεν έχετε ανοίξει ακόμα.</string>
-
-    <string name="notif_storage_title">Μόνο %1$d%% χώρος απομένει</string>
-    <string name="notif_storage_body">Ξεκινήστε από τα σκουπίδια — καθαρίζουν πιο γρήγορα.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">Βρέθηκε %1$d διπλότυπη φωτογραφία</item>
-        <item quantity="other">Βρέθηκαν %1$d διπλότυπες φωτογραφίες</item>
-    </plurals>
-    <string name="notif_duplicate_body">Ακριβή αντίγραφα, που πιάνουν τον χώρο δύο φορές.</string>
-    <string name="notif_whatsapp_title">Τα μέσα WhatsApp χρησιμοποιούν %1$s</string>
-    <string name="notif_whatsapp_body">Φωτογραφίες, βίντεο και φωνητικά που ήδη έχετε.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">Μαζεύτηκε %1$d στιγμιότυπο</item>
-        <item quantity="other">Μαζεύτηκαν %1$d στιγμιότυπα</item>
-    </plurals>
-    <string name="notif_screenshots_body">Τα περισσότερα διαβάζονται μία φορά και δεν ανοίγουν ξανά.</string>
-    <string name="notif_compress_title">Θα μπορούσατε να εξοικονομήσετε %1$s με συμπίεση</string>
-    <string name="notif_compress_body">Οι ίδιες φωτογραφίες και βίντεο, σε μικρότερα αρχεία.</string>
-
-    <string name="notif_first_week_day7_title">Την πρώτη εβδομάδα απελευθερώσατε %1$s</string>
-    <string name="notif_first_week_day7_body">Να τι αξίζει να καθαρίσετε στη συνέχεια.</string>
-    <string name="notif_weekly_report_title">Αυτή την εβδομάδα απελευθερώσατε %1$s</string>
-    <string name="notif_weekly_report_body">Επιλέξτε τι αξίζει να καθαρίσετε στη συνέχεια.</string>
-
-    <string name="notif_action_clean">Καθαρισμός τώρα</string>
-    <string name="notif_action_view">Προβολή λεπτομερειών</string>
-
-    <string name="notif_meter_free">%1$d%% ελεύθερα</string>
 
     <string name="onboard_continue">Συνέχεια</string>
     <string name="onboard_clean_title">Βαθύς καθαρισμός,</string>

@@ -8,8 +8,6 @@
     <string name="item_settings">설정</string>
     <string name="light_theme">라이트</string>
     <string name="dark_theme">다크</string>
-    <string name="settings_notifications">알림</string>
-    <string name="settings_notifications_desc">정크 알림을 놓치지 마세요 — 켜 두세요.</string>
     <string name="settings_theme">테마</string>
     <string name="settings_theme_desc">라이트 또는 다크 모드를 선택하세요</string>
     <string name="splash_brand_smart">Smart</string>
@@ -240,41 +238,6 @@
 
 
 
-    <string name="app_notification">앱 알림</string>
-
-    <string name="notif_channel_storage">저장공간 및 정리</string>
-    <string name="notif_channel_storage_desc">실제로 정리할 것이 있을 때만 하루에 한 번 알립니다.</string>
-    <string name="notif_channel_weekly">주간 리포트</string>
-    <string name="notif_channel_weekly_desc">이번 주 확보한 용량의 일요일 요약입니다.</string>
-    <string name="notif_channel_tips">팁 및 기능</string>
-    <string name="notif_channel_tips_desc">아직 열지 않은 기능을 가끔 안내합니다.</string>
-
-    <string name="notif_storage_title">저장공간 %1$d%%만 남음</string>
-    <string name="notif_storage_body">정크부터 시작하세요 — 가장 빨리 비워집니다.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">중복 사진 %1$d장 발견</item>
-        <item quantity="other">중복 사진 %1$d장 발견</item>
-    </plurals>
-    <string name="notif_duplicate_body">똑같은 사본이 공간을 두 배로 씁니다.</string>
-    <string name="notif_whatsapp_title">WhatsApp 미디어가 %1$s 사용 중</string>
-    <string name="notif_whatsapp_body">이미 가지고 있는 사진, 영상, 음성 메시지입니다.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">스크린샷 %1$d장 쌓임</item>
-        <item quantity="other">스크린샷 %1$d장 쌓임</item>
-    </plurals>
-    <string name="notif_screenshots_body">대부분 한 번만 보고 다시 열지 않습니다.</string>
-    <string name="notif_compress_title">압축하면 %1$s를 절약할 수 있습니다</string>
-    <string name="notif_compress_body">같은 사진과 영상, 더 작은 파일로.</string>
-
-    <string name="notif_first_week_day7_title">첫 주에 %1$s를 확보했습니다</string>
-    <string name="notif_first_week_day7_body">다음에 정리할 만한 항목입니다.</string>
-    <string name="notif_weekly_report_title">이번 주 %1$s를 확보했습니다</string>
-    <string name="notif_weekly_report_body">다음에 지울 항목을 고르세요.</string>
-
-    <string name="notif_action_clean">지금 정리</string>
-    <string name="notif_action_view">세부정보 보기</string>
-
-    <string name="notif_meter_free">%1$d%% 남음</string>
 
     <string name="onboard_continue">계속</string>
     <string name="onboard_clean_title">딥 클린,</string>

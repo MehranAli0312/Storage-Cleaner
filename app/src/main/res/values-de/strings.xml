@@ -8,8 +8,6 @@
     <string name="item_settings">Einstellungen</string>
     <string name="light_theme">Hell</string>
     <string name="dark_theme">Dunkel</string>
-    <string name="settings_notifications">Benachrichtigungen</string>
-    <string name="settings_notifications_desc">Verpassen Sie keine Datenmüll-Hinweise — lassen Sie dies aktiviert.</string>
     <string name="settings_theme">Design</string>
     <string name="settings_theme_desc">Hellen oder dunklen Modus wählen</string>
     <string name="splash_brand_smart">Smart</string>
@@ -241,41 +239,6 @@
 
 
 
-    <string name="app_notification">App-Benachrichtigungen</string>
-
-    <string name="notif_channel_storage">Speicher &amp; Bereinigung</string>
-    <string name="notif_channel_storage_desc">Ein Hinweis pro Tag, nur wenn es wirklich etwas zu bereinigen gibt.</string>
-    <string name="notif_channel_weekly">Wochenbericht</string>
-    <string name="notif_channel_weekly_desc">Eine Übersicht am Sonntag darüber, was Sie diese Woche freigegeben haben.</string>
-    <string name="notif_channel_tips">Tipps &amp; Funktionen</string>
-    <string name="notif_channel_tips_desc">Gelegentliche Hinweise auf Funktionen, die Sie noch nicht geöffnet haben.</string>
-
-    <string name="notif_storage_title">Nur noch %1$d%% Speicher frei</string>
-    <string name="notif_storage_body">Beginnen Sie mit dem Datenmüll — der ist am schnellsten entfernt.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">%1$d doppeltes Foto gefunden</item>
-        <item quantity="other">%1$d doppelte Fotos gefunden</item>
-    </plurals>
-    <string name="notif_duplicate_body">Exakte Kopien, die doppelt Platz belegen.</string>
-    <string name="notif_whatsapp_title">WhatsApp-Medien belegen %1$s</string>
-    <string name="notif_whatsapp_body">Fotos, Videos und Sprachnachrichten, die Sie bereits haben.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">%1$d Screenshot hat sich angesammelt</item>
-        <item quantity="other">%1$d Screenshots haben sich angesammelt</item>
-    </plurals>
-    <string name="notif_screenshots_body">Die meisten werden einmal angesehen und nie wieder geöffnet.</string>
-    <string name="notif_compress_title">Durch Komprimieren könnten Sie %1$s sparen</string>
-    <string name="notif_compress_body">Dieselben Fotos und Videos, in kleineren Dateien.</string>
-
-    <string name="notif_first_week_day7_title">In Ihrer ersten Woche haben Sie %1$s freigegeben</string>
-    <string name="notif_first_week_day7_body">Das lohnt sich als Nächstes zu bereinigen.</string>
-    <string name="notif_weekly_report_title">Diese Woche haben Sie %1$s freigegeben</string>
-    <string name="notif_weekly_report_body">Wählen Sie, was sich als Nächstes zu bereinigen lohnt.</string>
-
-    <string name="notif_action_clean">Jetzt bereinigen</string>
-    <string name="notif_action_view">Details ansehen</string>
-
-    <string name="notif_meter_free">%1$d%% frei</string>
 
     <string name="onboard_continue">Weiter</string>
     <string name="onboard_clean_title">Tiefenreinigung,</string>

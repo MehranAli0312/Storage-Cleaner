@@ -21,8 +21,6 @@ class AppDataStore(private val context: Context) {
         val IS_ON_SPLASH_FIRST_RUN = booleanPreferencesKey("IS_ON_SPLASH_FIRST_RUN")
         val DARK_MODE = booleanPreferencesKey("DARK_MODE")
         val Language = stringPreferencesKey("Language")
-        val NOTIFICATIONS_ENABLED = booleanPreferencesKey("NOTIFICATIONS_ENABLED")
-        val NOTIFICATION_PERMISSION_ASKED = booleanPreferencesKey("NOTIFICATION_PERMISSION_ASKED")
         val RATE_US_SUBMITTED = booleanPreferencesKey("RATE_US_SUBMITTED")
         val RATE_US_PROMPT_COUNT = intPreferencesKey("RATE_US_PROMPT_COUNT")
         val PRO_ENTITLED = booleanPreferencesKey("pro_entitled")
@@ -74,29 +72,6 @@ class AppDataStore(private val context: Context) {
     suspend fun setLanguageCode(languageCode: String) {
         context.applicationContext.dataStore.edit { preferences ->
             preferences[AppPreferencesKeys.Language] = languageCode
-        }
-    }
-
-    fun getNotificationsEnabled() = context.applicationContext.dataStore.data.map { preferences ->
-        preferences[AppPreferencesKeys.NOTIFICATIONS_ENABLED] ?: true
-    }
-
-    suspend fun isNotificationsEnabled(): Boolean = getNotificationsEnabled().first()
-
-    suspend fun setNotificationsEnabled(enabled: Boolean) {
-        context.applicationContext.dataStore.edit { preferences ->
-            preferences[AppPreferencesKeys.NOTIFICATIONS_ENABLED] = enabled
-        }
-    }
-
-    fun getNotificationPermissionAsked() =
-        context.applicationContext.dataStore.data.map { preferences ->
-            preferences[AppPreferencesKeys.NOTIFICATION_PERMISSION_ASKED] ?: false
-        }
-
-    suspend fun setNotificationPermissionAsked(asked: Boolean) {
-        context.applicationContext.dataStore.edit { preferences ->
-            preferences[AppPreferencesKeys.NOTIFICATION_PERMISSION_ASKED] = asked
         }
     }
 

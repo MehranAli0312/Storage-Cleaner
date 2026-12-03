@@ -5,6 +5,4 @@
     <color name="white">#FFFFFFFF</color>
     <color name="background_dark">#FF121417</color>
 
-    <color name="notif_meter_track">#FFE3E8F2</color>
-    <color name="notif_meter_label">#FF0557B0</color>
 </resources>

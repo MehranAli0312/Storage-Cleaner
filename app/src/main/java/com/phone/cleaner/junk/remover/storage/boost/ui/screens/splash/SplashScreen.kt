@@ -41,7 +41,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.components.SplashAmbientBackground
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.components.SplashTagline
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SplashViewModel
-import com.phone.cleaner.junk.remover.storage.boost.widget.WidgetNavigation
 import kotlinx.coroutines.flow.first
 import org.koin.androidx.compose.koinViewModel
 import org.koin.compose.koinInject
@@ -59,13 +58,6 @@ fun SplashScreen(
     LaunchedEffect(Unit) {
         val isFirstSession = viewModel.getSplashStatus().first()
         AppAnalytics.splash(isFirstSession)
-
-        val skipSplash = WidgetNavigation.hasPendingDestination()
-        if (skipSplash) {
-            progress.snapTo(1f)
-            goToHome(navParentController)
-            return@LaunchedEffect
-        }
 
         progress.animateTo(1f, tween(durationMillis = 1000, easing = LinearEasing))
         when {

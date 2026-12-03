@@ -6,7 +6,6 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.Lifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavOptionsBuilder
-import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationTapTracker
 import java.net.URLEncoder
 
 private const val NAVIGATION_CLICK_INTERVAL_MS = 500L
@@ -44,8 +43,6 @@ fun NavController.navigateToSuccess(
     callerRoute: String? = null,
     failedCount: Int = 0,
 ) {
-    NotificationTapTracker.onCleanCompleted(freedBytes)
-
     val finalCallerRoute = URLEncoder.encode(
         callerRoute ?: currentBackStackEntry?.destination?.route ?: "",
         "UTF-8",

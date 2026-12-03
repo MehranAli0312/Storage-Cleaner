@@ -8,8 +8,6 @@
     <string name="item_settings">設定</string>
     <string name="light_theme">ライト</string>
     <string name="dark_theme">ダーク</string>
-    <string name="settings_notifications">通知</string>
-    <string name="settings_notifications_desc">不要ファイルのお知らせを見逃さないよう、オンにしておきましょう。</string>
     <string name="settings_theme">テーマ</string>
     <string name="settings_theme_desc">ライトモードまたはダークモードを選択</string>
     <string name="splash_brand_smart">Smart</string>
@@ -240,39 +238,6 @@
 
 
 
-    <string name="app_notification">アプリの通知</string>
-
-    <string name="notif_channel_storage">ストレージとクリーニング</string>
-    <string name="notif_channel_storage_desc">本当に削除すべきものがあるときだけ、1日1回お知らせします。</string>
-    <string name="notif_channel_weekly">週間レポート</string>
-    <string name="notif_channel_weekly_desc">今週解放した容量を日曜日にまとめてお知らせします。</string>
-    <string name="notif_channel_tips">ヒントと機能</string>
-    <string name="notif_channel_tips_desc">まだ開いていない機能をときどきご紹介します。</string>
-
-    <string name="notif_storage_title">ストレージの残りはわずか %1$d%% です</string>
-    <string name="notif_storage_body">まずは不要ファイルから — いちばん早く片付きます。</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="other">重複した写真が %1$d 枚見つかりました</item>
-    </plurals>
-    <string name="notif_duplicate_body">まったく同じコピーが容量を2倍使っています。</string>
-    <string name="notif_whatsapp_title">WhatsApp のメディアが %1$s を使用しています</string>
-    <string name="notif_whatsapp_body">すでに持っている写真、動画、ボイスメッセージです。</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="other">スクリーンショットが %1$d 枚たまっています</item>
-    </plurals>
-    <string name="notif_screenshots_body">ほとんどは一度見たきりで、二度と開かれません。</string>
-    <string name="notif_compress_title">圧縮すると %1$s 節約できます</string>
-    <string name="notif_compress_body">同じ写真と動画を、より小さなファイルで。</string>
-
-    <string name="notif_first_week_day7_title">最初の1週間で %1$s を解放しました</string>
-    <string name="notif_first_week_day7_body">次に削除するとよいものはこちらです。</string>
-    <string name="notif_weekly_report_title">今週は %1$s を解放しました</string>
-    <string name="notif_weekly_report_body">次に片付けるものを選びましょう。</string>
-
-    <string name="notif_action_clean">今すぐ削除</string>
-    <string name="notif_action_view">詳細を見る</string>
-
-    <string name="notif_meter_free">空き %1$d%%</string>
 
     <string name="onboard_continue">続ける</string>
     <string name="onboard_clean_title">ディープクリーン、</string>

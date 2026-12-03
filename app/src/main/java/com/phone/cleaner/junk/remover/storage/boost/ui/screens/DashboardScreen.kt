@@ -1,6 +1,5 @@
 ﻿package com.phone.cleaner.junk.remover.storage.boost.ui.screens
 
-import android.Manifest
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -14,7 +13,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -29,8 +27,6 @@ import androidx.navigation.compose.rememberNavController
 import com.phone.cleaner.junk.remover.storage.boost.data.contact.ContactPermissionHelper
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChecker
-import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationPermissionStep
-import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationStateStore
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionRoutes
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
@@ -45,17 +41,12 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.Dashboa
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.LocalInScreenBottomBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomSheet.ExitPopUp
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.NotificationConsentViewModel
-import com.phone.cleaner.junk.remover.storage.boost.widget.WidgetNavigation
-import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 @Composable
 fun DashboardScreen(
     navParentController: NavHostController,
     permissionManager: AppPermissionManager = koinInject(),
-    notificationStateStore: NotificationStateStore = koinInject(),
-    notificationViewModel: NotificationConsentViewModel = koinInject(),
 ) {
     val context = LocalContext.current
     val activity = getActivity()
@@ -102,31 +93,11 @@ fun DashboardScreen(
         )
     }
 
-    val coroutineScope = rememberCoroutineScope()
-
-    val notificationPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission(),
-    ) {
-        notificationViewModel.refreshPermission()
-    }
-
-    fun requestStartupNotificationPermission() {
-        coroutineScope.launch {
-            if (notificationViewModel.startupPermissionStep() ==
-                NotificationPermissionStep.SYSTEM_DIALOG
-            ) {
-                notificationViewModel.markPermissionAsked()
-                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        }
-    }
-
     val startupMediaPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
     ) {
         mediaPermissionAttempted.value = true
         permissionManager.refresh()
-        requestStartupNotificationPermission()
     }
 
     val mediaPermissionLauncher = rememberLauncherForActivityResult(
@@ -185,9 +156,7 @@ fun DashboardScreen(
     LaunchedEffect(Unit) {
         if (startupPermissionsRequested.value) return@LaunchedEffect
         startupPermissionsRequested.value = true
-        if (StoragePermissionCompat.hasStorageAccess(context)) {
-            requestStartupNotificationPermission()
-        } else {
+        if (!StoragePermissionCompat.hasStorageAccess(context)) {
             startupMediaPermissionLauncher.launch(StoragePermissionCompat.mediaPermissionRequest)
         }
     }
@@ -203,7 +172,6 @@ fun DashboardScreen(
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
                 permissionManager.refresh()
-                notificationViewModel.refreshPermission()
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -212,32 +180,9 @@ fun DashboardScreen(
         }
     }
 
-    DisposableEffect(navController, permissionManager) {
-        WidgetNavigation.onNavigateRequest = { route ->
-            permissionManager.runWithRoute(route) {
-                navController.navigate(route) {
-                    launchSingleTop = true
-                }
-            }
-        }
-        WidgetNavigation.consumePendingDestination()?.let { route ->
-            permissionManager.runWithRoute(route) {
-                navController.navigate(route) {
-                    launchSingleTop = true
-                }
-            }
-        }
-        onDispose {
-            WidgetNavigation.onNavigateRequest = null
-        }
-    }
-
     LaunchedEffect(currentRoute) {
         if (currentRoute in bottomBarRoutes) {
             permissionManager.syncNoticeForTab()
-        }
-        currentRoute?.let { route ->
-            runCatching { notificationStateStore.recordRouteVisited(route) }
         }
     }
 

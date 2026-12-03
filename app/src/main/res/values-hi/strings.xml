@@ -8,8 +8,6 @@
     <string name="item_settings">सेटिंग्स</string>
     <string name="light_theme">लाइट</string>
     <string name="dark_theme">डार्क</string>
-    <string name="settings_notifications">सूचनाएँ</string>
-    <string name="settings_notifications_desc">जंक अलर्ट न चूकें — इसे चालू रखें.</string>
     <string name="settings_theme">थीम</string>
     <string name="settings_theme_desc">लाइट या डार्क मोड चुनें</string>
     <string name="splash_brand_smart">स्मार्ट</string>
@@ -241,41 +239,6 @@
 
 
 
-    <string name="app_notification">ऐप सूचनाएँ</string>
-
-    <string name="notif_channel_storage">स्टोरेज और क्लीनिंग</string>
-    <string name="notif_channel_storage_desc">दिन में एक अलर्ट, तभी जब सच में साफ़ करने जैसा कुछ हो.</string>
-    <string name="notif_channel_weekly">साप्ताहिक रिपोर्ट</string>
-    <string name="notif_channel_weekly_desc">इस सप्ताह आपने जो खाली किया, उसका रविवार सारांश.</string>
-    <string name="notif_channel_tips">टिप्स और सुविधाएँ</string>
-    <string name="notif_channel_tips_desc">कभी-कभी उस सुविधा की ओर इशारा जिसे आपने अभी नहीं खोला.</string>
-
-    <string name="notif_storage_title">केवल %1$d%% स्टोरेज बचा</string>
-    <string name="notif_storage_body">जंक से शुरू करें — वह सबसे तेज़ साफ़ होता है.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">%1$d डुप्लिकेट फ़ोटो मिली</item>
-        <item quantity="other">%1$d डुप्लिकेट फ़ोटो मिलीं</item>
-    </plurals>
-    <string name="notif_duplicate_body">एक जैसी कॉपी, जगह दोगुनी घेर रही हैं.</string>
-    <string name="notif_whatsapp_title">WhatsApp मीडिया %1$s इस्तेमाल कर रहा है</string>
-    <string name="notif_whatsapp_body">फ़ोटो, वीडियो और वॉइस नोट जो आपके पास पहले से हैं.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">%1$d स्क्रीनशॉट जमा हो गया</item>
-        <item quantity="other">%1$d स्क्रीनशॉट जमा हो गए</item>
-    </plurals>
-    <string name="notif_screenshots_body">अधिकतर एक बार पढ़े जाते हैं और फिर नहीं खुलते.</string>
-    <string name="notif_compress_title">कंप्रेस करके %1$s बचा सकते हैं</string>
-    <string name="notif_compress_body">वही फ़ोटो और वीडियो, छोटी फ़ाइलों में.</string>
-
-    <string name="notif_first_week_day7_title">पहले सप्ताह में आपने %1$s खाली किया</string>
-    <string name="notif_first_week_day7_body">आगे क्या साफ़ करना फ़ायदेमंद है.</string>
-    <string name="notif_weekly_report_title">इस सप्ताह आपने %1$s खाली किया</string>
-    <string name="notif_weekly_report_body">आगे क्या साफ़ करना है चुनें.</string>
-
-    <string name="notif_action_clean">अभी साफ़ करें</string>
-    <string name="notif_action_view">विवरण देखें</string>
-
-    <string name="notif_meter_free">%1$d%% खाली</string>
 
     <string name="onboard_continue">जारी रखें</string>
     <string name="onboard_clean_title">डीप क्लीन,</string>

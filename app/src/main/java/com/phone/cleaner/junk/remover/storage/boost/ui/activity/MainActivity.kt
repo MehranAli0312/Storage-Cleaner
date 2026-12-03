@@ -1,6 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.activity
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
 import androidx.activity.result.contract.ActivityResultContracts
@@ -14,13 +13,10 @@ import com.example.common.Constants
 import com.example.common.update.InAppUpdateManager
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.data.local.NetworkConnectivityChecker
-import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationStateStore
-import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationTapTracker
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.applyAppImmersiveSystemBars
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.MainScreen
 import com.phone.cleaner.junk.remover.storage.boost.util.MediaDeleteConsent
-import com.phone.cleaner.junk.remover.storage.boost.widget.WidgetNavigation
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.filter
@@ -30,7 +26,6 @@ import org.koin.android.ext.android.inject
 
 class MainActivity : AppCompatActivity() {
 
-    private val notificationStateStore: NotificationStateStore by inject()
     private val appFirebaseRemote: AppFirebaseRemote by inject()
     private val networkConnectivityChecker: NetworkConnectivityChecker by inject()
     private val inAppUpdateManager = InAppUpdateManager(this)
@@ -48,7 +43,6 @@ class MainActivity : AppCompatActivity() {
             navigationBarStyle = SystemBarStyle.dark(darkBar),
         )
         window.applyAppImmersiveSystemBars()
-        handleLaunchIntent(intent)
 
         observeRemoteConfigRetry()
         observeAppUpdateConfig()
@@ -91,27 +85,9 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    override fun onNewIntent(intent: Intent) {
-        super.onNewIntent(intent)
-        setIntent(intent)
-        handleLaunchIntent(intent)
-    }
-
     override fun onDestroy() {
         MediaDeleteConsent.unbind(mediaDeleteLauncher)
         super.onDestroy()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        lifecycleScope.launch {
-            runCatching { notificationStateStore.recordAppOpen(System.currentTimeMillis()) }
-        }
-    }
-
-    private fun handleLaunchIntent(intent: Intent?) {
-        NotificationTapTracker.onActivityIntent(intent)
-        WidgetNavigation.handleIntent(intent)
     }
 
     private fun goToNext() {

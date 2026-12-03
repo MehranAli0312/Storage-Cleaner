@@ -7,11 +7,9 @@ import coil.decode.VideoFrameDecoder
 import com.pdfutility.billing.BillingManager
 import com.pdfutility.billing.presentation.states.PurchaseResult
 import com.phone.cleaner.junk.remover.storage.boost.di.localModule
-import com.phone.cleaner.junk.remover.storage.boost.di.notificationModule
 import com.phone.cleaner.junk.remover.storage.boost.di.repositoryModule
 import com.phone.cleaner.junk.remover.storage.boost.di.useCaseModule
 import com.phone.cleaner.junk.remover.storage.boost.di.viewModelModule
-import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationScheduler
 import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusForegroundObserver
 import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusRefresher
 import com.phone.cleaner.junk.remover.storage.boost.premium.ProStatusStore
@@ -53,17 +51,11 @@ class MyApp : Application() {
                     repositoryModule,
                     useCaseModule,
                     viewModelModule,
-                    notificationModule,
                 )
             }.koin
 
             koin.get<AppFirebaseRemote>().create()
             resolveProStatus(koin)
-
-            applicationScope.launch {
-                runCatching { koin.get<NotificationScheduler>().sync() }
-            }
-
         } catch (_: Exception) {
         }
     }

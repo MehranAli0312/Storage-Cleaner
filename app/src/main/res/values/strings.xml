@@ -26,8 +26,6 @@
     <string name="item_settings">Settings</string>
     <string name="light_theme">Light</string>
     <string name="dark_theme">Dark</string>
-    <string name="settings_notifications">Notifications</string>
-    <string name="settings_notifications_desc">Don\'t miss junk alerts — keep this on.</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_desc">Choose light or dark mode</string>
     <string name="splash_brand_smart">Smart</string>
@@ -314,41 +312,6 @@
 
 
 
-    <string name="app_notification">App Notifications</string>
-
-    <string name="notif_channel_storage">Storage &amp; Cleaning</string>
-    <string name="notif_channel_storage_desc">One alert a day, only when there is something real to clean.</string>
-    <string name="notif_channel_weekly">Weekly Report</string>
-    <string name="notif_channel_weekly_desc">A Sunday summary of what you freed this week.</string>
-    <string name="notif_channel_tips">Tips &amp; Features</string>
-    <string name="notif_channel_tips_desc">Occasional pointers to a feature you have not opened yet.</string>
-
-    <string name="notif_storage_title">Only %1$d%% storage left</string>
-    <string name="notif_storage_body">Start with the junk — it clears the fastest.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">%1$d duplicate photo found</item>
-        <item quantity="other">%1$d duplicate photos found</item>
-    </plurals>
-    <string name="notif_duplicate_body">Exact copies, taking up the space twice.</string>
-    <string name="notif_whatsapp_title">WhatsApp media is using %1$s</string>
-    <string name="notif_whatsapp_body">Photos, videos and voice notes you already have.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">%1$d screenshot piled up</item>
-        <item quantity="other">%1$d screenshots piled up</item>
-    </plurals>
-    <string name="notif_screenshots_body">Most are read once and never opened again.</string>
-    <string name="notif_compress_title">You could save %1$s by compressing</string>
-    <string name="notif_compress_body">The same photos and videos, in smaller files.</string>
-
-    <string name="notif_first_week_day7_title">In your first week you freed %1$s</string>
-    <string name="notif_first_week_day7_body">Here is what is worth cleaning next.</string>
-    <string name="notif_weekly_report_title">This week you freed %1$s</string>
-    <string name="notif_weekly_report_body">Pick what is worth clearing next.</string>
-
-    <string name="notif_action_clean">Clean now</string>
-    <string name="notif_action_view">View details</string>
-
-    <string name="notif_meter_free">%1$d%% free</string>
 
     <string name="onboard_continue">Continue</string>
     <string name="onboard_duplicate_title">Delete Duplicate Photos</string>

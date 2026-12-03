@@ -8,8 +8,6 @@
     <string name="item_settings">设置</string>
     <string name="light_theme">浅色</string>
     <string name="dark_theme">深色</string>
-    <string name="settings_notifications">通知</string>
-    <string name="settings_notifications_desc">别错过垃圾清理提醒 — 请保持开启。</string>
     <string name="settings_theme">主题</string>
     <string name="settings_theme_desc">选择浅色或深色模式</string>
     <string name="splash_brand_smart">智能</string>
@@ -240,41 +238,6 @@
 
 
 
-    <string name="app_notification">应用通知</string>
-
-    <string name="notif_channel_storage">存储与清理</string>
-    <string name="notif_channel_storage_desc">每天最多一条，且仅在确实有东西可清理时发送。</string>
-    <string name="notif_channel_weekly">每周报告</string>
-    <string name="notif_channel_weekly_desc">周日汇总本周释放的空间。</string>
-    <string name="notif_channel_tips">提示与功能</string>
-    <string name="notif_channel_tips_desc">偶尔介绍你尚未打开过的功能。</string>
-
-    <string name="notif_storage_title">存储仅剩 %1$d%%</string>
-    <string name="notif_storage_body">先从垃圾开始 — 清理最快。</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">发现 %1$d 张重复照片</item>
-        <item quantity="other">发现 %1$d 张重复照片</item>
-    </plurals>
-    <string name="notif_duplicate_body">完全相同的副本，空间被占了两份。</string>
-    <string name="notif_whatsapp_title">WhatsApp 媒体占用 %1$s</string>
-    <string name="notif_whatsapp_body">你已经有的照片、视频和语音。</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">已堆积 %1$d 张截图</item>
-        <item quantity="other">已堆积 %1$d 张截图</item>
-    </plurals>
-    <string name="notif_screenshots_body">大多看过一次就不会再打开。</string>
-    <string name="notif_compress_title">压缩可节省 %1$s</string>
-    <string name="notif_compress_body">同样的照片和视频，文件更小。</string>
-
-    <string name="notif_first_week_day7_title">第一周你释放了 %1$s</string>
-    <string name="notif_first_week_day7_body">接下来值得清理的内容在这里。</string>
-    <string name="notif_weekly_report_title">本周你释放了 %1$s</string>
-    <string name="notif_weekly_report_body">选择下一步值得清理的内容。</string>
-
-    <string name="notif_action_clean">立即清理</string>
-    <string name="notif_action_view">查看详情</string>
-
-    <string name="notif_meter_free">剩余 %1$d%%</string>
 
     <string name="onboard_continue">继续</string>
     <string name="onboard_clean_title">深度清理，</string>

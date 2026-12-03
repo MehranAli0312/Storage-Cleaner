@@ -8,8 +8,6 @@
     <string name="item_settings">Instellingen</string>
     <string name="light_theme">Licht</string>
     <string name="dark_theme">Donker</string>
-    <string name="settings_notifications">Meldingen</string>
-    <string name="settings_notifications_desc">Mis geen meldingen over rommel — laat dit aan staan.</string>
     <string name="settings_theme">Thema</string>
     <string name="settings_theme_desc">Kies de lichte of donkere modus</string>
     <string name="splash_brand_smart">Smart</string>
@@ -241,41 +239,6 @@
 
 
 
-    <string name="app_notification">App-meldingen</string>
-
-    <string name="notif_channel_storage">Opslag &amp; opruimen</string>
-    <string name="notif_channel_storage_desc">Eén melding per dag, alleen als er echt iets op te ruimen is.</string>
-    <string name="notif_channel_weekly">Weekrapport</string>
-    <string name="notif_channel_weekly_desc">Een overzicht op zondag van wat je deze week hebt vrijgemaakt.</string>
-    <string name="notif_channel_tips">Tips &amp; functies</string>
-    <string name="notif_channel_tips_desc">Af en toe een tip over een functie die je nog niet hebt geopend.</string>
-
-    <string name="notif_storage_title">Nog maar %1$d%% opslag over</string>
-    <string name="notif_storage_body">Begin met de rommel — die is het snelst opgeruimd.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">%1$d dubbele foto gevonden</item>
-        <item quantity="other">%1$d dubbele foto\'s gevonden</item>
-    </plurals>
-    <string name="notif_duplicate_body">Exacte kopieën die twee keer ruimte innemen.</string>
-    <string name="notif_whatsapp_title">WhatsApp-media gebruikt %1$s</string>
-    <string name="notif_whatsapp_body">Foto\'s, video\'s en spraakberichten die je al hebt.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">%1$d screenshot opgestapeld</item>
-        <item quantity="other">%1$d screenshots opgestapeld</item>
-    </plurals>
-    <string name="notif_screenshots_body">De meeste bekijk je één keer en open je nooit meer.</string>
-    <string name="notif_compress_title">Je kunt %1$s besparen door te comprimeren</string>
-    <string name="notif_compress_body">Dezelfde foto\'s en video\'s, in kleinere bestanden.</string>
-
-    <string name="notif_first_week_day7_title">In je eerste week heb je %1$s vrijgemaakt</string>
-    <string name="notif_first_week_day7_body">Dit is het waard om hierna op te ruimen.</string>
-    <string name="notif_weekly_report_title">Deze week heb je %1$s vrijgemaakt</string>
-    <string name="notif_weekly_report_body">Kies wat je hierna wilt opruimen.</string>
-
-    <string name="notif_action_clean">Nu opruimen</string>
-    <string name="notif_action_view">Details bekijken</string>
-
-    <string name="notif_meter_free">%1$d%% vrij</string>
 
     <string name="onboard_continue">Doorgaan</string>
     <string name="onboard_clean_title">Grondig opschonen,</string>

@@ -8,8 +8,6 @@
     <string name="item_settings">Impostazioni</string>
     <string name="light_theme">Chiaro</string>
     <string name="dark_theme">Scuro</string>
-    <string name="settings_notifications">Notifiche</string>
-    <string name="settings_notifications_desc">Non perdere gli avvisi sui file inutili — lasciale attive.</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_desc">Scegli la modalità chiara o scura</string>
     <string name="splash_brand_smart">Smart</string>
@@ -242,43 +240,6 @@
 
 
 
-    <string name="app_notification">Notifiche app</string>
-
-    <string name="notif_channel_storage">Spazio e pulizia</string>
-    <string name="notif_channel_storage_desc">Un avviso al giorno, solo quando c\'è davvero qualcosa da pulire.</string>
-    <string name="notif_channel_weekly">Report settimanale</string>
-    <string name="notif_channel_weekly_desc">Un riepilogo domenicale di quanto hai liberato in settimana.</string>
-    <string name="notif_channel_tips">Consigli e funzioni</string>
-    <string name="notif_channel_tips_desc">Suggerimenti occasionali su funzioni che non hai ancora aperto.</string>
-
-    <string name="notif_storage_title">Resta solo il %1$d%% di spazio</string>
-    <string name="notif_storage_body">Inizia dai file inutili — si eliminano più in fretta.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">%1$d foto duplicata trovata</item>
-        <item quantity="many">%1$d foto duplicate trovate</item>
-        <item quantity="other">%1$d foto duplicate trovate</item>
-    </plurals>
-    <string name="notif_duplicate_body">Copie identiche che occupano il doppio dello spazio.</string>
-    <string name="notif_whatsapp_title">I media di WhatsApp occupano %1$s</string>
-    <string name="notif_whatsapp_body">Foto, video e messaggi vocali che hai già.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">%1$d screenshot accumulato</item>
-        <item quantity="many">%1$d screenshot accumulati</item>
-        <item quantity="other">%1$d screenshot accumulati</item>
-    </plurals>
-    <string name="notif_screenshots_body">La maggior parte si guarda una volta e non si riapre più.</string>
-    <string name="notif_compress_title">Puoi risparmiare %1$s comprimendo</string>
-    <string name="notif_compress_body">Le stesse foto e gli stessi video, in file più piccoli.</string>
-
-    <string name="notif_first_week_day7_title">Nella prima settimana hai liberato %1$s</string>
-    <string name="notif_first_week_day7_body">Ecco cosa conviene pulire ora.</string>
-    <string name="notif_weekly_report_title">Questa settimana hai liberato %1$s</string>
-    <string name="notif_weekly_report_body">Scegli cosa conviene pulire ora.</string>
-
-    <string name="notif_action_clean">Pulisci ora</string>
-    <string name="notif_action_view">Vedi dettagli</string>
-
-    <string name="notif_meter_free">%1$d%% libero</string>
 
     <string name="onboard_continue">Continua</string>
     <string name="onboard_clean_title">Pulizia profonda,</string>

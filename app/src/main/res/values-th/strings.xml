@@ -8,8 +8,6 @@
     <string name="item_settings">การตั้งค่า</string>
     <string name="light_theme">สว่าง</string>
     <string name="dark_theme">มืด</string>
-    <string name="settings_notifications">การแจ้งเตือน</string>
-    <string name="settings_notifications_desc">อย่าพลาดการแจ้งเตือนขยะ — เปิดตัวเลือกนี้ไว้</string>
     <string name="settings_theme">ธีม</string>
     <string name="settings_theme_desc">เลือกโหมดสว่างหรือมืด</string>
     <string name="splash_brand_smart">Smart</string>
@@ -240,41 +238,6 @@
 
 
 
-    <string name="app_notification">การแจ้งเตือนแอป</string>
-
-    <string name="notif_channel_storage">พื้นที่และการทำความสะอาด</string>
-    <string name="notif_channel_storage_desc">แจ้งวันละครั้ง เฉพาะเมื่อมีของจริงให้ล้าง</string>
-    <string name="notif_channel_weekly">รายงานรายสัปดาห์</string>
-    <string name="notif_channel_weekly_desc">สรุปวันอาทิตย์ว่าสัปดาห์นี้คุณว่างพื้นที่เท่าไร</string>
-    <string name="notif_channel_tips">เคล็ดลับและฟีเจอร์</string>
-    <string name="notif_channel_tips_desc">ชี้เป็นครั้งคราวไปยังฟีเจอร์ที่คุณยังไม่ได้เปิด</string>
-
-    <string name="notif_storage_title">เหลือพื้นที่เพียง %1$d%%</string>
-    <string name="notif_storage_body">เริ่มที่ขยะ — ล้างได้เร็วที่สุด</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">พบรูปซ้ำ %1$d รูป</item>
-        <item quantity="other">พบรูปซ้ำ %1$d รูป</item>
-    </plurals>
-    <string name="notif_duplicate_body">สำเนาตรง ใช้พื้นที่ซ้ำสองครั้ง</string>
-    <string name="notif_whatsapp_title">สื่อ WhatsApp ใช้ไป %1$s</string>
-    <string name="notif_whatsapp_body">รูป วิดีโอ และข้อความเสียงที่คุณมีอยู่แล้ว</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">ภาพหน้าจอค้างอยู่ %1$d ภาพ</item>
-        <item quantity="other">ภาพหน้าจอค้างอยู่ %1$d ภาพ</item>
-    </plurals>
-    <string name="notif_screenshots_body">ส่วนใหญ่ดูครั้งเดียวแล้วไม่เปิดอีก</string>
-    <string name="notif_compress_title">บีบอัดแล้วอาจประหยัดได้ %1$s</string>
-    <string name="notif_compress_body">รูปและวิดีโอเดิม ในไฟล์ที่เล็กลง</string>
-
-    <string name="notif_first_week_day7_title">ในสัปดาห์แรกคุณว่างพื้นที่ %1$s</string>
-    <string name="notif_first_week_day7_body">นี่คือสิ่งที่คุ้มค่าจะล้างต่อ</string>
-    <string name="notif_weekly_report_title">สัปดาห์นี้คุณว่างพื้นที่ %1$s</string>
-    <string name="notif_weekly_report_body">เลือกสิ่งที่คุ้มค่าจะล้างต่อ</string>
-
-    <string name="notif_action_clean">ล้างเลย</string>
-    <string name="notif_action_view">ดูรายละเอียด</string>
-
-    <string name="notif_meter_free">ว่าง %1$d%%</string>
 
     <string name="onboard_continue">ดำเนินการต่อ</string>
     <string name="onboard_clean_title">ล้างลึก</string>

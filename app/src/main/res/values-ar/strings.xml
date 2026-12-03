@@ -8,8 +8,6 @@
     <string name="item_settings">الإعدادات</string>
     <string name="light_theme">فاتح</string>
     <string name="dark_theme">داكن</string>
-    <string name="settings_notifications">الإشعارات</string>
-    <string name="settings_notifications_desc">لا تفوّت تنبيهات الملفات غير المرغوبة — أبقِ هذا مفعّلاً.</string>
     <string name="settings_theme">السمة</string>
     <string name="settings_theme_desc">اختر الوضع الفاتح أو الداكن</string>
     <string name="splash_brand_smart">ذكي</string>
@@ -291,49 +289,6 @@
 
 
 
-    <string name="app_notification">إشعارات التطبيقات</string>
-
-    <string name="notif_channel_storage">التخزين والتنظيف</string>
-    <string name="notif_channel_storage_desc">تنبيه واحد في اليوم، فقط عندما يكون هناك شيء حقيقي للتنظيف.</string>
-    <string name="notif_channel_weekly">تقرير أسبوعي</string>
-    <string name="notif_channel_weekly_desc">ملخص الأحد لما حررته هذا الأسبوع.</string>
-    <string name="notif_channel_tips">نصائح وميزات</string>
-    <string name="notif_channel_tips_desc">إشارات عرضية لميزة لم تفتحها بعد.</string>
-
-    <string name="notif_storage_title">بقي %1$d%% فقط من التخزين</string>
-    <string name="notif_storage_body">ابدأ بالملفات غير المرغوبة — تُمسح بأسرع ما يمكن.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="zero">%1$d صورة مكررة</item>
-        <item quantity="one">عُثر على صورة مكررة واحدة (%1$d)</item>
-        <item quantity="two">عُثر على صورتين مكررتين (%1$d)</item>
-        <item quantity="few">عُثر على %1$d صور مكررة</item>
-        <item quantity="many">عُثر على %1$d صورة مكررة</item>
-        <item quantity="other">عُثر على %1$d صورة مكررة</item>
-    </plurals>
-    <string name="notif_duplicate_body">نسخ مطابقة تشغل المساحة مرتين.</string>
-    <string name="notif_whatsapp_title">وسائط WhatsApp تستخدم %1$s</string>
-    <string name="notif_whatsapp_body">صور ومقاطع فيديو وملاحظات صوتية لديك بالفعل.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="zero">%1$d لقطة شاشة متراكمة</item>
-        <item quantity="one">تراكمت لقطة شاشة واحدة (%1$d)</item>
-        <item quantity="two">تراكمت لقطتا شاشة (%1$d)</item>
-        <item quantity="few">تراكمت %1$d لقطات شاشة</item>
-        <item quantity="many">تراكمت %1$d لقطة شاشة</item>
-        <item quantity="other">تراكمت %1$d لقطة شاشة</item>
-    </plurals>
-    <string name="notif_screenshots_body">معظمها يُقرأ مرة ولا يُفتح بعدها.</string>
-    <string name="notif_compress_title">يمكنك توفير %1$s بالضغط</string>
-    <string name="notif_compress_body">نفس الصور ومقاطع الفيديو، بملفات أصغر.</string>
-
-    <string name="notif_first_week_day7_title">في أسبوعك الأول حررت %1$s</string>
-    <string name="notif_first_week_day7_body">إليك ما يستحق التنظيف بعد ذلك.</string>
-    <string name="notif_weekly_report_title">هذا الأسبوع حررت %1$s</string>
-    <string name="notif_weekly_report_body">اختر ما يستحق المسح بعد ذلك.</string>
-
-    <string name="notif_action_clean">نظّف الآن</string>
-    <string name="notif_action_view">عرض التفاصيل</string>
-
-    <string name="notif_meter_free">%1$d%% متاح</string>
 
     <string name="onboard_continue">متابعة</string>
     <string name="onboard_clean_title">تنظيف عميق،</string>

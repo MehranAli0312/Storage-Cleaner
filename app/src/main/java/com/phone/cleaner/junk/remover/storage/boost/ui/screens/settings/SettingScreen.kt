@@ -1,10 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings
 
-import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,7 +11,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -23,20 +19,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.example.common.showToast
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.RateUsOutcome
-import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationPermissionRequest
-import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationPermissionStep
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
@@ -50,9 +40,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.componen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingGroupCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingSectionLabel
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.SettingToggleItem
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.components.ThemeModeSelector
-import com.phone.cleaner.junk.remover.storage.boost.ui.vm.NotificationConsentViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.RateUsViewModel
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.ThemeViewModel
 import com.phone.cleaner.junk.remover.storage.boost.util.PRIVACY_POLICY
@@ -66,7 +54,6 @@ import org.koin.compose.koinInject
 fun SettingScreen(
     navController: NavHostController,
     themeViewModel: ThemeViewModel = koinInject(),
-    notificationViewModel: NotificationConsentViewModel = koinInject(),
     rateUsViewModel: RateUsViewModel = koinInject(),
 ) {
     val context = LocalContext.current
@@ -91,25 +78,6 @@ fun SettingScreen(
     ExitPopUp(showExitDialog) {
         showExitDialog.value = false
         activity?.finishAffinity()
-    }
-
-    val notificationsEnabled by notificationViewModel.enabled.collectAsStateWithLifecycle()
-
-    val notificationPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission(),
-    ) {
-        notificationViewModel.refreshPermission()
-    }
-
-    val lifecycleOwner = LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) {
-                notificationViewModel.refreshPermission()
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
     val rateUsDialog = rememberSaveable {
@@ -173,38 +141,6 @@ fun SettingScreen(
                 ThemeModeSelector(
                     isDarkTheme = isDarkTheme,
                     onThemeSelected = { dark -> themeViewModel.updateDarkTheme(dark) },
-                )
-            }
-
-            SettingSectionLabel(text = stringResource(R.string.app_notification))
-
-            SettingGroupCard {
-                SettingToggleItem(
-                    iconRes = R.drawable.ic_notifications,
-                    title = stringResource(R.string.settings_notifications),
-                    subtitle = stringResource(R.string.settings_notifications_desc),
-                    checked = notificationsEnabled,
-                    onCheckedChange = { isEnabled ->
-                        if (navController.acceptNavigationClick()) {
-                            notificationViewModel.setConsent(isEnabled)
-                            if (isEnabled) {
-                                when (notificationViewModel.permissionStep()) {
-                                    NotificationPermissionStep.NONE -> Unit
-
-                                    NotificationPermissionStep.SYSTEM_DIALOG -> {
-                                        notificationViewModel.markPermissionAsked()
-                                        notificationPermissionLauncher.launch(
-                                            Manifest.permission.POST_NOTIFICATIONS,
-                                        )
-                                    }
-
-                                    NotificationPermissionStep.APP_SETTINGS ->
-                                        NotificationPermissionRequest
-                                            .openAppNotificationSettings(context)
-                                }
-                            }
-                        }
-                    },
                 )
             }
 

@@ -8,8 +8,6 @@
     <string name="item_settings">Paramètres</string>
     <string name="light_theme">Clair</string>
     <string name="dark_theme">Sombre</string>
-    <string name="settings_notifications">Notifications</string>
-    <string name="settings_notifications_desc">Ne manquez aucune alerte de fichiers inutiles — laissez activé.</string>
     <string name="settings_theme">Thème</string>
     <string name="settings_theme_desc">Choisissez le mode clair ou sombre</string>
     <string name="splash_brand_smart">Smart</string>
@@ -242,43 +240,6 @@
 
 
 
-    <string name="app_notification">Notifications des applis</string>
-
-    <string name="notif_channel_storage">Stockage et nettoyage</string>
-    <string name="notif_channel_storage_desc">Une alerte par jour, uniquement quand il y a vraiment quelque chose à nettoyer.</string>
-    <string name="notif_channel_weekly">Rapport hebdomadaire</string>
-    <string name="notif_channel_weekly_desc">Un résumé chaque dimanche de l\'espace libéré dans la semaine.</string>
-    <string name="notif_channel_tips">Conseils et fonctionnalités</string>
-    <string name="notif_channel_tips_desc">De temps en temps, une suggestion de fonctionnalité que vous n\'avez pas encore ouverte.</string>
-
-    <string name="notif_storage_title">Plus que %1$d%% de stockage disponible</string>
-    <string name="notif_storage_body">Commencez par les fichiers inutiles — ce sont les plus rapides à nettoyer.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">%1$d photo en double trouvée</item>
-        <item quantity="many">%1$d photos en double trouvées</item>
-        <item quantity="other">%1$d photos en double trouvées</item>
-    </plurals>
-    <string name="notif_duplicate_body">Des copies exactes qui occupent deux fois l\'espace.</string>
-    <string name="notif_whatsapp_title">Les médias WhatsApp occupent %1$s</string>
-    <string name="notif_whatsapp_body">Des photos, vidéos et messages vocaux que vous avez déjà.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">%1$d capture d\'écran s\'est accumulée</item>
-        <item quantity="many">%1$d captures d\'écran se sont accumulées</item>
-        <item quantity="other">%1$d captures d\'écran se sont accumulées</item>
-    </plurals>
-    <string name="notif_screenshots_body">La plupart sont vues une fois et jamais rouvertes.</string>
-    <string name="notif_compress_title">Vous pourriez économiser %1$s en compressant</string>
-    <string name="notif_compress_body">Les mêmes photos et vidéos, dans des fichiers plus légers.</string>
-
-    <string name="notif_first_week_day7_title">Pendant votre première semaine, vous avez libéré %1$s</string>
-    <string name="notif_first_week_day7_body">Voici ce qui mérite d\'être nettoyé ensuite.</string>
-    <string name="notif_weekly_report_title">Cette semaine, vous avez libéré %1$s</string>
-    <string name="notif_weekly_report_body">Choisissez ce qui mérite d\'être nettoyé ensuite.</string>
-
-    <string name="notif_action_clean">Nettoyer maintenant</string>
-    <string name="notif_action_view">Voir les détails</string>
-
-    <string name="notif_meter_free">%1$d%% libre</string>
 
     <string name="onboard_continue">Continuer</string>
     <string name="onboard_clean_title">Nettoyage en profondeur,</string>

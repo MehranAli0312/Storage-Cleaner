@@ -8,8 +8,6 @@
     <string name="item_settings">Cài đặt</string>
     <string name="light_theme">Sáng</string>
     <string name="dark_theme">Tối</string>
-    <string name="settings_notifications">Thông báo</string>
-    <string name="settings_notifications_desc">Đừng bỏ lỡ cảnh báo rác — hãy giữ bật.</string>
     <string name="settings_theme">Giao diện</string>
     <string name="settings_theme_desc">Chọn chế độ sáng hoặc tối</string>
     <string name="splash_brand_smart">Smart</string>
@@ -240,41 +238,6 @@
 
 
 
-    <string name="app_notification">Thông báo ứng dụng</string>
-
-    <string name="notif_channel_storage">Bộ nhớ &amp; dọn dẹp</string>
-    <string name="notif_channel_storage_desc">Một cảnh báo mỗi ngày, chỉ khi có thứ thật sự cần dọn.</string>
-    <string name="notif_channel_weekly">Báo cáo tuần</string>
-    <string name="notif_channel_weekly_desc">Tóm tắt Chủ nhật về dung lượng bạn đã giải phóng tuần này.</string>
-    <string name="notif_channel_tips">Mẹo &amp; tính năng</string>
-    <string name="notif_channel_tips_desc">Thỉnh thoảng gợi ý tính năng bạn chưa mở.</string>
-
-    <string name="notif_storage_title">Chỉ còn %1$d%% bộ nhớ</string>
-    <string name="notif_storage_body">Bắt đầu từ rác — dọn nhanh nhất.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">Tìm thấy %1$d ảnh trùng</item>
-        <item quantity="other">Tìm thấy %1$d ảnh trùng</item>
-    </plurals>
-    <string name="notif_duplicate_body">Bản sao y hệt, chiếm chỗ gấp đôi.</string>
-    <string name="notif_whatsapp_title">Nội dung WhatsApp đang dùng %1$s</string>
-    <string name="notif_whatsapp_body">Ảnh, video và tin thoại bạn đã có.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">Đã chất đống %1$d ảnh chụp màn hình</item>
-        <item quantity="other">Đã chất đống %1$d ảnh chụp màn hình</item>
-    </plurals>
-    <string name="notif_screenshots_body">Hầu hết xem một lần rồi không mở lại.</string>
-    <string name="notif_compress_title">Bạn có thể tiết kiệm %1$s bằng cách nén</string>
-    <string name="notif_compress_body">Cùng ảnh và video, trong tệp nhỏ hơn.</string>
-
-    <string name="notif_first_week_day7_title">Tuần đầu bạn đã giải phóng %1$s</string>
-    <string name="notif_first_week_day7_body">Đây là thứ đáng dọn tiếp theo.</string>
-    <string name="notif_weekly_report_title">Tuần này bạn đã giải phóng %1$s</string>
-    <string name="notif_weekly_report_body">Chọn thứ đáng dọn tiếp theo.</string>
-
-    <string name="notif_action_clean">Dọn ngay</string>
-    <string name="notif_action_view">Xem chi tiết</string>
-
-    <string name="notif_meter_free">%1$d%% trống</string>
 
     <string name="onboard_continue">Tiếp tục</string>
     <string name="onboard_clean_title">Dọn sạch sâu,</string>

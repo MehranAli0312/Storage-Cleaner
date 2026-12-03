@@ -8,8 +8,6 @@
     <string name="item_settings">Indstillinger</string>
     <string name="light_theme">Lys</string>
     <string name="dark_theme">Mørk</string>
-    <string name="settings_notifications">Notifikationer</string>
-    <string name="settings_notifications_desc">Gå ikke glip af advarsler om skrald — lad denne være slået til.</string>
     <string name="settings_theme">Tema</string>
     <string name="settings_theme_desc">Vælg lys eller mørk tilstand</string>
     <string name="splash_brand_smart">Smart</string>
@@ -241,41 +239,6 @@
 
 
 
-    <string name="app_notification">Appnotifikationer</string>
-
-    <string name="notif_channel_storage">Lager &amp; oprydning</string>
-    <string name="notif_channel_storage_desc">Én besked om dagen, kun når der er noget reelt at rydde op i.</string>
-    <string name="notif_channel_weekly">Ugerapport</string>
-    <string name="notif_channel_weekly_desc">En søndagsoversigt over, hvad du har frigjort i denne uge.</string>
-    <string name="notif_channel_tips">Tips &amp; funktioner</string>
-    <string name="notif_channel_tips_desc">Lejlighedsvise henvisninger til en funktion, du ikke har åbnet endnu.</string>
-
-    <string name="notif_storage_title">Kun %1$d%% lagerplads tilbage</string>
-    <string name="notif_storage_body">Start med skraldet — det ryddes hurtigst.</string>
-    <plurals name="notif_duplicate_title">
-        <item quantity="one">%1$d dubleret billede fundet</item>
-        <item quantity="other">%1$d dublerede billeder fundet</item>
-    </plurals>
-    <string name="notif_duplicate_body">Nøjagtige kopier, der fylder dobbelt.</string>
-    <string name="notif_whatsapp_title">WhatsApp-medier bruger %1$s</string>
-    <string name="notif_whatsapp_body">Billeder, videoer og talebeskeder, du allerede har.</string>
-    <plurals name="notif_screenshots_title">
-        <item quantity="one">%1$d skærmbillede har hobet sig op</item>
-        <item quantity="other">%1$d skærmbilleder har hobet sig op</item>
-    </plurals>
-    <string name="notif_screenshots_body">De fleste ses én gang og åbnes aldrig igen.</string>
-    <string name="notif_compress_title">Du kan spare %1$s ved at komprimere</string>
-    <string name="notif_compress_body">De samme billeder og videoer i mindre filer.</string>
-
-    <string name="notif_first_week_day7_title">I din første uge frigjorde du %1$s</string>
-    <string name="notif_first_week_day7_body">Her er, hvad der er værd at rydde op i som det næste.</string>
-    <string name="notif_weekly_report_title">I denne uge frigjorde du %1$s</string>
-    <string name="notif_weekly_report_body">Vælg, hvad der er værd at rydde op i som det næste.</string>
-
-    <string name="notif_action_clean">Ryd op nu</string>
-    <string name="notif_action_view">Se detaljer</string>
-
-    <string name="notif_meter_free">%1$d%% fri</string>
 
     <string name="onboard_continue">Fortsæt</string>
     <string name="onboard_clean_title">Dybderens,</string>
