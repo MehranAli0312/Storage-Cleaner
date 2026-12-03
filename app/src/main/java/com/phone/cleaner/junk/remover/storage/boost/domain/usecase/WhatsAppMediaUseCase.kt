@@ -18,8 +18,4 @@ class WhatsAppMediaUseCase(
     fun getVideos(): Flow<WhatsAppMediaEntity> {
         return repository.getVideos()
     }
-
-    fun getDocuments(): Flow<WhatsAppMediaEntity> {
-        return repository.getDocuments()
-    }
 }

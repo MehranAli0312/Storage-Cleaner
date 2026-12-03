@@ -169,23 +169,11 @@ fun goToHome(navController: NavHostController) {
     }
 }
 
-fun goToStoragePermission(navController: NavHostController) {
-    navController.navigate(NavRoute.StoragePermissionScreenRoute.route) {
-        popUpTo(navController.graph.id) { inclusive = true }
-        launchSingleTop = true
-    }
-}
-
 fun goToOnboardOrNext(
     navController: NavHostController,
     showOnboarding: Boolean,
-    hasStorageAccess: Boolean,
 ) {
-    when {
-        showOnboarding -> goToOnboard(navController)
-        hasStorageAccess -> goToHome(navController)
-        else -> goToStoragePermission(navController)
-    }
+    if (showOnboarding) goToOnboard(navController) else goToHome(navController)
 }
 
 fun goToOnboard(navController: NavHostController) {

@@ -9,12 +9,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,9 +34,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaEntity
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.Icon3D
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.tileCardSurface
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.models.WaDirection
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.models.WaSortOrder
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.models.style
@@ -47,72 +43,9 @@ import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
 import java.text.NumberFormat
 
-private val SummaryShape = RoundedCornerShape(24.dp)
 private val TabShape = RoundedCornerShape(23.dp)
 private val TabItemShape = RoundedCornerShape(19.dp)
 private val ChipShape = RoundedCornerShape(16.dp)
-
-@Composable
-internal fun WaSeeAllSummaryCard(
-    type: WhatsAppMediaType,
-    items: List<WhatsAppMediaEntity>,
-    modifier: Modifier = Modifier,
-) {
-    val style = type.style
-    val colorScheme = MaterialTheme.colorScheme
-    val numberFormat = NumberFormat.getIntegerInstance()
-    val sentCount = items.count { it.isSent }
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .tileCardSurface(SummaryShape)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon3D(iconRes = style.glyphRes, palette = style.palette, size = 46.dp)
-        Spacer(modifier = Modifier.width(14.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = pluralStringResource(
-                    style.countRes,
-                    items.size,
-                    numberFormat.format(items.size)
-                ),
-                style = MaterialTheme.typography.titleMedium.copy(
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = colorScheme.onBackground,
-                ),
-                maxLines = 1,
-                modifier = Modifier.basicMarquee(),
-            )
-            Text(
-                text = stringResource(
-                    R.string.wa_received_sent_count,
-                    numberFormat.format(items.size - sentCount),
-                    numberFormat.format(sentCount),
-                ),
-                modifier = Modifier.padding(top = 3.dp).basicMarquee(),
-                style = MaterialTheme.typography.labelSmall.copy(
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Medium,
-                    color = colorScheme.onSurfaceVariant,
-                ),
-                maxLines = 1,
-            )
-        }
-        Spacer(modifier = Modifier.width(10.dp))
-        Text(
-            text = items.sumOf { it.sizeInBytes }.formatStorageSize(),
-            style = MaterialTheme.typography.titleMedium.copy(
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Black,
-                color = colorScheme.onBackground,
-            ),
-            maxLines = 1,
-        )
-    }
-}
 
 @Composable
 internal fun WaDirectionTabs(
@@ -208,6 +141,7 @@ internal fun WaSortChips(
                 label = stringResource(order.labelRes),
                 isSelected = order == selected,
                 onClick = { onSelect(order) },
+                compact = true,
             )
         }
     }
@@ -218,6 +152,7 @@ internal fun SortChip(
     label: String,
     isSelected: Boolean,
     onClick: () -> Unit,
+    compact: Boolean = false,
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val background by animateColorAsState(
@@ -226,7 +161,7 @@ internal fun SortChip(
     )
     Row(
         modifier = Modifier
-            .height(32.dp)
+            .height(if (compact) 28.dp else 32.dp)
             .clip(ChipShape)
             .background(background)
             .then(
@@ -237,7 +172,7 @@ internal fun SortChip(
                 ),
             )
             .bounceClick(onClick = onClick)
-            .padding(horizontal = 14.dp),
+            .padding(horizontal = if (compact) 10.dp else 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {

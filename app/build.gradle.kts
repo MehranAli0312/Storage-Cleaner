@@ -15,8 +15,6 @@ android {
         minSdk = 24
         targetSdk = 37
 
-//        versionCode = 10
-//        versionName = "1.1.0"
         versionCode = 100
         versionName = "1.0.0"
     }
@@ -74,8 +72,6 @@ dependencies {
 
     implementation(libs.shimmer.compose)
     implementation(libs.androidx.lottie)
-
-    implementation(libs.glance.appwidget)
 
     implementation(libs.work.runtime.ktx)
 

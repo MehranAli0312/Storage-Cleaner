@@ -2,9 +2,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.compo
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import com.phone.cleaner.junk.remover.storage.boost.R
+import androidx.compose.ui.graphics.Color
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppInfo
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppCheckbox
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.applist.AppListRow
@@ -24,7 +22,7 @@ internal fun AppManagerRow(
         title = app.displayName(),
         subtitle = app.packageName,
         shape = position.shape(),
-        isSelected = isSelected,
+        containerColor = Color.Transparent,
         onClick = onToggle,
         modifier = modifier,
     ) {
@@ -33,6 +31,3 @@ internal fun AppManagerRow(
 }
 
 internal fun AppInfo.displayName(): String = appName.ifBlank { packageName }
-
-@Composable
-internal fun AppInfo.lastUsedText(): String = lastUsedLabel.ifBlank { stringResource(R.string.app_not_in_use) }

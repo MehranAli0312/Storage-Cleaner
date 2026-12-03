@@ -46,7 +46,6 @@ class HeavySignalCollector(
             whatsAppMediaUseCase.getImages(),
             whatsAppMediaUseCase.getVideos(),
             whatsAppMediaUseCase.getAudios(),
-            whatsAppMediaUseCase.getDocuments(),
         ).sumOf { flow -> flow.toList().sumOf { it.sizeInBytes } }
 
         if (total <= 0L) return null
@@ -68,10 +67,5 @@ class HeavySignalCollector(
         throw e
     } catch (_: Exception) {
         null
-    }
-
-    private companion object {
-
-        const val BYTES_PER_KB = 1024L
     }
 }

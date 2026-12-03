@@ -9,9 +9,15 @@ sealed class AppPermission(
     @param:StringRes @get:StringRes val noticeMessageRes: Int,
     @param:DrawableRes @get:DrawableRes val noticeIconRes: Int,
 ) {
-    data object AllFilesAccess : AppPermission(
-        noticeTitleRes = R.string.permission_all_files_title,
-        noticeMessageRes = R.string.permission_all_files_message,
+    data object MediaAccess : AppPermission(
+        noticeTitleRes = R.string.permission_media_title,
+        noticeMessageRes = R.string.permission_media_message,
+        noticeIconRes = R.drawable.ic_permission_bell,
+    )
+
+    data object AudioAccess : AppPermission(
+        noticeTitleRes = R.string.permission_audio_title,
+        noticeMessageRes = R.string.permission_audio_message,
         noticeIconRes = R.drawable.ic_permission_bell,
     )
 
@@ -21,31 +27,11 @@ sealed class AppPermission(
         noticeIconRes = R.drawable.ic_red_info,
     )
 
-    data object UsageAccess : AppPermission(
-        noticeTitleRes = R.string.permission_usage_title,
-        noticeMessageRes = R.string.permission_usage_access_message,
-        noticeIconRes = R.drawable.ic_red_info,
-    )
-
-    data object NotificationAccess : AppPermission(
-        noticeTitleRes = R.string.permission_notification_title,
-        noticeMessageRes = R.string.permission_notification_access_message,
-        noticeIconRes = R.drawable.ic_red_info,
-    )
-
-    data object CalendarAccess : AppPermission(
-        noticeTitleRes = R.string.permission_calendar_title,
-        noticeMessageRes = R.string.permission_calendar_message,
-        noticeIconRes = R.drawable.ic_red_info,
-    )
-
     companion object {
         val allPermissions: List<AppPermission> = listOf(
-            AllFilesAccess,
+            MediaAccess,
+            AudioAccess,
             ReadContacts,
-            UsageAccess,
-            NotificationAccess,
-            CalendarAccess,
         )
     }
 }

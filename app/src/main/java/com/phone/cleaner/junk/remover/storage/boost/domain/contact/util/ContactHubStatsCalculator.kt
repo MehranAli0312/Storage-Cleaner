@@ -11,13 +11,10 @@ object ContactHubStatsCalculator {
             ContactDuplicateGrouper.group(contacts, ContactFeatureFilter.DUPLICATE_BY_NAME)
         val duplicateByNumber =
             ContactDuplicateGrouper.group(contacts, ContactFeatureFilter.DUPLICATE_BY_NUMBER)
-        val duplicateByEmail =
-            ContactDuplicateGrouper.group(contacts, ContactFeatureFilter.DUPLICATE_BY_EMAIL)
 
         return ContactHubCounts(
             duplicateByNameGroupCount = duplicateByName.size,
             duplicateByNumberGroupCount = duplicateByNumber.size,
-            duplicateByEmailGroupCount = duplicateByEmail.size,
             incompleteNameContactCount = contacts.count { ContactIncompleteRules.hasIncompleteName(it) },
             incompleteNumberContactCount = contacts.count { ContactIncompleteRules.hasIncompleteNumber(it) },
             withoutNameContactCount = contacts.count { ContactIncompleteRules.hasMissingName(it) },

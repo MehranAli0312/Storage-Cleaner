@@ -1,14 +1,11 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.graph
 
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.AppUsageMetric
-
 private object Routes {
 
     const val SPLASH_SCREEN = "SPLASH_SCREEN"
     const val DASH_BOARD_SCREEN = "DASH_BOARD_SCREEN"
     const val LANGUAGE_SCREEN = "LANGUAGE_SCREEN"
     const val ONBOARD_SCREEN = "ONBOARD_SCREEN"
-    const val STORAGE_PERMISSION_SCREEN = "STORAGE_PERMISSION_SCREEN"
     const val SETTING_SCREEN = "SETTING_SCREEN"
     const val HOME_SCREEN = "HOME_SCREEN"
     const val CONTACTS_SCREEN = "CONTACTS_SCREEN"
@@ -23,6 +20,8 @@ private object Routes {
     const val CONTACT_BACKUP_DETAIL_SCREEN = "CONTACT_BACKUP_DETAIL_SCREEN/{backupId}"
     const val TOOLS_SCREEN = "TOOLS_SCREEN"
     const val AI_SMART_SCREEN = "AI_SMART_SCREEN"
+    const val SWIPE_GALLERY_SCREEN = "SWIPE_GALLERY_SCREEN"
+    const val SWIPE_TRASH_SCREEN = "SWIPE_TRASH_SCREEN"
     const val PRO_SCREEN = "UPGRADE_SCREEN"
     const val SPLASH_PRO_SCREEN = "SPLASH_UPGRADE_SCREEN"
     const val COMPRESS_GRAPH = "PHOTO_COMPRESS_GRAPH"
@@ -36,15 +35,11 @@ private object Routes {
     const val SUCCESS_SCREEN =
         "DELETION_SUCCESS_SCREEN/{deletedCount}/{failedCount}/{freedBytes}/{callerRoute}"
 
-    const val JUNK_CLEANER_SCREEN = "JUNK_CLEANER_SCREEN"
     const val WA_CLEANER_SCREEN = "WA_CLEANER_SCREEN"
     const val WA_SEE_ALL_SCREEN = "WA_SEE_ALL_SCREEN/{mediaType}"
     const val WA_AUDIO_SEE_ALL_SCREEN = "WA_AUDIO_SEE_ALL_SCREEN"
-    const val WA_DOC_SEE_ALL_SCREEN = "WA_DOC_SEE_ALL_SCREEN"
     const val CLEANER_PROCESSING_SCREEN = "CLEANER_PROCESSING_SCREEN/{callerRoute}"
-    const val FILE_CLEANER_SCREEN = "FILE_CLEANER_SCREEN"
     const val APP_CLEANER_SCREEN = "APP_CLEANER_SCREEN"
-    const val REMOVE_DUPLICATE_SCREEN = "REMOVE_DUPLICATE_SCREEN"
     const val DUPLICATE_PHOTO_SCREEN = "DUPLICATE_PHOTO_SCREEN"
     const val SIMILAR_PHOTO_SCREEN = "SIMILAR_PHOTO_SCREEN"
     const val BLUR_PHOTOS_SCREEN = "BLUR_PHOTOS_SCREEN"
@@ -55,19 +50,8 @@ private object Routes {
     const val SCREEN_RECORDINGS_SCREEN = "SCREEN_RECORDINGS_SCREEN"
     const val TRASH_PHOTOS_SCREEN = "TRASH_PHOTOS_SCREEN"
     const val DUPLICATE_AUDIO_SCREEN = "DUPLICATE_AUDIO_SCREEN"
-    const val DUPLICATE_FILE_SCREEN = "DUPLICATE_FILE_SCREEN"
     const val IMAGE_CATEGORY_LIST_SCREEN = "IMAGE_CATEGORY_LIST_SCREEN/{categoryId}"
     const val INTERNET_SPEED_TEST_SCREEN = "INTERNET_SPEED_TEST_SCREEN"
-    const val CALENDAR_CLEANER_SCREEN = "CALENDAR_CLEANER_SCREEN"
-    const val PROCESS_MANAGER_SCREEN_BASE = "PROCESS_MANAGER_SCREEN"
-    const val PROCESS_MANAGER_SCREEN = "$PROCESS_MANAGER_SCREEN_BASE?packageName={packageName}"
-    const val PROCESS_MANAGER_START_SCREEN = "PROCESS_MANAGER_START_SCREEN"
-    const val PROCESS_MANAGER_SUCCESS_SCREEN = "PROCESS_MANAGER_SUCCESS_SCREEN"
-    const val APP_ACTIVITY_DETAILS_SCREEN = "APP_ACTIVITY_DETAILS_SCREEN/{metric}"
-    const val APP_USAGE_DETAIL_SCREEN = "APP_USAGE_DETAIL_SCREEN/{packageName}/{metric}"
-    const val DATA_USAGE_SCREEN = "DATA_USAGE_SCREEN"
-    const val DATA_USAGE_APP_SCREEN = "DATA_USAGE_APP_SCREEN/{packageName}"
-    const val FIX_MY_PHONE_SCREEN = "FIX_MY_PHONE_SCREEN"
     const val VIDEO_PLAYER_SCREEN = "VIDEO_PLAYER_SCREEN/{videoPath}"
     const val IMAGE_VIEWER_SCREEN = "IMAGE_VIEWER_SCREEN/{imagePath}"
 }
@@ -99,9 +83,11 @@ sealed class NavRoute(val route: String) {
 
     data object AiSmartScreenRoute : NavRoute(Routes.AI_SMART_SCREEN)
 
+    data object SwipeGalleryScreenRoute : NavRoute(Routes.SWIPE_GALLERY_SCREEN)
+    data object SwipeTrashScreenRoute : NavRoute(Routes.SWIPE_TRASH_SCREEN)
+
     data object LanguageScreenRoute : NavRoute(Routes.LANGUAGE_SCREEN)
     data object OnboardScreenRoute : NavRoute(Routes.ONBOARD_SCREEN)
-    data object StoragePermissionScreenRoute : NavRoute(Routes.STORAGE_PERMISSION_SCREEN)
     data object ProScreenRoute : NavRoute(Routes.PRO_SCREEN)
     data object SplashProScreenRoute : NavRoute(Routes.SPLASH_PRO_SCREEN)
 
@@ -119,20 +105,16 @@ sealed class NavRoute(val route: String) {
             "DELETION_SUCCESS_SCREEN/$deletedCount/$failedCount/$freedBytes/$callerRoute"
     }
 
-    data object JunkCleanerScreenRoute : NavRoute(Routes.JUNK_CLEANER_SCREEN)
     data object WACleanerScreenRoute : NavRoute(Routes.WA_CLEANER_SCREEN)
     data object WASeeAllScreenRoute : NavRoute(Routes.WA_SEE_ALL_SCREEN) {
         fun createRoute(mediaType: String) = "WA_SEE_ALL_SCREEN/$mediaType"
     }
 
     data object WAAudioSeeAllScreenRoute : NavRoute(Routes.WA_AUDIO_SEE_ALL_SCREEN)
-    data object WADocSeeAllScreenRoute : NavRoute(Routes.WA_DOC_SEE_ALL_SCREEN)
     data object CleanerProcessingScreenRoute : NavRoute(Routes.CLEANER_PROCESSING_SCREEN) {
         fun createRoute(callerRoute: String) = "CLEANER_PROCESSING_SCREEN/$callerRoute"
     }
-    data object FileCleanerScreenRoute : NavRoute(Routes.FILE_CLEANER_SCREEN)
     data object AppCleanerScreenRoute : NavRoute(Routes.APP_CLEANER_SCREEN)
-    data object RemoveDuplicateScreenRoute : NavRoute(Routes.REMOVE_DUPLICATE_SCREEN)
     data object DuplicatePhotoScreenRoute : NavRoute(Routes.DUPLICATE_PHOTO_SCREEN)
     data object SimilarPhotoScreenRoute : NavRoute(Routes.SIMILAR_PHOTO_SCREEN)
     data object BlurPhotosScreenRoute : NavRoute(Routes.BLUR_PHOTOS_SCREEN)
@@ -143,7 +125,6 @@ sealed class NavRoute(val route: String) {
     data object ScreenRecordingsScreenRoute : NavRoute(Routes.SCREEN_RECORDINGS_SCREEN)
     data object TrashPhotosScreenRoute : NavRoute(Routes.TRASH_PHOTOS_SCREEN)
     data object DuplicateAudioScreenRoute : NavRoute(Routes.DUPLICATE_AUDIO_SCREEN)
-    data object DuplicateFileScreenRoute : NavRoute(Routes.DUPLICATE_FILE_SCREEN)
 
     data object ImageCategoryListScreenRoute : NavRoute(Routes.IMAGE_CATEGORY_LIST_SCREEN) {
         fun createRoute(categoryId: String) =
@@ -151,47 +132,6 @@ sealed class NavRoute(val route: String) {
     }
 
     data object InternetSpeedTestScreenRoute : NavRoute(Routes.INTERNET_SPEED_TEST_SCREEN)
-
-    data object CalendarCleanerScreenRoute : NavRoute(Routes.CALENDAR_CLEANER_SCREEN)
-
-    data object ProcessManagerScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SCREEN) {
-        fun createRoute(packageName: String? = null): String =
-            if (packageName.isNullOrEmpty()) {
-                Routes.PROCESS_MANAGER_SCREEN_BASE
-            } else {
-                Routes.PROCESS_MANAGER_SCREEN_BASE +
-                    "?packageName=" + java.net.URLEncoder.encode(packageName, "UTF-8")
-            }
-
-        const val ARG_PACKAGE_NAME = "packageName"
-    }
-    data object ProcessManagerStartScreenRoute : NavRoute(Routes.PROCESS_MANAGER_START_SCREEN)
-    data object ProcessManagerSuccessScreenRoute : NavRoute(Routes.PROCESS_MANAGER_SUCCESS_SCREEN)
-
-    data object AppActivityDetailsScreenRoute : NavRoute(Routes.APP_ACTIVITY_DETAILS_SCREEN) {
-        fun createRoute(metric: AppUsageMetric) = "APP_ACTIVITY_DETAILS_SCREEN/${metric.name}"
-
-        const val ARG_METRIC = "metric"
-    }
-
-    data object AppUsageDetailScreenRoute : NavRoute(Routes.APP_USAGE_DETAIL_SCREEN) {
-        fun createRoute(packageName: String, metric: String) =
-            "APP_USAGE_DETAIL_SCREEN/" + java.net.URLEncoder.encode(packageName, "UTF-8") + "/" + metric
-
-        const val ARG_PACKAGE_NAME = "packageName"
-        const val ARG_METRIC = "metric"
-    }
-
-    data object DataUsageScreenRoute : NavRoute(Routes.DATA_USAGE_SCREEN)
-
-    data object DataUsageAppScreenRoute : NavRoute(Routes.DATA_USAGE_APP_SCREEN) {
-        fun createRoute(packageName: String) =
-            "DATA_USAGE_APP_SCREEN/" + java.net.URLEncoder.encode(packageName, "UTF-8")
-
-        const val ARG_PACKAGE_NAME = "packageName"
-    }
-
-    data object FixMyPhoneScreenRoute : NavRoute(Routes.FIX_MY_PHONE_SCREEN)
 
     data object VideoPlayerScreenRoute : NavRoute(Routes.VIDEO_PLAYER_SCREEN) {
         fun createRoute(videoPath: String) =

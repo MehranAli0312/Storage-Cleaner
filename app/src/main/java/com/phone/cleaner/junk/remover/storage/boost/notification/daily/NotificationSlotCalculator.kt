@@ -1,13 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.notification.daily
 
-import android.app.usage.UsageEvents
-import android.app.usage.UsageStatsManager
-import android.content.Context
-import com.phone.cleaner.junk.remover.storage.boost.permission.UsageAccessHelper
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.util.Calendar
-import java.util.concurrent.TimeUnit
 import kotlin.math.abs
 
 data class NotificationSlot(
@@ -15,7 +8,7 @@ data class NotificationSlot(
     val hour: Int,
 )
 
-class NotificationSlotCalculator(private val context: Context) {
+class NotificationSlotCalculator {
 
     fun nextSlot(
         nowMs: Long,
@@ -47,31 +40,6 @@ class NotificationSlotCalculator(private val context: Context) {
 
     fun isQuietNow(atMs: Long, settings: NotificationSettings): Boolean =
         isQuiet(atMs.hourOfDay(), settings)
-
-    @Suppress("DEPRECATION")
-    suspend fun computePersonalSlotHour(nowMs: Long): Int? = withContext(Dispatchers.IO) {
-        if (!UsageAccessHelper.isGranted(context)) return@withContext null
-
-        val manager = context.getSystemService(Context.USAGE_STATS_SERVICE)
-            as? UsageStatsManager ?: return@withContext null
-
-        val since = nowMs - TimeUnit.DAYS.toMillis(USAGE_LOOKBACK_DAYS)
-        val opensByHour = IntArray(HOURS_PER_DAY)
-
-        runCatching {
-            val events = manager.queryEvents(since, nowMs)
-            val event = UsageEvents.Event()
-            while (events.hasNextEvent()) {
-                events.getNextEvent(event)
-                if (event.eventType != UsageEvents.Event.MOVE_TO_FOREGROUND) continue
-                opensByHour[event.timeStamp.hourOfDay()]++
-            }
-        }.getOrElse { return@withContext null }
-
-        val busiest = opensByHour.indices.maxByOrNull { opensByHour[it] } ?: return@withContext null
-        if (opensByHour[busiest] < MIN_OPENS_FOR_PERSONAL_SLOT) return@withContext null
-        busiest
-    }
 
     private fun baseMinuteOfDay(settings: NotificationSettings, personalSlotHour: Int): Int =
         if (personalSlotHour in 0 until HOURS_PER_DAY) {
@@ -119,8 +87,5 @@ class NotificationSlotCalculator(private val context: Context) {
         const val HOURS_PER_DAY = 24
         const val MINUTES_PER_HOUR = 60
         const val MINUTES_PER_DAY = HOURS_PER_DAY * MINUTES_PER_HOUR
-        const val USAGE_LOOKBACK_DAYS = 7L
-
-        const val MIN_OPENS_FOR_PERSONAL_SLOT = 5
     }
 }

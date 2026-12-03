@@ -10,7 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureCardState
@@ -40,12 +39,12 @@ fun HomePhotoCleanupGrid(
     ) {
         listOf(
             HomePhotoTile(
-                titleRes = R.string.home_tile_similar,
+                titleRes = R.string.similar_photos,
                 route = NavRoute.SimilarPhotoScreenRoute.route,
                 cardState = similarCardState,
             ),
             HomePhotoTile(
-                titleRes = R.string.home_tile_duplicates,
+                titleRes = R.string.dup_photos,
                 route = NavRoute.DuplicatePhotoScreenRoute.route,
                 cardState = duplicatePhotoCardState,
             ),
@@ -55,12 +54,12 @@ fun HomePhotoCleanupGrid(
                 cardState = screenshotCardState,
             ),
             HomePhotoTile(
-                titleRes = R.string.home_tile_trash,
+                titleRes = R.string.trash_photos,
                 route = NavRoute.TrashPhotosScreenRoute.route,
                 cardState = trashCardState,
             ),
             HomePhotoTile(
-                titleRes = R.string.home_tile_blur,
+                titleRes = R.string.blur_photos,
                 route = NavRoute.BlurPhotosScreenRoute.route,
                 cardState = blurCardState,
             ),
@@ -69,15 +68,14 @@ fun HomePhotoCleanupGrid(
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(HomeGridItemSpacing),
     ) {
         tiles.chunked(2).forEach { row ->
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(HomeGridItemSpacing)) {
                 row.forEach { tile ->
                     HomeFeatureTile(
                         title = stringResource(tile.titleRes),
                         cardState = tile.cardState,
-                        countSizeRes = R.string.home_tile_photo_count_size,
                         modifier = Modifier.weight(1f),
                         onClick = { onFeatureClick(tile.route) },
                     )

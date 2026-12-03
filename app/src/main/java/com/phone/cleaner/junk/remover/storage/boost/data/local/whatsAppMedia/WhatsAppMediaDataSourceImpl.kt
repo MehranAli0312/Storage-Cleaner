@@ -177,8 +177,6 @@ class WhatsAppMediaDataSourceImpl(
                         WhatsAppMediaType.VIDEO -> add(
                             MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
                         )
-
-                        WhatsAppMediaType.DOCUMENT -> add(MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL))
                     }
                 } catch (_: Exception) {
                 }
@@ -196,8 +194,6 @@ class WhatsAppMediaDataSourceImpl(
                         WhatsAppMediaType.VIDEO -> add(
                             MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
                         )
-
-                        WhatsAppMediaType.DOCUMENT -> add(MediaStore.Files.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY))
                     }
                 } catch (_: Exception) {
                 }
@@ -214,8 +210,6 @@ class WhatsAppMediaDataSourceImpl(
                     WhatsAppMediaType.VIDEO -> add(
                         MediaStore.Video.Media.getContentUri("external")
                     )
-
-                    WhatsAppMediaType.DOCUMENT -> add(MediaStore.Files.getContentUri("external"))
                 }
             }
         }
@@ -247,13 +241,6 @@ class WhatsAppMediaDataSourceImpl(
                 MediaStore.Video.Media.SIZE,
                 MediaStore.Video.Media.DATE_MODIFIED,
                 MediaStore.Video.Media.DURATION
-            )
-
-            WhatsAppMediaType.DOCUMENT -> arrayOf(
-                MediaStore.Files.FileColumns.DATA,
-                MediaStore.Files.FileColumns.DISPLAY_NAME,
-                MediaStore.Files.FileColumns.SIZE,
-                MediaStore.Files.FileColumns.DATE_MODIFIED,
             )
         }
     }

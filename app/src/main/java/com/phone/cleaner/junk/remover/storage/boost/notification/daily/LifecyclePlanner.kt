@@ -40,7 +40,6 @@ class LifecyclePlanner(
 
     fun weeklyReport(
         state: NotificationState,
-        snapshot: SignalSnapshot,
         nowMs: Long,
     ): LifecycleSelection? {
         if (!isSunday(nowMs)) return null
@@ -51,13 +50,12 @@ class LifecyclePlanner(
         val freed = state.lifetimeFreedBytes - state.weekStartFreedBytes
         if (freed <= 0L) return null
 
-        val notifications = snapshot[SignalType.BLOCKED_NOTIFICATIONS_WEEK]?.count
         return LifecycleSelection(
             plan = NotificationPlan(
                 candidateId = CANDIDATE_WEEKLY_REPORT,
                 route = ROUTE_WHAT_IS_NEXT,
                 channelId = CleanerNotificationChannels.WEEKLY_REPORT,
-                content = NotificationCopy.weeklyReport(context, freed, notifications),
+                content = NotificationCopy.weeklyReport(context, freed),
                 reportedValue = freed.toString(),
                 isReward = true,
             ),

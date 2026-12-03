@@ -19,12 +19,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardBackdrop
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardBottomAction
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardContentPage
@@ -33,7 +31,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.component
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.components.OnboardSlideText
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.onboard.data.buildOnboardPages
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToHome
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.splash.goToStoragePermission
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SplashViewModel
 import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
@@ -48,7 +45,6 @@ fun OnboardScreen(
     }
     val pagerState = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
-    val context = LocalContext.current
     val currentPage = pagerState.currentPage
     val isLastPage = currentPage == pages.lastIndex
     val currentContent = pages.getOrNull(currentPage)
@@ -56,11 +52,7 @@ fun OnboardScreen(
     fun finishOnboarding() {
         scope.launch {
             splashViewModel.writeSplashStatus()
-            if (StoragePermissionCompat.hasStorageAccess(context)) {
-                goToHome(navController)
-            } else {
-                goToStoragePermission(navController)
-            }
+            goToHome(navController)
         }
     }
 

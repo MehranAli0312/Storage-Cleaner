@@ -43,7 +43,7 @@ class NotificationPlanner(
         val stages = listOf(
             lifecyclePlanner.firstWeek(state, ranked, nowMs),
             lifecyclePlanner.winBack(state, ranked, nowMs),
-            lifecyclePlanner.weeklyReport(state, snapshot, nowMs),
+            lifecyclePlanner.weeklyReport(state, nowMs),
         )
 
         val advanced = stages.filterNotNull()

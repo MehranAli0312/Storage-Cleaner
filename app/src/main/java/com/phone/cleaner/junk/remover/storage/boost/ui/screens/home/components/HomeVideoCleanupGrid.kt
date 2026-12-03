@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureCardState
@@ -44,17 +43,17 @@ fun HomeVideoCleanupGrid(
                 cardState = allVideosCardState,
             ),
             HomeVideoTile(
-                titleRes = R.string.home_tile_duplicates,
+                titleRes = R.string.dup_videos,
                 route = NavRoute.DuplicateVideoScreenRoute.route,
                 cardState = duplicateVideoCardState,
             ),
             HomeVideoTile(
-                titleRes = R.string.home_tile_recordings,
+                titleRes = R.string.screen_recordings,
                 route = NavRoute.ScreenRecordingsScreenRoute.route,
                 cardState = screenRecordingCardState,
             ),
             HomeVideoTile(
-                titleRes = R.string.home_tile_similar,
+                titleRes = R.string.similar_videos,
                 route = NavRoute.SimilarVideoScreenRoute.route,
                 cardState = similarVideoCardState,
             ),
@@ -63,19 +62,18 @@ fun HomeVideoCleanupGrid(
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        verticalArrangement = Arrangement.spacedBy(HomeGridItemSpacing),
     ) {
         tiles.chunked(TILES_PER_ROW).forEach { rowTiles ->
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                horizontalArrangement = Arrangement.spacedBy(HomeGridItemSpacing),
             ) {
                 rowTiles.forEach { tile ->
                     HomeFeatureTile(
                         modifier = Modifier.weight(1f),
                         title = stringResource(tile.titleRes),
                         cardState = tile.cardState,
-                        countSizeRes = R.string.home_tile_video_count_size,
                         onClick = { onFeatureClick(tile.route) },
                     )
                 }

@@ -24,13 +24,11 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.compone
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateCopyContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateListShimmer
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.components.DuplicateMessageState
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models.DuplicateCopyKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models.DuplicateCopyScreenState
 
 @Composable
 internal fun DuplicateCopyScreenContent(
     state: DuplicateCopyScreenState,
-    kind: DuplicateCopyKind,
     selectedPaths: Set<String>,
     keepBestShots: Boolean,
     @StringRes titleRes: Int,
@@ -83,7 +81,6 @@ internal fun DuplicateCopyScreenContent(
 
         when (state) {
             DuplicateCopyScreenState.Loading -> DuplicateListShimmer(
-                gradient = kind.heroGradient,
                 cardSkeleton = { CopyCardSkeleton(it) },
                 modifier = Modifier.weight(1f),
             )
@@ -106,9 +103,7 @@ internal fun DuplicateCopyScreenContent(
             } else {
                 DuplicateCopyContent(
                     groups = groups,
-                    kind = kind,
                     selectedPaths = selectedPaths,
-                    selectedBytes = selectedBytes,
                     keepBestShots = keepBestShots,
                     onKeepBestShotsChange = onKeepBestShotsChange,
                     onToggle = onToggle,

@@ -50,13 +50,6 @@ class WhatsAppMediaVM(
     val receivedVideosCache = mutableListOf<WhatsAppMediaEntity>()
     val sentVideosCache = mutableListOf<WhatsAppMediaEntity>()
 
-    private var loadingDocumentsJob: Job? = null
-    private val _documentsState =
-        MutableStateFlow<WhatsAppMediaLoadingState>(WhatsAppMediaLoadingState.Idle)
-    val documentsState: StateFlow<WhatsAppMediaLoadingState> = _documentsState
-    val receivedDocumentsCache = mutableListOf<WhatsAppMediaEntity>()
-    val sentDocumentsCache = mutableListOf<WhatsAppMediaEntity>()
-
     fun cancelImagesLoading() {
         loadingImagesJob?.cancel()
         loadingImagesJob = null
@@ -133,7 +126,7 @@ class WhatsAppMediaVM(
     }
 
     fun loadAudios(context: Context) {
-        if (!isPermissionGranted(context)) {
+        if (!StoragePermissionCompat.hasAudioAccess(context)) {
             _audiosState.value = WhatsAppMediaLoadingState.Complete(
                 isReceivedEmpty = true,
                 isSentEmpty = true
@@ -267,76 +260,6 @@ class WhatsAppMediaVM(
         }
     }
 
-    fun cancelDocumentsLoading() {
-        loadingDocumentsJob?.cancel()
-        loadingDocumentsJob = null
-    }
-
-    fun loadDocuments(context: Context) {
-        if (!isPermissionGranted(context)) {
-            _documentsState.value = WhatsAppMediaLoadingState.Complete(
-                isReceivedEmpty = true,
-                isSentEmpty = true
-            )
-            return
-        }
-
-        cancelDocumentsLoading()
-        loadingDocumentsJob = viewModelScope.launch {
-            var lastUpdateTimestamp = 0L
-
-            val existingPaths = withContext(Dispatchers.Default) {
-                (receivedDocumentsCache + sentDocumentsCache).map { it.path }.toMutableSet()
-            }
-
-            whatsAppMediaUseCase.getDocuments()
-                .onStart {
-                    if (receivedDocumentsCache.isNotEmpty() || sentDocumentsCache.isNotEmpty()) {
-                        _documentsState.value = WhatsAppMediaLoadingState.Success(
-                            received = receivedDocumentsCache.toList(),
-                            sent = sentDocumentsCache.toList()
-                        )
-                    } else {
-                        _documentsState.value = WhatsAppMediaLoadingState.Loading
-                    }
-                }
-                .catch { e ->
-                    _documentsState.value =
-                        WhatsAppMediaLoadingState.Error(e.message ?: "Unknown error")
-                }
-                .onCompletion {
-                    if (it == null) {
-                        val received = receivedDocumentsCache.toList()
-                        val sent = sentDocumentsCache.toList()
-                        _documentsState.value = WhatsAppMediaLoadingState.Complete(
-                            received = received,
-                            sent = sent,
-                            isReceivedEmpty = received.isEmpty(),
-                            isSentEmpty = sent.isEmpty()
-                        )
-                    }
-                }
-                .collect { entity ->
-                    if (existingPaths.add(entity.path)) {
-                        if (entity.isSent) {
-                            sentDocumentsCache.add(entity)
-                        } else {
-                            receivedDocumentsCache.add(entity)
-                        }
-
-                        val currentTime = System.currentTimeMillis()
-                        if (currentTime - lastUpdateTimestamp > 200) {
-                            _documentsState.value = WhatsAppMediaLoadingState.Success(
-                                received = receivedDocumentsCache.toList(),
-                                sent = sentDocumentsCache.toList()
-                            )
-                            lastUpdateTimestamp = currentTime
-                        }
-                    }
-                }
-        }
-    }
-
     fun deleteFiles(paths: List<String>): Boolean =
         cleanerSession.start(CleanerOperationKind.WHATSAPP_MEDIA, paths.size) { onProgress ->
             val result = deleteFilesUseCase(paths, onProgress)
@@ -348,8 +271,6 @@ class WhatsAppMediaVM(
             sentVideosCache.removeAll { it.path in deletedSet }
             receivedAudiosCache.removeAll { it.path in deletedSet }
             sentAudiosCache.removeAll { it.path in deletedSet }
-            receivedDocumentsCache.removeAll { it.path in deletedSet }
-            sentDocumentsCache.removeAll { it.path in deletedSet }
 
             if (deletedSet.isNotEmpty()) {
                 _imagesState.value = WhatsAppMediaLoadingState.Complete(
@@ -363,10 +284,6 @@ class WhatsAppMediaVM(
                 _audiosState.value = WhatsAppMediaLoadingState.Complete(
                     received = receivedAudiosCache.toList(),
                     sent = sentAudiosCache.toList(),
-                )
-                _documentsState.value = WhatsAppMediaLoadingState.Complete(
-                    received = receivedDocumentsCache.toList(),
-                    sent = sentDocumentsCache.toList(),
                 )
             }
 

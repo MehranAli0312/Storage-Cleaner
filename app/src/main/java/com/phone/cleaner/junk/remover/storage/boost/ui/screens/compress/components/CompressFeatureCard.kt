@@ -4,13 +4,16 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -39,7 +42,6 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.Icon3D
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.tileCardSurface
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardCardState
@@ -54,10 +56,7 @@ import java.text.NumberFormat
 private val CardShape = RoundedCornerShape(26.dp)
 private val ThumbShape = RoundedCornerShape(14.dp)
 private val PillShape = RoundedCornerShape(13.dp)
-private val ThumbWidth = 58.dp
-private val ThumbHeight = 76.dp
-private const val BACK_THUMB_ROTATION = -8f
-private const val BACK_THUMB_ALPHA = 0.55f
+private const val BACK_CARD_TILT = 9f
 private const val PLAY_SCRIM_ALPHA = 0.35f
 
 @Composable
@@ -75,12 +74,13 @@ internal fun CompressFeatureCard(
             .fillMaxWidth()
             .tileCardSurface(CardShape)
             .bounceClick(onClick = onClick)
-            .padding(16.dp),
+            .padding(16.dp)
+            .heightIn(min = 96.dp)
+            .height(IntrinsicSize.Min),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon3D(iconRes = style.glyphRes, palette = style.palette, size = 48.dp, modifier = Modifier.align(Alignment.Top))
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(1.4f)) {
             Text(
                 text = stringResource(style.titleRes),
                 style = MaterialTheme.typography.titleMedium.copy(
@@ -88,8 +88,7 @@ internal fun CompressFeatureCard(
                     fontWeight = FontWeight.ExtraBold,
                     color = colorScheme.onBackground,
                 ),
-                maxLines = 1,
-                modifier = Modifier.basicMarquee(),
+                maxLines = 2,
             )
             Text(
                 text = featureSubtitle(state),
@@ -142,10 +141,10 @@ internal fun CompressFeatureCard(
                 )
             }
         }
-        Spacer(modifier = Modifier.width(8.dp))
-        ThumbnailStack(
+        CompressFeatureThumbnail(
             kind = kind,
             path = (state as? CompressDashboardCardState.Ready)?.thumbnailPath,
+            modifier = Modifier.weight(1f).fillMaxHeight(),
         )
     }
 }
@@ -168,74 +167,90 @@ private fun featureSubtitle(state: CompressDashboardCardState): String {
 }
 
 @Composable
-private fun ThumbnailStack(
+private fun CompressFeatureThumbnail(
     kind: CompressDashboardKind,
     path: String?,
+    modifier: Modifier = Modifier,
 ) {
     val palette = kind.style.palette
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val rotation = if (isRtl) -BACK_THUMB_ROTATION else BACK_THUMB_ROTATION
-    Box(modifier = Modifier.size(width = 88.dp, height = 92.dp)) {
+    val backCardRotation = if (LocalLayoutDirection.current == LayoutDirection.Rtl) {
+        BACK_CARD_TILT
+    } else {
+        -BACK_CARD_TILT
+    }
+
+    Box(modifier = modifier) {
         Box(
             modifier = Modifier
-                .padding(top = 4.dp)
-                .size(width = ThumbWidth, height = ThumbHeight)
-                .rotate(rotation)
-                .clip(ThumbShape)
+                .align(Alignment.TopStart)
+                .padding(start = 7.dp, top = 7.dp)
+                .fillMaxWidth(0.84f)
+                .fillMaxHeight(0.9f)
+                .rotate(backCardRotation)
                 .background(
-                    Brush.linearGradient(
-                        listOf(
-                            palette.start.copy(alpha = BACK_THUMB_ALPHA),
-                            palette.end.copy(alpha = BACK_THUMB_ALPHA),
-                        ),
+                    brush = Brush.linearGradient(
+                        listOf(palette.start.copy(alpha = 0.86f), palette.end.copy(alpha = 0.75f)),
                     ),
+                    shape = ThumbShape,
                 ),
         )
-        Box(
+        CompressFeatureMedia(
+            kind = kind,
+            path = path,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .offset(y = (-4).dp)
-                .size(width = ThumbWidth + 3.dp, height = ThumbHeight + 3.dp)
-                .clip(RoundedCornerShape(15.dp))
-                .background(Color.White)
-                .padding(1.5.dp)
-                .clip(ThumbShape)
-                .background(MaterialTheme.colorScheme.secondaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            if (path != null) {
-                AsyncImage(
-                    model = ImageRequest.Builder(LocalContext.current)
-                        .data(File(path))
-                        .crossfade(true)
-                        .build(),
+                .fillMaxWidth(0.84f)
+                .fillMaxHeight(0.9f),
+        )
+    }
+}
+
+@Composable
+private fun CompressFeatureMedia(
+    kind: CompressDashboardKind,
+    path: String?,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .border(1.5.dp, Color.White.copy(alpha = 0.92f), ThumbShape)
+            .clip(ThumbShape)
+            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .padding(1.5.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (path != null) {
+            AsyncImage(
+                model = ImageRequest.Builder(LocalContext.current)
+                    .data(File(path))
+                    .crossfade(true)
+                    .build(),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.matchParentSize(),
+            )
+        } else {
+            Image(
+                painter = painterResource(kind.style.placeholderRes),
+                contentDescription = null,
+                modifier = Modifier.size(32.dp),
+            )
+        }
+        if (kind == CompressDashboardKind.Videos) {
+            Box(
+                modifier = Modifier
+                    .size(26.dp)
+                    .clip(CircleShape)
+                    .background(Color.Black.copy(alpha = PLAY_SCRIM_ALPHA))
+                    .border(1.dp, Color.White.copy(alpha = 0.6f), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_play_triangle),
                     contentDescription = null,
-                    contentScale = ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize(),
+                    tint = Color.White,
+                    modifier = Modifier.size(12.dp),
                 )
-            } else {
-                Image(
-                    painter = painterResource(kind.style.placeholderRes),
-                    contentDescription = null,
-                    modifier = Modifier.size(32.dp),
-                )
-            }
-            if (kind == CompressDashboardKind.Videos) {
-                Box(
-                    modifier = Modifier
-                        .size(26.dp)
-                        .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = PLAY_SCRIM_ALPHA))
-                        .border(1.dp, Color.White.copy(alpha = 0.6f), CircleShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_play_triangle),
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(12.dp),
-                    )
-                }
             }
         }
     }

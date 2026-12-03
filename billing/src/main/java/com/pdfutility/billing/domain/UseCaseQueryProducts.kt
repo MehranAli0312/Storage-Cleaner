@@ -24,7 +24,6 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
         subscriptionIds: List<String>
     ): QueryResponse<List<ProductDetail>> = withContext(Dispatchers.Default) {
 
-        /* ─── Guard clauses ─────────────────────────── */
         if (!repository.isBillingClientReady) {
             repository.currentState = BillingState.CONNECTION_INVALID
             return@withContext QueryResponse.Error("Play Billing not ready. Try again.")
@@ -35,14 +34,12 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
             return@withContext QueryResponse.Error("No product IDs provided.")
         }
 
-        /* ─── Ensure single flight using mutex ───────── */
         if (!mutex.tryLock()) return@withContext QueryResponse.Loading
         repository.currentState = BillingState.FETCHING_PRODUCTS
 
         val result = runCatching {
             coroutineScope {
 
-                /* Fire Play queries in parallel */
                 val inAppNonDeferred = nonConsumableIds
                     .takeIf { it.isNotEmpty() }
                     ?.let { async { repository.queryInAppProductDetails(it) } }
@@ -81,8 +78,6 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
         response
     }
 
-    /* ─── mapping helpers ─────────────────────────────────── */
-
     private fun ProductDetails.toDomain(type: ProductType): ProductDetail {
         val oneTimeOffer = oneTimePurchaseOfferDetails ?: oneTimePurchaseOfferDetailsList?.firstOrNull()
         return ProductDetail(
@@ -105,7 +100,6 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
         )
     }
 
-    /** Subscriptions may contain multiple offers (weekly, monthly, etc.). */
     private fun ProductDetails.toDomainList(): List<ProductDetail> = subscriptionOfferDetails?.map { offer ->
         ProductDetail(
             productId = productId,
@@ -131,8 +125,6 @@ internal class UseCaseQueryProducts(private val repository: BillingRepository) {
         priceAmountMicros = priceAmountMicros,
         freeTrialPeriod = if (priceAmountMicros == 0L) billingPeriod.toTrialDays() else 0
     )
-
-    /* ─── small extension helpers ─────────────────────────── */
 
     private fun String?.clean(): String = this?.removeSuffix(".00").orEmpty()
 

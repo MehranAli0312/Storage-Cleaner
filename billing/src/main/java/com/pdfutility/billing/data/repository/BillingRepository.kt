@@ -19,8 +19,6 @@ internal class BillingRepository(private val billingService: BillingService) {
 
     fun startConnection(onResult: (Boolean, String?) -> Unit) = billingService.startConnection(onResult)
 
-    /* ------------------------------- Purchase History ------------------------------- */
-
     suspend fun queryInAppPurchases() = withContext(Dispatchers.IO) {
         billingService.queryInAppPurchases()
     }
@@ -28,8 +26,6 @@ internal class BillingRepository(private val billingService: BillingService) {
     suspend fun querySubsPurchases() = withContext(Dispatchers.IO) {
         billingService.querySubsPurchases()
     }
-
-    /* ----------------------------------- Products ----------------------------------- */
 
     suspend fun queryInAppProductDetails(productIds: List<String>) = withContext(Dispatchers.IO) {
         billingService.queryInAppProductDetails(productIds)
@@ -39,20 +35,15 @@ internal class BillingRepository(private val billingService: BillingService) {
         billingService.querySubsProductDetails(productIds)
     }
 
-    /* ----------------------------------- Purchases ----------------------------------- */
-
     suspend fun purchaseFlow(activity: Activity, params: BillingFlowParams): BillingResult =
         withContext(Dispatchers.Main.immediate) {
             billingService.purchaseFlow(activity, params)
         }
 
-    /* ------------------------------- Acknowledgements ------------------------------- */
-
     suspend fun consumePurchases(list: List<Purchase>) = withContext(Dispatchers.IO) {
         billingService.consumePurchases(list)
     }
 
-    /* ------------------------------- Acknowledgements ------------------------------- */
     suspend fun acknowledgePurchases(list: List<Purchase>) = withContext(Dispatchers.IO) {
         billingService.acknowledgePurchases(list)
     }

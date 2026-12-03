@@ -57,6 +57,7 @@ fun AppListRow(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
     isSelected: Boolean = false,
+    containerColor: Color = MaterialTheme.colorScheme.secondaryContainer,
     subtitleColor: Color = MaterialTheme.colorScheme.onSurfaceVariant,
     share: Float? = null,
     shareColor: Color = MaterialTheme.colorScheme.primary,
@@ -80,7 +81,7 @@ fun AppListRow(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(MaterialTheme.colorScheme.secondaryContainer)
+            .background(containerColor)
             .padding(horizontal = 6.dp, vertical = 3.dp),
     ) {
         Row(
@@ -198,28 +199,6 @@ fun AppListValue(
             fontSize = 12.5.sp,
             fontWeight = FontWeight.ExtraBold,
             color = color,
-        ),
-        maxLines = 1,
-    )
-}
-
-@Composable
-fun AppListBadge(
-    text: String,
-    background: Color,
-    content: Color,
-    modifier: Modifier = Modifier,
-) {
-    Text(
-        text = text,
-        modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(background)
-            .padding(horizontal = 7.dp, vertical = 2.dp),
-        style = MaterialTheme.typography.labelSmall.copy(
-            fontSize = 10.sp,
-            fontWeight = FontWeight.Bold,
-            color = content,
         ),
         maxLines = 1,
     )

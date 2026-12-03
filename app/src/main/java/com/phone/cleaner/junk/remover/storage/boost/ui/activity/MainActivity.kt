@@ -3,6 +3,7 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.SystemBarStyle
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -18,6 +19,7 @@ import com.phone.cleaner.junk.remover.storage.boost.notification.daily.Notificat
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.applyAppImmersiveSystemBars
 import com.phone.cleaner.junk.remover.storage.boost.ui.firebaseRemote.AppFirebaseRemote
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.MainScreen
+import com.phone.cleaner.junk.remover.storage.boost.util.MediaDeleteConsent
 import com.phone.cleaner.junk.remover.storage.boost.widget.WidgetNavigation
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
@@ -32,9 +34,14 @@ class MainActivity : AppCompatActivity() {
     private val appFirebaseRemote: AppFirebaseRemote by inject()
     private val networkConnectivityChecker: NetworkConnectivityChecker by inject()
     private val inAppUpdateManager = InAppUpdateManager(this)
+    private val mediaDeleteLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult(),
+        MediaDeleteConsent::onResult,
+    )
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        MediaDeleteConsent.bind(mediaDeleteLauncher)
         val darkBar = ContextCompat.getColor(this, R.color.background_dark)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(darkBar),
@@ -88,6 +95,11 @@ class MainActivity : AppCompatActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         handleLaunchIntent(intent)
+    }
+
+    override fun onDestroy() {
+        MediaDeleteConsent.unbind(mediaDeleteLauncher)
+        super.onDestroy()
     }
 
     override fun onResume() {

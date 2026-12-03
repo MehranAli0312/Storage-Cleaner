@@ -63,7 +63,6 @@ object NotificationCopy {
                 ),
                 body = context.getString(R.string.notif_compress_body),
             )
-
         }
     }
 
@@ -80,21 +79,12 @@ object NotificationCopy {
     fun weeklyReport(
         context: Context,
         freedBytes: Long,
-        notificationsThisWeek: Int?,
     ): NotificationContent = NotificationContent(
         title = context.getString(
             R.string.notif_weekly_report_title,
             freedBytes.formatStorageSize(),
         ),
-        body = if (notificationsThisWeek != null && notificationsThisWeek > 0) {
-            context.resources.getQuantityString(
-                R.plurals.notif_weekly_report_body_with_notifications,
-                notificationsThisWeek,
-                notificationsThisWeek,
-            )
-        } else {
-            context.getString(R.string.notif_weekly_report_body)
-        },
+        body = context.getString(R.string.notif_weekly_report_body),
         actionLabel = context.getString(R.string.notif_action_view),
     )
 }

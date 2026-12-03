@@ -33,32 +33,31 @@ private const val LIST_SHIMMER_ROWS = 6
 @Composable
 internal fun WaSeeAllShimmer(
     isGrid: Boolean,
+    showDirectionTabs: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        ShimmerBlock(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(80.dp)
-                .shimmer(shimmer),
-            shape = ShimmerCardShape,
-        )
-        ShimmerBlock(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(46.dp)
-                .shimmer(shimmer),
-            shape = CircleShape,
-        )
+        if (showDirectionTabs) {
+            ShimmerBlock(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(46.dp)
+                    .shimmer(shimmer),
+                shape = CircleShape,
+            )
+        }
         if (isGrid) {
             repeat(GRID_SHIMMER_ROWS) {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     repeat(GRID_COLUMNS) {
                         ShimmerBlock(
                             modifier = Modifier
@@ -74,6 +73,7 @@ internal fun WaSeeAllShimmer(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
                     .tileCardSurface(ShimmerCardShape)
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(18.dp),

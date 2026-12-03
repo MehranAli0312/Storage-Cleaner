@@ -29,7 +29,6 @@ object NotificationConfig {
     const val WINBACK_DAYS_2 = "notif_winback_days_2"
     const val WINBACK_DAYS_3 = "notif_winback_days_3"
     const val PERSONAL_SLOT_LEAD_MINUTES = "notif_personal_slot_lead_minutes"
-    const val PERSONAL_SLOT_REFRESH_DAYS = "notif_personal_slot_refresh_days"
     const val CONTEXT_TRIGGER_FREE_PERCENT = "notif_context_trigger_free_percent"
     const val STORAGE_DROP_PERCENT = "notif_storage_drop_percent"
     const val STORAGE_DROP_BOOST = "notif_storage_drop_boost"
@@ -61,7 +60,6 @@ object NotificationConfig {
         put(WINBACK_DAYS_2, 21L)
         put(WINBACK_DAYS_3, 60L)
         put(PERSONAL_SLOT_LEAD_MINUTES, 45L)
-        put(PERSONAL_SLOT_REFRESH_DAYS, 7L)
         put(CONTEXT_TRIGGER_FREE_PERCENT, 15L)
         put(STORAGE_DROP_PERCENT, 20L)
         put(STORAGE_DROP_BOOST, 1.5)
@@ -94,8 +92,6 @@ class NotificationSettings private constructor(
     val rewardRatioTarget: Double get() = double(NotificationConfig.REWARD_RATIO_TARGET)
     val personalSlotLeadMinutes: Int
         get() = long(NotificationConfig.PERSONAL_SLOT_LEAD_MINUTES).toInt()
-    val personalSlotRefreshDays: Int
-        get() = long(NotificationConfig.PERSONAL_SLOT_REFRESH_DAYS).toInt()
     val contextTriggerFreePercent: Int
         get() = long(NotificationConfig.CONTEXT_TRIGGER_FREE_PERCENT).toInt()
     val storageDropPercent: Int get() = long(NotificationConfig.STORAGE_DROP_PERCENT).toInt()

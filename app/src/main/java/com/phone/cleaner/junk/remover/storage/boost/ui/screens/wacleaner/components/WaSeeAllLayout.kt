@@ -116,13 +116,28 @@ internal fun WaSeeAllLayout(
             },
         )
 
+        if (showDirectionTabs && !isLoading) {
+            WaDirectionTabs(
+                selected = direction,
+                receivedBytes = items.filterDirection(WaDirection.RECEIVED).sumOf { it.sizeInBytes },
+                sentBytes = items.filterDirection(WaDirection.SENT).sumOf { it.sizeInBytes },
+                onSelect = { selected ->
+                    if (selected != direction) {
+                        direction = selected
+                        selectedPaths.clear()
+                    }
+                },
+                modifier = Modifier.padding(top = 8.dp),
+            )
+        }
+
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
         ) {
             if (isLoading) {
-                WaSeeAllShimmer(isGrid = isGrid)
+                WaSeeAllShimmer(isGrid = isGrid, showDirectionTabs = showDirectionTabs)
             } else {
                 LazyVerticalGrid(
                     columns = GridCells.Fixed(GRID_COLUMNS),
@@ -131,25 +146,6 @@ internal fun WaSeeAllLayout(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(if (isGrid) 8.dp else 0.dp),
                 ) {
-                    item(key = "wa_summary", span = FullSpan) {
-                        WaSeeAllSummaryCard(type = type, items = items)
-                    }
-                    if (showDirectionTabs) {
-                        item(key = "wa_tabs", span = FullSpan) {
-                            WaDirectionTabs(
-                                selected = direction,
-                                receivedBytes = items.filterDirection(WaDirection.RECEIVED).sumOf { it.sizeInBytes },
-                                sentBytes = items.filterDirection(WaDirection.SENT).sumOf { it.sizeInBytes },
-                                onSelect = { selected ->
-                                    if (selected != direction) {
-                                        direction = selected
-                                        selectedPaths.clear()
-                                    }
-                                },
-                                modifier = Modifier.padding(top = 12.dp),
-                            )
-                        }
-                    }
                     if (visibleItems.isEmpty()) {
                         item(key = "wa_empty", span = FullSpan) {
                             WaSeeAllEmpty(type = type, modifier = Modifier.padding(top = 12.dp))
@@ -224,4 +220,3 @@ private fun LazyGridScope.fileRows(
         )
     }
 }
-

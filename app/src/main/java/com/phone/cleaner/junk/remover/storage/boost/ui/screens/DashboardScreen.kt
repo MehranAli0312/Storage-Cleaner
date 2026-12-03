@@ -1,7 +1,6 @@
 ﻿package com.phone.cleaner.junk.remover.storage.boost.ui.screens
 
 import android.Manifest
-import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -15,7 +14,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -28,7 +27,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.phone.cleaner.junk.remover.storage.boost.data.contact.ContactPermissionHelper
-import com.phone.cleaner.junk.remover.storage.boost.data.local.calendar.CalendarPermissionHelper
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChecker
 import com.phone.cleaner.junk.remover.storage.boost.notification.daily.NotificationPermissionStep
@@ -49,6 +47,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.LocalIn
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomSheet.ExitPopUp
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.NotificationConsentViewModel
 import com.phone.cleaner.junk.remover.storage.boost.widget.WidgetNavigation
+import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 
 @Composable
@@ -73,34 +72,37 @@ fun DashboardScreen(
         mutableStateOf(false)
     }
 
-    val calendarPermissionAttempted = rememberSaveable {
+    val mediaPermissionAttempted = rememberSaveable {
         mutableStateOf(false)
     }
 
-    val legacyStoragePermissionAttempted = rememberSaveable {
+    val audioPermissionAttempted = rememberSaveable {
         mutableStateOf(false)
     }
 
-    val legacyStorageLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions(),
-    ) {
-        legacyStoragePermissionAttempted.value = true
-        permissionManager.refresh()
+    val permissionAttempts = mapOf(
+        AppPermission.MediaAccess to mediaPermissionAttempted,
+        AppPermission.AudioAccess to audioPermissionAttempted,
+        AppPermission.ReadContacts to contactsPermissionAttempted,
+    )
+
+    val startupPermissionsRequested = rememberSaveable {
+        mutableStateOf(false)
     }
 
-    val contactsPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions(),
-    ) {
-        contactsPermissionAttempted.value = true
-        permissionManager.refresh()
+    fun onRuntimePermissionResult(permission: AppPermission) {
+        permissionAttempts.getValue(permission).value = true
+        permissionManager.completeRuntimeRequest(
+            permission = permission,
+            canAskAgain = activity != null && AppPermissionChecker.shouldRequestRuntime(
+                activity = activity,
+                permission = permission,
+                hasAttemptedRequest = true,
+            ),
+        )
     }
 
-    val calendarPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions(),
-    ) {
-        calendarPermissionAttempted.value = true
-        permissionManager.refresh()
-    }
+    val coroutineScope = rememberCoroutineScope()
 
     val notificationPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission(),
@@ -108,34 +110,91 @@ fun DashboardScreen(
         notificationViewModel.refreshPermission()
     }
 
+    fun requestStartupNotificationPermission() {
+        coroutineScope.launch {
+            if (notificationViewModel.startupPermissionStep() ==
+                NotificationPermissionStep.SYSTEM_DIALOG
+            ) {
+                notificationViewModel.markPermissionAsked()
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
+        }
+    }
+
+    val startupMediaPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions(),
+    ) {
+        mediaPermissionAttempted.value = true
+        permissionManager.refresh()
+        requestStartupNotificationPermission()
+    }
+
+    val mediaPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions(),
+    ) {
+        onRuntimePermissionResult(AppPermission.MediaAccess)
+    }
+
+    val audioPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions(),
+    ) {
+        onRuntimePermissionResult(AppPermission.AudioAccess)
+    }
+
+    val contactsPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions(),
+    ) {
+        onRuntimePermissionResult(AppPermission.ReadContacts)
+    }
+
+    fun launchRuntimePermissionRequest(permission: AppPermission): Boolean {
+        val canRequest = activity != null && AppPermissionChecker.shouldRequestRuntime(
+            activity = activity,
+            permission = permission,
+            hasAttemptedRequest = permissionAttempts.getValue(permission).value,
+        )
+        if (canRequest) {
+            when (permission) {
+                AppPermission.MediaAccess ->
+                    mediaPermissionLauncher.launch(StoragePermissionCompat.mediaPermissionRequest)
+
+                AppPermission.AudioAccess ->
+                    audioPermissionLauncher.launch(StoragePermissionCompat.requiredAudioPermissions)
+
+                AppPermission.ReadContacts ->
+                    contactsPermissionLauncher.launch(ContactPermissionHelper.readWritePermissions)
+            }
+        }
+        return canRequest
+    }
+
+    val pendingPermissionRequest by permissionManager.pendingRequest.collectAsStateWithLifecycle()
+
+    LaunchedEffect(pendingPermissionRequest) {
+        if (pendingPermissionRequest == null) return@LaunchedEffect
+        val permission = permissionManager.startPendingRequest() ?: return@LaunchedEffect
+        if (!launchRuntimePermissionRequest(permission)) {
+            permissionManager.completeRuntimeRequest(permission, canAskAgain = false)
+        }
+    }
+
     LaunchedEffect(Unit) {
         permissionManager.refresh()
     }
 
     LaunchedEffect(Unit) {
-        if (notificationViewModel.startupPermissionStep() ==
-            NotificationPermissionStep.SYSTEM_DIALOG
-        ) {
-            notificationViewModel.markPermissionAsked()
-            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        if (startupPermissionsRequested.value) return@LaunchedEffect
+        startupPermissionsRequested.value = true
+        if (StoragePermissionCompat.hasStorageAccess(context)) {
+            requestStartupNotificationPermission()
+        } else {
+            startupMediaPermissionLauncher.launch(StoragePermissionCompat.mediaPermissionRequest)
         }
     }
 
-    LaunchedEffect(permissionUiState.grantedPermissions[AppPermission.AllFilesAccess]) {
-        if (permissionUiState.isGranted(AppPermission.AllFilesAccess)) {
-            legacyStoragePermissionAttempted.value = false
-        }
-    }
-
-    LaunchedEffect(permissionUiState.grantedPermissions[AppPermission.ReadContacts]) {
-        if (permissionUiState.isGranted(AppPermission.ReadContacts)) {
-            contactsPermissionAttempted.value = false
-        }
-    }
-
-    LaunchedEffect(permissionUiState.grantedPermissions[AppPermission.CalendarAccess]) {
-        if (permissionUiState.isGranted(AppPermission.CalendarAccess)) {
-            calendarPermissionAttempted.value = false
+    LaunchedEffect(permissionUiState.grantedPermissions) {
+        permissionAttempts.forEach { (permission, attempted) ->
+            if (permissionUiState.isGranted(permission)) attempted.value = false
         }
     }
 
@@ -216,62 +275,11 @@ fun DashboardScreen(
     val isBottomBarRouteVisible = visibleRoutes.any { it in bottomBarRoutes }
     val shouldShowBottomBar = isBottomBarRouteVisible && visibleRoutes.all { it in bottomBarRoutes }
 
-
     val onPermissionGoClick: () -> Unit = {
-        if (navController.acceptNavigationClick()) {
-            when (permissionUiState.activePermission) {
-                AppPermission.AllFilesAccess -> {
-                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R &&
-                        activity != null &&
-                        AppPermissionChecker.shouldRequestLegacyStorageRuntime(
-                            activity = activity,
-                            hasAttemptedRequest = legacyStoragePermissionAttempted.value,
-                        )
-                    ) {
-                        legacyStorageLauncher.launch(StoragePermissionCompat.legacyStoragePermissions)
-                    } else {
-                        permissionManager.openPermissionSettings(context)
-                    }
-                }
-
-                AppPermission.ReadContacts -> {
-                    if (activity != null &&
-                        AppPermissionChecker.shouldRequestContactsRuntime(
-                            activity = activity,
-                            hasAttemptedRequest = contactsPermissionAttempted.value,
-                        )
-                    ) {
-                        contactsPermissionLauncher.launch(
-                            ContactPermissionHelper.readWritePermissions,
-                        )
-                    } else {
-                        permissionManager.openPermissionSettings(context)
-                    }
-                }
-
-                AppPermission.UsageAccess -> {
-                    permissionManager.openPermissionSettings(context)
-                }
-
-                AppPermission.NotificationAccess -> {
-                    permissionManager.openPermissionSettings(context)
-                }
-
-                AppPermission.CalendarAccess -> {
-                    if (activity != null &&
-                        AppPermissionChecker.shouldRequestCalendarRuntime(
-                            activity = activity,
-                            hasAttemptedRequest = calendarPermissionAttempted.value,
-                        )
-                    ) {
-                        calendarPermissionLauncher.launch(
-                            CalendarPermissionHelper.readWritePermissions,
-                        )
-                    } else {
-                        permissionManager.openPermissionSettings(context)
-                    }
-                }
-            }
+        if (navController.acceptNavigationClick() &&
+            !launchRuntimePermissionRequest(permissionUiState.activePermission)
+        ) {
+            permissionManager.openPermissionSettings(context)
         }
     }
 
@@ -323,7 +331,6 @@ fun DashboardScreen(
                     onBeforeNavigate = onBeforeBottomNavigate,
                 )
             }
-
         }
     }
 }

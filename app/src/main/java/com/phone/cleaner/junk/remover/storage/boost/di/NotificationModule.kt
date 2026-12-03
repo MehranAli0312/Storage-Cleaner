@@ -13,7 +13,7 @@ import org.koin.dsl.module
 val notificationModule = module {
 
     single { NotificationStateStore(androidContext()) }
-    single { NotificationSlotCalculator(androidContext()) }
+    single { NotificationSlotCalculator() }
     single { CleanerNotificationPoster(androidContext(), get()) }
 
     single {

@@ -11,7 +11,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.OnResumeEffect
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToCleanerProcessing
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.rememberCallerRoute
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models.DuplicateCopyKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models.toAudioScreenState
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.DuplicateAudioViewModel
 import org.koin.androidx.compose.koinViewModel
@@ -35,7 +34,6 @@ fun DuplicateAudioScreen(
 
     DuplicateCopyScreenContent(
         state = screenState,
-        kind = DuplicateCopyKind.AUDIO,
         selectedPaths = selectedPaths,
         keepBestShots = keepBestShots,
         titleRes = R.string.dup_audios,

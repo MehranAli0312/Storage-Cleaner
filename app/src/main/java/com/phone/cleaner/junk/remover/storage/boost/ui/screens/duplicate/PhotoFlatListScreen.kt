@@ -131,6 +131,7 @@ fun PhotoFlatListScreen(
                         selectedPaths = selectedPaths,
                         onToggle = viewModel::toggleSelection,
                         onPlay = onPlay,
+                        showSortChips = true,
                         onPreview = { path ->
                             navController.navigateOnClick(NavRoute.ImageViewerScreenRoute.createRoute(path))
                         },

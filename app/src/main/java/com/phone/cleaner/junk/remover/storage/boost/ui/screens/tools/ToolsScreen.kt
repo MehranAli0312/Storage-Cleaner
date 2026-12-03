@@ -1,11 +1,11 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -23,10 +23,8 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolMenuRowContent
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolSectionHeader
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toRows
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuSections
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.components.ToolWideCard
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.toolMenuItems
 
 @Composable
 fun ToolsScreen(
@@ -37,7 +35,7 @@ fun ToolsScreen(
     fun openFeature(route: String, featureName: String) {
         if (route.isNotEmpty() && navController.acceptNavigationClick()) {
             AppAnalytics.feature(featureName)
-            permissionManager.runWithRoute(route) {
+            permissionManager.requestForRoute(route) {
                 navController.navigate(route)
             }
         }
@@ -49,7 +47,6 @@ fun ToolsScreen(
     ) {
         AppBarMixTitle(
             text = AnnotatedString(stringResource(R.string.item_tool)),
-            subTitle = stringResource(R.string.tools_subtitle),
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_drawer),
@@ -66,22 +63,13 @@ fun ToolsScreen(
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            toolMenuSections.forEach { section ->
-                val rows = section.toRows()
-                item(key = "section_header_${section.titleRes}") {
-                    ToolSectionHeader(titleRes = section.titleRes)
-                }
-                itemsIndexed(
-                    items = rows,
-                    key = { _, row -> row.key },
-                ) { index, row ->
-                    ToolMenuRowContent(
-                        row = row,
-                        onItemClick = { item -> openFeature(item.route, item.featureName) },
-                        modifier = Modifier.padding(bottom = if (index == rows.lastIndex) 16.dp else 10.dp),
-                    )
-                }
+            items(toolMenuItems, key = { it.route }) { item ->
+                ToolWideCard(
+                    item = item,
+                    onClick = { openFeature(item.route, item.featureName) },
+                )
             }
         }
     }

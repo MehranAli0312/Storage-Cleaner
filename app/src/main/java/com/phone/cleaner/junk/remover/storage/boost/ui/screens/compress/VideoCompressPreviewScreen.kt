@@ -15,7 +15,6 @@ import androidx.navigation.NavHostController
 import com.example.common.showToast
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressPreviewLayout
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.components.CompressProgressDialog

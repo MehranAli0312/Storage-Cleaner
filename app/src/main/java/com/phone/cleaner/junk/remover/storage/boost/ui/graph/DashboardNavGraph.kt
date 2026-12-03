@@ -12,39 +12,50 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.aiSmart.AiSmartSc
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.appcleaner.AppCleanerScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar.InScreenBottomBarHost
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.processing.CleanerProcessingScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.FileCleanerScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.ContactsScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.backup.ContactBackupDetailScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.backup.ContactBackupsScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.duplicate.DuplicateContactEmailsScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.duplicate.DuplicateContactNamesScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.duplicate.DuplicateContactNumbersScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.AllContactsScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.ContactsWithoutNameScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.IncompleteContactNamesScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.list.IncompleteContactNumbersScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.HomeScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.junkcleaner.JunkCleanerScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.internetspeed.InternetSpeedTestScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.LocalizeScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.pro.ProScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.settings.SettingScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.success.SuccessScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.WAAudioSeeAllScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.WACleanerScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.WADocSeeAllScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.WASeeAllScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.category.ImageCategoryListScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.BlurPhotosScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.DuplicateAudioScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.DuplicateFileScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.DuplicatePhotoScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.DuplicateVideoScreen
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.RemoveDuplicateScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.ScreenshotPhotosScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.SimilarPhotoScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.TrashPhotosScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.image.ImageViewerScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.swipe.SwipeGalleryScreen
+import com.phone.cleaner.junk.remover.storage.boost.ui.screens.swipe.SwipeTrashScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.ToolsScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.AllVideosScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.ScreenRecordingsScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.SimilarVideoScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.video.VideoPlayerScreen
 import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
+import com.phone.cleaner.junk.remover.storage.boost.ui.vm.SwipeGalleryViewModel
+import org.koin.androidx.compose.koinViewModel
 
 @Composable
 fun DashboardNavGraph(
     navController: NavHostController,
 ) {
+    val swipeGalleryViewModel: SwipeGalleryViewModel = koinViewModel()
     NavHost(
         modifier = Modifier,
         navController = navController,
@@ -53,21 +64,20 @@ fun DashboardNavGraph(
         addHomeScreen(navController, this)
         addToolsScreen(navController, this)
         addAiSmartScreen(navController, this)
+        addSwipeScreens(navController, this, swipeGalleryViewModel)
         addSettingScreen(navController, this)
 
-        addJunkCleanerScreen(navController, this)
         addWACleanerScreen(navController, this)
         addWASeeAllScreen(navController, this)
         addWAAudioSeeAllScreen(navController, this)
-        addWADocSeeAllScreen(navController, this)
 
         addCleanerProcessingScreen(navController, this)
         addAppCleanerScreen(navController, this)
-
-        addFileCleanerScreen(navController, this)
+        addContactsScreen(navController, this)
+        addContactDetailScreens(navController, this)
+        addInternetSpeedTestScreen(navController, this)
 
         addImageCategoryListScreen(navController, this)
-        addRemoveDuplicateScreen(navController, this)
         addSimilarPhotoScreen(navController, this)
         addBlurPhotosScreen(navController, this)
         addDuplicatePhotoScreen(navController, this)
@@ -78,7 +88,6 @@ fun DashboardNavGraph(
         addDuplicateVideoScreen(navController, this)
         addSimilarVideoScreen(navController, this)
         addDuplicateAudioScreen(navController, this)
-        addDuplicateFileScreen(navController, this)
 
         addLanguageScreen(navController, this)
 
@@ -89,7 +98,25 @@ fun DashboardNavGraph(
         addDeletionSuccessScreen(navController, this)
         addVideoPlayerScreen(navController, this)
         addImageViewerScreen(navController, this)
+    }
+}
 
+private fun addSwipeScreens(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+    viewModel: SwipeGalleryViewModel,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.SwipeGalleryScreenRoute.route,
+    ) { backStackEntry ->
+        InScreenBottomBarHost(destination = backStackEntry.destination) {
+            SwipeGalleryScreen(navController = navController, viewModel = viewModel)
+        }
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.SwipeTrashScreenRoute.route,
+    ) {
+        SwipeTrashScreen(navController = navController, viewModel = viewModel)
     }
 }
 
@@ -139,16 +166,6 @@ private fun addSettingScreen(
     }
 }
 
-private fun addJunkCleanerScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.JunkCleanerScreenRoute.route
-    ) {
-        JunkCleanerScreen(navController)
-    }
-}
-
 private fun addWACleanerScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -182,16 +199,6 @@ private fun addWAAudioSeeAllScreen(
     }
 }
 
-private fun addWADocSeeAllScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.WADocSeeAllScreenRoute.route,
-    ) {
-        WADocSeeAllScreen(navController = navController)
-    }
-}
-
 private fun addCleanerProcessingScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -207,13 +214,81 @@ private fun addCleanerProcessingScreen(
     }
 }
 
-private fun addFileCleanerScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
+private fun addContactsScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
 ) {
     navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.FileCleanerScreenRoute.route,
+        route = NavRoute.ContactsScreenRoute.route,
     ) {
-        FileCleanerScreen(navController = navController)
+        ContactsScreen(navController = navController)
+    }
+}
+
+private fun addContactDetailScreens(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactDuplicateNamesScreenRoute.route,
+    ) {
+        DuplicateContactNamesScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactDuplicateNumbersScreenRoute.route,
+    ) {
+        DuplicateContactNumbersScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactDuplicateEmailsScreenRoute.route,
+    ) {
+        DuplicateContactEmailsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactIncompleteNamesScreenRoute.route,
+    ) {
+        IncompleteContactNamesScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactIncompleteNumbersScreenRoute.route,
+    ) {
+        IncompleteContactNumbersScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactWithoutNameScreenRoute.route,
+    ) {
+        ContactsWithoutNameScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactAllContactsScreenRoute.route,
+    ) {
+        AllContactsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactBackupContactsScreenRoute.route,
+    ) {
+        ContactBackupsScreen(navController = navController)
+    }
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.ContactBackupDetailScreenRoute.route,
+        arguments = listOf(navArgument("backupId") { type = NavType.StringType }),
+    ) { backStackEntry ->
+        val backupId = backStackEntry.arguments?.getString("backupId").orEmpty()
+        ContactBackupDetailScreen(
+            navController = navController,
+            backupId = java.net.URLDecoder.decode(backupId, "UTF-8"),
+        )
+    }
+}
+
+private fun addInternetSpeedTestScreen(
+    navController: NavHostController,
+    navGraphBuilder: NavGraphBuilder,
+) {
+    navGraphBuilder.addScreenWithTransitions(
+        route = NavRoute.InternetSpeedTestScreenRoute.route,
+    ) {
+        InternetSpeedTestScreen(navController = navController)
     }
 }
 
@@ -240,16 +315,6 @@ private fun addImageCategoryListScreen(
             navController = navController,
             categoryIdArg = categoryId,
         )
-    }
-}
-
-private fun addRemoveDuplicateScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.RemoveDuplicateScreenRoute.route
-    ) {
-        RemoveDuplicateScreen(navController = navController)
     }
 }
 
@@ -359,16 +424,6 @@ private fun addDuplicateAudioScreen(
     }
 }
 
-private fun addDuplicateFileScreen(
-    navController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(
-        route = NavRoute.DuplicateFileScreenRoute.route
-    ) {
-        DuplicateFileScreen(navController = navController)
-    }
-}
-
 private fun addLanguageScreen(
     navController: NavHostController, navGraphBuilder: NavGraphBuilder
 ) {
@@ -458,6 +513,7 @@ val bottomBarRoutes =
     setOf(
         NavRoute.HomeScreenRoute.route,
         NavRoute.AiSmartScreenRoute.route,
+        NavRoute.SwipeGalleryScreenRoute.route,
         NavRoute.CompressDashboardScreenRoute.route,
         NavRoute.CompressGraphRoute.route,
         NavRoute.ToolsScreenRoute.route

@@ -24,7 +24,6 @@ class NotificationPlannerWorker(
         } catch (_: Exception) {
         } finally {
             if (shouldReschedule) {
-                // REPLACE would cancel this running worker, since it holds the same unique name.
                 runCatching { scheduler.schedulePlanner(ExistingWorkPolicy.APPEND_OR_REPLACE) }
             }
         }

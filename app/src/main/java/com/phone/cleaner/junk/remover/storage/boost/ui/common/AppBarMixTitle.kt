@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 @Composable
 fun AppBarMixTitle(
     text: AnnotatedString,
-    subTitle: String,
+    subTitle: String? = null,
     modifier: Modifier = Modifier,
     mContainerColor: Color = MaterialTheme.colorScheme.surface,
     mTitleColor: Color = MaterialTheme.colorScheme.onSurface,
@@ -48,15 +48,17 @@ fun AppBarMixTitle(
                     modifier = modifier
 
                 )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = subTitle,
-                    style = MaterialTheme.typography.labelMedium.copy(
-                        color = mSubTitleColor
-                    ),
-                    modifier = modifier
+                if (subTitle != null) {
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = subTitle,
+                        style = MaterialTheme.typography.labelMedium.copy(
+                            color = mSubTitleColor
+                        ),
+                        modifier = modifier
 
-                )
+                    )
+                }
             }
         },
         navigationIcon = {

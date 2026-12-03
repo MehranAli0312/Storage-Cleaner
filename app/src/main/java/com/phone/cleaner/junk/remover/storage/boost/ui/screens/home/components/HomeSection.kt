@@ -28,7 +28,7 @@ fun HomeSection(
     modifier: Modifier = Modifier,
     @DrawableRes iconRes: Int? = null,
     subtitle: String? = null,
-    contentSpacing: Dp = 12.dp,
+    contentSpacing: Dp = 8.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(

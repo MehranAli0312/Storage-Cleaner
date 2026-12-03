@@ -21,7 +21,6 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaEntity
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.data.docIconRes
 import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
 import java.io.File
 
@@ -78,12 +77,6 @@ internal fun WaEntityThumb(
 
             WhatsAppMediaType.AUDIO -> Image(
                 painter = painterResource(R.drawable.ic_audio),
-                contentDescription = entity.name,
-                modifier = Modifier.size(size * ICON_FRACTION),
-            )
-
-            WhatsAppMediaType.DOCUMENT -> Image(
-                painter = painterResource(docIconRes(File(entity.path).extension.lowercase())),
                 contentDescription = entity.name,
                 modifier = Modifier.size(size * ICON_FRACTION),
             )

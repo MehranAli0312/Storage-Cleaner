@@ -88,10 +88,6 @@ fun getWhatsAppMediaFolders(): Map<WhatsAppMediaType, List<WhatsAppMediaFolder>>
             WhatsAppMediaFolder("$basePath/WhatsApp Video", isSent = false),
             WhatsAppMediaFolder("$basePath/WhatsApp Video/Sent", isSent = true)
         ),
-        WhatsAppMediaType.DOCUMENT to listOf(
-            WhatsAppMediaFolder("$basePath/WhatsApp Documents", isSent = false),
-            WhatsAppMediaFolder("$basePath/WhatsApp Documents/Sent", isSent = true)
-        )
     )
 }
 
@@ -128,17 +124,9 @@ fun isEligibleWhatsAppFile(
     mediaType: WhatsAppMediaType,
     trustMediaStoreType: Boolean
 ): Boolean {
-    if (trustMediaStoreType && mediaType != WhatsAppMediaType.DOCUMENT) return true
+    if (trustMediaStoreType) return true
     return matchesWhatsAppMediaType(file, mediaType)
 }
-
-val ALLOWED_DOCUMENT_EXTENSIONS = setOf(
-    "pdf",
-    "doc", "docx",
-    "xls", "xlsx",
-    "ppt", "pptx",
-    "txt",
-)
 
 fun matchesWhatsAppMediaType(file: File, mediaType: WhatsAppMediaType): Boolean {
     val mime = resolveMimeType(file)
@@ -146,7 +134,6 @@ fun matchesWhatsAppMediaType(file: File, mediaType: WhatsAppMediaType): Boolean 
         WhatsAppMediaType.IMAGE -> mime?.startsWith("image/") == true
         WhatsAppMediaType.AUDIO -> mime?.startsWith("audio/") == true
         WhatsAppMediaType.VIDEO -> mime?.startsWith("video/") == true
-        WhatsAppMediaType.DOCUMENT -> file.extension.lowercase() in ALLOWED_DOCUMENT_EXTENSIONS
     }
 }
 
@@ -193,37 +180,5 @@ private fun sniffMimeType(file: File): String? {
         }
     } catch (_: Exception) {
         null
-    }
-}
-
-enum class DocumentType {
-    PDF, WORD, EXCEL, POWERPOINT, TEXT, HTML
-}
-
-fun resolveDocumentType(fileName: String, mimeType: String?): DocumentType? {
-    mimeType?.mimeTypeToDocumentType()?.let { return it }
-    return fileName.extensionToDocumentType()
-}
-
-fun String.mimeTypeToDocumentType(): DocumentType? = when {
-    contains("pdf") -> DocumentType.PDF
-    contains("msword") || contains("wordprocessingml") -> DocumentType.WORD
-    contains("ms-excel") || contains("spreadsheetml") -> DocumentType.EXCEL
-    contains("ms-powerpoint") || contains("presentationml") -> DocumentType.POWERPOINT
-    contains("text/plain") || contains("text/xml") || contains("application/xml") -> DocumentType.TEXT
-    contains("html") || contains("xhtml") -> DocumentType.HTML
-    else -> null
-}
-fun String.extensionToDocumentType(): DocumentType? {
-    val ext = substringAfterLast('.', "").lowercase()
-    if (ext.isEmpty()) return null
-    return when (ext) {
-        "pdf" -> DocumentType.PDF
-        "doc", "docx" -> DocumentType.WORD
-        "xls", "xlsx" -> DocumentType.EXCEL
-        "ppt", "pptx" -> DocumentType.POWERPOINT
-        "txt", "xml" -> DocumentType.TEXT
-        "html", "htm", "xhtml" -> DocumentType.HTML
-        else -> null
     }
 }

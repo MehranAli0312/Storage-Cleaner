@@ -52,7 +52,7 @@ val SurfaceBarDark = Color(0xFF0F1216)
 
 val BackgroundDark = Color(0xFF080B0F)
 
-val CardBackgroundDark = Color(0xFF181E23)
+val CardBackgroundDark = Color(0xFF252C31)
 val StrokeColorDark = Color(0xFF35383F)
 val TextColorDark = Color(0xFFFFFFFF)
 val CardBorderDark = Color(0xFF36383F)
@@ -130,9 +130,4 @@ val Icon3DCoralStart = Color(0xFFFFB46B)
 val Icon3DCoralDepth = Color(0xFFC2530A)
 val Icon3DCoralShade = Color(0xFF8A3A05)
 
-val FixLuxuryNight = Color(0xFF1B1464)
-val FixLuxuryIndigo = Color(0xFF4A2BD6)
-val FixLuxuryViolet = Color(0xFF9B4DFF)
-val FixLuxuryGold = Color(0xFFFFE7A3)
-val PremiumFeatureAccent = Color(0xFF6B59FF)
 val FixStepDepth = Color(0xFF3A1FA8)

@@ -1,17 +1,7 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.data
 
-import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.WhatsAppMediaEntity
 import com.phone.cleaner.junk.remover.storage.boost.util.states.WhatsAppMediaLoadingState
-
-internal fun docIconRes(ext: String): Int = when (ext) {
-    "pdf" -> R.drawable.ic_pdf
-    "ppt", "pptx" -> R.drawable.ic_ppt
-    "xls", "xlsx" -> R.drawable.ic_xl
-    "doc", "docx" -> R.drawable.ic_doc
-    "txt" -> R.drawable.ic_text
-    else -> R.drawable.ic_files_sample
-}
 
 internal fun WhatsAppMediaLoadingState.allItems(): List<WhatsAppMediaEntity> = when (this) {
     is WhatsAppMediaLoadingState.Success -> received + sent
@@ -21,4 +11,3 @@ internal fun WhatsAppMediaLoadingState.allItems(): List<WhatsAppMediaEntity> = w
 
 internal fun WhatsAppMediaLoadingState.isLoading(): Boolean =
     this is WhatsAppMediaLoadingState.Loading || this is WhatsAppMediaLoadingState.Idle
-

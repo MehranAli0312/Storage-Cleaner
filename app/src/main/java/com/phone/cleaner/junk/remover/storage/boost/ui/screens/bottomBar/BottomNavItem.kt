@@ -3,7 +3,6 @@ package com.phone.cleaner.junk.remover.storage.boost.ui.screens.bottomBar
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 
-
 sealed class BottomNavItem(
     val title: Int,
     val icon: Int,
@@ -22,6 +21,13 @@ sealed class BottomNavItem(
         icon = R.drawable.ai_sort,
         iconFilled = R.drawable.ai_sort_filled,
         route = NavRoute.AiSmartScreenRoute.route
+    )
+
+    data object SwipeItem : BottomNavItem(
+        title = R.string.item_swipe,
+        icon = R.drawable.ic_swipe,
+        iconFilled = R.drawable.ic_swipe_filled,
+        route = NavRoute.SwipeGalleryScreenRoute.route
     )
 
     data object CompressItem : BottomNavItem(
@@ -43,6 +49,7 @@ sealed class BottomNavItem(
         val ordered: List<BottomNavItem> = listOf(
             HomeItem,
             AiSmartItem,
+            SwipeItem,
             CompressItem,
             ToolItem,
         )

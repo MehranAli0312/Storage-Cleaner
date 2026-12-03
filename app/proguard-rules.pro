@@ -27,7 +27,4 @@
 
 -keep class com.phone.cleaner.junk.remover.storage.boost.widget.** { *; }
 
-
-# media3 classes ko merge hone se roko (LogSessionId crash on API < 31, androidx/media#2535).
-# allowshrinking/allowobfuscation: unused classes hat'ti rahen aur naam obfuscate hote rahen.
 -keep,allowshrinking,allowobfuscation class androidx.media3.**

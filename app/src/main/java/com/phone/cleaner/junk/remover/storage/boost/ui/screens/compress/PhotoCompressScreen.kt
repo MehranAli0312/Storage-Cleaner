@@ -37,7 +37,7 @@ fun PhotoCompressScreen(
     val context = LocalContext.current
     val permissionUiState by LocalAppPermissionManager.current.uiState
         .collectAsStateWithLifecycle()
-    val hasPermission = permissionUiState.isGranted(AppPermission.AllFilesAccess)
+    val hasPermission = permissionUiState.isGranted(AppPermission.MediaAccess)
 
     LaunchedEffect(hasPermission) {
         vm.loadGroups(context)

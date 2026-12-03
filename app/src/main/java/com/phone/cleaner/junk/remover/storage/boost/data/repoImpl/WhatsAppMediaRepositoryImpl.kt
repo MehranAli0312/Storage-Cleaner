@@ -24,8 +24,6 @@ class WhatsAppMediaRepositoryImpl(
 
     override fun getVideos(): Flow<WhatsAppMediaEntity> = mediaOf(WhatsAppMediaType.VIDEO)
 
-    override fun getDocuments(): Flow<WhatsAppMediaEntity> = mediaOf(WhatsAppMediaType.DOCUMENT)
-
     private fun mediaOf(mediaType: WhatsAppMediaType): Flow<WhatsAppMediaEntity> = flow {
         snapshot()
             .filter { it.mediaType == mediaType }

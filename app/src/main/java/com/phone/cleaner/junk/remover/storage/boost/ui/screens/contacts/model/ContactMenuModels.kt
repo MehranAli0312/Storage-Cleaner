@@ -65,14 +65,6 @@ val contactMenuSectionDefinitions: List<ContactMenuSectionDefinition> = listOf(
                 iconRes = R.drawable.ic_contact_duplicate_numbers,
                 palette = Icon3DPalette.Violet,
             ),
-            ContactMenuItemDefinition(
-                id = ContactMenuEntryId.DUPLICATE_EMAILS,
-                titleRes = R.string.contact_duplicate_emails,
-                route = NavRoute.ContactDuplicateEmailsScreenRoute.route,
-                countLabel = ContactCountLabel.Groups,
-                iconRes = R.drawable.ic_contact_duplicate_emails,
-                palette = Icon3DPalette.Rose,
-            ),
         ),
     ),
     ContactMenuSectionDefinition(

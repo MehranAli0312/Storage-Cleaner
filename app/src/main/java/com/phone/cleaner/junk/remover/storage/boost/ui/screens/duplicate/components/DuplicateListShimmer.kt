@@ -42,9 +42,9 @@ private const val HERO_CAPTION_ALPHA = 0.85f
 
 @Composable
 internal fun DuplicateListShimmer(
-    gradient: List<Color>,
     cardSkeleton: @Composable (Shimmer) -> Unit,
     modifier: Modifier = Modifier,
+    gradient: List<Color>? = null,
 ) {
     val shimmer = rememberAppShimmer(ShimmerBounds.Window)
     LazyColumn(
@@ -53,7 +53,9 @@ internal fun DuplicateListShimmer(
         verticalArrangement = Arrangement.spacedBy(16.dp),
         userScrollEnabled = false,
     ) {
-        item(key = "hero") { HeroSkeleton(gradient = gradient, shimmer = shimmer) }
+        if (gradient != null) {
+            item(key = "hero") { HeroSkeleton(gradient = gradient, shimmer = shimmer) }
+        }
         item(key = "smart") { SmartSelectSkeleton(shimmer = shimmer) }
         items(count = SKELETON_CARD_COUNT, key = { "card_$it" }) { cardSkeleton(shimmer) }
     }

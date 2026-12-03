@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.duplicate.models
 
 import androidx.compose.runtime.Immutable
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.filecleaner.models.FileTypeStyle
 
 @Immutable
 internal data class DuplicateCopyGroupItem(

@@ -80,14 +80,14 @@ fun HomeScreen(
     var storageSpecs by remember { mutableStateOf<StorageSpecs?>(null) }
     val permissionManager = LocalAppPermissionManager.current
     val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
-    val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
+    val hasMediaAccess = permissionUiState.isGranted(AppPermission.MediaAccess)
     val scrollState = rememberScrollState()
 
     OnResumeEffect {
         storageScope.launch { storageSpecs = getDeviceInfo.storageSpecs() }
     }
 
-    LaunchedEffect(hasAllFilesAccess) {
+    LaunchedEffect(hasMediaAccess) {
         similarPhotoViewModel.loadGroups(context)
         duplicatePhotoViewModel.loadGroups(context)
         screenshotPhotosViewModel.loadGroups(context)
@@ -145,7 +145,6 @@ fun HomeScreen(
                     append(stringResource(R.string.splash_brand_cleaner))
                 }
             },
-            subTitle = stringResource(R.string.home_sub_title),
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_drawer),
@@ -176,7 +175,6 @@ fun HomeScreen(
             HomeSection(
                 title = stringResource(R.string.home_section_photos),
                 iconRes = R.drawable.ic_section_photo_cleanup,
-                contentSpacing = 6.dp,
             ) {
                 HomePhotoCleanupGrid(
                     similarCardState = similarCardState,
@@ -199,7 +197,6 @@ fun HomeScreen(
             HomeSection(
                 title = stringResource(R.string.home_section_videos),
                 iconRes = R.drawable.ic_section_video_cleanup,
-                contentSpacing = 6.dp,
             ) {
                 HomeVideoCleanupGrid(
                     allVideosCardState = allVideosCardState,
@@ -219,5 +216,4 @@ fun HomeScreen(
             Spacer(modifier = Modifier.size(12.dp))
         }
     }
-
 }

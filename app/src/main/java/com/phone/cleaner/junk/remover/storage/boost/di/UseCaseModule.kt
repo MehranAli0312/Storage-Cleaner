@@ -8,65 +8,34 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.contact.usecase.GetCo
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.usecase.GetContactHubCountsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.usecase.ListContactBackupsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.contact.usecase.RestoreContactBackupUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AllDocumentsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppsUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppUsageUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDataUsageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDeviceInfoUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteCalendarEventsUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetCalendarEventsUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ProcessManagerPreferencesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DeleteFilesUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetMediaFilesUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.AppCacheUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.BrowserDataUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CheckInternetConnectivityUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.DiagnoseFixMyPhoneUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.RunSpeedTestUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.CleanSelectedJunkUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.LanguageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.SplashStatusUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.JunkTreeScanUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.RateUsUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.ThemeUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.WhatsAppMediaUseCase
 import org.koin.dsl.module
 
 val useCaseModule = module {
-    factory { AllDocumentsUseCase(get()) }
     factory { SplashStatusUseCase(get()) }
     factory { LanguageUseCase(get()) }
     factory { ThemeUseCase(get()) }
     factory { RateUsUseCase(get()) }
-    factory { ProcessManagerPreferencesUseCase(get()) }
 
-    factory { GetCalendarEventsUseCase(get()) }
-    factory { DeleteCalendarEventsUseCase(get()) }
-
-    factory { AppCacheUseCase(get()) }
-    factory { BrowserDataUseCase(get()) }
-    factory { CleanSelectedJunkUseCase(get()) }
-    factory { JunkTreeScanUseCase(get()) }
     factory { GetMediaFilesUseCase(get()) }
     factory { DeleteFilesUseCase(get()) }
     factory { WhatsAppMediaUseCase(get()) }
 
     factory { GetAppsUseCase(repository = get()) }
-    factory { GetAppUsageUseCase(get()) }
-    factory { GetDataUsageUseCase(get()) }
     factory { GetDeviceInfoUseCase(get()) }
 
     factory { CheckInternetConnectivityUseCase(get()) }
 
-    factory {
-        DiagnoseFixMyPhoneUseCase(
-            getDeviceInfoUseCase = get(),
-            getAppUsageUseCase = get(),
-            getDataUsageUseCase = get(),
-            getAppsUseCase = get(),
-            checkInternetConnectivityUseCase = get(),
-        )
-    }
     factory { RunSpeedTestUseCase(get()) }
 
     factory { GetContactFeatureUseCase(get()) }

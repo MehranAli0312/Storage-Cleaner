@@ -1,23 +1,9 @@
 package com.phone.cleaner.junk.remover.storage.boost.notification.daily
 
-import android.app.ActivityManager
-import android.app.usage.StorageStatsManager
-import android.content.Context
-import android.os.Build
-import android.os.Process
-import android.os.storage.StorageManager
-import com.phone.cleaner.junk.remover.storage.boost.data.local.notification.NotificationCountStore
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.NetworkType
-import com.phone.cleaner.junk.remover.storage.boost.domain.models.UsagePeriod
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetAppsUseCase
-import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDataUsageUseCase
 import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.GetDeviceInfoUseCase
-import com.phone.cleaner.junk.remover.storage.boost.permission.UsageAccessHelper
-import com.phone.cleaner.junk.remover.storage.boost.util.usage.UsageDayFactory
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.util.concurrent.TimeUnit
 
 class CheapSignalCollector(
     private val getDeviceInfoUseCase: GetDeviceInfoUseCase,

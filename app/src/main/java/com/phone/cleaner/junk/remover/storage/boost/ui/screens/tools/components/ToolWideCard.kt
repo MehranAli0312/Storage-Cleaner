@@ -24,7 +24,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.tileCardSurface
 import com.phone.cleaner.junk.remover.storage.boost.ui.models.Icon3DGlyphFit
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.tools.model.ToolMenuItem
 
-private val WideCardShape = RoundedCornerShape(22.dp)
+private val WideCardShape = RoundedCornerShape(12.dp)
 
 @Composable
 fun ToolWideCard(
@@ -37,12 +37,13 @@ fun ToolWideCard(
             .fillMaxWidth()
             .bounceClick(onClick = onClick)
             .tileCardSurface(WideCardShape)
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(start = 12.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon3D(
             iconRes = item.glyphRes,
             palette = item.palette,
+            size = 35.dp,
             glyphFit = Icon3DGlyphFit.FullFace,
         )
         Spacer(Modifier.width(12.dp))

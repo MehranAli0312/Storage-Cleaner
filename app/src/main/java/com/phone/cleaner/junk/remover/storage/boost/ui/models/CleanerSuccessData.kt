@@ -21,10 +21,10 @@ val successItems = listOf(
         palette = Icon3DPalette.Mint,
     ),
     CleanerSuccessItem(
-        titleRes = R.string.file_cleaner,
-        descriptionRes = R.string.file_cleaner_desc,
-        route = NavRoute.FileCleanerScreenRoute.route,
-        glyphRes = R.drawable.ic_tool_glyph_file_cleaner,
-        palette = Icon3DPalette.Sky,
+        titleRes = R.string.dup_audios,
+        descriptionRes = R.string.tool_remove_duplicate_desc,
+        route = NavRoute.DuplicateAudioScreenRoute.route,
+        glyphRes = R.drawable.ic_tool_glyph_remove_duplicate,
+        palette = Icon3DPalette.Rose,
     ),
 )

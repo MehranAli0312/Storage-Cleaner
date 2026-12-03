@@ -43,13 +43,10 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.screens.wacleaner.models.
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppTheme
 import com.phone.cleaner.junk.remover.storage.boost.util.WhatsAppMediaType
 import com.phone.cleaner.junk.remover.storage.boost.util.formatStorageSize
-import java.io.File
 import java.util.Locale
 
 private val RowHighlightShape = RoundedCornerShape(18.dp)
-private val DocBadgeShape = RoundedCornerShape(12.dp)
 private val ListCornerRadius = 24.dp
-internal const val MAX_EXTENSION_LENGTH = 4
 
 @Composable
 internal fun WaMediaTile(
@@ -84,18 +81,8 @@ internal fun WaFileRow(
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val locale = ConfigurationCompat.getLocales(LocalConfiguration.current)[0] ?: Locale.getDefault()
-    val extension = File(entity.path).extension.uppercase(Locale.ROOT).take(MAX_EXTENSION_LENGTH)
     val date = entity.shortDate(locale)
-    val meta = when (entity.mediaType) {
-        WhatsAppMediaType.DOCUMENT -> stringResource(
-            R.string.wa_file_meta,
-            extension,
-            stringResource(if (entity.isSent) R.string.wa_sent else R.string.wa_received),
-            date,
-        )
-
-        else -> entity.durationLabel?.let { stringResource(R.string.wa_group_meta, it, date) } ?: date
-    }
+    val meta = entity.durationLabel?.let { stringResource(R.string.wa_group_meta, it, date) } ?: date
     Box(
         modifier = modifier
             .fillMaxWidth()
@@ -115,11 +102,7 @@ internal fun WaFileRow(
                 .padding(horizontal = 10.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (entity.mediaType == WhatsAppMediaType.DOCUMENT) {
-                DocBadge(extension = extension)
-            } else {
-                AudioBadge(entity = entity)
-            }
+            AudioBadge(entity = entity)
             Spacer(modifier = Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -180,41 +163,6 @@ private fun AudioBadge(entity: WhatsAppMediaEntity) {
                 modifier = Modifier.size(8.dp),
             )
         }
-    }
-}
-
-@Composable
-internal fun DocBadge(extension: String) {
-    val (background, content) = docBadgeColors(extension)
-    Box(
-        modifier = Modifier
-            .size(width = 44.dp, height = 46.dp)
-            .clip(DocBadgeShape)
-            .background(background),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = extension,
-            style = MaterialTheme.typography.labelSmall.copy(
-                fontSize = 10.5.sp,
-                fontWeight = FontWeight.Black,
-                color = content,
-            ),
-            maxLines = 1,
-        )
-    }
-}
-
-@Composable
-private fun docBadgeColors(extension: String): Pair<Color, Color> {
-    val colors = AppTheme.extendedColors
-    val error = MaterialTheme.colorScheme.error
-    return when (extension) {
-        "PDF" -> error.copy(alpha = 0.12f) to error
-        "XLS", "XLSX", "CSV" -> colors.softAccentGreen to colors.onSoftAccentGreen
-        "DOC", "DOCX", "TXT" -> colors.softAccent to colors.onSoftAccent
-        "PPT", "PPTX" -> colors.softAccentOrange to colors.onSoftAccentOrange
-        else -> colors.mutedBackground to MaterialTheme.colorScheme.onSurfaceVariant
     }
 }
 

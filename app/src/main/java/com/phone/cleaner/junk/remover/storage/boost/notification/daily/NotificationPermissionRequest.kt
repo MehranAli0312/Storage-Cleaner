@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.provider.Settings
-import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionGuide
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionSettingsLauncher
 import com.phone.cleaner.junk.remover.storage.boost.permission.PermissionSettingsRequest
 
@@ -33,7 +32,6 @@ object NotificationPermissionRequest {
                     intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                         .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-                    guide = PermissionGuide.AppNotifications,
                 ),
             ),
         )

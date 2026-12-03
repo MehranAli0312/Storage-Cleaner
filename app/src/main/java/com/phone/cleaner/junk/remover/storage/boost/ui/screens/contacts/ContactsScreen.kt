@@ -1,7 +1,5 @@
 package com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts
 
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -15,9 +13,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -28,18 +23,12 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.data.contact.ContactPermissionHelper
-import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
-import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermissionChecker
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.common.getActivity
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
-import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateOnClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactMenuSectionContent
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactPermissionRequiredContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactSectionHeader
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactSummaryCard
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.contacts.components.ContactsHubMessage
@@ -54,44 +43,17 @@ fun ContactsScreen(
     viewModel: ContactsHubViewModel = koinViewModel(),
 ) {
     val context = LocalContext.current
-    val activity = getActivity()
     val permissionManager = LocalAppPermissionManager.current
-    val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-
-    var contactsPermissionAttempted by rememberSaveable { mutableStateOf(false) }
-
-    val contactsPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestMultiplePermissions(),
-    ) {
-        contactsPermissionAttempted = true
-        permissionManager.refresh()
-    }
-
-    LaunchedEffect(permissionUiState.grantedPermissions[AppPermission.ReadContacts]) {
-        if (AppPermissionChecker.isGranted(context, AppPermission.ReadContacts)) {
-            contactsPermissionAttempted = false
-        }
-        viewModel.loadHub(context)
-    }
 
     LifecycleResumeEffect(Unit) {
         viewModel.loadHub(context)
         onPauseOrDispose { }
     }
 
-    fun onAllowAccessClick() {
-        if (navController.acceptNavigationClick()) {
-            if (activity != null &&
-                AppPermissionChecker.shouldRequestContactsRuntime(
-                    activity = activity,
-                    hasAttemptedRequest = contactsPermissionAttempted,
-                )
-            ) {
-                contactsPermissionLauncher.launch(ContactPermissionHelper.readWritePermissions)
-            } else {
-                permissionManager.openPermissionSettings(context, AppPermission.ReadContacts)
-            }
+    LaunchedEffect(uiState) {
+        if (uiState is ContactsHubUiState.PermissionRequired) {
+            navController.popBackStack()
         }
     }
 
@@ -104,23 +66,17 @@ fun ContactsScreen(
             subTitle = stringResource(R.string.contacts_subtitle),
             navItem = {
                 Icon(
-                    painter = painterResource(R.drawable.ic_menu_drawer),
-                    contentDescription = stringResource(R.string.item_settings),
+                    painter = painterResource(R.drawable.ic_back),
+                    contentDescription = stringResource(R.string.back),
                     tint = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.bounceClick {
-                        navController.navigateOnClick(NavRoute.SettingScreenRoute.route)
-                    },
+                    modifier = Modifier.bounceClick { navController.popBackStackOnClick() },
                 )
             },
             menuItems = {},
         )
 
         when (val state = uiState) {
-            is ContactsHubUiState.PermissionRequired -> {
-                ContactPermissionRequiredContent(
-                    onAllowAccessClick = ::onAllowAccessClick,
-                )
-            }
+            is ContactsHubUiState.PermissionRequired -> Unit
 
             is ContactsHubUiState.Error -> {
                 ContactsHubMessage(message = state.message)

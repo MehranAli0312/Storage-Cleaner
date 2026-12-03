@@ -7,5 +7,4 @@ interface WhatsAppMediaRepository {
     fun getImages(): Flow<WhatsAppMediaEntity>
     fun getAudios(): Flow<WhatsAppMediaEntity>
     fun getVideos(): Flow<WhatsAppMediaEntity>
-    fun getDocuments(): Flow<WhatsAppMediaEntity>
 }

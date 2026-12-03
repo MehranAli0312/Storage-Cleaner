@@ -106,7 +106,7 @@ class InternetSpeedRepositoryImpl : InternetSpeedRepository {
         val uploadBody = object : RequestBody() {
             override fun contentType() = UPLOAD_MEDIA_TYPE
 
-            override fun contentLength() = UPLOAD_BYTES.toLong()
+            override fun contentLength() = UPLOAD_BYTES
 
             override fun writeTo(sink: BufferedSink) {
                 val buffer = ByteArray(BUFFER_SIZE)
@@ -138,7 +138,7 @@ class InternetSpeedRepositoryImpl : InternetSpeedRepository {
             if (!response.isSuccessful) {
                 throw IOException("Upload test failed: ${response.code}")
             }
-            response.body?.close()
+            response.body.close()
         }
         val endTime = System.nanoTime()
         return calculateMbps(UPLOAD_BYTES, startTime, endTime)

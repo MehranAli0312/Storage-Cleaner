@@ -11,6 +11,4 @@ data class WaMediaGroup(
     val isLoading: Boolean,
 ) {
     val totalBytes: Long = items.sumOf { it.sizeInBytes }
-    val sentBytes: Long = items.filter { it.isSent }.sumOf { it.sizeInBytes }
-    val receivedBytes: Long = totalBytes - sentBytes
 }

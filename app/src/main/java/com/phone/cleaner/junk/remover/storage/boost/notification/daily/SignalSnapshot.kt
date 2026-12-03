@@ -8,12 +8,7 @@ enum class SignalUnit { BYTES, COUNT, PERCENT }
 
 enum class SignalType(val unit: SignalUnit, val isHeavy: Boolean) {
     FREE_STORAGE_PERCENT(SignalUnit.PERCENT, isHeavy = false),
-    APP_CACHE_BYTES(SignalUnit.BYTES, isHeavy = false),
     RAM_USED_PERCENT(SignalUnit.PERCENT, isHeavy = false),
-    BLOCKED_NOTIFICATIONS_WEEK(SignalUnit.COUNT, isHeavy = false),
-    DATA_USAGE_PERCENT(SignalUnit.PERCENT, isHeavy = false),
-    UNUSED_APPS_COUNT(SignalUnit.COUNT, isHeavy = false),
-    JUNK_TOTAL_BYTES(SignalUnit.BYTES, isHeavy = true),
     DUPLICATE_PHOTO_COUNT(SignalUnit.COUNT, isHeavy = true),
     SCREENSHOT_COUNT(SignalUnit.COUNT, isHeavy = true),
     WHATSAPP_MEDIA_BYTES(SignalUnit.BYTES, isHeavy = true),
@@ -38,9 +33,6 @@ data class SignalReading(
 
         fun ofCount(type: SignalType, count: Int, atMs: Long) =
             SignalReading(type, count.toDouble(), 0L, count, atMs)
-
-        fun ofPercent(type: SignalType, percent: Int, atMs: Long) =
-            SignalReading(type, percent.toDouble(), 0L, percent, atMs)
     }
 }
 

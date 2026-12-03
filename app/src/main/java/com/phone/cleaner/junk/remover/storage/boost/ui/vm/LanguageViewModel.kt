@@ -29,8 +29,6 @@ class LanguageViewModel(private val languageUseCase: LanguageUseCase) : ViewMode
         }
     }
 
-    // AppCompat applies the locale to resources and number formatting together, persists it
-    // across restarts, and recreates the activity, so we only call it when the language differs.
     fun applyLanguage(languageCode: String) {
         val requested = Locale.forLanguageTag(languageCode).withLatinDigits()
         val appLocales = AppCompatDelegate.getApplicationLocales()

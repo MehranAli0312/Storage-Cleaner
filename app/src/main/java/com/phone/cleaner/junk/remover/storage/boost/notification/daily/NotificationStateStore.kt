@@ -1,7 +1,6 @@
 package com.phone.cleaner.junk.remover.storage.boost.notification.daily
 
 import android.content.Context
-import androidx.annotation.VisibleForTesting
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
@@ -165,34 +164,10 @@ class NotificationStateStore(private val context: Context) {
         }
     }
 
-    suspend fun recordPersonalSlot(hour: Int, computedAt: Long) {
-        context.applicationContext.dataStore.edit { preferences ->
-            preferences[Keys.PERSONAL_SLOT_HOUR] = hour
-            preferences[Keys.PERSONAL_SLOT_COMPUTED_AT] = computedAt
-        }
-    }
-
     suspend fun recordFreeBytesSample(freeBytes: Long, atMs: Long) {
         context.applicationContext.dataStore.edit { preferences ->
             preferences[Keys.FREE_BYTES_EARLIER] = freeBytes
             preferences[Keys.FREE_BYTES_SAMPLED_AT] = atMs
-        }
-    }
-
-    @VisibleForTesting
-    suspend fun prepareForTesting(installedAtMs: Long, firstWeekStep: Int) {
-        context.applicationContext.dataStore.edit { preferences ->
-            preferences[Keys.INSTALLED_AT] = installedAtMs
-            preferences[Keys.FIRST_WEEK_STEP] = firstWeekStep
-            preferences[Keys.LAST_SENT_AT] = 0L
-            preferences[Keys.RECENT_SENDS] = ""
-            preferences[Keys.CANDIDATE_LAST_SENT] = ""
-            preferences[Keys.LAST_APP_OPEN_AT] = 0L
-            preferences[Keys.CONSECUTIVE_IGNORES] = 0
-            preferences[Keys.AWAITING_TAP] = false
-            preferences[Keys.BACKOFF_UNTIL] = 0L
-            preferences[Keys.WINBACK_STAGE] = 0
-            preferences[Keys.WINBACK_EXHAUSTED] = false
         }
     }
 

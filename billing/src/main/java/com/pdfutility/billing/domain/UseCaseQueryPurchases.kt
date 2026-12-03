@@ -23,7 +23,6 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
 
     private val mutex = Mutex()
 
-    /** Active subs + non‑consumed one‑time purchases (cache‑only). */
     suspend fun queryPurchases(): QueryResponse<List<PurchaseDetail>> = withContext(Dispatchers.Default) {
 
         if (!repository.isBillingClientReady) {
@@ -37,18 +36,15 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
         val result = runCatching {
             coroutineScope {
 
-                /* ── 1. get raw purchases (parallel) ─────────────────── */
                 val inAppAsync = async { repository.queryInAppPurchases() }
                 val subsAsync = async { repository.querySubsPurchases() }
 
                 val inApp = inAppAsync.await()
                 val subs = subsAsync.await()
 
-                /* ── 2. fetch product details (parallel) ─────────────── */
                 val inAppIds = inApp.flatMap { it.products }
                 val subsIds = subs.flatMap { it.products }
 
-                /* ── 3. Conditionally query product details ─ */
                 val inAppPdDeferred = inAppIds
                     .takeIf { it.isNotEmpty() }
                     ?.let { async { repository.queryInAppProductDetails(it) } }
@@ -60,10 +56,8 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
                 val inAppPd = inAppPdDeferred?.await().orEmpty()
                 val subsPd = subsPdDeferred?.await().orEmpty()
 
-                /* ── 4. check for Acknowledgments ───────────────────────── */
                 checkForAcknowledgedPurchases(inApp, subs)
 
-                /* ── 5. map to domain objects ───────────────────────── */
                 inApp.flatMap { it.toDomainList(inAppPd, ProductType.inapp) } +
                         subs.flatMap { it.toDomainList(subsPd, ProductType.subs) }
             }
@@ -94,8 +88,6 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
         }
     }
 
-    /* ───────────────────── mapping helpers ───────────────────────────── */
-
     private fun Purchase.toDomainList(details: List<ProductDetails>, type: ProductType): List<PurchaseDetail> = products.mapNotNull { id ->
 
         val productDetails = details.firstOrNull { it.productId == id }
@@ -117,7 +109,6 @@ internal class UseCaseQueryPurchases(private val repository: BillingRepository) 
         )
     }
 
-    /* PricingPhases helpers */
     private fun PricingPhases.originalPhase(): PricingPhase? =
         pricingPhaseList.firstOrNull { it.priceAmountMicros > 0 && it.billingPeriod != "P0D" }
 

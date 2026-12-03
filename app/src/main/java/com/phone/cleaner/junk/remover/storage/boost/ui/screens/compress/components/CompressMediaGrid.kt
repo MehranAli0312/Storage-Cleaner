@@ -53,6 +53,7 @@ import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.domain.models.MediaFile
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.Icon3D
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.sortedFor
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.tileCardSurface
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.CompressDashboardKind
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.compress.models.style
@@ -72,12 +73,6 @@ private val TileShape = RoundedCornerShape(20.dp)
 private val SummaryShape = RoundedCornerShape(24.dp)
 private val BadgeShape = RoundedCornerShape(11.dp)
 private val FullSpan: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
-
-private fun List<MediaFile>.sortedFor(order: WaSortOrder): List<MediaFile> = when (order) {
-    WaSortOrder.LARGEST -> sortedByDescending { it.sizeInBytes }
-    WaSortOrder.NEWEST -> sortedByDescending { it.dateModified }
-    WaSortOrder.OLDEST -> sortedBy { it.dateModified }
-}
 
 @Composable
 internal fun CompressMediaGrid(

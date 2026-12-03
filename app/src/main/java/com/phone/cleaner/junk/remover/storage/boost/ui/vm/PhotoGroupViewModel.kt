@@ -63,7 +63,6 @@ abstract class PhotoGroupViewModel(
         photoGroupScanRepository.dropDeletedPaths(scanKind, paths)
     }
 
-    // Selection lives in the singleton repository; reset it once the owning screen leaves the back stack.
     override fun onCleared() {
         photoGroupScanRepository.clearSelection(scanKind)
     }

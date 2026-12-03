@@ -53,8 +53,6 @@ internal class BillingService(private val billingClient: BillingClient) {
         })
     }
 
-    /* ------------------------------- Purchase History ------------------------------- */
-
     suspend fun queryInAppPurchases(): List<Purchase> {
         currentState = BillingState.FETCHING_INAPP_PURCHASES
 
@@ -91,8 +89,6 @@ internal class BillingService(private val billingClient: BillingClient) {
         }
         return purchasesList
     }
-
-    /* ----------------------------------- Products ----------------------------------- */
 
     suspend fun queryInAppProductDetails(productIds: List<String>): List<ProductDetails>? {
         currentState = BillingState.FETCHING_INAPP_PRODUCTS
@@ -132,8 +128,6 @@ internal class BillingService(private val billingClient: BillingClient) {
         return result.productDetailsList
     }
 
-    /* ----------------------------------- Purchases ----------------------------------- */
-
     fun purchaseFlow(activity: Activity, params: BillingFlowParams): BillingResult {
         if (!activity.isValidForBilling()) {
             return BillingResult.newBuilder()
@@ -149,9 +143,6 @@ internal class BillingService(private val billingClient: BillingClient) {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.JELLY_BEAN_MR1 || !isDestroyed
     }
 
-
-    /* ------------------------------- Consume Products ------------------------------- */
-
     fun consumePurchases(purchases: List<Purchase>) {
         purchases.forEach { purchase ->
             val consumeParams = ConsumeParams.newBuilder().setPurchaseToken(purchase.purchaseToken).build()
@@ -163,8 +154,6 @@ internal class BillingService(private val billingClient: BillingClient) {
             }
         }
     }
-
-    /* ------------------------------- Acknowledgements ------------------------------- */
 
     fun acknowledgePurchases(purchases: List<Purchase>) {
         purchases.forEach { purchase ->

@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.phone.cleaner.junk.remover.storage.boost.R
 import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppMainColor
-import com.phone.cleaner.junk.remover.storage.boost.ui.theme.AppSecondaryColor
 
 @Composable
 fun AppCheckbox(
@@ -39,7 +38,7 @@ fun AppCheckbox(
                 if (checked) Brush.linearGradient(
                     colors = listOf(
                         AppMainColor,
-                        AppSecondaryColor,
+                        AppMainColor,
                     ),
                 ) else Brush.linearGradient(
                     colors = listOf(
@@ -54,7 +53,7 @@ fun AppCheckbox(
                 if (!checked) Brush.linearGradient(
                     colors = listOf(
                         AppMainColor,
-                        AppSecondaryColor,
+                        AppMainColor,
                     ),
                 ) else Brush.linearGradient(
                     colors = listOf(

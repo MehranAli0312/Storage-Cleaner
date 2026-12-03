@@ -12,7 +12,6 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.graph.navigateToSuccess
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.popBackStackOnClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.processing.components.CleanerOperationProgressContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.processing.components.CleanerProcessingErrorContent
-import com.phone.cleaner.junk.remover.storage.boost.ui.screens.processing.components.JunkProcessingContent
 import com.phone.cleaner.junk.remover.storage.boost.ui.vm.CleanerProcessingViewModel
 import kotlinx.coroutines.delay
 import org.koin.androidx.compose.koinViewModel
@@ -85,16 +84,12 @@ private fun ProcessingContent(
     total: Int,
     isFinished: Boolean,
 ) {
-    if (kind == CleanerOperationKind.JUNK) {
-        JunkProcessingContent(isFinished = isFinished)
-    } else {
-        CleanerOperationProgressContent(
-            kind = kind,
-            processed = processed,
-            total = total,
-            isFinished = isFinished,
-        )
-    }
+    CleanerOperationProgressContent(
+        kind = kind,
+        processed = processed,
+        total = total,
+        isFinished = isFinished,
+    )
 }
 
 private fun CleanerSessionState.isOutcomeFailed(): Boolean = when (this) {

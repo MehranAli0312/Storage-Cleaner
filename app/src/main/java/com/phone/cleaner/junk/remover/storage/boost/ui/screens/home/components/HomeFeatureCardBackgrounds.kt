@@ -27,6 +27,7 @@ import com.phone.cleaner.junk.remover.storage.boost.ui.common.PlaceHolder
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.home.models.HomeFeatureEmptyType
 import kotlinx.coroutines.delay
 import java.io.File
+import kotlin.time.Duration.Companion.milliseconds
 
 private val BadgeSize = 16.dp
 private val BadgePadding = 9.dp
@@ -39,7 +40,7 @@ internal fun HomeFeatureLoadingBackground(type: HomeFeatureEmptyType) {
     var spinnerVisible by remember { mutableStateOf(true) }
 
     LaunchedEffect(Unit) {
-        delay(ScanSpinnerTimeoutMillis)
+        delay(ScanSpinnerTimeoutMillis.milliseconds)
         spinnerVisible = false
     }
 

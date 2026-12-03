@@ -11,7 +11,6 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.phone.cleaner.junk.remover.storage.boost.analytics.AnalyticsScreen
 import com.phone.cleaner.junk.remover.storage.boost.analytics.AppAnalytics
-import com.phone.cleaner.junk.remover.storage.boost.permission.storage.StoragePermissionScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.addScreenWithTransitions
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.DashboardScreen
 import com.phone.cleaner.junk.remover.storage.boost.ui.screens.language.LocalizeScreen
@@ -43,7 +42,6 @@ fun AppNavGraph(
         addSplashScreen(navParentController, this)
         addFirstSessionLanguageScreen(navParentController, this)
         addOnboardScreen(navParentController, this)
-        addStoragePermissionScreen(navParentController, this)
         addSplashProScreen(navParentController, this)
         addDashboardScreen(navParentController, this)
     }
@@ -73,14 +71,6 @@ private fun addOnboardScreen(
 ) {
     navGraphBuilder.addScreenWithTransitions(route = NavRoute.OnboardScreenRoute.route) {
         OnboardScreen(navController = navParentController)
-    }
-}
-
-private fun addStoragePermissionScreen(
-    navParentController: NavHostController, navGraphBuilder: NavGraphBuilder
-) {
-    navGraphBuilder.addScreenWithTransitions(route = NavRoute.StoragePermissionScreenRoute.route) {
-        StoragePermissionScreen(navController = navParentController)
     }
 }
 

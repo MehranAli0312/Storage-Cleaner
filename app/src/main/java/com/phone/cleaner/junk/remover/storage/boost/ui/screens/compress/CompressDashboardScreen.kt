@@ -48,7 +48,6 @@ fun CompressDashboardScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         AppBarMixTitle(
             text = AnnotatedString(stringResource(R.string.compressor)),
-            subTitle = stringResource(R.string.compress_subtitle),
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_drawer),
@@ -66,21 +65,21 @@ fun CompressDashboardScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 30.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            item(key = "compress_videos") {
-                CompressFeatureCard(
-                    kind = CompressDashboardKind.Videos,
-                    state = videoState,
-                    onClick = { open(NavRoute.VideosCompressScreenRoute.route) },
-                )
-            }
             item(key = "compress_photos") {
                 CompressFeatureCard(
                     kind = CompressDashboardKind.Photos,
                     state = photoState,
                     onClick = { open(NavRoute.PhotoCompressScreenRoute.route) },
+                )
+            }
+            item(key = "compress_videos") {
+                CompressFeatureCard(
+                    kind = CompressDashboardKind.Videos,
+                    state = videoState,
+                    onClick = { open(NavRoute.VideosCompressScreenRoute.route) },
                 )
             }
         }

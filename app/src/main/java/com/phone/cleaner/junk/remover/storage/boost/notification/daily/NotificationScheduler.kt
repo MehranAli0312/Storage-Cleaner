@@ -41,11 +41,10 @@ class NotificationScheduler(
     suspend fun schedulePlanner(policy: ExistingWorkPolicy) {
         val nowMs = System.currentTimeMillis()
         val settings = NotificationSettings.resolve()
-        val state = stateStore.read()
         val slot = slotCalculator.nextSlot(
             nowMs = nowMs,
             settings = settings,
-            personalSlotHour = personalSlotHour(state, settings, nowMs),
+            personalSlotHour = NotificationStateStore.NO_PERSONAL_SLOT,
             installationId = stateStore.installationId(),
         )
 
@@ -113,23 +112,6 @@ class NotificationScheduler(
             cancelUniqueWork(WORK_HEAVY_SCAN)
             cancelUniqueWork(WORK_CONTEXT_TRIGGER)
         }
-    }
-
-    private suspend fun personalSlotHour(
-        state: NotificationState,
-        settings: NotificationSettings,
-        nowMs: Long,
-    ): Int {
-        val age = nowMs - state.personalSlotComputedAt
-        val refreshAfter = TimeUnit.DAYS.toMillis(settings.personalSlotRefreshDays.toLong())
-        if (state.personalSlotComputedAt > 0L && age < refreshAfter) {
-            return state.personalSlotHour
-        }
-
-        val computed = slotCalculator.computePersonalSlotHour(nowMs)
-            ?: return NotificationStateStore.NO_PERSONAL_SLOT
-        stateStore.recordPersonalSlot(computed, nowMs)
-        return computed
     }
 
     suspend fun isEnabled(): Boolean = appDataStore.isNotificationsEnabled()

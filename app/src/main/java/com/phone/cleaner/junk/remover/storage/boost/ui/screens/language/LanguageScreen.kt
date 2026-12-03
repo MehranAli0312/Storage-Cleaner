@@ -37,7 +37,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -45,7 +44,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import com.phone.cleaner.junk.remover.storage.boost.R
-import com.phone.cleaner.junk.remover.storage.boost.permission.StoragePermissionCompat
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBar
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
@@ -70,7 +68,6 @@ fun LocalizeScreen(
     splashViewModel: SplashViewModel = koinViewModel(),
     remoteConfigStore: AppRemoteConfigStore = koinInject(),
 ) {
-    val context = LocalContext.current
     val listState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
 
@@ -96,7 +93,6 @@ fun LocalizeScreen(
         label = "arrow",
     )
 
-
     LaunchedEffect(isFirstSession) {
         val resolvedCode = if (isFirstSession) {
             val systemLanguageCode = resolveDefaultLanguageCode()
@@ -120,8 +116,6 @@ fun LocalizeScreen(
 
     val applyAndNavigate: () -> Unit = {
         if (isFirstSession) {
-            // Store the flag first: changing the language recreates the activity, which would
-            // cancel this scope before the write lands.
             coroutineScope.launch {
                 splashViewModel.writeSplashStatus()
                 languageViewModel.changeLanguage(selectedLanguage)
@@ -129,7 +123,6 @@ fun LocalizeScreen(
                 goToOnboardOrNext(
                     navController = navController,
                     showOnboarding = remoteConfigStore.current.showOnboardingScreen,
-                    hasStorageAccess = StoragePermissionCompat.hasStorageAccess(context),
                 )
             }
         } else {

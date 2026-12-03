@@ -126,6 +126,6 @@ class DuplicateAudioViewModel(
     }
 
     private fun isStoragePermissionGranted(context: Context): Boolean {
-        return StoragePermissionCompat.hasStorageAccess(context)
+        return StoragePermissionCompat.hasAudioAccess(context)
     }
 }

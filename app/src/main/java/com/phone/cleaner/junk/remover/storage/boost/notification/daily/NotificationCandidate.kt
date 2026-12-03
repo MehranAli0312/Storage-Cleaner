@@ -58,7 +58,7 @@ enum class NotificationCandidate(
 private const val BYTES_PER_MB = 1024.0 * 1024.0
 
 internal val ROUTE_RECLAIM_SPACE: String
-    get() = NavRoute.JunkCleanerScreenRoute.route
+    get() = NavRoute.HomeScreenRoute.route
 
 internal val ROUTE_WHAT_IS_NEXT: String
     get() = NavRoute.ToolsScreenRoute.route

@@ -32,13 +32,21 @@ fun BoxCard(
     ) {
         content()
 
-        if (showProg) CircularProgressIndicator(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(10.dp)
-                .size(18.dp),
-            strokeWidth = 2.dp,
-            color = MaterialTheme.colorScheme.primary.copy(alpha = 0.9f),
-        )
+        if (showProg) {
+            MediaScanningIndicator(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(10.dp),
+            )
+        }
     }
+}
+
+@Composable
+internal fun MediaScanningIndicator(modifier: Modifier = Modifier) {
+    CircularProgressIndicator(
+        modifier = modifier.size(18.dp),
+        strokeWidth = 2.dp,
+        color = MaterialTheme.colorScheme.primary.copy(alpha = 0.9f),
+    )
 }

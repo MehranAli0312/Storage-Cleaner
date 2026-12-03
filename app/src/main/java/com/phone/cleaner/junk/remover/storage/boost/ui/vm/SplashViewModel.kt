@@ -6,10 +6,7 @@ import com.phone.cleaner.junk.remover.storage.boost.domain.usecase.SplashStatusU
 class SplashViewModel(private val getSplashStatusUseCase: SplashStatusUseCase) :
     ViewModel() {
 
-
     suspend fun getSplashStatus() = getSplashStatusUseCase.getSplashStatus()
 
-    // Suspends until stored: callers navigate away right after, which clears this ViewModel's scope.
     suspend fun writeSplashStatus() = getSplashStatusUseCase.writeSplashStatus()
-
 }

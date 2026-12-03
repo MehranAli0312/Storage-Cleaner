@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -31,6 +33,7 @@ import com.phone.cleaner.junk.remover.storage.boost.permission.AppPermission
 import com.phone.cleaner.junk.remover.storage.boost.permission.LocalAppPermissionManager
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.AppBarMixTitle
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaEmptyHint
+import com.phone.cleaner.junk.remover.storage.boost.ui.common.MediaScanningIndicator
 import com.phone.cleaner.junk.remover.storage.boost.ui.common.bounceClick
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.NavRoute
 import com.phone.cleaner.junk.remover.storage.boost.ui.graph.acceptNavigationClick
@@ -50,11 +53,11 @@ fun AiSmartScreen(
     val context = LocalContext.current
     val permissionManager = LocalAppPermissionManager.current
     val permissionUiState by permissionManager.uiState.collectAsStateWithLifecycle()
-    val hasAllFilesAccess = permissionUiState.isGranted(AppPermission.AllFilesAccess)
+    val hasMediaAccess = permissionUiState.isGranted(AppPermission.MediaAccess)
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    LaunchedEffect(hasAllFilesAccess) {
-        if (hasAllFilesAccess) viewModel.ensureScan(context)
+    LaunchedEffect(hasMediaAccess) {
+        if (hasMediaAccess) viewModel.ensureScan(context)
     }
 
     val openCategory: (SortByAiCategory) -> Unit = { category ->
@@ -70,7 +73,6 @@ fun AiSmartScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         AppBarMixTitle(
             text = AnnotatedString(stringResource(R.string.ai_smart_title)),
-            subTitle = stringResource(R.string.ai_smart_subtitle),
             navItem = {
                 Icon(
                     painter = painterResource(R.drawable.ic_menu_drawer),
@@ -86,7 +88,7 @@ fun AiSmartScreen(
 
         val state = uiState
         when {
-            !hasAllFilesAccess || state is SortByAiUiState.PermissionRequired -> MediaEmptyHint(
+            !hasMediaAccess || state is SortByAiUiState.PermissionRequired -> MediaEmptyHint(
                 modifier = Modifier.weight(1f),
                 message = stringResource(R.string.storage_permission_required),
             )
@@ -127,17 +129,23 @@ private fun ColumnScope.CategoryGrid(
     ) {
         if (state.isPartial && state.totalCount > 0) {
             item(span = { GridItemSpan(maxLineSpan) }, key = "scan_progress") {
-                Text(
-                    text = stringResource(
-                        R.string.ai_smart_scanning,
-                        state.scannedCount,
-                        state.totalCount,
-                    ),
-                    style = MaterialTheme.typography.labelSmall.copy(
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
-                    ),
+                Row(
                     modifier = Modifier.padding(bottom = 4.dp),
-                )
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    MediaScanningIndicator()
+                    Text(
+                        text = stringResource(
+                            R.string.ai_smart_scanning,
+                            state.scannedCount,
+                            state.totalCount,
+                        ),
+                        style = MaterialTheme.typography.labelSmall.copy(
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
+                        ),
+                    )
+                }
             }
         }
 
